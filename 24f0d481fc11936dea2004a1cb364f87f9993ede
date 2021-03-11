@@ -110,6 +110,30 @@
       },
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d31eb78_2c3aeb6c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-11T18:19:27Z",
+      "side": 1,
+      "message": "\"Wait just until the reboot command runs.\"\nShould probably be the comment",
+      "parentUuid": "863240b3_ba3a33c1",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
