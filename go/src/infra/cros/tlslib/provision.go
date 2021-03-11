@@ -207,7 +207,10 @@ func clearTPM(c *ssh.Client) error {
 
 func rebootDUT(c *ssh.Client) error {
 	// Reboot in the background, giving time for the ssh invocation to cleanly terminate.
-	return runCmd(c, "(sleep 2 && reboot) &")
+	err := runCmd(c, "(sleep 1 && reboot) &")
+	// Wait until the reboot.
+	time.Sleep(3 * time.Second)
+	return err
 }
 
 func runLabMachineAutoReboot(c *ssh.Client) {
