@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446799fb_fe8be3d3",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-11T18:12:26Z",
+      "side": 1,
+      "message": "Will followup with these",
+      "parentUuid": "b6b13060_2b01def5",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 69
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c6edcf_57f111c7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-11T18:02:33Z",
       "side": 1,
       "message": "How do you know this is how much reboot take place? What you need to do is to should be similar to chromite\u0027s reboot logic. Check for the boot id to see if you can get any. And make sure the boot id is different that the current boot id. Otherwise you never know if you have actually rebooted.",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863240b3_ba3a33c1",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-11T18:12:26Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromium_infra/go/src/infra/cros/tlslib/provision.go;l\u003d105?q\u003dverifyOSProvision\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Fcros%2Ftlslib%2F\n\nI believe that is actually done with builder targets, this here is to run the reboot command.\nWaiting for it and checking the new build is done afterwards.",
+      "parentUuid": "84c6edcf_57f111c7",
       "range": {
         "startLine": 212,
         "startChar": 1,
