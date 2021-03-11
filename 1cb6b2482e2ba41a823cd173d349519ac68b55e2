@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aeddc41_69c0fbe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-03-11T23:15:23Z",
+      "side": 1,
+      "message": "Execution engine test is broken and I can\u0027t find a way to test BigQuery. I think something is broken in tox / pytest which blocks me run pipeline test.",
+      "revId": "1cb6b2482e2ba41a823cd173d349519ac68b55e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
