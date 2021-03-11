@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c983fb2_9658bcca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "FYI I think gcloud cli uses this package for similar generic `gcloud \u003csome api\u003e operations wait \u003coperation id\u003e` behavior:  https://pkg.go.dev/cloud.google.com/go/longrunning ",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02a19be_76db9077",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "What is a \u0027Mixin\u0027? Does it imply something other than what a regular struct type embed does?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c22af79_c1b9dc04",
@@ -31,6 +71,24 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "I think it\u0027s super confusing that this registers a flag on the mixin, not the waitJob proper; it took me like 5 minutes to figure out how/why the quiet field was being removed from waitJob. The (admittedly single case of) precedent for mixins in this tool is that the enclosing command struct calls RegisterFlags on it, and I feel somewhat strongly that it\u0027s a bad idea for the enclosing command struct to instead manually register flags on the fields that are owned by the mixin. I see many mistakes being made if we start doing that.\n\nIt would be more straightforward (with albeit a bit more plumbing) to duplicate the \u0027quiet\u0027 flag in the waitJob struct, and then set up the waitForJobMixin as a local variable in waitJob.Run and then call it there.\n\nwdyt?",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f539ff5_bb2b74f0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "I find this confusing too. It seems like whatever file/struct/type that declares a flag should should own it.  If one scope of encapsulation has to peek/poke around into another\u0027s flags, the flags may as well be package scoped instead of struct fields no?\n\nI\u0027m new to this code, so disregard if I\u0027m way off.",
+      "parentUuid": "490a483d_5c14cafd",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +129,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bccdf57e_27d8b2f7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "naming nit: why not just \u0027wait(...)\u0027? I generally care less about this kind of thing for unexported things though.",
+      "range": {
+        "startLine": 137,
+        "startChar": 28,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "452fff90_9e8a640e",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 2
@@ -82,6 +163,24 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "Why take a pinpoint.Job if we just need the name? Just have people pass the name?",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca01026_c89ce45f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "I\u0027d +1 for Law of Demeter here too, but it looks like this func is intended to be used in a series of chained calls. In which case it would help to return the original j. I may be mistaken about that intent though.",
+      "parentUuid": "452fff90_9e8a640e",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +215,23 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "You should not need to check whether lastJob is nil - using the GetLastUpdateTime helper should work correctly in that case and return a zero-value proto instead.\n\n(The old code in the wait-job command didn\u0027t check for nil here, and afaict if that were required then that logic would have crashed.)",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd95b378_259ce3c7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-03-11T22:05:21Z",
+      "side": 1,
+      "message": "are these actually different *jobs*? or different statuses for the same job, just getting an updated status every time?",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
