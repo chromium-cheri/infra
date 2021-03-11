@@ -16,6 +16,24 @@
       "message": "Create topic here.\nmake it a diff func to create a topic and publish asset to hart.",
       "revId": "4c0cc7cc061e01b6fde0dbc00dc056069bd1ed98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a46183_5736c21d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-11T19:34:29Z",
+      "side": 1,
+      "message": "Moved all logic to utils",
+      "parentUuid": "ea240145_384eddf8",
+      "revId": "4c0cc7cc061e01b6fde0dbc00dc056069bd1ed98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
