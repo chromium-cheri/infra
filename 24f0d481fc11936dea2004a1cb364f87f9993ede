@@ -205,6 +205,30 @@
       },
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812bab0d_e53da264",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-11T20:26:18Z",
+      "side": 1,
+      "message": "Agreed, the case here is a bit weird, as we want the DUT to reboot, but sending the reboot command on the dut will close out the connection.\n\nLet\u0027s do a non delayed reboot, to be less of a headscratcher with all these delays.",
+      "parentUuid": "27dd813b_cf7d256e",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
