@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6b13060_2b01def5",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-11T18:09:47Z",
+      "side": 1,
+      "message": "ui can\u0027t do anything with the partitions though, stopping update-engine should be enough.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 69
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84c6edcf_57f111c7",
         "filename": "go/src/infra/cros/tlslib/provision.go",
         "patchSetId": 1
