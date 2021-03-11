@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ce57b7_3aece7dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T22:53:48Z",
+      "side": 1,
+      "message": "I agree that it\u0027s useful to set up a fake server to test clients, but this code is testing the real *server* side of some gRPC service so I don\u0027t think it makes sense to use a fake implementation of the server given that we are intending to test the real one.\n\nAs for the fake legacy server that we are setting up: it is an HTTP/REST server that does not have a formal proto/proto-like API definition (as far as I know), so I don\u0027t think there would be an UnimplementedLegacyPinpointServiceServer-like type exists as of now, but I guess we could make one if people agreed it was worthwhile to maintain.\n\nHopefully I did not misunderstand what you meant, please let me know if I\u0027m confused.",
+      "parentUuid": "1d56aae6_61caa646",
+      "revId": "ffb2dc05e2b5f53c964c95eb0abaaf4af6cd559b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5edc66a_fbba6d77",
