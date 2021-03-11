@@ -103,6 +103,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "437fce61_e9c05d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "Yeah it\u0027s an option.  I discussed it briefly in the README.md as a possible option:\n\n*   Terraform: [Terraform](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_data_transfer_config) is probably a viable option. It does require the team to adopt new tools and workflows however. We could migrate to terraform in the future as Terraform is much better supported.\n\nI can definitely see migrating to terraform in the future.",
+      "parentUuid": "cb6f6094_6542c6f4",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa95006_8727b20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "I don\u0027t really view this is a chromium-cq or even cq-specific app though.  It can show stats from anything.  In some ways I think the best way to think about it is a PLX widget that can display arbitrary data.  It just happens to be displaying Chromium CQ Stats right now.",
+      "parentUuid": "ab246f2b_29c5d870",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b11cbbec_e12f95b3",
@@ -116,6 +152,24 @@
       "writtenOn": "2021-03-02T17:05:49Z",
       "side": 1,
       "message": "It would be good to chose a secondary owner. Maybe linxinan?",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a528a59_4b01ac8b",
+        "filename": "stats-ui/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11cbbec_e12f95b3",
       "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +191,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86d610b_7f80ea96",
+        "filename": "stats-ui/sql/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08be87a6_c2b4beb9",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc53882_bddc8c20",
@@ -150,6 +222,24 @@
       "writtenOn": "2021-03-02T17:05:49Z",
       "side": 1,
       "message": "What are you planning for the directory structure here? Will there be different directories of queries? If not, could this directory just be called queries or scripts?",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7954b1fb_6a2ed4b3",
+        "filename": "stats-ui/sql/cq_builder_metrics/cq_builder_metrics_day.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "Different directories of queries to populate different data sources.  Queries is fine.",
+      "parentUuid": "fdc53882_bddc8c20",
       "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +280,24 @@
       "writtenOn": "2021-03-02T17:05:49Z",
       "side": 1,
       "message": "I think all of these deps are already pulled in in go/src. You can just drop the mod and sum files.",
+      "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a3b790_3d631f4f",
+        "filename": "stats-ui/sql/go.mod",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-03-11T17:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b65fff_9eb7a59c",
       "revId": "972d88ae358ecc9dfaeab5948d5fef5d861d2818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
