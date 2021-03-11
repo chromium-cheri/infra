@@ -134,6 +134,30 @@
       },
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f4e77d_04023a61",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-11T18:28:47Z",
+      "side": 1,
+      "message": "Ack, but two things:\n\n- This is just pushing the race condition a bit forward. How do we know 3 second is enough for reboot to happen. What if it doesn\u0027t happen in 3 seconds? you get the same race condition.\n\n- These are all based on the assumption that provision.go won\u0027t do provision if it sees the same gsbucket/url in the lsb-release (a new version), but once that requirement goes away and we need a \"force\" flag (we have tests that actually change the bits on the rootfs and technically make it invalid) these are all moot. We will need to check for new boot id and also check that the partitions have actually switched.",
+      "parentUuid": "8d31eb78_2c3aeb6c",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
