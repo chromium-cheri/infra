@@ -16,6 +16,24 @@
       "message": "Im not sure what happens if you send an empty array(assetsToUpdate).\nDatastore may throw an error?",
       "revId": "a43cc7fbfcaebb0adc3dc502093d2ebf26b3d8c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0062b2b_2e0a74fd",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-11T23:21:26Z",
+      "side": 1,
+      "message": "No idea, I\u0027ll test it in dev",
+      "parentUuid": "6201f465_6fa5ad55",
+      "revId": "a43cc7fbfcaebb0adc3dc502093d2ebf26b3d8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
