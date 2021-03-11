@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c6edcf_57f111c7",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-11T18:02:33Z",
+      "side": 1,
+      "message": "How do you know this is how much reboot take place? What you need to do is to should be similar to chromite\u0027s reboot logic. Check for the boot id to see if you can get any. And make sure the boot id is different that the current boot id. Otherwise you never know if you have actually rebooted.",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
