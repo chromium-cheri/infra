@@ -101,6 +101,42 @@ func (p *provisionState) provisionOS(ctx context.Context) error {
 		p.revertProvisionOS(pi)
 		return fmt.Errorf("provisionOS: failed to clear TPM owner, %s", err)
 	}
+	return nil
+}
+
+func (p *provisionState) clobberStateful(ctx context.Context) error {
+	r, err := getRootDev(p.c)
+	if err != nil {
+		return fmt.Errorf("clobberStateful: failed to get root device from DUT, %s", err)
+	}
+
+	pi := getPartitionInfo(r)
+
+	if err := runCmd(p.c, "echo 'fast keepimg' > /mnt/stateful_partition/factory_install_reset"); err != nil {
+		p.revertProvisionOS(pi)
+		return fmt.Errorf("clobberStateful: Failed to to write to factory reset file, %s", err)
+	}
+
+	runLabMachineAutoReboot(p.c)
+	rebootDUT(p.c)
+	return nil
+}
+
+func (p *provisionState) provisionStateful(ctx context.Context) error {
+	r, err := getRootDev(p.c)
+	if err != nil {
+		return fmt.Errorf("provisionStateful: failed to get root device from DUT, %s", err)
+	}
+
+	stopSystemDaemons(p.c)
+
+	pi := getPartitionInfo(r)
+
+	if err := p.installStateful(ctx); err != nil {
+		p.revertProvisionOS(pi)
+		return fmt.Errorf("provisionStateful: falied to install stateful partition, %s", err)
+	}
+
 	runLabMachineAutoReboot(p.c)
 	rebootDUT(p.c)
 	return nil
@@ -161,15 +197,11 @@ func (p *provisionState) installStateful(ctx context.Context) error {
 func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo) []error {
 	kernelErr := make(chan error)
 	rootErr := make(chan error)
-	statefulErr := make(chan error)
 	go func() {
 		kernelErr <- p.installKernel(ctx, pi)
 	}()
 	go func() {
 		rootErr <- p.installRoot(ctx, pi)
-	}()
-	go func() {
-		statefulErr <- p.installStateful(ctx)
 	}()
 
 	var provisionErrs []error
@@ -177,10 +209,6 @@ func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo
 		provisionErrs = append(provisionErrs, err)
 	}
 	if err := <-rootErr; err != nil {
-		provisionErrs = append(provisionErrs, err)
-	}
-	if err := <-statefulErr; err != nil {
-		p.revertStatefulInstall()
 		provisionErrs = append(provisionErrs, err)
 	}
 	return provisionErrs
