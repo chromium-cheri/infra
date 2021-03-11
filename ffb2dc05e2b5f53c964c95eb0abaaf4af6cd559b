@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49d3f8a_708c1f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T20:24:01Z",
+      "side": 1,
+      "message": "Please feel bold enough to reject any part of this change, this is just my stab at an incremental positive change.",
+      "revId": "ffb2dc05e2b5f53c964c95eb0abaaf4af6cd559b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5edc66a_fbba6d77",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T20:24:01Z",
+      "side": 1,
+      "message": "I wanted to put this repetition into the helper as well, but then that changed the \"story\" for this specific case and would have changed the overall logical flow of the test (which I was trying to avoid).\n\nI guess I could write another helper to encapsulate this bit of the story to reuse wherever it makes sense, I just thought of that now.\n\nLet me know if you want me to change this, otherwise for now I might just leave it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "ffb2dc05e2b5f53c964c95eb0abaaf4af6cd559b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda94d8a_a689d097",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T20:24:01Z",
+      "side": 1,
+      "message": "This is technically a difference from before: before there was a different ID used than the definedJobName, but it was still mapped to the defined-job-experiment.json so I think this is basically the same.\n\nLet me know if you\u0027d like me to change this somehow.",
+      "range": {
+        "startLine": 171,
+        "startChar": 10,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "ffb2dc05e2b5f53c964c95eb0abaaf4af6cd559b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

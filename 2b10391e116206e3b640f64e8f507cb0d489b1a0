@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9516092d_70f54d31",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T20:24:01Z",
+      "side": 0,
+      "message": "Let me know if you feel strongly about doing the sort of mocking you were doing rather than setting up a legacy server with relevant fake values ahead of time.\n\nPerhaps it\u0027s just that I\u0027m not used to the story-based testing here, but I usually find tests much easier to reason about if there isn\u0027t re-mocking that can happen partway through a test, and I\u0027ve found that it\u0027s usually not necessary (given some specific test homomorphism, at least).",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 3
+      },
+      "revId": "2b10391e116206e3b640f64e8f507cb0d489b1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
