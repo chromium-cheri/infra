@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a45d999_32c8e079",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/case.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-11T03:19:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1481d0ef_6f8865fb",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f851c41_65c3d62d",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-03-10T01:39:01Z",
       "side": 1,
       "message": "resource name fields should be name",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acb3323_92207910",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/case.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-11T03:19:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f851c41_65c3d62d",
       "range": {
         "startLine": 15,
         "startChar": 11,
@@ -107,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d3cb7ea_f607c647",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-11T03:19:23Z",
+      "side": 1,
+      "message": "one event belong only one asset (to main asset on setup)",
+      "parentUuid": "c3517136_ae2ff8ed",
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4df3f5c2_e5ff31cc",
         "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
         "patchSetId": 5
@@ -124,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f213d66a_c6add37d",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-11T03:19:23Z",
+      "side": 1,
+      "message": "event can be bong only to one case. for separate case need to file separate event",
+      "parentUuid": "4df3f5c2_e5ff31cc",
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "910cf65d_fa504933",
         "filename": "go/src/infra/appengine/karte/api/v1/models/summary/device_profile.proto",
         "patchSetId": 5
@@ -135,6 +219,30 @@
       "writtenOn": "2021-03-10T01:39:01Z",
       "side": 1,
       "message": "This package name is overkill.  The point of the package name is to disambiguate names in the global protobuf namespace when compiling.  karte is not going to be a big enough service that we require five levels of namespaces to disambiguate.\n\nSuggest something like karte.summary or chrome.karte.summary\n\nTry running \"git --no-pager grep -n --color -i -e \\^package\\ \\[a-z.\\]\\\\\\+\\;\\$ --\" to see examples of package names",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "e1213bdffc217c126926563c01ccbae4d84a93e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46f16ce_a4a5980c",
+        "filename": "go/src/infra/appengine/karte/api/v1/models/summary/device_profile.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-11T03:19:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "910cf65d_fa504933",
       "range": {
         "startLine": 7,
         "startChar": 8,
