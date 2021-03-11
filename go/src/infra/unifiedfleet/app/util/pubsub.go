@@ -1,9 +1,16 @@
 package util
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
+
+	"cloud.google.com/go/pubsub"
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/errors"
+
+	ufspb "infra/unifiedfleet/api/v1/models"
 )
 
 // PSRequest helps to unmarshall json data sent from pubsub
@@ -34,4 +41,24 @@ func (p *PSRequest) DecodeMessage() ([]byte, error) {
 		return data, err
 	}
 	return nil, err
+}
+
+// PublishHaRTAssetInfoRequest sends a request for asset info update for given assets
+func PublishHaRTAssetInfoRequest(ctx context.Context, topic *pubsub.Topic, assets []string) error {
+	msg := &ufspb.AssetInfoRequest{
+		AssetTags: assets,
+	}
+	data, e := proto.Marshal(msg)
+	if e != nil {
+		return errors.Annotate(e, "Failed to marshal message: %v", msg).Err()
+	}
+	result := topic.Publish(ctx, &pubsub.Message{
+		Data: data,
+	})
+	// Wait until the transaction is completed
+	s, e := result.Get(ctx)
+	if e != nil {
+		return errors.Annotate(e, "PubSub req %v failed", s).Err()
+	}
+	return nil
 }
