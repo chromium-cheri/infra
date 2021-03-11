@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a9d44b5_0871d742",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-11T22:49:24Z",
+      "side": 1,
+      "message": "I did not do that because we wanted to keep the tunnel alive through transient network issues.",
+      "parentUuid": "44fb6f73_98963fe3",
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde10ee6_9321a104",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 4
