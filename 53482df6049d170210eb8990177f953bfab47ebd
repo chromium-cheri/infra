@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b61602ff_df6eff8f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-11T22:48:35Z",
+      "side": 1,
+      "message": "To clarify, the way to mock a gRPC client is by mocking the server and making a real client connected to the fake server.  You can see the TLW fake as an example:\n\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/cros/tlsutil/fake.go#20\n\nIt\u0027s also possible for users to define their own narrower APIs.  It should be UFS providing the extra libs/UFS fakes for testing\n\ngo/fakes#when-to-create\n\nhe team that owns the real implementation should ideally create and maintain the fake.",
+      "parentUuid": "d61e3d40_9b63790b",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1cc212_a7678a09",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
