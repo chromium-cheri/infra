@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75c82026_0d4ba755",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T06:40:41Z",
+      "side": 1,
+      "message": "I think use the service account of skylab-drone is fine. TLW is the only client to access UFS so far.",
+      "parentUuid": "1a8fc109_ca12fa47",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ddcdd3d_b3542d13",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
