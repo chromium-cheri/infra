@@ -33,6 +33,24 @@
       "message": "Does this warrant adding a unit test?",
       "revId": "487a5d71e395c7e6c07ea76aec916928e4c4c506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f1e71a_9012a325",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-11T03:39:13Z",
+      "side": 1,
+      "message": "Oh yes. Done.",
+      "parentUuid": "47784fc1_af16a2b6",
+      "revId": "487a5d71e395c7e6c07ea76aec916928e4c4c506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
