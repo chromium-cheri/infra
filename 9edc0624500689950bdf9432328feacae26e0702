@@ -284,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29a8dab0_d6e09cf1",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-11T21:15:51Z",
+      "side": 1,
+      "message": "No, because we\u0027re relying on the cancellation context to unblock any conn Read/Write calls.  The basic network API doesn\u0027t support context cancellation, only timeout and interrupting by closing the connection.\n\nWe should add comments to make that clearer",
+      "parentUuid": "d9eb5ae2_619df2c8",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc11cf9e_6e688f1f",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 2
