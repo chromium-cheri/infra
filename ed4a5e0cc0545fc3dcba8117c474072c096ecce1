@@ -133,6 +133,24 @@
       "parentUuid": "f5767862_22703c00",
       "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38aee71_649097b9",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-03-11T00:19:02Z",
+      "side": 1,
+      "message": "Yeah, it appears to be documented in https://chromium.googlesource.com/infra/infra/+/7de9275478faab554248414b7a22cd439b06b1c8/go/src/infra/tools/dirmd/proto/mapping.proto#20\n\nI suppose we don\u0027t have an easy way to know if there is any usage of Mapping.dirs so that makes things a bit complicated. I think it\u0027s better to use double slash for source-abs path. It will allow us to implement relative path in the future, should we need it. If we do keep things as is, we should put similar comment about \".\" here.\n\nSince you are more familiar with the usage, I\u0027ll leave it up to you to decide - either or sounds good to me.",
+      "parentUuid": "1a08c955_9a0d87df",
+      "revId": "ed4a5e0cc0545fc3dcba8117c474072c096ecce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
