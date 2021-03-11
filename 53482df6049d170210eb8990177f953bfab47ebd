@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d61e3d40_9b63790b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-11T22:40:19Z",
+      "side": 1,
+      "message": "\u003e If we return ufsapi.FleetClient directly, we have to change helper functions to \n\nThat\u0027s fine though?\n\n\u003e Another problem caused by returning ufsapi.FleetClient is, it\u0027s harder to test users of it on mocking (FleetClient is a large interface) if we don\u0027t use frameworks like gmock\n\nYou can embed ufsapi.UnimplementedFleetServer to fill out all the methods.",
+      "parentUuid": "96b0f756_cbb12294",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1cc212_a7678a09",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
