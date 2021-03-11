@@ -158,6 +158,30 @@
       },
       "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e4b70b_0254c215",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-11T18:35:36Z",
+      "side": 1,
+      "message": "\u003eWe will need to check for new boot id and also check that the partitions have actually switched.\nYup when the force option is implemented, I\u0027ll be sure to add in actual boot changes. Even the current quick-provision depends on this logic ;)\n\nAll valid points, I\u0027m betting that this waiting a few seconds for the reboot now will work as it did in the lab for years.",
+      "parentUuid": "39f4e77d_04023a61",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "24f0d481fc11936dea2004a1cb364f87f9993ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
