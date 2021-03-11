@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "58fdb4a7fb224ff8ba104439f65e34bedfbbbdde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce1f129_8b3ece19",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-03-11T20:31:30Z",
+      "side": 1,
+      "message": "can be replaced with HEAD",
+      "range": {
+        "startLine": 26,
+        "startChar": 61,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "58fdb4a7fb224ff8ba104439f65e34bedfbbbdde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
