@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008874245",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2751548?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bdf87011_cc58a715",
+        "filename": "infra/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T03:23:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "3e5e9946c5f988219847b6d9e07ee526eb9bd765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008874245",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2751548?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a403040_233ffd0a",
+        "filename": "infra/tools/log/log.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-11T03:23:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "3e5e9946c5f988219847b6d9e07ee526eb9bd765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
