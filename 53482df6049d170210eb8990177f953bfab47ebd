@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96b0f756_cbb12294",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T03:36:05Z",
+      "side": 1,
+      "message": "With this wrapper, we can add more helper functions to the ufs client. The `CachingServices` below is an example.\n\nIf we return ufsapi.FleetClient directly, we have to change helper functions to \n\n  func Helper(context.Context, c ufsapi.FleetClient){...}\n\nAnother problem caused by returning ufsapi.FleetClient is, it\u0027s harder to test users of it on mocking (FleetClient is a large interface) if we don\u0027t use frameworks like gmock etc. Otherwise, we have to make another wrapper on users\u0027 site, e.g.\n\n  // foo.go\n  import \"internal/ufs\"\n  type UFSClientWrapper interface{ // extra client wrapper\n    CallHelper(context.Context)\n  }\n  type ufsClient struct {\n    c ufsapi.FleetClient\n  }\n  func (c ufsClient) CallHelper(ctx context.Context){\n    ufs.Helper(ctx, c.c)\n  }\n  type Foo struct {\n    c UFSClientWrapper\n    ...\n  }\n  func NewFoo(c UFSClientWrapper) *Foo{\n    return \u0026Foo{c:c}\n  }\n  func (f Foo) DoSomething(...) {\n    f.c.CallHelper(...)\n  }\n\n  // foo_test.go\n  type fakeFooClient struct{}\n  func (f fakeFooClient) CallHelper(ctx contex.Context) {\n    // return fake data.\n  }\n  func TestDoSomething(t *testing.T){\n    f :\u003d NewFoo(\u0026fakeFooClient{})\n    f.DoSomething()\n\nLet me know if you have other better solutions.",
+      "parentUuid": "2f3557a9_eaf409fd",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1cc212_a7678a09",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-10T19:27:06Z",
       "side": 1,
       "message": "comment should describe in more detail what the arguments are. e.g., what format is ufsService, is svcAcct a path or the contents of the file?",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adfa728_5ef7716b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T03:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1cc212_a7678a09",
       "revId": "53482df6049d170210eb8990177f953bfab47ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +154,30 @@
       "writtenOn": "2021-03-10T19:27:06Z",
       "side": 1,
       "message": "Suggest calling it GetCachingServices/FetchCachingServices.  This might seem like it contradicts the advice to not add Get to getters, but getters mostly refers to methods that just read a field, e.g.\n\n func (f Foo) Bar() int { return f.bar }\n\nIn Python, this would just be a property.\n\n f.bar # canonical Python\n f.Bar() // canonical Go\n f.getBar() // Java uses this style\n\nThis method is fundamentally making a request to another service, so it\u0027s not a getter in that sense.  You can also call it",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4221886f_c50ef7aa",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-11T03:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ddcdd3d_b3542d13",
       "range": {
         "startLine": 47,
         "startChar": 16,
