@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d499c97_c873babf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-11T23:21:36Z",
+      "side": 1,
+      "message": "The idea is to just \"mix in\" extra functionality into the commands, there ended up not really being a reason to embed them.\n\nI committed the first mixin embedding when I introduced the first mixin to this (sub-)codebase, but now I am actually not sure it makes sense to embed them into the command struct since we don\u0027t really need the method/field promotion that it causes.\n\nPerhaps we should just change it to a regular field to avoid further confusion in the future. (we can fix the existing code that also embeds mixins in another CL.)",
+      "parentUuid": "b02a19be_76db9077",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c22af79_c1b9dc04",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
         "patchSetId": 2
