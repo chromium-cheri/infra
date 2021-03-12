@@ -55,9 +55,10 @@ GIT_EXE = 'git.bat' if sys.platform == 'win32' else 'git'
 #
 # Some builders use "legacy" and "bleeding_edge" variants.
 TOOLSET_VERSIONS = {
+  # TODO(crbug.com/1187363): use 1.15.10
   'default': '1.15.9',        # used on dev workstations and most try builders
   'legacy': '1.15.9',         # used on OSX amd64 CI and prod builders
-  'bleeding_edge': '1.16.1',  # used on most CI and prod and some try builders
+  'bleeding_edge': '1.16.2',  # used on most CI and prod and some try builders
 }
 
 # Describes how to fetch 'glide'.
