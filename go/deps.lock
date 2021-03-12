@@ -1,5 +1,5 @@
-hash: aa481bc6d758d664d0801d080811205766a6265f316af63d1bb040c8c166ea8f
-updated: 2021-03-16T14:48:48.814507005+09:00
+hash: f7a115b3e618ac09046b56c8024db051bd49f1cafc8fe0043a52502cef1dbb3b
+updated: 2021-03-16T19:06:28.673101678Z
 imports:
 - name: cloud.google.com/go
   version: df28999076fa91939038c06a706fc63811b20932
@@ -96,7 +96,7 @@ imports:
   version: 2245c18dfd1f6242681749b247fe2f09803a68a4
   repo: https://chromium.googlesource.com/external/github.com/dgraph-io/badger.git
 - name: github.com/dgraph-io/ristretto
-  version: e4f298c8aa88bdedc4bd62812721895273abc23c
+  version: 6b99600c6cd958495fea33af2bf650c706da4c14
   repo: https://chromium.googlesource.com/external/github.com/dgraph-io/ristretto.git
 - name: github.com/disintegration/imaging
   version: d40f48ce0f098c53ab1fcd6e0e402da682262da5
@@ -344,6 +344,9 @@ imports:
 - name: github.com/op/go-logging
   version: 970db520ece77730c7e4724c61121037378659d9
   repo: https://chromium.googlesource.com/external/github.com/op/go-logging.git
+- name: github.com/otiai10/copy
+  version: 51bf83a372fd4023d4dde7ada7f7c4565c6d9af2
+  repo: https://chromium.googlesource.com/external/github.com/otiai10/copy.git
 - name: github.com/pborman/uuid
   version: c2e21a1aec88d4908d60709d4b435ef4af514011
   repo: https://chromium.googlesource.com/external/github.com/pborman/uuid.git
@@ -462,7 +465,7 @@ imports:
   version: 74c10e2c17dcdb1cd5ff8044e33d9338820db233
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
-  version: 0364c525d92e341a99f77e10c942c94dfcf76435
+  version: 3a0fcf7b0791c1ce3717e95b5effe156060d258b
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
@@ -489,7 +492,7 @@ imports:
   version: 19d50cac98aa7a8e0a0c8b6a9bfd3a99e653c0cc
   repo: https://go.googlesource.com/mod.git
 - name: golang.org/x/net
-  version: 34ac3e1c2000a6db9fe30a4d99f2200a8a3600c8
+  version: d523dce5a7f4b994f7ed0531dbe44cd8fd803e26
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context/ctxhttp
@@ -505,7 +508,7 @@ imports:
   subpackages:
   - errgroup
 - name: golang.org/x/sys
-  version: c6e025ad80050062a239b53e0718310505381625
+  version: 77fc1eacc6aaf85d786cc0e8343c191ce26ef821
   repo: https://go.googlesource.com/sys.git
   subpackages:
   - unix
