@@ -5,6 +5,7 @@
 package cache
 
 import (
+	"infra/cros/cmd/fleet-tlw/internal/backend"
 	"net"
 	"strings"
 	"testing"
@@ -25,7 +26,7 @@ restricted_subnets = 1.1.1.0/24,1.1.2.0/24,1.1.3.0/24
 	}
 
 	m := net.CIDRMask(24, 32)
-	want := []Subnet{
+	want := []backend.Subnet{
 		{
 			IPNet:    &net.IPNet{IP: net.IPv4(1, 1, 1, 0), Mask: m},
 			Backends: []string{"http://1.1.1.1:8888"},

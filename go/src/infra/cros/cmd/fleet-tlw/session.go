@@ -17,7 +17,7 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/cmd/fleet-tlw/internal/backend"
 	"infra/cros/fleet/access"
 )
 
@@ -54,7 +54,7 @@ type sessionServer struct {
 	wg sync.WaitGroup
 
 	// Unsafe to set concurrently, only set on init
-	env cache.Environment
+	env backend.Environment
 
 	muSessions sync.Mutex
 	// sessions intentionally doesn't use pointers to make
@@ -65,7 +65,7 @@ type sessionServer struct {
 // newSessionServer creates a new sessionServer.
 // It should be closed after use.
 // The gRPC server should be stopped first to ensure there are no new requests.
-func newSessionServer(e cache.Environment) *sessionServer {
+func newSessionServer(e backend.Environment) *sessionServer {
 	return &sessionServer{
 		sessions: make(map[string]sessionContext),
 	}

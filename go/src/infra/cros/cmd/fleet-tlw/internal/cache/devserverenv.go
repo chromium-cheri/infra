@@ -14,14 +14,16 @@ import (
 	"os/exec"
 	"sort"
 	"strings"
+
+	"infra/cros/cmd/fleet-tlw/internal/backend"
 )
 
 // AutotestConfig is the autotest config file name.
-const AutotestConfig = "/usr/local/autotest/shadow_config.ini"
+const AutotestConfig = "/usr/local/google/home/sanikak/chromiumos/src/third_party/autotest/files/shadow_config.ini"
 
 // NewDevserverEnv creates an instance of Environment for devserver based
 // caching.
-func NewDevserverEnv(configFilename string) (Environment, error) {
+func NewDevserverEnv(configFilename string) (backend.Environment, error) {
 	f, err := os.Open(configFilename)
 	if err != nil {
 		return nil, fmt.Errorf("new devserver env: %s", err)
@@ -36,17 +38,17 @@ func NewDevserverEnv(configFilename string) (Environment, error) {
 }
 
 type devserverEnv struct {
-	subnets []Subnet
+	subnets []backend.Subnet
 }
 
-func (e devserverEnv) Subnets() []Subnet {
+func (e devserverEnv) Subnets() []backend.Subnet {
 	// Make a copy of 'e.subnets' to prevent being modifed by a caller.
-	s := make([]Subnet, len(e.subnets))
+	s := make([]backend.Subnet, len(e.subnets))
 	copy(s, e.subnets)
 	return s
 }
 
-func parseDevserverConfig(r io.Reader) ([]Subnet, error) {
+func parseDevserverConfig(r io.Reader) ([]backend.Subnet, error) {
 	const devserverCfg, subnetCfg = "dev_server = ", "restricted_subnets = "
 	var devservers, subnets string
 	scanner := bufio.NewScanner(r)
@@ -69,19 +71,19 @@ func parseDevserverConfig(r io.Reader) ([]Subnet, error) {
 		return nil, fmt.Errorf("restricted_subnets config in shadow_config.ini is empty")
 	}
 	// Register all subnets.
-	var ss []Subnet
+	var ss []backend.Subnet
 	for _, s := range strings.Split(subnets, ",") {
 		_, ipNet, err := net.ParseCIDR(s)
 		if err != nil {
 			return nil, fmt.Errorf("cannot parse subnet: %s", err)
 		}
-		ss = append(ss, Subnet{IPNet: ipNet})
+		ss = append(ss, backend.Subnet{IPNet: ipNet})
 	}
 
 	// Group devservers by its subnet.
 nextDevserver:
 	for _, ds := range strings.Split(devservers, ",") {
-		u, err := url.Parse(ds)
+		u, err := url.Parse(strings.TrimSpace(ds))
 		if err != nil {
 			return nil, err
 		}

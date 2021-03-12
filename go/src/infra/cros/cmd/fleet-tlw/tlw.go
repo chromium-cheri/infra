@@ -11,7 +11,6 @@ import (
 	"net"
 	"net/url"
 	"strconv"
-	"strings"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -23,7 +22,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/cmd/fleet-tlw/internal/backend"
+	"infra/cros/cmd/fleet-tlw/internal/sshproxyenv"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 )
@@ -32,16 +32,18 @@ type tlwServer struct {
 	tls.UnimplementedWiringServer
 	lroMgr    *lro.Manager
 	tMgr      *tunnelManager
-	tPool     *sshpool.Pool
-	cFrontend *cache.Frontend
+	dPool     *sshpool.Pool
+	pPool     *sshpool.Pool
+	cFrontend *backend.Frontend
 }
 
-func newTLWServer(e cache.Environment) *tlwServer {
+func newTLWServer(e backend.Environment) *tlwServer {
 	s := &tlwServer{
 		lroMgr:    lro.New(),
-		tPool:     sshpool.New(getSSHClientConfig()),
+		dPool:     sshpool.New(getSSHClientConfig()),
+		pPool:     sshpool.New(getSSHClientConfigForProxy()),
 		tMgr:      newTunnelManager(),
-		cFrontend: cache.NewFrontend(e),
+		cFrontend: backend.NewFrontend(e),
 	}
 	return s
 }
@@ -54,7 +56,8 @@ func (s *tlwServer) registerWith(g *grpc.Server) {
 // Close closes all open server resources.
 func (s *tlwServer) Close() {
 	s.tMgr.Close()
-	s.tPool.Close()
+	s.dPool.Close()
+	s.pPool.Close()
 	s.lroMgr.Close()
 }
 
@@ -72,19 +75,16 @@ func (s *tlwServer) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest
 func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDutRequest) (*tls.ExposePortToDutResponse, error) {
 	localServicePort := req.GetLocalPort()
 	dutName := req.GetDutName()
+	requireRemoteProxy := req.GetRequireRemoteProxy()
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "DutName cannot be empty")
-	}
-	addr, err := lookupHost(dutName)
-	if err != nil {
-		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
 	}
 	callerIP, err := getCallerIP(ctx)
 	if err != nil {
 		return nil, status.Errorf(codes.Aborted, err.Error())
 	}
 	localService := net.JoinHostPort(callerIP, strconv.Itoa(int(localServicePort)))
-	remoteDeviceClient, err := s.tPool.Get(net.JoinHostPort(addr, "22"))
+	remoteDeviceClient, err := s.connectToRemoveDevice(dutName, requireRemoteProxy)
 	if err != nil {
 		return nil, status.Errorf(codes.Aborted, err.Error())
 	}
@@ -93,11 +93,45 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 		return nil, status.Errorf(codes.Aborted, "Error setting up SSH tunnel: %s", err)
 	}
 	listenAddr := t.RemoteAddr().(*net.TCPAddr)
+	exposedAddr := listenAddr.IP.String()
+	if requireRemoteProxy {
+		exposedAddr, _, err = net.SplitHostPort(remoteDeviceClient.RemoteAddr().String())
+		if err != nil {
+			return nil, status.Errorf(codes.Aborted, "Error splitting remote addr: %s", err)
+		}
+	}
 	response := &tls.ExposePortToDutResponse{
-		ExposedAddress: listenAddr.IP.String(),
+		ExposedAddress: exposedAddr,
 		ExposedPort:    int32(listenAddr.Port),
 	}
 	return response, nil
+}
+
+func (s *tlwServer) connectToRemoveDevice(dutName string, proxyMode bool) (*ssh.Client, error) {
+	dutIP, err := lookupHost(dutName)
+	if err != nil {
+		return nil, err
+	}
+	if !proxyMode {
+		addr := net.JoinHostPort(dutIP, "22")
+		remoteDeviceClient, err := s.dPool.Get(addr)
+		if err != nil {
+			return nil, err
+		}
+		return remoteDeviceClient, nil
+	}
+	env := sshproxyenv.NewSSHProxyServerEnv()
+	fe := backend.NewFrontend(env)
+	backendIP, err := fe.AssignBackend(dutIP)
+	if err != nil {
+		return nil, err
+	}
+	addr := net.JoinHostPort(backendIP, "2222")
+	remoteDeviceClient, err := s.pPool.Get(addr)
+	if err != nil {
+		return nil, err
+	}
+	return remoteDeviceClient, nil
 }
 
 func (s *tlwServer) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*longrunning.Operation, error) {
@@ -128,16 +162,12 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, addr, opName 
 	log.Printf("CacheForDut: Started Operation = %v", opName)
 
 	path := fmt.Sprintf("%s%s", parsedURL.Host, parsedURL.Path)
-	// TODO (guocb): return a url.URL instead of string.
 	cs, err := s.cFrontend.AssignBackend(addr, path)
 	if err != nil {
 		log.Printf("CacheForDut: %s", err)
-		s.lroMgr.SetError(opName, status.New(codes.FailedPrecondition, err.Error()))
-		return
 	}
 
-	u := fmt.Sprintf("%s/download/%s", strings.TrimSuffix(cs, "/"), path)
-	log.Printf("CacheForDut: result URL: %s", u)
+	u := fmt.Sprintf("%s/%s", cs, path)
 	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{Url: u}); err != nil {
 		log.Printf("CacheForDut: failed while updating result: %s", err)
 	}
@@ -176,5 +206,14 @@ func getSSHClientConfig() *ssh.ClientConfig {
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
 		Timeout:         5 * time.Second,
 		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSigner)},
+	}
+}
+
+func getSSHClientConfigForProxy() *ssh.ClientConfig {
+	return &ssh.ClientConfig{
+		User:            "chromeos-test",
+		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
+		Timeout:         5 * time.Second,
+		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSignerForProxy)},
 	}
 }
