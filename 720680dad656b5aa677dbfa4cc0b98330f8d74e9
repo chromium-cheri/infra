@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45dce2e7_fb4a4b78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T03:16:25Z",
+      "side": 1,
+      "message": "meaning: following standards, consistent with other apps, etc.\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/examples/appengine/helloworld_v2/\nmight help",
+      "parentUuid": "b2a2e989_6fe20519",
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ecd16c_86423a8a",
