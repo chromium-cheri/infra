@@ -16,6 +16,304 @@
       "message": "This is more of a CL to test the waters.  Is this good enough to commit?  Should I adopt the Luci framework in appengine before committing this?",
       "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a2e989_6fe20519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "didn\u0027t review completely.\n\nnot sure how to review it actually - is this expected to be production-grade code quality?",
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ecd16c_86423a8a",
+        "filename": "go/src/infra/statsui/backend/client/datasources.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "nit: consider ret[i] \u003d d\nI think I see this style more often",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0548bbe6_cf7de917",
+        "filename": "go/src/infra/statsui/backend/client/datasources.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "does *float32 work?\nseems like you need float32 below",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2159ae8c_d98761dd",
+        "filename": "go/src/infra/statsui/backend/client/datasources.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "data[row.Date.String()], _ \u003d val.Value.Float32()\n\nsame below",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a57a08f_9ee6c58f",
+        "filename": "go/src/infra/statsui/backend/client/datasources.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "can both Value and Aggregate be set?\n\nthis code can support both, and the would be actually simpler",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134c16c2_53fb851e",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "normally we use https://pkg.go.dev/go.chromium.org/luci/server",
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "394d3a9f_345dac22",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "what are these params?",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5f0dc2_b7db809f",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "why not just \n\n  func vDates func(..\n\n\nit would act as a literal and would pass as validator",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c9eb93_85fac866",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "i wonder if go/prpc was considered\n\nit would save you some boilerplate in this and other files",
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14ce18b_d7095f92",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "golint would complain\n\n    return\n  }\n  if ...",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 10
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f03e961_c1a29933",
+        "filename": "go/src/infra/statsui/backend/handler/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "writing header after writing the response body is noop",
+      "range": {
+        "startLine": 109,
+        "startChar": 6,
+        "endLine": 109,
+        "endChar": 17
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94baf486_f2807920",
+        "filename": "go/src/infra/statsui/backend/handler/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "golint: remove\n\nalso consider switch-case\n\n  switch {\n    case errors.Is(..)\n       ..\n    case errors.Is(...)\n       ...\n    case err !\u003d nil:\n       ...\n    default:\n       ...\n  }",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7253e7db_e9eddf27",
+        "filename": "go/src/infra/statsui/backend/logger/log.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "was https://pkg.go.dev/go.chromium.org/luci/common/logging considered?",
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb4a728_7df54514",
+        "filename": "go/src/infra/statsui/backend/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T02:59:04Z",
+      "side": 1,
+      "message": "golint: all public symbols must have a comment",
+      "range": {
+        "startLine": 3,
+        "startChar": 5,
+        "endLine": 3,
+        "endChar": 11
+      },
+      "revId": "720680dad656b5aa677dbfa4cc0b98330f8d74e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
