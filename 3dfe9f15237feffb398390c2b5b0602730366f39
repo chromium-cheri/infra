@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ecf91cc_25fda204",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-12T19:53:55Z",
+      "side": 1,
+      "message": "t.Close() cannot be called here because the tunnels are being managed by tunnelManager and calling t.Close() here will cause issues there.\n\nBut not calling t.Close() here will result in a bunch of tunnel objects that are not functional anymore but still \"open\". Probably need some kind of a clean up goroutine in tunnelManager to close such tunnels - but not as part of this CL.\n\nThoughts?",
+      "parentUuid": "a62393cc_8850c25f",
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde10ee6_9321a104",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 4
@@ -120,6 +138,30 @@
       "writtenOn": "2021-03-11T21:15:51Z",
       "side": 1,
       "message": "This is not the same context",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 12
+      },
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dbac31_1ee5f36f",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-12T19:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde10ee6_9321a104",
       "range": {
         "startLine": 121,
         "startChar": 4,

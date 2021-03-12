@@ -324,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b9302_feb5d5c9",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-12T19:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a8dab0_d6e09cf1",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 41
+      },
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc11cf9e_6e688f1f",
