@@ -16,6 +16,24 @@
       "message": "[UFS]:",
       "revId": "2f16bc5f9e0786c0c30b55b6813dbfa5f8679abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc00beb_908c6c6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-12T01:48:25Z",
+      "side": 1,
+      "message": "Was it always this way or I changed it at somepoint ???",
+      "parentUuid": "75eb7bc9_70f2aa83",
+      "revId": "2f16bc5f9e0786c0c30b55b6813dbfa5f8679abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
