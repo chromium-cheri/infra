@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9f800b_6e1d079d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2021-03-12T20:08:15Z",
+      "side": 1,
+      "message": "Minor nits to consider.  LGTM.",
+      "revId": "d1d1d6e4398264cd0c8a0c1477e92512ba4839d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec11357_a31f5645",
+        "filename": "go/src/infra/cros/cmd/version_bumper/version_bumper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2021-03-12T20:08:15Z",
+      "side": 1,
+      "message": "adjust lines 60 and 61 to have the line length be closer to 80.",
+      "revId": "d1d1d6e4398264cd0c8a0c1477e92512ba4839d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada31c04_4749e753",
+        "filename": "go/src/infra/cros/internal/chromeosversion/chromeosversion_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1308774
+      },
+      "writtenOn": "2021-03-12T20:08:15Z",
+      "side": 1,
+      "message": "maybe add: `\"stabilize-13597.99.B\": Patch,`",
+      "revId": "d1d1d6e4398264cd0c8a0c1477e92512ba4839d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
