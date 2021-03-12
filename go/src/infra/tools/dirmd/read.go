@@ -68,6 +68,7 @@ func ReadMapping(root string, form dirmdpb.MappingForm) (*Mapping, error) {
 func ReadComputed(root string, targets ...string) (*Mapping, error) {
 	r := &mappingReader{Root: root}
 	for _, target := range targets {
+		// TODO(crbug.com/1179786): add support for InheritFrom.
 		if err := r.readUpMissing(target); err != nil {
 			return nil, errors.Annotate(err, "failed to read metadata for %q", target).Err()
 		}
