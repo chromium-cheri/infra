@@ -125,6 +125,9 @@
       "/path/to/tmp/json"
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go",
+    "env": {
+      "CGO_ENABLED": "0"
+    },
     "infra_step": true,
     "name": "init infra go env",
     "~followup_annotations": [
@@ -157,6 +160,7 @@
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go",
     "env": {
+      "CGO_ENABLED": "0",
       "GOPATH": "[CACHE]\\infra_gclient_with_go\\infra\\go",
       "GOROOT": "[CACHE]\\infra_gclient_with_go\\golang\\go"
     },
@@ -180,6 +184,7 @@
     ],
     "cwd": "[CACHE]\\infra_gclient_with_go",
     "env": {
+      "CGO_ENABLED": "0",
       "GOPATH": "[CACHE]\\infra_gclient_with_go\\infra\\go",
       "GOROOT": "[CACHE]\\infra_gclient_with_go\\golang\\go"
     },

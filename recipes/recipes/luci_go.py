@@ -46,6 +46,9 @@ def RunSteps(api, GOARCH, go_version_variant, run_integration_tests):
   env = {}
   if GOARCH is not None:
     env['GOARCH'] = GOARCH
+  if api.platform.is_win:
+    env['CGO_ENABLED'] = '0'
+
   if run_integration_tests:
     env['INTEGRATION_TESTS'] = '1'
     # Flag to running spanner tests using the Cloud Spanner Emulator.
