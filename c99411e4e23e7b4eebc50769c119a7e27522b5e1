@@ -16,6 +16,24 @@
       "message": "The bug only requests Linux, so up to you if you want to include Windows (if you\u0027re going for \"all platforms\" though, might make sense to add Mac?)\n",
       "revId": "c99411e4e23e7b4eebc50769c119a7e27522b5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19542034_7921e2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-03-12T04:28:17Z",
+      "side": 1,
+      "message": "I chucked Windows in because it was straightforward, but avoided Mac because that would require figuring out the right arch_map for Python 3.",
+      "parentUuid": "b52b81cf_314bbc62",
+      "revId": "c99411e4e23e7b4eebc50769c119a7e27522b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
