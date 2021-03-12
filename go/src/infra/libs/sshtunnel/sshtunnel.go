@@ -71,7 +71,7 @@ func (t *Tunnel) handleConn(localAddr string) {
 		remoteConn, err := t.listener.Accept()
 		if err != nil {
 			t.logf("%s", err)
-			continue
+			return
 		}
 		ctx, cancel := context.WithCancel(t.ctx)
 		t.wg.Add(1)
@@ -83,6 +83,10 @@ func (t *Tunnel) handleConn(localAddr string) {
 				t.logf("%s", err)
 				return
 			}
+			// The basic network API does not support context cancellation,
+			// but only timeout and interrupting by closing the connection. So,
+			// rely on the cancellation context to unblock any conn Read/Write
+			// calls.
 			t.registerConnToClose(ctx, localConn)
 			t.registerConnToClose(ctx, remoteConn)
 			t.mirrorConn(remoteConn, localConn)
