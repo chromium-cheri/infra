@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6079f997_747f6eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T22:54:26Z",
+      "side": 1,
+      "message": "Certainly all users need to configure their own client, but there\u0027s nothing wrong with making that easier for users.  It sounds like there\u0027s demand for such a convenience lib, so it\u0027s in UFS\u0027s best interests to make the configuration easier for its users.",
+      "parentUuid": "b9758db7_8df7f742",
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50fa71a1_dfb1ea97",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 6
