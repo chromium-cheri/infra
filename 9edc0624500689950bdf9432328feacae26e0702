@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b025e9d_f2f96dd6",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tunnel_manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-12T02:04:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28aa9eea_fdd041b2",
+      "revId": "9edc0624500689950bdf9432328feacae26e0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20cdf4f4_32ad782a",

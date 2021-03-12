@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "029c0255_9022f261",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-12T02:04:22Z",
+      "side": 1,
+      "message": "Do you clarify the what the \u0027transient network issues\u0027 are? and what\u0027s the chance it will happen in fleet environment? Do we have a way to create this kind of issues and test this code?",
+      "parentUuid": "2a9d44b5_0871d742",
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde10ee6_9321a104",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 4
