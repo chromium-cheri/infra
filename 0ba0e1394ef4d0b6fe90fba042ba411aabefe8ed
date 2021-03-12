@@ -33,6 +33,24 @@
       "message": "I\u0027d love to take on OWNERship, but unfortunately I am not a committer to the infra repo.",
       "revId": "0ba0e1394ef4d0b6fe90fba042ba411aabefe8ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7f739c_697f3f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-03-12T01:47:09Z",
+      "side": 1,
+      "message": "Anyone else in your team is a committer of the infra repo and hence can own predator? If not I can keep the OWNERS unchanged for now.",
+      "parentUuid": "c5e4d588_20f6b524",
+      "revId": "0ba0e1394ef4d0b6fe90fba042ba411aabefe8ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
