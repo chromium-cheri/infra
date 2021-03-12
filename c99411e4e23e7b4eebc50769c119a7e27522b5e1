@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52b81cf_314bbc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-12T04:11:32Z",
+      "side": 1,
+      "message": "The bug only requests Linux, so up to you if you want to include Windows (if you\u0027re going for \"all platforms\" though, might make sense to add Mac?)\n",
+      "revId": "c99411e4e23e7b4eebc50769c119a7e27522b5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
