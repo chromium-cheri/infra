@@ -22,6 +22,30 @@
       },
       "revId": "eaf335da7645b107932a303469c73272f1e34e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0685a53a_de6f6798",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-12T18:53:44Z",
+      "side": 1,
+      "message": "Yes, It is initially missing model as that input is not enforced on asset registration. We copy that data from HaRT. Note that we store model and asset_tags at two places in this proto, one in info another as a part of asset. There is no other duplicated data fields in asset",
+      "parentUuid": "1ef47142_38476c31",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "eaf335da7645b107932a303469c73272f1e34e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
