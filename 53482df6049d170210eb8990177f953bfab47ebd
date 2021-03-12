@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09fa3a69_c2372b5b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T22:01:09Z",
+      "side": 1,
+      "message": "Service accounts are tied to the user/identity not the service.  Anyway, humans shouldn\u0027t be running fleet-tlw.  For now, the prototype-tlw is for developer prototyping.  Eventually we will have a proper local TLW/TLE.",
+      "parentUuid": "75c82026_0d4ba755",
+      "revId": "53482df6049d170210eb8990177f953bfab47ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ddcdd3d_b3542d13",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 3
