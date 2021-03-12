@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c622d537_db5872df",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T00:42:08Z",
+      "side": 1,
+      "message": "It turns out this could be much simpler too, we can set up a server in a top-level Convey(...) which will mean every sub-convey will have an isolated service and connection.\n\nhttps://github.com/smartystreets/goconvey/wiki/Composition",
+      "parentUuid": "b5edc66a_fbba6d77",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "ffb2dc05e2b5f53c964c95eb0abaaf4af6cd559b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cda94d8a_a689d097",
