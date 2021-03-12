@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2245c81d_4e3c02bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-12T00:42:10Z",
+      "side": 1,
+      "message": "LGTM modulo one nit",
+      "revId": "d6b39a6acf726d536fa7705087daef94ac657386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c9e8fb_0cf79902",
+        "filename": "go/src/infra/cros/cmd/branch_util/test/test_harness_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-12T00:42:10Z",
+      "side": 1,
+      "message": "😭",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "d6b39a6acf726d536fa7705087daef94ac657386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
