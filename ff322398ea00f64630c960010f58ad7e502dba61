@@ -72,6 +72,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "da11337f_51702346",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T03:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b63f561_7940d421",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1259dfb3_664dd31a",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T03:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b63f561_7940d421",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3efebef_3e3ab41d",
         "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
         "patchSetId": 3
@@ -83,6 +119,24 @@
       "writtenOn": "2021-03-11T18:13:05Z",
       "side": 1,
       "message": "Optional: Why not just validate the actual output directly instead of making sure that it ends with something specific? That would make it clear what formats the application code supports without having to require people to grok that code.\n\nI agree that hard-coding the expected URL in the test is making it closer to a change-detector test (which are usually not very ideal), but I think that checking that the output ends with \"/1\" is within the same order of magnitude of \"change-detector-ness\" so it\u0027s not much worse than what already exists.\n\n(Note that if you can just directly compare the data, then this can turn into a very straightforward table-driven test, since this is just a simple input/output verification: https://play.golang.org/p/GBF2Q89gpkO)",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4675cf3_6f0f9bcf",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T03:58:31Z",
+      "side": 1,
+      "message": "Right, changed this to ShouldBeError instead of just saying it is not nil. Also looked into the message to look for the missing field.",
+      "parentUuid": "e3efebef_3e3ab41d",
       "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +177,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "53712155_cc4baf38",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T03:58:31Z",
+      "side": 1,
+      "message": "It turns out, goconvey does this differently -- the initialization at the outer Convey happens for each nested convey. So there\u0027s no \"mutation\" of shared state (e.g. there is nothing shared).",
+      "parentUuid": "401fabcd_2ab6f6d2",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bea9e6b9_b64f449c",
         "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
         "patchSetId": 3
@@ -134,6 +206,24 @@
       "writtenOn": "2021-03-11T18:13:05Z",
       "side": 1,
       "message": "I think it would be useful in debugging the test to print out the URL value that was returned by gerritChangeToURL. Just saying that there was a nil error but not giving other output leaves a bit to be desired from the perspective of \"how to I debug this error?\" Ditto for all these \"error\" test cases.\n\nFeel free to leave it out if you disagree.",
+      "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e581f29a_8a96a4a4",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-12T03:58:31Z",
+      "side": 1,
+      "message": "Asserted more that we\u0027re finding the required fields missing (or appear in the error).",
+      "parentUuid": "bea9e6b9_b64f449c",
       "revId": "ff322398ea00f64630c960010f58ad7e502dba61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
