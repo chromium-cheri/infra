@@ -70,6 +70,24 @@
       "parentUuid": "5017bba6_ee935163",
       "revId": "270dcd0518c37350c26362207339ec5064c24b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9898c5a_7674725f",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T01:13:43Z",
+      "side": 1,
+      "message": "Ignore the UDP comment",
+      "parentUuid": "0243df29_0af13d94",
+      "revId": "270dcd0518c37350c26362207339ec5064c24b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
