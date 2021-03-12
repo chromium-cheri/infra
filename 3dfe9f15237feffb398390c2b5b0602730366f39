@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "981a7996_07197a9f",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T21:33:07Z",
+      "side": 1,
+      "message": "IIUC the manager will have a reference to them, but otherwise they have no effect.  Having a garbage collection goroutine wouldn\u0027t hurt, but missing it is not a big problem either.  It just means that the manager will hold onto some dead tunnels until the end of a test when everything gets cleaned up.",
+      "parentUuid": "2ecf91cc_25fda204",
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde10ee6_9321a104",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 4
