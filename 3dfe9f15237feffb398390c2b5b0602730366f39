@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e36c5a25_4c707668",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T02:15:38Z",
+      "side": 1,
+      "message": "I don\u0027t think transient network issues result in EOF.  The point of TCP as a protocol is hiding those kinds of issues.  If the connection drops completely it could EOF, but we\u0027d want to die anyway.",
+      "parentUuid": "029c0255_9022f261",
+      "revId": "3dfe9f15237feffb398390c2b5b0602730366f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde10ee6_9321a104",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 4
