@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9758db7_8df7f742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-12T22:24:28Z",
+      "side": 1,
+      "message": "When I talked to Eshwar, it seems like the standard pattern is that all services that need to connect to UFS implement their own connecting clients. Inventory has one and that lives inside Inventory. We should probably propose or check with them first.",
+      "parentUuid": "75605646_ae15ac9d",
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50fa71a1_dfb1ea97",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
         "patchSetId": 6
