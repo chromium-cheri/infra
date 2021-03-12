@@ -22,6 +22,30 @@
       },
       "revId": "9890ac3c8c5bce7e30adeecd79d96c7f8b89a176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c4463b_2a1b197d",
+        "filename": "go/src/infra/tools/dirmd/validate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-12T20:30:00Z",
+      "side": 1,
+      "message": "proto has the answer\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/tools/dirmd/proto/dir_metadata.proto;l\u003d28?q\u003dmetadata.proto",
+      "parentUuid": "576dad67_46004bf9",
+      "range": {
+        "startLine": 60,
+        "startChar": 52,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "9890ac3c8c5bce7e30adeecd79d96c7f8b89a176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
