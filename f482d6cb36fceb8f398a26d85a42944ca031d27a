@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0252587d_b669b0e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T21:52:39Z",
+      "side": 1,
+      "message": "Main comment is CloseWrite the other side which I think it\u0027s better to fix now.",
+      "revId": "f482d6cb36fceb8f398a26d85a42944ca031d27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43284d94_349f2082",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T21:52:39Z",
+      "side": 1,
+      "message": "If you\u0027re going to log both paths, may as well merge them and save the if branches:\n\n t.logf(\"Return values from copying remote -\u003e local: %v, %v\", n, err)",
+      "revId": "f482d6cb36fceb8f398a26d85a42944ca031d27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e84f26_a9b9fd50",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T21:52:39Z",
+      "side": 1,
+      "message": "You should also CloseWrite the lConn here.  I expect there may be more clients that rely on the TCP stream EOF.",
+      "revId": "f482d6cb36fceb8f398a26d85a42944ca031d27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9144b7_9fa2f600",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-12T21:52:39Z",
+      "side": 1,
+      "message": "I think this explanation is unnecessary, you can just say that some clients rely on the TCP stream EOF to finish processing.  I suspect there will be other clients that would be affected by this.  Can link the bug for example context.",
+      "revId": "f482d6cb36fceb8f398a26d85a42944ca031d27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
