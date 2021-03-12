@@ -585,5 +585,8 @@ import:
   version: ~2.5.1
   repo: https://chromium.googlesource.com/external/github.com/square/go-jose.git
 - package: github.com/bmatcuk/doublestar
-  repo: https://chromium.googlesource.com/external/github.com/bmatcuk/doublestar.git
   version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/bmatcuk/doublestar.git
+- package: github.com/otiai10/copy
+  repo: https://chromium.googlesource.com/external/github.com/otiai10/copy.git
+  version: upstream/main
