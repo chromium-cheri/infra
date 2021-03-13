@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c196b614_18fb5af7",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-13T00:46:38Z",
+      "side": 1,
+      "message": "are we sure we need to dump dut_state also for update or we just want to dump it every day or every hour? dut_state will be changed pretty frequently, which probably means the bigquery table will be much bigger even for each table...",
+      "range": {
+        "startLine": 427,
+        "startChar": 5,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "0ab12e05174482e774c4773493a91f6a08fe202e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
