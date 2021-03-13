@@ -156,6 +156,29 @@
       "message": "My standards are higher for shared libraries since the effect radius is larger for poor design decisions.  I\u0027m -0.5 on this helper since it\u0027s a very thin wrapper around the original UFS API, it\u0027s not even worth the extra overhead of a reader jumping to the definition to understand the details.",
       "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd96941d_2238340a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-13T00:07:24Z",
+      "side": 1,
+      "message": "The way I am using this client is:\n\n\u003e ctx :\u003d context.Background() \n\u003e ufsClient, err :\u003d ufs.NewClient(ctx, \u003cufs hostname\u003e, \u003cpath to json file\u003e)\n\u003e if err !\u003d nil { .... }\n\u003e services, err :\u003d ufs.GetCachingServices(ctx, ufsClient)\n\u003e if err !\u003d nil { .... }\n\nAt the end, services variable should contain the list of caching services but that list is empty. I suspect this is because the ctx that I am sending to GetCachingServices() isn\u0027t the right one - I moved this function inside NewClient and then the info from UFS is being retrieved correctly. IIUC, it needs the ctx defined on Line 24 in this file.\n\nIs there a specific way to use this api?",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
