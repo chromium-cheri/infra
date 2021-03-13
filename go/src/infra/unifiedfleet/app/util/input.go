@@ -10,12 +10,13 @@ import (
 	"regexp"
 	"strings"
 
+	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+
 	"github.com/golang/protobuf/proto"
 	descriptorpb "github.com/golang/protobuf/protoc-gen-go/descriptor"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/info"
 	"google.golang.org/genproto/googleapis/api/annotations"
-	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 )
@@ -33,6 +34,8 @@ const (
 	ChromePlatformCollection string = "chromeplatforms"
 	// MachineLSECollection refers to the prefix of the corresponding resource.
 	MachineLSECollection string = "machineLSEs"
+	// MachineLSEDeploymentCollection refers to the prefix of the corresponding resource.
+	MachineLSEDeploymentCollection string = "machineLSEDeployments"
 	// HostCollection refers to the prefix of the corresponding resource.
 	HostCollection string = "hosts"
 	// RackLSECollection refers to the prefix of the corresponding resource.
