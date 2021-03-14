@@ -179,6 +179,30 @@
       },
       "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227a95f3_421a8706",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-14T07:05:00Z",
+      "side": 1,
+      "message": "You are right that we cannot use a vanilla context here.\n\nI have no other idea other than call metadata.NewOutgoingContext on callers\u0027 side.",
+      "parentUuid": "fd96941d_2238340a",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
