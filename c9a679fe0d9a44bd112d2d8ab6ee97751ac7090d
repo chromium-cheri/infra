@@ -67,6 +67,48 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9997b0db_a9ac06cd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T02:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35a72e3_6f1cc015",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9530965_7936c681",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T02:36:02Z",
+      "side": 1,
+      "message": "Yep, I was being lazy about this -- I grouped them together and documented them too.",
+      "parentUuid": "fdcc48f2_526e91ae",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08ddbbba_79649580",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
         "patchSetId": 2
@@ -99,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e21468_0e7ee7d3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T02:36:02Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "15f78fb1_c128587b",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78e9a26_c62b4b98",
@@ -112,6 +172,24 @@
       "writtenOn": "2021-03-09T17:21:58Z",
       "side": 1,
       "message": "I\u0027m curious about the situation where someone would need to modify the gitilesHost or gerritHost (project has an example in the docs a-la testing v8, so that makes sense); are you just preparing for the possibility of people using this outside of the context of Chrome?",
+      "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8b97a9_c114c475",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T02:36:02Z",
+      "side": 1,
+      "message": "Yes, we have users already (WebRTC) who use bisection but don\u0027t use the Chromium gitiles/gerrit hosts.",
+      "parentUuid": "d78e9a26_c62b4b98",
       "revId": "c9a679fe0d9a44bd112d2d8ab6ee97751ac7090d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
