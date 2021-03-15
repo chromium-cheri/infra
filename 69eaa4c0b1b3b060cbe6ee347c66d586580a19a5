@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e795c0_82d11fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T21:03:45Z",
+      "side": 1,
+      "message": "OK sorry for the major delay, tests have been added and a \"user\" field is now passed along for delegation (though it will be a no-op until https://crbug.com/1188288 is fixed).",
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
