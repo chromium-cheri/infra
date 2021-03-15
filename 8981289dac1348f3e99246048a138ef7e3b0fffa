@@ -203,6 +203,30 @@
       },
       "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbebb77_ec107d4b",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-15T18:26:51Z",
+      "side": 1,
+      "message": "Is there required metadata for UFS clients to attach?",
+      "parentUuid": "227a95f3_421a8706",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
