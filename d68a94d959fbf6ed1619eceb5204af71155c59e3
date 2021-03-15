@@ -16,6 +16,24 @@
       "message": "This is not sufficient. It will disable cgo on luci-go Try builders, but luci-go CI builders and infra.git CI and Try builders will still fail if they try to compile badger code (and they will, when building `cas` CIPD package).",
       "revId": "d68a94d959fbf6ed1619eceb5204af71155c59e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61af9f8_13c3cc15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-15T04:20:58Z",
+      "side": 1,
+      "message": "Changed to modify bootstrap.py",
+      "parentUuid": "6779a21a_d1d33c4f",
+      "revId": "d68a94d959fbf6ed1619eceb5204af71155c59e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
