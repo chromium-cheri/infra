@@ -80,6 +80,30 @@
       },
       "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a1c0ff_eb8330ca",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-15T23:40:04Z",
+      "side": 1,
+      "message": "At the moment, this won\u0027t break anything as far as I know.\n\nIf we add source hash verification for \u0027url\u0027 method downloads, then this would trigger a failure if the downloaded file contents change without the version number in the spec changing. This is to alert us to any upstream source compromises/tampering. Akash, is this something you\u0027re planning to add?",
+      "parentUuid": "5417d571_c3c53d96",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
