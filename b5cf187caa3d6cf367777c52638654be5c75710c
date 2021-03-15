@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9faf73f7_2e22a131",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-15T21:01:56Z",
+      "side": 1,
+      "message": "You can add a field here that holds clobber_stateful in the request and use the boolean in installStateful\nThis would remove the duplicate codes in clobberStateful + provisionStateful.\n+ keep the call flow the same in provision.go, right now I think there is a double connect to the DUT as well.\n\nWDYT?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
