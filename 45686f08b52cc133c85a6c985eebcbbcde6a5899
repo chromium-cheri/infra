@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5ed6ea_cfe74964",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c22af79_c1b9dc04",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "490a483d_5c14cafd",
@@ -113,6 +131,24 @@
       "side": 1,
       "message": "I find this confusing too. It seems like whatever file/struct/type that declares a flag should should own it.  If one scope of encapsulation has to peek/poke around into another\u0027s flags, the flags may as well be package scoped instead of struct fields no?\n\nI\u0027m new to this code, so disregard if I\u0027m way off.",
       "parentUuid": "490a483d_5c14cafd",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951c83d5_cc400969",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Package-scoped flags work against the subcommands framework we\u0027re using -- I would have preferred that too because it\u0027s simpler.\n\nI actually like the idea of the mixins, because you can encapsulate the data with the methods that work with them. Now the question is whether the composition is the right direction (e.g. building up types with mixins versus building things through wrappers).\n\nI think it\u0027s too early to see whether mixins is a bad idea or a good idea, and we can refactor this a little more if we see patterns emerge going forward. I\u0027m inclined to perpetuate the mixin pattern first because it makes sense when we start adding more similar jobs (bisections, experiments, etc.) or whether we refactor that into more functional-style wrappers/builders.",
+      "parentUuid": "3f539ff5_bb2b74f0",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +210,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5df5029_98f0f906",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Renamed to `waitForJob(...)` because `wait(...)` conflicts with the flag.",
+      "parentUuid": "bccdf57e_27d8b2f7",
+      "range": {
+        "startLine": 137,
+        "startChar": 28,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac756f7_7220f226",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c903239_c2370e02",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452fff90_9e8a640e",
@@ -211,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "997e455b_e4cd5c00",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "We can have an existing `*pinpoint.Job` which has an updated time (imagine after you\u0027ve scheduled a job, or have gotten the job details) which we can check against. This means we save ourselves an RPC call in this helper, because we\u0027ll force the caller to already have a valid job.",
+      "parentUuid": "5ca01026_c89ce45f",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0126ec90_fb45f738",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 2
@@ -228,6 +324,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cd8e9af_cb03cfd2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "I\u0027m just being defensive here -- because a pointer can be nil, I just check it anyway. Is there a way in Go to enforce that a pointer is not nil?",
+      "parentUuid": "0126ec90_fb45f738",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18268fe5_22e241cd",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 2
@@ -239,6 +353,24 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "You should not need to check whether lastJob is nil - using the GetLastUpdateTime helper should work correctly in that case and return a zero-value proto instead.\n\n(The old code in the wait-job command didn\u0027t check for nil here, and afaict if that were required then that logic would have crashed.)",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f465ced_8c8fe9f7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "That\u0027s... magical to me. I\u0027m still not used to member functions being callable with nil instances. 😕\n\nHowever, we\u0027re checking lastJob !\u003d nil so that the body of the if statement doesn\u0027t print a `\u003cnil\u003e` on the first iteration of the loop.",
+      "parentUuid": "18268fe5_22e241cd",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +394,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "745ecfe7_3438ad2a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "It\u0027s the same job, with a different status. We could just merge the protos instead, but functionally they\u0027re the same.",
+      "parentUuid": "bd95b378_259ce3c7",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56924f76_c50bd415",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 2
@@ -273,6 +423,24 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "I think we should return lastJob if it isn\u0027t nil, since it\u0027s likely more up-to-date than the \u0027j\u0027 that was passed in.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8eaf396_d6d724a4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Good call, done.",
+      "parentUuid": "56924f76_c50bd415",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -296,6 +464,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "210ecca7_67a1cddc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f02683_011dff37",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d3beb532_87d4caf1",
         "filename": "go/src/infra/chromeperf/pinpoint/common.go",
         "patchSetId": 2
@@ -307,6 +493,24 @@
       "writtenOn": "2021-03-09T18:33:30Z",
       "side": 1,
       "message": "Just a thought: I guess I was thinking that we should be careful about which strings are legacy IDs and which are not, rather than calling this helper all over the place because no one can remember whether they have a legacy or new ID. That sounds a style that could get out of hand quickly.\n\nIf you think mistakes are likely if we don\u0027t use swiss-army-converters everywhere, we could use simple type abstractions (e.g. `type LegacyJobID string`) to ensure that our APIs accept/return legacy or new job IDs when they are expected.\n\nI\u0027m fine with moving forward with this for now, though.",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2c8823_7620efb2",
+        "filename": "go/src/infra/chromeperf/pinpoint/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:29:44Z",
+      "side": 1,
+      "message": "We could do with a strong alias, indeed, but that might be overkill.\n\nBecause we can take a JobID from the user (e.g. from the input), ideally we can validate and turn it into a discriminated type. It makes it into an RPC call that accepts the legacy ID and a non-legacy ID format. In our case the API is rigid, but the CLI is a convenience over it -- so if we find an already valid legacy ID from an user\u0027s input, then we should support that. In the cases where we\u0027re transforming/converting, then this converter should keep the format.",
+      "parentUuid": "d3beb532_87d4caf1",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
