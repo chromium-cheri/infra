@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f0fbec_fde435d6",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-15T20:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399831bb_5541e494",
+      "range": {
+        "startLine": 22,
+        "startChar": 36,
+        "endLine": 22,
+        "endChar": 70
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82907642_aa3513e8",
@@ -131,6 +155,30 @@
       "writtenOn": "2021-03-12T22:18:26Z",
       "side": 1,
       "message": "Need to change the user agent so we can identify the other users who want to use this lib.\n\nCan make it a new option using the functional options comment.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8c2484_68947d01",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-15T20:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82907642_aa3513e8",
       "range": {
         "startLine": 38,
         "startChar": 15,
@@ -225,6 +273,48 @@
         "endLine": 44,
         "endChar": 43
       },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaebb55d_91280bf3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-15T20:52:47Z",
+      "side": 1,
+      "message": "Yes, we need to specify the \"namespace\" is \"os\".",
+      "parentUuid": "edbebb77_ec107d4b",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb239b08_b62a56a4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/ufs/client.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-15T20:52:47Z",
+      "side": 1,
+      "message": "Removed this helper from the UFS client.",
+      "parentUuid": "31de9177_91c625e6",
       "revId": "8981289dac1348f3e99246048a138ef7e3b0fffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
