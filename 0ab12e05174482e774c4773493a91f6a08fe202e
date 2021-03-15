@@ -22,6 +22,30 @@
       },
       "revId": "0ab12e05174482e774c4773493a91f6a08fe202e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9951357_791d9c1d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-15T17:06:49Z",
+      "side": 1,
+      "message": "Every day is better. InvV2 it was everyday.\nMake it 24hrs for InvV2 table(UFS-\u003eInvV2) as well.",
+      "parentUuid": "c196b614_18fb5af7",
+      "range": {
+        "startLine": 427,
+        "startChar": 5,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "0ab12e05174482e774c4773493a91f6a08fe202e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
