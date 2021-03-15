@@ -462,6 +462,9 @@ def get_go_environ_diff(layout):
           # them will cause pain.
           'GOPROXY': 'off',
           'GO111MODULE': 'off',
+
+          # Windows doesn't have gcc.
+          'CGO_ENABLED': sys.platform != 'win32',
       },
       env_prefixes={'PATH': path_prefixes},
       env_suffixes={'PATH': path_suffixes},
