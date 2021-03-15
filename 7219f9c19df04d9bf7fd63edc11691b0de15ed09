@@ -16,6 +16,24 @@
       "message": "move to line 22.",
       "revId": "7219f9c19df04d9bf7fd63edc11691b0de15ed09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd212bc_1a5d8633",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-15T20:11:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "184ef922_0e29d174",
+      "revId": "7219f9c19df04d9bf7fd63edc11691b0de15ed09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
