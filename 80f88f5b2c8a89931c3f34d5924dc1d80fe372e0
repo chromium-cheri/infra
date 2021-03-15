@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d936a0_1a45eca5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleetserver_dec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-03-15T17:28:01Z",
+      "side": 1,
+      "message": "This error feels slightly ignored. What happens if this err is not nil and the error from s.Postlude is also not nil?",
+      "revId": "80f88f5b2c8a89931c3f34d5924dc1d80fe372e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
