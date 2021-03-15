@@ -155,6 +155,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f477631_bcebdd70",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "Looks like you went with my suggested edit, so LGTM (and I will resolve the thread, anyone should feel free to reopen).\n\nI agree there\u0027s kinda a spectrum here of whether it makes sense to stuff the functionality into a type that we embed vs a wrapper/helper function to do something similar. For me, I think the defining line is: we should include the mixin in the command struct if we are going to have it register flags, otherwise we should instantiate the mixins on-the-fly as needed. If things get a little ugly, we could always have a helper function (which just takes regular parameters) AND a mixin type (which declares flags, and just calls the helper function).",
+      "parentUuid": "951c83d5_cc400969",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53d87596_ef6e11f7",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
         "patchSetId": 2
@@ -307,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00acf7c6_b5ac2f72",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "Sounds logical to me. In this CL, should we then set lastJob to the input \u0027j\u0027 to make that happen?",
+      "parentUuid": "997e455b_e4cd5c00",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0126ec90_fb45f738",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 2
@@ -336,6 +372,24 @@
       "side": 1,
       "message": "I\u0027m just being defensive here -- because a pointer can be nil, I just check it anyway. Is there a way in Go to enforce that a pointer is not nil?",
       "parentUuid": "0126ec90_fb45f738",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67b921a_0ab489a7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "Nope, at least not in the way that needs to be done here. Let\u0027s leave this here since it seems like you like it.\n\nThe way to avoid having nil value panics is to not pass around nils in a way that is unsafe :) From my perspective, if you\u0027re careful to not pass bad values then you don\u0027t need to be (as) careful with verifying that values you were handed are good. While I agree it\u0027s a great idea to validate external input or check input across a team-level API boundary because that\u0027s pretty out of our control, but when the same set of people are writing both the caller and implementation I\u0027ve never quite understood the need to be so paranoid about bad values. I think it\u0027s just personal style, which is reasonable.\n\nfwiw, my rationale for not checking it: if you\u0027re checking the job for nil, why not check the context, PinpointClient, and Writer for nil as well? Passing nil for any of those would cause a similar crash, and it seems just as likely to pass nil for any of those as it is to pass a nil Job.   (though I think it would be much worse to check all those things rather than just checking Job, so please don\u0027t take this comparison as a suggestion to do that :P )",
+      "parentUuid": "2cd8e9af_cb03cfd2",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -375,6 +429,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba46ce3_5f20848a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "Yeah calling methods on nil struct pointers does seem a little weird until you internalize how method dispatch actually happens: it\u0027s static dispatch for methods on struct values (because we statically know the concrete type, so we can call some method regardless of the value), and dynamic dispatch for methods on interface values (because we don\u0027t know the concrete type); contrast this to Java/python where everything is dynamic dispatch (from a language level, ignoring optimizations) because they just pass around a generic reference which can have most methods overridden with a simple subclass.   Also, if you haven\u0027t seen this yet, you can convert a nil struct pointer into an interface and it will turn into a non-nil interface: https://play.golang.org/p/kiXCT7ui7v7.  It\u0027s a bit old and some info is a little outdated, but if you haven\u0027t seen it this is a great way to frame how that all works in Go: https://research.swtch.com/interfaces\n\nBut you\u0027re right, in this case we need to check for nil for a completely different reason!",
+      "parentUuid": "6f465ced_8c8fe9f7",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd95b378_259ce3c7",
@@ -406,6 +478,24 @@
       "side": 1,
       "message": "It\u0027s the same job, with a different status. We could just merge the protos instead, but functionally they\u0027re the same.",
       "parentUuid": "bd95b378_259ce3c7",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3435857_61401050",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "I think it\u0027s better for this function to return the exact result it got from the server rather than merging stuff throughout the whole poll operation, because that\u0027s much easier to predict and document precisely. Plus it\u0027s basically a race condition to merge the protos given that the intermediate values may change unexpectedly or inconsistently (e.g. some field being set and then unset later), resulting in different output depending on luck.\n\n(the current code does not merge or anything, so obviously lgtm).",
+      "parentUuid": "745ecfe7_3438ad2a",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -511,6 +601,24 @@
       "side": 1,
       "message": "We could do with a strong alias, indeed, but that might be overkill.\n\nBecause we can take a JobID from the user (e.g. from the input), ideally we can validate and turn it into a discriminated type. It makes it into an RPC call that accepts the legacy ID and a non-legacy ID format. In our case the API is rigid, but the CLI is a convenience over it -- so if we find an already valid legacy ID from an user\u0027s input, then we should support that. In the cases where we\u0027re transforming/converting, then this converter should keep the format.",
       "parentUuid": "d3beb532_87d4caf1",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69256bdf_b90c557a",
+        "filename": "go/src/infra/chromeperf/pinpoint/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-15T18:26:36Z",
+      "side": 1,
+      "message": "Thanks for your thoughts!",
+      "parentUuid": "9a2c8823_7620efb2",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
