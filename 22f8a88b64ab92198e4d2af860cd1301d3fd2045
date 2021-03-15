@@ -33,6 +33,29 @@
       "message": "These pkg are for Windows .exe files so i do not think we need an install.sh file since no modifications to the source, files, or package structure are needed.",
       "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc961395_de4ec0c4",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-15T01:58:49Z",
+      "side": 1,
+      "message": "I\u0027m curious whether this link will always download version 10.1.19041.1, or transparently update to newer versions. Is this what you\u0027re referring to in the CL description about stability of the link?\n\nIf the link tracks the newest version, we\u0027ll run into problems since the recipe will not know that it needs to build a new package.",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
