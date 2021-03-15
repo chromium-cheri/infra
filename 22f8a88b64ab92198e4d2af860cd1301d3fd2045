@@ -56,6 +56,30 @@
       },
       "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5417d571_c3c53d96",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-03-15T21:44:15Z",
+      "side": 1,
+      "message": "This location is owned by Microsoft and I am not sure how they handle updating it. If it will not break your build then it would be fine with us if it didnt not update it. To my knowledge, Microsoft releases a new major version of this software when it changes and does not perform minor changes frequently. I can look into this more if needed.",
+      "parentUuid": "bc961395_de4ec0c4",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
