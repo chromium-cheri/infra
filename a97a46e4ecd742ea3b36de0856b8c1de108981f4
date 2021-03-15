@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707b4c09_876a1fb9",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-15T17:39:49Z",
+      "side": 1,
+      "message": "Please leave it unset on non-windows instead of setting to 1.\n\nThis matter, for example, when cross-compiling:\n  GOOS\u003ddarwin go build ./...\n\nWith CGO_ENABLED unset, it will not try to use cgo by default. But with CGO_ENABLED set to 1, it will.",
+      "range": {
+        "startLine": 467,
+        "startChar": 10,
+        "endLine": 467,
+        "endChar": 65
+      },
+      "revId": "a97a46e4ecd742ea3b36de0856b8c1de108981f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
