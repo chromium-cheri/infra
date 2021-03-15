@@ -181,3 +181,50 @@ func TestGetJob(t *testing.T) {
 		})
 	})
 }
+
+func TestCancelJob(t *testing.T) {
+	t.Parallel()
+	definedJobExperimentJSON, err := ioutil.ReadFile("testdata/defined-job-experiment.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	const (
+		definedJobID   = "11423cdd520000"
+		definedJobName = "jobs/legacy-" + definedJobID
+	)
+	ts := startFakeLegacyServer(t, map[string]string{
+		"/api/job/" + definedJobID: string(definedJobExperimentJSON),
+		"/api/job/cancel":          "",
+	})
+	defer ts.Close()
+	log.Printf("legacy service = %s", ts.URL)
+
+	ctx := context.Background()
+	Convey("Given a grpc server with a client", t, func() {
+		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
+
+		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
+		So(err, ShouldBeNil)
+		defer conn.Close()
+		client := pinpoint.NewPinpointClient(conn)
+
+		Convey("We fail to cancel the Job without a reason", func() {
+			_, err := client.CancelJob(ctx, &pinpoint.CancelJobRequest{Name: definedJobName})
+			So(err, ShouldNotBeNil)
+		})
+		Convey("We fail to cancel the Job without a name", func() {
+			_, err := client.CancelJob(ctx, &pinpoint.CancelJobRequest{Reason: "because"})
+			So(err, ShouldNotBeNil)
+		})
+		Convey("We can cancel a job with name and reason", func() {
+			j, err := client.CancelJob(ctx, &pinpoint.CancelJobRequest{Name: definedJobName, Reason: "because"})
+			So(err, ShouldBeNil)
+			So(j.Name, ShouldEqual, definedJobName)
+		})
+		Convey("We fail to cancel a missing job", func() {
+			_, err := client.CancelJob(ctx, &pinpoint.CancelJobRequest{Name: "doesnt-exist", Reason: "because"})
+			So(err, ShouldNotBeNil)
+		})
+	})
+}
