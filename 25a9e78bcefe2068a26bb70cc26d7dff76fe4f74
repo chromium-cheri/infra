@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763a32a6_7525e192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "From a first approximation, I think this is fine, but I have a few concerns:\n\n- The join happening in BigQuery can and probably should be done in Dataflow instead so we can test it out better.\n- We\u0027re disregarding alert groups, which we probably should consider in terms of grouping.\n- We should use a time-based decay weighting when computing the signal quality of a measurement.\n\nCurrently, an older bisection has the same weight as a more recent bisection. That\u0027s probably a mistake. Also, multi-culprit results are weighted the same as no culprit found cases.",
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f539850_6ec5519b",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "Consider moving out the sink, and keep this function as a pipeline generator.",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e1fe45_6ff38e92",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "Do you need the bug_id?",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343855c8_d27cc8db",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "Do you need this information?",
+      "range": {
+        "startLine": 47,
+        "startChar": 14,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e93b692_b54b8322",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "It might be worth limiting this to auto-bisections because this query includes manual bisections.",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9346bc2_0d1dc5f0",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-15T03:53:59Z",
+      "side": 1,
+      "message": "This might be too recent, can we make this 84 days (12 weeks)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 62,
+        "endLine": 57,
+        "endChar": 77
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
