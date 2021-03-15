@@ -46,6 +46,30 @@
       },
       "revId": "0ab12e05174482e774c4773493a91f6a08fe202e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd9890_143784f5",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-15T21:03:02Z",
+      "side": 1,
+      "message": "This is currently running every 24 Hours (https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/dumper/dumper.go;l\u003d32). Changed UFS-\u003eIV2 BQ update for dut_state to daily.",
+      "parentUuid": "f9951357_791d9c1d",
+      "range": {
+        "startLine": 427,
+        "startChar": 5,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "0ab12e05174482e774c4773493a91f6a08fe202e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
