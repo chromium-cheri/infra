@@ -63,7 +63,7 @@ func InitServer(srv *server.Server, opts Options) {
 		cron.Run(ctx, 60*time.Minute, DumpToInventoryDeviceSnapshot)
 	})
 	srv.RunInBackground("ufs.dump_to_invV2_dutstates", func(ctx context.Context) {
-		cron.Run(ctx, 60*time.Minute, DumpToInventoryDutStateSnapshot)
+		cron.Run(ctx, 24*60*time.Minute, DumpToInventoryDutStateSnapshot)
 	})
 }
 
