@@ -462,6 +462,9 @@ def get_go_environ_diff(layout):
           # them will cause pain.
           'GOPROXY': 'off',
           'GO111MODULE': 'off',
+
+          # Windows doesn't have gcc.
+          'CGO_ENABLED': '1' if sys.platform != 'win32' else '0',
       },
       env_prefixes={'PATH': path_prefixes},
       env_suffixes={'PATH': path_suffixes},
@@ -516,7 +519,6 @@ def get_go_environ(layout):
     prompt = env.get('PS1')
     if prompt and infra_prompt_tag not in prompt:
       env['PS1'] = infra_prompt_tag + prompt
-
   return env
 
 
