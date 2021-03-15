@@ -22,6 +22,30 @@
       },
       "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4177e1_8367eb00",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2021-03-15T21:23:38Z",
+      "side": 1,
+      "message": "The clobber step needs an extra reboot (we write clobber args into the reset file, reboot, the device resets the stateful partition and reboots into a clean state): then, we need the first connect before installing the stateful partition.\n\nStructure-wise, we could pull the reconnect code into rebootDUT (rebootDUTAndReconnect maybe?) and that should help reduce duplication, the deferred disconnect() semantics become a bit harder to follow though. WDYT?",
+      "parentUuid": "9faf73f7_2e22a131",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
