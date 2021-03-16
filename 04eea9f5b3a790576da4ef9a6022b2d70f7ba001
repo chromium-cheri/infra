@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87569f34_37382f1b",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-03-16T13:26:11Z",
+      "side": 1,
+      "message": "This is helpful...Although I don\u0027t want to realize that.",
+      "parentUuid": "4e2b10ac_032df926",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "04eea9f5b3a790576da4ef9a6022b2d70f7ba001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4acdbc8f_61d16762",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82176326_988de03e",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-03-16T13:26:11Z",
+      "side": 1,
+      "message": "Rename to make_signal_quality_entities because is doesn\u0027t create it in datastore.",
+      "parentUuid": "4acdbc8f_61d16762",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "04eea9f5b3a790576da4ef9a6022b2d70f7ba001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3634525a_e4ecf2bc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-16T00:10:28Z",
       "side": 1,
       "message": "This looks like it\u0027s counting `p.difference_count \u003d 0` as `1`, this might need to be:\n\n`IF(p.difference_count IS NULL, 0, p.difference_count \u003e 0) culprit_found`\n\nor something similar.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "04eea9f5b3a790576da4ef9a6022b2d70f7ba001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8804d918_e0d037cb",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-03-16T13:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3634525a_e4ecf2bc",
       "range": {
         "startLine": 49,
         "startChar": 14,
