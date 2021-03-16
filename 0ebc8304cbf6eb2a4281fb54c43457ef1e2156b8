@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e81251_b4b78dcd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-16T22:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad7eab5_2a56abe4",
+      "revId": "0ebc8304cbf6eb2a4281fb54c43457ef1e2156b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cde52c1_db27a631",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-16T19:17:08Z",
       "side": 1,
       "message": "Example string?",
+      "revId": "0ebc8304cbf6eb2a4281fb54c43457ef1e2156b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30431293_ae54f36e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/client.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-16T22:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cde52c1_db27a631",
       "revId": "0ebc8304cbf6eb2a4281fb54c43457ef1e2156b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
