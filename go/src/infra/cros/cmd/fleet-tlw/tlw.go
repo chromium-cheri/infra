@@ -11,7 +11,6 @@ import (
 	"net"
 	"net/url"
 	"strconv"
-	"strings"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -32,14 +31,16 @@ type tlwServer struct {
 	tls.UnimplementedWiringServer
 	lroMgr    *lro.Manager
 	tMgr      *tunnelManager
-	tPool     *sshpool.Pool
+	dutPool   *sshpool.Pool
+	proxyPool *sshpool.Pool
 	cFrontend *cache.Frontend
 }
 
 func newTLWServer(e cache.Environment) *tlwServer {
 	s := &tlwServer{
 		lroMgr:    lro.New(),
-		tPool:     sshpool.New(getSSHClientConfig()),
+		dutPool:   sshpool.New(getSSHClientConfig()),
+		proxyPool: sshpool.New(getSSHClientConfigForProxy()),
 		tMgr:      newTunnelManager(),
 		cFrontend: cache.NewFrontend(e),
 	}
@@ -54,7 +55,8 @@ func (s *tlwServer) registerWith(g *grpc.Server) {
 // Close closes all open server resources.
 func (s *tlwServer) Close() {
 	s.tMgr.Close()
-	s.tPool.Close()
+	s.dutPool.Close()
+	s.proxyPool.Close()
 	s.lroMgr.Close()
 }
 
@@ -75,16 +77,23 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "DutName cannot be empty")
 	}
-	addr, err := lookupHost(dutName)
-	if err != nil {
-		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
-	}
 	callerIP, err := getCallerIP(ctx)
 	if err != nil {
 		return nil, status.Errorf(codes.Aborted, err.Error())
 	}
 	localService := net.JoinHostPort(callerIP, strconv.Itoa(int(localServicePort)))
-	remoteDeviceClient, err := s.tPool.Get(net.JoinHostPort(addr, "22"))
+	addr, err := lookupHost(dutName)
+	if err != nil {
+		return nil, status.Errorf(codes.Aborted, err.Error())
+	}
+	if req.GetRequireRemoteProxy() {
+		resp, err := s.exposePortToProxy(addr, localService)
+		if err != nil {
+			return nil, status.Errorf(codes.Aborted, "Error setting up SSH tunnel to proxy: %s", err)
+		}
+		return resp, nil
+	}
+	remoteDeviceClient, err := s.dutPool.Get(net.JoinHostPort(addr, "22"))
 	if err != nil {
 		return nil, status.Errorf(codes.Aborted, err.Error())
 	}
@@ -95,7 +104,36 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 	listenAddr := t.RemoteAddr().(*net.TCPAddr)
 	response := &tls.ExposePortToDutResponse{
 		ExposedAddress: listenAddr.IP.String(),
-		ExposedPort:    int32(listenAddr.Port),
+		ExposedPort:    int32(t.RemoteAddr().(*net.TCPAddr).Port),
+	}
+	return response, nil
+}
+
+func (s *tlwServer) exposePortToProxy(dutAddr, localService string) (*tls.ExposePortToDutResponse, error) {
+	env, err := cache.NewSSHProxyServerEnv()
+	if err != nil {
+		return nil, err
+	}
+	fe := cache.NewFrontend(env)
+	proxyServerIP, err := fe.AssignBackend(dutAddr, "")
+	if err != nil {
+		return nil, err
+	}
+	remoteDeviceClient, err := s.proxyPool.Get(net.JoinHostPort(proxyServerIP, "2222"))
+	if err != nil {
+		return nil, err
+	}
+	t, err := s.tMgr.NewTunnel(localService, "127.0.0.1:0", remoteDeviceClient)
+	if err != nil {
+		return nil, err
+	}
+	exposedAddr, _, err := net.SplitHostPort(remoteDeviceClient.RemoteAddr().String())
+	if err != nil {
+		return nil, err
+	}
+	response := &tls.ExposePortToDutResponse{
+		ExposedAddress: exposedAddr,
+		ExposedPort:    int32(t.RemoteAddr().(*net.TCPAddr).Port),
 	}
 	return response, nil
 }
@@ -128,16 +166,12 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, addr, opName 
 	log.Printf("CacheForDut: Started Operation = %v", opName)
 
 	path := fmt.Sprintf("%s%s", parsedURL.Host, parsedURL.Path)
-	// TODO (guocb): return a url.URL instead of string.
 	cs, err := s.cFrontend.AssignBackend(addr, path)
 	if err != nil {
 		log.Printf("CacheForDut: %s", err)
-		s.lroMgr.SetError(opName, status.New(codes.FailedPrecondition, err.Error()))
-		return
 	}
 
-	u := fmt.Sprintf("%s/download/%s", strings.TrimSuffix(cs, "/"), path)
-	log.Printf("CacheForDut: result URL: %s", u)
+	u := fmt.Sprintf("%s/%s", cs, path)
 	if err := s.lroMgr.SetResult(opName, &tls.CacheForDutResponse{Url: u}); err != nil {
 		log.Printf("CacheForDut: failed while updating result: %s", err)
 	}
@@ -176,5 +210,14 @@ func getSSHClientConfig() *ssh.ClientConfig {
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
 		Timeout:         5 * time.Second,
 		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSigner)},
+	}
+}
+
+func getSSHClientConfigForProxy() *ssh.ClientConfig {
+	return &ssh.ClientConfig{
+		User:            "chromeos-test",
+		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
+		Timeout:         5 * time.Second,
+		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSignerForProxy)},
 	}
 }
