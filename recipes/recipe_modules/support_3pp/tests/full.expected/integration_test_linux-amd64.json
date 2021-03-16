@@ -964,7 +964,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/linux-amd64",
       "-version",
-      "version:1.5.0-rc1",
+      "version:2:1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -979,7 +979,7 @@
     "name": "building deps/bottom_dep_git.cipd describe 3pp/deps/bottom_dep_git/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:2:1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1781,7 +1781,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/linux-amd64",
       "-version",
-      "version:1.5.0-rc1",
+      "version:2:1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1816,7 +1816,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:1.5.0-rc1",
+      "version:2:1.5.0-rc1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_4/provenance.attestation",
       "-json-output",
@@ -5148,7 +5148,7 @@
       "describe",
       "3pp/build_tools/git_tool/linux-amd64",
       "-version",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5164,7 +5164,7 @@
     "name": "building build_tools/git_tool.cipd describe 3pp/build_tools/git_tool/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:2:1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6331,7 +6331,7 @@
       "describe",
       "3pp/build_tools/git_tool/linux-amd64",
       "-version",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6367,7 +6367,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_23/provenance.attestation",
       "-json-output",
@@ -6406,7 +6406,7 @@
       "describe",
       "3pp/build_tools/tool/linux-amd64",
       "-version",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6422,7 +6422,7 @@
     "name": "building build_tools/tool.cipd describe 3pp/build_tools/tool/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:2:1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7557,7 +7557,7 @@
       "describe",
       "3pp/build_tools/tool/linux-amd64",
       "-version",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7591,7 +7591,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:1.5.0-rc1.chops.1",
+      "version:2:1.5.0-rc1.chops.1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_26/provenance.attestation",
       "-json-output",

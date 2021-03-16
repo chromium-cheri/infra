@@ -246,6 +246,8 @@ class ResolvedSpec(object):
           self.create_pb.package.alter_version_replace,
           version)
     symver = '%s%s' % (version, '.'+patch_ver if patch_ver else '')
+    epoch = SOURCE_PACKAGE_EPOCHS.get(self.source_method[0])
+    symver = '%s:%s' % (epoch, symver) if epoch else symver
 
     return self._cipd_spec_pool.get(full_cipd_pkg_name, symver)
 
