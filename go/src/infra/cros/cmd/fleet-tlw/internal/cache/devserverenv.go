@@ -17,7 +17,7 @@ import (
 )
 
 // AutotestConfig is the autotest config file name.
-const AutotestConfig = "/usr/local/autotest/shadow_config.ini"
+const AutotestConfig = "/usr/local/google/home/sanikak/chromiumos/src/third_party/autotest/files/shadow_config.ini"
 
 // NewDevserverEnv creates an instance of Environment for devserver based
 // caching.
@@ -81,7 +81,7 @@ func parseDevserverConfig(r io.Reader) ([]Subnet, error) {
 	// Group devservers by its subnet.
 nextDevserver:
 	for _, ds := range strings.Split(devservers, ",") {
-		u, err := url.Parse(ds)
+		u, err := url.Parse(strings.TrimSpace(ds))
 		if err != nil {
 			return nil, err
 		}
