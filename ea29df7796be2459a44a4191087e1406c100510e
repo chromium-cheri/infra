@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ea29df7796be2459a44a4191087e1406c100510e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39740308_9dfdf97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-16T23:09:43Z",
+      "side": 1,
+      "message": "LGTM\n\nTests for the common.go bits later works for me. 😊",
+      "revId": "ea29df7796be2459a44a4191087e1406c100510e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
