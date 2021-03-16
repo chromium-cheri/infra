@@ -16,6 +16,69 @@
       "message": "OK sorry for the major delay, tests have been added and a \"user\" field is now passed along for delegation (though it will be a no-op until https://crbug.com/1188288 is fixed).",
       "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f67ba8_77ef3a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-16T02:44:22Z",
+      "side": 1,
+      "message": "LGTM % open questions",
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd9dcd0a_ce97fec1",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-16T02:44:22Z",
+      "side": 1,
+      "message": "Here, `Name` can be a legacy ID or a non-legacy ID. I suspect we\u0027d want to validate the structure of the input before we send it to the legacy service?",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd55f066_981774c7",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-16T02:44:22Z",
+      "side": 1,
+      "message": "Recently I learned about ShouldBeError. Maybe we should use that instead?",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
