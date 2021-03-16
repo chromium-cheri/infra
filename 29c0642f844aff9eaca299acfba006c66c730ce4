@@ -16,6 +16,23 @@
       "message": "For validations, the add and update commands for vlan only run in interactive/json mode? There\u0027s no conditional to check newSpecsFile in validateArgs().",
       "revId": "29c0642f844aff9eaca299acfba006c66c730ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6c76a0_39dcee6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-16T23:44:28Z",
+      "side": 1,
+      "message": "Add similar filter in get vlan command\n\nhttps://source.corp.google.com/chops_infra_internal/infra/go/src/infra/cmd/shivas/ufs/subcmds/switches/get_switch.go;l\u003d53",
+      "revId": "29c0642f844aff9eaca299acfba006c66c730ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
