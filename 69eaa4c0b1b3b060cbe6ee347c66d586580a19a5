@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e000006e_f7d368a9",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-16T22:27:39Z",
+      "side": 1,
+      "message": "Ah yes good catch, I actually noticed this while testing the auth CL last week but forgot to apply the changes to this branch as well.\n\nI extracted the functionality from GetJob into common.go, since it is the inverse of LegacyJobName. I\u0027ll probably add a unit test to make sure they are actually inverse functions in a future CL.",
+      "parentUuid": "dd9dcd0a_ce97fec1",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 19
+      },
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd55f066_981774c7",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-16T02:44:22Z",
       "side": 1,
       "message": "Recently I learned about ShouldBeError. Maybe we should use that instead?",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "69eaa4c0b1b3b060cbe6ee347c66d586580a19a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706f03b9_15a8244d",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-16T22:27:39Z",
+      "side": 1,
+      "message": "I moved to ShouldBeError, though I think it kinda doesn\u0027t matter unless we give an error to compare to. Unfortunately the built-in functionality seems to be doing a very naive comparison where we basically have to copy-paste the error we return from the one file into this file (or run it and copy-paste it in), but in a future CL we could implement our own assertion which allows us to check errors for a specific status code to make these tests verify that we have user-friendly error codes without making it so much of a change-detector test.",
+      "parentUuid": "dd55f066_981774c7",
       "range": {
         "startLine": 222,
         "startChar": 12,
