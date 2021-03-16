@@ -16,6 +16,24 @@
       "message": "This wont break anything right? When Hart calls this endpoint?",
       "revId": "8d5f55447a9cffd00004532e1081f2fd6ae8ce1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293948df_b042a6e5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-16T23:22:22Z",
+      "side": 1,
+      "message": "Fails becuase no such endpoint. I think http504. Used to happen with GET/POST issue we had. Shouldn\u0027t break anything.",
+      "parentUuid": "f213654b_aee38ae1",
+      "revId": "8d5f55447a9cffd00004532e1081f2fd6ae8ce1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
