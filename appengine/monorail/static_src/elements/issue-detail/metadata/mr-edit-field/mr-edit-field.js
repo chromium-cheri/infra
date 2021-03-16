@@ -2,14 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {LitElement, html, css} from 'lit-element';
+import {LitElement, html} from 'lit-element';
 
 import deepEqual from 'deep-equal';
 import {fieldTypes, EMPTY_FIELD_VALUE} from 'shared/issue-fields.js';
 import {arrayDifference, equalsIgnoreCase} from 'shared/helpers.js';
 import {NON_EDITING_KEY_EVENTS} from 'shared/dom-helpers.js';
 
-import {SHARED_STYLES} from 'shared/shared-styles';
 import 'elements/chops/chops-chip-input/chops-chip-input.js';
 import './mr-multi-input.js';
 import './mr-multi-checkbox.js';
@@ -31,14 +30,13 @@ const SELECT_INPUT = 'SELECT_INPUT';
  */
 export class MrEditField extends LitElement {
   /** @override */
-  static get styles() {
-    return [
-      SHARED_STYLES,
-      css`
-        :host {
+  render() {
+    return html`
+      <style>
+        mr-edit-field {
           display: block;
         }
-        :host([hidden]) {
+        mr-edit-field[hidden] {
           display: none;
         }
         mr-chip-input,
@@ -51,13 +49,7 @@ export class MrEditField extends LitElement {
           width: var(--mr-edit-field-width);
           padding: var(--mr-edit-field-padding);
         }
-      `,
-    ];
-  }
-
-  /** @override */
-  render() {
-    return html`
+      </style>
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">
       ${this._renderInput()}
@@ -192,6 +184,11 @@ export class MrEditField extends LitElement {
   }
 
   /** @override */
+  createRenderRoot() {
+    return this;
+  }
+
+  /** @override */
   update(changedProperties) {
     if (changedProperties.has('initialValues')) {
       // Assume we always want to reset the user's input when initial
@@ -204,11 +201,11 @@ export class MrEditField extends LitElement {
   /** @override */
   updated(changedProperties) {
     if (changedProperties.has('type') || changedProperties.has('multi')) {
-      this._checkboxRef = this.shadowRoot.querySelector('mr-multi-checkbox');
-      this._selectRef = this.shadowRoot.querySelector('#editSelect');
-      this._multiInputRef = this.shadowRoot.querySelector('mr-multi-input');
-      this._chipInputRef = this.shadowRoot.querySelector('chops-chip-input');
-      this._inputRef = this.shadowRoot.querySelector('#editInput');
+      this._checkboxRef = this.querySelector('mr-multi-checkbox');
+      this._selectRef = this.querySelector('#editSelect');
+      this._multiInputRef = this.querySelector('mr-multi-input');
+      this._chipInputRef = this.querySelector('chops-chip-input');
+      this._inputRef = this.querySelector('#editInput');
     }
   }
 

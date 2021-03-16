@@ -40,19 +40,18 @@ const DETAIL_COMMENT_COUNT = 100;
  */
 export class MrIssuePage extends connectStore(LitElement) {
   /** @override */
-  static get styles() {
-    return [
-      SHARED_STYLES,
-      css`
-        :host {
+  render() {
+    return html`
+      <style>
+        mr-issue-page {
           --mr-issue-page-horizontal-padding: 12px;
           --mr-toggled-font-family: inherit;
           --monorail-metadata-toggled-bg: var(--monorail-metadata-open-bg);
         }
-        :host([issueClosed]) {
+        mr-issue-page([issueClosed]) {
           --monorail-metadata-toggled-bg: var(--monorail-metadata-closed-bg);
         }
-        :host([codeFont]) {
+        mr-issue-page([codeFont]) {
           --mr-toggled-font-family: Monospace;
         }
         .container-issue {
@@ -166,13 +165,7 @@ export class MrIssuePage extends connectStore(LitElement) {
             position: static;
           }
         }
-      `,
-    ];
-  }
-
-  /** @override */
-  render() {
-    return html`
+      </style>
       <mr-click-throughs
          .userDisplayName=${this.userDisplayName}></mr-click-throughs>
       ${this._renderIssue()}
@@ -314,6 +307,11 @@ export class MrIssuePage extends connectStore(LitElement) {
   }
 
   /** @override */
+  createRenderRoot() {
+    return this;
+  }
+
+  /** @override */
   stateChanged(state) {
     this.projectName = projectV0.viewedProjectName(state);
     this.issue = issueV0.viewedIssue(state);
@@ -377,7 +375,7 @@ export class MrIssuePage extends connectStore(LitElement) {
    * @param {CustomEvent} e
    */
   _openDialog(e) {
-    this.shadowRoot.querySelector('#' + e.detail.dialogId).open(e);
+    this.querySelector('#' + e.detail.dialogId).open(e);
   }
 
   /**
