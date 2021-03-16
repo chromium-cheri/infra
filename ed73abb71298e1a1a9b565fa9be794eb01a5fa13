@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1d305c_0d25a0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002616
+      },
+      "writtenOn": "2021-03-16T15:13:36Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2: Code-Review+1\n\u003e \n\u003e By voting Code-Review+1 the following files are now code-owner approved by Brian Ryner:\n\u003e * 3pp/renode/3pp.pb\n\u003e * 3pp/renode/install.sh\n\u003e \n\n",
+      "revId": "ed73abb71298e1a1a9b565fa9be794eb01a5fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3411d28_463b556b",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-03-12T22:07:17Z",
       "side": 1,
       "message": "nit: 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "ed73abb71298e1a1a9b565fa9be794eb01a5fa13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eea2403_8dc0528e",
+        "filename": "3pp/renode/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002616
+      },
+      "writtenOn": "2021-03-16T15:13:36Z",
+      "side": 1,
+      "message": "I\u0027d have to find it, but I\u0027m pretty sure we have a policy of leaving copyright dates alone, or maybe that wouldn\u0027t apply here since it\u0027s a new tree?\nI can look into that for next time",
+      "parentUuid": "e3411d28_463b556b",
       "range": {
         "startLine": 2,
         "startChar": 12,
