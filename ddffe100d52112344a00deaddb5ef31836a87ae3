@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de4893a_0f90e0f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-16T04:29:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this makes sense exactly how it is, I\u0027d love some feedback.\n\nBasically, I want to ensure that we\u0027ve built new packages for git, since the current instance with the tag \"version:2.30.2\" is actually built from head. Since as I understand it, these tags cannot be reliably moved, I am using the epoch to force a new version on all packages built from git source. Of course, users of the cipd package have to know about this, which is kind of annoying.\n\nI\u0027m wondering if we should instead use a ref, instead of a tag, for the specific version? That way it could be moved if we need to build a new package.\n",
+      "revId": "ddffe100d52112344a00deaddb5ef31836a87ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
