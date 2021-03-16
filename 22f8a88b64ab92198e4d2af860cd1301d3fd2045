@@ -104,6 +104,30 @@
       },
       "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c0b12ce_d9080cce",
+        "filename": "3pp/win_adk_winpe/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-03-16T02:22:21Z",
+      "side": 1,
+      "message": "For url source, we don\u0027t have plans to add hash on the downloaded artifacts as we will see them only once, we rely on downloading content from trusted website and over https.\n\nBut for this case, it\u0027ll be difficult as recipe will download whatever version that link points to and build that, irrespective of the true version of the software.",
+      "parentUuid": "a8a1c0ff_eb8330ca",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "22f8a88b64ab92198e4d2af860cd1301d3fd2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
