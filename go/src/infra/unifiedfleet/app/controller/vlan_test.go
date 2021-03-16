@@ -11,6 +11,8 @@ import (
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/gologger"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
@@ -83,6 +85,7 @@ func TestCreateVlan(t *testing.T) {
 			So(resp.GetFreeStartIpv4Str(), ShouldEqual, "192.168.100.6")
 			So(resp.GetFreeEndIpv4Str(), ShouldEqual, "192.168.100.26")
 			So(resp.GetZones(), ShouldHaveLength, 2)
+			So(resp.GetTags(), ShouldBeNil)
 
 			startIPInt, err := util.IPv4StrToInt("192.168.100.6")
 			endIPInt, err := util.IPv4StrToInt("192.168.100.26")
@@ -135,6 +138,9 @@ func TestCreateVlan(t *testing.T) {
 func TestUpdateVlan(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
+	ctx = gologger.StdConfig.Use(ctx)
+	ctx = logging.SetLevel(ctx, logging.Debug)
+
 	configuration.BatchUpdateVlans(ctx, []*ufspb.Vlan{mockVlan("update-vlan-0", "4.4.4.4/27")})
 	Convey("UpdateVlan", t, func() {
 		Convey("Update vlan - with existing vlan", func() {
@@ -453,6 +459,20 @@ func TestUpdateVlan(t *testing.T) {
 			resp, err := UpdateVlan(ctx, vlan2, &field_mask.FieldMask{Paths: []string{"zones"}})
 			So(resp, ShouldNotBeNil)
 			So(resp.GetZones(), ShouldResemble, []ufspb.Zone(nil))
+		})
+
+		Convey("Update vlan - partial update tags", func() {
+			vlan1 := mockVlan("update-vlan-12", "7.7.7.0/27")
+			vlan1.Tags = []string{"tag-1"}
+			vlan1.Description = "before update"
+			configuration.BatchUpdateVlans(ctx, []*ufspb.Vlan{vlan1})
+
+			vlan2 := proto.Clone(vlan1).(*ufspb.Vlan)
+			vlan2.Tags = []string{"tag-2"}
+			resp, err := UpdateVlan(ctx, vlan2, &field_mask.FieldMask{Paths: []string{"tags"}})
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetTags(), ShouldResemble, []string{"tag-1", "tag-2"})
 		})
 	})
 }
