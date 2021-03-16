@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "624587d1_eb2524ec",
+        "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-03-16T03:40:57Z",
+      "side": 1,
+      "message": "Judging from the examples directory in the Beam SDK, one recommended pattern is to break it into functions that accept a PCollection and return a PCollection, e.g. https://github.com/apache/beam/blob/master/sdks/python/apache_beam/examples/cookbook/bigquery_tornadoes.py and bigquery_tornadoes_test.py.\n\nSo Dean\u0027s suggestion of moving this final sink out of this function and into main() would match that pattern, and allow the transform done in the CreateEntity step to be tested in isolation.",
+      "parentUuid": "8b10ffb0_6fe53a57",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "25a9e78bcefe2068a26bb70cc26d7dff76fe4f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05e1fe45_6ff38e92",
         "filename": "chromeperf/src/chromeperf_pipelines/write_signal_quality.py",
         "patchSetId": 2
