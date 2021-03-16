@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5b2b2c_fd3c2190",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-16T06:28:49Z",
+      "side": 1,
+      "message": "In InvV2 these values were taken from Labconfig(model/board/variant are lower cased in labconfig but PascalCase in devconfig table). UFS uses devconfig table to get model/board/variant info.\n\nhttps://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go;l\u003d399",
+      "revId": "79d5450552e55b37b19a8b90724019e7de027647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
