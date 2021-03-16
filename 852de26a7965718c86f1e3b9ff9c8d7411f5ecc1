@@ -16,6 +16,24 @@
       "message": "\"state/zone/tags\"",
       "revId": "852de26a7965718c86f1e3b9ff9c8d7411f5ecc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c684cf0e_512894b2",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/vlan.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-16T23:59:05Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8e839aa2_0eda7442",
+      "revId": "852de26a7965718c86f1e3b9ff9c8d7411f5ecc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
