@@ -5,7 +5,7 @@
 import {css} from 'lit-element';
 
 export const SHARED_STYLES = css`
-  :host {
+  body {
     --mr-edit-field-padding: 0.125em 4px;
     --mr-edit-field-width: 90%;
     --mr-input-grid-gap: 6px;

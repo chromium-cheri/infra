@@ -40,11 +40,11 @@ const QUERY_PARAMS_THAT_RESET_SCROLL = ['q', 'mode', 'id'];
  */
 export class MrApp extends connectStore(LitElement) {
   /** @override */
-  static get styles() {
-    return [
-      SHARED_STYLES,
-      css`
-        :host {
+  render() {
+    return html`
+      <style>
+        ${SHARED_STYLES}
+        mr-app {
           display: block;
           padding-top: var(--monorail-header-height);
           margin-top: -1px; /* Prevent a double border from showing up. */
@@ -66,13 +66,7 @@ export class MrApp extends connectStore(LitElement) {
           position: static;
           margin-top: 0.5em;
         }
-      `,
-    ];
-  }
-
-  /** @override */
-  render() {
-    return html`
+      </style>
       <mr-header
         .userDisplayName=${this.userDisplayName}
         .loginUrl=${this.loginUrl}
@@ -212,6 +206,11 @@ export class MrApp extends connectStore(LitElement) {
      * because we don't want to re-render when updating this.
      */
     this._lastContext = undefined;
+  }
+
+  /** @override */
+  createRenderRoot() {
+    return this;
   }
 
   /** @override */
