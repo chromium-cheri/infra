@@ -16,6 +16,46 @@
       "message": "I\u0027m not sure if this makes sense exactly how it is, I\u0027d love some feedback.\n\nBasically, I want to ensure that we\u0027ve built new packages for git, since the current instance with the tag \"version:2.30.2\" is actually built from head. Since as I understand it, these tags cannot be reliably moved, I am using the epoch to force a new version on all packages built from git source. Of course, users of the cipd package have to know about this, which is kind of annoying.\n\nI\u0027m wondering if we should instead use a ref, instead of a tag, for the specific version? That way it could be moved if we need to build a new package.\n",
       "revId": "ddffe100d52112344a00deaddb5ef31836a87ae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d7679f_2f4142e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-16T04:35:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ddffe100d52112344a00deaddb5ef31836a87ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3ced8c_22d31b53",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-16T04:35:32Z",
+      "side": 1,
+      "message": "I would personally use something other than \u0027:\u0027 for this, since it\u0027s the tag split character... however it looks like this is technically allowed (https://chromium.googlesource.com/infra/luci/luci-go/+/master/cipd/common/common.go#55), so... shrug.\n\nI suspect that `2@1.2.3` would be a bit more visually distinct though. Version numbers have a lot of dots already.",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "ddffe100d52112344a00deaddb5ef31836a87ae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
