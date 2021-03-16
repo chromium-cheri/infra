@@ -6,11 +6,12 @@ platforms:
   - linux-arm64
   - linux-armv6l
   - linux-mipsle
-  - linux-mips64
-  - linux-mips64le
+  # TODO(crbug.com/1172879): re-enable this.
+  # - linux-mips64
+  # - linux-mips64le
   - linux-ppc64
   - linux-ppc64le
-  - linux-s390x
+  # - linux-s390x
   - mac-amd64
   - mac-arm64
   - windows-386
