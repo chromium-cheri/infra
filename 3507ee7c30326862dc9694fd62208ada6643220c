@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c247495_c141523c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-17T22:31:09Z",
+      "side": 1,
+      "message": "Irrelevant. See http://crrev.com/c/2769281.",
+      "parentUuid": "dec5d899_6c27b6eb",
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fad5769_9e31fcc5",
