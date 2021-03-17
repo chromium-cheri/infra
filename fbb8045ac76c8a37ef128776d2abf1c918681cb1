@@ -22,6 +22,30 @@
       },
       "revId": "fbb8045ac76c8a37ef128776d2abf1c918681cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fdbadd_a6fdf2be",
+        "filename": "go/src/infra/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-17T21:53:19Z",
+      "side": 1,
+      "message": "you mean comparing this to \"return a []bytes body and let each caller to run protojson.Unmarshal() or other unmarshal func individually\"?\n\nThis will unify the unmarshal step for all http response body.\n\nvalue is a \"pointer\" here so no need to return actuallly.",
+      "parentUuid": "aa683bef_fb1a6869",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "fbb8045ac76c8a37ef128776d2abf1c918681cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
