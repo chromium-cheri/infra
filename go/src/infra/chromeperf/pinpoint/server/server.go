@@ -15,6 +15,7 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -22,6 +23,7 @@ import (
 	"fmt"
 	"infra/chromeperf/pinpoint"
 	"infra/chromeperf/pinpoint/server/convert"
+	"io/ioutil"
 	"log"
 	"net"
 	"net/http"
@@ -179,18 +181,21 @@ func (s *pinpointServer) GetJob(ctx context.Context, r *pinpoint.GetJobRequest) 
 	}
 	defer res.Body.Close()
 
+	bs, _ := ioutil.ReadAll(res.Body)
+
 	switch res.StatusCode {
 	case http.StatusNotFound:
-		return nil, status.Errorf(codes.NotFound, "job not found")
+		return nil, status.Errorf(codes.NotFound, "job not found: %s", bs)
 	case http.StatusOK:
 		break
 	default:
+		grpclog.Errorf("HTTP status %s: %s", res.Status, bs)
 		return nil, status.Errorf(codes.Internal, "failed request to legacy service: %s", res.Status)
 	}
 
-	job, err := convert.JobToProto(res.Body)
+	job, err := convert.JobToProto(bytes.NewReader(bs))
 	if err != nil {
-		grpclog.Errorf("failed to convert results for GetJob: %s", err)
+		grpclog.Errorf("failed to convert results for GetJob: %s\n\nData was:\n%s", err, bs)
 
 		// Only return an error to the user if no info is available at all.
 		if job == nil {
@@ -283,21 +288,25 @@ func (s *pinpointServer) CancelJob(ctx context.Context, r *pinpoint.CancelJobReq
 	return s.GetJob(ctx, &pinpoint.GetJobRequest{Name: r.Name})
 }
 
-// Email address for the service account to use.
-var serviceAccountEmail = flag.String("service_account", "", "service account email")
+// New returns a pinpointServer configured to contact the legacy API with the
+// provided base URL and HTTP client.
+func New(legacyPinpointBaseURL string, client *http.Client) *pinpointServer {
+	return &pinpointServer{
+		legacyPinpointService: legacyPinpointBaseURL,
+		LegacyClient:          client,
+	}
+}
 
-// Contents of the service account credentials PEM file.
-var privateKey = flag.String("private_key", "", "service account PEM file contents")
-
-// Flag to configure the legacy Pinpoint service URL base.
-var legacyPinpointServiceFlag = flag.String(
-	"legacy_pinpoint_service",
-	"https://pinpoint-dot-chromeperf.appspot.com",
-	"base URL for the legacy Pinpoint service",
-)
-
-// Main is the actual main body function.
+// Main is the actual main body function. It registers flags, parses them, and kicks off a gRPC service to host
 func Main() {
+	legacyPinpointServiceFlag := flag.String(
+		"legacy_pinpoint_service",
+		"https://pinpoint-dot-chromeperf.appspot.com",
+		"base URL for the legacy Pinpoint service",
+	)
+	serviceAccountEmail := flag.String("service_account", "", "If specified, this email address is used as the identity of the service")
+	privateKey := flag.String("private_key", "", "Required if -service_account is set; contents of the service account credentials PEM file.")
+
 	// TODO(crbug/1059667): Wire up a cloud logging implementation (Stackdriver).
 	flag.Parse()
 	if _, err := url.Parse(*legacyPinpointServiceFlag); err != nil {
@@ -330,7 +339,7 @@ func Main() {
 		}
 	}
 
-	pinpoint.RegisterPinpointServer(s, &pinpointServer{legacyPinpointService: *legacyPinpointServiceFlag, LegacyClient: client})
+	pinpoint.RegisterPinpointServer(s, New(*legacyPinpointServiceFlag, client))
 	h.SetServingStatus("pinpoint", grpc_health_v1.HealthCheckResponse_SERVING)
 	h.SetServingStatus("", grpc_health_v1.HealthCheckResponse_SERVING)
 	grpc_health_v1.RegisterHealthServer(s, h)
