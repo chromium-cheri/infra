@@ -212,6 +212,24 @@
       "parentUuid": "37929af5_ec460cbc",
       "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fb0190_6684e005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-17T21:47:29Z",
+      "side": 1,
+      "message": "Done, metadata.json file is used to determine the Lacros component version.",
+      "parentUuid": "a4441914_8a20c5da",
+      "revId": "b2c68c28d94d5624583b8b2e20543dbc43da75b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
