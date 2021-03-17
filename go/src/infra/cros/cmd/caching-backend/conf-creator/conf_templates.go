@@ -134,6 +134,13 @@ http {
       alias /var/www/nginx_static/;
       try_files $uri @gs_cache;
     }
+    location /setup_telemetry {
+      add_header Cache-Control "no-store, no-cache";
+      expires -1;
+      proxy_http_version 1.1;
+      proxy_pass http://gs_archive_servers$uri$is_args$args;
+      proxy_set_header Connection "" ;
+    }
     location /list_image_dir {
       return 200 'The /list_image_dir RPC is not supported by GS Cache. Usage is discouraged.';
     }
