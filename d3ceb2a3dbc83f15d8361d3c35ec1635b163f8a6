@@ -88,6 +88,24 @@
       "parentUuid": "4fd2115a_3391248b",
       "revId": "d3ceb2a3dbc83f15d8361d3c35ec1635b163f8a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fbca2f_00d4caa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-17T23:14:13Z",
+      "side": 1,
+      "message": "It appears that the reason the relaunch with my changes failed in a later step (provision has VERDICT_FAIL) is because phosphorus/parse was expecting an provision_.../.autoserv_execute file in https://stainless.corp.google.com/browse/chromeos-test-logs/test-runner/prod/2021-03-17/aab07189-a8dc-4ee6-87b3-7f8d3a883e7b/ (which of course was not placed because provisioning was done via TLS). I will fix this in an additional patchset.\n\n\nThe relaunch without my changes fully passed: https://ci.chromium.org/raw/build/logs.chromium.org/chromeos/led/jackneus_google.com/3e3c0e7a7b70f722ee9066afbd1d8d9b955ea5eb4624d867d4bcd983dec57255/+/build.proto?server\u003dchromeos-swarming.appspot.com. Perhaps this is because I ran it after the first relaunch, so the DUT was already provisioned.",
+      "parentUuid": "327d41a8_b4bbbabc",
+      "revId": "d3ceb2a3dbc83f15d8361d3c35ec1635b163f8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
