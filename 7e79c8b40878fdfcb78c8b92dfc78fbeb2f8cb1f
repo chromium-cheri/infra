@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f8318ac_6a6cf7bb",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-17T22:13:05Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/piper///depot/google3/third_party/chromiumos_config/proto/chromiumos/config/api/test/tls/commontls.proto;l\u003d230?q\u003dprovisionlacros\n\nThe Name in the request for ProvisionLacrosRequest is the DUT name.\nSo req.Name isn\u0027t the request name, it\u0027s a field within ProvisionLacrosRequest.",
+      "parentUuid": "13a2dbe9_fe46352d",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aa800aa_fc2bf821",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-17T22:01:19Z",
       "side": 1,
       "message": "Per the command, i think you are downloading lacros instead of installing it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 48,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56fa8be5_140e3ee9",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-17T22:13:05Z",
+      "side": 1,
+      "message": "Seems like it\u0027s downloading +installing to the output, okay to keep?",
+      "parentUuid": "7aa800aa_fc2bf821",
       "range": {
         "startLine": 91,
         "startChar": 48,
