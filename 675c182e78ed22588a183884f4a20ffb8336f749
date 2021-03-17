@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab32d902_1916b441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-17T03:42:00Z",
+      "side": 1,
+      "message": "Tested as both a project member and anonymous user.\n\nSample FLT issue:\nhttps://39469-e7ed33f-dtu-react-remove-shadow-dom-dot-monorail-dev.uc.r.appspot.com/p/chromium/issues/detail?id\u003d897382\nhttps://monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d897382\n\nSample non-FLT issue:\nhttps://39469-e7ed33f-dtu-react-remove-shadow-dom-dot-monorail-dev.uc.r.appspot.com/p/chromium/issues/detail?id\u003d909003\nhttps://monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d909003",
+      "revId": "675c182e78ed22588a183884f4a20ffb8336f749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
