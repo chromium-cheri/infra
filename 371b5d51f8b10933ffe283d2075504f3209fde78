@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6171d783_1b6403b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-17T17:05:39Z",
+      "side": 1,
+      "message": "LGTM. Thanks for doing this refactoring! I\u0027ve been unhappy with the awkward coupling of \u003cmr-comment-list\u003e and \u003cmr-edit-issue\u003e for quite a while, so I\u0027m really glad to see this simplification. :D",
+      "revId": "371b5d51f8b10933ffe283d2075504f3209fde78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
