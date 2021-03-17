@@ -22,6 +22,30 @@
       },
       "revId": "6d0d38608465c9d1ba7c61ab07ed09d71fc6bbd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15888c72_d7fbda57",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-17T17:18:12Z",
+      "side": 1,
+      "message": "Fair point--this message is a bit opaque.\n\nVia go/crosfleet-prd, the goal in creating the new crosfleet tool is to more directly meet users\u0027 needs, negating the need for users to build scripts on top of the tool. The JSON/bash output is more like a backup feature since it\u0027s going to be very difficult to know if/when we reach that ideal goal, and small-scale automation (e.g. local scripts built around crosfleet) will probably always exist in some capacity.\n\nThe bigger thing I\u0027m trying to discourage by putting this disclaimer message everywhere is large-scale automation in production that currently relies on skylab when it really shouldn\u0027t, since skylab wasn\u0027t designed to support that (and neither will crosfleet be). Example: the bisector workflow was built to use skylab, and they\u0027ve encountered a lot of issues stemming from the fact that skylab use doesn\u0027t scale well enough for their use case. Bisector team is currently migrating off of skylab to launch cros_test_platform builds directly themselves.",
+      "parentUuid": "3fde3514_0e7c2cfc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "6d0d38608465c9d1ba7c61ab07ed09d71fc6bbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
