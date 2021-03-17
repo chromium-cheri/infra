@@ -1148,10 +1148,13 @@ class ServeCodeCoverageData(BaseHandler):
 
       return {'data': {'data': formatted_data,}, 'allowed_origin': '*'}
 
-    def _ServePercentages(abs_coverage, inc_coverage):
+    def _ServePercentages(abs_coverage, inc_coverage, abs_coverage_unit,
+                          inc_coverage_unit):
       """Serves percentages coverage data."""
       path_to_abs_coverage = {}
       path_to_inc_coverage = {}
+      path_to_abs_coverage_unit = {}
+      path_to_inc_coverage_unit = {}
       for e in abs_coverage:
         path_to_abs_coverage[e.path] = {
             'covered': e.covered_lines,
@@ -1162,13 +1165,24 @@ class ServeCodeCoverageData(BaseHandler):
             'covered': e.covered_lines,
             'total': e.total_lines,
         }
-
+      for e in abs_coverage_unit:
+        path_to_abs_coverage_unit[e.path] = {
+            'covered': e.covered_lines,
+            'total': e.total_lines,
+        }
+      for e in inc_coverage_unit:
+        path_to_inc_coverage_unit[e.path] = {
+            'covered': e.covered_lines,
+            'total': e.total_lines,
+        }
       formatted_data = {'files': []}
       for p in path_to_abs_coverage:
         formatted_data['files'].append({
             'path': p[2:],
             'absolute_coverage': path_to_abs_coverage[p],
             'incremental_coverage': path_to_inc_coverage.get(p, None),
+            'absolute_coverage_unit': path_to_abs_coverage_unit.get(p, None),
+            'incremental_coverage_unit': path_to_inc_coverage_unit.get(p, None),
         })
 
       return {'data': {'data': formatted_data,}, 'allowed_origin': '*'}
@@ -1226,7 +1240,9 @@ class ServeCodeCoverageData(BaseHandler):
     if entity:
       if is_serving_percentages:
         return _ServePercentages(entity.absolute_percentages,
-                                 entity.incremental_percentages)
+                                 entity.incremental_percentages,
+                                 entity.absolute_percentages_unit,
+                                 entity.incremental_percentages_unit)
 
       return _ServeLines(entity.data)
 
@@ -1251,7 +1267,9 @@ class ServeCodeCoverageData(BaseHandler):
 
     if is_serving_percentages:
       return _ServePercentages(latest_entity.absolute_percentages,
-                               latest_entity.incremental_percentages)
+                               latest_entity.incremental_percentages,
+                               latest_entity.absolute_percentages_unit,
+                               latest_entity.incremental_percentages_unit)
 
     try:
       rebased_coverage_data = (
