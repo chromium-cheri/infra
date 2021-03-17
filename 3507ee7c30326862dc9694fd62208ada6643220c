@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dec5d899_6c27b6eb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf-templates.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-17T18:34:40Z",
+      "side": 1,
+      "message": "Seems we still cannot remove this right now. We are still testing some very old version code which earlier than we landing the telemetry changes, see\n\n  chromeos6-devserver3.cros.corp.google.com | CHANGED | rc\u003d0 \u003e\u003e\n  127.0.0.1 2021-03-16T16:16:13-07:00 \"GET /setup_telemetry?archive_url\u003dgs://chromeos-image-archive/guado-cfm-release/R88-13597.67.5 HTTP/1.1\" 200 77 \"curl/7.35.0\" -\n\nWe support 4~5 old branches and each will last 4~6 weeks. So I guess we need to keep it for half more year.",
+      "parentUuid": "ed8b1e8f_f2838b39",
+      "revId": "3507ee7c30326862dc9694fd62208ada6643220c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fad5769_9e31fcc5",
         "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
         "patchSetId": 7
