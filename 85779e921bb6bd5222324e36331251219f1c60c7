@@ -16,6 +16,23 @@
       "message": "LGTM after the new comment is resolved.",
       "revId": "85779e921bb6bd5222324e36331251219f1c60c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559c21b8_13de9e9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-17T23:03:20Z",
+      "side": 1,
+      "message": "Moving this CL to https://chromium-review.googlesource.com/c/infra/infra/+/2770379",
+      "revId": "85779e921bb6bd5222324e36331251219f1c60c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
