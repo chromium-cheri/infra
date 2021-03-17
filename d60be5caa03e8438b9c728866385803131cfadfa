@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9960ee8c_4576bdf6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-17T20:15:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fac0f0e_63b818cd",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "d60be5caa03e8438b9c728866385803131cfadfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b81f02e_d8d5c1e6",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-17T16:12:23Z",
       "side": 1,
       "message": "Does using SHARED_STYLES in this way work as expected? My understanding before was that LitElement needed to use unsafeHTML or unsafeCSS in order to generate CSS based on variables.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "d60be5caa03e8438b9c728866385803131cfadfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7286bf7_9ca6beeb",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-17T20:15:37Z",
+      "side": 1,
+      "message": "Yes, it works in the dev deployment.\n\nReading the documentation more clearly: \"To prevent LitElement-based components from evaluating potentially malicious code, the css tag only allows nested expressions that are themselves css tagged strings or numbers.\"\nhttps://lit-element.polymer-project.org/guide/styles#expressions\n\nThere\u0027s no restriction like this if you don\u0027t use the css tag. This page has examples of using CSS in the template, and they don\u0027t use the css tag, but there are some performance caveats if you use dynamic CSS. In this case it\u0027s fine, since it\u0027s a constant.\nhttps://lit-element.polymer-project.org/guide/styles#styles-in-the-template",
+      "parentUuid": "4b81f02e_d8d5c1e6",
       "range": {
         "startLine": 46,
         "startChar": 10,
