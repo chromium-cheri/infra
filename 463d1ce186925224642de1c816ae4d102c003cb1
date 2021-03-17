@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f835b47_785c5fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-17T20:59:36Z",
+      "side": 1,
+      "message": "lgtm after chrome-infra-auth picks up the group (well I guess it\u0027s fine now, it just won\u0027t do anything until chrome-infra-auth picks it up)",
+      "revId": "463d1ce186925224642de1c816ae4d102c003cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
