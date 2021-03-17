@@ -46,6 +46,30 @@
       },
       "revId": "fbb8045ac76c8a37ef128776d2abf1c918681cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55632d8e_c2d32f97",
+        "filename": "go/src/infra/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-17T22:09:33Z",
+      "side": 1,
+      "message": "Ah. I mean if there is benefit in passing the pointer and doing this instead of explicitly returning the response.",
+      "parentUuid": "09fdbadd_a6fdf2be",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "fbb8045ac76c8a37ef128776d2abf1c918681cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
