@@ -52,6 +52,24 @@
       "parentUuid": "040d257d_f006d8d6",
       "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795a91b3_ba659638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-03-17T00:29:09Z",
+      "side": 1,
+      "message": "No, it was intentional since we did not need to perform any repackaging or building. All we need is for the builder to grab the exe from microsoft and place it in CIPD as is.",
+      "parentUuid": "feb107e2_fc144b1c",
+      "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
