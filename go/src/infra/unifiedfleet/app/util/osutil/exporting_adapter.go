@@ -393,7 +393,7 @@ func setDutState(l *inventory.SchedulableLabels, s *chromeosLab.DutState) {
 
 func createDutLabels(devConfig *device.Config, osType *inventory.SchedulableLabels_OSType) *inventory.SchedulableLabels {
 	devcfgID := devConfig.GetId()
-	_, ok := noArcBoardMap[devcfgID.GetPlatformId().GetValue()]
+	_, ok := noArcBoardMap[strings.ToLower(devcfgID.GetPlatformId().GetValue())]
 	arc := !ok
 	// Use GetXXX in case any object is nil.
 	platform := strings.ToLower(devcfgID.GetPlatformId().GetValue())
