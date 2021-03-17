@@ -247,3 +247,31 @@ func TestCancelJob(t *testing.T) {
 		})
 	})
 }
+
+func TestListJob(t *testing.T) {
+	t.Parallel()
+	listResponseJSON, err := ioutil.ReadFile("testdata/example-list-response.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	ts := startFakeLegacyServer(t, map[string]string{
+		"/api/jobs": string(listResponseJSON),
+	})
+	defer ts.Close()
+
+	ctx := context.Background()
+	Convey("Given a grpc server with a client", t, func() {
+		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
+
+		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
+		So(err, ShouldBeNil)
+		defer conn.Close()
+		client := pinpoint.NewPinpointClient(conn)
+
+		Convey("listing results is successful", func() {
+			_, err := client.ListJobs(ctx, &pinpoint.ListJobsRequest{})
+			So(err, ShouldBeNil)
+		})
+	})
+}
