@@ -8,20 +8,31 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"infra/cros/lab_inventory/utils"
 	"io/ioutil"
 	"net/http"
 	"net/url"
 	"time"
 
+	authclient "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
+	"golang.org/x/net/context/ctxhttp"
+	"google.golang.org/protobuf/encoding/protojson"
+
+	invlibs "infra/cros/lab_inventory/protos"
 )
 
 var (
 	hwidServerURL              = "https://chromeos-hwid.appspot.com/api/chromeoshwid/v1/%s/%s/?key=%s"
 	hwidServerResponseErrorKey = "error"
 	cacheMaxAge                = 10 * time.Minute
+
+	// New HWID oneplatform API endpoint
+	hwidEndpoint      = "chromeoshwid-pa.googleapis.com"
+	hwidEndpointScope = "https://www.googleapis.com/auth/chromeoshwid"
 )
 
 // Data we interested from HWID server.
@@ -119,5 +130,69 @@ func getDataFromHwidServer(ctx context.Context, hwid string, secret string) (*Da
 		}
 	}
 
+	return &data, nil
+}
+
+type HWIDClient struct {
+	hc *http.Client
+}
+
+func Init(ctx context.Context) (*HWIDClient, error) {
+	tr, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, hwidEndpointScope))
+	if err != nil {
+		return nil, err
+	}
+	return &HWIDClient{
+		hc: &http.Client{Transport: tr},
+	}, nil
+
+}
+
+func (c *HWIDClient) QueryHWID(ctx context.Context, hwid string) (*Data, error) {
+	u := &url.URL{
+		Scheme: "https",
+		Host:   hwidEndpoint,
+		Path:   fmt.Sprintf("v2/dutlabel/%s", hwid),
+	}
+	req, err := http.NewRequest("GET", u.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := ctxhttp.Do(ctx, c.hc, req)
+	defer resp.Body.Close()
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode != http.StatusOK {
+		body, err := ioutil.ReadAll(resp.Body)
+		if err != nil {
+			logging.Debugf(ctx, "fail to read resp.Body: %s", err)
+		}
+		return nil, &utils.HTTPError{
+			Method:     req.Method,
+			URL:        req.URL,
+			StatusCode: resp.StatusCode,
+			Body:       string(body),
+		}
+	}
+	body, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("unable to read the body for %s: %w", req.URL, err)
+	}
+	logging.Debugf(ctx, "response:\n%v", string(body))
+	dutLabel := &invlibs.GetDutLabelResponse{}
+	if err := protojson.Unmarshal(body, dutLabel); err != nil {
+		return nil, fmt.Errorf("decode response body: %w", err)
+	}
+
+	data := Data{}
+	for _, l := range dutLabel.GetDutLabel().GetLabels() {
+		switch l.GetName() {
+		case "sku":
+			data.Sku = l.GetValue()
+		case "variant":
+			data.Variant = l.GetValue()
+		}
+	}
 	return &data, nil
 }

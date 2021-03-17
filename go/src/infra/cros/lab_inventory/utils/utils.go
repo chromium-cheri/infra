@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 	"regexp"
 	"strings"
 
@@ -189,3 +190,15 @@ var hosts = []*regexp.Regexp{
 }
 
 /* Regular expressions to match various parts of the input string - END */
+
+// HTTPError contains information about a UFS response.
+type HTTPError struct {
+	Method     string
+	URL        *url.URL
+	StatusCode int
+	Body       string
+}
+
+func (e *HTTPError) Error() string {
+	return fmt.Sprintf("unexpected response: method=%q url=%q status=%d message=%q", e.Method, e.URL, e.StatusCode, e.Body)
+}
