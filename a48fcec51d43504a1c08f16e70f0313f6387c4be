@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "397e6018_e5b329ce",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-17T22:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6967f7b_107cfda7",
+      "range": {
+        "startLine": 1151,
+        "startChar": 54,
+        "endLine": 1151,
+        "endChar": 71
+      },
+      "revId": "a48fcec51d43504a1c08f16e70f0313f6387c4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45be7031_56246561",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-17T21:53:11Z",
       "side": 1,
       "message": "nit: These could be extracted to a helper function for easier maintenance and readability (reduce LOC)",
+      "range": {
+        "startLine": 1158,
+        "startChar": 0,
+        "endLine": 1177,
+        "endChar": 9
+      },
+      "revId": "a48fcec51d43504a1c08f16e70f0313f6387c4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beacf53c_ed544bf3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-03-17T22:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45be7031_56246561",
       "range": {
         "startLine": 1158,
         "startChar": 0,
