@@ -16,6 +16,24 @@
       "message": "Looks like this failed on the builder:\n\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket.appspot.com/8852557831869081392/+/u/building_tools_win_adk/run_installation/install.sh_e:_b_s_w_ir_x_w_3pp_wd_tools_win_adk_windows-amd64_10.1.19041.1_out_e:_b_s_w_ir_x_w_3pp_wd_tools_win_adk_windows-amd64_10.1.19041.1_deps_prefix/stdout\n\n/mingw64/libexec/git-core/../../../bin/bash: e:\\b\\s\\w\\ir\\x\\w\\3pp\\wd\\tools\\win_adk\\windows-amd64\\10.1.19041.1\\checkout\\.3pp\\tools\\win_adk\\install.sh: No such file or directory\n\n",
       "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754b0e0b_17ff6224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-03-17T00:25:26Z",
+      "side": 1,
+      "message": "Is install.sh always needed even when we do not want to perform any repackaging or building?",
+      "parentUuid": "040d257d_f006d8d6",
+      "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
