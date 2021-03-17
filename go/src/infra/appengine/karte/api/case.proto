@@ -1,0 +1,33 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package karte;
+
+option go_package = "infra/appengine/karte/api;api";
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+
+// Case describes time period when some case was open and closed.
+// Case allow bind together many attempts together to solve the case.
+// Next Tag : 5
+message Case {
+    option (google.api.resource) = {
+        type: "karte.appspot.com/Case"
+        pattern: "cases/{case}"
+    };
+    string name = 1;
+    string asset_name = 2;
+
+    // Separated attributes to extend data provided with case.
+    // Example: model:eve, board:eve, hostname:SomePlace
+    map<string, string> attributes = 3;
+
+    // Initialize time of the case.
+    google.protobuf.Timestamp start = 4;
+    // If the end_time field has not been set then the case is still open.
+    google.protobuf.Timestamp end_time = 5;
+};

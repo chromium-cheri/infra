@@ -1,0 +1,91 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package karte;
+
+option go_package = "infra/appengine/karte/api;api";
+
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/grpc/proto/google/api/resource.proto";
+
+// DeviceProfileSummary describes metrics during the life of the asset.
+// Next Tag : 13
+message DeviceProfileSummary {
+    option (google.api.resource) = {
+        type: "karte.appspot.com/DeviceProfileSummary"
+        pattern: "summaries/{device_profile}"
+    };
+    // Represent asset name to make summary unique
+    string name = 1;
+    string asset_board = 2;
+    string asset_model = 3;
+
+    google.protobuf.Timestamp create_time = 4;
+    google.protobuf.Timestamp update_time = 5;
+
+    // The last case create for asset .
+    string last_case = 6;
+
+    string dut_state = 7;
+    google.protobuf.Timestamp last_dut_state_change = 8;
+
+    google.protobuf.Timestamp last_badblocks_ro_run_time = 9;
+    google.protobuf.Timestamp last_badblocks_rw_run_time = 10;
+
+    google.protobuf.Timestamp last_used_cros_stable_version = 11;
+    google.protobuf.Timestamp last_used_faft_stable_version = 12;
+    google.protobuf.Timestamp last_used_firmware_stable_version = 13;
+
+    // Attributes to track custom values.
+    // Example: battery:present, battery_lebel:50, gsctool:present
+    map<string, string> attributes = 14;
+}
+
+// DeviceProfileCaseSummary describes metrics during the case of the asset.
+// Next Tag : 9
+message DeviceProfileCaseSummary {
+    option (google.api.resource) = {
+        type: "karte.appspot.com/DeviceProfileCaseSummary"
+        pattern: "summaries/{device_profile}/CaseSummaries"
+    };
+    // Represent case name which is unique
+    string name = 1;
+    
+    DeviceProfileSummary device_profile = 2;
+
+    // Attributes to track custom values.
+    // Example: battery:present, battery_lebel:50, gsctool:present
+    map<string, string> attributes = 3;
+
+    google.protobuf.Timestamp create_time = 4;
+    google.protobuf.Timestamp update_time = 5;
+
+    // The last session create in case.
+    string last_session = 6;
+
+    // Total to fail/success per actions during the case.
+    map<string, int32> failed_actions = 7;
+    map<string, int32> successful_actions = 8;
+    map<string, DeviceProfileSessionSummary> session_summary = 9;
+};
+
+// DeviceProfileSessionSummary describes metrics per session.
+// Next Tag : 5
+message DeviceProfileSessionSummary {
+    option (google.api.resource) = {
+        type: "karte.appspot.com/DeviceProfileSessionSummary"
+        pattern: "summaries/{device_profile}/SessionSummaries"
+    };
+    // Represent case name which is unique
+    string name = 1;
+
+    google.protobuf.Timestamp create_time = 2;
+    google.protobuf.Timestamp update_time = 3;
+
+    // Total to fail/success per actions during the session.
+    map<string, int32> failed_actions = 4;
+    map<string, int32> successful_actions = 5;
+}
