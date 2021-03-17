@@ -88,6 +88,24 @@
       "parentUuid": "795a91b3_ba659638",
       "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af8e93d_7a8c680b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-03-17T00:44:52Z",
+      "side": 1,
+      "message": "Submitted a new CL to address this. https://chromium-review.googlesource.com/c/infra/infra/+/2766147",
+      "parentUuid": "76d758f1_f8f4c88d",
+      "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
