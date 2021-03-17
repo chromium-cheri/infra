@@ -70,6 +70,24 @@
       "parentUuid": "feb107e2_fc144b1c",
       "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d758f1_f8f4c88d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-17T00:30:23Z",
+      "side": 1,
+      "message": "Sounds like we should remove the empty build{} sections then. See https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/spec.proto;l\u003d276;drc\u003d01b1b5b0d45d57edaf6750d17818b3e2cf3db725",
+      "parentUuid": "795a91b3_ba659638",
+      "revId": "aef4dc7812a1006893f5093a15dbdcab2dfe4a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
