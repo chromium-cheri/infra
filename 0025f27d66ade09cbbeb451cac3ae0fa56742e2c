@@ -33,6 +33,24 @@
       "message": "Probably don\u0027t need this change?",
       "revId": "0025f27d66ade09cbbeb451cac3ae0fa56742e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773500e7_a6f74775",
+        "filename": "chromeperf/tests/conftest.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-03-17T11:49:22Z",
+      "side": 1,
+      "message": "Formator did that and it looks like fine (two lines between top level functions).",
+      "parentUuid": "120c377a_e154b61d",
+      "revId": "0025f27d66ade09cbbeb451cac3ae0fa56742e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
