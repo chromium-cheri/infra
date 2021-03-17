@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d507ad_9803f012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-17T16:12:23Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments. ",
+      "revId": "d60be5caa03e8438b9c728866385803131cfadfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fac0f0e_63b818cd",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-17T16:12:23Z",
+      "side": 1,
+      "message": "Nit: Maybe .edit-survey or similar to be more descriptive?",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "d60be5caa03e8438b9c728866385803131cfadfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b81f02e_d8d5c1e6",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-03-17T16:12:23Z",
+      "side": 1,
+      "message": "Does using SHARED_STYLES in this way work as expected? My understanding before was that LitElement needed to use unsafeHTML or unsafeCSS in order to generate CSS based on variables.",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "d60be5caa03e8438b9c728866385803131cfadfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
