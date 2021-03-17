@@ -146,6 +146,69 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 }
 
+func (s *Server) provisionLacros(req *tls.ProvisionLacrosRequest, opName string) {
+	log.Printf("provisionLacros: started %v", opName)
+
+	// Set a timeout for provisioning Lacros.
+	// TODO(kimjae): Tie the context with timeout to op by passing to lroMgr.
+	ctx, cancel := context.WithTimeout(s.ctx, time.Hour)
+	defer cancel()
+
+	defer func() {
+		log.Printf("provisionLacros: finished %v", opName)
+	}()
+
+	setError := func(opErr *status.Status) {
+		if err := s.lroMgr.SetError(opName, opErr); err != nil {
+			log.Printf("provision: failed to set Operation error, %s", err)
+		}
+	}
+
+	p, err := newProvisionLacrosState(s, req)
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionLacros: failed to create provisionLacrosState, %s", err),
+			tls.ProvisionLacrosResponse_REASON_INVALID_REQUEST))
+		return
+	}
+
+	// Verify that the DUT is reachable.
+	addr, err := s.getSSHAddr(ctx, req.GetName())
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionLacros: DUT SSH address unattainable prior to provisioning Lacros, %s", err),
+			tls.ProvisionLacrosResponse_REASON_INVALID_REQUEST))
+		return
+	}
+
+	// Connect to the DUT.
+	disconnect, err := p.connect(ctx, addr)
+	if err != nil {
+		setError(newOperationError(
+			codes.FailedPrecondition,
+			fmt.Sprintf("provisionLacros: DUT unreachable prior to provisioning Lacros (SSH client), %s", err),
+			tls.ProvisionLacrosResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION))
+		return
+	}
+	defer disconnect()
+
+	// Provision Lacros onto the DUT.
+	if err := p.provisionLacros(ctx); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionLacros: failed to provision Lacros onto the DUT, %s", err),
+			tls.ProvisionLacrosResponse_REASON_PROVISIONING_FAILED))
+		return
+	}
+
+	// Lacros provisioning was successful!
+	if err := s.lroMgr.SetResult(opName, &tls.ProvisionLacrosResponse{}); err != nil {
+		log.Printf("provisionLacros: failed to set Opertion result for %v, %s", opName, err)
+	}
+}
+
 // runCmd interprets the given string command in a shell and returns the error if any.
 func runCmd(c *ssh.Client, cmd string) error {
 	s, err := c.NewSession()
@@ -172,10 +235,19 @@ func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 }
 
 // newOperationError is a helper in creating Operation_Error and marshals ErrorInfo.
-func newOperationError(c codes.Code, msg string, reason tls.ProvisionDutResponse_Reason) *status.Status {
+func newOperationError(c codes.Code, msg string, reason interface{}) *status.Status {
+	reasonStr := ""
+	switch v := reason.(type) {
+	case tls.ProvisionDutResponse_Reason:
+		reasonStr = v.String()
+	case tls.ProvisionLacrosResponse_Reason:
+		reasonStr = v.String()
+	default:
+		panic("Failed to get reason type")
+	}
 	s := status.New(c, msg)
 	s, err := s.WithDetails(&errdetails.ErrorInfo{
-		Reason: reason.String(),
+		Reason: reasonStr,
 	})
 	if err != nil {
 		panic("Failed to set status details")
