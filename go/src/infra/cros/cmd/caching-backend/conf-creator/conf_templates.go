@@ -53,8 +53,22 @@ http {
     {{ if .UpstreamHost }}
     server {{ .UpstreamHost }} fail_timeout=10s;
     server 127.0.0.1:8000 backup;
+    server 127.0.0.1:8001 backup;
+    server 127.0.0.1:8002 backup;
+    server 127.0.0.1:8003 backup;
+    server 127.0.0.1:8004 backup;
+    server 127.0.0.1:8005 backup;
+    server 127.0.0.1:8006 backup;
+    server 127.0.0.1:8007 backup;
     {{ else }}
     server 127.0.0.1:8000 fail_timeout=10s;
+    server 127.0.0.1:8001 fail_timeout=10s;
+    server 127.0.0.1:8002 fail_timeout=10s;
+    server 127.0.0.1:8003 fail_timeout=10s;
+    server 127.0.0.1:8004 fail_timeout=10s;
+    server 127.0.0.1:8005 fail_timeout=10s;
+    server 127.0.0.1:8006 fail_timeout=10s;
+    server 127.0.0.1:8007 fail_timeout=10s;
     {{ end }}
   }
   server {
