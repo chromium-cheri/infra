@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25658c53_e2573dda",
+        "filename": "chromeperf/tests/pipelines/write_signal_quality_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-17T01:15:39Z",
+      "side": 1,
+      "message": "Can we improve the test here so we can ensure we\u0027re actually creating the entities we expect (and that the score being computed is what we expect)?",
+      "revId": "e71a363b4e5cba72b166e8d4c73b029454709a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
