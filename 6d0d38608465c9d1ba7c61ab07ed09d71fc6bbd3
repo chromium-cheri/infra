@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fde3514_0e7c2cfc",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2021-03-17T16:36:18Z",
+      "side": 1,
+      "message": "Having json/bash output and this message seem incompatible. The entire purpose of machine readable output is to make automation possible.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "6d0d38608465c9d1ba7c61ab07ed09d71fc6bbd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
