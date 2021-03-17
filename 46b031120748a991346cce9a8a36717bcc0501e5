@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c5c8cae_47f3dc1e",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-17T19:55:45Z",
+      "side": 1,
+      "message": "Suggest adding additional context here and on line 83 in case we need to follow up.\n\n t.logf(\"handleConn: %s\", err)",
+      "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e2cfbde_b08d96f5",
         "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
         "patchSetId": 5
