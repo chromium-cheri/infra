@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd9ff17_8bfd0da9",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1374960
+      },
+      "writtenOn": "2021-03-18T15:45:44Z",
+      "side": 1,
+      "message": "this is just a code style change right? If so, consider leaving this file out",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 76
+      },
+      "revId": "eefc6de926aeb42d5e9b2730540dd42ff23defd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
