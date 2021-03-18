@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "054a1f76_1f872eb8",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-18T00:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5c8cae_47f3dc1e",
+      "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2cfbde_b08d96f5",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-17T19:53:58Z",
       "side": 1,
       "message": "only return if it\u0027s EOF?  and add a comment saying why we handle EOF\n\nalso per discussion we should t.Close() the tunnel.  The tunnelManager holding onto dead tunnels isn\u0027t a big problem.",
+      "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83cf893_7ea9b011",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-18T00:47:26Z",
+      "side": 1,
+      "message": "EOF handling and comment - Done.\n\nClosing the tunnel in handleConn creates deadlock because the Close method waits for t.wg to finish but calling t.Close() inside handleConn doesn\u0027t let t.wg finish.\n\nPotential solution will be add t.Close() after Line 55 in this file or calling the t.Close() as a goroutine before Line 78. Proposed solutions *may* require some additional code to track completion of t.Close().\n\nThoughts?",
+      "parentUuid": "0e2cfbde_b08d96f5",
       "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
