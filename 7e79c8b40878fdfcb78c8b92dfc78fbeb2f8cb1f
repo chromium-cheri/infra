@@ -661,6 +661,24 @@
       "parentUuid": "6e2ef878_ee512c7a",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678ec642_ac282b34",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:09:16Z",
+      "side": 1,
+      "message": "You\u0027re running curl from the DUT in the line below though.  Is there a particular reason we\u0027re curling from the DUT rather than from TLS besides the fact that there\u0027s not a cacheForDrone?  The topic has come up a few times, so I think we should just add a CacheForDrone.",
+      "parentUuid": "6bf7d4a2_9daa3d39",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -132,6 +132,30 @@
       },
       "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579cb1a0_b0d73585",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:09:16Z",
+      "side": 1,
+      "message": "Since its only dependency is ssh.Client, it can be a function rather than a method on provisionLacrosState.  Please don\u0027t make a utility package to try to \"share\" this code. \n\ngo/go-utility-packages\nhttps://www.youtube.com/watch?v\u003dPAAkCSZUG1c\u0026t\u003d9m28s",
+      "parentUuid": "c5aa637c_b25664b2",
+      "range": {
+        "startLine": 160,
+        "startChar": 31,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
