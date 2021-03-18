@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b5a95d_64bb09f2",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-18T19:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04a1db79_3fc4b4ba",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "71c46bb2f06176c6faa11c735ef179ac2d71897c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ee7875_39b7c727",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-17T23:56:08Z",
       "side": 1,
       "message": "s/json/text/ ?",
+      "range": {
+        "startLine": 4,
+        "startChar": 34,
+        "endLine": 4,
+        "endChar": 38
+      },
+      "revId": "71c46bb2f06176c6faa11c735ef179ac2d71897c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4832889_1912d4b6",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/testdata/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-18T19:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93ee7875_39b7c727",
       "range": {
         "startLine": 4,
         "startChar": 34,
@@ -78,6 +126,30 @@
       "side": 1,
       "message": "\u003e Nit: Please avoid \u0027master\u0027. Suggested replacements include \u0027main\u0027 and \u0027primary\u0027 and \u0027producer\u0027. Reach out to community@chromium.org if you have questions.\n\nPlease fix -- in this context, `main` should be a sufficient replacement.",
       "parentUuid": "2a5cb572_2e2a4f77",
+      "range": {
+        "startLine": 1834,
+        "startChar": 40,
+        "endLine": 1834,
+        "endChar": 46
+      },
+      "revId": "71c46bb2f06176c6faa11c735ef179ac2d71897c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fbb9dd_9f70b165",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/testdata/example-list-response.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-18T19:10:42Z",
+      "side": 1,
+      "message": "Thanks for chiming in, done! I also sent out https://crrev.com/c/2774262.",
+      "parentUuid": "d88150a0_1f20dc58",
       "range": {
         "startLine": 1834,
         "startChar": 40,
