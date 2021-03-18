@@ -16,6 +16,24 @@
       "message": "please provide more details of reason of migration",
       "revId": "e5aa25996d567bc3b9b57e9187a57186abf245a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030b0fed_bbf7799b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-18T03:01:34Z",
+      "side": 1,
+      "message": "In InvV2 this data was taken from Labconfig table \nhttps://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/cros/lab_inventory/api/v1/exporting_adapter.go;l\u003d395\n\nhttps://source.corp.google.com/chromeos_public/infra/proto/src/lab/device.proto;l\u003d26\n\n\nIn UFS, it is currently taken from Devconfig table. This CL changes this and takes data from Machine table(making it same as InvV2).",
+      "parentUuid": "1b1b8495_7dab6e68",
+      "revId": "e5aa25996d567bc3b9b57e9187a57186abf245a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
