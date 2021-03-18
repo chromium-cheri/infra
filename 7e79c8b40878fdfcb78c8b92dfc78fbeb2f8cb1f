@@ -20,6 +20,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2659886c_d573a991",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "You don\u0027t need the wrapping func",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9cedff_515a51a4",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "All of these that are only used once can be inlined.  Making them constants just means a reader has to needlessly jump around to file to understand the code.",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a63fe7_7d6e05db",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "struct shouldn\u0027t be called JSON.  JSON is an encoding format, the decoded data is not JSON.",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13a2dbe9_fe46352d",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 6
@@ -60,6 +117,121 @@
         "startChar": 2,
         "endLine": 47,
         "endChar": 19
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ea3a42_db3020c3",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "It\u0027s the name of the resource (DUT) for the request to operate on per https://google.aip.dev/",
+      "parentUuid": "6f8318ac_6a6cf7bb",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda9560d_32b316f3",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "These methods need some comments saying what they do",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce4c4db_7c38b24a",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "What\u0027s the point of the double wrapped function?  You already have a closure here.",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0939f813_4217e87f",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "These methods need some comments saying what they do",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d744cedb_6746f40f",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "Recommend pulling this method call out to Server.provisionLacros, so that there\u0027s consistency in that Server.provisionLacros is the level where you can see all of the step methods called on provisionLacrosState.",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9eb7dd9_eb487774",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "s/Gs/GS/\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 9
       },
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -108,6 +280,91 @@
         "endLine": 91,
         "endChar": 55
       },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb91b7dc_beea47d0",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "Suggest moving this generation into a helper function.",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09efc87_794bab54",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "Should make a helper to deduplicate the two sha256sum calls",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157d26bb_8b3e1521",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "Suggest moving the manifest file write to a helper",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb0360a_eb01fdb6",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "These methods need some comments saying what they do",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2ef878_ee512c7a",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T00:17:29Z",
+      "side": 1,
+      "message": "Is it necessary to download this to the DUT?",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
