@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8605d2c0_55de7a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1335267
+      },
+      "writtenOn": "2021-03-18T08:16:58Z",
+      "side": 1,
+      "message": "I\u0027ve set it to 500 QPS.  I think it will be up in the next few days.",
+      "parentUuid": "2bfc5d48_0778a810",
+      "revId": "fbb8045ac76c8a37ef128776d2abf1c918681cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa683bef_fb1a6869",
