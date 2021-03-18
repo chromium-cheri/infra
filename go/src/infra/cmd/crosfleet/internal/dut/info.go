@@ -19,7 +19,6 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/encoding/protojson"
 )
@@ -64,17 +63,17 @@ func (c *infoRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return fmt.Errorf("missing DUT hostname arg")
 	}
 	ctx := cli.GetContext(a, c, env)
-	return printDUTInfo(ctx, &c.authFlags, a.GetOut(), c.envFlags.Env().UFSService, c.json, args...)
+	ufsClient, err := newUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
+	if err != nil {
+		return err
+	}
+	return printDUTInfo(ctx, ufsClient, a.GetOut(), c.json, args...)
 }
 
 // printDUTInfo pretty-prints information about the DUT with the given hostname
 // to the command line.
-func printDUTInfo(ctx context.Context, authFlags *authcli.Flags, w io.Writer, ufsService string, json bool, hostnames ...string) error {
+func printDUTInfo(ctx context.Context, ufsClient ufsapi.FleetClient, w io.Writer, json bool, hostnames ...string) error {
 	ctx = contextWithOSNamespace(ctx)
-	ufsClient, err := newUFSClient(ctx, ufsService, authFlags)
-	if err != nil {
-		return err
-	}
 	for _, hostname := range hostnames {
 		correctedHostname := correctedHostname(hostname)
 		labSetup, err := ufsClient.GetMachineLSE(ctx, &ufsapi.GetMachineLSERequest{
@@ -97,19 +96,6 @@ func printDUTInfo(ctx context.Context, authFlags *authcli.Flags, w io.Writer, uf
 		fmt.Fprintf(w, "\n")
 	}
 	return nil
-}
-
-// newUFSClient returns a new client to interact with the Unified Fleet System.
-func newUFSClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsapi.FleetClient, error) {
-	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
-	if err != nil {
-		return nil, err
-	}
-	return ufsapi.NewFleetPRPCClient(&prpc.Client{
-		C:       httpClient,
-		Host:    ufsService,
-		Options: site.DefaultPRPCOptions,
-	}), nil
 }
 
 func printDUTInfoAsBashVariables(labSetup *ufspb.MachineLSE, machine *ufspb.Machine, w io.Writer) {
