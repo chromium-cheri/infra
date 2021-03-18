@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb700d41_57832d84",
+        "filename": "go/src/infra/appengine/karte/api/event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:31:56Z",
+      "side": 1,
+      "message": "idea was to rename the current Event to Action, so observations have a parent_{event \u003d\u003e action}",
+      "parentUuid": "47a72549_2992c8c4",
+      "revId": "d44032e0edb1f1d9c59bf65239d6ee6433f52990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbda5700_cf6fb583",
         "filename": "go/src/infra/appengine/karte/api/event.proto",
         "patchSetId": 6

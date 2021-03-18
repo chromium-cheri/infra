@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a540f2_b768ce57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:31:56Z",
+      "side": 1,
+      "message": "Do you want comments on the CL or doc?",
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b56a58c_2f26d1a5",
+        "filename": "go/src/infra/appengine/karte/api/event.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:31:56Z",
+      "side": 1,
+      "message": "What\u0027s neutral event?",
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
