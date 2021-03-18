@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f729f0cd_024336f1",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2659886c_d573a991",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9cedff_515a51a4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7aadf4_a96f56cc",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Thought it\u0027d be cleaner this way, but done!",
+      "parentUuid": "4f9cedff_515a51a4",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a63fe7_7d6e05db",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "struct shouldn\u0027t be called JSON.  JSON is an encoding format, the decoded data is not JSON.",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae9dba6_c01c1a0d",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "removed JSON.",
+      "parentUuid": "85a63fe7_7d6e05db",
       "range": {
         "startLine": 30,
         "startChar": 17,
@@ -146,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df62bfc_b024e749",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30ea3a42_db3020c3",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda9560d_32b316f3",
@@ -159,6 +243,24 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "These methods need some comments saying what they do",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae9a3f6_df24b818",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dda9560d_32b316f3",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb393636_547664f2",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Good point. Done",
+      "parentUuid": "4ce4c4db_7c38b24a",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0939f813_4217e87f",
@@ -193,6 +313,24 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "These methods need some comments saying what they do",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3948a2_034dcec6",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0939f813_4217e87f",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e92873_88165c57",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "It seems cleaner to keep this function on provisionLacrosState, so will defer cleanups on this for later.\nFollowing the pattern we used for provisioning OS.",
+      "parentUuid": "d744cedb_6746f40f",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9eb7dd9_eb487774",
@@ -227,6 +383,30 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "s/Gs/GS/\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5365cf62_708af309",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9eb7dd9_eb487774",
       "range": {
         "startLine": 82,
         "startChar": 7,
@@ -284,6 +464,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d6a63e_5b90ddb0",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56fa8be5_140e3ee9",
+      "range": {
+        "startLine": 91,
+        "startChar": 48,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb91b7dc_beea47d0",
@@ -297,6 +501,24 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "Suggest moving this generation into a helper function.",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a07d65_7e196447",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb91b7dc_beea47d0",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -318,6 +540,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81e52a0_bfa4a982",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09efc87_794bab54",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "157d26bb_8b3e1521",
@@ -331,6 +571,24 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "Suggest moving the manifest file write to a helper",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2a44d8_293a21f7",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157d26bb_8b3e1521",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -352,6 +610,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50aadcda_a4176468",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb0360a_eb01fdb6",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e2ef878_ee512c7a",
@@ -365,6 +641,24 @@
       "writtenOn": "2021-03-18T00:17:29Z",
       "side": 1,
       "message": "Is it necessary to download this to the DUT?",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf7d4a2_9daa3d39",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-18T03:39:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t actually download to the DUT, only returns a link that\u0027s accessible from the DUT I believe.",
+      "parentUuid": "6e2ef878_ee512c7a",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
