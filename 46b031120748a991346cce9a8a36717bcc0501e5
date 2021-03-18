@@ -86,6 +86,24 @@
       "parentUuid": "0e2cfbde_b08d96f5",
       "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf8aa14_c22f08ee",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-18T20:19:37Z",
+      "side": 1,
+      "message": "I missed the deadlock.  Let\u0027s just keep the lone return and keep things simple.",
+      "parentUuid": "b83cf893_7ea9b011",
+      "revId": "46b031120748a991346cce9a8a36717bcc0501e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
