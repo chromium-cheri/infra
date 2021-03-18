@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009136879",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2774265?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ac716871_6599797f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/leases.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-18T21:22:25Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 34,
+        "startChar": 160,
+        "endLine": 34,
+        "endChar": 161
+      },
+      "revId": "1a4ca9d63e57fc1a615a6bdf8416872757c4fa9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
