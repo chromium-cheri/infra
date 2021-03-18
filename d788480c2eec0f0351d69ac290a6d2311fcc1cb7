@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c69172_ba8cce67",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-18T20:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837ff84e_a1b7e1de",
+      "revId": "d788480c2eec0f0351d69ac290a6d2311fcc1cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6023749_78b8bf35",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-18T20:19:37Z",
       "side": 1,
       "message": "Don\u0027t need the colon",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "d788480c2eec0f0351d69ac290a6d2311fcc1cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bd20e5_68a955f9",
+        "filename": "go/src/infra/libs/sshtunnel/sshtunnel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-18T20:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6023749_78b8bf35",
       "range": {
         "startLine": 77,
         "startChar": 10,
