@@ -577,9 +577,14 @@ def CheckInclusiveLanguage(input_api, output_api):
   for f in input_api.AffectedFiles():
     for line_num, line in f.ChangedContents():
       for term, message, error in _NON_INCLUSIVE_TERMS:
+        # Any given line with a match should generate either an error or
+        # a warning, but not both.
         if IsExcludedFile(f, excluded_paths):
-          continue
-        CheckForMatch(f, line_num, line, term, message, error)
+          # Issue warnings if there are matches in an excluded path, even
+          # if we are generating errors for matches in non-exlcuded paths.
+          CheckForMatch(f, line_num, line, term, message, false)
+        else:
+          CheckForMatch(f, line_num, line, term, message, error)
 
   result = []
   if (warnings):
