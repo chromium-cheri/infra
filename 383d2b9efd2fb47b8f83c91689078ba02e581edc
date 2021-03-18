@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b8f404_e870678f",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-18T19:19:12Z",
+      "side": 1,
+      "message": "Done :)",
+      "parentUuid": "4dfd7062_79596ac1",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "383d2b9efd2fb47b8f83c91689078ba02e581edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287bf913_3e735586",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-18T01:14:00Z",
       "side": 1,
       "message": "This might be worth a comment, to indicate that this is a subdirectory where the templates are?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "383d2b9efd2fb47b8f83c91689078ba02e581edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32d111e_7e24e34e",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-18T19:19:12Z",
+      "side": 1,
+      "message": "Done (added a constant, and documented it).\n\nIdeally infra would switch to Go 1.16 so that we could use the new embedding support (https://blog.carlmjohnson.net/post/2021/how-to-use-go-embed/), but for now we will have to juggle relative paths.",
+      "parentUuid": "287bf913_3e735586",
       "range": {
         "startLine": 37,
         "startChar": 2,
