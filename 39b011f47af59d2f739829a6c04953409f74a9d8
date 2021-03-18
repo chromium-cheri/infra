@@ -33,6 +33,52 @@
       "message": "+mikenichols who is also taking on some ownership of test_runner",
       "revId": "39b011f47af59d2f739829a6c04953409f74a9d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6f96d6_84d15e5b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-18T01:34:36Z",
+      "side": 1,
+      "message": "Can you name this something more specific, like linkHostInfoFile? Hopefully that will (1) differentiate more from the (also vaguely named) prepareHostInfo, and (2) help readers know what\u0027s going on when this is called prejob.go.",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "39b011f47af59d2f739829a6c04953409f74a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d4064a_ae6b0953",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-18T01:34:36Z",
+      "side": 1,
+      "message": "To be more descriptive can we do something like:\n\nresultsDir :\u003d r.Config.GetTask().GetResultsDir()\nhostSubDir :\u003d fmt.Sprintf(\"provision_%s_os\", r.DutHostname)\nfullHostPath :\u003d filepath.Join(resultsDir, hostSubDir)\nif err :\u003d autil.linkHostInfoFile(resultsDir, fullHostPath, r.DutHostname); err !\u003d nil {\n\nI acknowledge these names are less conformant to Go\u0027s short variable names rules, but this whole package is full of overloaded terms which make reading/making changes harder.",
+      "range": {
+        "startLine": 343,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 108
+      },
+      "revId": "39b011f47af59d2f739829a6c04953409f74a9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
