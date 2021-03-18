@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45116a4b_b65d2735",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "period",
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7431c638_8adbbffc",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "there is no place called \"imageloader\". Be more specific, like \"imageloader cache directory\" or something like that. \n\nperiod at the end.",
+      "range": {
+        "startLine": 120,
+        "startChar": 80,
+        "endLine": 120,
+        "endChar": 91
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154edd7f_471b2e2c",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "\u003e \"iamge\" is a possible misspelling of \"image\".\n\nPlease fix.",
+      "parentUuid": "ac7084c2_413e6c31",
+      "range": {
+        "startLine": 120,
+        "startChar": 65,
+        "endLine": 120,
+        "endChar": 70
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c21c30a_38ea33f6",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "its a simple calculation, just do it in the GO side.",
+      "range": {
+        "startLine": 136,
+        "startChar": 83,
+        "endLine": 136,
+        "endChar": 109
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d9afe4_779f9045",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "I think it would be better before this to make sure the image.squash\u0027s size is a multiple of 4k otherwise this will append from the middle of the block.",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 46
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5aa637c_b25664b2",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-18T17:30:10Z",
+      "side": 1,
+      "message": "this seems like a utility function. Should it be here?",
+      "range": {
+        "startLine": 160,
+        "startChar": 31,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
