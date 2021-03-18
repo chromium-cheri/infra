@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ad44e4d_546967c8",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "add comment, e.g. what\u0027s the format of the name",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a569dce_59d32c93",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "add comment",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf24254_b4f59c21",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "start_time? consistent with end_time",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd72d110_e62fd375",
+        "filename": "go/src/infra/appengine/karte/api/event.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "generally, add comment of the fields. e.g. hard to tell what\u0027s parent name, the format of a case_name or name, if they\u0027re user-specified or automatically generated, could swarming_task_id be empty, ...",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b56a58c_2f26d1a5",
         "filename": "go/src/infra/appengine/karte/api/event.proto",
         "patchSetId": 11
@@ -31,6 +123,52 @@
       "writtenOn": "2021-03-18T20:31:56Z",
       "side": 1,
       "message": "What\u0027s neutral event?",
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ca57d9_507b58b0",
+        "filename": "go/src/infra/appengine/karte/api/observation.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "any example?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 50
+      },
+      "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0f8733_10957065",
+        "filename": "go/src/infra/appengine/karte/api/observation.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-18T22:15:53Z",
+      "side": 1,
+      "message": "add detailed comment to fields",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
       "revId": "8190293a8eb4d04a1b360c9cc206e41a811c5030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
