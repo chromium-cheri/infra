@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66c73a86_056266d5",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-19T16:08:08Z",
+      "side": 1,
+      "message": "Its preferable if the images are already 4k aligned. But since this is for testing, I think its fine to align + append. Maybe log warning on misalignment too?",
+      "parentUuid": "79f20b3b_db496738",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 46
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5aa637c_b25664b2",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 7
