@@ -22,6 +22,30 @@
       },
       "revId": "10f7c3bd86cd7cd5d0533ac3f9449a598b4c8133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23dc18c8_776973ae",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-19T23:39:37Z",
+      "side": 1,
+      "message": "cros_googler_desk is used by ATL lab. ATL realm gets assigned to it.",
+      "parentUuid": "4f30708a_9fb66462",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 8
+      },
+      "revId": "10f7c3bd86cd7cd5d0533ac3f9449a598b4c8133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
