@@ -94,6 +94,30 @@
       },
       "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89b467b_53efd24d",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T19:45:19Z",
+      "side": 1,
+      "message": "This structure looks good to me as there is the extra reboot required\nJust FYI, the stateful provision does another round of clobber as in the old flow.\nBut that\u0027s not block level, but just wanted to mention it.",
+      "parentUuid": "c25dda1b_f2c66070",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
