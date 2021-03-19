@@ -27,7 +27,7 @@ func TestMakePackages(t *testing.T) {
 
 	Convey("makePackages works", t, func() {
 		Convey("for a valid directory without exclusions", func() {
-			packages, err := makePackages("testdata/WalkDir", "test/prefix", nil, nil)
+			packages, err := makeXcodePackages("testdata/WalkDir", "test/prefix", nil, nil)
 			So(err, ShouldBeNil)
 			So(packages["mac"].Package, ShouldEqual, "test/prefix/mac")
 			So(packages["ios"].Package, ShouldEqual, "test/prefix/ios")
@@ -43,13 +43,19 @@ func TestMakePackages(t *testing.T) {
 			So(packages["mac"].Package, ShouldEqual, "test/prefix/mac")
 			So(packages["ios"].Data, ShouldResemble, []cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/ios.cipd_version"},
+				{File: path("A/B/b")},
+				{File: path("A/B/b2")},
+				{File: path("A/a")},
+				{File: path("C/c")},
+				{File: path("C/c2")},
+				{File: path("symlink")},
 			})
 		})
 
 		Convey("for a valid directory with exclusions", func() {
 			excludeAll := []string{"C/", "nonexistent"}
 			excludeMac := []string{"A/B/b2", "C/c2"}
-			packages, err := makePackages("testdata/WalkDir", "test/exclusions", excludeAll, excludeMac)
+			packages, err := makeXcodePackages("testdata/WalkDir", "test/exclusions", excludeAll, excludeMac)
 			So(err, ShouldBeNil)
 			So(packages["mac"].Package, ShouldEqual, "test/exclusions/mac")
 			So(packages["mac"].Data, ShouldResemble, []cipd.PackageChunkDef{
@@ -66,7 +72,7 @@ func TestMakePackages(t *testing.T) {
 		})
 
 		Convey("for a nonexistent directory", func() {
-			_, err := makePackages("testdata/nonexistent", "", nil, nil)
+			_, err := makeXcodePackages("testdata/nonexistent", "", nil, nil)
 			So(err, ShouldNotBeNil)
 		})
 	})

@@ -15,25 +15,45 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
-func installPackages(ctx context.Context, xcodeVersion, xcodeAppPath, cipdPackagePrefix string, kind KindType, serviceAccountJSON string) error {
+// Package name of iOS runtime in CIPD.
+const RuntimePackageName = "ios_runtime"
+
+const IOSRuntimeKind = KindType(RuntimePackageName)
+
+func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix string, kind KindType, serviceAccountJSON string) error {
 	cipdArgs := []string{
 		"-ensure-file", "-",
-		"-root", xcodeAppPath,
+		"-root", rootPath,
 	}
 	if serviceAccountJSON != "" {
 		cipdArgs = append(cipdArgs, "-service-account-json", serviceAccountJSON)
 	}
 	cipdCheckArgs := append([]string{"puppet-check-updates"}, cipdArgs...)
 	cipdEnsureArgs := append([]string{"ensure"}, cipdArgs...)
-	ensureSpec := cipdPackagePrefix + "/mac " + xcodeVersion + "\n"
-	if kind == iosKind {
-		ensureSpec += cipdPackagePrefix + "/ios " + xcodeVersion + "\n"
+
+	ensureSpec := ""
+	switch kind {
+	case macKind:
+		ensureSpec += cipdPackagePrefix + "/mac " + ref + "\n"
+	case iosKind:
+		ensureSpec += cipdPackagePrefix + "/mac " + ref + "\n" + cipdPackagePrefix + "/ios " + ref + "\n"
+	case IOSRuntimeKind:
+		ensureSpec += cipdPackagePrefix + "/" + RuntimePackageName + " " + ref + "\n"
+	default:
+		return errors.Reason("unknown package kind: %s", kind).Err()
 	}
+
 	// Check if `cipd ensure` will do something. Note: `cipd puppet-check-updates`
 	// returns code 0 when `cipd ensure` has work to do, and "fails" otherwise.
 	// TODO(sergeyberezin): replace this with a better option when
 	// https://crbug.com/788032 is fixed.
 	if err := RunWithStdin(ctx, ensureSpec, "cipd", cipdCheckArgs...); err != nil {
+		if kind != macKind && kind != iosKind {
+			return nil
+		}
+		// The rest logic ensures the Xcode is intact so it only applies to
+		// iosKind or macKind.
+		xcodeAppPath := rootPath
 		// Sometimes Xcode cache in bots loses Contents/Developer/usr and CIPD
 		// doesn't check if the package is intact. Add an additional check and
 		// only return when the directory exists.
@@ -61,8 +81,8 @@ func installPackages(ctx context.Context, xcodeVersion, xcodeAppPath, cipdPackag
 	//
 	// TODO(sergeyberezin): remove this once crbug.com/803158 is resolved and all
 	// currently used Xcode versions are re-uploaded.
-	if err := RunCommand(ctx, "chmod", "-R", "u+w", xcodeAppPath); err != nil {
-		return errors.Annotate(err, "failed to update Xcode.app permissions in %s", xcodeAppPath).Err()
+	if err := RunCommand(ctx, "chmod", "-R", "u+w", rootPath); err != nil {
+		return errors.Annotate(err, "failed to update package permissions in %s", rootPath).Err()
 	}
 	return nil
 }
@@ -139,7 +159,12 @@ func finalizeInstall(ctx context.Context, xcodeAppPath, xcodeVersion, packageIns
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		err := RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-runFirstLaunch")
 		if err != nil {
-			return errors.Annotate(err, "failed to install Xcode packages").Err()
+			return errors.Annotate(err, "failed when invoking xcodebuild -runFirstLaunch").Err()
+		}
+		// This command is needed to avoid a potential compile time issue.
+		err = RunCommand(ctx, "xcrun", "simctl", "list")
+		if err != nil {
+			return errors.Annotate(err, "failed when invoking `xcrun simctl list`").Err()
 		}
 		return nil
 	})
@@ -168,6 +193,7 @@ type InstallArgs struct {
 	kind                   KindType
 	serviceAccountJSON     string
 	packageInstallerOnBots string
+	withRuntime            bool
 }
 
 func installXcode(ctx context.Context, args InstallArgs) error {
@@ -176,6 +202,12 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	}
 	if err := installPackages(ctx, args.xcodeVersion, args.xcodeAppPath, args.cipdPackagePrefix, args.kind, args.serviceAccountJSON); err != nil {
 		return err
+	}
+	if args.withRuntime {
+		simulatorDirPath := filepath.Join(args.xcodeAppPath, XcodeIOSSimulatorRuntimeRelPath)
+		if err := installRuntime(ctx, "", args.xcodeVersion, simulatorDirPath, args.cipdPackagePrefix, args.serviceAccountJSON); err != nil {
+			return err
+		}
 	}
 	if needToAcceptLicense(ctx, args.xcodeAppPath, args.acceptedLicensesFile) {
 		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
@@ -186,4 +218,60 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 		return err
 	}
 	return enableDeveloperMode(ctx)
+}
+
+func resolveRef(ctx context.Context, packagePath, ref, serviceAccountJSON string) (string, error) {
+	resolveArgs := []string{"resolve", packagePath, "-version", ref}
+	if serviceAccountJSON != "" {
+		resolveArgs = append(resolveArgs, "-service-account-json", serviceAccountJSON)
+	}
+	err := RunCommand(ctx, "cipd", resolveArgs...)
+	if err != nil {
+		err = errors.Annotate(err, "Error when resolving runtime package with ref: %s", ref).Err()
+		return "", err
+	}
+	return ref, nil
+}
+
+// The
+func resolveRuntimeRef(ctx context.Context, runtimeVersion, xcodeVersion, packagePath, serviceAccountJSON string) (ref string, err error) {
+	if xcodeVersion != "" && runtimeVersion == "" {
+		searchRef := xcodeVersion
+		return resolveRef(ctx, packagePath, searchRef, serviceAccountJSON)
+	}
+	if xcodeVersion == "" && runtimeVersion != "" {
+		return resolveRef(ctx, packagePath, runtimeVersion, serviceAccountJSON)
+	}
+	if xcodeVersion != "" && runtimeVersion != "" {
+		searchRef := runtimeVersion + "_" + xcodeVersion
+		ref, err = resolveRef(ctx, packagePath, searchRef, serviceAccountJSON)
+		if ref != "" {
+			return ref, nil
+		}
+		searchRef = runtimeVersion
+		ref, err = resolveRef(ctx, packagePath, searchRef, serviceAccountJSON)
+		if ref != "" {
+			return ref, nil
+		}
+		searchRef = runtimeVersion + "_latest"
+		return resolveRef(ctx, packagePath, searchRef, serviceAccountJSON)
+	}
+	err = errors.Reason("Empty Xcode and runtime version to resolve runtime ref.").Err()
+	return "", err
+}
+
+func installRuntime(ctx context.Context, runtimeVersion, xcodeVersion, installPath, cipdPackagePrefix, serviceAccountJSON string) error {
+	if err := os.MkdirAll(installPath, 0700); err != nil {
+		return errors.Annotate(err, "failed to create a folder %s", installPath).Err()
+	}
+
+	packagePath := cipdPackagePrefix + "/" + RuntimePackageName
+	ref, err := resolveRuntimeRef(ctx, runtimeVersion, xcodeVersion, packagePath, serviceAccountJSON)
+	if err != nil {
+		return errors.Annotate(err, "failed to resolve runtime cipd ref. Xcode version: %s, runtime version: %s", xcodeVersion, runtimeVersion).Err()
+	}
+	if err := installPackages(ctx, ref, installPath, cipdPackagePrefix, IOSRuntimeKind, serviceAccountJSON); err != nil {
+		return err
+	}
+	return nil
 }
