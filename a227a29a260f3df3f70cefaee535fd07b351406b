@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b80967_1130f65f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-19T00:18:44Z",
+      "side": 1,
+      "message": "lgtm after comments are removed.",
+      "revId": "a227a29a260f3df3f70cefaee535fd07b351406b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f71667_a65e2630",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-03-19T00:18:44Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "bb47e364_985c99ee",
+      "range": {
+        "startLine": 805,
+        "startChar": 75,
+        "endLine": 805,
+        "endChar": 76
+      },
+      "revId": "a227a29a260f3df3f70cefaee535fd07b351406b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
