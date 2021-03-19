@@ -118,6 +118,30 @@
       },
       "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83da0e08_2093d844",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2021-03-19T20:09:11Z",
+      "side": 1,
+      "message": "Right, if we do a block-level wipe, that step is going to be a no-op. We probably can remove that path eventually if there\u0027s no use case for opting out of a block-level wipe.",
+      "parentUuid": "c89b467b_53efd24d",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "b5cf187caa3d6cf367777c52638654be5c75710c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
