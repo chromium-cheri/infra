@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579d7997_f7b0a461",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163331
+      },
+      "writtenOn": "2021-03-19T23:59:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7fe1e65a_0c4cdda7",
+      "revId": "67c46f4a05bbd21a1748bf32c2f7309f6acf2b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee781f5c_d2763f1b",
