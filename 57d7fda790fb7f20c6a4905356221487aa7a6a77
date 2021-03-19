@@ -75,6 +75,30 @@
       },
       "revId": "57d7fda790fb7f20c6a4905356221487aa7a6a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6995bbeb_f8618fdb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-19T21:48:58Z",
+      "side": 1,
+      "message": "Huh, I got dinged for the opposite in google3: go/go-style/decisions#got-before-want\n\nDo we subscribe to the google-wide conventions, or are there CrOS specific ones that dictate want before got?",
+      "parentUuid": "93dc9baf_cc6e1e59",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "57d7fda790fb7f20c6a4905356221487aa7a6a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
