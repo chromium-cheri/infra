@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdd44fa_b876c0da",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "Looks like the comment already includes this.  We can use a similar wording to\n\nhttps://pkg.go.dev/net#IPConn.LocalAddr\n\nThe Addr returned is shared by all invocations of LocalAddr, so do not modify it.\n\nThe slice returned may be shared, so do not modify it.",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8446d785_97bbd532",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "The way isExpired and refreshSubnets are split up will cause bugs in the future.  It is very surprising that calling isExpired() is not idempotent.\n\nRecommend making a single method refreshSubnets() that only refreshes when expired.  If you must have a forceRefreshSubnets() method, then you can add one.",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fb4dd8_0041811d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "Prefer not using svc abbreviation for service.  It\u0027s confusing since it\u0027s not standard and it sounds like an initialism like VCS, MVC, etc\n\nhttps://en.wikipedia.org/wiki/SVC",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0af067e_20aba4da",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "needs named return values since you can\u0027t tell what the strings are from the signature.",
+      "range": {
+        "startLine": 125,
+        "startChar": 54,
+        "endLine": 125,
+        "endChar": 68
+      },
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bbf010_cfd4748f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "This \"not changed yet\" is a separate test, can split it out to another subtest",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37dab32_3973811c",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T21:47:11Z",
+      "side": 1,
+      "message": "defer cancel should be right after the ctx line",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
