@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ded344_985d8d85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2021-03-19T03:09:39Z",
+      "side": 1,
+      "message": "Commented. ",
+      "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcaabc2_5df8a27e",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2021-03-19T03:09:39Z",
+      "side": 1,
+      "message": "For a warning, can we use a different warning message? \n\nI.E. \"Non-blocking warning - an instance of an non-inclusive term (blacklist, whitelist, master or slave) was detected in your change inside an exempted folder. Are you sure this was intended? Please verify this usage is necessary.\" \n\nSomething to this effect?",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 16
+      },
+      "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b26d6618_e3064af5",
@@ -14,6 +54,24 @@
       "writtenOn": "2021-03-19T02:20:38Z",
       "side": 1,
       "message": "Why would we want to generate a warning if the file is already excluded? \n\nIsn\u0027t that just generating unnecessary noise?",
+      "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bfb344_e051d73a",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2021-03-19T03:09:39Z",
+      "side": 1,
+      "message": "I asked for this due to experiencing the use case where I added an unrelated instance to an exempted folder to test and it was too easy to just add an instance.\n\nOur current exempted folder list is very large so the issue I am worried about are number of instances increasing since the majority of folders are being exempted. Therefore, we basically allow instances to grow with minimal prompts. \n\nWith this warning, it requires someone to consciously click pass this.",
+      "parentUuid": "b26d6618_e3064af5",
       "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
