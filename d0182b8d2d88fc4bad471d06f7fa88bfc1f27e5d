@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d288d7_c412d764",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T23:01:00Z",
+      "side": 1,
+      "message": "why not just pass in the reason as a string?",
+      "range": {
+        "startLine": 235,
+        "startChar": 56,
+        "endLine": 235,
+        "endChar": 65
+      },
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede79234_39bb0cf6",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T23:01:00Z",
+      "side": 1,
+      "message": "Think you put this TODO on the wrong call, should be in extractLacrosMetadata?",
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503572a1_f756019e",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-19T23:01:00Z",
+      "side": 1,
+      "message": "Suggest wrapping this in a padForBlockAlignment (name could be better) helper that fills out the block if needed and returns the final block count since all of the other variables here aren\u0027t used for anything else.",
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
