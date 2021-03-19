@@ -99,6 +99,30 @@
       },
       "revId": "57d7fda790fb7f20c6a4905356221487aa7a6a77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c22f7e0_da32ceff",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-19T21:54:45Z",
+      "side": 1,
+      "message": "Oh, that\u0027s embarrassing...you must be right here then.\n\nTime to switch the got/want order in all the go tests I\u0027ve written recently...",
+      "parentUuid": "6995bbeb_f8618fdb",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "57d7fda790fb7f20c6a4905356221487aa7a6a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
