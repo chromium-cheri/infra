@@ -16,6 +16,52 @@
       "message": "ping",
       "revId": "0ddfb6bfc2b35c3e65dafec07a4d64627843abcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0530ee_e2e4dc36",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-19T01:34:09Z",
+      "side": 1,
+      "message": "I believe this has changed to ServiceAccountJSONPath.",
+      "range": {
+        "startLine": 47,
+        "startChar": 74,
+        "endLine": 47,
+        "endChar": 89
+      },
+      "revId": "0ddfb6bfc2b35c3e65dafec07a4d64627843abcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc13987_a0b2f2db",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-19T01:34:09Z",
+      "side": 1,
+      "message": "Needs a defer?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "0ddfb6bfc2b35c3e65dafec07a4d64627843abcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
