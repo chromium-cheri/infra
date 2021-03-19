@@ -93,6 +93,30 @@
       },
       "revId": "a3e4fc3469c034f365e01e141c2e48925d149f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d63271_eaac8ec7",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T20:13:43Z",
+      "side": 1,
+      "message": "I believe in the lab, it\u0027ll go into a repair state and then get AdminRepair\u0027ed.\nNot 100% sure on this though.\n\nWhen provisioning fails, that\u0027s usually would have to be due to a bad image.",
+      "parentUuid": "ccea9ffc_41a4c4e3",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "a3e4fc3469c034f365e01e141c2e48925d149f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
