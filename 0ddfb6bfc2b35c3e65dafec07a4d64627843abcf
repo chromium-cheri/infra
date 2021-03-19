@@ -110,6 +110,30 @@
       },
       "revId": "0ddfb6bfc2b35c3e65dafec07a4d64627843abcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b98d505_55181dd4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-19T18:32:11Z",
+      "side": 1,
+      "message": "Hmm, I see. It looks like this needs to go after line 55, otherwise the UFS prpc request crashes with:\n\n\u003e fleet-tlw: NewUFSEnv: refresh subnets: fetch caching subnets: list caching service from UFS: rpc error: code \u003d Canceled desc \u003d prpc: when sending request: attempt canceled\n\u003e exit status 1",
+      "parentUuid": "6e81f02d_141a5955",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "0ddfb6bfc2b35c3e65dafec07a4d64627843abcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
