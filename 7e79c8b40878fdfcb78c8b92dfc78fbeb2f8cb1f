@@ -679,6 +679,24 @@
       "parentUuid": "6bf7d4a2_9daa3d39",
       "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ec6403_7bf0db77",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T01:56:55Z",
+      "side": 1,
+      "message": "Yeah CacheForDrone would be nice, but since there is no saying the URL returned by CacheForDut is accessible it was called from the DUT.\nShouldn\u0027t I be sticking with this?\n\nOtherwise, I can curl on TLS end, WDYT?\nCan also add a todo ;)",
+      "parentUuid": "678ec642_ac282b34",
+      "revId": "7e79c8b40878fdfcb78c8b92dfc78fbeb2f8cb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

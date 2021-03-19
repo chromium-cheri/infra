@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7d98b20_9fbec6d7",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T01:56:55Z",
+      "side": 1,
+      "message": "True 😊\nI\u0027ll get the stat + do the calc on TLS end.",
+      "parentUuid": "7c21c30a_38ea33f6",
+      "range": {
+        "startLine": 136,
+        "startChar": 83,
+        "endLine": 136,
+        "endChar": 109
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6d9afe4_779f9045",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 7
@@ -101,6 +125,30 @@
       "writtenOn": "2021-03-18T17:30:10Z",
       "side": 1,
       "message": "I think it would be better before this to make sure the image.squash\u0027s size is a multiple of 4k otherwise this will append from the middle of the block.",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 46
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f20b3b_db496738",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T01:56:55Z",
+      "side": 1,
+      "message": "Good point, we seem to never check that in all our code in multiple places.\nWhat should we do here?\nCheck and throw?\nOr align + append?",
+      "parentUuid": "c6d9afe4_779f9045",
       "range": {
         "startLine": 152,
         "startChar": 36,
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "Since its only dependency is ssh.Client, it can be a function rather than a method on provisionLacrosState.  Please don\u0027t make a utility package to try to \"share\" this code. \n\ngo/go-utility-packages\nhttps://www.youtube.com/watch?v\u003dPAAkCSZUG1c\u0026t\u003d9m28s",
       "parentUuid": "c5aa637c_b25664b2",
+      "range": {
+        "startLine": 160,
+        "startChar": 31,
+        "endLine": 160,
+        "endChar": 43
+      },
+      "revId": "8ab25361e02eb0e205ca1c80eb771bb9822cfeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603b744f_c7cf1ac9",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T01:56:55Z",
+      "side": 1,
+      "message": "Will make it a function",
+      "parentUuid": "579cb1a0_b0d73585",
       "range": {
         "startLine": 160,
         "startChar": 31,
