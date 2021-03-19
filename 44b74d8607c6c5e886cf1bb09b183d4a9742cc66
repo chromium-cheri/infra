@@ -46,6 +46,30 @@
       },
       "revId": "44b74d8607c6c5e886cf1bb09b183d4a9742cc66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb72bdf_882eaa78",
+        "filename": "go/src/infra/unifiedfleet/app/util/realm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2021-03-19T22:15:24Z",
+      "side": 1,
+      "message": "I think it should be fine, basically I was thinking in terms of xolabs which is a superset of satlab, moblab or any other partner distributed TLE.",
+      "parentUuid": "944ee4e9_7606ba54",
+      "range": {
+        "startLine": 136,
+        "startChar": 11,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "44b74d8607c6c5e886cf1bb09b183d4a9742cc66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
