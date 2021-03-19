@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1325fa_54694e62",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-19T04:13:57Z",
+      "side": 1,
+      "message": "I like the plan of doing it later. Resolving for now.",
+      "parentUuid": "0d499c97_c873babf",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c22af79_c1b9dc04",
@@ -337,6 +361,24 @@
       "side": 1,
       "message": "Sounds logical to me. In this CL, should we then set lastJob to the input \u0027j\u0027 to make that happen?",
       "parentUuid": "997e455b_e4cd5c00",
+      "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb8f408_af4a6886",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-19T04:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00acf7c6_b5ac2f72",
       "revId": "45686f08b52cc133c85a6c985eebcbbcde6a5899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
