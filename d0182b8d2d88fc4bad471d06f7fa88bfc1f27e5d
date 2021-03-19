@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff194105_b0ac52fa",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T23:38:05Z",
+      "side": 1,
+      "message": "It would then makes the callsites require the String() call as they are protos.\nCan we use this interface instead?",
+      "parentUuid": "c6d288d7_c412d764",
+      "range": {
+        "startLine": 235,
+        "startChar": 56,
+        "endLine": 235,
+        "endChar": 65
+      },
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ede79234_39bb0cf6",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 9
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-19T23:01:00Z",
       "side": 1,
       "message": "Think you put this TODO on the wrong call, should be in extractLacrosMetadata?",
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd219200_94de43e9",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T23:38:05Z",
+      "side": 1,
+      "message": "Good catch! silly mistake",
+      "parentUuid": "ede79234_39bb0cf6",
       "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2021-03-19T23:01:00Z",
       "side": 1,
       "message": "Suggest wrapping this in a padForBlockAlignment (name could be better) helper that fills out the block if needed and returns the final block count since all of the other variables here aren\u0027t used for anything else.",
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a32e99d_6553f71f",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-19T23:38:05Z",
+      "side": 1,
+      "message": "alignImageToPage as the func name\nDone",
+      "parentUuid": "503572a1_f756019e",
       "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
