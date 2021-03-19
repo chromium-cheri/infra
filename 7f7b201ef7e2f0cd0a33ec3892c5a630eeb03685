@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8d006e_e0737600",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/cache.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbdd44fa_b876c0da",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8446d785_97bbd532",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d6b12f_af98c825",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8446d785_97bbd532",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7fb4dd8_0041811d",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-03-19T21:47:11Z",
       "side": 1,
       "message": "Prefer not using svc abbreviation for service.  It\u0027s confusing since it\u0027s not standard and it sounds like an initialism like VCS, MVC, etc\n\nhttps://en.wikipedia.org/wiki/SVC",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f95283_aabfc794",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fb4dd8_0041811d",
       "range": {
         "startLine": 95,
         "startChar": 8,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ba94f9_08b75003",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0af067e_20aba4da",
+      "range": {
+        "startLine": 125,
+        "startChar": 54,
+        "endLine": 125,
+        "endChar": 68
+      },
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04bbf010_cfd4748f",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f730fe_4b5ba7b6",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bbf010_cfd4748f",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37dab32_3973811c",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-03-19T21:47:11Z",
       "side": 1,
       "message": "defer cancel should be right after the ctx line",
+      "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c865e45_13336102",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-19T23:19:19Z",
+      "side": 1,
+      "message": "Oops, my bad.",
+      "parentUuid": "f37dab32_3973811c",
       "revId": "7f7b201ef7e2f0cd0a33ec3892c5a630eeb03685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
