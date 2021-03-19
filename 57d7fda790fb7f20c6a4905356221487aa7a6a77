@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4636d19_01d29e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-19T21:46:06Z",
+      "side": 1,
+      "message": "The json files that are uploaded are test_data for hostinfo_test.go. The code that will actually be invoked writes the appropriate label (cros-version:${desired}) to the actual host info file.",
+      "parentUuid": "7b7ad2f9_7107f817",
+      "revId": "57d7fda790fb7f20c6a4905356221487aa7a6a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93dc9baf_cc6e1e59",
