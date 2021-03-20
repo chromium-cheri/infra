@@ -16,6 +16,24 @@
       "message": "Can we define a flag, say \u0027-gsa-server-count` (the default can be 1) and we use a loop to generate the list here?",
       "revId": "d7ea97145a4a5735a97ea5707a2c56044451b07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b42583b_724cec3e",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-20T00:19:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e77132e_0379f08c",
+      "revId": "d7ea97145a4a5735a97ea5707a2c56044451b07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
