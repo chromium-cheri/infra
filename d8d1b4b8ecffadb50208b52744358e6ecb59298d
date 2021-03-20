@@ -74,6 +74,24 @@
       "parentUuid": "b26d6618_e3064af5",
       "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903b2ebf_5185a3d0",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-03-20T02:14:06Z",
+      "side": 1,
+      "message": "That\u0027s understandable. \n\nHowever, I worry that there will be too many false positives, i.e., we\u0027ll be warning too often on changes that are already exempt, and that\u0027ll just annoy people and train them to ignore the warning.\n\nCan we try not doing a warning for a while and see how it goes?",
+      "parentUuid": "c3bfb344_e051d73a",
+      "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
