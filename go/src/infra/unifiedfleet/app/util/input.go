@@ -214,8 +214,8 @@ func FormatDHCPHostnames(names []string) []string {
 	return names
 }
 
-// GetEmtpyDeploymentRecord initialize an empty MachineLSE deployment record object by given serial number.
-func GetEmtpyDeploymentRecord(serialNumber string) *ufspb.MachineLSEDeployment {
+// FormatDeploymentRecord initialize a MachineLSE deployment record object by hostname and given serial number.
+func FormatDeploymentRecord(hostname, serialNumber string) *ufspb.MachineLSEDeployment {
 	return &ufspb.MachineLSEDeployment{
 		Hostname:             GetHostnameWithNoHostPrefix(serialNumber),
 		SerialNumber:         serialNumber,
