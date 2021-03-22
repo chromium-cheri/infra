@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bfd659_78ef1e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-22T23:44:59Z",
+      "side": 1,
+      "message": "This way is easier, actually, since $AR is set to cross-compile specific values in the dockcross containers.",
+      "revId": "82466a4de9fc2a004429aafc8a67d9e4b5d5f826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f8bfef3_3245f906",
