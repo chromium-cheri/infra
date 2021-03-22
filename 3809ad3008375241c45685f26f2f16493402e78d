@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c8afec_1d6a02d7",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-22T01:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e9d702_b4b3ce4e",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "3809ad3008375241c45685f26f2f16493402e78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc3f4d7e_4e63ebc4",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-22T01:03:18Z",
       "side": 1,
       "message": "Doesn\u0027t auth_service need third party?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 75
+      },
+      "revId": "3809ad3008375241c45685f26f2f16493402e78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b00bf0_625867ee",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-22T01:08:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3f4d7e_4e63ebc4",
       "range": {
         "startLine": 134,
         "startChar": 0,
