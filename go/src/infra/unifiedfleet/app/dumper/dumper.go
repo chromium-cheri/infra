@@ -68,7 +68,7 @@ func InitServer(srv *server.Server, opts Options) {
 }
 
 func run(ctx context.Context, minInterval time.Duration) {
-	cron.Run(ctx, minInterval, cron.EVERY, dump)
+	cron.Run(ctx, minInterval, cron.DAILY, dump)
 }
 
 func dump(ctx context.Context) error {
