@@ -10,6 +10,7 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/pkg/errors"
 )
@@ -26,6 +27,32 @@ type HostInfo struct {
 func HostInfoFilePath(rootDir, host string) string {
 	f := fmt.Sprintf("%s.store", host)
 	return filepath.Join(rootDir, hostInfoSubDir, f)
+}
+
+// NeedsCrosVersionOrJobRepo checks whether the host info
+// file at the given path has either a job_repo_url attribute
+// or a cros-version label. It returns true if neither is
+// present.
+func NeedsCrosVersionOrJobRepo(filePath string) (bool, error) {
+	data, err := ioutil.ReadFile(filePath)
+	if err != nil {
+		return false, errors.Wrap(err, "add label to host info file")
+	}
+	hostInfo := HostInfo{}
+	if err := json.Unmarshal([]byte(data), &hostInfo); err != nil {
+		return false, errors.Wrap(err, "add label to host info file")
+	}
+	for key := range hostInfo.Attributes {
+		if key == "job_repo_url" {
+			return false, nil
+		}
+	}
+	for _, label := range hostInfo.Labels {
+		if strings.HasPrefix(label, "cros-version:") {
+			return false, nil
+		}
+	}
+	return true, nil
 }
 
 func AddLabelToHostInfoFile(filePath, label string) error {

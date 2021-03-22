@@ -40,3 +40,20 @@ func TestAddLabelToHostInfoFile(t *testing.T) {
 		t.Fatalf("file mismatch.\ngot: %v\n\nexpected: %v", string(preData), string(postData))
 	}
 }
+
+func TestNeedsCrosVersionOrJobRepo(t *testing.T) {
+	_, err := NeedsCrosVersionOrJobRepo("test_data/foo.json")
+	assert.ErrorContains(t, err, "no such file")
+
+	needs, err := NeedsCrosVersionOrJobRepo("test_data/host_info_pre.json")
+	assert.NilError(t, err)
+	if !needs {
+		t.Fatalf("NeedsCrosVersionOrJobRepo(test_data/host_info_pre.json) != true")
+	}
+
+	needs, err = NeedsCrosVersionOrJobRepo("test_data/host_info_with_info.json")
+	assert.NilError(t, err)
+	if needs {
+		t.Fatalf("NeedsCrosVersionOrJobRepo(test_data/host_info_with_info.json) != false")
+	}
+}

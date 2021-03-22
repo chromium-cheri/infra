@@ -338,13 +338,22 @@ func provisionChromeOSBuildViaTLS(ctx context.Context, bt *backgroundTLS, r *pho
 		return &phosphorus.PrejobResponse{State: phosphorus.PrejobResponse_SUCCEEDED}, nil
 	}
 
-	logging.Infof(ctx, "Adding chromeos-version label to host file")
+	// Check to see if the host info file is missing both job_repo_url and cros-version.
+	// If so, we'll need to write cros-version.
 	resultsDir := r.Config.GetTask().GetResultsDir()
-	err := atutil.AddLabelToHostInfoFile(
-		atutil.HostInfoFilePath(resultsDir, r.DutHostname),
-		fmt.Sprintf("%s:%s", chromeOSBuildKey, desired))
+	hostInfoFilePath := atutil.HostInfoFilePath(resultsDir, r.DutHostname)
+	needsInfo, err := atutil.NeedsCrosVersionOrJobRepo(hostInfoFilePath)
 	if err != nil {
 		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+	}
+	if needsInfo {
+		logging.Infof(ctx, "Adding chromeos-version label to host file")
+		err := atutil.AddLabelToHostInfoFile(
+			hostInfoFilePath,
+			fmt.Sprintf("%s:%s", chromeOSBuildKey, desired))
+		if err != nil {
+			return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		}
 	}
 
 	logging.Infof(ctx, "Copying host file")
