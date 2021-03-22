@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9dfa83_b0375500",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-22T23:32:30Z",
+      "side": 1,
+      "message": "nit: you don\u0027t really need to use uint for these.  For comparison, array indexes in Go are int even though they can\u0027t be negative.",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "42bd1e0cca9632d6c3171fd33bde8f45ed3f5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958f4f8c_00c72e53",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-22T23:32:30Z",
+      "side": 1,
+      "message": "You can do loops in templates.  It\u0027s better to do it in the template than to mix template formatting and printf formatting.\n\ncheck https://pkg.go.dev/text/template\n\n {{ range .Ports -}}\n server 127.0.0.1:{{.}} fail_timeout\u003d10s;\n {{ end -}}\n\nIt looks like only range loops are supported, so you still have to define a method that builds a slice of the ports unfortunately.",
+      "revId": "42bd1e0cca9632d6c3171fd33bde8f45ed3f5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389c384e_71f41bdb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-22T23:32:30Z",
+      "side": 1,
+      "message": "nit (not this CL): you can define types to make the unit clearer, e.g. \n\n type gigabyte int",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "42bd1e0cca9632d6c3171fd33bde8f45ed3f5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
