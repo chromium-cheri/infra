@@ -408,7 +408,6 @@ func waitForOp(ctx context.Context, bt *backgroundTLS, op *longrunning.Operation
 		// TODO(pprabhu) Surface detailed errors up.
 		// See https://docs.google.com/document/d/12w5pPntorUY1cgDHHxT3Nu6wdhVox288g5_BnyKCPOE/edit#heading=h.fj6zbs6kop08
 		err := fmt.Errorf("Operation failed: (code: %d, message: %+v, details: %s", s.Code, s.Message, s.Details)
-		logging.Errorf(ctx, err.Error())
 		return &phosphorus.PrejobResponse{State: phosphorus.PrejobResponse_FAILED}, err
 	}
 	return &phosphorus.PrejobResponse{State: phosphorus.PrejobResponse_SUCCEEDED}, nil
