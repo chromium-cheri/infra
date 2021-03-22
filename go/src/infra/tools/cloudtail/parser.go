@@ -53,6 +53,7 @@ func StdParser() LogParser {
 		&puppetLogsParser{},
 		&apacheErrorLogsParser{time.Local},
 		&glogLogsParser{},
+		&lucipyLogParser{},
 	}
 }
 
@@ -348,6 +349,56 @@ func (p *glogLogsParser) ParseLogLine(line string) *Entry {
 }
 
 func (p *glogLogsParser) MergeLogLine(line string, e *Entry) bool {
+	e.TextPayload += "\n" + line
+	return true
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+var (
+	// https://source.chromium.org/chromium/infra/infra/+/main:luci/client/utils/logging_utils.py;l=185;drc=8bd684954b02647a9fb036d9852f4017bf6953b4
+	lucipyLogRe = regexp.MustCompile(
+		`^` +
+			`(\d+)` + // Process ID
+			// https://source.chromium.org/chromium/infra/infra/+/main:luci/client/utils/logging_utils.py;l=156;drc=8bd684954b02647a9fb036d9852f4017bf6953b4
+			` (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}.\d{3})` + // %Y-%m-%d %H:%M:%S.%fff
+			` ([IWEC]):` + // Severity
+			` (.*)`) // Message
+
+	lucipyLogSeverities = map[string]Severity{
+		"I": Info,
+		"W": Warning,
+		"E": Error,
+		"C": Critical,
+	}
+)
+
+type lucipyLogParser struct{}
+
+func (p *lucipyLogParser) ParseLogLine(line string) *Entry {
+	if matches := lucipyLogRe.FindStringSubmatch(line); matches != nil {
+		processID := matches[1]
+		timestamp, err := time.Parse(time.RFC3339Nano, fmt.Sprintf("%sT%s000000Z", matches[2], matches[3]))
+		if err != nil {
+			return nil
+		}
+		severity := matches[4]
+		message := matches[5]
+
+		return &Entry{
+			Timestamp:   timestamp,
+			Severity:    lucipyLogSeverities[severity],
+			TextPayload: message,
+			ParsedBy:    p,
+			Labels: map[string]string{
+				"processID": processID,
+			},
+		}
+	}
+	return nil
+}
+
+func (p *lucipyLogParser) MergeLogLine(line string, e *Entry) bool {
 	e.TextPayload += "\n" + line
 	return true
 }
