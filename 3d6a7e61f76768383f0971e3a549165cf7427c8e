@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4599d6db_b9c2c40b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-22T21:45:29Z",
+      "side": 1,
+      "message": "Suggest\n  for i:\u003d0; i\u003c ...; i+\u003d1 {\n    ...\n  }",
+      "revId": "3d6a7e61f76768383f0971e3a549165cf7427c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
