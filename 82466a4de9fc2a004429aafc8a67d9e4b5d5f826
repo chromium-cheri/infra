@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8bfef3_3245f906",
+        "filename": "3pp/git/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-03-22T23:14:18Z",
+      "side": 1,
+      "message": "Poking around a bit, it seems like the more standard way of doing this is to override AR\u003dgcc-ar rather than dealing with ARFLAGS (though they should be equivalent).",
+      "revId": "82466a4de9fc2a004429aafc8a67d9e4b5d5f826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
