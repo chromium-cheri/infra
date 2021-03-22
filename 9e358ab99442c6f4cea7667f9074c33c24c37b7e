@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2d1dcb3_92e9e68a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-22T23:34:37Z",
+      "side": 1,
+      "message": "We\u0027re using the legacy ssh config/key on drones here.  Per comment, this code is temporary and should be long gone by the time we\u0027re able to remove the legacy ssh config on drones.",
+      "parentUuid": "c58d311e_afa10616",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "9e358ab99442c6f4cea7667f9074c33c24c37b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dd7a90a_6368c59b",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/cache/ufsenv.go",
         "patchSetId": 13
