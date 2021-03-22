@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4ac354_3503ee92",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-22T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ee22704_05000fb0",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 4
+      },
+      "revId": "1cf09b76fdbba26790498bcfeb39a639afd2be8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c01aec_cfe369ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-20T05:24:21Z",
       "side": 1,
       "message": "make it a helper function together with line 104-124",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "1cf09b76fdbba26790498bcfeb39a639afd2be8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e947df6_ade34a6a",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-22T18:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c01aec_cfe369ee",
       "range": {
         "startLine": 83,
         "startChar": 3,
