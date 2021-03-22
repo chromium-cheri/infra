@@ -16,6 +16,52 @@
       "message": "Still LGTM",
       "revId": "6604e1a2a5249aae8dc34d3b359bf8792ff3c49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c733f7a8_0793f8a2",
+        "filename": "go/src/infra/tools/cloudtail/parser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-22T17:41:36Z",
+      "side": 1,
+      "message": "nit: Logs, to be consistent with all other *LogsParser",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "6604e1a2a5249aae8dc34d3b359bf8792ff3c49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdc5b44_8b97d333",
+        "filename": "go/src/infra/tools/cloudtail/parser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-22T17:41:36Z",
+      "side": 1,
+      "message": "no Debug severity?",
+      "range": {
+        "startLine": 369,
+        "startChar": 1,
+        "endLine": 372,
+        "endChar": 16
+      },
+      "revId": "6604e1a2a5249aae8dc34d3b359bf8792ff3c49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
