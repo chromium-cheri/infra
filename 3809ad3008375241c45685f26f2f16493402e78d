@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a126a6_6fa6c833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-03-22T01:03:18Z",
+      "side": 1,
+      "message": "I was making the same CL. Thank you!",
+      "revId": "3809ad3008375241c45685f26f2f16493402e78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e9d702_b4b3ce4e",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-03-22T01:03:18Z",
+      "side": 1,
+      "message": "nit: appengine_third_party may be better? as there is another third_party dir under client/ .",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "3809ad3008375241c45685f26f2f16493402e78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3f4d7e_4e63ebc4",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-03-22T01:03:18Z",
+      "side": 1,
+      "message": "Doesn\u0027t auth_service need third party?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 75
+      },
+      "revId": "3809ad3008375241c45685f26f2f16493402e78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
