@@ -24,8 +24,31 @@ const (
 // nginxConfData contains information about the node which is necessary to
 // create the nginx.conf file.
 type nginxConfData struct {
-	UpstreamHost  string
-	CacheSizeInGB uint
+	UpstreamHost   string
+	CacheSizeInGB  uint
+	GSAServerCount uint
+	GSAInitialPort uint
+}
+
+// CreateUpstreamList generates the nginx.conf gs_archive_server upstream list.
+func (n nginxConfData) CreateUpstreamList() string {
+	return n.createServerList("server 127.0.0.1:%d fail_timeout=10s;")
+}
+
+// CreateUpstreamList generates the nginx.conf gs_archive_server backup server list.
+func (n nginxConfData) CreateBackupList() string {
+	return n.createServerList("server 127.0.0.1:%d backup;")
+}
+
+func (n nginxConfData) createServerList(templateStr string) string {
+	var result []string
+	i := uint(0)
+	for i < n.GSAServerCount {
+		result = append(result, fmt.Sprintf(templateStr, n.GSAInitialPort+i))
+		i += 1
+	}
+	// Add indent after EOL for better formatting in the conf file.
+	return strings.TrimSpace(strings.Join(result[:], "\n    "))
 }
 
 // keepalivedConfData contains information about the node which is necessary to

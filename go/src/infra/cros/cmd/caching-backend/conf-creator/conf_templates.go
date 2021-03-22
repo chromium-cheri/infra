@@ -52,9 +52,9 @@ http {
   upstream gs_archive_servers {
     {{ if .UpstreamHost }}
     server {{ .UpstreamHost }} fail_timeout=10s;
-    server 127.0.0.1:8000 backup;
+    {{ .CreateBackupList }}
     {{ else }}
-    server 127.0.0.1:8000 fail_timeout=10s;
+    {{ .CreateUpstreamList }}
     {{ end }}
   }
   server {
