@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c3b8a3_9bfc9075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-22T20:44:14Z",
+      "side": 1,
+      "message": "An attempt to fix failures like https://ci.chromium.org/p/chromeos/builders/test_runner/test_runner/b8852033669714561360",
+      "revId": "60984cbbc1f3c68d8626e64c80b4ac94044a288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2c4124_8daa0c7c",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-22T20:44:14Z",
+      "side": 1,
+      "message": "I made this fn more specific because I wanted to include additional file manipulation without having to do io twice. Given that setting cros-version was the only use of the original AddLabelToHostInfoFile, I think this is ok.",
+      "revId": "60984cbbc1f3c68d8626e64c80b4ac94044a288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
