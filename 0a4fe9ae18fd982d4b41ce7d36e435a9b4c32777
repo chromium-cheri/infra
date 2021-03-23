@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009243812",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2780254?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e020f9f_4455d084",
+        "filename": "recipes/recipes/cv_testing/try.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-23T01:49:02Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 14,
+        "startChar": 23,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "0a4fe9ae18fd982d4b41ce7d36e435a9b4c32777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
