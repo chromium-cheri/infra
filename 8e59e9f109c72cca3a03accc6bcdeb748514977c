@@ -16,6 +16,24 @@
       "message": "I can\u0027t really tell; how can you know that infra failure should actually be a failure?",
       "revId": "8e59e9f109c72cca3a03accc6bcdeb748514977c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4666c51_ed704863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-23T22:33:07Z",
+      "side": 1,
+      "message": "Thanks for asking this question, I double checked with kimjae@ and had misunderstood; this is indeed a problem that needs to be fixed (kimjae addresses in crrev.com/c/2782400)",
+      "parentUuid": "9137a1a9_760031f1",
+      "revId": "8e59e9f109c72cca3a03accc6bcdeb748514977c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
