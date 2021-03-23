@@ -33,6 +33,69 @@
       "message": "LGTM! Thanks Sarthak, +2 for Allen",
       "revId": "b760d02973ab533a5e3617997a94275e90534c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f7f02d_5ee3efc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-23T00:07:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "b760d02973ab533a5e3617997a94275e90534c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5782c2d5_526c59d3",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-23T00:07:38Z",
+      "side": 1,
+      "message": "This should be inheriting from the overall provision context which is ctx above (same for sshCtx below).",
+      "range": {
+        "startLine": 110,
+        "startChar": 41,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "b760d02973ab533a5e3617997a94275e90534c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bf9f0e_2ed86715",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-23T00:07:38Z",
+      "side": 1,
+      "message": "clobber is wipe?  I think wipe is easier to understand, to me:\n\nclobber \u003d\u003d overwrite partition tables\nwipe \u003d\u003d zero everything",
+      "range": {
+        "startLine": 107,
+        "startChar": 25,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "b760d02973ab533a5e3617997a94275e90534c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
