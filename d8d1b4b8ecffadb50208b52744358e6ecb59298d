@@ -92,6 +92,24 @@
       "parentUuid": "c3bfb344_e051d73a",
       "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46a4408_65aed630",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2021-03-23T02:07:36Z",
+      "side": 1,
+      "message": "Sure. Let\u0027s get this CL in a place where it\u0027s ready to land and we can hold on this until after we rollout in chromium/src and I gather some metrics on instances. \n\nSean, can you follow-up on the message comment in this CL and we can park this CL temporarily until later. WDYT?",
+      "parentUuid": "903b2ebf_5185a3d0",
+      "revId": "d8d1b4b8ecffadb50208b52744358e6ecb59298d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
