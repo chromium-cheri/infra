@@ -22,6 +22,30 @@
       },
       "revId": "9ba2285d894ed9c267f1006ffa4ca7df680af121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4037b522_83189ad6",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-23T07:31:52Z",
+      "side": 1,
+      "message": "Yes.\n\nNeed to change the way how UFS gives out data to other services.\nWill keep a note.",
+      "parentUuid": "72502498_371b90a2",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "9ba2285d894ed9c267f1006ffa4ca7df680af121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
