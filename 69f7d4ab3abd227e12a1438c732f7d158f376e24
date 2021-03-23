@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185e8b3d_ee32c99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-23T17:12:33Z",
+      "side": 1,
+      "message": "I finally have some (hopefully) helpful feedback for you.",
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335e2ce9_c05d85a8",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-23T17:12:33Z",
+      "side": 1,
+      "message": "Given that we\u0027re dealing with step objects and step name strings, I would have called this stepName to make it more obvious it\u0027s not a buildbucketpb.Step object.",
+      "range": {
+        "startLine": 109,
+        "startChar": 70,
+        "endLine": 109,
+        "endChar": 74
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfa3101_0f92b1a8",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-23T17:12:33Z",
+      "side": 1,
+      "message": "I see this checks if the steps exists on the build, but do we also need to check the status of that step?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b5fdf5_3c4c8aff",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1478595
+      },
+      "writtenOn": "2021-03-23T17:12:33Z",
+      "side": 1,
+      "message": "Similar to above, I would have called this ctpExecuteStepName to make it obvious it\u0027s a string, but not a big deal.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
