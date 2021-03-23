@@ -31,6 +31,7 @@ var (
 	wiringAddr = flag.String("wiring-addr", "127.0.0.1:7152", "address (host:port) to use for tlslib integration tests")
 	dutName    = flag.String("dut", "", "DUT name to use for tlslib integration tests")
 	build      = flag.String("build", "banjo-release/R90-13809.0.0", `build (in format of "<board>-<build_type>/<version>") to use for tlslib integration tests`)
+	viaProxy   = flag.Bool("via-proxy", false, "expose the fake Omaha via a proxy")
 )
 
 // TestFakeOmahaIntegration tests CreateFakeOmaha and DeleteFakeOmaha in a real
@@ -96,7 +97,8 @@ func TestFakeOmahaIntegration(t *testing.T) {
 						GsPathPrefix: fmt.Sprintf("gs://chromeos-image-archive/%s", *build),
 					},
 				},
-				Payloads: []*tls.FakeOmaha_Payload{{Type: tls.FakeOmaha_Payload_FULL}},
+				Payloads:        []*tls.FakeOmaha_Payload{{Type: tls.FakeOmaha_Payload_FULL}},
+				ExposedViaProxy: *viaProxy,
 			},
 		})
 		if err != nil {
