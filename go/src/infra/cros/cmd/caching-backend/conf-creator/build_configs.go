@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"strconv"
 	"strings"
 
 	models "infra/unifiedfleet/api/v1/models"
@@ -24,8 +25,20 @@ const (
 // nginxConfData contains information about the node which is necessary to
 // create the nginx.conf file.
 type nginxConfData struct {
-	UpstreamHost  string
-	CacheSizeInGB uint
+	UpstreamHost   string
+	CacheSizeInGB  uint
+	GSAServerCount uint
+	GSAInitialPort uint
+}
+
+// Ports generates a list of ports for the gs_archive_server upstream or backup
+// list.
+func (n nginxConfData) Ports() []string {
+	var ports []string
+	for i := uint(0); i < n.GSAServerCount; i += 1 {
+		ports = append(ports, strconv.Itoa(int(n.GSAInitialPort+i)))
+	}
+	return ports
 }
 
 // keepalivedConfData contains information about the node which is necessary to
