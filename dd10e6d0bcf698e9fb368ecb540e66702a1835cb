@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "714671a6_71283c50",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-23T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ffd06a_b9692f30",
+      "range": {
+        "startLine": 176,
+        "startChar": 34,
+        "endLine": 176,
+        "endChar": 38
+      },
+      "revId": "dd10e6d0bcf698e9fb368ecb540e66702a1835cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b2aa75_6a3d2f4c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-22T23:53:32Z",
       "side": 1,
       "message": "nit: suggest returning 0 since that\u0027s conventional in Go.",
+      "range": {
+        "startLine": 178,
+        "startChar": 9,
+        "endLine": 178,
+        "endChar": 11
+      },
+      "revId": "dd10e6d0bcf698e9fb368ecb540e66702a1835cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa9306b_81e9999f",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-23T01:12:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b2aa75_6a3d2f4c",
       "range": {
         "startLine": 178,
         "startChar": 9,

@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dcc2a3_74d01676",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-03-23T01:12:00Z",
+      "side": 1,
+      "message": "SG, changed the callsites to .String()",
+      "parentUuid": "cf2ae5a4_e6b4b54a",
+      "range": {
+        "startLine": 235,
+        "startChar": 56,
+        "endLine": 235,
+        "endChar": 65
+      },
+      "revId": "d0182b8d2d88fc4bad471d06f7fa88bfc1f27e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede79234_39bb0cf6",
