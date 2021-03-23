@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03061b68_a30e5dda",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-23T23:23:09Z",
+      "side": 0,
+      "message": "There\u0027s no `main` in luci-go.",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "8b0b8ed705c0aaca894295ce12ccfc1fb2417d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a852d78_4ae96b2f",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-23T23:23:09Z",
+      "side": 0,
+      "message": "Same here. There\u0027s no main in luci-py.",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 35
+      },
+      "revId": "8b0b8ed705c0aaca894295ce12ccfc1fb2417d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
