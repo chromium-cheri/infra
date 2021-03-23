@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ad8428a_534391aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-23T18:33:49Z",
+      "side": 1,
+      "message": "Thanks!! Very helpful for sure.",
+      "parentUuid": "185e8b3d_ee32c99f",
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "335e2ce9_c05d85a8",
         "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-23T17:12:33Z",
       "side": 1,
       "message": "Given that we\u0027re dealing with step objects and step name strings, I would have called this stepName to make it more obvious it\u0027s not a buildbucketpb.Step object.",
+      "range": {
+        "startLine": 109,
+        "startChar": 70,
+        "endLine": 109,
+        "endChar": 74
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2dc881_5f83dd00",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-23T18:33:49Z",
+      "side": 1,
+      "message": "Fair point; changed to stepName.",
+      "parentUuid": "335e2ce9_c05d85a8",
       "range": {
         "startLine": 109,
         "startChar": 70,
@@ -66,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1593512a_d9554d30",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-23T18:33:49Z",
+      "side": 1,
+      "message": "Not all step failures cause the build to fail, but for the steps we\u0027re checking, it\u0027s sufficient just to know that the step exists, because a failed step status should have caused the build to fail, and we confirmed that the build\u0027s overall status is Status_STARTED before entering this block. I\u0027ll add a comment that makes this inferral explicit.\n\nI think it\u0027s better to keep this function \u0027dumb\u0027 on what the step is actually doing, and add more complex logic if we really need it. But it opens a can of worms if we want to look at what the step status is, since steps all behave differently.",
+      "parentUuid": "0dfa3101_0f92b1a8",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 43
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70b5fdf5_3c4c8aff",
         "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2021-03-23T17:12:33Z",
       "side": 1,
       "message": "Similar to above, I would have called this ctpExecuteStepName to make it obvious it\u0027s a string, but not a big deal.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "69f7d4ab3abd227e12a1438c732f7d158f376e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13626297_3e5ccb7c",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-03-23T18:33:49Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "70b5fdf5_3c4c8aff",
       "range": {
         "startLine": 44,
         "startChar": 1,
