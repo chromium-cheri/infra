@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7f4eb9_21f3d4e1",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-23T23:37:47Z",
+      "side": 1,
+      "message": "What will happen to downstream recipe repos that depend on both \"infra\" and \"depot_tools\", if they still use \"master\" for depot_tools?",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "f549d73382a5f8e59e6f6237b4c8e757378bcffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
