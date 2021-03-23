@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e939bba_d21e9bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-03-23T18:14:57Z",
+      "side": 1,
+      "message": "Consider using\n\n  luci.recipe.defaults.cipd_version.set(\u0027refs/heads/main\u0027)\n\nin main.star to switch the default globally\n",
+      "revId": "25e3739c89da9d0fdb6649e7e5cb67725adfd6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
