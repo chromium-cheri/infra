@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c916ec5c_40a84549",
+        "filename": "go/src/infra/appengine/karte/api/event.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-23T03:34:13Z",
+      "side": 1,
+      "message": "keeping parent child connection. Done,",
+      "parentUuid": "bb700d41_57832d84",
+      "revId": "d44032e0edb1f1d9c59bf65239d6ee6433f52990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbda5700_cf6fb583",
