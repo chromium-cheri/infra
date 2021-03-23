@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e999077_aa23008c",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-23T23:15:58Z",
+      "side": 1,
+      "message": "check if board/model is empty here as well.",
+      "revId": "a4fcd900eb623cbb81a18cc74c3c2739294d87c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
