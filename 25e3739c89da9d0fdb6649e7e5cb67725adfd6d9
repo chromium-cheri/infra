@@ -16,6 +16,24 @@
       "message": "Consider using\n\n  luci.recipe.defaults.cipd_version.set(\u0027refs/heads/main\u0027)\n\nin main.star to switch the default globally\n",
       "revId": "25e3739c89da9d0fdb6649e7e5cb67725adfd6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e3b92d_f8ebdd9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-23T18:20:46Z",
+      "side": 1,
+      "message": "Hm, good call; I\u0027ll update the other luci.recipe invocations to explicitly say master instead.",
+      "parentUuid": "9e939bba_d21e9bcc",
+      "revId": "25e3739c89da9d0fdb6649e7e5cb67725adfd6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
