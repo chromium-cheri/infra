@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b316b77_65ff189b",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-23T23:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ff01bf_cc3db3a2",
+      "range": {
+        "startLine": 23,
+        "startChar": 28,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "f549d73382a5f8e59e6f6237b4c8e757378bcffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7f4eb9_21f3d4e1",
