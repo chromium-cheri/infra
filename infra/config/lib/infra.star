@@ -32,6 +32,7 @@ def recipe(name, use_bbagent = True):
         name = name,
         recipe = recipe,
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/infra",
+        cipd_version = "refs/heads/main",
         use_bbagent = use_bbagent,
     )
 
@@ -50,7 +51,7 @@ def cq_group(name, repo = None, tree_status_host = None):
         name = name,
         watch = cq.refset(
             repo = repo or infra.REPO_URL,
-            refs = ["refs/heads/master", "refs/heads/main"],
+            refs = ["refs/heads/main"],
         ),
         tree_status_host = tree_status_host,
         retry_config = cq.RETRY_NONE,
