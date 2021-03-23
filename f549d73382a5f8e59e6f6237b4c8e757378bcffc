@@ -69,6 +69,30 @@
       },
       "revId": "f549d73382a5f8e59e6f6237b4c8e757378bcffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047a691f_27a2f39a",
+        "filename": "infra/config/recipes.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-03-23T23:45:44Z",
+      "side": 1,
+      "message": "The bundles are self-contained and based entirely on recipes.cfg contents in the downstream repos.\n\nWe do need to update them in recipes.cfg though :)",
+      "parentUuid": "6c7f4eb9_21f3d4e1",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "f549d73382a5f8e59e6f6237b4c8e757378bcffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
