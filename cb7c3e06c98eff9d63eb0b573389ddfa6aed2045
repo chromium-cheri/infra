@@ -33,6 +33,24 @@
       "message": "I think we still require copyright headers in the infra/infra repository. Please add one from surrounding files?",
       "revId": "cb7c3e06c98eff9d63eb0b573389ddfa6aed2045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e99570_df80e934",
+        "filename": "go/src/infra/chromeperf/pinpoint/assertions/assertions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-24T19:46:28Z",
+      "side": 1,
+      "message": "Whoops, I always forget this sort of thing. I\u0027ll send a CL for the other files I\u0027ve created too.",
+      "parentUuid": "4603fba5_43f660b3",
+      "revId": "cb7c3e06c98eff9d63eb0b573389ddfa6aed2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
