@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed92af2_89b85642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-03-24T05:16:01Z",
+      "side": 1,
+      "message": "could we split this CL to minor ones? e.g. First clean up test variables/descriptions, then deprecate the labels",
+      "revId": "c1a94cc77a8d13708610d7cb62c7f29573052d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
