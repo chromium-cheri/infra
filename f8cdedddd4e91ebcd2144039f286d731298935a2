@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0721db_011a312b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-24T07:56:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c09d45_36de7114",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-24T07:56:51Z",
+      "side": 1,
+      "message": "Turns out this can be \"-\" so it\u0027s piped to stdout, this way we can probably use popen (or the equivalent) to get the data.",
+      "range": {
+        "startLine": 183,
+        "startChar": 52,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
