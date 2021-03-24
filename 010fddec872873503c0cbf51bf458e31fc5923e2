@@ -16,6 +16,47 @@
       "message": "grr, I\u0027m not going to fix that purple stuff 😞\nI\u0027ll do `No-Try: True` and move on.",
       "revId": "010fddec872873503c0cbf51bf458e31fc5923e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41fed95d_bbd27e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-03-24T22:25:53Z",
+      "side": 1,
+      "message": "sgtm:)\n\nfwiw, the purple should go away if you rebase onto the remote HEAD since your upstream CL is ladned already.",
+      "parentUuid": "c6326b41_27f4164a",
+      "revId": "010fddec872873503c0cbf51bf458e31fc5923e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8fdcd2_48d9f3c5",
+        "filename": "recipes/recipes/cv_testing/tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-03-24T22:25:53Z",
+      "side": 1,
+      "message": "nit: Is this really needed?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "010fddec872873503c0cbf51bf458e31fc5923e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
