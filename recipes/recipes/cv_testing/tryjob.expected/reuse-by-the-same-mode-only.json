@@ -1,0 +1,12 @@
+[
+  {
+    "cmd": [],
+    "name": "Dummy step to set output properties",
+    "~followup_annotations": [
+      "@@@SET_BUILD_PROPERTY@$recipe_engine/cq/output@{\"reuse\": [{\"modeRegexp\": \"DRY_RUN\"}]}@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]

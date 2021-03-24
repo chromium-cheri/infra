@@ -1,0 +1,39 @@
+# Copyright 2021 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+"""Recipe to test LUCI CQ/CV itself."""
+
+from PB.recipes.infra.cv_testing import tryjob as pb
+
+DEPS = [
+  'recipe_engine/buildbucket',
+  'recipe_engine/cq',
+  'recipe_engine/properties',
+  'recipe_engine/step',
+]
+
+PROPERTIES = pb.Input
+
+
+def RunSteps(api, properties):
+  step_res = api.step('Dummy step to set output properties', cmd=None)
+  if properties.reuse_own_mode_only:
+    api.cq.allow_reuse_for(api.cq.run_mode)
+
+
+def GenTests(api):
+  def test(name, *args):
+    return api.test(
+        name,
+        api.cq(run_mode=api.cq.DRY_RUN),
+        api.buildbucket.try_build(),
+        *args)
+
+  yield test(
+      'any-reuse',
+  )
+  yield test(
+      'reuse-by-the-same-mode-only',
+      api.properties(reuse_own_mode_only=True),
+  )
