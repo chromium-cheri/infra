@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9108aee5_4a30cd19",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/interface_factory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "I will use Congbin\u0027s UFS client instead once it is merged. Will remove most of this code and modify mocks to work with his client.",
+      "parentUuid": "dbad8b72_be7a28b2",
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4cefb4_285c72c6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-04T20:49:54Z",
       "side": 1,
       "message": "Strongly recommend against using context to pass values around.\n\nAFAICT all of your use cases can be handled by passing the server value around with a suitable interface",
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce87a79_be842048",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/testing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4cefb4_285c72c6",
       "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7079ac56_2c2b5191",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8cd185_c66fb21c",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6ea72e8_3e626d40",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-03-04T20:49:54Z",
       "side": 1,
       "message": "Does this need to be exported?  It looks like it\u0027s only used in GetUFSDeviceLicenses below",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94be613a_98c49f8d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6ea72e8_3e626d40",
       "range": {
         "startLine": 46,
         "startChar": 5,
@@ -127,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "411993cf_112986be",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa45ca8d_b0170b01",
+      "range": {
+        "startLine": 80,
+        "startChar": 77,
+        "endLine": 80,
+        "endChar": 94
+      },
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92591859_623072a1",
@@ -140,6 +248,24 @@
       "writtenOn": "2021-03-04T20:49:54Z",
       "side": 1,
       "message": "assertion libraries are discouraged in Go.  Also, tests should contain everything needed to understand them, including any fake setup.  I can\u0027t tell where the fake setup to return \"test-windows-10-pro-license\" is coming from reading only this test.",
+      "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be310b26_9fcbe93f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-24T22:32:39Z",
+      "side": 1,
+      "message": "What\u0027s the reason for discouraging assertions? They seem to be the pattern used across UFS and Inventory v2 so that\u0027s why I used them.",
+      "parentUuid": "92591859_623072a1",
       "revId": "d4a6a99ea6104bd06a573e9ef179808cde5a8c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
