@@ -39,6 +39,30 @@
       },
       "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42303e12_adaf3118",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-24T16:35:23Z",
+      "side": 1,
+      "message": "There is non-JSON text output written on stdout, which makes it impossible to discriminate the data in the general case :( e.g.:\n\n    $ git cl issue --json -\n    Issue number: 2773445 (https://chromium-review.googlesource.com/2773445)\n    {\"gerrit_host\": \"chromium-review.googlesource.com\", \"gerrit_project\": \"infra/infra\", \"issue_url\": \"https://chromium-review.googlesource.com/2773445\", \"issue\": 2773445}\n\nI originally had it write to /dev/stderr and collected the output that way, but I decided that was not the best strategy since the tool may very well start writing messages to stderr as well (or instead), breaking our code. Writing to a separate file is a bit clunky but I think it\u0027s the least likely to break long-term.\n\n(PS: the way to collect stdout/stderr is to set exec.Cmd.Stdout or ...Stderr to some io.Writer you want the data to be written to https://golang.org/pkg/os/exec/#Cmd)",
+      "parentUuid": "75c09d45_36de7114",
+      "range": {
+        "startLine": 183,
+        "startChar": 52,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
