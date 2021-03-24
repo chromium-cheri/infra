@@ -71,6 +71,30 @@
       },
       "revId": "477ecece0a46c8fd7fea5e846f783129553c5675",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae36cd0_3fa7f338",
+        "filename": "python_pb2/go/chromium/org/luci/cv/api/config/v2/cq_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-24T12:53:28Z",
+      "side": 1,
+      "message": "Yes, CV is so far merely re-implementing what CQDaemon does, inheriting all its configs.",
+      "parentUuid": "19281edd_2a5e5d3b",
+      "range": {
+        "startLine": 25,
+        "startChar": 3462,
+        "endLine": 25,
+        "endChar": 3471
+      },
+      "revId": "477ecece0a46c8fd7fea5e846f783129553c5675",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
