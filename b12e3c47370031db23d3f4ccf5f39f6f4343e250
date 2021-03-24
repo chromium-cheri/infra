@@ -20,6 +20,86 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a18b9c0_710198b9",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "https://google.aip.dev/122#fields-representing-another-resource\n\n[\n\n        (google.api.resource_reference) \u003d {\n            type: \"karte.appspot.com/Case\"\n        }\n    ]",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c39d62_95ac758c",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "It should be \"case\". https://google.aip.dev/122#fields-representing-another-resource",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ff3241_0b2e3884",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "https://google.aip.dev/122#fields-representing-another-resource\n\n[\n        (google.api.resource_reference) \u003d {\n            type: \"unified-fleet-system.appspot.com/Asset\"\n        }\n    ]",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41982e1_cd7abb34",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "It should be \"asset\". https://google.aip.dev/122#fields-representing-another-resource",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e0ff1c6_ddaf9ab1",
         "filename": "go/src/infra/appengine/karte/api/action.proto",
         "patchSetId": 14
@@ -83,6 +163,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "933fd439_fc637d4a",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "https://google.aip.dev/122#fields-representing-another-resource\n\n[\n\n        (google.api.resource_reference) \u003d {\n            type: \"karte.appspot.com/Observation\"\n        }\n    ]",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e7d3df_4c98a3d5",
         "filename": "go/src/infra/appengine/karte/api/case.proto",
         "patchSetId": 14
@@ -117,6 +214,40 @@
       "writtenOn": "2021-03-24T17:55:17Z",
       "side": 1,
       "message": "Does it help to add a field which stores the info of how/why this case was opened or who opened the case?",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4518db4d_3f6b4f23",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "It should be \"asset\". https://google.aip.dev/122#fields-representing-another-resource\n\n[\n\n        (google.api.resource_reference) \u003d {\n            type: \"unified-fleet-system.appspot.com/Asset\"\n        }\n    ]",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc019685_6e6fb15f",
+        "filename": "go/src/infra/appengine/karte/api/observation.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T18:06:40Z",
+      "side": 1,
+      "message": "It should be \"action\"\n\n[\n\n        (google.api.resource_reference) \u003d {\n            type: \"karte.appspot.com/Action\"\n        }\n    ]",
       "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
