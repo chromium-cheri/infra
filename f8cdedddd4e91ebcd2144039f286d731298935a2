@@ -88,6 +88,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e249d7_570383b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-24T17:29:38Z",
+      "side": 1,
+      "message": "ah, that makes sense 😊",
+      "parentUuid": "f6fe5f55_3d658411",
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22d39be_673e3bb7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-03-24T17:29:38Z",
+      "side": 1,
+      "message": "ioutil is deprecated\n\nalso I *think* a bit more standard approach is to create a temp dir, e.g. with https://pkg.go.dev/os#MkdirTemp and then use any file name inside that dir. Then you don\u0027t have to close the fd",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 20
+      },
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75c09d45_36de7114",
