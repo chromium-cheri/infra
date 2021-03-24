@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5da6349_46437271",
+        "filename": "go/src/infra/cros/tlslib/fake_omaha_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-24T21:44:24Z",
+      "side": 1,
+      "message": "Don\u0027t make this a flag, add another test for the proxy mode.",
+      "revId": "3ed2621f694dc71fb19832ed18eead2f1c0bbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
