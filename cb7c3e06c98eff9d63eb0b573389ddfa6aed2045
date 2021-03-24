@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cb3c0a_81be9664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-24T07:53:34Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cb7c3e06c98eff9d63eb0b573389ddfa6aed2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4603fba5_43f660b3",
+        "filename": "go/src/infra/chromeperf/pinpoint/assertions/assertions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-24T07:53:34Z",
+      "side": 1,
+      "message": "I think we still require copyright headers in the infra/infra repository. Please add one from surrounding files?",
+      "revId": "cb7c3e06c98eff9d63eb0b573389ddfa6aed2045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
