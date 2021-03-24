@@ -16,6 +16,23 @@
       "message": "Jeff, could you review the logic of this change?",
       "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb33acb7_f777e3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2021-03-24T03:03:03Z",
+      "side": 1,
+      "message": "non-owner lgtm",
+      "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
