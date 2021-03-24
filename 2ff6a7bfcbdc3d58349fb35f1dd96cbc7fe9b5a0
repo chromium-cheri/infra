@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8930e8d9_dde8bc91",
+        "filename": "go/src/infra/cmd/labpack/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-24T22:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d314d4_3f1b4440",
+      "revId": "2ff6a7bfcbdc3d58349fb35f1dd96cbc7fe9b5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c511ff0e_cbf31857",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-24T21:54:22Z",
       "side": 1,
       "message": "This should be under go/src/infra/cros/cmd",
+      "revId": "2ff6a7bfcbdc3d58349fb35f1dd96cbc7fe9b5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83a5cd7_0c8695e5",
+        "filename": "go/src/infra/cmd/labpack/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-24T22:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c511ff0e_cbf31857",
       "revId": "2ff6a7bfcbdc3d58349fb35f1dd96cbc7fe9b5a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3a5dab_25fd5d13",
+        "filename": "go/src/infra/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-24T22:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5383fd28_9771664a",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "2ff6a7bfcbdc3d58349fb35f1dd96cbc7fe9b5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87dc00cf_d7aaa284",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-03-24T21:54:22Z",
       "side": 1,
       "message": "All logs should be consistent capitalized",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "2ff6a7bfcbdc3d58349fb35f1dd96cbc7fe9b5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1c897e_0c0dedc6",
+        "filename": "go/src/infra/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-03-24T22:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87dc00cf_d7aaa284",
       "range": {
         "startLine": 26,
         "startChar": 13,
