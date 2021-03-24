@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58da0eda_2de12bde",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-24T18:11:19Z",
+      "side": 1,
+      "message": "ioutil is deprecated in Go 1.16, the infra repo seems to set up Go 1.15.10 for me. I can\u0027t use os.MkdirTemp because it is not in Go 1.15 (https://pkg.go.dev/os@go1.15.10).\n\nAm I holding the infra repository wrong?",
+      "parentUuid": "b22d39be_673e3bb7",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 20
+      },
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75c09d45_36de7114",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
         "patchSetId": 1
