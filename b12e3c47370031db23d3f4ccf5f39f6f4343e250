@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e84e72_c4b96c61",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "Use this instead. Same for other files.\n\nimport \"google/api/resource.proto\";",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0ff1c6_ddaf9ab1",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "ACTIONSTATUS_UNSPECIFIED\n\nhttps://google.aip.dev/126",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0204259_7a2aa44a",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "\"on\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 56,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb07af07_28435b35",
+        "filename": "go/src/infra/appengine/karte/api/action.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "\"observations\" - plural\n\nhttps://google.aip.dev/144",
+      "range": {
+        "startLine": 58,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e7d3df_4c98a3d5",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "nit: \"opened\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e23dbd_a1729f3f",
+        "filename": "go/src/infra/appengine/karte/api/case.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-24T17:55:17Z",
+      "side": 1,
+      "message": "Does it help to add a field which stores the info of how/why this case was opened or who opened the case?",
+      "revId": "b12e3c47370031db23d3f4ccf5f39f6f4343e250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
