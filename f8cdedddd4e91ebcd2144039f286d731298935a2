@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d0f922_54c277bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-24T19:37:07Z",
+      "side": 1,
+      "message": "Went with just abstracting out the call entirely. The exec.Command integration is no longer tested, but it was a bit contrived before anyway.",
+      "parentUuid": "baf0ff83_a0ded974",
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b22d39be_673e3bb7",
@@ -167,6 +185,30 @@
       "side": 1,
       "message": "ah, that\u0027s a bummer.\n\nI think either is fine:\n- land as is\n- use https://pkg.go.dev/io/ioutil#TempDir",
       "parentUuid": "58da0eda_2de12bde",
+      "range": {
+        "startLine": 174,
+        "startChar": 14,
+        "endLine": 174,
+        "endChar": 20
+      },
+      "revId": "f8cdedddd4e91ebcd2144039f286d731298935a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6e2707_7519c5a9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-24T19:37:07Z",
+      "side": 1,
+      "message": "Oh duh I should have thought of using ioutil.TempDir! I chose that route and it did end up looking cleaner. I appreciate the suggestion.",
+      "parentUuid": "5a60a17a_36ae2e67",
       "range": {
         "startLine": 174,
         "startChar": 14,
