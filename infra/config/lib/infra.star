@@ -46,11 +46,14 @@ def console_view(name, title, repo = None):
 
 def cq_group(name, repo = None, tree_status_host = None):
     """Defines a CQ group watching refs/heads/*."""
+    refs = ["refs/heads/main"]
+    if repo and repo != infra.REPO_URL:
+        refs.append("refs/heads/master")
     luci.cq_group(
         name = name,
         watch = cq.refset(
             repo = repo or infra.REPO_URL,
-            refs = ["refs/heads/master", "refs/heads/main"],
+            refs = refs,
         ),
         tree_status_host = tree_status_host,
         retry_config = cq.RETRY_NONE,
