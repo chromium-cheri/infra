@@ -39,6 +39,30 @@
       },
       "revId": "e40869613968da9e1d43ece7891bdd48020c3a37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75f5169_fefecfab",
+        "filename": "3pp/cpython3/python_mod_gen.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-03-25T04:27:02Z",
+      "side": 1,
+      "message": "Yeah it\u0027s pretty gross. To their credit it\u0027s at least well-documented and easy to find, once I knew where to look.",
+      "parentUuid": "68e1c7f1_1bb65aab",
+      "range": {
+        "startLine": 53,
+        "startChar": 36,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "e40869613968da9e1d43ece7891bdd48020c3a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
