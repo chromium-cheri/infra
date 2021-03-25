@@ -1,0 +1,20 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package karte;
+
+option go_package = "infra/appengine/karte/api/v1;api";
+
+import "google/api/resource.proto";
+
+// Next Tag : 2
+message Observation {
+    option (google.api.resource) = {
+        type: "karte.appspot.com/Observation"
+        pattern: "observations/{observation}"
+    };
+    string name = 1;
+};
