@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84348b86_f7ce90a8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-25T23:41:45Z",
+      "side": 1,
+      "message": "s/list/slice/ to be consistent with Go",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "61dd342c10d4093e6237bf8aad1dea53be9572f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae456f7_f97051a2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-25T23:41:45Z",
+      "side": 1,
+      "message": "nit: s/generates/returns/  For the caller it\u0027s not important if the slice is \"generated\" or not.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "61dd342c10d4093e6237bf8aad1dea53be9572f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
