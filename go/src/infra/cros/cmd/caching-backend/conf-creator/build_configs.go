@@ -26,6 +26,7 @@ const (
 // create the nginx.conf file.
 type nginxConfData struct {
 	UpstreamHost   string
+	VirtualIP      string
 	CacheSizeInGB  uint
 	GSAServerCount uint
 	GSAInitialPort uint

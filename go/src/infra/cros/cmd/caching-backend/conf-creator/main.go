@@ -82,15 +82,19 @@ func innerMain() error {
 	var k = keepalivedConfData{}
 	switch {
 	case nodeIP == service.GetPrimaryNode() || nodeName == service.GetPrimaryNode():
+		vip := nodeVirtualIP(service)
 		n.UpstreamHost = net.JoinHostPort(service.GetSecondaryNode(), strconv.Itoa(int(service.GetPort())))
+		n.VirtualIP = vip
 		k.UnicastPeer = service.GetSecondaryNode()
-		k.VirtualIP = nodeVirtualIP(service)
+		k.VirtualIP = vip
 		// Keepalived configuration uses the following non-inclusive language.
 		k.State = "MASTER"
 		k.Priority = 150
 	case nodeIP == service.GetSecondaryNode() || nodeName == service.GetSecondaryNode():
+		vip := nodeVirtualIP(service)
+		n.VirtualIP = vip
 		k.UnicastPeer = service.GetPrimaryNode()
-		k.VirtualIP = nodeVirtualIP(service)
+		k.VirtualIP = vip
 		k.State = "BACKUP"
 		k.Priority = 99
 	default:
