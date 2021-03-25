@@ -16,6 +16,23 @@
       "message": "Ratcheting this up to generate an error. Since this is what we want to enable for chromium/src we should try it out in infra/infra first.",
       "revId": "f7d3536f1f300b109a87d66c5dd0baa598b15552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55013980_92064fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180206
+      },
+      "writtenOn": "2021-03-25T21:25:54Z",
+      "side": 1,
+      "message": "Competing CL: https://chromium-review.googlesource.com/c/infra/infra/+/2787449\nLet\u0027s commit one of these. ",
+      "revId": "f7d3536f1f300b109a87d66c5dd0baa598b15552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
