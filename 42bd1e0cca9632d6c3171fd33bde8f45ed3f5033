@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4030b6e5_6be08db2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/conf_templates.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-25T18:30:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "958f4f8c_00c72e53",
+      "revId": "42bd1e0cca9632d6c3171fd33bde8f45ed3f5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "389c384e_71f41bdb",
@@ -54,6 +72,30 @@
       "writtenOn": "2021-03-22T23:32:30Z",
       "side": 1,
       "message": "nit (not this CL): you can define types to make the unit clearer, e.g. \n\n type gigabyte int",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "42bd1e0cca9632d6c3171fd33bde8f45ed3f5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7291548_3e8585e8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1365447
+      },
+      "writtenOn": "2021-03-25T18:30:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "389c384e_71f41bdb",
       "range": {
         "startLine": 76,
         "startChar": 2,
