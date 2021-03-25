@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd364009_55920302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-25T17:47:16Z",
+      "side": 1,
+      "message": "Comment/Mark all the apis as deprecated in proto file as well.",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eec785e8_3bed893e",
