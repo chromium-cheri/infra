@@ -69,12 +69,6 @@ type ServiceConfig struct {
 	// These packages will be adjusted for the platform in question, by appending
 	// platform name details to the end of the package name.
 	RecipePackages []*CipdPackage `protobuf:"bytes,6,rep,name=recipe_packages,json=recipePackages,proto3" json:"recipe_packages,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
-	SwarmingServer string `protobuf:"bytes,7,opt,name=swarming_server,json=swarmingServer,proto3" json:"swarming_server,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
-	IsolateServer string `protobuf:"bytes,8,opt,name=isolate_server,json=isolateServer,proto3" json:"isolate_server,omitempty"`
 	// Buildbucket server to use for this service instance.
 	//
 	// This should be a hostname, no schema or trailing slash.
