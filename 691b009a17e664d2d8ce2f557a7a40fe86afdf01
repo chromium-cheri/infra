@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5685e47_a8733665",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/hart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-25T17:33:55Z",
+      "side": 1,
+      "message": "Same here. Send only AssetType_DUT requests to Hart.  It will cover AssetRegistration as well.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/util/pubsub.go;l\u003d69?q\u003dPublishHaRTAssetInfoRequest",
+      "revId": "691b009a17e664d2d8ce2f557a7a40fe86afdf01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
