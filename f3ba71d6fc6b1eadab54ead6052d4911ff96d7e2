@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec785e8_3bed893e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-25T17:27:02Z",
+      "side": 1,
+      "message": "Deprecate this one as well.",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced24074_e135004b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-25T17:27:02Z",
+      "side": 1,
+      "message": "Deprecate.",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491d3e0d_ebd9fe85",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-25T17:27:02Z",
+      "side": 1,
+      "message": "Deprecate.",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
