@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cbd222_083d85a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-25T20:45:54Z",
+      "side": 1,
+      "message": "LGTM since it\u0027s a placeholder",
+      "revId": "c045de15754d11edf00be3c47698f7a052616c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efe6a1ad_2bb1e629",
@@ -19,6 +36,29 @@
         "startChar": 28,
         "endLine": 5,
         "endChar": 29
+      },
+      "revId": "c045de15754d11edf00be3c47698f7a052616c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dabcce6_9f112455",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-25T20:45:54Z",
+      "side": 1,
+      "message": "lowercase labpack, see https://github.com/golang/go/wiki/CodeReviewComments#package-comments",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 13
       },
       "revId": "c045de15754d11edf00be3c47698f7a052616c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
