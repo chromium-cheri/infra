@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180c0684_76c91c35",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "Suggest to keep the alias of \u0027ufsutil\u0027. Though not good, it\u0027s slightly better than \u0027util\u0027.",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d92b40_28057896",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "If we promote ufs client to a field of tlw server, we don\u0027t need these.",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785e8350_bb9e0d9d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "I think it does the same thing with\n  return ufsapi.NewClient(...)\n\nThus I think this function does too few jobs. Consider to inline it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb18ea39_8a1ce826",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "Suggest add more context, e.g. \"GetUFSDeviceLicense: error when querying ...\".",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab87f6d_c2136a8a",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "In lower case.",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a51a3c_8ca9d301",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "I think just name it \u0027copy\u0027 should be fine. It\u0027s a simple function not used elsewhere.",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77e5644_f47946e0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "For the same reason, just name it \u0027copyType\u0027.",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cb0f05_29b58e6e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "No need of this. status.Errorf can do that.",
+      "range": {
+        "startLine": 251,
+        "startChar": 51,
+        "endLine": 251,
+        "endChar": 63
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b14f78_7489fd1e",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-26T02:10:34Z",
+      "side": 1,
+      "message": "Consider to promote the ufsclient as a field of TLW server, so we can shared between CacheForDut, ExposePortToDut and GetDut. That can be done in a CL that this CL based on.",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
