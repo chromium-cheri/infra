@@ -23,6 +23,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"infra/cros/cmd/fleet-tlw/external/ufs"
 	"infra/cros/cmd/fleet-tlw/internal/cache"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
@@ -242,4 +243,33 @@ func getSSHClientConfigForProxy(sshSigner ssh.Signer) *ssh.ClientConfig {
 		Timeout:         5 * time.Second,
 		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSigner)},
 	}
+}
+
+func (s *tlwServer) GetDut(ctx context.Context, req *tls.GetDutRequest) (*tls.Dut, error) {
+	name := req.GetName()
+	if name == "" {
+		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("GetDut: unsupported name %s in request", name))
+	}
+
+	ufsClient, err := ufs.GetUFSClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	licensesRes := ufs.GetUFSDeviceLicenses(ctx, ufsClient, name)
+	if len(licensesRes.Licenses) == 0 {
+		return &tls.Dut{
+			Name:     name,
+			Licenses: []*tls.License{},
+		}, nil
+	}
+
+	if licensesRes.Error != nil {
+		log.Printf("GetDut: %s", licensesRes.Error.Error())
+	}
+
+	return &tls.Dut{
+		Name:     name,
+		Licenses: licensesRes.Licenses,
+	}, nil
 }
