@@ -57,6 +57,30 @@
       },
       "revId": "010fddec872873503c0cbf51bf458e31fc5923e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a06d0c3_a4578692",
+        "filename": "recipes/recipes/cv_testing/tryjob.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-03-26T01:36:51Z",
+      "side": 1,
+      "message": "Nope! I had vague memory that I need it, but you are right 😊",
+      "parentUuid": "1d8fdcd2_48d9f3c5",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "010fddec872873503c0cbf51bf458e31fc5923e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
