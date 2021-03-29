@@ -2,6 +2,8 @@ package fakelegacy
 
 import (
 	"bytes"
+	"crypto/rand"
+	"encoding/hex"
 	"fmt"
 	"net/http"
 	"strings"
@@ -74,6 +76,7 @@ func (s *Server) Handler() http.Handler {
 	mux := new(http.ServeMux)
 	mux.Handle("/api/job/", legacyHandler(s.getJob))
 	mux.Handle("/api/jobs", legacyHandler(s.listJobs))
+	mux.Handle("/api/new", legacyHandler(s.newJob))
 	return mux
 }
 
@@ -116,4 +119,49 @@ func (s *Server) listJobs(req *http.Request) (*legacyResult, int, error) {
 		s.templates.List,
 		list,
 	}, 0, nil
+}
+
+// newJob implements creating new (fake) pinpoint jobs.
+// As of now it ignores all parameters other than 'user'.
+func (s *Server) newJob(req *http.Request) (*legacyResult, int, error) {
+	if req.Method != "POST" {
+		return nil, 400, errors.Reason("only POST supported").Err()
+	}
+	if err := req.ParseForm(); err != nil {
+		return nil, 400, errors.Annotate(err, "error parsing HTTP request").Err()
+	}
+	q := req.Form
+
+	user := q.Get("user")
+	if user == "" {
+		return nil, 400, errors.Reason("must set user").Err()
+	}
+
+	id := newRandomID()
+	j := &Job{
+		ID:        id,
+		Status:    QueuedStatus,
+		UserEmail: user,
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	s.jobData[id] = j
+
+	fmt.Println(j)
+	return &legacyResult{
+		s.templates.New,
+		*j,
+	}, 0, nil
+}
+
+// newRandomID returns a random hex string of 14 characters long, suitable for
+// use as the legacy ID for some fake Job.
+func newRandomID() string {
+	bs := make([]byte, 7)
+	if _, err := rand.Reader.Read(bs); err != nil {
+		panic("unexpected lack of entropy: " + err.Error())
+	}
+	return hex.EncodeToString(bs)
 }
