@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86ecb73_d135a718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-29T22:16:09Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70342900_9e9b73af",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/consts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-29T22:16:09Z",
+      "side": 1,
+      "message": "Maybe rebase with the copyright headers?",
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741fb5e2_e8bfbd42",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-29T22:16:09Z",
+      "side": 1,
+      "message": "This seems unsafe -- there\u0027s a non-zero chance that a random ID will collide.",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caeb459_b3a34a42",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-03-29T22:16:09Z",
+      "side": 1,
+      "message": "This could be simpler if we made this synchronise on a global id counter, and turn the number into a hex string.",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
