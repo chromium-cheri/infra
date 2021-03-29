@@ -36,12 +36,10 @@ message ServiceConfig {
   // platform name details to the end of the package name.
   repeated CipdPackage recipe_packages = 6;
 
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Deprecated and ignored; see crbug.com/1146109.
   string swarming_server = 7;
 
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Deprecated and ignored; see crbug.com/1146109.
   string isolate_server = 8;
 
   // Buildbucket server to use for this service instance.
@@ -74,8 +72,7 @@ message ProjectConfig {
   // General service account for this project.
   string service_account = 6;
 
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Deprecated and ignored. See crbug.com/1146109.
   string swarming_service_account = 7;
 }
 

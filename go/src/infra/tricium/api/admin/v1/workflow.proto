@@ -19,10 +19,9 @@ message Workflow {
   string service_account = 1;
   repeated Worker workers = 2;
 
-  // TODO(crbug/1146109): Remove swarming_server and isolate_server.
-  // DEPRECATED, ignored.
+  // Not used. See crbug.com/1146109.
   string swarming_server = 3;
-  // DEPRECATED, ignored.
+  // Not used. See crbug.com/1146109.
   string isolate_server = 4;
 
   // Function definitions used for this workflow; these contain the function

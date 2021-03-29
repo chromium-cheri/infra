@@ -69,11 +69,9 @@ type ServiceConfig struct {
 	// These packages will be adjusted for the platform in question, by appending
 	// platform name details to the end of the package name.
 	RecipePackages []*CipdPackage `protobuf:"bytes,6,rep,name=recipe_packages,json=recipePackages,proto3" json:"recipe_packages,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Deprecated and ignored; see crbug.com/1146109.
 	SwarmingServer string `protobuf:"bytes,7,opt,name=swarming_server,json=swarmingServer,proto3" json:"swarming_server,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Deprecated and ignored; see crbug.com/1146109.
 	IsolateServer string `protobuf:"bytes,8,opt,name=isolate_server,json=isolateServer,proto3" json:"isolate_server,omitempty"`
 	// Buildbucket server to use for this service instance.
 	//
@@ -184,8 +182,7 @@ type ProjectConfig struct {
 	Repos []*RepoDetails `protobuf:"bytes,5,rep,name=repos,proto3" json:"repos,omitempty"`
 	// General service account for this project.
 	ServiceAccount string `protobuf:"bytes,6,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Deprecated and ignored; see crbug.com/1146109.
 	SwarmingServiceAccount string   `protobuf:"bytes,7,opt,name=swarming_service_account,json=swarmingServiceAccount,proto3" json:"swarming_service_account,omitempty"`
 	XXX_NoUnkeyedLiteral   struct{} `json:"-"`
 	XXX_unrecognized       []byte   `json:"-"`

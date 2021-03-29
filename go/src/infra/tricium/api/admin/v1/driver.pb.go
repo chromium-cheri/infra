@@ -116,13 +116,11 @@ var xxx_messageInfo_TriggerResponse proto.InternalMessageInfo
 // CollectRequest contains the details needed to collect results from a worker.
 type CollectRequest struct {
 	RunId int64 `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	IsolatedInputHash string `protobuf:"bytes,2,opt,name=isolated_input_hash,json=isolatedInputHash,proto3" json:"isolated_input_hash,omitempty"`
 	// Worker name of the worker to collect results for.
 	Worker string `protobuf:"bytes,3,opt,name=worker,proto3" json:"worker,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	TaskId string `protobuf:"bytes,4,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
 	// The Buildbucket build ID.
 	//

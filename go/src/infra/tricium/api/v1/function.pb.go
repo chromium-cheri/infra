@@ -504,8 +504,7 @@ func (m *Recipe) GetBuilder() string {
 
 // Specification of a command.
 //
-// DEPRECATED, should not be used.
-// TODO(crbug/1146109): Remove.
+// DEPRECATED AND NOT ALLOWED.
 type Cmd struct {
 	// Executable binary.
 	Exec string `protobuf:"bytes,1,opt,name=exec,proto3" json:"exec,omitempty"`
