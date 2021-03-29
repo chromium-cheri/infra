@@ -41,11 +41,9 @@ message WorkflowLaunchedResponse {
 message WorkerLaunchedRequest {
   int64 run_id = 1;
   string worker = 2;
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Not used. See crbug.com/1146109.
   string isolated_input_hash = 3;
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Not used. See crbug.com/1146109.
   string swarming_task_id = 4;
   int64 buildbucket_build_id = 5;
 }
@@ -57,11 +55,9 @@ message WorkerLaunchedResponse {}
 message WorkerDoneRequest {
   int64 run_id = 1;
   string worker = 2;
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Not used. See crbug.com/1146109.
   string isolated_namespace = 7;
-  // DEPRECATED, ignored.
-  // TODO(crbug/1146109): Remove.
+  // Not used. See crbug.com/1146109.
   string isolated_output_hash = 3;
   tricium.Data.Type provides = 4;
   tricium.State state = 5;

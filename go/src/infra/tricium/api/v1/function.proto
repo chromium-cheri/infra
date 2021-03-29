@@ -130,8 +130,7 @@ message Impl {
     Recipe recipe = 5;
 
     // Command for binary-based implementation.
-    // DEPRECATED, any analyzers with Cmd will be not be triggered.
-    // TODO(crbug/1146109): Remove.
+    // Deprecated and ignored. See crbug.com/1146109.
     Cmd cmd = 6 [deprecated=true];
   }
 
@@ -173,8 +172,7 @@ message Recipe {
 
 // Specification of a command.
 //
-// DEPRECATED, should not be used.
-// TODO(crbug/1146109): Remove.
+// Deprecated and ignored, see crbug.com/1146109.
 message Cmd {
   // Executable binary.
   string exec = 1;

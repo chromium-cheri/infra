@@ -109,11 +109,9 @@ var xxx_messageInfo_WorkflowLaunchedResponse proto.InternalMessageInfo
 type WorkerLaunchedRequest struct {
 	RunId  int64  `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
 	Worker string `protobuf:"bytes,2,opt,name=worker,proto3" json:"worker,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	IsolatedInputHash string `protobuf:"bytes,3,opt,name=isolated_input_hash,json=isolatedInputHash,proto3" json:"isolated_input_hash,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	SwarmingTaskId       string   `protobuf:"bytes,4,opt,name=swarming_task_id,json=swarmingTaskId,proto3" json:"swarming_task_id,omitempty"`
 	BuildbucketBuildId   int64    `protobuf:"varint,5,opt,name=buildbucket_build_id,json=buildbucketBuildId,proto3" json:"buildbucket_build_id,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
@@ -217,11 +215,9 @@ var xxx_messageInfo_WorkerLaunchedResponse proto.InternalMessageInfo
 type WorkerDoneRequest struct {
 	RunId  int64  `protobuf:"varint,1,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
 	Worker string `protobuf:"bytes,2,opt,name=worker,proto3" json:"worker,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	IsolatedNamespace string `protobuf:"bytes,7,opt,name=isolated_namespace,json=isolatedNamespace,proto3" json:"isolated_namespace,omitempty"`
-	// DEPRECATED, ignored.
-	// TODO(crbug/1146109): Remove.
+	// Not used. See crbug.com/1146109.
 	IsolatedOutputHash   string       `protobuf:"bytes,3,opt,name=isolated_output_hash,json=isolatedOutputHash,proto3" json:"isolated_output_hash,omitempty"`
 	Provides             v1.Data_Type `protobuf:"varint,4,opt,name=provides,proto3,enum=tricium.Data_Type" json:"provides,omitempty"`
 	State                v1.State     `protobuf:"varint,5,opt,name=state,proto3,enum=tricium.State" json:"state,omitempty"`
