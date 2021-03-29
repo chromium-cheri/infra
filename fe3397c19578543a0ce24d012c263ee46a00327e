@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debeddf1_5e150c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-03-29T00:49:15Z",
+      "side": 1,
+      "message": "This CL has similar content to https://chromium-review.googlesource.com/c/infra/infra/+/2741917, and doesn\u0027t do anything that is incompatible with ...917 (such as using v1 in the version string).\n\nThe intent is to land the content of ...917 in smaller chunks.",
+      "revId": "fe3397c19578543a0ce24d012c263ee46a00327e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
