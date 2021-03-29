@@ -36,6 +36,13 @@ func CreateLabstation(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Machin
 			return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
 		}
 
+		// Check if the machine is missing board/model info
+		if m := machine.GetChromeosMachine(); m != nil && (m.GetBuildTarget() == "" || m.GetModel() == "") {
+			return errors.Reason("CreateLabstation - failed to crete labstation. Bad machine config (model/board: %s/%s)", m.GetBuildTarget(), m.GetModel()).Err()
+		} else if m == nil {
+			return errors.Reason("CreateLabstation - failed to create labstation. Not a CrOS machine: %s", lse.GetMachines()[0]).Err()
+		}
+
 		// Validate input
 		if err := validateCreateMachineLSE(ctx, lse, nil, machine); err != nil {
 			return errors.Annotate(err, "Validation error - Failed to create labstation").Err()
