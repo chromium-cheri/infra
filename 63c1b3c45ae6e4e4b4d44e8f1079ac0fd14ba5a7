@@ -39,6 +39,30 @@
       },
       "revId": "63c1b3c45ae6e4e4b4d44e8f1079ac0fd14ba5a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5055b6_a06f438c",
+        "filename": "go/src/infra/tools/dirmd/proto/chromeos/chromeos.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-03-29T22:20:54Z",
+      "side": 1,
+      "message": "Waiting for OWNERS approval on https://chromium-review.googlesource.com/c/chromiumos/config/+/2792312.",
+      "parentUuid": "78e4e5fc_4e8d2754",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "63c1b3c45ae6e4e4b4d44e8f1079ac0fd14ba5a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
