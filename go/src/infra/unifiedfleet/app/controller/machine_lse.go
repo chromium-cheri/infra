@@ -1051,8 +1051,15 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 		return err
 	}
 
-	//1. Check for servos for Labstation deployment
 	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+		// Check if the machine is missing board/model info
+		if m := machine.GetChromeosMachine(); m != nil && (m.GetBuildTarget() == "" || m.GetModel() == "") {
+			return errors.Reason("CreateLabstation - failed to crete labstation. Bad machine config (model/board: %s/%s)", m.GetBuildTarget(), m.GetModel()).Err()
+		} else if m == nil {
+			return errors.Reason("CreateLabstation - failed to create labstation. Not a CrOS machine: %s", machinelse.GetMachines()[0]).Err()
+		}
+
+		// Check for servos for Labstation deployment
 		newServos := machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 		if len(newServos) != 0 {
 			return status.Errorf(codes.FailedPrecondition, "Servos are not allowed "+

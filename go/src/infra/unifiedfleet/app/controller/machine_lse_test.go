@@ -382,6 +382,12 @@ func TestCreateMachineLSELabstation(t *testing.T) {
 	ctx := testingContext()
 	machine := &ufspb.Machine{
 		Name: "machine-4",
+		Device: &ufspb.Machine_ChromeosMachine{
+			ChromeosMachine: &ufspb.ChromeOSMachine{
+				BuildTarget: "test",
+				Model:       "test",
+			},
+		},
 	}
 	registration.CreateMachine(ctx, machine)
 	Convey("CreateMachineLSE for a Labstation", t, func() {
