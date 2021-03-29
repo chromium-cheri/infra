@@ -16,6 +16,24 @@
       "message": "move this to validateCreateMachineLSE?",
       "revId": "4b580c4a90e2e367d123832ff275f44ceda3123a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420945d8_3c94b4d8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-29T23:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd4b6e6_79f22d2e",
+      "revId": "4b580c4a90e2e367d123832ff275f44ceda3123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
