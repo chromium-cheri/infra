@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad9d090_ac7d0012",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/consts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-29T22:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70342900_9e9b73af",
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741fb5e2_e8bfbd42",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa354e8_5039727c",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-29T22:57:01Z",
+      "side": 1,
+      "message": "I figured it was a pretty low chance that 56 cryptographically-random bits would collide, but it\u0027s easy enough to use a counter as per your other comment.",
+      "parentUuid": "741fb5e2_e8bfbd42",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 18
+      },
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caeb459_b3a34a42",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-03-29T22:16:09Z",
       "side": 1,
       "message": "This could be simpler if we made this synchronise on a global id counter, and turn the number into a hex string.",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "b86853fc544d29a3ab35226f9bc8f9f247bada18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e81b94_55a55392",
+        "filename": "go/src/infra/chromeperf/pinpoint/fakelegacy/servehttp.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-29T22:57:01Z",
+      "side": 1,
+      "message": "Done: I went with a counter in the fakelegacy.Server",
+      "parentUuid": "1caeb459_b3a34a42",
       "range": {
         "startLine": 161,
         "startChar": 5,
