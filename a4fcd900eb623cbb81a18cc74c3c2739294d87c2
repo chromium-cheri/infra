@@ -34,6 +34,24 @@
       "parentUuid": "9e999077_aa23008c",
       "revId": "a4fcd900eb623cbb81a18cc74c3c2739294d87c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78274dae_0456c4da",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-29T19:59:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b003287_dd7e8f18",
+      "revId": "a4fcd900eb623cbb81a18cc74c3c2739294d87c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
