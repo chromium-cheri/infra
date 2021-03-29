@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd4b6e6_79f22d2e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-03-29T19:58:40Z",
+      "side": 1,
+      "message": "move this to validateCreateMachineLSE?",
+      "revId": "4b580c4a90e2e367d123832ff275f44ceda3123a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
