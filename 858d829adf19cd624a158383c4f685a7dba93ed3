@@ -16,6 +16,24 @@
       "message": "probably is good include google accounts like https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab/OWNERS",
       "revId": "858d829adf19cd624a158383c4f685a7dba93ed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af33b54a_04515c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-03-29T16:55:21Z",
+      "side": 1,
+      "message": "OWNERS enforcement was just rolled out. @google addresses sometimes can\u0027t be resolved when performing an OWNERS check. There\u0027s a bug (# 1192767) that tracks this issue.",
+      "parentUuid": "c50d2c83_9675be92",
+      "revId": "858d829adf19cd624a158383c4f685a7dba93ed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
