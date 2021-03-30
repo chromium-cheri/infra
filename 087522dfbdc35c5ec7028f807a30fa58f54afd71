@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437f3b76_ecebe528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-30T18:22:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "087522dfbdc35c5ec7028f807a30fa58f54afd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eeba7c1_d18ceb7a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-30T18:22:33Z",
+      "side": 1,
+      "message": "Is this useful?",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 8
+      },
+      "revId": "087522dfbdc35c5ec7028f807a30fa58f54afd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
