@@ -16,6 +16,24 @@
       "message": "PTAL at this proof-of-concept for an end-to-end smoke test. Please feel free to reject any and/or all of it if you think anything is the wrong direction. I\u0027m not even really confident that it will pass the presubmit, we probably need to stop it from running.\n\nOriginally I was going to suggest that we have a flag to choose between fakelegacy and some test version of the legacy service (e.g. for realistic release testing), but GoConvey\u0027s execution style (of re-running nested funcs) is not conducive to using anything other than disposable test doubles.\n\nPS: this started off as a bash script up until I got to parsing the CLI output and verifying it :)",
       "revId": "6c9d7c5db1e3acdda5da25cbe5e81d814f337295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580afb41_25689284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-03-30T21:58:02Z",
+      "side": 1,
+      "message": "Wow, it actually passed some of the presubmits. Not sure why the trusty running failed, some of the other ones seem to have worked fine. This new patchset (I think) works around a windows issue by playing tricks with names.",
+      "parentUuid": "d82e1492_f8a88176",
+      "revId": "6c9d7c5db1e3acdda5da25cbe5e81d814f337295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
