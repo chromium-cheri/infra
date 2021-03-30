@@ -16,6 +16,24 @@
       "message": "This will enable Hart sync for new assets?",
       "revId": "ad231f5f6060d916d6dc76da3a25af1e04385471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f700018_351382e9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-30T18:25:27Z",
+      "side": 1,
+      "message": "No, I haven\u0027t uncommented the POST handler to receive responses yet",
+      "parentUuid": "bbbe28b3_3e361ead",
+      "revId": "ad231f5f6060d916d6dc76da3a25af1e04385471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
