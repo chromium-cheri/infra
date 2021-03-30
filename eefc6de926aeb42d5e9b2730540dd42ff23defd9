@@ -22,6 +22,30 @@
       },
       "revId": "eefc6de926aeb42d5e9b2730540dd42ff23defd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7706231_6ffdb3c7",
+        "filename": "appengine/monorail/search/frontendsearchpipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-03-30T20:33:33Z",
+      "side": 1,
+      "message": "No, the old code was not syntactically correct and causing 500s\nneeded_shard_ids is just a list of ints\nbut \n`for (logged_in_user_id, sid) in needed_shard_ids]`",
+      "parentUuid": "1dd9ff17_8bfd0da9",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 76
+      },
+      "revId": "eefc6de926aeb42d5e9b2730540dd42ff23defd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
