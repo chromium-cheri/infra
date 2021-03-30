@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f54d981_af0923f3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180c0684_76c91c35",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4d92b40_28057896",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-26T02:10:34Z",
       "side": 1,
       "message": "If we promote ufs client to a field of tlw server, we don\u0027t need these.",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e040d2_2287ebc9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d92b40_28057896",
       "revId": "850b1e54b7791ade9518bd821e856854620f3669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbfb529_0a6cefd5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "I abstracted it out for a few reasons:\n\n1. I wanted to keep all the external UFS imports contained in this file.\n2. I assumed we will implement more UFS related APIs so any changes to UFS client setup can be changed here.\n\nI will promote the UFS client to a field of the TLW server so these will be solved too.",
+      "parentUuid": "785e8350_bb9e0d9d",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb18ea39_8a1ce826",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bfeb6e_27cbed80",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb18ea39_8a1ce826",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dab87f6d_c2136a8a",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-03-26T02:10:34Z",
       "side": 1,
       "message": "In lower case.",
+      "range": {
+        "startLine": 79,
+        "startChar": 28,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d1cbe93_496a8628",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab87f6d_c2136a8a",
       "range": {
         "startLine": 79,
         "startChar": 28,
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37256de_37710ef9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a51a3c_8ca9d301",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77e5644_f47946e0",
@@ -134,6 +260,30 @@
       "writtenOn": "2021-03-26T02:10:34Z",
       "side": 1,
       "message": "For the same reason, just name it \u0027copyType\u0027.",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8e3486_ae78cff8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e77e5644_f47946e0",
       "range": {
         "startLine": 116,
         "startChar": 5,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23734bd5_5e57cad2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cb0f05_29b58e6e",
+      "range": {
+        "startLine": 251,
+        "startChar": 51,
+        "endLine": 251,
+        "endChar": 63
+      },
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b14f78_7489fd1e",
@@ -180,6 +354,24 @@
       "writtenOn": "2021-03-26T02:10:34Z",
       "side": 1,
       "message": "Consider to promote the ufsclient as a field of TLW server, so we can shared between CacheForDut, ExposePortToDut and GetDut. That can be done in a CL that this CL based on.",
+      "revId": "850b1e54b7791ade9518bd821e856854620f3669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf99afe_cdef5941",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b14f78_7489fd1e",
       "revId": "850b1e54b7791ade9518bd821e856854620f3669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

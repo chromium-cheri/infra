@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e05961_964d3350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "- Moved files from `fleet-tlw/external/ufs/ufs*.go` to `fleet-tlw/ufs*.go`.\n- Not sure if initializing UFS client as field of TLW server is correct.",
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

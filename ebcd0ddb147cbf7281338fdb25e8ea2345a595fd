@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a66579_64a8a78f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Is it a formatting issue with my VSCode? For instance, the the models, lab, rpc packages are all part of ufspb. But if I don\u0027t rename the import and just use ufspb.xxxxx in my code, gofmt deletes that line on save.",
+      "parentUuid": "6bfec028_97b8ccd4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "ebcd0ddb147cbf7281338fdb25e8ea2345a595fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99062324_0040a0ba",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-25T23:27:23Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "ebcd0ddb147cbf7281338fdb25e8ea2345a595fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42391374_2de9b180",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99062324_0040a0ba",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d15561a_ddeadea1",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1469027_de549bbd",
+      "revId": "ebcd0ddb147cbf7281338fdb25e8ea2345a595fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "793369e6_91cebc2d",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-03-25T23:27:23Z",
       "side": 1,
       "message": "yes",
+      "range": {
+        "startLine": 259,
+        "startChar": 62,
+        "endLine": 259,
+        "endChar": 90
+      },
+      "revId": "ebcd0ddb147cbf7281338fdb25e8ea2345a595fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec6cc91_e7814ddb",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-30T21:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793369e6_91cebc2d",
       "range": {
         "startLine": 259,
         "startChar": 62,
