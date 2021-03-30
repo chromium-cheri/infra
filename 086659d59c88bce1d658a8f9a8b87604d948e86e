@@ -16,6 +16,24 @@
       "message": "Why you cannot remove the field?",
       "revId": "086659d59c88bce1d658a8f9a8b87604d948e86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5797453_b90206f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-03-30T16:39:55Z",
+      "side": 1,
+      "message": "As noted in the bug:\n\n - I cannot regenerate the proto files; the .pb.go generator was updated in a non-backwards-compatible way, and regenerating the files breaks a bunch of things in non-trivial ways (I tried doing this months ago without success).\n - I also haven\u0027t been successful in manually simply removing the fields. I can post the current errors that I\u0027m getting on the other CL.\n\nBut also: Tricium is deprecated because its functionality will be merged into CV (luci-change-verifier) and so it\u0027s not worth spending a lot of time on this.",
+      "parentUuid": "0dca11f5_2c3a12a3",
+      "revId": "086659d59c88bce1d658a8f9a8b87604d948e86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
