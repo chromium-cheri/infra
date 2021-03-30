@@ -16,6 +16,24 @@
       "message": "Same check for DUT?",
       "revId": "16e5f99058d1eccdcda87f098d74a81b4f966834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed79ab8_ed3c2221",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-03-30T18:24:29Z",
+      "side": 1,
+      "message": "DUT is secured by device config check. Fails as there is no device config if you have wrong/missing data",
+      "parentUuid": "91d5a863_990e54c9",
+      "revId": "16e5f99058d1eccdcda87f098d74a81b4f966834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
