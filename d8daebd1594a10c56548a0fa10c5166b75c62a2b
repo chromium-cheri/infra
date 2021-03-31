@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3fe2c9_b7f084c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-31T16:57:20Z",
+      "side": 1,
+      "message": "If you want this to build and deploy to CIPD, you will need to add a file like https://source.corp.google.com/chromium_infra/build/packages/test_plan_generator.yaml?q\u003dtest_plan_generator.yaml\u0026sq\u003dpackage:%5E(chromeos_%7Cchromium)*\nand then follow the (currently informal) instructions (see go/cros-golang-demo) for adding the new CIPD package to our staging and prod cipd uprev builders.",
+      "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bbc5c60_51582b34",
@@ -20,6 +37,23 @@
         "endLine": 46,
         "endChar": 47
       },
+      "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176a6b83_c4f0d41b",
+        "filename": "go/src/infra/cros/internal/generator/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-31T16:57:20Z",
+      "side": 1,
+      "message": "If this is just validation for CLI args, maybe it should live in cmd/test_plan_generator/v2/... rather than internal/generator (which IIUC mostly contains actual test plan generation logic).",
       "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
