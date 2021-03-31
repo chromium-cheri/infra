@@ -16,6 +16,24 @@
       "message": "I think we might still want to have these links for internal users. Maybe we could just label them as internal?",
       "revId": "ac36e89057a79c4376dc91948233d541d3a508c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c47557_86493ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-03-31T19:31:23Z",
+      "side": 1,
+      "message": "I was thinking the same, the simpler solution might be to just mark the three last links with (internal), something like: (internal)Troopers (internal)Glossary (internal)Doc; although that might look messy since it will be repeated 3 times (maybe just \"inter\" or \"int\").",
+      "parentUuid": "e81ae2df_658845d5",
+      "revId": "ac36e89057a79c4376dc91948233d541d3a508c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
