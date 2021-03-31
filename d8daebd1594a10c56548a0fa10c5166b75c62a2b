@@ -199,6 +199,24 @@
       "parentUuid": "1f3ae541_74aa9567",
       "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a73161_edfa20de",
+        "filename": "go/src/infra/cros/internal/generator/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-03-31T21:27:47Z",
+      "side": 1,
+      "message": "Ended up moving this to \"testplan\" package, based on Sean\u0027s comment above.",
+      "parentUuid": "47b5b22c_64573649",
+      "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
