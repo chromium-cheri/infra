@@ -61,7 +61,6 @@ from tracker import tracker_constants
 from tracker import tracker_helpers
 
 from infra_libs import ts_mon
-from infra_libs.ts_mon.common import http_metrics
 
 
 ENDPOINTS_API_NAME = 'monorail'
@@ -154,29 +153,25 @@ def monorail_api_method(
         if c_id and c_email:
           self.ratelimiter.CheckEnd(c_id, c_email, now, start_time)
 
+        # Use the api name, not the request path, to prevent an explosion in
+        # possible field values.
         method_identifier = (ENDPOINTS_API_NAME + '.endpoints.' +
                            (method_name or func.__name__)
                            + '/' + (method_path or func.__name__))
-        fields = {
-            # Endpoints APIs don't return the full set of http status values.
-            'status': approximate_http_status,
-            # Use the api name, not the request path, to prevent an
-            # explosion in possible field values.
-            'name': method_identifier,
-            'is_robot': False,
-        }
 
-        http_metrics.server_durations.add(
-            elapsed_ms, fields=fields)
-        http_metrics.server_response_status.increment(
-            fields=fields)
-        http_metrics.server_request_bytes.add(
-            len(protojson.encode_message(request)), fields=fields)
-        response_size = 0
+        fields = monitoring.GetCommonFields(
+            # Endpoints APIs don't return the full set of http status values.
+            approximate_http_status,
+            method_identifier)
+
+        monitoring.AddAPIServerDurations(elapsed_ms, fields)
+        monitoring.IncrementAPIServerResponseStatusCount(fields)
+        monitoring.AddAPIServerRequesteBytes(
+            len(protojson.encode_message(request)), fields)
+        response_length = 0
         if ret:
-          response_size = len(protojson.encode_message(ret))
-        http_metrics.server_response_bytes.add(
-            response_size, fields=fields)
+          response_length = len(protojson.encode_message(ret))
+        monitoring.AddAPIServerResponseBytes(response_length, fields)
 
       return ret
 
