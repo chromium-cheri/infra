@@ -26,6 +26,7 @@ import (
 	"infra/cros/cmd/fleet-tlw/internal/cache"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
+	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
 type tlwServer struct {
@@ -35,15 +36,22 @@ type tlwServer struct {
 	dutPool   *sshpool.Pool
 	proxyPool *sshpool.Pool
 	cFrontend *cache.Frontend
+	ufsClient ufsapi.FleetClient
 }
 
 func newTLWServer(e cache.Environment, proxySSHSigner ssh.Signer) *tlwServer {
+	ufsClient, err := ufsapi.NewClient(context.Background(), ufsapi.ServiceAccountJSONPath("/creds/service_accounts/skylab-drone.json"), ufsapi.UserAgent("fleet-tlw/6.0.0"))
+	if err != nil {
+		log.Printf(err.Error())
+	}
+
 	s := &tlwServer{
 		lroMgr:    lro.New(),
 		dutPool:   sshpool.New(getSSHClientConfig()),
 		proxyPool: sshpool.New(getSSHClientConfigForProxy(proxySSHSigner)),
 		tMgr:      newTunnelManager(),
 		cFrontend: cache.NewFrontend(e),
+		ufsClient: ufsClient,
 	}
 	return s
 }
@@ -242,4 +250,21 @@ func getSSHClientConfigForProxy(sshSigner ssh.Signer) *ssh.ClientConfig {
 		Timeout:         5 * time.Second,
 		Auth:            []ssh.AuthMethod{ssh.PublicKeys(sshSigner)},
 	}
+}
+
+func (s *tlwServer) GetDut(ctx context.Context, req *tls.GetDutRequest) (*tls.Dut, error) {
+	name := req.GetName()
+	if name == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "GetDut: empty name in request")
+	}
+
+	licenses, err := getUFSDeviceLicenses(ctx, s.ufsClient, name)
+	if err != nil {
+		return nil, status.Errorf(codes.Aborted, "GetDut: %s", err.Error())
+	}
+
+	return &tls.Dut{
+		Name:     name,
+		Licenses: licenses,
+	}, nil
 }
