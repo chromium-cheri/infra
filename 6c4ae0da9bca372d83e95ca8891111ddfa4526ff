@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb670dba_b74918e4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "@Allen Did not want to just ignore, but does it make sense to only log the error so the server can still be initialized? If it\u0027s missing, then the callers like GetDut may just fail out.",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c88bd9_db2801c2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "@Allen Is Aborted the correct code here?",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

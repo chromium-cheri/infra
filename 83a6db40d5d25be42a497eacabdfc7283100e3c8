@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1888019b_ecf0a867",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f2eca9_9756e87d",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea00069d_94c0a324",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-31T00:05:59Z",
       "side": 1,
       "message": "clearer to say \"missing name\" \"empty name\".  Don\u0027t need the \"GetDut:\" here specifically because it\u0027s returning out of a gRPC call (and thus crossing a network boundary into some other process).  Errors that stay in the same Go program should still have some context annotation.",
+      "range": {
+        "startLine": 254,
+        "startChar": 52,
+        "endLine": 254,
+        "endChar": 90
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb16d3d5_6a22eec0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea00069d_94c0a324",
       "range": {
         "startLine": 254,
         "startChar": 52,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a51d5be_12a485b0",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b638e2_44957ce2",
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d3f0f5c_c31d7050",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-03-31T00:05:59Z",
       "side": 1,
       "message": "Doesn\u0027t have to be exported, so should not be exported",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b636635_3bc58c13",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d3f0f5c_c31d7050",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40177390_ddb38f48",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da0df1e_242fcb62",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73358280_ec947b82",
@@ -140,6 +254,24 @@
       "writtenOn": "2021-03-31T00:05:59Z",
       "side": 1,
       "message": "Unsure if this is worth logging, but if so, suggest logging it higher up in the call stack.  As a general principle, delay side effects (writing output, network IO, file IO, etc) as much as possible.  That makes the leaf functions (functions lower in the call stack) more functional and thus easier to test, reason about, reuse, etc.",
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b807938_9dbe56bd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73358280_ec947b82",
       "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12834701_7f5599ea",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7fd61fd_84ca3bb9",
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e570db43_821325b5",
@@ -174,6 +324,30 @@
       "writtenOn": "2021-03-31T00:05:59Z",
       "side": 1,
       "message": "You don\u0027t need a result for this, it\u0027s conventional in Go to return (someType, error).  The hostname field isn\u0027t needed? since the caller already passes in the hostname.",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082f96ee_500ba184",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e570db43_821325b5",
       "range": {
         "startLine": 77,
         "startChar": 5,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c3b91f_05002559",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04047c07_a3447b6a",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af661a6_8912771f",
@@ -220,6 +418,24 @@
       "writtenOn": "2021-03-31T00:05:59Z",
       "side": 1,
       "message": "Use a switch case",
+      "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f429967b_561d5323",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-03-31T04:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af661a6_8912771f",
       "revId": "83a6db40d5d25be42a497eacabdfc7283100e3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
