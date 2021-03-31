@@ -16,6 +16,24 @@
       "message": "Don\u0027t make this a flag, add another test for the proxy mode.",
       "revId": "3ed2621f694dc71fb19832ed18eead2f1c0bbfdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7073ee7_e161bd8a",
+        "filename": "go/src/infra/cros/tlslib/fake_omaha_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-03-31T00:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5da6349_46437271",
+      "revId": "3ed2621f694dc71fb19832ed18eead2f1c0bbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
