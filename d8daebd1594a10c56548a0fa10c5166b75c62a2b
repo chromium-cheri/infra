@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e889dc33_adb33d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-31T18:41:54Z",
+      "side": 1,
+      "message": "Yep, SG.",
+      "parentUuid": "338b98e3_19f1bcb5",
+      "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bbc5c60_51582b34",
@@ -90,6 +108,24 @@
       "side": 1,
       "message": "This is validating the contents of the test config files, not the CLI args to test_plan_generator (which is done in cmd/). I expect it\u0027ll get more complicated over time, so put it in a separate package. This is intended to be a subcommand run as a presubmit, so people don\u0027t check in invalid test config files, somewhat analogous to `lucicfg generate -validate`.\n\nMaybe it could be a separate package, e.g. internal/generator/testingconfig?",
       "parentUuid": "176a6b83_c4f0d41b",
+      "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b5b22c_64573649",
+        "filename": "go/src/infra/cros/internal/generator/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-03-31T18:41:54Z",
+      "side": 1,
+      "message": "Ok, sounds good. I\u0027m fine with it in generator or in its own subpackage.",
+      "parentUuid": "1f3ae541_74aa9567",
       "revId": "d8daebd1594a10c56548a0fa10c5166b75c62a2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
