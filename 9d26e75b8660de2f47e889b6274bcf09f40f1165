@@ -16,6 +16,24 @@
       "message": "better to have reserved?\nhttps://developers.google.com/protocol-buffers/docs/proto3#reserved",
       "revId": "9d26e75b8660de2f47e889b6274bcf09f40f1165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c541ffd6_8bc59076",
+        "filename": "go/src/infra/tricium/api/v1/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-03-31T16:35:35Z",
+      "side": 0,
+      "message": "Indeed, and your change looks good.",
+      "parentUuid": "5c8b06c8_0493098c",
+      "revId": "9d26e75b8660de2f47e889b6274bcf09f40f1165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
