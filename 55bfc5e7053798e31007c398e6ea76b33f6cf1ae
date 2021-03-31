@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009476784",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2793866?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f76502f5_6f1f2415",
+        "filename": "go/src/infra/tricium/api/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-31T02:24:20Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 325,
+        "startChar": 1,
+        "endLine": 325,
+        "endChar": 10
+      },
+      "revId": "55bfc5e7053798e31007c398e6ea76b33f6cf1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009476784",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2793866?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a2328a86_e0f8d91d",
+        "filename": "go/src/infra/tricium/api/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-31T02:24:20Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 388,
+        "startChar": 25,
+        "endLine": 388,
+        "endChar": 34
+      },
+      "revId": "55bfc5e7053798e31007c398e6ea76b33f6cf1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009476784",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2793866?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "baa975a2_1d582b9a",
+        "filename": "go/src/infra/tricium/api/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-03-31T02:24:20Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 390,
+        "startChar": 11,
+        "endLine": 390,
+        "endChar": 20
+      },
+      "revId": "55bfc5e7053798e31007c398e6ea76b33f6cf1ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
