@@ -34,6 +34,24 @@
       "parentUuid": "0dca11f5_2c3a12a3",
       "revId": "086659d59c88bce1d658a8f9a8b87604d948e86e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7adc6f_2de45325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-03-31T00:42:49Z",
+      "side": 1,
+      "message": "Let me try to remove the field then.",
+      "parentUuid": "a5797453_b90206f1",
+      "revId": "086659d59c88bce1d658a8f9a8b87604d948e86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
