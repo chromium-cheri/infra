@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4e486b_3ac52950",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/external/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-03-31T00:05:59Z",
+      "side": 1,
+      "message": "I was commenting on how the imported packages were split up.  The way they were organized makes it inconvenient for users having to import many separate packages.",
+      "parentUuid": "85a66579_64a8a78f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "ebcd0ddb147cbf7281338fdb25e8ea2345a595fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99062324_0040a0ba",
