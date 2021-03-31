@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f764c4f3_c571f21b",
+        "filename": "go/src/infra/cmd/drone-agent/internal/bot/bot.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-03-31T02:32:25Z",
+      "side": 1,
+      "message": "Please specify \"python3.8\".\nOn my docker image, `python3` launches Python 3.6. but we want to use the latest one, which is installed by \"apt-get install python3.8\".",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 29
+      },
+      "revId": "425a9e7510d84486506546306ccf5e06049299e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
