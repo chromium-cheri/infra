@@ -16,6 +16,29 @@
       "message": "See https://39850-9ca0394-tainted-gavinmak-main-dot-chromiumcodereview-hr.appspot.com/all",
       "revId": "19da3298db53a703344f7e7be8c046e31fc8973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fc980e_adda4b3a",
+        "filename": "go/src/infra/appengine/rietveld-static/default/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-03-31T20:03:35Z",
+      "side": 1,
+      "message": "What about\n\n  if err \u003d\u003d storage.ErrObjectNotExist { \n\n?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 49
+      },
+      "revId": "19da3298db53a703344f7e7be8c046e31fc8973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
