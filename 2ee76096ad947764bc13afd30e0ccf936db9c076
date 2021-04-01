@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcc7eb4_eab97449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-01T06:15:30Z",
+      "side": 1,
+      "message": "Is it just the one package affected? If so, can we just bump the patch version for cpython3 and avoid churning all the other packages?",
+      "revId": "2ee76096ad947764bc13afd30e0ccf936db9c076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
