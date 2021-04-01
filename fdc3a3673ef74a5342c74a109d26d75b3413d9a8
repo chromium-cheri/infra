@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fe86132_a793f46d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:18:35Z",
+      "side": 1,
+      "message": "I\u0027m -0 on this function for a number of reasons\n\n- all it\u0027s doing is adding and removing the prefix\n- I\u0027d like to move toward using full resource names everywhere (like \"foo/some-id\") (how that would work is a separate topic)\n- the edited lse.Name is unused (and also rewriting it is undesirable because resource names are a well defined concept)\n\nSuggest merging this with the calling function and removing the lse.Name modification, so really the only change to getUFSDeviceLicenses is adding the AddPrefix() call.",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4cf94f5_4f1c146d",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
         "patchSetId": 11
