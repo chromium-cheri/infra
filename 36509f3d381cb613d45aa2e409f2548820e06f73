@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04277c62_730b549d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-01T05:42:26Z",
+      "side": 1,
+      "message": "good to go, leave comments just for curiousity",
+      "revId": "36509f3d381cb613d45aa2e409f2548820e06f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9ed759_f71a1aca",
+        "filename": "build/packages/labpack.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-01T05:42:26Z",
+      "side": 1,
+      "message": "no potential mac/windows run?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "36509f3d381cb613d45aa2e409f2548820e06f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
