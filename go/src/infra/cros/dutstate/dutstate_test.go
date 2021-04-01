@@ -140,7 +140,7 @@ func TestConvertFromUFSState(t *testing.T) {
 		tc := tc
 		t.Run(tc.in.String(), func(t *testing.T) {
 			t.Parallel()
-			got := convertFromUFSState(tc.in)
+			got := ConvertFromUFSState(tc.in)
 			if diff := cmp.Diff(tc.out, got); diff != "" {
 				t.Errorf("output mismatch (-want +got): %s\n", diff)
 			}

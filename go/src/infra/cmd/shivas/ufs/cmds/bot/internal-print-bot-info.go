@@ -87,10 +87,10 @@ func (c *printBotInfoRun) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return err
 	}
-	dutStateInfo := dutstate.Read(ctx, ufsClient, data.GetLabConfig().GetName())
+	dutState := string(dutstate.ConvertFromUFSState(data.GetLabConfig().GetResourceState()))
 	stderr := a.GetErr()
 	r := func(e error) { fmt.Fprintf(stderr, "sanitize dimensions: %s\n", err) }
-	bi := botInfoForDUT(data.GetDutV1(), dutStateInfo, r)
+	bi := botInfoForDUT(data.GetDutV1(), dutState, r)
 	enc, err := json.Marshal(bi)
 	if err != nil {
 		return err
@@ -106,7 +106,7 @@ type botInfo struct {
 
 type botState map[string][]string
 
-func botInfoForDUT(d *inventory.DeviceUnderTest, ds dutstate.Info, r swarming.ReportFunc) botInfo {
+func botInfoForDUT(d *inventory.DeviceUnderTest, ds string, r swarming.ReportFunc) botInfo {
 	return botInfo{
 		Dimensions: botDimensionsForDUT(d, ds, r),
 		State:      botStateForDUT(d),
@@ -126,7 +126,7 @@ func botStateForDUT(d *inventory.DeviceUnderTest) botState {
 	return s
 }
 
-func botDimensionsForDUT(d *inventory.DeviceUnderTest, ds dutstate.Info, r swarming.ReportFunc) swarming.Dimensions {
+func botDimensionsForDUT(d *inventory.DeviceUnderTest, ds string, r swarming.ReportFunc) swarming.Dimensions {
 	c := d.GetCommon()
 	dims := swarming.Convert(c.GetLabels())
 	dims["dut_id"] = []string{c.GetId()}
@@ -140,7 +140,7 @@ func botDimensionsForDUT(d *inventory.DeviceUnderTest, ds dutstate.Info, r swarm
 	if v := c.GetLocation(); v != nil {
 		dims["location"] = []string{formatLocation(v)}
 	}
-	dims["dut_state"] = []string{string(ds.State)}
+	dims["dut_state"] = []string{ds}
 	swarming.Sanitize(dims, r)
 	return dims
 }

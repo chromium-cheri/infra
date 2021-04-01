@@ -89,7 +89,7 @@ func Read(ctx context.Context, c UFSClient, host string) Info {
 		}
 	}
 	return Info{
-		State: convertFromUFSState(res.GetResourceState()),
+		State: ConvertFromUFSState(res.GetResourceState()),
 		Time:  res.GetUpdateTime().Seconds,
 	}
 }
@@ -129,7 +129,8 @@ func convertToUFSState(state State) ufsProto.State {
 	return ufsProto.State_STATE_UNSPECIFIED
 }
 
-func convertFromUFSState(state ufsProto.State) State {
+// ConvertFromUFSState convert UFS resourceState to State.
+func ConvertFromUFSState(state ufsProto.State) State {
 	if s, ok := stateFromUFS[state]; ok {
 		return s
 	}
