@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59f573d_b9247785",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-01T22:38:15Z",
+      "side": 1,
+      "message": "could use \"string(dutstate.ConvertFromUFSState(data.GetLabConfig().GetResourceState()))\" directly here to skip one-time variable.",
+      "range": {
+        "startLine": 93,
+        "startChar": 38,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "8ea75bd7cb767633f8db8b3b9a71b376ba335f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
