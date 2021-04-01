@@ -50,6 +50,46 @@
       "message": "+iannucci@ Could you help review go language as a parent folder owner? Jeff has LG for the logic.",
       "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d751430d_65ba334e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-01T21:42:44Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1741476_e45fbf8e",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-01T21:42:44Z",
+      "side": 1,
+      "message": "I\u0027d check how such an error renders to make sure it\u0027s not too silly, e.g. \n\n   \"failed to open blah/blah: open blah/blah: no such file or directory\"\n\nA better annotation may just be \u0027getSimulatorVersion\u0027:\n\n   \"getSimulatorVersion: open blah/blah: no such file or directory\"",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

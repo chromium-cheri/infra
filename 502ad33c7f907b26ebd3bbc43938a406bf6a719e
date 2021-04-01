@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09193840_9785b07b",
+        "filename": "go/src/infra/cmd/mac_toolchain/testdata/simulatorInfo.plist",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-01T21:42:44Z",
+      "side": 0,
+      "message": "nit: it may be worth storing this test file in the XML plist format rather than binary, just for readability. The fact that it\u0027s binary/XML should be entirely hidden by your plist decoder library.",
+      "revId": "502ad33c7f907b26ebd3bbc43938a406bf6a719e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
