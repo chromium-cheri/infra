@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "076a69fe_788dba73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-04-01T17:44:35Z",
+      "side": 1,
+      "message": "I named my local branch fix500(fix 500 errors). I guess depot_tools is configured to automatically add \u0027fix\u0027 tag when branch name follows this pattern. \n\nRemoved",
+      "parentUuid": "1b2df093_4896df83",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "b1fd0c0e6feb9e7f9d91970dcc7394d36526ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "368b4d47_bb740842",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
