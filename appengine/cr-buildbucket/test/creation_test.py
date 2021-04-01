@@ -387,6 +387,10 @@ class CreationTest(testing.AppengineTestCase):
     self.assertFalse(build.proto.input.experiments)
     self.assertEqual(build.experiments, [
         '-chromium.exp_foo',
+        '-'+config.EXPERIMENT_CANARY,
+        '-'+config.EXPERIMENT_USE_BBAGENT,
+        '-'+config.EXPERIMENT_NON_PROD,
+        '-'+config.EXPERIMENT_USE_REALMS,
     ])
 
   def test_schedule_build_request_experiments(self):
@@ -407,6 +411,10 @@ class CreationTest(testing.AppengineTestCase):
         build.experiments, [
             '+chromium.exp_foo',
             '-chromium.exp_bar',
+            '-'+config.EXPERIMENT_CANARY,
+            '-'+config.EXPERIMENT_USE_BBAGENT,
+            '-'+config.EXPERIMENT_NON_PROD,
+            '-'+config.EXPERIMENT_USE_REALMS,
         ]
     )
 
