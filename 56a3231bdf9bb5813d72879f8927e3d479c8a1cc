@@ -87,6 +87,30 @@
       },
       "revId": "56a3231bdf9bb5813d72879f8927e3d479c8a1cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c798311c_49d23a18",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-01T21:22:15Z",
+      "side": 1,
+      "message": "Great, that\u0027s good news. (When I was trying to make this change earlier, I thought it would be a breaking change so I wanted to avoid modifying any datastore structs.\n\n(Note: Hypothetically even if it is a breaking change, maybe it could be managed by deleting existing entities. I\u0027ll watch for errors on next deploy.)",
+      "parentUuid": "a9030cd2_db610071",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "56a3231bdf9bb5813d72879f8927e3d479c8a1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
