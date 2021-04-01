@@ -63,6 +63,30 @@
       },
       "revId": "56a3231bdf9bb5813d72879f8927e3d479c8a1cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9030cd2_db610071",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-01T11:57:50Z",
+      "side": 1,
+      "message": "As datastore api doesn\u0027t have difference of pointer/struct in Value type.\nhttps://pkg.go.dev/google.golang.org/genproto/googleapis/datastore/v1#Value",
+      "parentUuid": "623bb247_b1d24efe",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "56a3231bdf9bb5813d72879f8927e3d479c8a1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
