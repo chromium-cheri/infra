@@ -39,6 +39,30 @@
       },
       "revId": "36509f3d381cb613d45aa2e409f2548820e06f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa5fbb7_0be27b6b",
+        "filename": "build/packages/labpack.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-04-01T16:31:41Z",
+      "side": 1,
+      "message": "it targeted to run inside drones and oxlab only. For now only linux",
+      "parentUuid": "2c9ed759_f71a1aca",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "36509f3d381cb613d45aa2e409f2548820e06f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
