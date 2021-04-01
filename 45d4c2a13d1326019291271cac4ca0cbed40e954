@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "767833b0_72b7d9af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-04-01T00:46:27Z",
+      "side": 1,
+      "message": "Need to wait for protos to update: chromium:2797981\n\n```\n** Presubmit Warnings **\nCheck govet (2 files)\nvpython /usr/local/google/home/kimjae/chrome_infra/infra/go/env.py vpython /usr/local/google/home/kimjae/chrome_infra/infra/go/check.py govet (3.33s) failed\n# infra/cros/tlslib\ngo/src/infra/cros/tlslib/provision_state.go:36:17: req.GetTargetBuild undefined (type *\"go.chromium.org/chromiumos/config/go/api/test/tls\".ProvisionDutRequest has no field or method GetTargetBuild)\ngo/src/infra/cros/tlslib/provision_state.go:40:20: req.GetTargetBuild undefined (type *\"go.chromium.org/chromiumos/config/go/api/test/tls\".ProvisionDutRequest has no field or method GetTargetBuild)\n# infra/cros/tlslib\nvet: go/src/infra/cros/tlslib/provision_state.go:36:18: req.GetTargetBuild undefined (type *tls.ProvisionDutRequest has no field or method GetTargetBuild)\n```\n\nWill then clear up",
+      "revId": "45d4c2a13d1326019291271cac4ca0cbed40e954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
