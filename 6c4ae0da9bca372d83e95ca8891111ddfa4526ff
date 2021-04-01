@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "923f78c3_81794d31",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T00:26:31Z",
+      "side": 1,
+      "message": "\u003e does it make sense to only log the error so the server can still be initialized?\n\nNo, because\n\n\u003e If it\u0027s missing, then the callers like GetDut may just fail out.\n\nSo I recommend treating the error as fatal (returning error from newTLWServer).\n\nThere is another option, initializing the UFS client on demand, but that is more complicated to implement correctly and debug",
+      "parentUuid": "eb670dba_b74918e4",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07c88bd9_db2801c2",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-31T04:52:44Z",
       "side": 1,
       "message": "@Allen Is Aborted the correct code here?",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4486d95b_0e10aabe",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T00:26:31Z",
+      "side": 1,
+      "message": "no, FAILED_PRECONDITION is better.  ABORT is used for cases like\n\n value, session_key \u003d getFoo(key)\n setFoo(key, new_value, session_key) // some other process already changed the value and session_key is expired, so return ABORTED\n // Client must retry starting from getFoo() and not just setFoo()",
+      "parentUuid": "07c88bd9_db2801c2",
       "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64b8c78_2ebd5369",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T00:26:31Z",
+      "side": 1,
+      "message": "Recommend passing the creds path through via a commandline flag.  That will require some cleanup/refactor unfortunately; you\u0027ll want to consolidate the newTLWServer parameters.",
+      "range": {
+        "startLine": 46,
+        "startChar": 70,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
