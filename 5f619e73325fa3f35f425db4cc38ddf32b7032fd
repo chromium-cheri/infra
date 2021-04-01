@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ec3ffa78_6cc53375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-04-01T16:31:19Z",
+      "side": 1,
+      "message": "Right, sry for the delay. Landing now.",
+      "parentUuid": "6d6cf95e_151841e9",
+      "revId": "5f619e73325fa3f35f425db4cc38ddf32b7032fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73e600ab_c8755517",
         "filename": "docker/docker_devices/android/start_swarm_bot.sh",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-01T02:15:45Z",
       "side": 1,
       "message": "I\u0027m just curious which version this is.\n\nFYI Swarming code base is tested with Python3.8.\nhttps://source.chromium.org/chromium/infra/infra/+/master:luci/.vpython3;l\u003d6",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "5f619e73325fa3f35f425db4cc38ddf32b7032fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7175f45e_fa03c030",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-04-01T16:31:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure 🤔\n\nI suppose it\u0027s whatever gets installed in ubunutu:bionic by default. Let\u0027s find out",
+      "parentUuid": "73e600ab_c8755517",
       "range": {
         "startLine": 48,
         "startChar": 10,
