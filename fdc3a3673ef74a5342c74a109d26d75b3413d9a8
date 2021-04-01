@@ -22,6 +22,143 @@
       },
       "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ea7a04_5ebad2bd",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "Don\u0027t need this",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cf94f5_4f1c146d",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "Don\u0027t need this, the normal codepath below does the same thing.",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b188c82_954d7f65",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "style: prefer // comments to be consistent",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54fd59a_d4d1d24f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "suggest fake or test instead of mock.  Mock has a specific meaning that\u0027s incorrect here\n\nhttps://testing.googleblog.com/2013/07/testing-on-toilet-know-your-test-doubles.html",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbcb3a0_ddbd1ff8",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "Should just add the prefix to the original structs\n\nThe resource names including the prefix should be permanent and stable so there is no problem hard coding them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 80
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8834a225_fa32b7dc",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "The only part of the text fixture you use is the ctx?  Should just pass the ctx directly then",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f37cd3_82a69dd5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-01T01:17:27Z",
+      "side": 1,
+      "message": "Still using convey?",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
