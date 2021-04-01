@@ -363,8 +363,8 @@ func provisionChromeOSBuildViaTLS(ctx context.Context, bt *backgroundTLS, r *pho
 		ctx,
 		&tlsapi.ProvisionDutRequest{
 			Name: r.DutHostname,
-			Image: &tlsapi.ProvisionDutRequest_ChromeOSImage{
-				PathOneof: &tlsapi.ProvisionDutRequest_ChromeOSImage_GsPathPrefix{
+			BuildTarget: &tlsapi.ChromeOSImage{
+				PathOneof: &tlsapi.ChromeOSImage_GsPathPrefix{
 					GsPathPrefix: fmt.Sprintf("%s/%s", gsImageArchivePrefix, desired),
 				},
 			},
