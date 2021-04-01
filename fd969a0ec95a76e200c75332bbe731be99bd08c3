@@ -16,6 +16,23 @@
       "message": "ping?",
       "revId": "fd969a0ec95a76e200c75332bbe731be99bd08c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7dc3ce_621d2787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-01T20:40:48Z",
+      "side": 1,
+      "message": "lgtm good riddance :p\n\nIt served its purpose, but I\u0027m glad we don\u0027t have to do this any more (and it got REALLY creaky once the multi-branch stuff was added)",
+      "revId": "fd969a0ec95a76e200c75332bbe731be99bd08c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
