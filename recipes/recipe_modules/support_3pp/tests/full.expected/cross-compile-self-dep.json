@@ -136,7 +136,7 @@
       "describe",
       "3pp/tools/self_dependency/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -151,7 +151,7 @@
     "name": "building tools/self_dependency.cipd describe 3pp/tools/self_dependency/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -226,7 +226,7 @@
       "describe",
       "3pp/sources/script/tools/self_dependency/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -242,7 +242,7 @@
     "name": "building tools/self_dependency.fetch sources.cipd describe 3pp/sources/script/tools/self_dependency/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -407,7 +407,7 @@
       "describe",
       "3pp/sources/script/tools/self_dependency/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -423,7 +423,7 @@
     "name": "building tools/self_dependency.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/self_dependency/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -437,7 +437,7 @@
       "pkg-register",
       "[CACHE]/3pp_cipd/3pp/sources/script/tools/self_dependency/linux-amd64/40-chars-fake-of-the-package-instance_id",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -687,7 +687,7 @@
       "describe",
       "3pp/tools/self_dependency/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -703,7 +703,7 @@
     "name": "building tools/self_dependency.do upload.cipd describe 3pp/tools/self_dependency/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -721,7 +721,7 @@
       "-tag",
       "3pp_ecosystem_hash:5428f29eb8e0873b4b5fd4ad30843f6b867b8ca49f9f22caaab8222bc4ef8841",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_4/provenance.attestation",
       "-json-output",
@@ -780,7 +780,7 @@
       "describe",
       "3pp/tools/self_dependency/linux-arm64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -795,7 +795,7 @@
     "name": "building tools/self_dependency (2).cipd describe 3pp/tools/self_dependency/linux-arm64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -908,7 +908,7 @@
       "describe",
       "3pp/sources/script/tools/self_dependency/linux-arm64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -924,7 +924,7 @@
     "name": "building tools/self_dependency (2).fetch sources.cipd describe 3pp/sources/script/tools/self_dependency/linux-arm64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1089,7 +1089,7 @@
       "describe",
       "3pp/sources/script/tools/self_dependency/linux-arm64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1105,7 +1105,7 @@
     "name": "building tools/self_dependency (2).fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/self_dependency/linux-arm64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1119,7 +1119,7 @@
       "pkg-register",
       "[CACHE]/3pp_cipd/3pp/sources/script/tools/self_dependency/linux-arm64/40-chars-fake-of-the-package-instance_id",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1457,7 +1457,7 @@
       "describe",
       "3pp/tools/self_dependency/linux-arm64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1473,7 +1473,7 @@
     "name": "building tools/self_dependency (2).do upload.cipd describe 3pp/tools/self_dependency/linux-arm64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1491,7 +1491,7 @@
       "-tag",
       "3pp_ecosystem_hash:5428f29eb8e0873b4b5fd4ad30843f6b867b8ca49f9f22caaab8222bc4ef8841",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_7/provenance.attestation",
       "-json-output",

@@ -965,7 +965,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -981,7 +981,7 @@
     "name": "building deps/bottom_dep_git.cipd describe 3pp/deps/bottom_dep_git/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1030,7 +1030,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1088,7 +1088,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1105,7 +1105,7 @@
     "name": "building deps/bottom_dep_git.fetch sources.cipd describe 3pp/sources/git/go.repo/dep (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1388,7 +1388,7 @@
       "describe",
       "3pp/sources/git/go.repo/dep",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1405,7 +1405,7 @@
     "name": "building deps/bottom_dep_git.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/dep",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1423,7 +1423,7 @@
       "-tag",
       "external_hash:hash",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1913,7 +1913,7 @@
       "describe",
       "3pp/deps/bottom_dep_git/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -1930,7 +1930,7 @@
     "name": "building deps/bottom_dep_git.do upload.cipd describe 3pp/deps/bottom_dep_git/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -1950,7 +1950,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_4/provenance.attestation",
       "-json-output",
@@ -1989,7 +1989,7 @@
       "describe",
       "3pp/deps/bottom_dep_url/mac-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2005,7 +2005,7 @@
     "name": "building deps/bottom_dep_url.cipd describe 3pp/deps/bottom_dep_url/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2082,7 +2082,7 @@
       "describe",
       "3pp/sources/url/deps/bottom_dep_url/mac-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2099,7 +2099,7 @@
     "name": "building deps/bottom_dep_url.fetch sources.cipd describe 3pp/sources/url/deps/bottom_dep_url/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2237,7 +2237,7 @@
       "describe",
       "3pp/sources/url/deps/bottom_dep_url/mac-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2254,7 +2254,7 @@
     "name": "building deps/bottom_dep_url.fetch sources.upload source to cipd.cipd describe 3pp/sources/url/deps/bottom_dep_url/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2270,7 +2270,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2721,7 +2721,7 @@
       "describe",
       "3pp/deps/bottom_dep_url/mac-amd64",
       "-version",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2738,7 +2738,7 @@
     "name": "building deps/bottom_dep_url.do upload.cipd describe 3pp/deps/bottom_dep_url/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.3' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.3' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2758,7 +2758,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.3",
+      "version:3@1.2.3",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_7/provenance.attestation",
       "-json-output",
@@ -2797,7 +2797,7 @@
       "describe",
       "3pp/deps/deep_dep/mac-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -2813,7 +2813,7 @@
     "name": "building deps/deep_dep.cipd describe 3pp/deps/deep_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -2890,7 +2890,7 @@
       "pkg-fetch",
       "source/deep_dep",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-out",
       "[CLEANUP]/tmp_tmp_8",
       "-json-output",
@@ -2909,10 +2909,10 @@
     "name": "building deps/deep_dep.fetch sources.cipd pkg-fetch source/deep_dep",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@source/deep_dep resolved-instance_id-of-version:2@1.0.0-@@@",
+      "@@@STEP_TEXT@source/deep_dep resolved-instance_id-of-version:3@1.0.0-@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@1.0.0-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@1.0.0-\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"source/deep_dep\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -2956,7 +2956,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]/tmp_tmp_8",
-      "[CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:2@1.0.0-"
+      "[CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:3@1.0.0-"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -2978,7 +2978,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:2@1.0.0-",
+      "[CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:3@1.0.0-",
       "-root",
       "[START_DIR]/3pp/wd/deps/deep_dep/mac-amd64/1.0.0/checkout",
       "-json-output",
@@ -2994,13 +2994,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building deps/deep_dep.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:2@1.0.0-",
+    "name": "building deps/deep_dep.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/deep_dep/resolved-instance_id-of-version:3@1.0.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@1.0.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@1.0.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -3198,7 +3198,7 @@
       "describe",
       "3pp/deps/deep_dep/mac-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3215,7 +3215,7 @@
     "name": "building deps/deep_dep.do upload.cipd describe 3pp/deps/deep_dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3235,7 +3235,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_10/provenance.attestation",
       "-json-output",
@@ -3274,7 +3274,7 @@
       "describe",
       "3pp/tools/already_uploaded/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3350,7 +3350,7 @@
       "describe",
       "3pp/tools/fetch_and_package",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3365,7 +3365,7 @@
     "name": "building tools/fetch_and_package.cipd describe 3pp/tools/fetch_and_package",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3440,7 +3440,7 @@
       "describe",
       "3pp/sources/script/tools/fetch_and_package/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3456,7 +3456,7 @@
     "name": "building tools/fetch_and_package.fetch sources.cipd describe 3pp/sources/script/tools/fetch_and_package/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3621,7 +3621,7 @@
       "describe",
       "3pp/sources/script/tools/fetch_and_package/linux-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3637,7 +3637,7 @@
     "name": "building tools/fetch_and_package.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/fetch_and_package/linux-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3653,7 +3653,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3865,7 +3865,7 @@
       "describe",
       "3pp/tools/fetch_and_package",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3881,7 +3881,7 @@
     "name": "building tools/fetch_and_package.do upload.cipd describe 3pp/tools/fetch_and_package",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -3901,7 +3901,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_13/provenance.attestation",
       "-json-output",
@@ -3939,7 +3939,7 @@
       "describe",
       "3pp/tools/posix_tool/mac-amd64",
       "-version",
-      "version:2@1.2.0",
+      "version:3@1.2.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -3955,7 +3955,7 @@
     "name": "building tools/posix_tool.cipd describe 3pp/tools/posix_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4032,7 +4032,7 @@
       "pkg-fetch",
       "source/posix_tool",
       "-version",
-      "version:2@1.2.0",
+      "version:3@1.2.0",
       "-out",
       "[CLEANUP]/tmp_tmp_14",
       "-json-output",
@@ -4051,10 +4051,10 @@
     "name": "building tools/posix_tool.fetch sources.cipd pkg-fetch source/posix_tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@source/posix_tool resolved-instance_id-of-version:2@1.2.0-@@@",
+      "@@@STEP_TEXT@source/posix_tool resolved-instance_id-of-version:3@1.2.0-@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@1.2.0-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@1.2.0-\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"source/posix_tool\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -4098,7 +4098,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]/tmp_tmp_14",
-      "[CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:2@1.2.0-"
+      "[CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:3@1.2.0-"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -4120,7 +4120,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:2@1.2.0-",
+      "[CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:3@1.2.0-",
       "-root",
       "[START_DIR]/3pp/wd/tools/posix_tool/mac-amd64/1.2.0/checkout",
       "-json-output",
@@ -4136,13 +4136,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.2.0"
     },
-    "name": "building tools/posix_tool.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:2@1.2.0-",
+    "name": "building tools/posix_tool.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/posix_tool/resolved-instance_id-of-version:3@1.2.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@1.2.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@1.2.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -4721,7 +4721,7 @@
       "describe",
       "3pp/tools/posix_tool/mac-amd64",
       "-version",
-      "version:2@1.2.0",
+      "version:3@1.2.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4738,7 +4738,7 @@
     "name": "building tools/posix_tool.do upload.cipd describe 3pp/tools/posix_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.2.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.2.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4758,7 +4758,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.2.0",
+      "version:3@1.2.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_17/provenance.attestation",
       "-json-output",
@@ -4819,7 +4819,7 @@
       "describe",
       "3pp/tools/windows_experiment/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4835,7 +4835,7 @@
     "name": "building tools/windows_experiment.cipd describe 3pp/tools/windows_experiment/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -4912,7 +4912,7 @@
       "describe",
       "3pp/sources/script/tools/windows_experiment/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -4929,7 +4929,7 @@
     "name": "building tools/windows_experiment.fetch sources.cipd describe 3pp/sources/script/tools/windows_experiment/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5099,7 +5099,7 @@
       "describe",
       "3pp/sources/script/tools/windows_experiment/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5116,7 +5116,7 @@
     "name": "building tools/windows_experiment.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/windows_experiment/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5132,7 +5132,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5583,7 +5583,7 @@
       "describe",
       "3pp/tools/windows_experiment/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5600,7 +5600,7 @@
     "name": "building tools/windows_experiment.do upload.cipd describe 3pp/tools/windows_experiment/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5620,7 +5620,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_20/provenance.attestation",
       "-json-output",
@@ -5684,7 +5684,7 @@
       "describe",
       "3pp/build_tools/git_tool/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -5701,7 +5701,7 @@
     "name": "building build_tools/git_tool.cipd describe 3pp/build_tools/git_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -5758,7 +5758,7 @@
       "pkg-fetch",
       "3pp/build_tools/tool/mac-amd64",
       "-version",
-      "version:2@0.9.0.chops.1",
+      "version:3@0.9.0.chops.1",
       "-out",
       "[CLEANUP]/tmp_tmp_21",
       "-json-output",
@@ -5778,10 +5778,10 @@
     "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-fetch 3pp/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@3pp/build_tools/tool/mac-amd64 resolved-instance_id-of-version:2@0.9.0.@@@",
+      "@@@STEP_TEXT@3pp/build_tools/tool/mac-amd64 resolved-instance_id-of-version:3@0.9.0.@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@0.9.0.\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@0.9.0.\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"3pp/build_tools/tool/mac-amd64\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -5826,7 +5826,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]/tmp_tmp_21",
-      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:2@0.9.0."
+      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:3@0.9.0."
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -5849,7 +5849,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:2@0.9.0.",
+      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:3@0.9.0.",
       "-root",
       "[START_DIR]/3pp/wd/build_tools/git_tool/mac-amd64/1.5.0-rc1/tools_prefix",
       "-json-output",
@@ -5866,13 +5866,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
-    "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:2@0.9.0.",
+    "name": "building build_tools/git_tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:3@0.9.0.",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@0.9.0.\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@0.9.0.\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -5957,7 +5957,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6017,7 +6017,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6035,7 +6035,7 @@
     "name": "building build_tools/git_tool.fetch sources.cipd describe 3pp/sources/git/go.repo/git_tool (2)",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6328,7 +6328,7 @@
       "describe",
       "3pp/sources/git/go.repo/git_tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -6346,7 +6346,7 @@
     "name": "building build_tools/git_tool.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/git_tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -6364,7 +6364,7 @@
       "-tag",
       "external_hash:hash",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7147,7 +7147,7 @@
       "describe",
       "3pp/build_tools/git_tool/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7165,7 +7165,7 @@
     "name": "building build_tools/git_tool.do upload.cipd describe 3pp/build_tools/git_tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7185,7 +7185,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_24/provenance.attestation",
       "-json-output",
@@ -7225,7 +7225,7 @@
       "describe",
       "3pp/build_tools/tool/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7242,7 +7242,7 @@
     "name": "building build_tools/tool.cipd describe 3pp/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7297,7 +7297,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:2@0.9.0.",
+      "[CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:3@0.9.0.",
       "-root",
       "[START_DIR]/3pp/wd/build_tools/tool/mac-amd64/1.5.0-rc1/tools_prefix",
       "-json-output",
@@ -7314,13 +7314,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.5.0-rc1"
     },
-    "name": "building build_tools/tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:2@0.9.0.",
+    "name": "building build_tools/tool.fetch sources.installing tools.cipd pkg-deploy [CACHE]/3pp_cipd/3pp/build_tools/tool/mac-amd64/resolved-instance_id-of-version:3@0.9.0.",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@0.9.0.\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@0.9.0.\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -7434,7 +7434,7 @@
       "describe",
       "3pp/sources/git/go.repo/tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7452,7 +7452,7 @@
     "name": "building build_tools/tool.fetch sources.cipd describe 3pp/sources/git/go.repo/tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7745,7 +7745,7 @@
       "describe",
       "3pp/sources/git/go.repo/tool",
       "-version",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -7763,7 +7763,7 @@
     "name": "building build_tools/tool.fetch sources.upload source to cipd.cipd describe 3pp/sources/git/go.repo/tool",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -7779,7 +7779,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1",
+      "version:3@1.5.0-rc1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8562,7 +8562,7 @@
       "describe",
       "3pp/build_tools/tool/mac-amd64",
       "-version",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8580,7 +8580,7 @@
     "name": "building build_tools/tool.do upload.cipd describe 3pp/build_tools/tool/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.5.0-rc1.chops.1' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.5.0-rc1.chops.1' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -8598,7 +8598,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.5.0-rc1.chops.1",
+      "version:3@1.5.0-rc1.chops.1",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_27/provenance.attestation",
       "-json-output",
@@ -8667,7 +8667,7 @@
       "describe",
       "3pp/deps/dep/mac-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -8683,7 +8683,7 @@
     "name": "building deps/dep.cipd describe 3pp/deps/dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -8838,7 +8838,7 @@
       "pkg-fetch",
       "source/dep",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-out",
       "[CLEANUP]/tmp_tmp_28",
       "-json-output",
@@ -8857,10 +8857,10 @@
     "name": "building deps/dep.fetch sources.cipd pkg-fetch source/dep",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@source/dep resolved-instance_id-of-version:2@1.0.0-@@@",
+      "@@@STEP_TEXT@source/dep resolved-instance_id-of-version:3@1.0.0-@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:2@1.0.0-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version:3@1.0.0-\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"package\": \"source/dep\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -8904,7 +8904,7 @@
       "/path/to/tmp/json",
       "move",
       "[CLEANUP]/tmp_tmp_28",
-      "[CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:2@1.0.0-"
+      "[CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:3@1.0.0-"
     ],
     "env": {
       "CIPD_CACHE_DIR": "[CLEANUP]/tmp_tmp_1",
@@ -8926,7 +8926,7 @@
     "cmd": [
       "cipd",
       "pkg-deploy",
-      "[CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:2@1.0.0-",
+      "[CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:3@1.0.0-",
       "-root",
       "[START_DIR]/3pp/wd/deps/dep/mac-amd64/1.0.0/checkout",
       "-json-output",
@@ -8942,13 +8942,13 @@
       "_3PP_TOOL_PLATFORM": "mac-amd64",
       "_3PP_VERSION": "1.0.0"
     },
-    "name": "building deps/dep.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:2@1.0.0-",
+    "name": "building deps/dep.fetch sources.cipd pkg-deploy [CACHE]/3pp_cipd/source/dep/resolved-instance_id-of-version:3@1.0.0-",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"resolved-instance_id-of-version/of/resol\", @@@",
-      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:2@1.0.0-\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"pkg/name/of/resolved-instance_id-of-version:3@1.0.0-\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
       "@@@STEP_LOG_END@json.output@@@"
@@ -9486,7 +9486,7 @@
       "describe",
       "3pp/deps/dep/mac-amd64",
       "-version",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9503,7 +9503,7 @@
     "name": "building deps/dep.do upload.cipd describe 3pp/deps/dep/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@1.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@1.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -9523,7 +9523,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@1.0.0",
+      "version:3@1.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_30/provenance.attestation",
       "-json-output",
@@ -9584,7 +9584,7 @@
       "describe",
       "3pp/tools/pkg/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9600,7 +9600,7 @@
     "name": "building tools/pkg.cipd describe 3pp/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -9787,7 +9787,7 @@
       "describe",
       "3pp/sources/script/tools/pkg/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9804,7 +9804,7 @@
     "name": "building tools/pkg.fetch sources.cipd describe 3pp/sources/script/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -9974,7 +9974,7 @@
       "describe",
       "3pp/sources/script/tools/pkg/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -9991,7 +9991,7 @@
     "name": "building tools/pkg.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -10007,7 +10007,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10593,7 +10593,7 @@
       "describe",
       "3pp/tools/pkg/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10610,7 +10610,7 @@
     "name": "building tools/pkg.do upload.cipd describe 3pp/tools/pkg/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -10630,7 +10630,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_33/provenance.attestation",
       "-json-output",
@@ -10691,7 +10691,7 @@
       "describe",
       "3pp/tools/pkg_checkout/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10707,7 +10707,7 @@
     "name": "building tools/pkg_checkout.cipd describe 3pp/tools/pkg_checkout/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -10894,7 +10894,7 @@
       "describe",
       "3pp/sources/script/tools/pkg_checkout/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -10911,7 +10911,7 @@
     "name": "building tools/pkg_checkout.fetch sources.cipd describe 3pp/sources/script/tools/pkg_checkout/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -11045,7 +11045,7 @@
       "describe",
       "3pp/sources/script/tools/pkg_checkout/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -11062,7 +11062,7 @@
     "name": "building tools/pkg_checkout.fetch sources.upload source to cipd.cipd describe 3pp/sources/script/tools/pkg_checkout/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -11078,7 +11078,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -11664,7 +11664,7 @@
       "describe",
       "3pp/tools/pkg_checkout/mac-amd64",
       "-version",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-json-output",
       "/path/to/tmp/json"
     ],
@@ -11681,7 +11681,7 @@
     "name": "building tools/pkg_checkout.do upload.cipd describe 3pp/tools/pkg_checkout/mac-amd64",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_TEXT@tag 'version:2@2.0.0' not found@@@",
+      "@@@STEP_TEXT@tag 'version:3@2.0.0' not found@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"error\": \"no such tag\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"result\": null@@@",
@@ -11701,7 +11701,7 @@
       "-tag",
       "build_id:8945511751514863184",
       "-tag",
-      "version:2@2.0.0",
+      "version:3@2.0.0",
       "-metadata-from-file",
       "provenance:[CLEANUP]/tmp_tmp_36/provenance.attestation",
       "-json-output",
