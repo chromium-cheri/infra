@@ -34,6 +34,24 @@
       "parentUuid": "e81ae2df_658845d5",
       "revId": "ac36e89057a79c4376dc91948233d541d3a508c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08a0707_98add019",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-02T00:20:18Z",
+      "side": 1,
+      "message": "What if we added a bullet in the middle of the list that said \"Internal:\"? Maybe that would look okay and visually separate the two groups of links",
+      "parentUuid": "85c47557_86493ce4",
+      "revId": "ac36e89057a79c4376dc91948233d541d3a508c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
