@@ -242,7 +242,23 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 		case "deploymentTicket":
 			oldMachineLSE.DeploymentTicket = newMachineLSE.GetDeploymentTicket()
 		case "labstation.pools":
-			oldLabstation.Pools = newLabstation.GetPools()
+			// Append/Clear the pools given.
+			if len(newLabstation.GetPools()) > 0 {
+				// Maintain uniqueness of the pools assigned to the labstation.
+			OUTER:
+				for _, pool := range newLabstation.GetPools() {
+					for _, exPool := range oldLabstation.GetPools() {
+						if pool == exPool {
+							// pool is already assigned to the dut
+							continue OUTER
+						}
+					}
+					oldLabstation.Pools = append(oldLabstation.GetPools(), pool)
+				}
+			} else {
+				// Clear all the pools assigned if nothing is given.
+				oldLabstation.Pools = nil
+			}
 		case "labstation.rpm.host":
 			if newLabstation.GetRpm() == nil || newLabstation.GetRpm().GetPowerunitName() == "" {
 				// Ensure that outlet is not being updated when deleting RPM.
