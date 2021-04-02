@@ -16,6 +16,24 @@
       "message": "No appending of pools?",
       "revId": "8600a1cc56ce29d8b19d6b0ecab949d333c6ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1e1130_01f5a370",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-02T18:25:06Z",
+      "side": 1,
+      "message": "Nope. Let\u0027s limit appending logic to tags. This is easier for end user to understand and for us to implement",
+      "parentUuid": "0ac8eb25_f5f4a8a4",
+      "revId": "8600a1cc56ce29d8b19d6b0ecab949d333c6ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
