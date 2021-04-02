@@ -114,6 +114,30 @@
       },
       "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f13965_6deac5d3",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-02T00:41:19Z",
+      "side": 1,
+      "message": "Ah, yeah, if it\u0027s using the errors.Log method, then this looks fine. It would only look goofy in the case where the error was printed as a string.",
+      "parentUuid": "c938a597_6baef155",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
