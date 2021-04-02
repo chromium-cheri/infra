@@ -16,6 +16,121 @@
       "message": "oops this CL is too long, including scheduling unit/rpcs/validations/controllers/... could we separate it a little bit? ",
       "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ae539a_19c16652",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:08:59Z",
+      "side": 1,
+      "message": "scheduling_unit?",
+      "range": {
+        "startLine": 2099,
+        "startChar": 24,
+        "endLine": 2099,
+        "endChar": 38
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1c7b3e_af3f9fa8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:08:59Z",
+      "side": 1,
+      "message": "scheduling_unit_id",
+      "range": {
+        "startLine": 2106,
+        "startChar": 10,
+        "endLine": 2106,
+        "endChar": 27
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d424e762_bd76103d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:08:59Z",
+      "side": 1,
+      "message": "scheduling_unit?",
+      "range": {
+        "startLine": 2111,
+        "startChar": 24,
+        "endLine": 2111,
+        "endChar": 38
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb1703d_01c4af86",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:08:59Z",
+      "side": 1,
+      "message": "keys_only actually, (we always use keysOnly in other requests :( )",
+      "range": {
+        "startLine": 2145,
+        "startChar": 7,
+        "endLine": 2145,
+        "endChar": 15
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0d660a_ac0a1f6c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:08:59Z",
+      "side": 1,
+      "message": "scheduling_units",
+      "range": {
+        "startLine": 2150,
+        "startChar": 33,
+        "endLine": 2150,
+        "endChar": 48
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
