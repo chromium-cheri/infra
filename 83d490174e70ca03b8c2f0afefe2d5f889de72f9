@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5f41e1_e3ed8e1d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:10:38Z",
+      "side": 1,
+      "message": "add shivas cmd msg in the error msg? like \"Run `***` to remove the association first\"",
+      "range": {
+        "startLine": 1356,
+        "startChar": 112,
+        "endLine": 1356,
+        "endChar": 154
+      },
+      "revId": "83d490174e70ca03b8c2f0afefe2d5f889de72f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e32f16_b9d6c8fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-02T11:10:38Z",
+      "side": 1,
+      "message": "Similar comment as above",
+      "range": {
+        "startLine": 1423,
+        "startChar": 112,
+        "endLine": 1423,
+        "endChar": 130
+      },
+      "revId": "83d490174e70ca03b8c2f0afefe2d5f889de72f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
