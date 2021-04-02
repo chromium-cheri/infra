@@ -34,6 +34,24 @@
       "parentUuid": "0ac8eb25_f5f4a8a4",
       "revId": "8600a1cc56ce29d8b19d6b0ecab949d333c6ca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaa4fc2_2383ca18",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T18:28:56Z",
+      "side": 1,
+      "message": "We have to give append logic here. It should be extended to remove in the future.\n\nJust added append/clear/remove for partial updates of array in this CL - https://chromium-review.googlesource.com/c/infra/infra/+/2801935/2/go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+      "parentUuid": "5a1e1130_01f5a370",
+      "revId": "8600a1cc56ce29d8b19d6b0ecab949d333c6ca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
