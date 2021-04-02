@@ -138,7 +138,7 @@
 </table>
 </form>
 
-[if-any allow_edit]
+[if-any allow_edit][format "js"]
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
   function checkSubmit() {
@@ -163,7 +163,7 @@ runOnLoad(function() {
   }
 });
 </script>
-[end]
+[end][end]
 
 
 [include "../framework/footer.ezt"]
