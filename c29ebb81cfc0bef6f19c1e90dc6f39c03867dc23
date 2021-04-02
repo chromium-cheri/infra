@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8013ba88_3e7f4a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2021-04-02T22:52:59Z",
+      "side": 1,
+      "message": "The original description did not seem right/clear given a fanoutGroup is calculated using the provisional and base layers: https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/qscheduler/qslib/scheduler/state.go;l\u003d133?q\u003dfanoutgroup\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2Fqscheduler%2F",
+      "revId": "c29ebb81cfc0bef6f19c1e90dc6f39c03867dc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
