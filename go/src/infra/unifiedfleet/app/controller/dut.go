@@ -604,12 +604,7 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 func processUpdateMachineLSEDUTMask(oldDut, newDut *chromeosLab.DeviceUnderTest, path string) {
 	switch path {
 	case "dut.pools":
-		if pools := newDut.GetPools(); pools != nil && len(pools) > 0 {
-			oldDut.Pools = newDut.GetPools()
-		} else {
-			// Assign default pools if nothing is given.
-			oldDut.Pools = defaultPools
-		}
+		oldDut.Pools = newDut.GetPools()
 	case "dut.licenses":
 		// Clean up all licenses if new input licenses are empty
 		if newDut.GetLicenses() == nil || len(newDut.GetLicenses()) == 0 {
