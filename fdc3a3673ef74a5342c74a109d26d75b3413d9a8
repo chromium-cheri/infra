@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d8a264c_9a1f0a13",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Ok to resolve in new CL?",
+      "parentUuid": "e64b8c78_2ebd5369",
+      "range": {
+        "startLine": 46,
+        "startChar": 70,
+        "endLine": 46,
+        "endChar": 114
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1ea7a04_5ebad2bd",
         "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
         "patchSetId": 11
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-01T01:17:27Z",
       "side": 1,
       "message": "Don\u0027t need this",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777e84cc_003096f4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ea7a04_5ebad2bd",
       "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7c1ffb_a3ec6726",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe86132_a793f46d",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4cf94f5_4f1c146d",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb8c98d_29f97df5",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cf94f5_4f1c146d",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b188c82_954d7f65",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-04-01T01:17:27Z",
       "side": 1,
       "message": "style: prefer // comments to be consistent",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea2ffc4_8ca6a5e3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b188c82_954d7f65",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b5fa63_1d00e737",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54fd59a_d4d1d24f",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cbcb3a0_ddbd1ff8",
@@ -134,6 +260,30 @@
       "writtenOn": "2021-04-01T01:17:27Z",
       "side": 1,
       "message": "Should just add the prefix to the original structs\n\nThe resource names including the prefix should be permanent and stable so there is no problem hard coding them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 80
+      },
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e9810d_746088f2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cbcb3a0_ddbd1ff8",
       "range": {
         "startLine": 93,
         "startChar": 22,
@@ -161,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281678a4_b08cb5d2",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8834a225_fa32b7dc",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f37cd3_82a69dd5",
@@ -174,6 +342,24 @@
       "writtenOn": "2021-04-01T01:17:27Z",
       "side": 1,
       "message": "Still using convey?",
+      "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997a321c_826c99b4",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/ufs_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f37cd3_82a69dd5",
       "revId": "fdc3a3673ef74a5342c74a109d26d75b3413d9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

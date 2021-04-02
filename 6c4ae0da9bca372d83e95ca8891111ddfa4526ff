@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8990d8_f99ef004",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923f78c3_81794d31",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c88bd9_db2801c2",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "no, FAILED_PRECONDITION is better.  ABORT is used for cases like\n\n value, session_key \u003d getFoo(key)\n setFoo(key, new_value, session_key) // some other process already changed the value and session_key is expired, so return ABORTED\n // Client must retry starting from getFoo() and not just setFoo()",
       "parentUuid": "07c88bd9_db2801c2",
+      "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86533a40_c0b2be76",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-04-02T00:38:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4486d95b_0e10aabe",
       "revId": "6c4ae0da9bca372d83e95ca8891111ddfa4526ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
