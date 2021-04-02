@@ -90,6 +90,30 @@
       },
       "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c938a597_6baef155",
+        "filename": "go/src/infra/cmd/mac_toolchain/plist.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-02T00:36:04Z",
+      "side": 1,
+      "message": "Ack. I triggered the error and these were printed to console: \n```\n[E 2021-04-01 17:25:13] original error: no such file or directory\n[E 2021-04-01 17:25:13] \n[E 2021-04-01 17:25:13] goroutine 1:\n[E 2021-04-01 17:25:13] #0 mac_toolchain/plist.go:110 - main.getSimulatorVersion()\n[E 2021-04-01 17:25:13]   reason: failed to open nonexistfile\n```\nSo it looks the rendering worked to split the original error and later annotations.",
+      "parentUuid": "c1741476_e45fbf8e",
+      "range": {
+        "startLine": 110,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 47
+      },
+      "revId": "cbb6fed8123dca5b69c23f83f4dfbe4301079164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
