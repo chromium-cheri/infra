@@ -54,8 +54,26 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 	for _, machine := range machines {
 		idTomachineMap[machine.GetName()] = machine
 	}
+	sunits, err := inventory.ListAllSchedulingUnits(ctx, false)
+	if err != nil {
+		return err
+	}
 	c := make(inventoryCounter)
+	// Map for MachineLSEs associated with SchedulingUnit for easy search.
+	sunitLSEMap := make(map[string]bool)
+	for _, su := range sunits {
+		if len(su.GetMachineLSEs()) > 0 {
+			b := getBucketForDevice(nil, nil, env)
+			c[b]++
+			for _, lseName := range su.GetMachineLSEs() {
+				sunitLSEMap[lseName] = true
+			}
+		}
+	}
 	for _, lse := range lses {
+		if _, ok := sunitLSEMap[lse.GetName()]; ok {
+			continue
+		}
 		if len(lse.GetMachines()) < 0 {
 			continue
 		}
