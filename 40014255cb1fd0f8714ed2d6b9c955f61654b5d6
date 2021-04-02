@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "469cc6ab_eef94bc9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:18:58Z",
+      "side": 1,
+      "message": "Done. Fixed in previous CL. Sam for all comments in this file.",
+      "parentUuid": "c8ae539a_19c16652",
+      "range": {
+        "startLine": 2099,
+        "startChar": 24,
+        "endLine": 2099,
+        "endChar": 38
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc1c7b3e_af3f9fa8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-02T11:08:59Z",
       "side": 1,
       "message": "scheduling_unit_id",
+      "range": {
+        "startLine": 2106,
+        "startChar": 10,
+        "endLine": 2106,
+        "endChar": 27
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e693c3_1fa6de58",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc1c7b3e_af3f9fa8",
       "range": {
         "startLine": 2106,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3770b64_6c0c79be",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d424e762_bd76103d",
+      "range": {
+        "startLine": 2111,
+        "startChar": 24,
+        "endLine": 2111,
+        "endChar": 38
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb1703d_01c4af86",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3614da_c1df355a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb1703d_01c4af86",
+      "range": {
+        "startLine": 2145,
+        "startChar": 7,
+        "endLine": 2145,
+        "endChar": 15
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0d660a_ac0a1f6c",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-04-02T11:08:59Z",
       "side": 1,
       "message": "scheduling_units",
+      "range": {
+        "startLine": 2150,
+        "startChar": 33,
+        "endLine": 2150,
+        "endChar": 48
+      },
+      "revId": "40014255cb1fd0f8714ed2d6b9c955f61654b5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2f8c64_640ef643",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:18:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0d660a_ac0a1f6c",
       "range": {
         "startLine": 2150,
         "startChar": 33,
