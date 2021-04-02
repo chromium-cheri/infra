@@ -120,6 +120,8 @@ var (
 	AssetTypeFilterName         string = "assettype"
 	SubnetFilterName            string = "subnet"
 	PoolsFilterName             string = "pools"
+	MachineLSEsFilterName       string = "duts"
+	TypeFilterName              string = "type"
 )
 
 const separator string = "/"
