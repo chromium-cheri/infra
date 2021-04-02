@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a81a136_d3e34080",
+        "filename": "infra/config/subprojects/misc.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-04-02T18:11:27Z",
+      "side": 1,
+      "message": "Figured this might come in handy in the future? But LMK if you\u0027d prefer this file to be python-adb specific (or if there\u0027s a better file for these configs)",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "9f2180ca46187535ae2faf1baa363e7dc13b13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
