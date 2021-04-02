@@ -16,6 +16,41 @@
       "message": "Should this be `repeated string pools` ?",
       "revId": "e8b78c7c752f9fd2704eec15c6d045d120c1f3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39dd0583_9e14f624",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-02T00:50:12Z",
+      "side": 1,
+      "message": "Yes, it should be repeated, thanks for catching this.",
+      "parentUuid": "6899dc37_219a7912",
+      "revId": "e8b78c7c752f9fd2704eec15c6d045d120c1f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5176e0cc_4cb810d0",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/scheduling_unit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-02T00:50:12Z",
+      "side": 1,
+      "message": "I think we don\u0027t need state in SU\u0027s proto as it\u0027s state will be determined by state of all its managed DUTs. I just added some descriptions in example workflow section of the implementation doc.",
+      "revId": "e8b78c7c752f9fd2704eec15c6d045d120c1f3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
