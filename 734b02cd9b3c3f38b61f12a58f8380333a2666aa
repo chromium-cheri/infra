@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336e0c56_b5b32180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-02T20:44:07Z",
+      "side": 1,
+      "message": "You can replace fmt.Errorf in my comments with errors.Reason. fmt.Errorf is a builtin function, errors is a luci helper lib that adds some more text formatting to the error.",
+      "revId": "734b02cd9b3c3f38b61f12a58f8380333a2666aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b51023b_2b7b178b",
@@ -14,6 +31,47 @@
       "writtenOn": "2021-04-02T00:47:24Z",
       "side": 1,
       "message": "@Allen When is it a good idea to use status.Errorf(codes.FailedPrecondition, err.Error()) as opposed to just err?",
+      "revId": "734b02cd9b3c3f38b61f12a58f8380333a2666aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51592421_6f850b1f",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-02T20:44:07Z",
+      "side": 1,
+      "message": "status.Error is only used for gRPC errors, so when implementing gRPC methods (the package is \"google.golang.org/grpc/status\").  Everywhere else uses regular errors.  Note that annotating the error is often needed, e.g. fmt.Errorf(\"blah context: %s\", err)",
+      "parentUuid": "1b51023b_2b7b178b",
+      "revId": "734b02cd9b3c3f38b61f12a58f8380333a2666aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7aa05c_98f90385",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-02T20:44:07Z",
+      "side": 1,
+      "message": "suggest annotating this error\n\n fmt.Errorf(\"newTLWServer: %s\", err)",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 17
+      },
       "revId": "734b02cd9b3c3f38b61f12a58f8380333a2666aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
