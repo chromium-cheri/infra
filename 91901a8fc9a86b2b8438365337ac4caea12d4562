@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e67357_a16ceb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-02T21:25:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "91901a8fc9a86b2b8438365337ac4caea12d4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539b78ef_83b0fc8b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_deployment_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-02T21:25:22Z",
+      "side": 1,
+      "message": "Add test for invalid pagesize ?",
+      "revId": "91901a8fc9a86b2b8438365337ac4caea12d4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
