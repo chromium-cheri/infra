@@ -44,11 +44,31 @@ func pushToDroneQueen(ctx context.Context) (err error) {
 			logging.Errorf(ctx, err.Error())
 			return err
 		}
-		availableDuts := make([]*dronequeenapi.DeclareDutsRequest_Dut, len(lses))
-		for i, lse := range lses {
-			availableDuts[i] = &dronequeenapi.DeclareDutsRequest_Dut{
-				Name: lse.GetName(),
-				Hive: util.GetHiveForDut(lse.GetName()),
+		sunits, err := inventory.ListAllSchedulingUnits(ctx, false)
+		if err != nil {
+			err = errors.Annotate(err, "failed to list all SchedulingUnits for chrome OS namespace").Err()
+			logging.Errorf(ctx, err.Error())
+			return err
+		}
+		availableDuts := make([]*dronequeenapi.DeclareDutsRequest_Dut, 0, 0)
+		// Map for MachineLSEs associated with SchedulingUnit for easy search.
+		sunitLSEMap := make(map[string]bool)
+		for _, su := range sunits {
+			if len(su.GetMachineLSEs()) > 0 {
+				availableDuts = append(availableDuts, &dronequeenapi.DeclareDutsRequest_Dut{
+					Name: su.GetName(),
+				})
+				for _, lseName := range su.GetMachineLSEs() {
+					sunitLSEMap[lseName] = true
+				}
+			}
+		}
+		for _, lse := range lses {
+			if _, ok := sunitLSEMap[lse.GetName()]; !ok {
+				availableDuts = append(availableDuts, &dronequeenapi.DeclareDutsRequest_Dut{
+					Name: lse.GetName(),
+					Hive: util.GetHiveForDut(lse.GetName()),
+				})
 			}
 		}
 		logging.Debugf(ctx, "DUTs to declare(%d): %+v", len(availableDuts), availableDuts)
