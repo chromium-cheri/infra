@@ -22,7 +22,7 @@ import (
 	ufsUtil "infra/unifiedfleet/app/util"
 )
 
-// GetHostCmd get host by given name.
+// GetMachineLSEDeploymentCmd get machine lse deployment by given name.
 var GetMachineLSEDeploymentCmd = &subcommands.Command{
 	UsageLine: "host-deployment ...",
 	ShortDesc: "Get deployment records by filters",
