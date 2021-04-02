@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8906c792_d7505c00",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:13:28Z",
+      "side": 1,
+      "message": "Make it a helper function.",
+      "revId": "9ebf4c3ab7aeb1246df376ffc96a94400e8eb509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788b7e96_e8194fa8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-02T23:13:28Z",
+      "side": 1,
+      "message": "using map is easier and faster(not that it matters with few elements). No need to use continue goto statement.",
+      "revId": "9ebf4c3ab7aeb1246df376ffc96a94400e8eb509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
