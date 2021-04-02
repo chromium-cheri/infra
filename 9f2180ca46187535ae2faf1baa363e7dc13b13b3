@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45e8894e_55f20602",
+        "filename": "infra/config/subprojects/misc.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-02T20:37:59Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "9f2180ca46187535ae2faf1baa363e7dc13b13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a81a136_d3e34080",
         "filename": "infra/config/subprojects/misc.star",
         "patchSetId": 1
@@ -19,6 +42,53 @@
         "startChar": 35,
         "endLine": 5,
         "endChar": 68
+      },
+      "revId": "9f2180ca46187535ae2faf1baa363e7dc13b13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a893690e_029f9243",
+        "filename": "infra/config/subprojects/misc.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-02T20:37:59Z",
+      "side": 1,
+      "message": "Please rename it to python-adb.star. A file per subproject makes it easier to see what is managed in infra project.",
+      "parentUuid": "4a81a136_d3e34080",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 68
+      },
+      "revId": "9f2180ca46187535ae2faf1baa363e7dc13b13b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a1edcb_6de3e7b2",
+        "filename": "infra/config/subprojects/misc.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-02T20:37:59Z",
+      "side": 1,
+      "message": "maybe just \"Ubuntu\" if the builder doesn\u0027t really care? Make it simpler to deprecate 16.04.",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 22
       },
       "revId": "9f2180ca46187535ae2faf1baa363e7dc13b13b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
