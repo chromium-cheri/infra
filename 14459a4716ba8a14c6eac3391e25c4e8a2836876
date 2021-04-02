@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c193b8_b9ab886f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-02T22:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eaaea67_754b8d4e",
+      "revId": "14459a4716ba8a14c6eac3391e25c4e8a2836876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9edbd939_a39e43b5",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-02T22:15:46Z",
       "side": 1,
       "message": "https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/kvm.go;l\u003d170\n\nThis code is good enough?",
+      "revId": "14459a4716ba8a14c6eac3391e25c4e8a2836876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ed8286_190e5519",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-02T22:40:09Z",
+      "side": 1,
+      "message": "Nope. Cannot have pools repeat. Without this change we can have a list with same pool twice.",
+      "parentUuid": "9edbd939_a39e43b5",
       "revId": "14459a4716ba8a14c6eac3391e25c4e8a2836876",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
