@@ -33,10 +33,10 @@ func PrintTSVDracFull(drac *ufspb.Drac, dhcp *ufspb.DHCPConfig) {
 }
 
 // PrintTSVHostFull prints the full related msg for host in tsv mode
-func PrintTSVHostFull(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) {
+func PrintTSVHostFull(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig, machine *ufspb.Machine) {
 	csw := NewCSVWriter()
 	defer csw.Flush()
-	csw.Write(machineLSEFullOutputStrs(lse, dhcp))
+	csw.Write(machineLSEFullOutputStrs(lse, dhcp, machine))
 }
 
 // PrintTSVKVMFull prints the full related msg for kvm in tsv mode

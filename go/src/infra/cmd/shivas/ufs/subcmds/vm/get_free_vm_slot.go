@@ -206,12 +206,12 @@ func printVMFreeSlotFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []prot
 	}
 	if tsv {
 		for _, e := range entities {
-			utils.PrintTSVHostFull(e, dhcpMap[e.GetName()])
+			utils.PrintTSVHostFull(e, dhcpMap[e.GetName()], nil)
 		}
 		return nil
 	}
 	utils.PrintTitle(utils.VMFreeSlotFullTitle)
-	utils.PrintMachineLSEFull(entities, dhcpMap)
+	utils.PrintMachineLSEFull(entities, dhcpMap, nil)
 	return nil
 }
 

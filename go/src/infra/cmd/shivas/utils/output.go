@@ -65,7 +65,7 @@ var (
 	VMTitle                  = []string{"VM Name", "OS Version", "MAC Address", "Zone", "Host", "Vlan", "IP", "State", "DeploymentTicket", "Description", "UpdateTime"}
 	RackTitle                = []string{"Rack Name", "Zone", "Capacity", "State", "Realm", "UpdateTime"}
 	MachineLSETitle          = []string{"Host", "OS Version", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "Vlan", "IP", "State", "VM capacity", "DeploymentTicket", "Description", "UpdateTime"}
-	MachineLSEFullTitle      = []string{"Host", "OS Version", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "VM capacity", "Description", "UpdateTime"}
+	MachineLSEFullTitle      = []string{"Host", "OS Version", "Manufacturer", "Machine", "Serial Number", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "VM capacity", "Description", "UpdateTime"}
 	VMFreeSlotTitle          = []string{"Host", "OS Version", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "Vlan", "IP", "State", "Free slots", "DeploymentTicket", "Description", "UpdateTime"}
 	VMFreeSlotFullTitle      = []string{"Host", "OS Version", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "Free slots", "Description", "UpdateTime"}
 	ZoneTitle                = []string{"Name", "EnumName", "Department"}
@@ -150,7 +150,7 @@ func BatchList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, fil
 	} else {
 		// Filters without pagesize limit
 		// If user doesnt specify any limit, call DoList for each filter concurrently to improve latency
-		res, errs = concurrentList(ctx, ic, listFunc, filters, pageSize, keysOnly, full)
+		res, errs = ConcurrentList(ctx, ic, listFunc, filters, pageSize, keysOnly, full)
 	}
 
 	if len(errs) > 0 {
@@ -165,8 +165,8 @@ func BatchList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, fil
 	return res, nil
 }
 
-// concurrentList calls Dolist concurrently for each filter
-func concurrentList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, filters []string, pageSize int, keysOnly, full bool) ([]proto.Message, map[string]error) {
+// ConcurrentList calls Dolist concurrently for each filter
+func ConcurrentList(ctx context.Context, ic ufsAPI.FleetClient, listFunc listAll, filters []string, pageSize int, keysOnly, full bool) ([]proto.Message, map[string]error) {
 	// buffered channel to append data to a slice in a thread safe env
 	queue := make(chan []proto.Message, 1)
 	// waitgroup for multiple goroutines
@@ -1365,7 +1365,7 @@ func PrintMachineLSEsJSON(res []proto.Message, emit bool) {
 	fmt.Println("]")
 }
 
-func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []string {
+func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig, machine *ufspb.Machine) []string {
 	var ts string
 	if t, err := ptypes.Timestamp(lse.GetUpdateTime()); err == nil {
 		ts = t.Local().Format(timeFormat)
@@ -1375,6 +1375,7 @@ func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []s
 		lse.GetChromeBrowserMachineLse().GetOsVersion().GetValue(),
 		lse.GetManufacturer(),
 		strSlicesToStr(lse.GetMachines()),
+		machine.GetSerialNumber(),
 		lse.GetZone(),
 		lse.GetChromeBrowserMachineLse().GetVirtualDatacenter(),
 		lse.GetRack(),
@@ -1390,11 +1391,11 @@ func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []s
 }
 
 // PrintMachineLSEFull prints the full info for a host
-func PrintMachineLSEFull(entities []*ufspb.MachineLSE, dhcps map[string]*ufspb.DHCPConfig) {
+func PrintMachineLSEFull(entities []*ufspb.MachineLSE, dhcps map[string]*ufspb.DHCPConfig, machines map[string]*ufspb.Machine) {
 	defer tw.Flush()
 	for i := range entities {
 		var out string
-		for _, s := range machineLSEFullOutputStrs(entities[i], dhcps[entities[i].GetName()]) {
+		for _, s := range machineLSEFullOutputStrs(entities[i], dhcps[entities[i].GetName()], machines[entities[i].GetMachines()[0]]) {
 			out += fmt.Sprintf("%s\t", s)
 		}
 		fmt.Fprintln(tw, out)

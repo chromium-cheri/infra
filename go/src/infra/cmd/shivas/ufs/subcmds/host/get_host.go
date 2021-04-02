@@ -168,10 +168,12 @@ func ListHosts(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageT
 func printHostFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Message, tsv bool) error {
 	entities := make([]*ufspb.MachineLSE, len(msgs))
 	names := make([]string, len(msgs))
+	machineNames := make([]string, len(msgs))
 	for i, r := range msgs {
 		entities[i] = r.(*ufspb.MachineLSE)
 		entities[i].Name = ufsUtil.RemovePrefix(entities[i].Name)
 		names[i] = entities[i].GetName()
+		machineNames[i] = entities[i].GetMachines()[0]
 	}
 	res, _ := ic.BatchGetDHCPConfigs(ctx, &ufsAPI.BatchGetDHCPConfigsRequest{
 		Names: names,
@@ -180,14 +182,21 @@ func printHostFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Mess
 	for _, d := range res.GetDhcpConfigs() {
 		dhcpMap[d.GetHostname()] = d
 	}
+	resMachines, _ := ic.BatchGetMachines(ctx, &ufsAPI.BatchGetMachinesRequest{
+		Names: machineNames,
+	})
+	machineMap := make(map[string]*ufspb.Machine, 0)
+	for _, d := range resMachines.GetMachines() {
+		machineMap[ufsUtil.RemovePrefix(d.GetName())] = d
+	}
 	if tsv {
 		for _, e := range entities {
-			utils.PrintTSVHostFull(e, dhcpMap[e.GetName()])
+			utils.PrintTSVHostFull(e, dhcpMap[e.GetName()], machineMap[e.GetMachines()[0]])
 		}
 		return nil
 	}
 	utils.PrintTitle(utils.MachineLSEFullTitle)
-	utils.PrintMachineLSEFull(entities, dhcpMap)
+	utils.PrintMachineLSEFull(entities, dhcpMap, machineMap)
 	return nil
 }
 

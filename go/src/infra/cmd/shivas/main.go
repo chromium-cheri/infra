@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 
+	"infra/cmd/shivas/backfilling"
 	"infra/cmd/shivas/meta"
 	queen_cmds "infra/cmd/shivas/queen/cmds"
 	"infra/cmd/shivas/runlocal/cmds/run"
@@ -63,6 +64,7 @@ Full documentation http://go/shivas-cli`,
 			subcommands.Section("Internal use"),
 			bot_cmds.PrintBotInfo,
 			run.RunCmd,
+			backfilling.BackfillMachineLSEDeploymentCmd,
 		},
 	}
 }
