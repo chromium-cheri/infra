@@ -22,6 +22,30 @@
       },
       "revId": "53748d66c5fa4e19a2c4f38e967215c4747ceb13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fdbc7b_f56bbc66",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-04-02T02:04:24Z",
+      "side": 1,
+      "message": "I think react-redux is still needed to connect components to the Redux store. Or, at least, it provides Hooks to make it easier. Specifically, I\u0027ll be using the \u003cProvider\u003e component and useSelector hook.\n\nhttps://react-redux.js.org/introduction/getting-started#provider\n\nHere\u0027s a preview of the Autocomplete component, so you can see how it\u0027s being used:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2801282/2/appengine/monorail/static_src/elements/react/mr-react-autocomplete.tsx",
+      "parentUuid": "3c6c7942_d31843e0",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "53748d66c5fa4e19a2c4f38e967215c4747ceb13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
