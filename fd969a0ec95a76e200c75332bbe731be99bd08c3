@@ -69,6 +69,24 @@
       "parentUuid": "1504625c_9784517e",
       "revId": "fd969a0ec95a76e200c75332bbe731be99bd08c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e2e6cf_de409dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-02T18:34:30Z",
+      "side": 1,
+      "message": "Ha, I actually filed such a bug already https://crbug.com/1164498 12 weeks ago, but totally forgot about it.",
+      "parentUuid": "286e13dc_843ca2b6",
+      "revId": "fd969a0ec95a76e200c75332bbe731be99bd08c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
