@@ -28,6 +28,15 @@ const AcceptedLicensesFile = "/Library/Preferences/com.apple.dt.Xcode.plist"
 // on bots.
 const PackageInstallerOnBots = "/usr/local/bin/xcode_install_wrapper.py"
 
+// Relative path from Xcode.app where simulator runtimes are stored.
+const XcodeIOSSimulatorRuntimeRelPath = "Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes"
+
+// Filename of default simulator runtime in Xcode package.
+const XcodeIOSSimulatorRuntimeFilename = "iOS.simruntime"
+
+// Package name of iOS runtime in CIPD.
+const RuntimePackageName = "ios_runtime"
+
 // KindType is the type for enum values for the -kind argument.
 type KindType string
 
