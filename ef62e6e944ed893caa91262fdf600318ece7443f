@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56edfc5_87a7a77e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-04T07:58:17Z",
+      "side": 1,
+      "message": "similar comments as last CL, also anything we can merge to reuse here? sounds similar",
+      "revId": "ef62e6e944ed893caa91262fdf600318ece7443f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
