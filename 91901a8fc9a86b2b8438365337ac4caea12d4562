@@ -33,6 +33,24 @@
       "message": "Add test for invalid pagesize ?",
       "revId": "91901a8fc9a86b2b8438365337ac4caea12d4562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17765f49_cde5bd2f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_deployment_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-04T06:52:44Z",
+      "side": 1,
+      "message": "The pagesize is validated in the frontend layer, so here for controller layer we actually don\u0027t have any pageSize validation. The input pageSize here should always between 0-1000.",
+      "parentUuid": "539b78ef_83b0fc8b",
+      "revId": "91901a8fc9a86b2b8438365337ac4caea12d4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
