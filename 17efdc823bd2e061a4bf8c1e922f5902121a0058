@@ -16,6 +16,24 @@
       "message": "JSON and csv support?",
       "revId": "17efdc823bd2e061a4bf8c1e922f5902121a0058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2f5887_f601a2d3",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/lsedeployment/update_lse_deployment.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-04T07:21:58Z",
+      "side": 1,
+      "message": "this is for pretty special case like sth is weirdly missing and I or other admins need to manually add it. Usually the record is only updated by System, no manual operations are allowed. So I assume no need to support more input format.",
+      "parentUuid": "af234b25_3b49843a",
+      "revId": "17efdc823bd2e061a4bf8c1e922f5902121a0058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
