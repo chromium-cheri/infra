@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c097731_88966a27",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-05T21:20:48Z",
+      "side": 1,
+      "message": "these changes should be in a separate CL",
+      "range": {
+        "startLine": 1290,
+        "startChar": 59,
+        "endLine": 1290,
+        "endChar": 63
+      },
+      "revId": "8d15b3688d67f09fcc1986c49fe1c287890e8336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c448251b_52658a3d",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-05T21:20:48Z",
+      "side": 1,
+      "message": "schedulingUnits \u003d append(schedulingUnits, \u0026su)",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "8d15b3688d67f09fcc1986c49fe1c287890e8336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025e9b74_6b0d51d7",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-05T21:20:48Z",
+      "side": 1,
+      "message": "schedulingUnits \u003d append(schedulingUnits, \u0026su)",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "8d15b3688d67f09fcc1986c49fe1c287890e8336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc1a783_a33e5cec",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-05T21:20:48Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 2
+      },
+      "revId": "8d15b3688d67f09fcc1986c49fe1c287890e8336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cfd3ce_5263f131",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-05T21:20:48Z",
+      "side": 1,
+      "message": "If so, you can set the default value of type is all?\n\nc.Flags.StringVar(\u0026c.schedulingUnitType, \"type\", \"all\", \"Type of SchedulingUnit. \"+cmdhelp.SchedulingUnitTypesHelpText)",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 9
+      },
+      "revId": "8d15b3688d67f09fcc1986c49fe1c287890e8336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
