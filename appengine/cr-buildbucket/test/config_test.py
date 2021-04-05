@@ -1272,3 +1272,33 @@ class BuilderMatchesTest(testing.AppengineTestCase):
     )
     actual = config.builder_matches(builder_id, predicate)
     self.assertEqual(expected, actual)
+
+
+class CheckInvalidExperimentNames(testing.AppengineTestCase):
+
+  @parameterized.expand([
+      ('cool.experiment'),
+      ('single'),
+      ('luci.use_realms'),
+  ])
+  def test_valid(self, exp_name):
+    self.assertIsNone(config.check_invalid_experiment_name(exp_name))
+
+  @parameterized.expand([
+      ('bad!name'),
+      ('not experiment'),
+  ])
+  def test_bad_name(self, exp_name):
+    self.assertTrue(
+        config.check_invalid_experiment_name(exp_name
+                                            ).startswith('does not match')
+    )
+
+  @parameterized.expand([
+      ('luci.use_ralms'),
+  ])
+  def test_reserved_name(self, exp_name):
+    self.assertTrue(
+        config.check_invalid_experiment_name(exp_name)
+        .startswith('unknown experiment has reserved prefix')
+    )

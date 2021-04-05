@@ -38,6 +38,26 @@ EXPERIMENT_NON_PROD = 'luci.non_production'
 EXPERIMENT_USE_BBAGENT = 'luci.buildbucket.use_bbagent'
 EXPERIMENT_USE_REALMS = 'luci.use_realms'
 
+WELL_KNOWN_EXPERIMENTS = frozenset([
+    EXPERIMENT_CANARY,
+    EXPERIMENT_NON_PROD,
+    EXPERIMENT_USE_BBAGENT,
+    EXPERIMENT_USE_REALMS,
+])
+
+_VALID_EXPERIMENT_NAME = re.compile(r'^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$')
+
+
+def check_invalid_experiment_name(exp_name):
+  """Returns a string if this is an invalid expirement, None otherwise."""
+  if not _VALID_EXPERIMENT_NAME.match(exp_name):
+    return 'does not match %r' % _VALID_EXPERIMENT_NAME.pattern
+
+  if exp_name.startswith('luci.') and exp_name not in WELL_KNOWN_EXPERIMENTS:
+    return 'unknown experiment has reserved prefix "luci."'
+
+  return
+
 # The default percentage of builds that are marked as canary.
 # This number is relatively high so we treat canary seriously and that we have
 # a strong signal if the canary is broken.
@@ -101,7 +121,7 @@ def validate_access_list(acl_list, ctx):
 
 @validation.project_config_rule(cfg_path(), project_config_pb2.BuildbucketCfg)
 def validate_buildbucket_cfg(cfg, ctx):
-  import swarmingcfg
+  import swarmingcfg  # pylint: disable=cyclic-import
 
   acl_set_names = set()
   for i, acl_set in enumerate(cfg.acl_sets):
@@ -160,7 +180,7 @@ def validate_buildbucket_cfg(cfg, ctx):
     self_config_set(), 'settings.cfg', service_config_pb2.SettingsCfg
 )
 def validate_settings_cfg(cfg, ctx):  # pragma: no cover
-  import swarmingcfg
+  import swarmingcfg  # pylint: disable=cyclic-import
 
   if cfg.HasField('swarming'):
     with ctx.prefix('swarming: '):
