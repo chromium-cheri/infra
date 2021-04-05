@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759a90e9_f9f6dd2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-05T18:56:07Z",
+      "side": 1,
+      "message": "oof this is very unfortunate; Can `repos` be included to have selections as a repeated sub-message instead? So, selections at the top level apply to all repos, but selections at the repo level apply only to that repo?",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "4406b9381d64ef4d3eb93b072ab46a3372506ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b711ab_bd160b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-05T18:56:07Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "4406b9381d64ef4d3eb93b072ab46a3372506ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
