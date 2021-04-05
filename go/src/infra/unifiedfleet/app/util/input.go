@@ -121,6 +121,8 @@ var (
 	SubnetFilterName               string = "subnet"
 	PoolsFilterName                string = "pools"
 	DeploymentIdentifierFilterName string = "deploymentidentifier"
+	MachineLSEsFilterName          string = "duts"
+	TypeFilterName                 string = "type"
 )
 
 const separator string = "/"
@@ -723,6 +725,38 @@ func ToLicenseType(licenseType string) chromeosLab.LicenseType {
 		return chromeosLab.LicenseType_LICENSE_TYPE_UNSPECIFIED
 	}
 	return chromeosLab.LicenseType(chromeosLab.LicenseType_value[v])
+}
+
+// StrToSchedulingUnitType refers a map between a string to a UFS defined map.
+var StrToSchedulingUnitType = map[string]string{
+	"invalid":    "SCHEDULING_UNIT_TYPE_INVALID",
+	"all":        "SCHEDULING_UNIT_TYPE_ALL",
+	"individual": "SCHEDULING_UNIT_TYPE_INDIVIDUAL",
+}
+
+// ValidSchedulingUnitTypeStr returns a valid str list for SchedulingUnitType strings.
+func ValidSchedulingUnitTypeStr() []string {
+	ks := make([]string, 0, len(StrToSchedulingUnitType))
+	for k := range StrToSchedulingUnitType {
+		ks = append(ks, k)
+	}
+	return ks
+}
+
+// IsSchedulingUnitType checks if a string refers to a valid SchedulingUnitType.
+func IsSchedulingUnitType(schedulingUnitType string) bool {
+	_, ok := StrToSchedulingUnitType[schedulingUnitType]
+	return ok
+}
+
+// ToSchedulingUnitType converts SchedulingUnitType string to a UFS SchedulingUnitType enum.
+func ToSchedulingUnitType(schedulingUnitType string) ufspb.SchedulingUnitType {
+	schedulingUnitType = RemoveGivenPrefix(schedulingUnitType, "scheduling_unit_type_")
+	v, ok := StrToSchedulingUnitType[schedulingUnitType]
+	if !ok {
+		return ufspb.SchedulingUnitType_SCHEDULING_UNIT_TYPE_INVALID
+	}
+	return ufspb.SchedulingUnitType(ufspb.SchedulingUnitType_value[v])
 }
 
 // List of regexps for recognizing assets stored with googlers or out of lab.
