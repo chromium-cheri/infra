@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3443e8ba_ee9946df",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-05T18:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8906c792_d7505c00",
+      "revId": "9ebf4c3ab7aeb1246df376ffc96a94400e8eb509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788b7e96_e8194fa8",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-02T23:13:28Z",
       "side": 1,
       "message": "using map is easier and faster(not that it matters with few elements). No need to use continue goto statement.",
+      "revId": "9ebf4c3ab7aeb1246df376ffc96a94400e8eb509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35a270e_bf1cdd74",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-05T18:57:05Z",
+      "side": 1,
+      "message": "Changed to sorting the array and filtering for uniques O(n log n) instead of O(n^2). I believe map is still unnecessary here.",
+      "parentUuid": "788b7e96_e8194fa8",
       "revId": "9ebf4c3ab7aeb1246df376ffc96a94400e8eb509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
