@@ -85,6 +85,30 @@
       },
       "revId": "cd3646973cb44a89ef01dcb051517045b550eb9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bd899a_1fcdfc27",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-05T17:56:24Z",
+      "side": 1,
+      "message": "Added this as first. Later we can move all tags to provide tags.remove option?\nAnd use the same option for all array/repeated types.",
+      "parentUuid": "48e1292e_933ba060",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 178,
+        "endChar": 20
+      },
+      "revId": "cd3646973cb44a89ef01dcb051517045b550eb9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
