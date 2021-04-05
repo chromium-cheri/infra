@@ -22,6 +22,30 @@
       },
       "revId": "0a3a92c49d2c2bda7b21584233e9108195c24ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10404dc9_6a59af02",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/scheduling_unit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-05T19:38:20Z",
+      "side": 1,
+      "message": "Moved to diff CL. Used in dronequeen/reportinventory.",
+      "parentUuid": "5e602539_f2408272",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "0a3a92c49d2c2bda7b21584233e9108195c24ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
