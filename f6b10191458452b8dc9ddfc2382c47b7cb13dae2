@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd4ed46_c8704ed1",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/bq_component.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-05T23:59:23Z",
+      "side": 1,
+      "message": "MachineLSEDeployments",
+      "range": {
+        "startLine": 395,
+        "startChar": 45,
+        "endLine": 395,
+        "endChar": 57
+      },
+      "revId": "f6b10191458452b8dc9ddfc2382c47b7cb13dae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
