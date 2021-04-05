@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0a07f0_3c403e03",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-05T23:39:28Z",
+      "side": 1,
+      "message": "nit typo",
+      "range": {
+        "startLine": 17,
+        "startChar": 29,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "7b4dea19e7b393ed7b3e5d20001c5a9c31ab1fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff65a055_7c9f71d6",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-05T23:39:28Z",
+      "side": 1,
+      "message": "changeRevs[i-1] I think",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 57
+      },
+      "revId": "7b4dea19e7b393ed7b3e5d20001c5a9c31ab1fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48602eab_a476940b",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-05T23:39:28Z",
+      "side": 1,
+      "message": "Is there a way to do a shallow clone?",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "7b4dea19e7b393ed7b3e5d20001c5a9c31ab1fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f08bbe_d3648179",
+        "filename": "go/src/infra/cros/internal/testplan/computemapping.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-05T23:39:28Z",
+      "side": 1,
+      "message": "nit: you can just do \u0027var keys []string\u0027, or better make([]string, len(projectToChangeRevs)) so only one allocation.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "7b4dea19e7b393ed7b3e5d20001c5a9c31ab1fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
