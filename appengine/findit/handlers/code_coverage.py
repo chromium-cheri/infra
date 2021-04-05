@@ -1301,7 +1301,7 @@ class ServeCodeCoverageData(BaseHandler):
                                latest_entity.incremental_percentages_unit)
 
     try:
-      rebased_coverage_data = (
+      rebased_coverage_data = not latest_entity.data or (
           code_coverage_util.RebasePresubmitCoverageDataBetweenPatchsets(
               host=host,
               project=project,
@@ -1309,7 +1309,7 @@ class ServeCodeCoverageData(BaseHandler):
               patchset_src=latest_entity.cl_patchset.patchset,
               patchset_dest=patchset,
               coverage_data_src=latest_entity.data))
-      rebased_coverage_data_unit = (
+      rebased_coverage_data_unit = not latest_entity.data_unit or (
           code_coverage_util.RebasePresubmitCoverageDataBetweenPatchsets(
               host=host,
               project=project,
