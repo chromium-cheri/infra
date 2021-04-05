@@ -239,6 +239,10 @@ def validate_schedule_build_request(req, legacy=False):
     with _enter('notify'):
       validate_notification_config(req.notify)
 
+  for exp_name in req.experiments:
+    with _enter('experiment "%s"' % (exp_name,)):
+      _maybe_err(config.check_invalid_experiment_name(exp_name))
+
 
 def validate_cancel_build_request(req):
   _check_truth(req, 'id', 'summary_markdown')
@@ -496,7 +500,6 @@ def _validate_paged_request(req):
   if req.page_size < 0:
     _enter_err('page_size', 'must be not be negative')
 
-
 def _check_truth(msg, *field_names):
   """Validates that the field values are truish."""
   assert field_names, 'at least 1 field is required'
@@ -526,6 +529,12 @@ def _enter(*names):
     yield
   finally:
     _field_stack()[-len(names):] = []
+
+
+def _maybe_err(err):
+  if not err:
+    return
+  _err('%s', err)
 
 
 def _err(fmt, *args):
