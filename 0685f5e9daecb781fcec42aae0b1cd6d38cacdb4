@@ -22,6 +22,30 @@
       },
       "revId": "0685f5e9daecb781fcec42aae0b1cd6d38cacdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4468db7f_719aac0b",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/scheduling_unit.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-05T17:55:07Z",
+      "side": 1,
+      "message": "Sometimes used in test cases in controller and frontend.",
+      "parentUuid": "867747b0_587c4cd6",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 23
+      },
+      "revId": "0685f5e9daecb781fcec42aae0b1cd6d38cacdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
