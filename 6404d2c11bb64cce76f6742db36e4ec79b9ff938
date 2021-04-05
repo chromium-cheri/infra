@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048c1716_11bff037",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-05T19:18:57Z",
+      "side": 1,
+      "message": "When trying to deploy dev, I get:\n\nFailed to update configs. :: {\"error\":\"gae: cannot load field \\\"ServiceConfig\\\" into a \\\"config.serviceConfig\\\": invalid gae proto serialization or unrecognized compression scheme\"}\n\nNot yet quite sure how I must resolve this; maybe it\u0027s possible that forcing tricium to reload all configs by deleting all configs may work; but it may require more changes.",
+      "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
