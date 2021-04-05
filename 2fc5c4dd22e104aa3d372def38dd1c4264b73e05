@@ -25,6 +25,32 @@
       },
       "revId": "2fc5c4dd22e104aa3d372def38dd1c4264b73e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009603533",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2806391?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f33aab80_88032f41",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-05T21:08:17Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 497,
+        "startChar": 31,
+        "endLine": 497,
+        "endChar": 40
+      },
+      "revId": "2fc5c4dd22e104aa3d372def38dd1c4264b73e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
