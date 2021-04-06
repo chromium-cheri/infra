@@ -34,6 +34,24 @@
       "parentUuid": "048c1716_11bff037",
       "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edf76e0_44dded81",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-06T13:34:43Z",
+      "side": 1,
+      "message": "Yes, intentionally, so.\n\n    `ServiceConfig tricium.ServiceConfig`\n\nis not serialized as a protobuif, but as a Go struct, recursively following all its public fields. \nNote that since protos were regenerated, fields like `XXX_stuff` would also be serialized.\n\nOTOH,\n\n   `ServiceConfig *tricium.ServiceConfig`\n\nis serialized as a protobuf. This is more efficient, but not compatible.\n\n\nOverall, I think this CL should be reverted and any changes to Tricium codebase should be avoided unless absolutely necessary. The time spent fixing tests/cleaning docs/debugging deployment is better spent on migrating Tricium into CV.",
+      "parentUuid": "79afc931_48e619a0",
+      "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
