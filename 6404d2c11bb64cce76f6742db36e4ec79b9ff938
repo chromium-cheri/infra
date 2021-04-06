@@ -16,6 +16,24 @@
       "message": "When trying to deploy dev, I get:\n\nFailed to update configs. :: {\"error\":\"gae: cannot load field \\\"ServiceConfig\\\" into a \\\"config.serviceConfig\\\": invalid gae proto serialization or unrecognized compression scheme\"}\n\nNot yet quite sure how I must resolve this; maybe it\u0027s possible that forcing tricium to reload all configs by deleting all configs may work; but it may require more changes.",
       "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79afc931_48e619a0",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-06T04:57:08Z",
+      "side": 1,
+      "message": "That error seems come from around\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/gae/service/datastore/protos.go;l\u003d128-136;drc\u003d84af2fe28758fda8ca7b00e482632ed0ae16ea9a\n\ntandrii@, our library doesn\u0027t allow pointer to non-pointer field change of existing struct?",
+      "parentUuid": "048c1716_11bff037",
+      "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
