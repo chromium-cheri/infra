@@ -34,6 +34,24 @@
       "parentUuid": "887531ad_6405a636",
       "revId": "e626cce907d254d492703015fe71c0491d86998f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57eb72ee_ee5836fe",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T17:28:19Z",
+      "side": 1,
+      "message": "Done. Removed the validation for delete.",
+      "parentUuid": "29baf4b6_0d99c61b",
+      "revId": "e626cce907d254d492703015fe71c0491d86998f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
