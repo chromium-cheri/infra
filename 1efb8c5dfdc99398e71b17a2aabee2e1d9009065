@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb57a14_e5749f0c",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-06T01:45:39Z",
+      "side": 1,
+      "message": "I think there will be gaps anyway since we won\u0027t launch swarming bots for DUTs in scheduling unit, plus an empty scheduling unit is kind of meaningless, and may introduce some complexity on metrics(since we collect metrics based on swarming data).\n\nOverall, IMO we probably don\u0027t want people rely on swarming bots to check our inventory.",
+      "parentUuid": "e59e968e_3a993d6f",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d667a86_2383e0ad",
         "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
         "patchSetId": 2
@@ -338,6 +362,24 @@
       "side": 1,
       "message": "Skipped adding the multiGroupName in MachineLSE.\n\nSC has reference to MachineLSE. That is good enough. Bi-driectional reference is not recommended and difficult to maintain(leads to double updates - update SC and MachineLSE everytime). \n\nDouble Updates: If a user updates SC(add new dut name), we have to update MachineLSE with SC name. Similarly when a user updates MachineLSE(multiGroupName), we have to update the corresponding SC.",
       "parentUuid": "893499ee_60683f08",
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf75219_6600bfa2",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-06T01:45:39Z",
+      "side": 1,
+      "message": "Agreed with Bi-driectional reference is not a good idea, just a little concern in the case we want check whether a DUT is belongs to a SU, will it be expansive to do such query(as we may need to iterate through all SU)?",
+      "parentUuid": "f7d93885_b05824b9",
       "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
