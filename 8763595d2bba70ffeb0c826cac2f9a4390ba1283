@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d9fc86_21e74c53",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-04-06T21:57:21Z",
+      "side": 1,
+      "message": "NIT: Wouldn\u0027t we want this to be a little more explicit? Technically this would match something that has the URL as part of another string (because it doesn\u0027t match starts/ends (i.e.: ^$). If that match is okay, ignore this comment.",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444b138b_cef59e7c",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-04-06T21:57:21Z",
+      "side": 1,
+      "message": "NIT: I would probably move this line (or at least copy it) above the actual regex: as the code moves and grows they may not be placed next to each other and it makes it harder to understand the purpose of the regex otherwise.",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54894e9_f55dee38",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-04-06T21:57:21Z",
+      "side": 1,
+      "message": "If the change from my other comments (about stricter regex) is taken into account, we should probably add a test for that here to fail. Something like:\n\nexample.com/?redirect\u003dchromium-review.googlesource.com/c/chromiumos/project/with/slashes/+/1234/5\n\nOkay to ignore this comment otherwise 😊",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
