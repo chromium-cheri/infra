@@ -10,10 +10,12 @@ import (
 	"fmt"
 	"infra/cros/internal/shared"
 	"net/http"
+	"regexp"
 	"strconv"
 	"time"
 
 	"go.chromium.org/luci/common/api/gerrit"
+	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 )
 
@@ -43,6 +45,38 @@ var (
 	// Override this to use a mock GerritClient rather than the real one.
 	mockGerrit gerritpb.GerritClient
 )
+
+var clRegex = regexp.MustCompile(`([\w-]+review\.googlesource\.com)\/c\/[^\+]+\/\+\/(\d+)(\/(\d+))?`)
+
+// ParseCLURL parses a url for a CL into a ChangeRevKey.
+//
+// The url must be for the form:
+// "<host>-review.googlesource.com/c/<project>/+/<change number>/<patchset>".
+// A "https://" prefix is optional.
+func ParseCLURL(url string) (*ChangeRevKey, error) {
+	matches := clRegex.FindStringSubmatch(url)
+	if matches == nil {
+		return nil, fmt.Errorf("Could not parse CL information from URL: %s", url)
+	}
+
+	changeNum, err := strconv.ParseInt(matches[2], 10, 64)
+	if err != nil {
+		return nil, errors.Annotate(err, "Could not parse change num from URL: %s", url).Err()
+	}
+
+	patchset, err := strconv.ParseInt(matches[4], 10, 32)
+	if err != nil {
+		return nil, errors.Annotate(err, "Could not parse patchset from URL: %s", url).Err()
+	}
+
+	key := &ChangeRevKey{
+		Host:      matches[1],
+		ChangeNum: changeNum,
+		Revision:  int32(patchset),
+	}
+
+	return key, nil
+}
 
 // GetChangeRev gets details from Gerrit about a change,revision pair.
 func GetChangeRev(ctx context.Context, authedClient *http.Client, changeNum int64, revision int32, host string) (*ChangeRev, error) {
