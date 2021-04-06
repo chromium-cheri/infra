@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7264ebb_149c2548",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-06T15:21:42Z",
+      "side": 1,
+      "message": "Ah, I resolved it; this was a first attempt to make pylint go away...",
+      "parentUuid": "a595f7e4_ab5d4a51",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "21013051413a6eb143a53368d2d14e86bcd66522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e4e500_2ba39ed3",
@@ -72,6 +96,30 @@
       "writtenOn": "2021-04-06T07:55:36Z",
       "side": 1,
       "message": "\"an error message string\" or something maybe.",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "21013051413a6eb143a53368d2d14e86bcd66522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5caf62_7250a70a",
+        "filename": "appengine/cr-buildbucket/experiments.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-06T15:21:42Z",
+      "side": 1,
+      "message": "sg, done",
+      "parentUuid": "11e4e500_2ba39ed3",
       "range": {
         "startLine": 24,
         "startChar": 13,
