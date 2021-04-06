@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "9abe56ab_f5f06098",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 8703,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-06T21:15:48Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 8703,
+        "startChar": 9,
+        "endLine": 8703,
+        "endChar": 13
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009639555",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "6079bb33_8dbafc3b",
         "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
         "patchSetId": 1
@@ -41,6 +67,32 @@
         "id": 1493702
       },
       "writtenOn": "2021-04-06T21:13:22Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 13458,
+        "startChar": 5,
+        "endLine": 13458,
+        "endChar": 9
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009639555",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2c37bd7b_fe0d0f52",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 13458,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-06T21:15:48Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
       "range": {
@@ -84,6 +136,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "81499687_4e94ac9a",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 13460,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-06T21:15:48Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 13460,
+        "startChar": 46,
+        "endLine": 13460,
+        "endChar": 50
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009639555",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "8e0ab986_2193593d",
         "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
         "patchSetId": 1
@@ -93,6 +171,32 @@
         "id": 1493702
       },
       "writtenOn": "2021-04-06T21:13:22Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 15269,
+        "startChar": 77,
+        "endLine": 15269,
+        "endChar": 80
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009639555",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1cd892eb_ea9bdf37",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 15269,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-06T21:15:48Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
       "range": {
