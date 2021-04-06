@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e124d86_8e03eb58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T17:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb9af03_27b18dd5",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 288
+      },
+      "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b01ee7_d2dc48cf",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-04-06T06:23:55Z",
       "side": 1,
       "message": "add that multi-deletion is not supported?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5efc5c6_55e45b80",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/delete_scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T17:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b01ee7_d2dc48cf",
       "range": {
         "startLine": 31,
         "startChar": 0,
