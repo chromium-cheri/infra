@@ -16,6 +16,24 @@
       "message": "+Garry\n\nIs this check needed for DeleteSchedulingUnit?",
       "revId": "e626cce907d254d492703015fe71c0491d86998f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29baf4b6_0d99c61b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/scheduling_unit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-06T02:17:54Z",
+      "side": 1,
+      "message": "No, given that we have decided to not use bi-direction references, we no longer need to restrict such action.",
+      "parentUuid": "887531ad_6405a636",
+      "revId": "e626cce907d254d492703015fe71c0491d86998f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
