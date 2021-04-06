@@ -46,6 +46,29 @@
       },
       "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b01ee7_d2dc48cf",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/delete_scheduling_unit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-06T06:23:55Z",
+      "side": 1,
+      "message": "add that multi-deletion is not supported?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
