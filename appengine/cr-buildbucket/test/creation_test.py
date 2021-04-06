@@ -411,6 +411,7 @@ class CreationTest(testing.AppengineTestCase):
             '-' + experiments.CANARY,
             '-' + experiments.USE_BBAGENT,
             '-' + experiments.NON_PROD,
+            '-' + experiments.USE_RBE_CAS,
             '-' + experiments.USE_REALMS,
         ]
     )
@@ -436,6 +437,7 @@ class CreationTest(testing.AppengineTestCase):
             '-' + experiments.CANARY,
             '-' + experiments.USE_BBAGENT,
             '-' + experiments.NON_PROD,
+            '-' + experiments.USE_RBE_CAS,
             '-' + experiments.USE_REALMS,
         ]
     )

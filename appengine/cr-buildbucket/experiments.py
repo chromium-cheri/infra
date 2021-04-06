@@ -6,8 +6,9 @@ import re
 
 # Names of well-known experiments
 CANARY = 'luci.buildbucket.canary_software'
-NON_PROD = 'luci.non_production'
 USE_BBAGENT = 'luci.buildbucket.use_bbagent'
+NON_PROD = 'luci.non_production'
+USE_RBE_CAS = 'luci.swarming.use_rbe_cas'
 USE_REALMS = 'luci.use_realms'
 
 WELL_KNOWN = frozenset([
@@ -15,6 +16,7 @@ WELL_KNOWN = frozenset([
     NON_PROD,
     USE_BBAGENT,
     USE_REALMS,
+    USE_RBE_CAS,
 ])
 
 _VALID_NAME = re.compile(r'^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$')
