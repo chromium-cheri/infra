@@ -16,6 +16,224 @@
       "message": "CL for the scaffolding.",
       "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1dbbeb_4afb6b17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nice! This looks pretty great to me so far. I\u0027m excited to see that you\u0027ve already set up tests with Jest and linting with ESLint + Prettier. Exciting to see more TypeScript usage too!\n\nSome high level thoughts: \n\n- I noticed none of the files have license headers on them - usually in code reviews, I\u0027d seen Tricium complain about missing license files, so I\u0027m not sure why they aren\u0027t here (Maybe not configured for TypeScript?) - but I think we should probably add those if we can. For copy and paste convenience, here\u0027s a sample of one Monorail uses: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/autolink.js;l\u003d1 (Make sure to update the year to 2021) \n- Similar to above, I\u0027m not sure about what the standard TypeScript linting rules around using JS doc are. I know with vanilla JS, ES Lint with Google style defaults to requiring JS doc on all functions - I\u0027m guessing with TypeScript we can be a bit less strict since type annotations do most of the grungy documenting for us. :D That said - I think contextual comments are still helpful - In a lot of cases, I think a one sentence English sentence or so explaining a function can go a long way - I added a few comments to places where I think more comments could help. \n- I\u0027m curious if you were able to get Jest tests running on frontend presubmit - this is something we can set up later, but if you did try it, I\u0027m curious if you ran into any problems. \n\n+dtu as well since he\u0027s been doing React stuff for Monorail. ",
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd2aee1_994b7b44",
+        "filename": "go/src/infra/appengine/statsui/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nit: It looked like you already had these steps laid out in deploy.sh - would it make sense to have these doc just tell people to run deploy.sh to avoid having two sources of truth for deployment steps?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5efbad_7cc9efd8",
+        "filename": "go/src/infra/appengine/statsui/frontend/.prettierignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Neat! I think it\u0027s awesome that you\u0027re using Prettier. :D",
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f164f2ea_2fb50de5",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/arrayUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nit: Could we add a comment explaining that this function flattens arrays and removes duplicates?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038f654a_6d775075",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/arrayUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "This might make more sense once I see the rest of the code, but is there a reason why we can\u0027t use Sets for this functinality? https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 1
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51e1af4_aabfed34",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nit: Could we document what format this string is expected to be in?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b303aa_27b9d297",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nit: I think this function could benefit from a short comment explaining what it does. It took me a few glances to understand that it was generating a date range.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44feafd_033d41bf",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Nit: -?",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9935e99e_e4d29096",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Question for my own understanding (and maybe something to document in the code) - Why do we need the date to be mutable here? From the code it seems like something similar could be accomplished by creating a new Date in each loop iteration.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b8fcab_8bf54cf3",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/dateUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-06T22:49:22Z",
+      "side": 1,
+      "message": "Optional nit: Could we refactor this and below to a private helper function? I think in this case it could help make the code a bit more readable. ie: _addPeriodsToDate or something.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 5
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
