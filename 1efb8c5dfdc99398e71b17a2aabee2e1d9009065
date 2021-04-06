@@ -334,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "076030ab_8c93305d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-06T18:56:27Z",
+      "side": 1,
+      "message": "these scheduling units won\u0027t run any test, so no resource is actually used? mostly Ideally if sth is empty in database, we could immediately see that it will affect the end test and fix it. adding checks means we need to remember these checks deep in codes when we make decisions later.\n\nbut not a CL blocker",
+      "parentUuid": "bd20cc90_e7b7c25a",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d667a86_2383e0ad",
         "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
         "patchSetId": 2
