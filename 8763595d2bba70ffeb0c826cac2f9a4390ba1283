@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b79e7e3_2bf5a230",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-06T22:18:12Z",
+      "side": 1,
+      "message": "https://golang.org/pkg/net/url/#URL.Parse is also an option",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 101
+      },
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0456ca2a_93cfb750",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-06T22:18:12Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "444b138b_cef59e7c",
         "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
         "patchSetId": 2
