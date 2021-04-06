@@ -22,6 +22,30 @@
       },
       "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb9af03_27b18dd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-06T02:15:55Z",
+      "side": 1,
+      "message": "I feel we no longer need this validation as we have decided to not use bi-direction references.",
+      "parentUuid": "77255b07_6f2808ef",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 288
+      },
+      "revId": "f994efac6bb81ff20ab9e752fffbc18042e001dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
