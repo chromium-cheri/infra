@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd20cc90_e7b7c25a",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T17:36:37Z",
+      "side": 1,
+      "message": "Launching swarming bots on empty scheduling units (Isn\u0027t it a waste of resource?)\n\n\nAlso this check will be needed in all metrics related to mis-matched bots/inventory. thoughts?\nYes. we have to change all the BQ/PlX scripts, dashboards.",
+      "parentUuid": "80ce6645_fd5334f5",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d667a86_2383e0ad",
         "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
         "patchSetId": 2
