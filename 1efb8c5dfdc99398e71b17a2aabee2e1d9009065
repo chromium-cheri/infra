@@ -358,6 +358,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0d5d4b0_d2384b3e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T19:04:04Z",
+      "side": 1,
+      "message": "I was thinking of the recent k8 cluster outage. I think a pod(drone-agent) will be started for empty SU. \n\nI agree with remembering the changes to be done at many places. Very hard to track and the knowledge will be forgotten after few months.\n\n+Garry - what is the case of empty SU existing in the system? Can you check with congbin regarding the cost of running bot for empty SU? If we support satlab, then its a different story, where we or the lab doesnt have any control and developers can create many SUs.\n\nLets see if we can resolve the issue here itself rather than making one more change alter.",
+      "parentUuid": "076030ab_8c93305d",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d667a86_2383e0ad",
         "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
         "patchSetId": 2
