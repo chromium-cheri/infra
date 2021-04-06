@@ -404,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359c825e_8c40407e",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-06T22:26:27Z",
+      "side": 1,
+      "message": "Ack. Keeping the same logic off not reporting empty SU to Dronequeen.\n\nTBD tasks: \n1. Dashboard to track empty SUs.\n2. Update existing BQ/PLX scripts to take into account the SU as well along with MachineLSE(DUTs)",
+      "parentUuid": "189c9236_f6068314",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d667a86_2383e0ad",
