@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd65cb7_1fd285b9",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-06T18:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec785e8_3bed893e",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced24074_e135004b",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae74458c_4e6d786d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-06T18:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced24074_e135004b",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491d3e0d_ebd9fe85",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-03-25T17:27:02Z",
       "side": 1,
       "message": "Deprecate.",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e44d89_de2db828",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-06T18:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491d3e0d_ebd9fe85",
       "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
