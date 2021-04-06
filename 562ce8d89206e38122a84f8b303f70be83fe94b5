@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e8b470_f69b575b",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/schedulingunit/update_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-06T06:22:07Z",
+      "side": 1,
+      "message": "pools-to-remove? similar to others",
+      "range": {
+        "startLine": 48,
+        "startChar": 48,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "562ce8d89206e38122a84f8b303f70be83fe94b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
