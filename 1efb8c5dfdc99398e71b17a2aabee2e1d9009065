@@ -382,6 +382,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "189c9236_f6068314",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-04-06T21:23:31Z",
+      "side": 1,
+      "message": "Since we\u0027re currently use 1-to-1 mapping for DUT, which means the current drone capacity(how many bots per drone, as well as how many drones per bare metal server) is pre-calculated based on worst case scenario as we don\u0027t know how many bot will be running test as the same time. With that been said an empty SU do occupy a resource spot, but it may not have notable impact if we have enough redundancy resources.\n\nFor metrics/dashboard we\u0027ll need to update them anyway, as DUTs in a scheduling unit will not have their own swarming bot so that will create a mismatch.",
+      "parentUuid": "d0d5d4b0_d2384b3e",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "1efb8c5dfdc99398e71b17a2aabee2e1d9009065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d667a86_2383e0ad",
         "filename": "go/src/infra/unifiedfleet/app/dumper/queen.go",
         "patchSetId": 2
