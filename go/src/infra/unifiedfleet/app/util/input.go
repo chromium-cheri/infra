@@ -121,6 +121,7 @@ var (
 	SubnetFilterName               string = "subnet"
 	PoolsFilterName                string = "pools"
 	DeploymentIdentifierFilterName string = "deploymentidentifier"
+	SerialNumberFilterName         string = "serialnumber"
 )
 
 const separator string = "/"
