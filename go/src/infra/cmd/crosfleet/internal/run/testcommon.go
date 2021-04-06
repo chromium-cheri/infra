@@ -111,6 +111,12 @@ func (c *testCommonFlags) validateAndAutocompleteFlags(ctx context.Context, f *f
 		fmt.Fprintf(writer, "Using latest green build image %s for board %s\n", latestImage, c.board)
 		c.image = latestImage
 	}
+	// If no Google Storage bucket was specified for the image, assume the user
+	// is specifying a ChromeOS image archive path (i.e. an image from the
+	// gs://chromeos-image-archive/ bucket).
+	if !strings.HasPrefix(c.image, "gs://") {
+		c.image = imageArchiveBaseURL + c.image
+	}
 	return nil
 }
 
@@ -153,12 +159,12 @@ func latestImage(ctx context.Context, board, bbService string, authFlags authcli
 	}
 	outputProperties := latestGreenPostsubmit.Output.Properties.GetFields()
 	artifacts := outputProperties["artifacts"].GetStructValue().GetFields()
-	image := artifacts["gs_path"].GetStringValue()
-	if image == "" {
+	imageArchivePath := artifacts["gs_path"].GetStringValue()
+	if imageArchivePath == "" {
 		buildURL := postsubmitBBClient.BuildURL(latestGreenPostsubmit.Id)
 		return "", fmt.Errorf("most recent postsubmit for board %s has no corresponding build image; visit postsubmit build at %s for more details", board, buildURL)
 	}
-	return image, nil
+	return imageArchiveBaseURL + imageArchivePath, nil
 }
 
 // buildTags combines test metadata tags with user-added tags.
@@ -291,8 +297,8 @@ func (l *ctpRunLauncher) testPlatformRequest() (*test_platform.Request, error) {
 			},
 			Retry: l.cliFlags.retryParams(),
 			Metadata: &test_platform.Request_Params_Metadata{
-				TestMetadataUrl:        imageArchiveBaseURL + l.cliFlags.image,
-				DebugSymbolsArchiveUrl: imageArchiveBaseURL + l.cliFlags.image,
+				TestMetadataUrl:        l.cliFlags.image,
+				DebugSymbolsArchiveUrl: l.cliFlags.image,
 			},
 			Time: &test_platform.Request_Params_Time{
 				MaximumDuration: durationpb.New(
