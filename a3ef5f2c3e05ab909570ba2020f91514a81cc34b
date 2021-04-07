@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce3f80b_ed1c9b1e",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-07T02:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8acaddb6_1e6249c4",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "a3ef5f2c3e05ab909570ba2020f91514a81cc34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adb942e9_e0db1ef4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-06T22:24:25Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 46
+      },
+      "revId": "a3ef5f2c3e05ab909570ba2020f91514a81cc34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de06280_de8d7140",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-07T02:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb942e9_e0db1ef4",
       "range": {
         "startLine": 167,
         "startChar": 1,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8a2f96_ec7c79a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-07T02:38:26Z",
+      "side": 1,
+      "message": "The unit tests surfaced another config field where we set the image--software dependencies. This one wants the image without a prefix, so I\u0027m assuming this CL won\u0027t work without some changes to test_runner/autotest. As such I\u0027ll leave this CL unsubmitted until we can work out what needs to happen on the autotest side.",
+      "revId": "9fa2ace0f7fbad18e249e555550fe6fad8515fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
