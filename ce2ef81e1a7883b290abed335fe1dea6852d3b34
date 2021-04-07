@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe32d18c_560765f5",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/utils/arrayUtils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-07T17:12:32Z",
+      "side": 1,
+      "message": "Thanks for explaining - that makes sense. \n\nSometimes, for this case, we\u0027ve had Redux selectors automatically convert Arrays or objects into Sets or Maps, but that comes with its own set of tradeoffs - this approach seems fine.",
+      "parentUuid": "d1993a27_6473dc5f",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 1
+      },
+      "revId": "ce2ef81e1a7883b290abed335fe1dea6852d3b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51e1af4_aabfed34",
