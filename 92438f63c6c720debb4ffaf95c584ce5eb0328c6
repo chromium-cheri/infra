@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c85170_180b8d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145319
+      },
+      "writtenOn": "2021-04-07T20:51:47Z",
+      "side": 1,
+      "message": "Thanks so much for making the update!",
+      "revId": "92438f63c6c720debb4ffaf95c584ce5eb0328c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaa17a9_6a515e6a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-drawer/som-drawer.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1145319
+      },
+      "writtenOn": "2021-04-07T20:51:47Z",
+      "side": 1,
+      "message": "Can we update this to Gardener (APAC)? Thanks!",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "92438f63c6c720debb4ffaf95c584ce5eb0328c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
