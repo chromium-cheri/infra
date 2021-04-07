@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009647973",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2809676?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "03c31517_c07c9cea",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T01:57:06Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 175,
+        "startChar": 72,
+        "endLine": 175,
+        "endChar": 73
+      },
+      "revId": "616cb9ddfbc4f0c86cd186db2a370b9a4e205773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009647973",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2809676?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "809679f0_108ba1f5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T01:57:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 183,
+        "startChar": 10,
+        "endLine": 183,
+        "endChar": 16
+      },
+      "revId": "616cb9ddfbc4f0c86cd186db2a370b9a4e205773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
