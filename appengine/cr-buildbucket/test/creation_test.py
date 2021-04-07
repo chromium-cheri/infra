@@ -61,11 +61,12 @@ class CreationTest(testing.AppengineTestCase):
             name: "linux"
             build_numbers: YES
             swarming_host: "chromium-swarm.appspot.com"
-            recipe {
-              name: "recipe"
+            exe {
               cipd_package: "infra/recipe_bundle"
               cipd_version: "refs/heads/master"
+              cmd: "luciexe"
             }
+            properties: "{\\"recipe\\": \\"recipe\\"}"
           }
           builders {
             name: "linux_legacy"
