@@ -70,6 +70,24 @@
       "parentUuid": "8edf76e0_44dded81",
       "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45568e7d_2751a8ce",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-07T17:07:57Z",
+      "side": 1,
+      "message": "If it can be submitted without presbumit to get around go vet, then I think that\u0027s the easiest and best solution, yeah",
+      "parentUuid": "70c4d36f_0c77a081",
+      "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
