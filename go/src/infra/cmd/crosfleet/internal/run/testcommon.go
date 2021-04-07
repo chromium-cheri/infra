@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"infra/cmdsupport/cmdlib"
 	"io"
+	"net/url"
 	"strings"
 	"time"
 
@@ -37,7 +38,7 @@ const (
 	// MaxSwarmingPriority is the highest-allowed priority for a Swarming task.
 	MaxSwarmingPriority = int64(255)
 	// imageArchiveBaseURL is the base url for the ChromeOS image archive.
-	imageArchiveBaseURL = "gs://chromeos-image-archive/"
+	imageArchiveBaseURL = "gs://chromeos-image-archive"
 	// ctpExecuteStepName is the name of the test-execution step in any
 	// cros_test_platform Buildbucket build. This step is not started until
 	// all request-validation and setup steps are passed.
@@ -104,14 +105,33 @@ func (c *testCommonFlags) validateAndAutocompleteFlags(ctx context.Context, f *f
 	// If no image was specified, determine the latest green image for the
 	// given board.
 	if c.image == "" {
-		latestImage, err := latestImage(ctx, c.board, bbService, authFlags)
+		latestImage, err := latestGSArchiveImage(ctx, c.board, bbService, authFlags)
 		if err != nil {
 			return fmt.Errorf("error determining the latest image for board %s: %v", c.board, err)
 		}
 		fmt.Fprintf(writer, "Using latest green build image %s for board %s\n", latestImage, c.board)
 		c.image = latestImage
 	}
+	var err error
+	c.image, err = resolveImagePath(c.image)
+	if err != nil {
+		return err
+	}
 	return nil
+}
+
+// resolveImagePath adds a gs://chromeos-image-archive/ prefix to the image if
+// no other Google Storage bucket was specified.
+func resolveImagePath(path string) (string, error) {
+	givenImageURL, err := url.Parse(path)
+	if err != nil {
+		return "", fmt.Errorf("error parsing the given Google Storage image path %s: %v", path, err)
+	}
+	defaultGSBucketURL, err := url.Parse(imageArchiveBaseURL)
+	if err != nil {
+		panic(err)
+	}
+	return defaultGSBucketURL.ResolveReference(givenImageURL).String(), nil
 }
 
 func (c *testCommonFlags) validateArgs(f *flag.FlagSet, mainArgType string) error {
@@ -135,9 +155,9 @@ func (c *testCommonFlags) validateArgs(f *flag.FlagSet, mainArgType string) erro
 	return nil
 }
 
-// latestImage gets the build image from the latest green postsubmit build for
-// the given board.
-func latestImage(ctx context.Context, board, bbService string, authFlags authcli.Flags) (string, error) {
+// latestImage gets the chromeos-image-archive build image path from the latest
+// green postsubmit build for the given board.
+func latestGSArchiveImage(ctx context.Context, board, bbService string, authFlags authcli.Flags) (string, error) {
 	postsubmitBuilder := &buildbucketpb.BuilderID{
 		Project: "chromeos",
 		Bucket:  "postsubmit",
@@ -153,12 +173,12 @@ func latestImage(ctx context.Context, board, bbService string, authFlags authcli
 	}
 	outputProperties := latestGreenPostsubmit.Output.Properties.GetFields()
 	artifacts := outputProperties["artifacts"].GetStructValue().GetFields()
-	image := artifacts["gs_path"].GetStringValue()
-	if image == "" {
+	imageArchivePath := artifacts["gs_path"].GetStringValue()
+	if imageArchivePath == "" {
 		buildURL := postsubmitBBClient.BuildURL(latestGreenPostsubmit.Id)
 		return "", fmt.Errorf("most recent postsubmit for board %s has no corresponding build image; visit postsubmit build at %s for more details", board, buildURL)
 	}
-	return image, nil
+	return imageArchivePath, nil
 }
 
 // buildTags combines test metadata tags with user-added tags.
@@ -291,8 +311,8 @@ func (l *ctpRunLauncher) testPlatformRequest() (*test_platform.Request, error) {
 			},
 			Retry: l.cliFlags.retryParams(),
 			Metadata: &test_platform.Request_Params_Metadata{
-				TestMetadataUrl:        imageArchiveBaseURL + l.cliFlags.image,
-				DebugSymbolsArchiveUrl: imageArchiveBaseURL + l.cliFlags.image,
+				TestMetadataUrl:        l.cliFlags.image,
+				DebugSymbolsArchiveUrl: l.cliFlags.image,
 			},
 			Time: &test_platform.Request_Params_Time{
 				MaximumDuration: durationpb.New(

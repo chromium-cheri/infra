@@ -335,7 +335,7 @@ func TestTestPlatformRequest(t *testing.T) {
 	cliFlags := &testCommonFlags{
 		board:           "sample-board",
 		model:           "sample-model",
-		image:           "sample-image",
+		image:           "gs://sample-gs-bucket/sample-image",
 		pool:            "MANAGED_POOL_SUITES",
 		qsAccount:       "sample-qs-account",
 		priority:        100,
@@ -364,7 +364,7 @@ func TestTestPlatformRequest(t *testing.T) {
 			},
 			SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
 				{Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "foo-cros"}},
-				{Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "sample-image"}},
+				{Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "gs://sample-gs-bucket/sample-image"}},
 			},
 			Decorations: &test_platform.Request_Params_Decorations{
 				AutotestKeyvals: map[string]string{"foo-key": "foo-val"},
@@ -375,8 +375,8 @@ func TestTestPlatformRequest(t *testing.T) {
 				Allow: false,
 			},
 			Metadata: &test_platform.Request_Params_Metadata{
-				TestMetadataUrl:        "gs://chromeos-image-archive/sample-image",
-				DebugSymbolsArchiveUrl: "gs://chromeos-image-archive/sample-image",
+				TestMetadataUrl:        "gs://sample-gs-bucket/sample-image",
+				DebugSymbolsArchiveUrl: "gs://sample-gs-bucket/sample-image",
 			},
 			Time: &test_platform.Request_Params_Time{
 				MaximumDuration: ptypes.DurationProto(
@@ -395,5 +395,40 @@ func TestTestPlatformRequest(t *testing.T) {
 	}
 	if diff := cmp.Diff(wantRequest, gotRequest, common.CmpOpts); diff != "" {
 		t.Errorf("unexpected diff (%s)", diff)
+	}
+}
+
+var testResolveImagePathData = []struct {
+	givenImagePath        string
+	wantResolvedImagePath string
+}{
+	{
+		"octopus-release/R89-13609.0.0",
+		"gs://chromeos-image-archive/octopus-release/R89-13609.0.0",
+	},
+	{
+		"gs://chromeos-image-archive/octopus-release/R89-13609.0.0",
+		"gs://chromeos-image-archive/octopus-release/R89-13609.0.0",
+	},
+	{
+		"gs://chromeos-throw-away-bucket/my-custom-build",
+		"gs://chromeos-throw-away-bucket/my-custom-build",
+	},
+}
+
+func TestResolveImagePath(t *testing.T) {
+	t.Parallel()
+	for _, tt := range testResolveImagePathData {
+		tt := tt
+		t.Run(fmt.Sprintf("(%s)", tt.givenImagePath), func(t *testing.T) {
+			t.Parallel()
+			gotResolvedImagePath, err := resolveImagePath(tt.givenImagePath)
+			if err != nil {
+				t.Fatalf("unexpected error resolving image path: %v", err)
+			}
+			if tt.wantResolvedImagePath != gotResolvedImagePath {
+				t.Errorf("unexpected error: wanted '%s', got '%s'", tt.wantResolvedImagePath, gotResolvedImagePath)
+			}
+		})
 	}
 }
