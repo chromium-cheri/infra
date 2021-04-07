@@ -46,7 +46,7 @@ const ROTATIONS = {
     },
     {
       name: 'Shadow Gardener',
-      url: 'https://chrome-ops-rotation-proxy.appspot.com/current/oncallator:chromeos-shadow-gardeners',
+      url: 'https://chrome-ops-rotation-proxy.appspot.com/current/oncallator:chromeos-apac-gardeners',
     },
     {
       name: 'ARC Constable (PST)',
