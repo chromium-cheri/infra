@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009644326",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d0011e32_b99e33ae",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 8703,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T00:05:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 8703,
+        "startChar": 9,
+        "endLine": 8703,
+        "endChar": 13
+      },
+      "revId": "881641e3462a484186bce2d809930a5e98bd4676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009644326",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65c3376d_b99a2516",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13458,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T00:05:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 13458,
+        "startChar": 5,
+        "endLine": 13458,
+        "endChar": 9
+      },
+      "revId": "881641e3462a484186bce2d809930a5e98bd4676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009644326",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c61bb6d_7989d157",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 13460,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T00:05:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 13460,
+        "startChar": 46,
+        "endLine": 13460,
+        "endChar": 50
+      },
+      "revId": "881641e3462a484186bce2d809930a5e98bd4676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009644326",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2808694?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7334866a_49d63d56",
+        "filename": "go/src/infra/appengine/statsui/frontend/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 15269,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-07T00:05:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 15269,
+        "startChar": 77,
+        "endLine": 15269,
+        "endChar": 80
+      },
+      "revId": "881641e3462a484186bce2d809930a5e98bd4676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
