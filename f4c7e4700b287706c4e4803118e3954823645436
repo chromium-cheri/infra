@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52681421_926c45e6",
+        "filename": "go/src/infra/cros/internal/testplan/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-07T18:36:15Z",
+      "side": 1,
+      "message": "Why convert to strings to compare?",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "f4c7e4700b287706c4e4803118e3954823645436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
