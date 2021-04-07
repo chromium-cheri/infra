@@ -28,6 +28,15 @@ const AcceptedLicensesFile = "/Library/Preferences/com.apple.dt.Xcode.plist"
 // on bots.
 const PackageInstallerOnBots = "/usr/local/bin/xcode_install_wrapper.py"
 
+// Relative path from Xcode.app where simulator runtimes are stored.
+const XcodeIOSSimulatorRuntimeRelPath = "Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes"
+
+// Filename of default simulator runtime in Xcode package.
+const XcodeIOSSimulatorRuntimeFilename = "iOS.simruntime"
+
+// Package name of iOS runtime in CIPD.
+const RuntimePackageName = "ios_runtime"
+
 // KindType is the type for enum values for the -kind argument.
 type KindType string
 
@@ -82,7 +91,15 @@ type packageRun struct {
 	outputDir string
 }
 
-func normalizeCipdPrefix(prefix string) string {
+type installRuntimeRun struct {
+	commonFlags
+	runtimeVersion     string
+	xcodeVersion       string
+	outputDir          string
+	serviceAccountJSON string
+}
+
+func stripLastTrailingSlash(prefix string) string {
 	// Strip the trailing /.
 	for strings.HasSuffix(prefix, "/") {
 		prefix = prefix[:len(prefix)-1]
@@ -109,7 +126,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 	}
 	logging.Infof(ctx, "About to install Xcode %s in %s for %s", c.xcodeVersion, c.outputDir, c.kind.String())
 
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	installArgs := InstallArgs{
 		xcodeVersion:           c.xcodeVersion,
 		xcodeAppPath:           c.outputDir,
@@ -132,7 +149,7 @@ func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommand
 		errors.Log(ctx, errors.Reason("path to Xcode.app is not specified (-xcode-path)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
 		errors.Log(ctx, err)
 		return 1
@@ -150,8 +167,29 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, "", c.outputDir); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
+	return 0
+}
+
+func (c *installRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	ctx := cli.GetContext(a, c, env)
+	if c.runtimeVersion == "" && c.xcodeVersion == "" {
+		errors.Log(ctx, errors.Reason("no runtime or xcode version specified").Err())
+		return 1
+	}
+	if c.outputDir == "" {
+		errors.Log(ctx, errors.Reason("no output folder specified (-output-dir)").Err())
+		return 1
+	}
+	logging.Infof(ctx, "About to install runtime %s to %s", c.runtimeVersion, c.outputDir)
+
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
+
+	if err := installRuntime(ctx, c.runtimeVersion, c.xcodeVersion, c.outputDir, c.cipdPackagePrefix, c.serviceAccountJSON); err != nil {
 		errors.Log(ctx, err)
 		return 1
 	}
@@ -182,6 +220,14 @@ func packageFlagVars(c *packageRun) {
 	commonFlagVars(&c.commonFlags)
 	c.Flags.StringVar(&c.xcodePath, "xcode-path", "", "Path to Xcode.app to be uploaded. (required)")
 	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path to drop created CIPD packages. (required)")
+}
+
+func installRuntimeFlagVars(c *installRuntimeRun) {
+	commonFlagVars(&c.commonFlags)
+	c.Flags.StringVar(&c.runtimeVersion, "runtime-version", "", "iOS runtime version. Format e.g. \"ios-14-4\"")
+	c.Flags.StringVar(&c.xcodeVersion, "xcode-version", "", "Xcode version code.")
+	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path where to install the runtime (required).")
+	c.Flags.StringVar(&c.serviceAccountJSON, "service-account-json", "", "Service account to use for authentication.")
 }
 
 var (
@@ -222,6 +268,26 @@ by the -output-dir. If you want an actual app that Finder can launch, specify
 			return c
 		},
 	}
+
+	cmdInstallRuntime = &subcommands.Command{
+		UsageLine: "install-runtime <options>",
+		ShortDesc: "Installs Xcode.",
+		LongDesc: `Installs the requested iOS runtime package to -output-dir.
+
+If only "runtime-version" is specified, installs the runtime mannually uploaded.
+If only "xcode-version" is specified, installs the default runtime came with the
+Xcode version.
+If both "runtime-version" and "xcode-version" are specified, the command finds
+and installs the package by the following priority:
+  1) The default runtime of input Xcode, if the runtime version matches.
+  2) Manually uploaded runtime of the version specified.
+  3) Any latest runtime of the version specified in CIPD.`,
+		CommandRun: func() subcommands.CommandRun {
+			c := &installRuntimeRun{}
+			installRuntimeFlagVars(c)
+			return c
+		},
+	}
 )
 
 func main() {
@@ -242,6 +308,7 @@ func main() {
 			cmdInstall,
 			cmdUpload,
 			cmdPackage,
+			cmdInstallRuntime,
 		},
 	}
 	os.Exit(subcommands.Run(application, nil))
