@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f78bf9_ab29c780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-04-07T17:11:07Z",
+      "side": 1,
+      "message": "I don\u0027t think setting the experiment will change anything for these builders as almost all infra builders are already on bbagent and from the code[1], it looks like we will only consider the experiment value when `exe.cmd` is not set.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/378c2ab50ea33a49a4a89fdaeb334ba222038978:appengine/cr-buildbucket/creation.py;l\u003d649-656",
+      "revId": "8a85e2497b2e2f0ff80a0387d6adb48c927a0cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
