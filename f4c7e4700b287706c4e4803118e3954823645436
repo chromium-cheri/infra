@@ -22,6 +22,30 @@
       },
       "revId": "f4c7e4700b287706c4e4803118e3954823645436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef46ab2_d29a5750",
+        "filename": "go/src/infra/cros/internal/testplan/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T19:23:21Z",
+      "side": 1,
+      "message": "Didn\u0027t have a great reason to do this, change to just comparing the values.\n\nThis was just so tests didn\u0027t flake based on the map iteration order. A better way would be the protocmp methods (https://pkg.go.dev/google.golang.org/protobuf/testing/protocmp#SortRepeated), but I couldn\u0027t get them to work, I think because an old version of protoc-gen-go is used to generate the go bindings:\n\n```\ncannot use \u0026(plan.SourceTestPlan literal) (value of type *plan.SourceTestPlan) as protoreflect.ProtoMessage value in argument to protocmp.SortRepeatedFields: missing method ProtoReflect\n```",
+      "parentUuid": "52681421_926c45e6",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "f4c7e4700b287706c4e4803118e3954823645436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
