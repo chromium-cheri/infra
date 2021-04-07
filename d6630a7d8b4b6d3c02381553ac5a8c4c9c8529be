@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fbaec8_c86faa17",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-07T18:15:58Z",
+      "side": 1,
+      "message": "Version duplicate or non exist: 2 errors.",
+      "range": {
+        "startLine": 233,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 16
+      },
+      "revId": "d6630a7d8b4b6d3c02381553ac5a8c4c9c8529be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7082ba10_20de47a1",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-07T18:15:58Z",
+      "side": 1,
+      "message": "withRuntime default false.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "d6630a7d8b4b6d3c02381553ac5a8c4c9c8529be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6778c2a_11326d12",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-07T18:15:58Z",
+      "side": 1,
+      "message": "iOS runtime package.",
+      "range": {
+        "startLine": 354,
+        "startChar": 23,
+        "endLine": 354,
+        "endChar": 28
+      },
+      "revId": "d6630a7d8b4b6d3c02381553ac5a8c4c9c8529be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
