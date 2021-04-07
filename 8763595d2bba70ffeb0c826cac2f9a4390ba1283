@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690de22c_66a8b2f9",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T16:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b79e7e3_2bf5a230",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 101
+      },
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b766a4_1f056322",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T16:23:15Z",
+      "side": 1,
+      "message": "Changed to use url.Parse, as suggested by Sean. Still use a regex to parse the path, and require a full match (added \"^\" and \"$\").",
+      "parentUuid": "f6d9fc86_21e74c53",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0456ca2a_93cfb750",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-06T22:18:12Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e12dbb_bfa69941",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T16:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0456ca2a_93cfb750",
       "range": {
         "startLine": 53,
         "startChar": 19,
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4010c1ca_fc76359f",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T16:23:15Z",
+      "side": 1,
+      "message": "Added comment on the regex (it now just parses the path, because url.Parse is used).",
+      "parentUuid": "444b138b_cef59e7c",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a54894e9_f55dee38",
@@ -94,6 +178,24 @@
       "writtenOn": "2021-04-06T21:57:21Z",
       "side": 1,
       "message": "If the change from my other comments (about stricter regex) is taken into account, we should probably add a test for that here to fail. Something like:\n\nexample.com/?redirect\u003dchromium-review.googlesource.com/c/chromiumos/project/with/slashes/+/1234/5\n\nOkay to ignore this comment otherwise 😊",
+      "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948ff621_43e6afab",
+        "filename": "go/src/infra/cros/internal/gerrit/gerrit_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-07T16:23:15Z",
+      "side": 1,
+      "message": "Added this example, I think url.Parse will not be able to parse a host from it (which turns into an error).",
+      "parentUuid": "a54894e9_f55dee38",
       "revId": "8763595d2bba70ffeb0c826cac2f9a4390ba1283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
