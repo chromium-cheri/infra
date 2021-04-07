@@ -52,6 +52,24 @@
       "parentUuid": "79afc931_48e619a0",
       "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c4d36f_0c77a081",
+        "filename": "go/src/infra/tricium/appengine/common/config/storage.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-07T05:04:39Z",
+      "side": 1,
+      "message": "Can we revert only this file like https://crrev.com/c/2809677 ?",
+      "parentUuid": "8edf76e0_44dded81",
+      "revId": "6404d2c11bb64cce76f6742db36e4ec79b9ff938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
