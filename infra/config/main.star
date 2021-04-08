@@ -69,13 +69,13 @@ luci.project(
             ],
             groups = "all",
         ),
-        # Allow committers to use CQ and to force-trigger and stop CI builds.
+        # Allow committers and googlers to use CQ and to force-trigger and stop CI builds.
         acl.entry(
             roles = [
                 acl.SCHEDULER_OWNER,
                 acl.CQ_COMMITTER,
             ],
-            groups = "project-infra-committers",
+            groups = ["project-infra-committers", "googlers"],
         ),
         # Ability to launch CQ dry runs.
         acl.entry(
