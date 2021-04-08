@@ -22,6 +22,30 @@
       },
       "revId": "f948833b12430402ac2aef5b5ab470b587d2e1aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7098298d_c5e8a25b",
+        "filename": "recipes/recipe_modules/support_3pp/spec.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-08T02:01:37Z",
+      "side": 1,
+      "message": "If this were all new code I\u0027d agree, but since we already have pkg_prefix as a field, I think it makes sense to stay consistent. As far as the _override suffix, this is meant to discourage setting it to the same as the computed package name, which just clutters the spec.",
+      "parentUuid": "3c3e13c3_38aa75e4",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 28
+      },
+      "revId": "f948833b12430402ac2aef5b5ab470b587d2e1aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
