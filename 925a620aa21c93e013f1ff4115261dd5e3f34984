@@ -22,6 +22,30 @@
       },
       "revId": "925a620aa21c93e013f1ff4115261dd5e3f34984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa4f9f7_86520f00",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-08T15:47:59Z",
+      "side": 1,
+      "message": "Er, right. Python why :(",
+      "parentUuid": "06608f2b_e00efed9",
+      "range": {
+        "startLine": 781,
+        "startChar": 40,
+        "endLine": 781,
+        "endChar": 41
+      },
+      "revId": "925a620aa21c93e013f1ff4115261dd5e3f34984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
