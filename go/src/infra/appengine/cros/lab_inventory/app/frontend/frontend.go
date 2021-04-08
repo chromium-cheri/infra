@@ -39,10 +39,24 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	s.InstallHandlers(r, mwBase)
 }
 
+func InstallServices(srv *prpc.Server) {
+	srv.UnaryServerInterceptor = grpcutil.ChainUnaryServerInterceptors(
+		grpcmon.UnaryServerInterceptor,
+		grpcutil.UnaryServerPanicCatcherInterceptor,
+		config.Interceptor,
+	)
+	srv.AccessControl = prpc.AllowOriginAll
+	api.RegisterInventoryServer(srv, &api.DecoratedInventory{
+		Service: &InventoryServerImpl{},
+		Prelude: checkAccess,
+	})
+}
+
 // checkAccess verifies that the request is from an authorized user.
 func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.Context, error) {
 	logging.Infof(ctx, "%s requests the RPC %s", auth.CurrentUser(ctx), rpcName)
 	cfg := config.Get(ctx)
+
 	var accessGroup *config.LuciAuthGroup
 	switch rpcName {
 	case "AddCrosDevices", "UpdateCrosDevicesSetup", "BatchUpdateDevices", "CreateDeviceManualRepairRecord", "UpdateDeviceManualRepairRecord", "BatchCreateManualRepairRecords":
