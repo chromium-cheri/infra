@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0764c7f6_3c307bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-09T22:54:51Z",
+      "side": 1,
+      "message": "LGTM % comment\n\nMaybe get review from amin too?  Since I can\u0027t comment on the nebraska impl side",
+      "revId": "e87b380320d52ec5018a68b51ff710275d628eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0579a7be_8b12f551",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-09T22:54:51Z",
+      "side": 1,
+      "message": "You don\u0027t have to cast to string here, fmt already handles that\n\nhttps://pkg.go.dev/fmt\n\nString and slice of bytes (treated equivalently with these verbs):",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 56
+      },
+      "revId": "e87b380320d52ec5018a68b51ff710275d628eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
