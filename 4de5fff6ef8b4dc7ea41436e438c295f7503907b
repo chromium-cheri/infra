@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07762bc_ff59e32b",
+        "filename": "go/deps.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-09T21:52:34Z",
+      "side": 1,
+      "message": "go.chromium.org/chromiumos/config is imported through DEPS mechanism: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/DEPS#44\n\nThere\u0027s autoroller that updates it. It was stuck for a while, but it should be unstuck now and update this dependency.\n\nImporting it through deps.yaml will likely break stuff in unexpected ways.",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 63
+      },
+      "revId": "4de5fff6ef8b4dc7ea41436e438c295f7503907b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
