@@ -1,0 +1,105 @@
+import { Period } from '../utils/dateUtils';
+
+export type DataSet = { [date: string]: number };
+
+export interface Metric {
+  name: string;
+  data?: DataSet;
+  sections?: { [section: string]: DataSet };
+}
+
+export interface FetchMetricsResponse {
+  sections: { [section: string]: Metric[] };
+}
+
+interface pbFetchMetricsRequest {
+  // eslint-disable-next-line camelcase
+  data_source: string;
+  period: number;
+  dates: string[];
+  metrics: string[];
+}
+
+interface pbFetchMetricsResponse {
+  sections: pbFetchMetricsSection[];
+}
+
+interface pbFetchMetricsSection {
+  name: string;
+  metrics: pbFetchMetricsMetric[];
+}
+
+interface pbFetchMetricsMetric {
+  name: string;
+  data?: pbFetchMetricsDataSet;
+  sections?: { [section: string]: pbFetchMetricsDataSet };
+}
+
+interface pbFetchMetricsDataSet {
+  data: DataSet;
+}
+
+function pbPeriod(p: Period): number {
+  switch (p) {
+    case Period.Week:
+      return 1;
+    case Period.Day:
+      return 2;
+    case Period.Month:
+      return 3;
+  }
+  return 0;
+}
+
+export async function fetchMetrics(
+  dataSource: string,
+  period: Period,
+  dates: string[],
+  metrics: string[]
+): Promise<FetchMetricsResponse> {
+  if (dataSource == '' || dates.length == 0 || metrics.length == 0) {
+    // Nothing to fetch.  Return an empty response
+    return { sections: {} };
+  }
+  const req: pbFetchMetricsRequest = {
+    data_source: dataSource,
+    period: pbPeriod(period),
+    dates: dates,
+    metrics: metrics,
+  };
+  const response = await fetch('/prpc/statsui.Stats/FetchMetrics', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(req),
+  });
+  return response.text().then(function (text) {
+    let resp: pbFetchMetricsResponse;
+    if (text.startsWith(")]}'")) {
+      resp = JSON.parse(text.substr(4));
+    } else {
+      resp = JSON.parse(text);
+    }
+    const ret: FetchMetricsResponse = { sections: {} };
+    resp.sections.forEach((section) => {
+      ret.sections[section.name] = section.metrics.map((metric) => {
+        const m: Metric = { name: metric.name };
+        if (metric.data != undefined) {
+          m.data = metric.data.data;
+        }
+        if (metric.sections != undefined) {
+          m.sections = {};
+          Object.keys(metric.sections).forEach((sectionName) => {
+            if (m.sections === undefined || metric.sections === undefined)
+              return; // Needed for lint
+            m.sections[sectionName] = metric.sections[sectionName].data;
+          });
+        }
+        return m;
+      });
+    });
+    return ret;
+  });
+}
