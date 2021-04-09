@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ba7d08_12256d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-04-09T22:02:30Z",
+      "side": 1,
+      "message": "Implements disallowing HTML in source by escaping.\n\nhttps://screenshot.googleplex.com/BHMAvdNV2dMSCsP",
+      "revId": "ec8d1c8d46d394f923030cdb7d9cba2accb54d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
