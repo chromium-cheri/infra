@@ -16,12 +16,12 @@ describe('shouldRenderMarkdown', () => {
 describe('renderMarkdown', () => {
   it('can render empty string', () => {
     const actual = renderMarkdown('');
-    assert.equal(actual.toString(), '');
+    assert.equal(actual, '');
   });
 
   it('can render basic string', () => {
     const actual = renderMarkdown('hello world');
-    assert.equal(actual.toString(), '<p>hello world</p>\n');
+    assert.equal(actual, '<p>hello world</p>\n');
   });
 
   it('can render lists', () => {
@@ -29,19 +29,33 @@ describe('renderMarkdown', () => {
     const actual = renderMarkdown(input);
     const expected = '<ul>\n<li>First item</li>\n<li>Second item</li>\n' +
         '<li>Third item</li>\n<li>Fourth item</li>\n</ul>\n';
-    assert.equal(actual.toString(), expected);
+    assert.equal(actual, expected);
   });
 
   it('can render headings', () => {
     const actual = renderMarkdown('# Heading level 1\n\n## Heading level 2');
-    assert.equal(actual.toString(),
+    assert.equal(actual,
         '<h1>Heading level 1</h1>\n<h2>Heading level 2</h2>\n');
   });
 
-  it('can render links', () => {
-    const actual = renderMarkdown('[clickme](http://google.com)');
-    assert.equal(actual.toString(),
-        '<p><a href="http://google.com">clickme</a></p>\n');
+  describe('can render links', () => {
+    it('for simple links', () => {
+      const actual = renderMarkdown('[clickme](http://google.com)');
+      const expected = `<p><span class="annotated-link"><a title="" ` +
+          `href="http://google.com"><span class="material-icons link">` +
+          `link</span>clickme</a><span class="tooltip">Link destination: ` +
+          `http://google.com</span></span></p>\n`;
+      assert.equal(actual, expected);
+    });
+
+    it('and indicates malformed link', () => {
+      const actual = renderMarkdown('[clickme](google.com)');
+      const expected = `<p><span class="annotated-link"><a title="" ` +
+          `href="google.com"><span class="material-icons link_off">link_off` +
+          `</span>clickme</a><span class="tooltip">Link may be malformed: ` +
+          `google.com</span></span></p>\n`;
+      assert.equal(actual, expected);
+    });
   });
 
   it('preserves bolding from description templates', () => {
@@ -49,6 +63,15 @@ describe('renderMarkdown', () => {
     const actual = renderMarkdown(input);
     const expected = `<p><strong>What's the problem?</strong>\n<strong>1.` +
         `</strong> A\n<strong>2.</strong> B</p>\n`;
-    assert.equal(actual.toString(), expected);
+    assert.equal(actual, expected);
+  });
+
+  it('escapes HTML content', () => {
+    let actual = renderMarkdown('<input></input>');
+    assert.equal(actual, '<p>&lt;input&gt;&lt;/input&gt;</p>\n');
+
+    actual = renderMarkdown('<a href="https://google.com">clickme</a>');
+    assert.equal(actual,
+        '<p>&lt;a href="https://google.com"&gt;clickme&lt;/a&gt;</p>\n');
   });
 });
