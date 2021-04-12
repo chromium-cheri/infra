@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c542723_af59aaeb",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-04-12T19:04:02Z",
+      "side": 1,
+      "message": "If you can find a way for us to use it, I\u0027m more than happy to use it rather than roll our own. I haven\u0027t been able to find any config or option to use it.",
+      "parentUuid": "c667d999_2e430080",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 30
+      },
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d17b8c01_30d4df90",
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6dac37d_5e8a12cd",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-04-12T19:04:02Z",
+      "side": 1,
+      "message": "That is correct. Will add comment.",
+      "parentUuid": "d17b8c01_30d4df90",
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f57caa67_1e196913",
         "filename": "appengine/monorail/static_src/shared/md-helper.js",
         "patchSetId": 2
@@ -71,6 +113,30 @@
       "writtenOn": "2021-04-12T18:54:43Z",
       "side": 1,
       "message": "It wasn\u0027t obvious to me from a brief glance through Marked\u0027s docs what the \"html\" function in renderer did. ie: Does this escape all html or just a specific subset of output? \n\nIt\u0027d be nice to add a comment explaining.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916eaf58_5f5e9f24",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-04-12T19:04:02Z",
+      "side": 1,
+      "message": "I was a bit torn on how to comment on this.\nDidn\u0027t want to comment on \"how to use Marked\u0027s renderer\", but at the same time I wanted to say that we don\u0027t render HTML in source.\n\nHow about a comment pointing to Marked\u0027s documentation on renderer?",
+      "parentUuid": "f57caa67_1e196913",
       "range": {
         "startLine": 72,
         "startChar": 4,
