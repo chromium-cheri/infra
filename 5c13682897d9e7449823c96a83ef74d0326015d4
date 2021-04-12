@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d78eff_1a42181f",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-12T19:24:51Z",
+      "side": 1,
+      "message": "Awesome!",
+      "parentUuid": "b6dac37d_5e8a12cd",
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f57caa67_1e196913",
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "I was a bit torn on how to comment on this.\nDidn\u0027t want to comment on \"how to use Marked\u0027s renderer\", but at the same time I wanted to say that we don\u0027t render HTML in source.\n\nHow about a comment pointing to Marked\u0027s documentation on renderer?",
       "parentUuid": "f57caa67_1e196913",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c106cb_14679d51",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-12T19:24:51Z",
+      "side": 1,
+      "message": "A comment pointing to Marked\u0027s docs on this sounds awesome. Thanks!",
+      "parentUuid": "916eaf58_5f5e9f24",
       "range": {
         "startLine": 72,
         "startChar": 4,
