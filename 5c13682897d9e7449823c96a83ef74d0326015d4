@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "666673d8_48c2d9b4",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-04-12T22:10:45Z",
+      "side": 1,
+      "message": "Hmmm idk what happened to my previous comment Although I already +1\u0027d the CL and it\u0027s merged, but I wanted to ask:\n\nHow did we determine what the list of strings to escape were? I was hoping we would use something out of the DOMPurify or Marked libraries for this",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c667d999_2e430080",
