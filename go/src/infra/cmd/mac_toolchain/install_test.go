@@ -8,6 +8,8 @@ import (
 	"context"
 	"testing"
 
+	"fmt"
+
 	"go.chromium.org/luci/common/errors"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -28,11 +30,12 @@ func TestInstallXcode(t *testing.T) {
 			serviceAccountJSON:     "",
 			packageInstallerOnBots: "testdata/dummy_installer",
 		}
+		fmt.Println("*************")
 
 		Convey("for accepted license, mac", func() {
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(s.Calls, ShouldHaveLength, 8)
+			So(s.Calls, ShouldHaveLength, 9)
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
 				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-old.app",
@@ -59,11 +62,14 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[5].Executable, ShouldEqual, "sudo")
 			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
-			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[6].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[6].Args, ShouldResemble, []string{"simctl", "list"})
 
-			So(s.Calls[7].Executable, ShouldEqual, "sudo")
-			So(s.Calls[7].Args, ShouldResemble, []string{
+			So(s.Calls[7].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[7].Args, ShouldResemble, []string{"-status"})
+
+			So(s.Calls[8].Executable, ShouldEqual, "sudo")
+			So(s.Calls[8].Args, ShouldResemble, []string{
 				"/usr/sbin/DevToolsSecurity",
 				"-enable",
 			})
@@ -78,12 +84,13 @@ func TestInstallXcode(t *testing.T) {
 				"original/Xcode.app",
 				"xcode-select -s prints nothing",
 				"xcodebuild -runFirstLaunch installs packages",
+				"xcrun simctl list prints a list of all simulators installed",
 				"xcode-select -s prints nothing",
 				"Developer mode is currently enabled.\n",
 			}
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(s.Calls, ShouldHaveLength, 6)
+			So(s.Calls, ShouldHaveLength, 7)
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
 				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-old.app",
@@ -100,11 +107,15 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
 			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
-			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
+			So(s.Calls[4].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[4].Args, ShouldResemble, []string{"simctl", "list"})
 
-			So(s.Calls[5].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[5].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[5].Executable, ShouldEqual, "sudo")
+			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
+
+			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
+
 		})
 
 		Convey("for already installed package with Developer mode disabled", func() {
@@ -114,11 +125,12 @@ func TestInstallXcode(t *testing.T) {
 				"original/Xcode.app",
 				"xcode-select -s prints nothing",
 				"xcodebuild -runFirstLaunch installs packages",
+				"xcrun simctl list prints a list of all simulators installed",
 				"Developer mode is currently disabled.",
 			}
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(s.Calls, ShouldHaveLength, 7)
+			So(s.Calls, ShouldHaveLength, 8)
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
 				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-old.app",
@@ -134,14 +146,17 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
 			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
-			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
+			So(s.Calls[4].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[4].Args, ShouldResemble, []string{"simctl", "list"})
 
-			So(s.Calls[5].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[5].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[5].Executable, ShouldEqual, "sudo")
+			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
 
-			So(s.Calls[6].Executable, ShouldEqual, "sudo")
-			So(s.Calls[6].Args, ShouldResemble, []string{
+			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
+
+			So(s.Calls[7].Executable, ShouldEqual, "sudo")
+			So(s.Calls[7].Args, ShouldResemble, []string{
 				"/usr/sbin/DevToolsSecurity",
 				"-enable",
 			})
@@ -151,7 +166,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgs.serviceAccountJSON = "test/service-account.json"
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(s.Calls, ShouldHaveLength, 8)
+			So(s.Calls, ShouldHaveLength, 9)
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
 				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-old.app",
@@ -180,11 +195,14 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[5].Executable, ShouldEqual, "sudo")
 			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
-			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[6].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[6].Args, ShouldResemble, []string{"simctl", "list"})
 
-			So(s.Calls[7].Executable, ShouldEqual, "sudo")
-			So(s.Calls[7].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[7].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[7].Args, ShouldResemble, []string{"-status"})
+
+			So(s.Calls[8].Executable, ShouldEqual, "sudo")
+			So(s.Calls[8].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
 		})
 
 		Convey("for new license, ios", func() {
@@ -198,6 +216,7 @@ func TestInstallXcode(t *testing.T) {
 				"old/xcode/path",
 				"xcode-select -s prints nothing",
 				"xcodebuild -runFirstLaunch",
+				"xcrun simctl list prints a list of all simulators installed",
 				"xcode-select -s prints nothing",
 				"Developer mode is currently disabled.",
 			}
@@ -206,7 +225,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgs.kind = iosKind
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(len(s.Calls), ShouldEqual, 11)
+			So(len(s.Calls), ShouldEqual, 12)
 
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
@@ -237,14 +256,17 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[7].Executable, ShouldEqual, "sudo")
 			So(s.Calls[7].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
-			So(s.Calls[8].Executable, ShouldEqual, "sudo")
-			So(s.Calls[8].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[8].Executable, ShouldEqual, "xcrun")
+			So(s.Calls[8].Args, ShouldResemble, []string{"simctl", "list"})
 
-			So(s.Calls[9].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[9].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[9].Executable, ShouldEqual, "sudo")
+			So(s.Calls[9].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
-			So(s.Calls[10].Executable, ShouldEqual, "sudo")
-			So(s.Calls[10].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[10].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[10].Args, ShouldResemble, []string{"-status"})
+
+			So(s.Calls[11].Executable, ShouldEqual, "sudo")
+			So(s.Calls[11].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
 		})
 
 	})

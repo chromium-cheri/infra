@@ -25,9 +25,62 @@ func TestMakePackages(t *testing.T) {
 		return filepath.Join(strings.Split(p, "/")...)
 	}
 
-	Convey("makePackages works", t, func() {
+	Convey("makePackage works", t, func() {
+		Convey("makePackage works without include / exclude args", func() {
+			pkg, err := makePackage("cipdPackage", "cipd/package/prefix", "testdata/WalkDir", nil, nil)
+			So(err, ShouldBeNil)
+			So(pkg.Package, ShouldEqual, "cipd/package/prefix/cipdPackage")
+			So(pkg.Data, ShouldResemble, []cipd.PackageChunkDef{
+				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
+				{File: path("A/B/b")},
+				{File: path("A/B/b2")},
+				{File: path("A/a")},
+				{File: path("C/c")},
+				{File: path("C/c2")},
+				{File: path("symlink")},
+			})
+		})
+		Convey("makePackage works with include prefixes", func() {
+			includes := []string{"A/B", "C/c"}
+			pkg, err := makePackage("cipdPackage", "cipd/package/prefix", "testdata/WalkDir", includes, nil)
+			So(err, ShouldBeNil)
+			So(pkg.Package, ShouldEqual, "cipd/package/prefix/cipdPackage")
+			So(pkg.Data, ShouldResemble, []cipd.PackageChunkDef{
+				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
+				{File: path("A/B/b")},
+				{File: path("A/B/b2")},
+				{File: path("C/c")},
+				{File: path("C/c2")},
+			})
+		})
+		Convey("makePackage works with exclude prefixes", func() {
+			excludes := []string{"A/B", "C/c"}
+			pkg, err := makePackage("cipdPackage", "cipd/package/prefix", "testdata/WalkDir", nil, excludes)
+			So(err, ShouldBeNil)
+			So(pkg.Package, ShouldEqual, "cipd/package/prefix/cipdPackage")
+			So(pkg.Data, ShouldResemble, []cipd.PackageChunkDef{
+				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
+				{File: path("A/a")},
+				{File: path("symlink")},
+			})
+		})
+		Convey("makePackage works with include & exclude prefixes", func() {
+			includes := []string{"A", "B", "C/c"}
+			excludes := []string{"A/B", "C/c2"}
+			pkg, err := makePackage("cipdPackage", "cipd/package/prefix", "testdata/WalkDir", includes, excludes)
+			So(err, ShouldBeNil)
+			So(pkg.Package, ShouldEqual, "cipd/package/prefix/cipdPackage")
+			So(pkg.Data, ShouldResemble, []cipd.PackageChunkDef{
+				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
+				{File: path("A/a")},
+				{File: path("C/c")},
+			})
+		})
+	})
+
+	Convey("makeXcodePackages works", t, func() {
 		Convey("for a valid directory without exclusions", func() {
-			packages, err := makePackages("testdata/WalkDir", "test/prefix", nil, nil)
+			packages, err := makeXcodePackages("testdata/WalkDir", "test/prefix", nil, nil)
 			So(err, ShouldBeNil)
 			So(packages["mac"].Package, ShouldEqual, "test/prefix/mac")
 			So(packages["ios"].Package, ShouldEqual, "test/prefix/ios")
@@ -43,13 +96,19 @@ func TestMakePackages(t *testing.T) {
 			So(packages["mac"].Package, ShouldEqual, "test/prefix/mac")
 			So(packages["ios"].Data, ShouldResemble, []cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/ios.cipd_version"},
+				{File: path("A/B/b")},
+				{File: path("A/B/b2")},
+				{File: path("A/a")},
+				{File: path("C/c")},
+				{File: path("C/c2")},
+				{File: path("symlink")},
 			})
 		})
 
 		Convey("for a valid directory with exclusions", func() {
 			excludeAll := []string{"C/", "nonexistent"}
 			excludeMac := []string{"A/B/b2", "C/c2"}
-			packages, err := makePackages("testdata/WalkDir", "test/exclusions", excludeAll, excludeMac)
+			packages, err := makeXcodePackages("testdata/WalkDir", "test/exclusions", excludeAll, excludeMac)
 			So(err, ShouldBeNil)
 			So(packages["mac"].Package, ShouldEqual, "test/exclusions/mac")
 			So(packages["mac"].Data, ShouldResemble, []cipd.PackageChunkDef{
@@ -66,7 +125,7 @@ func TestMakePackages(t *testing.T) {
 		})
 
 		Convey("for a nonexistent directory", func() {
-			_, err := makePackages("testdata/nonexistent", "", nil, nil)
+			_, err := makeXcodePackages("testdata/nonexistent", "", nil, nil)
 			So(err, ShouldNotBeNil)
 		})
 	})
@@ -164,6 +223,69 @@ func TestPackageXcode(t *testing.T) {
 				So(s.Calls[i].Args, ShouldNotContain, "-tag")
 				So(s.Calls[i].Args, ShouldNotContain, "-ref")
 			}
+		})
+	})
+}
+
+func TestPackageRuntime(t *testing.T) {
+	t.Parallel()
+
+	Convey("packageRuntime works", t, func() {
+		var s MockSession
+		ctx := useMockCmd(context.Background(), &s)
+
+		Convey("package an Xcode default runtime", func() {
+			err := packageRuntime(ctx, "testdata/Xcode-new.app", filepath.Join("testdata/Xcode-new.app", XcodeIOSSimulatorRuntimeRelPath), "iOS.simruntime", "test/prefix", "", "")
+			So(err, ShouldBeNil)
+			So(s.Calls, ShouldHaveLength, 1)
+
+			So(s.Calls[0].Executable, ShouldEqual, "cipd")
+			So(s.Calls[0].Args, ShouldContain, "create")
+			So(s.Calls[0].Args, ShouldContain, "-verification-timeout")
+			So(s.Calls[0].Args, ShouldContain, "60m")
+			So(s.Calls[0].Args, ShouldContain, "ios_runtime_version:iOS 14.4")
+			So(s.Calls[0].Args, ShouldContain, "xcode_build_version:testbuildversion")
+			So(s.Calls[0].Args, ShouldContain, "type:xcode_default")
+			So(s.Calls[0].Args, ShouldContain, "testbuildversion")
+			So(s.Calls[0].Args, ShouldContain, "ios-14-4_testbuildversion")
+			So(s.Calls[0].Args, ShouldContain, "ios-14-4_latest")
+
+			So(s.Calls[0].Args, ShouldNotContain, "-service-account-json")
+		})
+
+		Convey("package a runtime in cutomized path", func() {
+			err := packageRuntime(ctx, "", "testdata/runtimes", "iOS 12.4.simruntime", "test/prefix", "", "")
+			So(err, ShouldBeNil)
+			So(s.Calls, ShouldHaveLength, 1)
+
+			So(s.Calls[0].Executable, ShouldEqual, "cipd")
+			So(s.Calls[0].Args, ShouldContain, "create")
+			So(s.Calls[0].Args, ShouldContain, "-verification-timeout")
+			So(s.Calls[0].Args, ShouldContain, "60m")
+			So(s.Calls[0].Args, ShouldContain, "ios_runtime_version:iOS 12.4")
+			So(s.Calls[0].Args, ShouldContain, "type:manually_uploaded")
+			So(s.Calls[0].Args, ShouldContain, "ios-12-4")
+			So(s.Calls[0].Args, ShouldContain, "ios-12-4_latest")
+
+		})
+
+		Convey("for local package creating", func() {
+			// Make sure `outputDir` actually exists in testdata; otherwise the test
+			// will needlessly create a directory and leave it behind.
+			err := packageRuntime(ctx, "", "testdata/runtimes", "iOS 12.4.simruntime", "test/prefix", "", "testdata/outdir")
+			So(err, ShouldBeNil)
+			So(s.Calls, ShouldHaveLength, 1)
+
+			So(s.Calls[0].Args, ShouldContain, filepath.Join("testdata/outdir", "ios_runtime.cipd"))
+
+			So(s.Calls[0].Executable, ShouldEqual, "cipd")
+			So(s.Calls[0].Args, ShouldContain, "pkg-build")
+
+			So(s.Calls[0].Args, ShouldNotContain, "-service-account-json")
+			So(s.Calls[0].Args, ShouldNotContain, "-verification-timeout")
+			So(s.Calls[0].Args, ShouldNotContain, "60m")
+			So(s.Calls[0].Args, ShouldNotContain, "-tag")
+			So(s.Calls[0].Args, ShouldNotContain, "-ref")
 		})
 	})
 }
