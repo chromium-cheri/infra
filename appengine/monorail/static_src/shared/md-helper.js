@@ -66,13 +66,44 @@ const escapeHtml = (text) => {
   });
 };
 
+/**
+ * Checks to see if input string is a valid HTTP link.
+ * @param {string} string
+ * @return {boolean} Whether input string is a valid HTTP(s) link.
+ */
+const isValidHttpUrl = (string) => {
+  let url;
+
+  try {
+    url = new URL(string);
+  } catch (_exception) {
+    return false;
+  }
+
+  return url.protocol === 'http:' || url.protocol === 'https:';
+};
+
 /** @type {Object} Renderer option for Marked */
 const renderer = {
   html(text) {
     // Do not render HTML, instead escape HTML and render as plaintext.
     return escapeHtml(text);
   },
-  // TODO(crbug.com/monorail/9316): Add link renderer,
+  link(href, title, text) {
+    // Overrides default link rendering by adding icon and destination on hover.
+    let linkIcon;
+    let tooltipText;
+    if (isValidHttpUrl(href)) {
+      linkIcon = `<span class="material-icons link">link</span>`;
+      tooltipText = `Link destination: ${href}`;
+    } else {
+      linkIcon = `<span class="material-icons link_off">link_off</span>`;
+      tooltipText = `Link may be malformed: ${href}`;
+    }
+    const tooltip = `<span class="tooltip">${tooltipText}</span>`;
+    return `<span class="annotated-link"><a href=${href} ` +
+        `title=${title ? title : ''}>${linkIcon}${text}</a>${tooltip}</span>`;
+  },
 };
 
 marked.use({renderer, headerIds: false});
