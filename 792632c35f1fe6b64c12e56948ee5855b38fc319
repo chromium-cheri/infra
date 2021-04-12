@@ -16,6 +16,75 @@
       "message": "+Haiyang to review the logic, and +Arthur for go language readability, thanks!",
       "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37590aad_69594b55",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-12T23:22:32Z",
+      "side": 1,
+      "message": "These include and exclude logic still confuses me, since variable names in the line 110 are all named \"exclude*\", but they are assigned to \"includePrefix\" and \"excludePrefix\" respectively. It is hard to tell what are finally included after reading the code.\nAlso it makes the tests really complex.\n\nIs it possible to simplify the logic?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 4
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837fb6b9_b0a20b97",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-12T23:22:32Z",
+      "side": 1,
+      "message": "There might be a potential bug here. According to https://golang.org/pkg/builtin/#append, the append will happen \"in-place\" if the slice you append to has sufficient capacity.\n\nBetter to dup the slice to ensure \"excludeAll\" is unchanged.",
+      "range": {
+        "startLine": 106,
+        "startChar": 80,
+        "endLine": 106,
+        "endChar": 86
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50388a5c_4af5886f",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-12T23:22:32Z",
+      "side": 1,
+      "message": "nit: Use \"strings.ToLower(ref)\" to ensure again the lower case.",
+      "range": {
+        "startLine": 174,
+        "startChar": 32,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
