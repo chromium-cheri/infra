@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce75d68_8ad3faed",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1375911
+      },
+      "writtenOn": "2021-04-12T22:18:38Z",
+      "side": 1,
+      "message": "This is how Marked does it: https://github.com/markedjs/marked/blob/e5796ecc435a30f96939e6a7b2229c14264b4bf8/src/helpers.js#L8-L13\nThis is how Markdown-it does it: https://github.com/markdown-it/markdown-it/blob/master/lib/common/utils.js#L125-L141\nThis is THE most popular HTML escaping library: https://github.com/component/escape-html/blob/master/index.js\n\nMarked doesn\u0027t expose this, that\u0027s primarily why I am hand-rolling this. Upon futhur inspection though perhaps \\, /, `, and \u003d don\u0027t need to be escaped.",
+      "parentUuid": "666673d8_48c2d9b4",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "5c13682897d9e7449823c96a83ef74d0326015d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c667d999_2e430080",
