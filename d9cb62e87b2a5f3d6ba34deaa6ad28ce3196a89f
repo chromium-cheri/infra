@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a12fe9_c42309f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-13T22:01:42Z",
+      "side": 1,
+      "message": "Note (to self?): we can\u0027t start using this to search by build until all crosfleet users update to the newest version. Since the current way to identify crosfleet builds (make sure the \u0027crosfleet-tool\u0027 tag exists) is reliable, if less canonical, there\u0027s no reason to force an update right now.\n\nI\u0027ll keep the ticket open until the next time we make breaking changes to crosfleet that require forcing an update.",
+      "revId": "d9cb62e87b2a5f3d6ba34deaa6ad28ce3196a89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
