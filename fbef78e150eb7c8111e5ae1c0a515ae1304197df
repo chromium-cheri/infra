@@ -16,6 +16,24 @@
       "message": "do not want to use \u0027.PHONY:\u0027?",
       "revId": "fbef78e150eb7c8111e5ae1c0a515ae1304197df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6ed04c_fa7aafc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-13T21:36:45Z",
+      "side": 1,
+      "message": "It\u0027s not necessary if we don\u0027t have files named check, test, or gen.",
+      "parentUuid": "f892f849_90c0dc00",
+      "revId": "fbef78e150eb7c8111e5ae1c0a515ae1304197df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
