@@ -16,6 +16,167 @@
       "message": "+Haiyang for logic \u0026 Arthur for readability thanks!",
       "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e78aa3_ab47b995",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "Is there any reason to keep this kind here, rather than the main.go in https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/cmd/mac_toolchain/main.go;drc\u003df6b9f30712df0bc19079be3b6522ba8a3df4db02;l\u003d36?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd3a5e6_4714433c",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "As commented in crrev.com/c/2803467, it is strange to see a mix of string and constant here. Can you update to keep consistent?",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84643d42_cc0e9612",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "IIUC, if the code hits this part, the line 81 won\u0027t be executed. Will it cause any problem?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266d54ee_2a2cf57a",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "It is better to move the comment here to the line 48.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedd99a2_f61a7215",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "Update this comment as the code installs more than just xcode now",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf43ec6_8a8f00ba",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "Can you add \"kind\" so that users can tell which kind goes wrong?",
+      "range": {
+        "startLine": 82,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6cc33b_81b4dd8c",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-13T18:50:24Z",
+      "side": 1,
+      "message": "It looks like this constant is not used by any code in this CL either. Did I miss something?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
