@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b10bb858_839aabf3",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-13T00:56:33Z",
+      "side": 1,
+      "message": "There have to be 3 inputs (root, file prefix to be included, file prefix to be excluded) for 3 types of packages (mac, ios, ios_runtime), if we wish to reuse the walk logic here to construct packageDef. This sounds like a common input combination when we want to split a package into smaller ones by specifying what to include \u0026 exclude.\n\nDo you think renaming |excludeMac| to something like |iosFolders| would make it better? I can also add more comments for this function to describe the priority of inputs better. Or we\u0027d have to duplicate most of the logic in this function into 2 function. WDYT?",
+      "parentUuid": "37590aad_69594b55",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 4
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "837fb6b9_b0a20b97",
         "filename": "go/src/infra/cmd/mac_toolchain/package.go",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-12T23:22:32Z",
       "side": 1,
       "message": "There might be a potential bug here. According to https://golang.org/pkg/builtin/#append, the append will happen \"in-place\" if the slice you append to has sufficient capacity.\n\nBetter to dup the slice to ensure \"excludeAll\" is unchanged.",
+      "range": {
+        "startLine": 106,
+        "startChar": 80,
+        "endLine": 106,
+        "endChar": 86
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26251988_cfa2c5b4",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-13T00:56:33Z",
+      "side": 1,
+      "message": "Thanks for catching! It seems should be safe since we\u0027re not further modifying any slices but I used copy to ensure it\u0027s safe in case it\u0027s modified in the future.",
+      "parentUuid": "837fb6b9_b0a20b97",
       "range": {
         "startLine": 106,
         "startChar": 80,
