@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16881d59_a14ecb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-13T18:09:05Z",
+      "side": 1,
+      "message": "LGTM, I\u0027m glad to see security UX features like this added to Markdown!",
+      "revId": "4b525fb51e220122d159e2e9f0f3bbde96ca1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20dfddc1_35b4c76d",
@@ -66,6 +83,29 @@
         "startChar": 56,
         "endLine": 54,
         "endChar": 29
+      },
+      "revId": "4b525fb51e220122d159e2e9f0f3bbde96ca1867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46d954a_4124441f",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-13T18:09:05Z",
+      "side": 1,
+      "message": "Nit: From this CL, it looks like these styles aren\u0027t being imported anywhere else in the codebase yet - just in case we don\u0027t get around to using these later, could we have a comment somewhere documenting where we plan to include these styles later?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 3
       },
       "revId": "4b525fb51e220122d159e2e9f0f3bbde96ca1867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
