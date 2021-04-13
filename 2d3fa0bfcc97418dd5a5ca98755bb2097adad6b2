@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b750a475_545c7744",
+        "filename": "go/src/infra/cros/cmd/test_plan/test_plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-13T16:37:30Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "2d3fa0bfcc97418dd5a5ca98755bb2097adad6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
