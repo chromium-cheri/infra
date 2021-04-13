@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"infra/cros/internal/cmd"
@@ -36,10 +37,55 @@ type RemoteRef struct {
 	Ref    string
 }
 
-// Opts contains commons git options.
-type Opts struct {
-	DryRun bool
-	Force  bool
+// Opt returns args for a git option.
+//
+// Functions allowing options accept a variadic parameter of Opt, and add the
+// args returned by each opt to the command passed to git.
+//
+// Note that an Opt may not be valid for all git commands, and thus will fail
+// at runtime when the invalid args are passed to git.
+type Opt func() []string
+
+// DryRun shows what a command would do without actually running it.
+func DryRun(enabled bool) Opt {
+	return func() []string {
+		if enabled {
+			return []string{"--dry-run"}
+		}
+
+		return []string{}
+	}
+}
+
+// Force overrides checks that a command might run before modifying state, see
+// individual command documentation for exact behavior.
+func Force(enabled bool) Opt {
+	return func() []string {
+		if enabled {
+			return []string{"--force"}
+		}
+
+		return []string{}
+	}
+}
+
+// Depth creates a shallow clone, and limits fetches in a repository created by
+// a shallow clone.
+func Depth(depth int) Opt {
+	return func() []string {
+		return []string{"--depth", strconv.Itoa(depth)}
+	}
+}
+
+// NoTags disables downloading tags during fetch or clone commands.
+func NoTags(enabled bool) Opt {
+	return func() []string {
+		if enabled {
+			return []string{"--no-tags"}
+		}
+
+		return []string{}
+	}
 }
 
 // RunGit the specified git command in the specified repo. It returns
@@ -236,15 +282,14 @@ func CommitEmpty(gitRepo, commitMsg string) (string, error) {
 }
 
 // PushRef pushes the specified local ref to the specified remote ref.
-func PushRef(gitRepo, localRef string, pushTo RemoteRef, opts Opts) error {
+func PushRef(gitRepo, localRef string, pushTo RemoteRef, opts ...Opt) error {
 	ref := fmt.Sprintf("%s:%s", localRef, pushTo.Ref)
 	cmd := []string{"push", pushTo.Remote, ref}
-	if opts.DryRun {
-		cmd = append(cmd, "--dry-run")
+
+	for _, opt := range opts {
+		cmd = append(cmd, opt()...)
 	}
-	if opts.Force {
-		cmd = append(cmd, "--force")
-	}
+
 	_, err := RunGit(gitRepo, cmd)
 	return err
 }
@@ -302,8 +347,13 @@ func DeleteBranch(gitRepo, branch string, force bool) error {
 }
 
 // Clone clones the remote into the specified dir.
-func Clone(remote, dir string) error {
-	output, err := RunGit(filepath.Dir(dir), []string{"clone", remote, filepath.Base(dir)})
+func Clone(remote, dir string, opts ...Opt) error {
+	cmd := []string{"clone", remote, filepath.Base(dir)}
+	for _, opt := range opts {
+		cmd = append(cmd, opt()...)
+	}
+
+	output, err := RunGit(filepath.Dir(dir), cmd)
 	if err != nil {
 		return fmt.Errorf(output.Stderr)
 	}
@@ -311,8 +361,13 @@ func Clone(remote, dir string) error {
 }
 
 // Fetch fetches refspec in gitRepo.
-func Fetch(gitRepo, remote, refspec string) error {
-	output, err := RunGit(gitRepo, []string{"fetch", remote, refspec})
+func Fetch(gitRepo, remote, refspec string, opts ...Opt) error {
+	cmd := []string{"fetch", remote, refspec}
+	for _, opt := range opts {
+		cmd = append(cmd, opt()...)
+	}
+
+	output, err := RunGit(gitRepo, cmd)
 	if err != nil {
 		return fmt.Errorf(output.Stderr)
 	}
