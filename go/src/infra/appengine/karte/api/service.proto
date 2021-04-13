@@ -1,0 +1,55 @@
+// Copyright 2021 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/api/annotations.proto";
+
+import "infra/appengine/karte/api/observation.proto";
+import "infra/appengine/karte/api/action.proto";
+
+package karte;
+
+option go_package = "infra/appengine/karte/api;kartepb";
+
+// The Karte service is responsible for storing events and observations
+// related to DUTs and querying them.
+service Karte {
+        // ListActions lists all the actions that Karte knows about.
+        // The order in which the actions are returned is undefined.
+        rpc ListActions(ListActionsRequest) returns (ListActionsResponse) {
+                option (google.api.http) = {
+                         get: "/v1/actions/*"
+                };
+        }
+
+        // ListObservations lists all the observations that Karte knows about.
+        // The order in which the observations are returned is undefined.
+        rpc ListObservations(ListObservationsRequest) returns (ListObservationsResponse) {
+                option (google.api.http) = {
+                        get: "/v1/options/*"
+                };
+        };
+};
+
+// ListObservations
+message ListActionsRequest {
+        int32 page_size = 1;
+        string page_token = 2;
+};
+
+message ListActionsResponse {
+        repeated Action actions = 1;
+        string next_page_token = 2;
+};
+
+message ListObservationsRequest {
+        int32 page_size = 1;
+        string page_token = 2;
+}
+
+message ListObservationsResponse {
+        repeated Observation observations = 1;
+        string next_page_token = 2;
+}
