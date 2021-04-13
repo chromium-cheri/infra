@@ -22,6 +22,30 @@
       },
       "revId": "2d3fa0bfcc97418dd5a5ca98755bb2097adad6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673e8672_5913d90d",
+        "filename": "go/src/infra/cros/cmd/test_plan/test_plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-13T17:01:19Z",
+      "side": 1,
+      "message": "This was an abbreviation for newline-delimited JSON, I think it\u0027s commonish (https://moma.corp.google.com/glossary/term/11fd75mqt_, Googling something like `\"jsonl\" google cloud` returns a decent number of results).\n\nExpanded to \"newline-delimited json\" for clarity.\n\nI also expect this to disappear somewhat soon, when it can just output a single proto.",
+      "parentUuid": "b750a475_545c7744",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "2d3fa0bfcc97418dd5a5ca98755bb2097adad6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
