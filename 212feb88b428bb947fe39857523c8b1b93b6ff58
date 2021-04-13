@@ -22,6 +22,30 @@
       },
       "revId": "212feb88b428bb947fe39857523c8b1b93b6ff58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc978ec7_e7e21e1c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/tasks/lease-dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-13T05:09:04Z",
+      "side": 1,
+      "message": "lease is replaced by https://g3doc.corp.google.com/company/teams/chrome/ops/chromeos/chromeos-infra/test_platform/internal/tools/crosfleet.md?cl\u003dhead, which is maintained by CTP team now.",
+      "parentUuid": "75b53851_0632098a",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 4
+      },
+      "revId": "212feb88b428bb947fe39857523c8b1b93b6ff58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
