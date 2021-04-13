@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bf2526_23e51cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-13T18:22:58Z",
+      "side": 1,
+      "message": "A few reasons I went with the LUCI logging packages:\n\n- Used by many non-cros packages we might call, e.g. http://cs/github/luci/luci-go/common/api/gerrit/rest.go?l\u003d534\u0026rcl\u003d3f7a344860384227c96b5e87f95b26920ed351fa. Set log levels should work for these packages as well.\n- Using LUCI common packges for other things, like CLI, auth, etc.\n- Decent default format, e.g. `[D2021-04-13T10:51:23.839082-06:00 2067407 0 generate.go:34]`.\n\nHappy to go with other logging packages if people have strong opinions.",
+      "revId": "4e6f9b6ef01b6b3d9e0d1db5929900efee1d20f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
