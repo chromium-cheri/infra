@@ -34,6 +34,24 @@
       "parentUuid": "2f04cb4e_4aa4b3ef",
       "revId": "076cb35f084478b6eeea3cf048e805a3c12c3e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b19c004_6a776411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-04-13T23:34:18Z",
+      "side": 1,
+      "message": "Yes, it is running in the lab, including in prod (via https://ci.chromium.org/p/chromeos/builders/infra/build-parallels-image). Though the prod version is triggered by uprev whereas in staging we trigger it daily (regardless of uprev) to ensure we test recipes/infra before they go to prod.",
+      "parentUuid": "627ae80a_73168467",
+      "revId": "076cb35f084478b6eeea3cf048e805a3c12c3e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
