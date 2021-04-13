@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14450ff8_b77fa6e6",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-04-13T18:28:01Z",
+      "side": 1,
+      "message": "This doesn\u0027t really explain why we don\u0027t store -luci.non_production though. Something like \"because it would be set on virtually every build\" might. Though I don\u0027t care about updating this comment in Python.",
+      "revId": "e6d97dc362dd4a412fc7b07da0c4df53f2940a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
