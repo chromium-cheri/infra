@@ -8,6 +8,7 @@ import (
 	"context"
 	"flag"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -27,6 +28,15 @@ const AcceptedLicensesFile = "/Library/Preferences/com.apple.dt.Xcode.plist"
 // PackageInstallerOnBots is a special script for securely installing packages
 // on bots.
 const PackageInstallerOnBots = "/usr/local/bin/xcode_install_wrapper.py"
+
+// Relative path from Xcode.app where simulator runtimes are stored.
+const XcodeIOSSimulatorRuntimeRelPath = "Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes"
+
+// Filename of default simulator runtime in Xcode package.
+const XcodeIOSSimulatorRuntimeFilename = "iOS.simruntime"
+
+// Package name of iOS runtime in CIPD.
+const RuntimePackageName = "ios_runtime"
 
 // KindType is the type for enum values for the -kind argument.
 type KindType string
@@ -82,7 +92,19 @@ type packageRun struct {
 	outputDir string
 }
 
-func normalizeCipdPrefix(prefix string) string {
+type uploadRuntimeRun struct {
+	commonFlags
+	runtimePath        string
+	serviceAccountJSON string
+}
+
+type packageRuntimeRun struct {
+	commonFlags
+	runtimePath string
+	outputDir   string
+}
+
+func stripLastTrailingSlash(prefix string) string {
 	// Strip the trailing /.
 	for strings.HasSuffix(prefix, "/") {
 		prefix = prefix[:len(prefix)-1]
@@ -109,7 +131,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 	}
 	logging.Infof(ctx, "About to install Xcode %s in %s for %s", c.xcodeVersion, c.outputDir, c.kind.String())
 
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	installArgs := InstallArgs{
 		xcodeVersion:           c.xcodeVersion,
 		xcodeAppPath:           c.outputDir,
@@ -132,7 +154,7 @@ func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommand
 		errors.Log(ctx, errors.Reason("path to Xcode.app is not specified (-xcode-path)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
 		errors.Log(ctx, err)
 		return 1
@@ -150,8 +172,52 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, "", c.outputDir); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
+	return 0
+}
+
+func (c *uploadRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	ctx := cli.GetContext(a, c, env)
+	if c.runtimePath == "" {
+		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		return 1
+	}
+
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
+	c.runtimePath = stripLastTrailingSlash(c.runtimePath)
+
+	runtimeDir := filepath.Dir(c.runtimePath)
+	runtimeFileName := c.runtimePath[strings.LastIndex(c.runtimePath, "/")+1:]
+
+	if err := packageRuntime(ctx, "", runtimeDir, runtimeFileName, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
+		errors.Log(ctx, err)
+		return 1
+	}
+	return 0
+}
+
+func (c *packageRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	ctx := cli.GetContext(a, c, env)
+	if c.runtimePath == "" {
+		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		return 1
+	}
+	if c.outputDir == "" {
+		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
+		return 1
+	}
+
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
+	c.runtimePath = stripLastTrailingSlash(c.runtimePath)
+
+	runtimeDir := filepath.Dir(c.runtimePath)
+	runtimeFileName := c.runtimePath[strings.LastIndex(c.runtimePath, "/")+1:]
+
+	if err := packageRuntime(ctx, "", runtimeDir, runtimeFileName, c.cipdPackagePrefix, "", c.outputDir); err != nil {
 		errors.Log(ctx, err)
 		return 1
 	}
@@ -181,6 +247,18 @@ func uploadFlagVars(c *uploadRun) {
 func packageFlagVars(c *packageRun) {
 	commonFlagVars(&c.commonFlags)
 	c.Flags.StringVar(&c.xcodePath, "xcode-path", "", "Path to Xcode.app to be uploaded. (required)")
+	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path to drop created CIPD packages. (required)")
+}
+
+func uploadRuntimeFlagVars(c *uploadRuntimeRun) {
+	commonFlagVars(&c.commonFlags)
+	c.Flags.StringVar(&c.serviceAccountJSON, "service-account-json", "", "Service account to use for authentication.")
+	c.Flags.StringVar(&c.runtimePath, "runtime-path", "", "Path to iOS.simruntime to be uploaded. (required)")
+}
+
+func packageRuntimeFlagVars(c *packageRuntimeRun) {
+	commonFlagVars(&c.commonFlags)
+	c.Flags.StringVar(&c.runtimePath, "runtime-path", "", "Path to iOS.simruntime to be uploaded. (required)")
 	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path to drop created CIPD packages. (required)")
 }
 
@@ -222,6 +300,28 @@ by the -output-dir. If you want an actual app that Finder can launch, specify
 			return c
 		},
 	}
+
+	cmdUploadRuntime = &subcommands.Command{
+		UsageLine: "upload-runtime <options>",
+		ShortDesc: "Uploads iOS runtime package.",
+		LongDesc:  "Creates and uploads iOS runtime CIPD package.",
+		CommandRun: func() subcommands.CommandRun {
+			c := &uploadRuntimeRun{}
+			uploadRuntimeFlagVars(c)
+			return c
+		},
+	}
+
+	cmdPackageRuntime = &subcommands.Command{
+		UsageLine: "package-runtime <options>",
+		ShortDesc: "Creates iOS runtime CIPD package locally.",
+		LongDesc:  "Packages iOS runtime CIPD package locally (won't upload).",
+		CommandRun: func() subcommands.CommandRun {
+			c := &packageRuntimeRun{}
+			packageRuntimeFlagVars(c)
+			return c
+		},
+	}
 )
 
 func main() {
@@ -242,6 +342,8 @@ func main() {
 			cmdInstall,
 			cmdUpload,
 			cmdPackage,
+			cmdUploadRuntime,
+			cmdPackageRuntime,
 		},
 	}
 	os.Exit(subcommands.Run(application, nil))
