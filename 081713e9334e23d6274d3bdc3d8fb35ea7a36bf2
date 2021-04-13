@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0ead87_3ae37a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-13T20:15:49Z",
+      "side": 1,
+      "message": "I missed something important on this CL.  We should have kept handling the Image in request to preserve backward compatibility.  Issues like https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1198429 should not happen.",
+      "revId": "081713e9334e23d6274d3bdc3d8fb35ea7a36bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
