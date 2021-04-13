@@ -16,6 +16,24 @@
       "message": "can we remove this line?",
       "revId": "26ad9d3ce5bf711092931f7bda56f10b506ec6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388a6510_254b6740",
+        "filename": "infra/config/subprojects/python-adb.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-13T07:09:02Z",
+      "side": 1,
+      "message": "I made it an optional argument.",
+      "parentUuid": "c1b17f2c_ed9996cb",
+      "revId": "26ad9d3ce5bf711092931f7bda56f10b506ec6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
