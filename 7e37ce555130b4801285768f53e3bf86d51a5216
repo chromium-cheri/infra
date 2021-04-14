@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3ca8ad_74512624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-14T19:46:58Z",
+      "side": 1,
+      "message": "Background: the tricium codebase is now in maintenance mode, but there is still some value in simplifying and clarifying the proto files; there are some things that were there that are now unused after migrating to recipe-based-analyzer-only.\n\nThis CL is mostly deletion of dead code but also includes updating comments.",
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

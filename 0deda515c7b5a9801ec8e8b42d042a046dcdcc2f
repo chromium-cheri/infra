@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43b437e_5b90a661",
+        "filename": "go/src/infra/tricium/api/admin/v1/config.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-14T19:46:58Z",
+      "side": 0,
+      "message": "This file must have been leftover; there\u0027s no config.proto in this directory, although at one point we had (unused) config-related internal rpcs.",
+      "revId": "0deda515c7b5a9801ec8e8b42d042a046dcdcc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
