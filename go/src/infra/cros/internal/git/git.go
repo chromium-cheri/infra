@@ -302,8 +302,14 @@ func DeleteBranch(gitRepo, branch string, force bool) error {
 }
 
 // Clone clones the remote into the specified dir.
-func Clone(remote, dir string) error {
-	output, err := RunGit(filepath.Dir(dir), []string{"clone", remote, filepath.Base(dir)})
+func Clone(remote, dir string, opts ...cloneOpt) error {
+	cmd := []string{"clone", remote, filepath.Base(dir)}
+
+	for _, opt := range opts {
+		cmd = append(cmd, opt.cloneOptArgs()...)
+	}
+
+	output, err := RunGit(filepath.Dir(dir), cmd)
 	if err != nil {
 		return fmt.Errorf(output.Stderr)
 	}
@@ -311,8 +317,14 @@ func Clone(remote, dir string) error {
 }
 
 // Fetch fetches refspec in gitRepo.
-func Fetch(gitRepo, remote, refspec string) error {
-	output, err := RunGit(gitRepo, []string{"fetch", remote, refspec})
+func Fetch(gitRepo, remote, refspec string, opts ...fetchOpt) error {
+	cmd := []string{"fetch", remote, refspec}
+
+	for _, opt := range opts {
+		cmd = append(cmd, opt.fetchOptArgs()...)
+	}
+
+	output, err := RunGit(gitRepo, cmd)
 	if err != nil {
 		return fmt.Errorf(output.Stderr)
 	}
