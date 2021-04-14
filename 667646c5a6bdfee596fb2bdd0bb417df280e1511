@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0249c18b_9bc9d144",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-14T22:37:18Z",
+      "side": 1,
+      "message": "You can see how I played around with \u0027go generate\u0027 here:\n\nhttps://user.git.corp.google.com/smcallis/protodoc/+/refs/heads/svgdoc/internal/cmd/nodegen.go\nhttps://user.git.corp.google.com/smcallis/protodoc/+/refs/heads/svgdoc/internal/pkg/svgdoc/svgdoc.go#5\n\nNice to be able to write the code to write the code...",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "667646c5a6bdfee596fb2bdd0bb417df280e1511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
