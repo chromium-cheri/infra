@@ -39,6 +39,30 @@
       },
       "revId": "2a23f218cad58201efbc19d9952b929881147562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f0a86f_5ded2510",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-14T16:57:21Z",
+      "side": 1,
+      "message": "Only sort of objection is that this isn\u0027t \"really\" type safe because you can pass eg: Depth to \"git status\" doesn\u0027t mean much, so we\u0027re just really wrapping up the strings.  I wonder if something like:\n\ntype GitOpt struct {\n   Opt string\n   Val string\n}\n\nfunc Option(opt string, val ...fmt.Stringer) GitOpt {\n    if len(val) \u003d\u003d 0 {\n       return GitOpt{opt, \"\"} \n    }\n    return GitOpt{opt, val[0].String()}\n}\n\nthen you could concatenate:\n\nfunc addOpts(cmd []string, opts []GitOpt) []string {\n     for _, opt :\u003d range opts {\n         cmd \u003d append(cmd, opt.Opt + \" \" opt.Val)\n     }\n     return cmd\n}\n\nThen Fetch is a little simpler:\n\nfunc Fetch(gitRepo, remote, refspec string, opts ...Opt) error {\n\tcmd :\u003d addOpts([]string{\"fetch\", remote, refspec}, opts)\n\n\toutput, err :\u003d RunGit(gitRepo, cmd)\n\tif err !\u003d nil {\n\t\treturn fmt.Errorf(output.Stderr)\n\t}\n\treturn nil\n}\n\nCalled like: \n\ngit.Fetch(\"repo\", \"remote\", \"HEAD\", git.Option(\"--depth\", 1))\n\nMaybe makes it a little less magical and clear we\u0027re not doing any safety checks on the args you\u0027re passing...",
+      "parentUuid": "46b16a8b_b930ada6",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
