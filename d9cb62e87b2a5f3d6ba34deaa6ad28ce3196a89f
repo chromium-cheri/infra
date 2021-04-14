@@ -16,6 +16,29 @@
       "message": "Note (to self?): we can\u0027t start using this to search by build until all crosfleet users update to the newest version. Since the current way to identify crosfleet builds (make sure the \u0027crosfleet-tool\u0027 tag exists) is reliable, if less canonical, there\u0027s no reason to force an update right now.\n\nI\u0027ll keep the ticket open until the next time we make breaking changes to crosfleet that require forcing an update.",
       "revId": "d9cb62e87b2a5f3d6ba34deaa6ad28ce3196a89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b7c703_79a4fda6",
+        "filename": "go/src/infra/cmd/crosfleet/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-14T14:22:21Z",
+      "side": 1,
+      "message": "style nit: use const block\n\n  const (\n      userAgentTagKey \u003d \"user_agent\"\n      crosfleetUserAgent \u003d \"crosfleet\"\n  )",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "d9cb62e87b2a5f3d6ba34deaa6ad28ce3196a89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
