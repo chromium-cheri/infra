@@ -63,6 +63,30 @@
       },
       "revId": "2a23f218cad58201efbc19d9952b929881147562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f7c3e4_326108b3",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-14T22:29:49Z",
+      "side": 1,
+      "message": "Yeah, I had made a single Opt type because it seemed like making it type safe would be more trouble than it was worth. Experimented with making it type safe:\n\n- For each command that takes options (e.g. \"Clone\"), define an interface that has a single fn. (e.g. \"cloneArgs()\" that returns strings.\n- Each command only takes options for that interface.\n- Each option (\"Depth\") is a struct that implements the interfaces it is a valid option for. Actual work to form the strings is done by a single function on the struct, and then the implementation of each interface is just one line to call this function.\n\nExample for \"--depth\" and \"--no-tags\" on \"Fetch\" and \"Clone\" in https://chromium-review.googlesource.com/c/infra/infra/+/2827073. Adds a bit more boilerplate on the implementation of each option, but gives callers type safety and avoids typos from callers directly passing strings.",
+      "parentUuid": "b0f0a86f_5ded2510",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
