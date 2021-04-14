@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc84648_df92657d",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-14T02:17:27Z",
+      "side": 1,
+      "message": "I checked the definition of `errors.MultiError`\n\n```\ntype MultiError []error\n```\n\nSo do you mean `errs \u003d append(errs, newErrs...)` here? Or did I miss any thing?\nAlso we don\u0027t need checking `len(newErrs) \u003e 0` here. Both nil and empty are valid for append. You can test the code:\n\n```\nfunc main() {\n        var xs []int\n        xs \u003d append(xs, nil...)\n        xs \u003d append(xs, []int{}...)\n\tfmt.Println(xs)\n}\n```",
+      "revId": "dc4fd3f6d71eb26e35829309ad7274cff9f63126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
