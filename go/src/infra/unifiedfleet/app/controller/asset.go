@@ -81,7 +81,12 @@ func UpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.Field
 			asset.Info = &ufspb.AssetInfo{}
 		}
 		asset.GetInfo().SerialNumber = oldAsset.GetInfo().GetSerialNumber()
-		asset.GetInfo().Hwid = oldAsset.GetInfo().GetHwid()
+
+		// Allow users to modify hwid before we can get authoritative source from HaRT
+		// Don't allow users to modify it to empty
+		if asset.GetInfo().GetHwid() == "" {
+			asset.GetInfo().Hwid = oldAsset.GetInfo().GetHwid()
+		}
 		asset.GetInfo().Sku = oldAsset.GetInfo().GetSku()
 
 		// updatableAsset will be used to update the asset
