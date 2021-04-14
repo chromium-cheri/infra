@@ -87,6 +87,30 @@
       },
       "revId": "2a23f218cad58201efbc19d9952b929881147562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6061533a_acbb6981",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-14T22:34:20Z",
+      "side": 1,
+      "message": "Yeah not bad, \u0027go generate\u0027 could be used to crank these out automatically too from a \"command spec\" of some sort.  If you make the options implement Stringer then you can still do the general-purpose function to concatenate them all together so you don\u0027t have to rewrite that for loop everytime...",
+      "parentUuid": "98f7c3e4_326108b3",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
