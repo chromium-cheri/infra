@@ -34,6 +34,24 @@
       "parentUuid": "bc297ad9_ed1ba589",
       "revId": "8e147c15af522683a4756412abb02abad041f60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3154512b_cb96acfc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-14T20:02:20Z",
+      "side": 1,
+      "message": "We are not exposing \"machine\" entity to OS lab as this will lead to confusion.\nAsking them to run machine command as well as asset command will confuse them.\n\nWhy do we need to keep this?",
+      "parentUuid": "5920c087_6cccfc4a",
+      "revId": "8e147c15af522683a4756412abb02abad041f60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
