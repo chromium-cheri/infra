@@ -52,6 +52,24 @@
       "parentUuid": "5920c087_6cccfc4a",
       "revId": "8e147c15af522683a4756412abb02abad041f60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069854f5_8d8c56ac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-14T23:02:37Z",
+      "side": 1,
+      "message": "See b/185404595 for one of the reasons. Generally I don\u0027t think OS lab should be encouraged to update this, our team could update it in some cases. Asset table\u0027s HWID is not trustable until we further verify.",
+      "parentUuid": "3154512b_cb96acfc",
+      "revId": "8e147c15af522683a4756412abb02abad041f60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
