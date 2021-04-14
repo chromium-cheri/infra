@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b16a8b_b930ada6",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-14T16:33:27Z",
+      "side": 1,
+      "message": "I thought this pattern could be a good fit for the git options, since there are many options available for each command, but most callers of the command won\u0027t need to set any options (e.g. there are existing calls to `git.Clone` I would\u0027ve needed to modify to allow options).\n\nHappy to just go with the existing options struct if people are against this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
