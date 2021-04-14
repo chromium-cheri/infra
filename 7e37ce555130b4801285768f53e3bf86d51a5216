@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e57958e_12e718f3",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-14T22:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9127a83c_f4347bcb",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0acc0c7_ebc415c3",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-04-14T19:55:06Z",
       "side": 1,
       "message": "dumb question: why document if it doesn\u0027t matter? Or are you keeping them to avoid fixing currently working configs (which is fine)?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 37
+      },
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02a889d_35eb9f62",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-14T22:37:24Z",
+      "side": 1,
+      "message": "The latter. At this point it would be possible to remove all platform specification, but that would be a hassle.\n\nCurrently all analyzer definitions and selections in all project configs have to list platform in tricium-prod; the tricium service currently checks and validates the platforms, i.e. it makes sure that they\u0027re specified, and registered in the service config as \"supported platforms\".",
+      "parentUuid": "f0acc0c7_ebc415c3",
       "range": {
         "startLine": 85,
         "startChar": 0,
