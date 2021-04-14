@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df26e187_b3f67da0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-14T19:55:06Z",
+      "side": 1,
+      "message": "yeah, that\u0027s because someone regenerated Tricium protos, which now trigger govet when protos are used as values (instead of pointers)",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ac3ca8ad_74512624",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -14,6 +37,52 @@
       "writtenOn": "2021-04-14T19:46:58Z",
       "side": 1,
       "message": "Background: the tricium codebase is now in maintenance mode, but there is still some value in simplifying and clarifying the proto files; there are some things that were there that are now unused after migrating to recipe-based-analyzer-only.\n\nThis CL is mostly deletion of dead code but also includes updating comments.",
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9127a83c_f4347bcb",
+        "filename": "go/src/infra/tricium/api/v1/data_helpers.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-14T19:55:06Z",
+      "side": 1,
+      "message": "nit: move above.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0acc0c7_ebc415c3",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-14T19:55:06Z",
+      "side": 1,
+      "message": "dumb question: why document if it doesn\u0027t matter? Or are you keeping them to avoid fixing currently working configs (which is fine)?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 37
+      },
       "revId": "7e37ce555130b4801285768f53e3bf86d51a5216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
