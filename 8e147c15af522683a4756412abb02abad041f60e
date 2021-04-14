@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc297ad9_ed1ba589",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-14T17:47:21Z",
+      "side": 1,
+      "message": "Change required here as well. When an asset is updated we update the machine as well. Here we skip copying the hwid value from asset to machine.",
+      "revId": "8e147c15af522683a4756412abb02abad041f60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
