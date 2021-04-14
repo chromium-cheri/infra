@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import collections
+import platform
 import sys
 
 
@@ -240,6 +241,25 @@ ALL = {
             },
         ),
         Platform(
+            # TODO: Remove once we have bootstrapped native builders.
+            name='mac-arm64-cp38-cross',
+            manylinux_name=None,
+            cross_triple='',
+            wheel_abi='cp38',
+            wheel_plat=('macosx_11_0_arm64',),
+            dockcross_base=None,
+            openssl_target='darwin64-arm64-cc',
+            packaged=True,
+            cipd_platform='mac-arm64',
+            # Necessary for some wheels to build. See for instance:
+            # https://github.com/giampaolo/psutil/issues/1832
+            env={
+                'ARCHFLAGS': '-arch arm64',
+                'CCC_OVERRIDE_OPTIONS': '+--target=arm64-apple-macos',
+                'MACOSX_DEPLOYMENT_TARGET': '11.0'
+            },
+        ),
+        Platform(
             name='windows-x86',
             manylinux_name=None,
             cross_triple='',
@@ -297,7 +317,9 @@ ALL_LINUX = [p.name for p in ALL.itervalues() if 'linux' in p.name]
 def NativePlatforms():
   # Identify our native platforms.
   if sys.platform == 'darwin':
-    return [ALL['mac-x64'], ALL['mac-x64-cp38']]
+    if platform.machine() == 'x86_64':
+      return [ALL['mac-x64'], ALL['mac-x64-cp38'], ALL['mac-arm64-cp38-cross']]
+    # TODO: Native ARM64 platform.
   elif sys.platform == 'win32':
     return [
         ALL['windows-x86'], ALL['windows-x86-py3'], ALL['windows-x64'],
@@ -307,8 +329,8 @@ def NativePlatforms():
     # Linux platforms are built with docker, so Linux doesn't support any
     # platforms natively.
     return []
-  else:
-    raise ValueError('Cannot identify native image for %r.' % (sys.platform,))
+  raise ValueError('Cannot identify native image for %r-%r.' %
+                   (sys.platform, platform.machine()))
 
 
 # Represents the "universal package" platform.
