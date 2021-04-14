@@ -22,6 +22,30 @@
       },
       "revId": "7675ad8e8d440dd49f3881cdaf5945fc8d0194e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26057b32_c53b9781",
+        "filename": "appengine/findit/infra_api_clients/codereview/gerrit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-04-14T19:56:31Z",
+      "side": 1,
+      "message": "Very likely, because changes are on main and not master",
+      "parentUuid": "0a568b82_cd8aa9f6",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 49
+      },
+      "revId": "7675ad8e8d440dd49f3881cdaf5945fc8d0194e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
