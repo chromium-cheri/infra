@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26dcc90b_b9e5f114",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-04-15T15:46:22Z",
+      "side": 1,
+      "message": "Ah, I only glanced through these two files and they seemed python3-compatible-enough, but trying to run `run.py` does indeed immediately keel over in //bootstrap/run_helper.py.",
+      "parentUuid": "161c831d_85c5523a",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
