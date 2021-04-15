@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c480be_a9541e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-04-15T18:37:27Z",
+      "side": 1,
+      "message": "i have no idea, and no way of testing.  i know that it\u0027s def broken on gLinux now and installing python-is-python2 isn\u0027t really feasible.\n\nso let me what you want the shebangs changed to and i can do that.",
+      "parentUuid": "cfc563aa_3af71117",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
