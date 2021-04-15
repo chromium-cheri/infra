@@ -16,6 +16,24 @@
       "message": "Some config still declares deadline[1]. I\u0027m not sure if config import will fail because of unknown field.\n\n\n[1]: https://chromium.googlesource.com/chromiumos/manifest/+/01b8a2f028496aaf8d6a79dfedaf81a94c05483e/tricium-prod.cfg#24",
       "revId": "21bf78c3cd7800e121a1abf13e2c117a67e55ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3569184d_08cd44a1",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-15T16:28:43Z",
+      "side": 0,
+      "message": "Great point; the expected behavior is that new config imports would fail if they don\u0027t remove the now-invalid fields. Existing working projects should continue to work, but also configs should be updated to remove such fields. We also want to remove swarming_service_account from such configs too.",
+      "parentUuid": "4b7f4391_b7325a84",
+      "revId": "21bf78c3cd7800e121a1abf13e2c117a67e55ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
