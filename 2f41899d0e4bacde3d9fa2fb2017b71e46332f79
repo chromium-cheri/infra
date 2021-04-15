@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "248693de_b85581ab",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-15T20:53:33Z",
+      "side": 1,
+      "message": "Okay. I was thinking, an API method for listing every single action with no filters at all seems bad in the long run. Will the filters be provided as parameters?",
+      "parentUuid": "a1424931_1c98098d",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc37755_0e5423e7",
@@ -107,6 +131,24 @@
       "writtenOn": "2021-04-15T20:29:57Z",
       "side": 1,
       "message": "Include the standard docstrings https://google.aip.dev/132",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11e1aed_26f9c853",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-15T20:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc37755_0e5423e7",
       "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
