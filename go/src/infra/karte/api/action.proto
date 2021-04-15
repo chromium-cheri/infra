@@ -6,7 +6,7 @@ syntax = "proto3";
 
 package karte;
 
-option go_package = "infra/appengine/karte/api;kartepb";
+option go_package = "infra/karte/api;kartepb";
 
 import "google/api/resource.proto";
 
