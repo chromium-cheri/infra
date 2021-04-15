@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b145509acf3044dfb0c8475cb72f07bebce01bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8134dc66_f8fb3f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-04-15T19:52:27Z",
+      "side": 1,
+      "message": "Sample task using isolate:https://chromium-swarm.appspot.com/task?id\u003d52efe51e729c0210\n\nSample task using cas: https://chromium-swarm.appspot.com/task?id\u003d52efc46397a53410",
+      "revId": "b145509acf3044dfb0c8475cb72f07bebce01bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
