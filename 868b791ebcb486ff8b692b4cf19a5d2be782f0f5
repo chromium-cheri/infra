@@ -143,6 +143,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c1ca55_f81d565a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-15T20:32:19Z",
+      "side": 1,
+      "message": "If it works, I have no objection, I\u0027m just doubtful that it actually will do the right thing in all the cases where run/test.py are used. I\u0027m pretty far away from python in this repo these days though... I don\u0027t think this really \u0027fixes\u0027 the repo, but may let it continue to drag itself across the pavement a bit further.",
+      "parentUuid": "ce2f1116_c01edf0f",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7ff9c0_47729e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-15T20:32:19Z",
+      "side": 1,
+      "message": "lgtm (we can revert if it breaks stuff)",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
