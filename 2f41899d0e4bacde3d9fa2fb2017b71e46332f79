@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bef9cf_187f1912",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-15T20:29:57Z",
+      "side": 1,
+      "message": "May as well sort these",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2e1fde_803a6c79",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-15T20:29:57Z",
+      "side": 1,
+      "message": "Move package decl before imports for consistency/convention",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1424931_1c98098d",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-15T20:29:57Z",
+      "side": 1,
+      "message": "should be /v1/actions I think.  This pattern would be for GetActions",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 43
+      },
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc37755_0e5423e7",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-15T20:29:57Z",
+      "side": 1,
+      "message": "Include the standard docstrings https://google.aip.dev/132",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
