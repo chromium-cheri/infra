@@ -54,6 +54,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc563aa_3af71117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-15T17:26:44Z",
+      "side": 1,
+      "message": "Note that these scripts do virtualenv things (and predate vpython); If `/usr/bin/env python2` works then that might be a better way (though I suspect this will break on mac, maybe?)",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
