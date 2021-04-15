@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc0feaf_e80fdbc8",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-15T04:55:55Z",
+      "side": 1,
+      "message": "You can just remove this \"packaged\" parameter. All the platforms there are py2-only, so they won\u0027t build this at all since it has pyversions\u003d[\u0027py3\u0027].",
+      "revId": "462088fd693eef6ce5757e1e292bc0c4864c1fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
