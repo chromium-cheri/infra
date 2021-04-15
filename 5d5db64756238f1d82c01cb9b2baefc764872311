@@ -16,6 +16,24 @@
       "message": "should be under go/src/infra/cros",
       "revId": "5d5db64756238f1d82c01cb9b2baefc764872311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9cdf60a_b8fbd619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-15T20:53:08Z",
+      "side": 1,
+      "message": "Done. But why `cros` and not, say, `fleet`?",
+      "parentUuid": "f89d98ba_80e027ab",
+      "revId": "5d5db64756238f1d82c01cb9b2baefc764872311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
