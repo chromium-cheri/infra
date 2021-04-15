@@ -16,6 +16,24 @@
       "message": "fwiw, I think you could also change the shebang to \u0027python2\u0027; it may be more efficient if you aren\u0027t relying on any vpython wheels.",
       "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb4ee76_6b398c78",
+        "filename": "run.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-04-15T04:59:59Z",
+      "side": 1,
+      "message": "i don\u0027t know what Dirk\u0027s plans are there.  `python2` would be from $PATH which has an unknown version.  `vpython` is guaranteed to be a specific one.",
+      "parentUuid": "53e035db_5c0dca57",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
