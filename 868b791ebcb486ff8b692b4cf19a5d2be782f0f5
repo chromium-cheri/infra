@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28df18c7_6fdfce75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-04-15T15:38:44Z",
+      "side": 1,
+      "message": "I\u0027m not an OWNER in infra/infra (nor do I work in it much), and I\u0027m not actually sure how \nwidespread using vpython is in this repo. So, given that it\u0027s not really needed for this \nscript, I\u0027m not sure if I\u0027d use it. I\u0027d be inclined to switch to `python3` instead.\n\nBut, I\u0027ll leave this to bryner@ and iannucci@ to decide what they want to do.",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
