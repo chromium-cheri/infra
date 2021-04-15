@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e035db_5c0dca57",
+        "filename": "run.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-15T04:57:27Z",
+      "side": 1,
+      "message": "fwiw, I think you could also change the shebang to \u0027python2\u0027; it may be more efficient if you aren\u0027t relying on any vpython wheels.",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
