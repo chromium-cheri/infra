@@ -36,8 +36,8 @@ const (
 	// Servo port ranges from 9980 to 9999
 	// https://chromium.googlesource.com/chromiumos/third_party/hdctools/+/refs/heads/master/servo/servod.py#50
 	// However, as there are devices with servo ports < 9980. Limit the validation to 9900.
-	servoPortMax = 9999
-	servoPortMin = 9000
+	ServoPortMax = 9999
+	ServoPortMin = 9000
 )
 
 var defaultPools = []string{"DUT_POOL_QUOTA"}
@@ -314,15 +314,15 @@ func assignServoPortIfMissing(labstation *ufspb.MachineLSE, newServo *chromeosLa
 	// If servo port is assigned, nothing is modified.
 	if newServo.GetServoPort() != 0 {
 		// If the servo is assigned in an invalid range return error
-		if port := newServo.GetServoPort(); int(port) > servoPortMax || int(port) < servoPortMin {
-			return errors.Reason("Servo port %v is invalid. Valid servo port range [%v, %v]", port, servoPortMax, servoPortMin).Err()
+		if port := newServo.GetServoPort(); int(port) > ServoPortMax || int(port) < ServoPortMin {
+			return errors.Reason("Servo port %v is invalid. Valid servo port range [%v, %v]", port, ServoPortMax, ServoPortMin).Err()
 		}
 		return nil
 	}
 	// If servo is  a servo v3 host then assign port 9999
 	// TODO(anushruth): Avoid hostname regex by querying machine.
 	if util.ServoV3HostnameRegex.MatchString(newServo.GetServoHostname()) {
-		newServo.ServoPort = int32(servoPortMax)
+		newServo.ServoPort = int32(ServoPortMax)
 		return nil
 	}
 	ports := make(map[int32]struct{}) // set of ports
@@ -330,7 +330,7 @@ func assignServoPortIfMissing(labstation *ufspb.MachineLSE, newServo *chromeosLa
 	for _, servo := range servos {
 		ports[servo.GetServoPort()] = struct{}{} // Assign an empty struct. Note: Empty structs don't take memory
 	}
-	for idx := int32(servoPortMax); idx >= int32(servoPortMin); idx-- {
+	for idx := int32(ServoPortMax); idx >= int32(ServoPortMin); idx-- {
 		// Assign the highest port available to the servo
 		if _, ok := ports[idx]; !ok {
 			newServo.ServoPort = int32(idx)
@@ -909,4 +909,56 @@ func getRPMNamePortForOSMachineLSE(lse *ufspb.MachineLSE) (string, string) {
 		}
 	}
 	return "", ""
+}
+
+// renameDUT deletes the dut with oldName and creates one with newName. Use inside a transaction.
+func renameDUT(ctx context.Context, newName, oldName string, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
+	// Check if we can rename the host
+	if err := validateRenameDUT(ctx, oldName, newName, lse); err != nil {
+		return err
+	}
+	hc := getHostHistoryClient(lse)
+	// Delete the old host record
+	if err := inventory.DeleteMachineLSE(ctx, oldName); err != nil {
+		return errors.Annotate(err, "Failed to remove machineLSE").Err()
+	}
+	hc.LogMachineLSEChanges(lse, nil)
+	// Delete old state record for host. Avoid deleting machine state.
+	if err := hc.stUdt.deleteLseStateHelper(ctx, lse, nil); err != nil {
+		return errors.Annotate(err, "Fail to delete lse-related states").Err()
+	}
+	if err := hc.SaveChangeEvents(ctx); err != nil {
+		errors.Annotate(err, "Failed to log changes").Err()
+	}
+	// Update the host name
+	lse.Name = newName
+	lse.Hostname = newName
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hostname = newName
+	newHc := getHostHistoryClient(lse)
+
+	if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
+		return errors.Annotate(err, "Failed to add MachineLSE").Err()
+	}
+	// Update states
+	if err := newHc.stUdt.addLseStateHelper(ctx, lse, machine); err != nil {
+		return err
+	}
+
+	newHc.LogMachineLSEChanges(nil, lse)
+	if err := newHc.SaveChangeEvents(ctx); err != nil {
+		return errors.Annotate(err, "Failed to save history").Err()
+	}
+	return nil
+}
+
+func validateRenameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineLSE) error {
+	// Check if it's part of scheduling unit. It might be possible to rename these in future.
+	schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": oldName}, true)
+	if err != nil {
+		return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", oldName).Err()
+	}
+	if len(schedulingUnits) > 0 {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is associated with SchedulingUnit %s. It's not possible to rename this at the moment", oldName, schedulingUnits[0].GetName()))
+	}
+	return nil
 }

@@ -911,7 +911,7 @@ func appendServoEntryToLabstation(ctx context.Context, servo *chromeosLab.Servo,
 		return status.Errorf(codes.FailedPrecondition, "Missing servo serial. Cannot assign servo")
 	}
 	// Not a servo v3 device. Validate port in range.
-	if port := servo.GetServoPort(); port > servoPortMax || port < servoPortMin {
+	if port := servo.GetServoPort(); port > ServoPortMax || port < ServoPortMin {
 		return status.Errorf(codes.FailedPrecondition, "Port %v, out of range for servo", port)
 	}
 	// Ensure we can add the servo to the labstation.
@@ -1633,6 +1633,48 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "UpdateLabMeta (%s, %s) - %s", meta.GetChromeosDeviceId(), meta.GetHostname(), err)
 		return err
+	}
+	return nil
+}
+
+// RenameMachineLSE renames the machineLSE to the new hostname.
+func RenameMachineLSE(ctx context.Context, newName, oldName string) error {
+	f := func(ctx context.Context) error {
+		// Check if the host exists
+		lse, err := inventory.GetMachineLSE(ctx, oldName)
+		if err != nil {
+			return err
+		}
+		machine, err := registration.GetMachine(ctx, lse.GetMachines()[0])
+		if err != nil {
+			return errors.Annotate(err, "unable to get machine %s. Misconfigured host?", lse.GetMachines()[0]).Err()
+		}
+		if err := validateRenameMachineLSE(ctx, newName, oldName, lse, machine); err != nil {
+			return err
+		}
+		if lse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			return renameDUT(ctx, newName, oldName, lse, machine)
+		}
+		return status.Errorf(codes.Unimplemented, fmt.Sprintf("Renaming %s is not supported yet", oldName))
+	}
+	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+		logging.Errorf(ctx, "RenameMachineLSE [%s -> %s] failed. %s", oldName, newName, err.Error())
+		return err
+	}
+	return nil
+}
+
+func validateRenameMachineLSE(ctx context.Context, newName, oldName string, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
+	// Check if the new hostname is available
+	if _, err := inventory.GetMachineLSE(ctx, newName); err == nil {
+		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Can't rename %s to %s. %s exists", oldName, newName, newName))
+	}
+	// You need both delete and create permissions to do anything here
+	if err := util.CheckPermission(ctx, util.InventoriesDelete, machine.GetRealm()); err != nil {
+		return status.Errorf(codes.PermissionDenied, fmt.Sprintf("Need delete permission to rename %s. %s", oldName, err.Error()))
+	}
+	if err := util.CheckPermission(ctx, util.InventoriesCreate, machine.GetRealm()); err != nil {
+		return status.Errorf(codes.PermissionDenied, fmt.Sprintf("Need create permission to rename %s. %s", oldName, err.Error()))
 	}
 	return nil
 }
