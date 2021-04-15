@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9638d682_153e4da2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-04-15T22:36:08Z",
+      "side": 1,
+      "message": "i\u0027m semi-glad it passed this time ... the CQ failure looked like a flake, so i\u0027m sad that it seems to be, but i also wasn\u0027t looking forward to figuring out why monorail\u0027s karma tests were failing due to this repo.",
+      "revId": "9e76bf76e25dc8b25648d81130be46ee8988751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
