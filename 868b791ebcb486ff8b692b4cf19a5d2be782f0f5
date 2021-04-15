@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8552ce_7d845466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-04-15T19:32:35Z",
+      "side": 1,
+      "message": "Why is installing python-is-python2 not feasible?\n\nBut, even if it is, what if you create a `python` wrapper somewhere else and link it to either /usr/bin/python2.7 or depot_tools/python2-bin/python2?\n\nIf you\u0027re doing anything with Chromium at all, you\u0027re likely going to hit places that still need a `python` somewhere in PATH.",
+      "parentUuid": "98c480be_a9541e0e",
+      "revId": "868b791ebcb486ff8b692b4cf19a5d2be782f0f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e035db_5c0dca57",
