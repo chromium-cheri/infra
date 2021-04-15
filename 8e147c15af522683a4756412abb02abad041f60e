@@ -88,6 +88,24 @@
       "parentUuid": "069854f5_8d8c56ac",
       "revId": "8e147c15af522683a4756412abb02abad041f60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2e6c21_fb22ba6d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-15T04:13:07Z",
+      "side": 1,
+      "message": "done, also add it to commit message.",
+      "parentUuid": "1e9a1a93_547a0f03",
+      "revId": "8e147c15af522683a4756412abb02abad041f60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
