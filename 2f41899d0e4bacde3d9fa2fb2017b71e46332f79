@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "057575e1_d81aaa23",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-15T20:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82bef9cf_187f1912",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf2e1fde_803a6c79",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-15T20:29:57Z",
       "side": 1,
       "message": "Move package decl before imports for consistency/convention",
+      "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0cae4f_29e47ca7",
+        "filename": "go/src/infra/appengine/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-15T20:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf2e1fde_803a6c79",
       "revId": "2f41899d0e4bacde3d9fa2fb2017b71e46332f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
