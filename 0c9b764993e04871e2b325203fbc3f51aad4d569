@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f831e078_e69b1e9f",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:56:57Z",
+      "side": 1,
+      "message": "Done. Thanks, I see the point these should be together!",
+      "parentUuid": "668e5778_faa59e1d",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcd3a5e6_4714433c",
