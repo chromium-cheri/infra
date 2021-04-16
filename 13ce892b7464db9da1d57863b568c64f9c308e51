@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3531390_6f191013",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-16T20:50:15Z",
+      "side": 1,
+      "message": "What belongs in manifestutil vs. repo/manifest.go? For example, the \"MergeManifests\" fn. in repo/manifest.go seems like it could also be considered a manifest util?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e8f895_8ef099af",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-16T20:50:15Z",
+      "side": 1,
+      "message": "Nit: Since manifest is being modified, it might be more clear to not also return a pointer to manifest. E.g. this is what functions in the sort package do: https://golang.org/pkg/sort/#Slice.",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb858560_bd85f417",
         "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
         "patchSetId": 2
@@ -50,6 +96,47 @@
       "side": 1,
       "message": "Ah, right. Hmm. Not even worth printing?",
       "parentUuid": "fd00caa8_6a573084",
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce81d86_aca89101",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-16T20:50:15Z",
+      "side": 1,
+      "message": "Yeah, I wonder how often this is expected to happen? I didn\u0027t know it could happen with local manifests, but it sounds like from discussion on go/local-manifest-branching it is possible.\n\nIf it\u0027s pretty rare, logging a warning seems appropriate.",
+      "parentUuid": "5fa8f1af_6a6c479c",
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6e24a7_cda70354",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-16T20:50:15Z",
+      "side": 1,
+      "message": "Nit: why a build constraint, if this file isn\u0027t actually linux-specific? Someone could be developing on a different OS and want to run this test, right?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 15
+      },
       "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
