@@ -33,6 +33,23 @@
       "message": "Sample task using isolate:https://chromium-swarm.appspot.com/task?id\u003d52efe51e729c0210\n\nSample task using cas: https://chromium-swarm.appspot.com/task?id\u003d52efc46397a53410",
       "revId": "b145509acf3044dfb0c8475cb72f07bebce01bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88a0e98_1a9d39fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-04-16T00:15:03Z",
+      "side": 1,
+      "message": "Defer to Takuto as I don\u0027t know much about findit.",
+      "revId": "b145509acf3044dfb0c8475cb72f07bebce01bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
