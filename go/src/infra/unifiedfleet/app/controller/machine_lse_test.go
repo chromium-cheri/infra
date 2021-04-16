@@ -2269,10 +2269,10 @@ func TestRenameMachineLSE(t *testing.T) {
 
 			err = RenameMachineLSE(ctx, "machinelse-19", "machinelse-20")
 			So(err, ShouldBeNil)
-			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-20")
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-19")
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
-			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-19")
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-20")
 			So(err, ShouldBeNil)
 			So(msgs, ShouldHaveLength, 1)
 		})
