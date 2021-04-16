@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1399985e_87f2c3b7",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:48:07Z",
+      "side": 1,
+      "message": "Done. Have made these consistent as the base constant CL.",
+      "parentUuid": "922657f5_cd6e6f24",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "65790e7c761fa8e99368fe8925b48a015204b71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867b81a5_e800de64",
