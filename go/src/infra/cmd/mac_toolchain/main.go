@@ -28,22 +28,38 @@ const AcceptedLicensesFile = "/Library/Preferences/com.apple.dt.Xcode.plist"
 // on bots.
 const PackageInstallerOnBots = "/usr/local/bin/xcode_install_wrapper.py"
 
+// Relative path from Xcode.app where simulator runtimes are stored.
+const XcodeIOSSimulatorRuntimeRelPath = "Contents/Developer/Platforms/iPhoneOS.platform/Library/Developer/CoreSimulator/Profiles/Runtimes"
+
+// Filename of default simulator runtime in Xcode package.
+const XcodeIOSSimulatorRuntimeFilename = "iOS.simruntime"
+
+// Package name of iOS runtime in CIPD.
+const RuntimePackageName = "ios_runtime"
+
+// Package name of Mac package in CIPD. The package contains Xcode contents that
+// are both useful in Mac & iOS.
+const MacPackageName = "mac"
+
+// Package name of iOS package in CIPD. The package contains iOS SDK.
+const IosPackageName = "ios"
+
 // KindType is the type for enum values for the -kind argument.
 type KindType string
 
 var _ flag.Value = (*KindType)(nil)
 
 const (
-	macKind = KindType("mac")
-	iosKind = KindType("ios")
+	macKind = KindType(MacPackageName)
+	iosKind = KindType(IosPackageName)
 	// DefaultKind is the default value for the -kind flag.
 	DefaultKind = macKind
 )
 
 // KindTypeEnum is the corresponding Enum type for the -kind argument.
 var KindTypeEnum = flagenum.Enum{
-	"mac": macKind,
-	"ios": iosKind,
+	MacPackageName: macKind,
+	IosPackageName: iosKind,
 }
 
 // String implements flag.Value
@@ -82,7 +98,7 @@ type packageRun struct {
 	outputDir string
 }
 
-func normalizeCipdPrefix(prefix string) string {
+func stripLastTrailingSlash(prefix string) string {
 	// Strip the trailing /.
 	for strings.HasSuffix(prefix, "/") {
 		prefix = prefix[:len(prefix)-1]
@@ -109,7 +125,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 	}
 	logging.Infof(ctx, "About to install Xcode %s in %s for %s", c.xcodeVersion, c.outputDir, c.kind.String())
 
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	installArgs := InstallArgs{
 		xcodeVersion:           c.xcodeVersion,
 		xcodeAppPath:           c.outputDir,
@@ -132,7 +148,7 @@ func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommand
 		errors.Log(ctx, errors.Reason("path to Xcode.app is not specified (-xcode-path)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
 		errors.Log(ctx, err)
 		return 1
@@ -150,7 +166,7 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
 		return 1
 	}
-	c.cipdPackagePrefix = normalizeCipdPrefix(c.cipdPackagePrefix)
+	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
 	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, "", c.outputDir); err != nil {
 		errors.Log(ctx, err)
 		return 1
