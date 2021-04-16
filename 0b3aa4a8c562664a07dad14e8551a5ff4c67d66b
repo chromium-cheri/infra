@@ -22,6 +22,30 @@
       },
       "revId": "0b3aa4a8c562664a07dad14e8551a5ff4c67d66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231c4d04_f5290cfb",
+        "filename": "3pp/cpython38/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-16T07:01:23Z",
+      "side": 1,
+      "message": "Somewhat confusingly, it\u0027s the 3pp spec name rather than the CIPD package name. It is translated to a CIPD package name by the logic at https://source.chromium.org/chromium/infra/infra/+/master:recipes/recipe_modules/support_3pp/resolved_spec.py;l\u003d232;drc\u003dc2c435705ccfbeabf35e043c915ab9c609e09cde\n\nThat includes substituting the pkg_name_override, and (a bit surprisingly to me) includes appending the current patch version in the given 3pp spec. The latter part might be a bug -- I think this would break if we increment the patch version after cpython38 is bumped to 3.8.10, but this still reads 3.8.9, as it would try to construct 3.8.9@\u003ccurrent patch version\u003e which wouldn\u0027t exist.\n\nWDYT about submitting this to get the builder green, then a follow-up that skips appending the current patch version if a specific patch version is given in the tool?",
+      "parentUuid": "8e910a39_a347c8b3",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "0b3aa4a8c562664a07dad14e8551a5ff4c67d66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
