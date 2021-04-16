@@ -2171,7 +2171,7 @@ func TestRenameMachineLSE(t *testing.T) {
 				),
 			})
 
-			err = RenameMachineLSE(ctx, "machinelse-22", "machinelse-21")
+			err = RenameMachineLSE(ctx, "machinelse-21", "machinelse-22")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, codes.Unimplemented.String())
 		})
@@ -2199,7 +2199,7 @@ func TestRenameMachineLSE(t *testing.T) {
 				),
 			})
 
-			err = RenameMachineLSE(ctx, "machinelse-18", "machinelse-17")
+			err = RenameMachineLSE(ctx, "machinelse-17", "machinelse-18")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, codes.PermissionDenied.String())
 		})
@@ -2226,7 +2226,7 @@ func TestRenameMachineLSE(t *testing.T) {
 				),
 			})
 
-			err = RenameMachineLSE(ctx, "machinelse-19", "machinelse-18")
+			err = RenameMachineLSE(ctx, "machinelse-18", "machinelse-19")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, codes.PermissionDenied.String())
 		})
@@ -2267,14 +2267,14 @@ func TestRenameMachineLSE(t *testing.T) {
 				),
 			})
 
-			err = RenameMachineLSE(ctx, "machinelse-20", "machinelse-19")
+			err = RenameMachineLSE(ctx, "machinelse-19", "machinelse-20")
 			So(err, ShouldBeNil)
-			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-20")
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-19")
 			So(err, ShouldBeNil)
-			So(msgs, ShouldHaveLength, 2)
+			So(msgs, ShouldHaveLength, 1)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-20")
 			So(err, ShouldBeNil)
-			So(msgs, ShouldHaveLength, 2)
+			So(msgs, ShouldHaveLength, 1)
 		})
 	})
 }

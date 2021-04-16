@@ -2562,13 +2562,13 @@ func TestRenameDUT(t *testing.T) {
 				MachineLSEs: []string{"dut-1"},
 			})
 			So(err, ShouldBeNil)
-			err = RenameMachineLSE(ctx, "dut-2", "dut-1")
+			err = RenameMachineLSE(ctx, "dut-1", "dut-2")
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, codes.FailedPrecondition.String())
 		})
 		Convey("renameDUT - Happy path", func() {
 			createValidDUTWithLabstation(ctx, "dut-2", "machine-2d", "labstation-2", "machine-2l")
-			err := RenameMachineLSE(ctx, "dut-3", "dut-2")
+			err := RenameMachineLSE(ctx, "dut-2", "dut-3")
 			So(err, ShouldBeNil)
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-2")
 			So(err, ShouldBeNil)

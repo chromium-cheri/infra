@@ -1638,7 +1638,7 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 }
 
 // RenameMachineLSE renames the machineLSE to the new hostname.
-func RenameMachineLSE(ctx context.Context, newName, oldName string) error {
+func RenameMachineLSE(ctx context.Context, oldName, newName string) error {
 	f := func(ctx context.Context) error {
 		// Check if the host exists
 		lse, err := inventory.GetMachineLSE(ctx, oldName)
@@ -1649,11 +1649,14 @@ func RenameMachineLSE(ctx context.Context, newName, oldName string) error {
 		if err != nil {
 			return errors.Annotate(err, "unable to get machine %s. Misconfigured host?", lse.GetMachines()[0]).Err()
 		}
-		if err := validateRenameMachineLSE(ctx, newName, oldName, lse, machine); err != nil {
+		if err := validateRenameMachineLSE(ctx, oldName, newName, lse, machine); err != nil {
 			return err
 		}
 		if lse.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
 			return renameDUT(ctx, newName, oldName, lse, machine)
+		}
+		if lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
+			return renameLabstation(ctx, oldName, newName, lse, machine)
 		}
 		return status.Errorf(codes.Unimplemented, fmt.Sprintf("Renaming %s is not supported yet", oldName))
 	}
@@ -1664,7 +1667,7 @@ func RenameMachineLSE(ctx context.Context, newName, oldName string) error {
 	return nil
 }
 
-func validateRenameMachineLSE(ctx context.Context, newName, oldName string, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
+func validateRenameMachineLSE(ctx context.Context, oldName, newName string, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
 	// Check if the new hostname is available
 	if _, err := inventory.GetMachineLSE(ctx, newName); err == nil {
 		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Can't rename %s to %s. %s exists", oldName, newName, newName))
