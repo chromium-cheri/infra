@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcddba4_1cc08e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T16:34:03Z",
+      "side": 1,
+      "message": "LGTM with one nit. Thanks Zhaoyang!",
+      "revId": "a9558448eed3aacc306f8f0a118be800c4f3d6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cc1268_bec2612b",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T16:34:03Z",
+      "side": 1,
+      "message": "nit: Rename it to \"IosRuntimePackageName\" to align with other constants and kinds:\n  macKind        -\u003e KindType(MacPackageName)\n  iosKind        -\u003e KindType(IosPackageName)\n  iosRuntimeKind -\u003e KindType(IosRuntimePackageName)",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "a9558448eed3aacc306f8f0a118be800c4f3d6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
