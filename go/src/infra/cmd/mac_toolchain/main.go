@@ -77,6 +77,7 @@ type installRun struct {
 	outputDir          string
 	kind               KindType
 	serviceAccountJSON string
+	withRuntime        bool
 }
 
 type uploadRun struct {
@@ -135,6 +136,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		kind:                   c.kind,
 		serviceAccountJSON:     c.serviceAccountJSON,
 		packageInstallerOnBots: PackageInstallerOnBots,
+		withRuntime:            c.withRuntime && c.kind == iosKind,
 	}
 	if err := installXcode(ctx, installArgs); err != nil {
 		errors.Log(ctx, err)
@@ -207,6 +209,7 @@ func installFlagVars(c *installRun) {
 	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path where to install contents of Xcode.app (required).")
 	c.Flags.StringVar(&c.serviceAccountJSON, "service-account-json", "", "Service account to use for authentication.")
 	c.Flags.Var(&c.kind, "kind", "Installation kind: "+KindTypeEnum.Choices()+". (default: \""+string(DefaultKind)+"\")")
+	c.Flags.BoolVar(&c.withRuntime, "with-runtime", true, "Whether to install the default iOS runtime to Xcode. Only works in ios kind.")
 	c.kind = DefaultKind
 }
 
