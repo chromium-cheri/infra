@@ -34,6 +34,24 @@
       "parentUuid": "bb858560_bd85f417",
       "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa8f1af_6a6c479c",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-16T19:00:37Z",
+      "side": 1,
+      "message": "Ah, right. Hmm. Not even worth printing?",
+      "parentUuid": "fd00caa8_6a573084",
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
