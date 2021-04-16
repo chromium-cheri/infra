@@ -7,13 +7,19 @@ default: build
 
 .PHONY:
 build:
-	go build ./cmd/karte ./cmd/karteserver
+	go build -o ./cmd/karte/karte             ./cmd/karte
+	go build -o ./cmd/karteserver/karteserver ./cmd/karteserver
 
 .PHONY: check
 check:
 	golint ./...
 	go vet ./...
 	go test ./...
+
+.PHONY: docker
+docker:
+	test -f ./cmd/karteserver/karteserver
+	(cd -P -- ./cmd/karteserver && docker build .)
 
 .PHONY: test
 test:
