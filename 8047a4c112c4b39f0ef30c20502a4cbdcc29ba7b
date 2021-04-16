@@ -1,0 +1,264 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a8b0042f_327f24e8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "33655767_2138522e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d928c5c6_f7bcab45",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dc544241_607ee3d0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "920b5604_1a86e988",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aae9c0ac_55d9d18b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3ee942e8_58dfc496",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "909f74cd_db48b7c2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bafaeb89_ca83dc42",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009983481",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2832613?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49661741_b4a68d4a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-16T23:29:17Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "8047a4c112c4b39f0ef30c20502a4cbdcc29ba7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
