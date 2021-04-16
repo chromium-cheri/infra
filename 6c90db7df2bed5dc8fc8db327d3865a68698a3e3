@@ -16,6 +16,23 @@
       "message": "The BackgroundTLS type was introduced here: https://chromium-review.googlesource.com/c/infra/infra/+/2669282",
       "revId": "6c90db7df2bed5dc8fc8db327d3865a68698a3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef16d1e8_dfde88ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-16T16:36:24Z",
+      "side": 1,
+      "message": "Are you still planning on landing this?",
+      "revId": "6c90db7df2bed5dc8fc8db327d3865a68698a3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
