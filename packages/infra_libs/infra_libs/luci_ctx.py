@@ -12,6 +12,8 @@ import os
 import sys
 import threading
 
+import six
+
 from infra_libs import utils
 
 
@@ -61,7 +63,7 @@ def _load(environ=None):
   path = environ.get('LUCI_CONTEXT')
   if not path:
     return {}
-  path = path.decode(sys.getfilesystemencoding())
+  path = six.ensure_text(path, encoding=sys.getfilesystemencoding())
   try:
     loaded = utils.read_json_as_utf8(filename=path)
   except (OSError, IOError, ValueError) as e:

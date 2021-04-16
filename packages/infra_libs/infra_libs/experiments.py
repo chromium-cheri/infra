@@ -35,8 +35,8 @@ def _is_active(labels, percent):
 
 def is_active_for_host(experiment_name, percent):
   ret = _is_active({
-      'name': experiment_name,
-      'host': socket.getfqdn(),
+      b'name': experiment_name,
+      b'host': socket.getfqdn().encode(),
   }, percent)
 
   if ret:

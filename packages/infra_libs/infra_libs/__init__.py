@@ -16,7 +16,7 @@ from infra_libs.utils import temporary_directory
 
 import sys
 
-if sys.platform == 'linux2':  # pragma: no cover
+if sys.platform.startswith('linux'):  # pragma: no cover
   from . import _command_line_linux as command_line
 else:  # pragma: no cover
   from . import _command_line_stub as command_line

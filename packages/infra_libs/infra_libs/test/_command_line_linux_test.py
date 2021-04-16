@@ -1,10 +1,12 @@
+#!/usr/bin/env vpython3
 import sys
 import unittest
 
 from infra_libs import command_line
 
 
-@unittest.skipUnless(sys.platform == 'linux2', 'Only supported on Linux')
+@unittest.skipUnless(
+    sys.platform.startswith('linux'), 'Only supported on Linux')
 class CommandLineTest(unittest.TestCase):
   @classmethod
   def read_cmdline(cls):  # pragma: no cover
@@ -13,17 +15,11 @@ class CommandLineTest(unittest.TestCase):
 
   @classmethod
   def setUpClass(cls):  # pragma: no cover
-    if sys.platform != 'linux2':
-      return
-
     cls.original = cls.read_cmdline()
     cls.original_len = len(cls.original)
 
   @classmethod
   def tearDownClass(cls):  # pragma: no cover
-    if sys.platform != 'linux2':
-      return
-
     command_line.set_command_line(cls.original)
 
   def test_set(self):  # pragma: no cover
