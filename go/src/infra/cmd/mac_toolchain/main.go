@@ -77,6 +77,7 @@ type installRun struct {
 	outputDir          string
 	kind               KindType
 	serviceAccountJSON string
+	withoutRuntime     bool
 }
 
 type uploadRun struct {
@@ -135,6 +136,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		kind:                   c.kind,
 		serviceAccountJSON:     c.serviceAccountJSON,
 		packageInstallerOnBots: PackageInstallerOnBots,
+		withoutRuntime:         c.withoutRuntime || c.kind == macKind,
 	}
 	if err := installXcode(ctx, installArgs); err != nil {
 		errors.Log(ctx, err)
