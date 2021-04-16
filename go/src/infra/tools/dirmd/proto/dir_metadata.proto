@@ -20,6 +20,8 @@ import "infra/tools/dirmd/proto/chromeos/chromeos.proto";
 // Note: this semantics can be extended to opt-out individual fields from
 // inheritance.
 message Metadata {
+  // TODO(crbug.com/1179786): remove this. This approach didn't work.
+  //
   // The directory to inherit results from. Valid values:
   // *   empty string, which means the parent directory. This is the default.
   // *   a source-absolute path. The root is specified via -root flag, so it is
@@ -41,6 +43,27 @@ message Metadata {
   // multi-inheritence). However, given that foo and bar actually have the same
   // parent, bar inherits the root metadata indirectly via foo.
   string inherit_from = 8;
+
+  // Paths to Metadata files to import into this file.
+  //
+  // Imports can be useful to reduce duplication of metadata across the repo.
+  // For example when very related code is scattered in different directories,
+  // e.g. in Java, implementation and tests of the same feature live in
+  // different directories.
+  //
+  // A path must be source-absolute. Here the root is specified via -root flag,
+  // so it is not necessarily the
+  // Example: "//components/autofill/COMMON_METADATA",
+  //
+  // A metadata file is imported AS IS, without inheritance from its
+  // ancestors.
+  //
+  // Precedence:
+  // * Imports override values in the parent directory.
+  // * The order of imports is significant: if the same attribute is defined in
+  //   two imported files, then the later one wins.
+  // * Values defined in the importee override values in the imported files.
+  repeated string imports = 10;
 
   // Monorail metadata. Its component field should always map to the same
   // team_email field (see below) for every directory that it is listed in.
