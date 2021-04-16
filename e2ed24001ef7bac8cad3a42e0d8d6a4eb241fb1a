@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0203ada8_987710a6",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-16T21:25:33Z",
+      "side": 1,
+      "message": "This does have the downside that, when you change COMMON_METADATA, there\u0027s no easy way (I think?) to see what all the effects of that are in the code review.\n\nDid we consider an approach where the common file lists all the paths that it applies to? In such a formulation, the common file, and all the places it effects, are all in one place.\n\nI haven\u0027t thought this through very deeply though, maybe it\u0027s a bad idea...",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77a3077_751086ce",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-16T21:25:33Z",
+      "side": 1,
+      "message": "can you give a TL;DR of why it didn\u0027t work here, for future code readers? I\u0027m guessing that it\u0027s because setting this replaces the default inheritance, which turns out to be weird?\n\nIIUC the default \u0027inherit_from: \"\"\u0027 behavior will stay though?",
+      "range": {
+        "startLine": 43,
+        "startChar": 57,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
