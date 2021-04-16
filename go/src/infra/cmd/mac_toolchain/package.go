@@ -229,6 +229,18 @@ func packageXcode(ctx context.Context, xcodeAppPath string, cipdPackagePrefix, s
 	return nil
 }
 
+// Packages runtime & rest of Xcode.
+func packageRuntimeAndXcode(ctx context.Context, xcodeAppPath string, cipdPackagePrefix, serviceAccountJSON, outputDir string) error {
+	runtimePath := filepath.Join(xcodeAppPath, XcodeIOSSimulatorRuntimeRelPath, XcodeIOSSimulatorRuntimeFilename)
+	if err := packageRuntime(ctx, xcodeAppPath, runtimePath, cipdPackagePrefix, serviceAccountJSON, outputDir); err != nil {
+		return errors.Annotate(err, "Error when packaging runtime.").Err()
+	}
+	if err := packageXcode(ctx, xcodeAppPath, cipdPackagePrefix, serviceAccountJSON, outputDir); err != nil {
+		return errors.Annotate(err, "Error when packaging rest of Xcode.").Err()
+	}
+	return nil
+}
+
 // Packages the iOS runtime named |runtimeFileName|(e.g. iOS.simruntime) under
 // |runtimeDir|. |xcodeAppPath| is required when packaging a runtime that comes
 // within Xcode package to properly set CIPD refs & tags.
