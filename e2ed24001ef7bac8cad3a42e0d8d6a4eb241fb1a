@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f9b3d8c_23913946",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-16T21:36:13Z",
+      "side": 1,
+      "message": "this is probably same as any other reusable thing, e.g. when you change a func, then there is a ripple effect in all callsites. One has to code-search to see all implications.\n\nIn Google3, I\u0027ve seen an analyzer that previews oncall rotation changes - you modify source, it tells you the implications. Maybe this can be solved with Tricium? BTW, we have the infra to compute the diff - run `dirmd export -form computed` before and after the patch application.",
+      "parentUuid": "0203ada8_987710a6",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d77a3077_751086ce",
         "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-16T21:25:33Z",
       "side": 1,
       "message": "can you give a TL;DR of why it didn\u0027t work here, for future code readers? I\u0027m guessing that it\u0027s because setting this replaces the default inheritance, which turns out to be weird?\n\nIIUC the default \u0027inherit_from: \"\"\u0027 behavior will stay though?",
+      "range": {
+        "startLine": 43,
+        "startChar": 57,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd82719_8745101a",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-16T21:36:13Z",
+      "side": 1,
+      "message": "re future readers: I plan to delete this code, so a future reader won\u0027t see inherit_from to begin with? Yes, it turns out to be weird - see the CL description, I tried to explain it there briefly. Yes, \"\" will stay, basically revert of https://chromium-review.googlesource.com/c/infra/infra/+/2704964",
+      "parentUuid": "d77a3077_751086ce",
       "range": {
         "startLine": 43,
         "startChar": 57,
