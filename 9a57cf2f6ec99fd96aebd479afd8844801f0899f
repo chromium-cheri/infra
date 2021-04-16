@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e58bbe_53065442",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:57:46Z",
+      "side": 1,
+      "message": "It would be better to return a boolean since this method really just checks if a ref exists for a given package path. This would also make the resolveRuntimeRef logic simpler.",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 15
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933713dc_0c5495d8",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:57:46Z",
+      "side": 1,
+      "message": "As this method is not restricted to ios runtime, can you change this to something like the following?\n  Error when resolving package path \"%s\" with ref \"%s\"",
+      "range": {
+        "startLine": 216,
+        "startChar": 51,
+        "endLine": 216,
+        "endChar": 66
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6516620d_ac775b25",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:57:46Z",
+      "side": 1,
+      "message": "The logic here works, but could be simplified, IMO.\nHow about the following pseudocode?\n searchRefs :\u003d []\n if xcodeVersion !\u003d \"\" \u0026\u0026 runtimeVersion \u003d\u003d \"\" {\n   searchRefs \u003d append(searchRefs, xcodeVersion)\n }\n if xcodeVersion \u003d\u003d \"\" \u0026\u0026 runtimeVersion !\u003d \"\" {\n   searchRefs \u003d append(searchRefs, runtimeVersion)\n }\n if xcodeVersion !\u003d \"\" \u0026\u0026 runtimeVersion !\u003d \"\" {\n   searchRefs \u003d append(searchRefs,\n     runtimeVersion + \"_\" + xcodeVersion, // Xcode default runtime\n     runtimeVersion,                      // uploaded runtime\n     runtimeVersion + \"_latest\")          // lasted uploaded runtime\n }\n for searchRef in searchRefs {\n   if resolveRef(ctx, packagePath, searchRef, serviceAccountJSON) {\n     return searchRef\n   } else {\n     logging.Warningf(ctx, \"Failed to resolve ref: %s\", searchRef)\n   }\n }\n ...",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4812fc_5317fb4f",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:57:46Z",
+      "side": 1,
+      "message": "This does not cover the case when only xcodeVersion is provided.",
+      "range": {
+        "startLine": 188,
+        "startChar": 21,
+        "endLine": 188,
+        "endChar": 73
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
