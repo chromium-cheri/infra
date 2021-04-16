@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c0a813_51d52051",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:29:13Z",
+      "side": 1,
+      "message": "The rename definite helps a lot. Thanks!",
+      "parentUuid": "b10bb858_839aabf3",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 4
+      },
+      "revId": "792632c35f1fe6b64c12e56948ee5855b38fc319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "837fb6b9_b0a20b97",

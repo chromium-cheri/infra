@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab45d0f_a1e73a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:29:13Z",
+      "side": 1,
+      "message": "LGTM with two nits",
+      "revId": "d1682c17d6ce546e6f9131b704baeeb2fab31273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1a3497_7f2e72e9",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:29:13Z",
+      "side": 1,
+      "message": "nit: To keep consistency, you may consider checking the len as well, i.e.\n  len(excludePrefixes) \u003e 0 \u0026\u0026 isUnderPrefix(relPath, excludePrefixes)",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "d1682c17d6ce546e6f9131b704baeeb2fab31273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcf13cb_a14baae3",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-04-16T23:29:13Z",
+      "side": 1,
+      "message": "nit: Add a comment to explain the reason to copy the \"excludeAll\"",
+      "revId": "d1682c17d6ce546e6f9131b704baeeb2fab31273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
