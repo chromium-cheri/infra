@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d201219d_b944a92e",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:28:03Z",
+      "side": 1,
+      "message": "This refers to ARCHFLAGS, which is a python thing, right?\n\nSame question here as in the other CL: is it possible to pass flags in some other way? There\u0027s ths `cross_triple` thing that looks like it\u0027s made for this -- at least explain somewhere why that isn\u0027t sufficient.",
+      "revId": "926ec3deebed7423889b9e4e1e0e84f445a95ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
