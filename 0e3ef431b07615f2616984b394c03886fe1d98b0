@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fb53892_0d9f506e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-16T19:13:03Z",
+      "side": 1,
+      "message": "Why not unmarshall into a well defined manifest struct using \"encoding/xml\"? It would give us validation essentially for free, and then we\u0027re just operating on the manifest structure naturally.",
+      "parentUuid": "cd6ae357_2c75b6ef",
+      "revId": "0e3ef431b07615f2616984b394c03886fe1d98b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3c70e645_3f630d08",
         "filename": "go/src/infra/cros/internal/repo/update.go",
         "patchSetId": 2
