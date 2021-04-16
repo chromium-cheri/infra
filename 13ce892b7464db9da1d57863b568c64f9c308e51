@@ -16,6 +16,24 @@
       "message": "else err?",
       "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd00caa8_6a573084",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-16T18:46:29Z",
+      "side": 1,
+      "message": "No, we want to ignore projects not listed in the reference manifest (see fn comment). This is in line with the logic at go/local-manifest-branching.\n\nThe correct behavior for go/per-project-buildspecs /may/ be to err if there\u0027s nothing to pin to. If this ends up being the case we can parameterize this.",
+      "parentUuid": "bb858560_bd85f417",
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
