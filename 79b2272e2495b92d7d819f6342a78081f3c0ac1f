@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af70c7a_181e260f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-16T16:22:23Z",
+      "side": 1,
+      "message": "LGTM with a question",
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bfa7b7_a6648b3f",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-16T16:22:23Z",
+      "side": 1,
+      "message": "Why ignore java/c/python comments?\n\nIs it because java/c/python in chromium/src is mostly expected to be third party or something?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d1d689_916819da",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-16T16:22:23Z",
+      "side": 1,
+      "message": "nit: ...with whitespace...",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d5d938_c36e74cd",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-16T16:22:23Z",
+      "side": 1,
+      "message": "You could use \"nocheck\" comments here in the future optionally :-P",
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
