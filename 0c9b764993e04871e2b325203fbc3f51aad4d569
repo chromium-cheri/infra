@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "971ef655_9f9ac603",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "There were 2 reasons:\n1. This constant is only used in this file.\n2. These in main.go are also used in command line help strings as in |KindTypeEnum|, but we can\u0027t expose IOSRuntimeKind to users as this is an internal kind. (When downloading Xcode package, users can specify it\u0027s for mac or ios using the kinds defined there.)",
+      "parentUuid": "84e78aa3_ab47b995",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcd3a5e6_4714433c",
         "filename": "go/src/infra/cmd/mac_toolchain/install.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-13T18:50:24Z",
       "side": 1,
       "message": "As commented in crrev.com/c/2803467, it is strange to see a mix of string and constant here. Can you update to keep consistent?",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8bd50b9_4089a616",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "fcd3a5e6_4714433c",
       "range": {
         "startLine": 38,
         "startChar": 42,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "747f91c2_2b171c6a",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "I checked a bit and think it\u0027s not likely. |err !\u003d nil | means `cipd ensure` has no work to do, which means the simulator package should already be there, so no need to set permissions in line 81 (it\u0027s set at the time of first installing).\n\nThe rest checking logic is to cope with a situation that Xcode might lost some binary files. Context in CL: https://chromium-review.googlesource.com/c/infra/infra/+/2680852",
+      "parentUuid": "84643d42_cc0e9612",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "266d54ee_2a2cf57a",
         "filename": "go/src/infra/cmd/mac_toolchain/install.go",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-13T18:50:24Z",
       "side": 1,
       "message": "It is better to move the comment here to the line 48.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6a8579_614c9054",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266d54ee_2a2cf57a",
       "range": {
         "startLine": 51,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8bee98_d09569ca",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "Even though we\u0027re extending it to installing runtime, these runtime files are still as part of the whole Xcode package after we install, so the wording sounds still apply :)",
+      "parentUuid": "bedd99a2_f61a7215",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 9
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf43ec6_8a8f00ba",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a087855d_351a7b8f",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf43ec6_8a8f00ba",
+      "range": {
+        "startLine": 82,
+        "startChar": 48,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce6cc33b_81b4dd8c",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-04-13T18:50:24Z",
       "side": 1,
       "message": "It looks like this constant is not used by any code in this CL either. Did I miss something?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "0c9b764993e04871e2b325203fbc3f51aad4d569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4a44da_b5c4826e",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-16T00:30:16Z",
+      "side": 1,
+      "message": "Yeah similar reason to ease rebasing so these might not be added in the same CL it\u0027s first used.. I think the usage is in https://chromium-review.googlesource.com/c/infra/infra/+/2809877/4",
+      "parentUuid": "ce6cc33b_81b4dd8c",
       "range": {
         "startLine": 35,
         "startChar": 6,
