@@ -34,6 +34,91 @@
       "parentUuid": "af1c487a_5a2e7a54",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35bf24de_9fe2a2f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:25:04Z",
+      "side": 1,
+      "message": "Is it easy to run this locally? Do I just patch this in and then do `3pp/cpython_common/py3_install.sh`?",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd15f26_b96811ad",
+        "filename": "3pp/cpython38/patches/0003-Backport-support-for-Mac-ARM64.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:25:04Z",
+      "side": 1,
+      "message": "This is that patch without any further changes, yes?",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1e9550_0e487e53",
+        "filename": "3pp/cpython38/patches/0005-Support-cross-compiling-to-Mac-ARM64.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:25:04Z",
+      "side": 1,
+      "message": "Why do we need `readelf` for macos (which uses mach-o files)?",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0113dc7d_14f83f59",
+        "filename": "3pp/ncurses/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:25:04Z",
+      "side": 1,
+      "message": "s/gcc/cc/ (since `gcc` on macOS is really clang, maybe even s/gcc/clang/)",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73970aa_7c5d9b85",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-16T13:25:04Z",
+      "side": 1,
+      "message": "Can you write a bit more about this in the cl desc?\n\nThe usual way to set cflags with make-based builds is to build with `make CFLAGS\u003d--target\u003darm64-apple-darwin`, or even `./configure CFLAGS\u003d--target\u003darm64-apple-darwin`. IIRC you said that that didn\u0027t work since you have to build many different packages and some of them (which?) didn\u0027t like the explicit cflag, and so instead you\u0027re using this backdoor env var.\n\nHowever, it looks like you _are_ successfully changing the compiler, so maybe there could also be a `arm64-clang` bash script that just does `cc --target\u003darm64-apple-darwin \"$@\"` (or -macos, doesn\u0027t matter)?\n\nIn any case, describe the approach and the justification for it in the cl desc 😊",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
