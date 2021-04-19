@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e4c682_f4c5ec8d",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-19T19:02:13Z",
+      "side": 1,
+      "message": "Done. Changed to returning an error so the message can be passed around.",
+      "parentUuid": "56e58bbe_53065442",
+      "range": {
+        "startLine": 209,
+        "startChar": 5,
+        "endLine": 209,
+        "endChar": 15
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "933713dc_0c5495d8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-16T23:57:46Z",
       "side": 1,
       "message": "As this method is not restricted to ios runtime, can you change this to something like the following?\n  Error when resolving package path \"%s\" with ref \"%s\"",
+      "range": {
+        "startLine": 216,
+        "startChar": 51,
+        "endLine": 216,
+        "endChar": 66
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a1918f_dc1e8636",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-19T19:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "933713dc_0c5495d8",
       "range": {
         "startLine": 216,
         "startChar": 51,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fd0c6c_0f11ab43",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-19T19:02:13Z",
+      "side": 1,
+      "message": "Done as suggested. Thanks for the suggestion making it neater!",
+      "parentUuid": "6516620d_ac775b25",
+      "range": {
+        "startLine": 233,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 22
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4812fc_5317fb4f",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-16T23:57:46Z",
       "side": 1,
       "message": "This does not cover the case when only xcodeVersion is provided.",
+      "range": {
+        "startLine": 188,
+        "startChar": 21,
+        "endLine": 188,
+        "endChar": 73
+      },
+      "revId": "9a57cf2f6ec99fd96aebd479afd8844801f0899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a57a9da_0246a1ff",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-19T19:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4812fc_5317fb4f",
       "range": {
         "startLine": 188,
         "startChar": 21,
