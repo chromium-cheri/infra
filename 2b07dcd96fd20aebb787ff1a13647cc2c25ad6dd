@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "597e7fe2_83730c6a",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T18:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de534e35_d63bfedb",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d67d584_86cf1533",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cb153d4_f92bc980",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T18:30:14Z",
+      "side": 1,
+      "message": "I structured the function to take a checkout because a) it will be run from a recipe and we already have nice setup code there that gets us a checkout for \"free\" and b) like you said, we\u0027ll need to checkout the project repositories anyways.\n\nI think this is a reasonable approach given that our primary/initial use case will be running the tool from a recipe. If in the future the tool gets invoked manually often, then maybe we should look into using the API to avoid requiring a full checkout.",
+      "parentUuid": "348aaaf4_d86259f5",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e5f1fbb_91de2c82",
         "filename": "go/src/infra/cros/internal/branch/parser.go",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2021-04-19T17:47:35Z",
       "side": 1,
       "message": "Would this return a different list from `git branch --all --r`?  And just running `branch` should save time, because we don\u0027t actually need to fetch, just list.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3374343a_b822a043",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T18:30:14Z",
+      "side": 1,
+      "message": "I tested this in a clean repository. --all just adds in local branches as well, but if you don\u0027t run fetch beforehand, the remote branches won\u0027t show up, --all or not.",
+      "parentUuid": "3e5f1fbb_91de2c82",
       "range": {
         "startLine": 83,
         "startChar": 0,
