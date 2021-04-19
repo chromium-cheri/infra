@@ -111,6 +111,30 @@
       },
       "revId": "2a23f218cad58201efbc19d9952b929881147562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47649fc8_b1038912",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T15:49:33Z",
+      "side": 1,
+      "message": "Added genoptions.go to generate the options and interfaces. Each command has a different interface for options passed to it, as described above.\n\nR.e. implementing Stringer, the option and value (if it is not a bool) must be separate when passed to `exec.CommandContext`, or there is an error like \"error: unknown option `depth 1\u0027\". I.e. an option must be passed as an array of strings, not a single string.\n\nWe could have each option implement a general interface as well, and then have a helper fn. to flatten an of options into an array of string (\"func flattenOpts(opts... Option) []string\"), but I don\u0027t think this is worth the added complexity of having another interface generated to save a for loop in each command implementation.",
+      "parentUuid": "6061533a_acbb6981",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
