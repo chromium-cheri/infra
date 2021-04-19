@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9e6fa4_50e06ec1",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:39:17Z",
+      "side": 1,
+      "message": "SGTM, some of the functions like MergeManifest looked similar to this, but I wasn\u0027t that familiar with the code in repo/manifest.go.",
+      "parentUuid": "32886d08_f1b7ff3e",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 20
+      },
+      "revId": "13ce892b7464db9da1d57863b568c64f9c308e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e8f895_8ef099af",

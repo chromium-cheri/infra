@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aebb55_0d1239d8",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:39:17Z",
+      "side": 1,
+      "message": "Should mention that an error will be returned in this case.",
+      "range": {
+        "startLine": 16,
+        "startChar": 58,
+        "endLine": 16,
+        "endChar": 81
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a985b935_5b721bd9",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:39:17Z",
+      "side": 1,
+      "message": "Nit: This is basically duplicating the functionality of GetProjectByPath (http://cs/chops_infra_internal/infra/go/src/infra/cros/internal/repo/manifest.go?l\u003d126\u0026rcl\u003d11dae028334cca6d7eca58b31edacfe3d5c3a1c1).\n\nI assume that wasn\u0027t used because it iterates all the projects to lookup. But we put this map into the Manifest struct so the lookup would be faster (maybe the map is populated lazily or something). This would help other callers of GetProjectByPath that call it in a loop: http://cs/chops_infra_internal/infra/go/src/infra/cros/cmd/branch_util/test/test_harness.go?l\u003d448\u0026rcl\u003df667b1917456500d53d17c681b84c1291dc0754e.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6a33bb_1a3965cc",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:39:17Z",
+      "side": 1,
+      "message": "Optional: If we\u0027re serious about callers examining this error (as suggested in the other thread), giving it a different type would be helpful, similar to the examples in https://blog.golang.org/go1.13-errors.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
