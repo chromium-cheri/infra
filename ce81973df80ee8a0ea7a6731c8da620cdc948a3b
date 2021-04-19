@@ -106,6 +106,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68b739c_c7bc892c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003006
+      },
+      "writtenOn": "2021-04-19T20:43:14Z",
+      "side": 1,
+      "message": "Today I learned Chrome infra has its own entire packaging ecosystem for depot_tools. I guess that shouldn\u0027t have been a surprise. I just assumed people manually built things on workstations and pulled them into depot_tools as needed.",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd15f26_b96811ad",
@@ -242,6 +259,24 @@
       "side": 1,
       "message": "Right, so one of my goals was to not require invasive changes to every single package\u0027s install.sh. We could theoretically set CFLAGS here instead of CCC_OVERRIDE_OPTIONS, but then we\u0027d have to make sure every install.sh that sets CFLAGS is careful to only append rather than overwrite existing CFLAGS. It\u0027s possible, potentially.\n\nAs you mention, it may also be possible to do this by overwriting CC, which may be good because we never modify it in any install.sh (on Mac, anyway). I\u0027d have to think about where the right home for a bash script for that would be. Also, I\u0027m wondering if any packages don\u0027t look at CC but rather at CXX (or other vars) that we\u0027d need to make sure to also modify?\n\nBasically I landed on CCC_OVERRIDE_OPTIONS because it seemed to universally work and not collide with anything else. But I\u0027m happy to change it if you think it\u0027s a bad idea for some reason.",
       "parentUuid": "b73970aa_7c5d9b85",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280c2b98_5af3273a",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003006
+      },
+      "writtenOn": "2021-04-19T20:43:14Z",
+      "side": 1,
+      "message": "CCC_OVERRIDE_OPTIONS basically exists for this kind of use case, where you\u0027d really like to thread a compiler option through an existing build system without changing it. The main downside to it is that you basically only get to do it once: once this variable becomes part of your build scripts, developers can no longer set it interactively, and it cannot be used at any other level. I think Clang has some support for discovering the triple via symlink busyboxing, so that might work better in the long run, but for now, this seems fine. There was also some vague plan for auto-discovered config files, but I didn\u0027t keep track of it.",
+      "parentUuid": "46055bfc_a2bf90dd",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
