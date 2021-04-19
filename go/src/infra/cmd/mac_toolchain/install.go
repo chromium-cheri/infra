@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
+const IOSRuntimeKind = KindType(RuntimePackageName)
+
 func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix string, kind KindType, serviceAccountJSON string) error {
 	cipdArgs := []string{
 		"-ensure-file", "-",
@@ -29,10 +31,10 @@ func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix strin
 	ensureSpec := ""
 	switch kind {
 	case macKind:
-		ensureSpec += cipdPackagePrefix + "/" + MacPackageName + " " + ref + "\n"
+		ensureSpec += cipdPackagePrefix + "/mac " + ref + "\n"
 	case iosKind:
-		ensureSpec += cipdPackagePrefix + "/" + MacPackageName + " " + ref + "\n" + cipdPackagePrefix + "/" + IosPackageName + " " + ref + "\n"
-	case iosRuntimeKind:
+		ensureSpec += cipdPackagePrefix + "/mac " + ref + "\n" + cipdPackagePrefix + "/ios " + ref + "\n"
+	case IOSRuntimeKind:
 		ensureSpec += cipdPackagePrefix + "/" + RuntimePackageName + " " + ref + "\n"
 	default:
 		return errors.Reason("unknown package kind: %s", kind).Err()
@@ -43,11 +45,11 @@ func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix strin
 	// TODO(sergeyberezin): replace this with a better option when
 	// https://crbug.com/788032 is fixed.
 	if err := RunWithStdin(ctx, ensureSpec, "cipd", cipdCheckArgs...); err != nil {
-		// The rest logic ensures the Xcode is intact so it only applies to
-		// iosKind or macKind.
 		if kind != macKind && kind != iosKind {
 			return nil
 		}
+		// The rest logic ensures the Xcode is intact so it only applies to
+		// iosKind or macKind.
 		xcodeAppPath := rootPath
 		// Sometimes Xcode cache in bots loses Contents/Developer/usr and CIPD
 		// doesn't check if the package is intact. Add an additional check and
@@ -77,7 +79,7 @@ func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix strin
 	// TODO(sergeyberezin): remove this once crbug.com/803158 is resolved and all
 	// currently used Xcode versions are re-uploaded.
 	if err := RunCommand(ctx, "chmod", "-R", "u+w", rootPath); err != nil {
-		return errors.Annotate(err, "failed to update package permissions in %s for %s", rootPath, kind).Err()
+		return errors.Annotate(err, "failed to update package permissions in %s", rootPath).Err()
 	}
 	return nil
 }
@@ -201,4 +203,76 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 		return err
 	}
 	return enableDeveloperMode(ctx)
+}
+
+// Tests whether the input |ref| exists as a ref in CIPD |packagePath|.
+func resolveRef(ctx context.Context, packagePath, ref, serviceAccountJSON string) error {
+	resolveArgs := []string{"resolve", packagePath, "-version", ref}
+	if serviceAccountJSON != "" {
+		resolveArgs = append(resolveArgs, "-service-account-json", serviceAccountJSON)
+	}
+	err := RunCommand(ctx, "cipd", resolveArgs...)
+	if err != nil {
+		err = errors.Annotate(err, "Error when resolving package path %s with ref %s.", packagePath, ref).Err()
+		return err
+	}
+	return nil
+}
+
+// Returns the best simulator runtime in CIPD with |runtimeVersion| and
+// |xcodeVersion| as input:
+//   * If only |xcodeVersion| is provided, only finds the default runtime coming
+//     with the Xcode.
+//   * If only |runtimeVersion| is provided, only finds the manually uploaded
+//     runtime of the version.
+//   * If both are provided, find a runtime using the following priority:
+//     1. Satisfying both Xcode and runtime version,
+//     2. A manually uploaded runtime of the version,
+//     3. The latest uploaded runtime of the version, regardless of whether it's
+//        from another Xcode or manually uploaded.
+func resolveRuntimeRef(ctx context.Context, runtimeVersion, xcodeVersion, packagePath, serviceAccountJSON string) (string, error) {
+	if xcodeVersion == "" && runtimeVersion == "" {
+		err := errors.Reason("Empty Xcode and runtime version to resolve runtime ref.").Err()
+		return "", err
+	}
+	searchRefs := []string{}
+	if xcodeVersion != "" && runtimeVersion == "" {
+		searchRefs = append(searchRefs, xcodeVersion)
+	}
+	if xcodeVersion == "" && runtimeVersion != "" {
+		searchRefs = append(searchRefs, runtimeVersion)
+	}
+	if xcodeVersion != "" && runtimeVersion != "" {
+		searchRefs = append(searchRefs,
+			runtimeVersion+"_"+xcodeVersion, // Xcode default runtime.
+			runtimeVersion,                  // Uploaded runtime.
+			runtimeVersion+"_latest")        // Latest uploaded runtime.
+	}
+	for _, searchRef := range searchRefs {
+		if err := resolveRef(ctx, packagePath, searchRef, serviceAccountJSON); err == nil {
+			return searchRef, nil
+		} else {
+			logging.Warningf(ctx, "Failed to resolve ref: %s. Error: %s", searchRef, err.Error())
+		}
+	}
+	err := errors.Reason("Failed to resolve runtime ref given runtime version: %s, xcode version: %s.", runtimeVersion, xcodeVersion).Err()
+	return "", err
+}
+
+// Resolves and installs the suitable runtime to |installPath| with
+// |runtimeVersion| and |xcodeVersion| as input.
+func installRuntime(ctx context.Context, runtimeVersion, xcodeVersion, installPath, cipdPackagePrefix, serviceAccountJSON string) error {
+	if err := os.MkdirAll(installPath, 0700); err != nil {
+		return errors.Annotate(err, "failed to create a folder %s", installPath).Err()
+	}
+
+	packagePath := cipdPackagePrefix + "/" + RuntimePackageName
+	ref, err := resolveRuntimeRef(ctx, runtimeVersion, xcodeVersion, packagePath, serviceAccountJSON)
+	if err != nil {
+		return errors.Annotate(err, "failed to resolve runtime cipd ref. Xcode version: %s, runtime version: %s", xcodeVersion, runtimeVersion).Err()
+	}
+	if err := installPackages(ctx, ref, installPath, cipdPackagePrefix, IOSRuntimeKind, serviceAccountJSON); err != nil {
+		return err
+	}
+	return nil
 }
