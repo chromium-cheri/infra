@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4031d9e1_5df85613",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:47:41Z",
+      "side": 1,
+      "message": "Nit: Would \"branch-local-manifest\" be a better name for a command?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "d2a6c10a88d53311e14638a56e4bc5f668873e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5598ebbd_00c507be",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:47:41Z",
+      "side": 1,
+      "message": "Nit: Should include required args in the usage line, to give a more realistic example of how this is called?",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "d2a6c10a88d53311e14638a56e4bc5f668873e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa04034_38ccde79",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:47:41Z",
+      "side": 1,
+      "message": "Is at least one project required? If not, specify the default behavior in the flag description.",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "d2a6c10a88d53311e14638a56e4bc5f668873e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1ca3e7_a4f5bdd1",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:47:41Z",
+      "side": 1,
+      "message": "Can use the luci/common CommaList Getter to parse directly into a list of strings, and avoid need for this extra field and `Split` line: https://pkg.go.dev/go.chromium.org/luci/common/flag#CommaList.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 12
+      },
+      "revId": "d2a6c10a88d53311e14638a56e4bc5f668873e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c2fc31_ab802ea0",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T16:47:41Z",
+      "side": 1,
+      "message": "Nit: is _ in the application name and - in the command name a common pattern in infra/cros?",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "d2a6c10a88d53311e14638a56e4bc5f668873e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
