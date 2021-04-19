@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2292c6_c601a892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-19T00:14:04Z",
+      "side": 1,
+      "message": "Typically this is run as part of the 3pp recipe, after it has applied the patches. I\u0027ve never tried running it standalone, and it might be tricky to set up due to the way it wants all of the dependent static libs in $DEPS_PREFIX.\n\nI tested locally using:\n\n$ cd 3pp\n$ ./run_locally.sh \u0027to_build\u003d[\"tools/cpython38\"]\u0027 \u0027platforms\u003dmac-arm64\u0027\n\nbut this uploads packages to the experimental/ prefix in CIPD, which you may not yet have the right permissions for.",
+      "parentUuid": "35bf24de_9fe2a2f3",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd15f26_b96811ad",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-04-16T13:25:04Z",
       "side": 1,
       "message": "This is that patch without any further changes, yes?",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5818cd40_8c42da65",
+        "filename": "3pp/cpython38/patches/0003-Backport-support-for-Mac-ARM64.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-19T00:14:04Z",
+      "side": 1,
+      "message": "Yes, other than I had to do some hand-merging to account for differences between the 3.8 branch and head.",
+      "parentUuid": "8fd15f26_b96811ad",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e8314d_dca00ca0",
+        "filename": "3pp/cpython38/patches/0005-Support-cross-compiling-to-Mac-ARM64.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-19T00:14:04Z",
+      "side": 1,
+      "message": "We don\u0027t. The previous patch I mentioned (the deleted file 0003-Allow-readelf-to-be-the-host-readelf-tool.patch) is to deal with an unrelated issue for Linux cross-compiling.\n\nI merged it with this patch because they are both touching adjacent sections of configure.ac, and it seemed easier than trying to generate two patches in the appropriate order to avoid merge conflicts.",
+      "parentUuid": "4d1e9550_0e487e53",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0113dc7d_14f83f59",
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862987dd_158f34be",
+        "filename": "3pp/ncurses/install.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-19T00:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0113dc7d_14f83f59",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b73970aa_7c5d9b85",
@@ -117,6 +189,24 @@
       "writtenOn": "2021-04-16T13:25:04Z",
       "side": 1,
       "message": "Can you write a bit more about this in the cl desc?\n\nThe usual way to set cflags with make-based builds is to build with `make CFLAGS\u003d--target\u003darm64-apple-darwin`, or even `./configure CFLAGS\u003d--target\u003darm64-apple-darwin`. IIRC you said that that didn\u0027t work since you have to build many different packages and some of them (which?) didn\u0027t like the explicit cflag, and so instead you\u0027re using this backdoor env var.\n\nHowever, it looks like you _are_ successfully changing the compiler, so maybe there could also be a `arm64-clang` bash script that just does `cc --target\u003darm64-apple-darwin \"$@\"` (or -macos, doesn\u0027t matter)?\n\nIn any case, describe the approach and the justification for it in the cl desc 😊",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46055bfc_a2bf90dd",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-19T00:14:04Z",
+      "side": 1,
+      "message": "Right, so one of my goals was to not require invasive changes to every single package\u0027s install.sh. We could theoretically set CFLAGS here instead of CCC_OVERRIDE_OPTIONS, but then we\u0027d have to make sure every install.sh that sets CFLAGS is careful to only append rather than overwrite existing CFLAGS. It\u0027s possible, potentially.\n\nAs you mention, it may also be possible to do this by overwriting CC, which may be good because we never modify it in any install.sh (on Mac, anyway). I\u0027d have to think about where the right home for a bash script for that would be. Also, I\u0027m wondering if any packages don\u0027t look at CC but rather at CXX (or other vars) that we\u0027d need to make sure to also modify?\n\nBasically I landed on CCC_OVERRIDE_OPTIONS because it seemed to universally work and not collide with anything else. But I\u0027m happy to change it if you think it\u0027s a bad idea for some reason.",
+      "parentUuid": "b73970aa_7c5d9b85",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
