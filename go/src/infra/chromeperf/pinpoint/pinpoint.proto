@@ -413,3 +413,26 @@ message CancelJobRequest {
   ];
   string reason = 2 [(google.api.field_behavior) = REQUIRED];
 }
+
+// Consumed by batchexperiment-telemetry-start to kick off a set of Pinpoint jobs
+// Consumed by batchexperiment-telemetry-analyze to determine which summary metrics should be computed
+message RunConfig {
+  string config_name = 1;
+
+  // The benchmark (example: system_health.common_desktop)
+  string benchmark = 2;
+
+  // The bot cfgs to run on (example: win-10-perf)
+  repeated string bot_configs = 3; 
+
+  // The stories to run, formatted as benchmark_name/story_name (example:
+  // system_health.common_desktop/load_news_nytimes_2019)
+  repeated string stories = 4;
+
+  // The metrics to be generated when 
+  //repeated MetricConfig metrics = ;
+}
+
+message RunConfigSet {
+  repeated RunConfig configs = 1; 
+}
