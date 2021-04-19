@@ -17,6 +17,7 @@ package cli
 import (
 	"encoding/json"
 	"fmt"
+	"infra/chromeperf/pinpoint"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -162,6 +163,21 @@ const (
 	defaultGerritHost  = "chromium-review.googlesource.com"
 	defaultRepository  = "chromium/src"
 )
+
+func (e *experimentBaseRun) GetExperiment() pinpoint.Experiment {
+	return &pinpoint.Experiment{
+		BaseCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.baseCommit,
+		},
+		ExperimentCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.expCommit,
+		},
+	}
+}
 
 // guessRepositoryDefaults returns appropriate default values for a variety of
 // flags. If no good default value can be inferred from the environment, or an
