@@ -113,6 +113,7 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 		return errors.Annotate(err, "failed to create a Pinpoint client").Err()
 	}
 
+	experiment := e.GetExperiment()
 	js := &pinpoint.JobSpec{
 		ComparisonMode: pinpoint.JobSpec_PERFORMANCE,
 		Config:         e.configuration,
@@ -120,18 +121,7 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 		// This is hard-coded for Chromium Telemetry.
 		Target: "performance_test_suite",
 		JobKind: &pinpoint.JobSpec_Experiment{
-			Experiment: &pinpoint.Experiment{
-				BaseCommit: &pinpoint.GitilesCommit{
-					Host:    e.gitilesHost,
-					Project: e.repository,
-					GitHash: e.baseCommit,
-				},
-				ExperimentCommit: &pinpoint.GitilesCommit{
-					Host:    e.gitilesHost,
-					Project: e.repository,
-					GitHash: e.expCommit,
-				},
-			},
+			Experiment: &experiment,
 		},
 		Arguments: &pinpoint.JobSpec_TelemetryBenchmark{
 			TelemetryBenchmark: newTelemetryBenchmark(
