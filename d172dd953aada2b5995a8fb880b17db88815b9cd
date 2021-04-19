@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca529ea9_083326a2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-19T18:13:28Z",
+      "side": 1,
+      "message": "Combine line 925 and line 947 logging to just one logging event.\n\nhc.LogMachineLSEChanges(Oldlse, newlse)\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/machine.go;l\u003d645\n\nAdd Rename event in change.go\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/change.go;l\u003d183?q\u003dLogMachineChanges",
+      "revId": "d172dd953aada2b5995a8fb880b17db88815b9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e43e55_121e15e4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-19T18:13:28Z",
+      "side": 1,
+      "message": "Restrict or return error in the beginning itself for browserMachineLSE/Labstaiton?\nLine 1648.",
+      "revId": "d172dd953aada2b5995a8fb880b17db88815b9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c8d30d_3f118f84",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-19T18:13:28Z",
+      "side": 1,
+      "message": "Use exists func instead.",
+      "revId": "d172dd953aada2b5995a8fb880b17db88815b9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
