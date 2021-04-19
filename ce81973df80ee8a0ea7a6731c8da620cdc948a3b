@@ -279,6 +279,24 @@
       "parentUuid": "46055bfc_a2bf90dd",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacc9220_748d4aaf",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-19T21:05:10Z",
+      "side": 1,
+      "message": "I did try the symlinking locally, but...ah, I had the arm backend disabled, durr. bryner, that\u0027s a good approach also:\n\n```\n$ ln -s out/gn/bin/clang aarch64-unknown-linux-gnu-clang\n$ ./aarch64-unknown-linux-gnu-clang -c main.c\n$ file main.o\nmain.o: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), not stripped\n\n$ ./arm64-apple-macos-clang -c main.c\n$ file main.o\nmain.o: Mach-O 64-bit arm64 object, flags:\u003c|SUBSECTIONS_VIA_SYMBOLS\u003e\n```\n\n(but, again, fine in a follow-up)",
+      "parentUuid": "280c2b98_5af3273a",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
