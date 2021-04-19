@@ -135,6 +135,30 @@
       },
       "revId": "2a23f218cad58201efbc19d9952b929881147562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a5d621_c7a9532c",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-04-19T16:43:03Z",
+      "side": 1,
+      "message": "Yeah I guess this is what structural polymorphism gets you, I don\u0027t know how I\u0027d make it better.  Guess there\u0027s no reason you can\u0027t generate git.go as well and let the generator handle the boiler plate, up to you.",
+      "parentUuid": "47649fc8_b1038912",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "2a23f218cad58201efbc19d9952b929881147562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
