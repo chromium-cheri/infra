@@ -457,7 +457,7 @@
   {
     "failure": {
       "failure": {},
-      "humanReason": "Step('build.git cl upload failed') (retcode: 1)"
+      "humanReason": "Rolls failed for the following projects: build"
     },
     "name": "$result"
   }
