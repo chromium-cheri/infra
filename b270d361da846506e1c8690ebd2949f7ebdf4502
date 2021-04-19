@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d8bd83_d4781b34",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T17:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36aebb55_0d1239d8",
+      "range": {
+        "startLine": 16,
+        "startChar": 58,
+        "endLine": 16,
+        "endChar": 81
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a985b935_5b721bd9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca734b45_8acad0cd",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T17:45:12Z",
+      "side": 1,
+      "message": "This is a great idea. Added an internal map w lazy updating.",
+      "parentUuid": "a985b935_5b721bd9",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6a33bb_1a3965cc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-19T16:39:17Z",
       "side": 1,
       "message": "Optional: If we\u0027re serious about callers examining this error (as suggested in the other thread), giving it a different type would be helpful, similar to the examples in https://blog.golang.org/go1.13-errors.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "b270d361da846506e1c8690ebd2949f7ebdf4502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c438790c_b3f738d4",
+        "filename": "go/src/infra/cros/internal/manifestutil/manifestutil.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-19T17:45:12Z",
+      "side": 1,
+      "message": "Neat, thanks. Added a missing project error type.",
+      "parentUuid": "2f6a33bb_1a3965cc",
       "range": {
         "startLine": 34,
         "startChar": 9,
