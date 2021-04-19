@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de534e35_d63bfedb",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T17:47:35Z",
+      "side": 1,
+      "message": "This should probably be a global var, so it doesn\u0027t re-compile on every fn. call. That\u0027s usually the usage of MustCompile, https://golang.org/pkg/regexp/#MustCompile: \"...It simplifies safe initialization of global variables holding compiled regular expressions.\"",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 53
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d67d584_86cf1533",
         "filename": "go/src/infra/cros/internal/branch/parser.go",
         "patchSetId": 2
@@ -14,6 +37,52 @@
       "writtenOn": "2021-04-17T00:01:26Z",
       "side": 1,
       "message": "line length",
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348aaaf4_d86259f5",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T17:47:35Z",
+      "side": 1,
+      "message": "Using the ListBranches endpoint would remove the need for a checkout (https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-branches), which might be easier for callers.\n\nI guess branching local manifests will probably require a checkout (should be possible with just the REST API, but I\u0027m not sure how the simplicity / speed of doing this with the API vs. checkout is), but maybe future callers won\u0027t have a checkout.",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5f1fbb_91de2c82",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-19T17:47:35Z",
+      "side": 1,
+      "message": "Would this return a different list from `git branch --all --r`?  And just running `branch` should save time, because we don\u0027t actually need to fetch, just list.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
       "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
