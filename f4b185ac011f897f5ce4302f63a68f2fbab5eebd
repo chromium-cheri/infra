@@ -16,6 +16,201 @@
       "message": "The bulk of the redux store functionality for the stats UI",
       "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008192a9_ff357480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Awesome, thanks for your patience while I review this CL. I\u0027m really excited to see more code for this project! I left some initial comments with some thoughts on various pieces. LMK what you think. ",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbee67d8_15272c6a",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Nit: Prefer using \u003d\u003d\u003d over \u003d\u003d in JavaScript since \u003d\u003d\u003d is more strict.\n\nFrom Google JS style guide: https://google.github.io/styleguide/jsguide.html#features-equality-checks",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527c10e0_b98d048d",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "If it\u0027s helpful, consider using our shared prpc-client.ts library to avoid duplicating logic to fetch data from a pRPC API: \n\nhttps://source.chromium.org/chromium/infra/infra/+/master:crdx/packages/prpc-client/src/prpc-client.ts \n\nYou can install prpc-client with \n\n`npm install @chopsui/prpc-client`",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78353504_24b1253c",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Nit: I think this file could benefit from a brief JS Doc at the beginning describing what it does.\n\nOne thing that would be helpful for me to understand better would be if you\u0027re using any particular Redux state organization strategy. For example, with Monorail, we like to organize using the Ducks approach: https://github.com/erikras/ducks-modular-redux",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66eecac5_72491105",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Nit: It\u0027d be helpful to have some documentation explaining what format the strings used for these keys are in.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c430e46a_e61ffb1c",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Not something we need to do right now and may be more complex than you need in the short-term, but something to consider in the future - From an initial read, it seems to me that what you\u0027re doing here with these cachedDates and cachedMetrics is similar to the patterns used by the official Redux docs to normalize Redux state shape: \n\nhttps://redux.js.org/recipes/structuring-reducers/normalizing-state-shape \n\nIn the future, it may be possible to make this logic a bit more conventional/performant (using object keys instead of Array searches) by moving it to a format closer to what\u0027s described in the Redux docs.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 4
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbde0650_ae40b16a",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Optional nit: state is a really big object with a lot of variables. One pattern I\u0027ve often found useful for documenting Redux functions that accept monolithic state variables and the like is using object destructuring in method headers. ie: \n\nInstead of\n \nstate: AppState\n\n\nWe could write: \n\n\n{cache, visibleMetrics, visibleDates}: {cache: MetricsData, visibleMetrics: string[], visibleDates: string[]}\n\nAdmittedly, it can get pretty verbose in TypeScript, but I find that it\u0027s much easier to reason about how calculateVisibleData() uses these three particular properties with these types as opposed to trying to figure out how it uses the more monolithic overall MetricsState object.",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4555714a_2c73ba6e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Nit: A one line comment on this function may be helpful.",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c617660f_b56cdd09",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-19T20:16:17Z",
+      "side": 1,
+      "message": "Are these reducers directly mutating the Redux state that\u0027s being passed in? \n\nIf so, one of Redux\u0027s essential best practices is to avoid mutating Redux state: https://redux.js.org/style-guide/style-guide#do-not-mutate-state",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
