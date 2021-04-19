@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8636b3_9afb51b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-19T23:09:34Z",
+      "side": 1,
+      "message": "\u0027After\u0027 sounds a bit like it wouldn\u0027t output the \u003d case...\n\nMaybe a nit but how about BranchesFromMilestone instead?",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e80803_52e31f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-19T23:09:34Z",
+      "side": 1,
+      "message": "I just wish wish wish, we had all this branch naming, extraction, etc, all tied up into a standard library somewhere...",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1294d4b3_97f01402",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-19T23:09:34Z",
+      "side": 1,
+      "message": "I much prefer named matchings generally, and that would simply a lot of the magic down in extractBuildNum().",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df58b588_b1b29306",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-04-19T23:09:34Z",
+      "side": 1,
+      "message": "Example branch name in func doc would be helpful.",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
