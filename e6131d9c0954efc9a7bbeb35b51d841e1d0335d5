@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea6f64c_263b5545",
+        "filename": "go/src/infra/cros/internal/git/genoptions/genoptions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T18:43:08Z",
+      "side": 1,
+      "message": "Andrew, is there any way to create an option that would add multiple flags? Ideally this would be one option that added `--single-branch --branch {branch}`.",
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

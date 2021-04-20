@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7f03c2_884b6c5b",
+        "filename": "go/src/infra/cros/internal/repo/repotool_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T18:43:08Z",
+      "side": 0,
+      "message": "While I was in here, I got rid of this package-specific fakeCommandRunner and changed tests to use cmd.FakeCommandRunner like everybody else.",
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a33421_9b86ee02",
+        "filename": "go/src/infra/cros/internal/repo/repotool_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T18:43:08Z",
+      "side": 0,
+      "message": "add TestSync",
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99b010c_73b414b1",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T18:43:08Z",
+      "side": 0,
+      "message": "this was unused",
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
