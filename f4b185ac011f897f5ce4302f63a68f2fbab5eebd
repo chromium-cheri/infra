@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b176b465_08931f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T01:19:18Z",
+      "side": 1,
+      "message": "Thanks for the initial responses! I went ahead and responded with some thoughts.",
+      "parentUuid": "cd55e716_04b2d4bd",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbee67d8_15272c6a",
@@ -129,6 +147,24 @@
       "side": 1,
       "message": "Pretty new to Redux so this may not make sense.  However, if I understand the ducks thing, it\u0027s a way to organize actions, actionTypes, and reducers?  I\u0027m trying to use the Redux Toolkit (https://redux-toolkit.js.org/) suggested way, which I believe:\n1) Auto-generates actionTypes and the action creators\n2) Wraps all the reducers in the createSlice function and exposes a metricsSlice.reducer object\n\nOne thing about this file is that almost all write operations to the state potentially kick off async loads, so the actions are not actually directly used except by the tests.  Instead everything is done via thunks, which then internally dispatch actions to mutate state.",
       "parentUuid": "78353504_24b1253c",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff1a637_ef771279",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T01:19:18Z",
+      "side": 1,
+      "message": "Yup, Ducks is just a code organization strategy for Redux - it\u0027s mostly nice because organizing Redux logic by functional areas is easy to reason about. Looking at Redux Toolkit, it seems like it could probably be used with the Ducks pattern if you wanted. \n\nI mostly find it helpful, when reading Redux code, to know if there are any particular organization conventions a particular codebase uses since Redux is unopinionated enough that different apps often use it very differently~\n\nI think adding a link to Redux Toolkit\u0027s docs somewhere in this file could be helpful to future readers since it seems to influence a lot of code patterns. \n\nDoing actions primarily through Thunks rather than directly makes sense to me - Monorail has some similar patterns where there\u0027s a lot of Redux actions that are tied to async requests, and action creators are used to wrap those actions. \n\nIt ends up looking like this: https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/reducers/hotlists.js;l\u003d437 \n\nWhich I think is similar to your Thunks,",
+      "parentUuid": "5a5036c6_585a653f",
       "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +298,30 @@
       "side": 1,
       "message": "They\u0027re not.  This leverages some fancy magic that Redux Toolkit\u0027s createSlice does to avoid mutating state: https://redux-toolkit.js.org/api/createSlice",
       "parentUuid": "c617660f_b56cdd09",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af750884_97d61918",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T01:19:18Z",
+      "side": 1,
+      "message": "That\u0027s awesome! Thanks for explaining - I didn\u0027t know about createSlice. :D",
+      "parentUuid": "98734632_61137fca",
       "range": {
         "startLine": 162,
         "startChar": 6,
