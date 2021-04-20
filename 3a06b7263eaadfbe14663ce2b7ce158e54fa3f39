@@ -16,6 +16,24 @@
       "message": "Ben,\nThank you for your review. \nHow do I roll this out?\n\nThe bot was still running with Python2. \nhttps://chromium-swarm.appspot.com/bot?a\u003dtrue\u0026e\u003dtrue\u0026id\u003dbuild32-a1--build10-a1\n\nShould I restart the host machine?",
       "revId": "3a06b7263eaadfbe14663ce2b7ce158e54fa3f39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57df9860_98db351e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-20T02:36:20Z",
+      "side": 1,
+      "message": "I think the docker image is old.\n\nchrome-bot@build32-a1:(Linux 18.04):~$ docker images\nREPOSITORY                                       TAG                 IMAGE ID            CREATED             SIZE\ngcr.io/chromium-container-registry/cros_docker   2021-01-25-15-06    b22cbf8d96bc        2 months ago        1.19GB",
+      "parentUuid": "c7d96cb8_150fee50",
+      "revId": "3a06b7263eaadfbe14663ce2b7ce158e54fa3f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
