@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28d73d7b_71626fa3",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-04-20T19:22:37Z",
+      "side": 1,
+      "message": "IIRC that is the reasoning. This will make it match the python PRESUBMIT logic in https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:presubmit_canned_checks.py;l\u003d1740 \n\nWe should probably ratchet this down (wherever the checks are implemented) over time as those references get updated.",
+      "parentUuid": "77bfa7b7_a6648b3f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94d1d689_916819da",
         "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1685d663_64f3f13a",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-04-20T19:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d1d689_916819da",
+      "range": {
+        "startLine": 103,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44d5d938_c36e74cd",
         "filename": "go/src/infra/tricium/functions/inclusive/inclusive_test.go",
         "patchSetId": 1
@@ -77,6 +125,24 @@
       "writtenOn": "2021-04-16T16:22:23Z",
       "side": 1,
       "message": "You could use \"nocheck\" comments here in the future optionally :-P",
+      "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bbb094_fd74f572",
+        "filename": "go/src/infra/tricium/functions/inclusive/inclusive_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-04-20T19:22:37Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "44d5d938_c36e74cd",
       "revId": "79b2272e2495b92d7d819f6342a78081f3c0ac1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
