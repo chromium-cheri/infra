@@ -162,7 +162,7 @@ func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommand
 		return 1
 	}
 	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
-	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
+	if err := packageRuntimeAndXcode(ctx, c.xcodePath, c.cipdPackagePrefix, c.serviceAccountJSON, ""); err != nil {
 		errors.Log(ctx, err)
 		return 1
 	}
@@ -180,7 +180,7 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 		return 1
 	}
 	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
-	if err := packageXcode(ctx, c.xcodePath, c.cipdPackagePrefix, "", c.outputDir); err != nil {
+	if err := packageRuntimeAndXcode(ctx, c.xcodePath, c.cipdPackagePrefix, "", c.outputDir); err != nil {
 		errors.Log(ctx, err)
 		return 1
 	}
