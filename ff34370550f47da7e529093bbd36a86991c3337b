@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d404329e_55e8312e",
+        "filename": "go/src/infra/cros/karte/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-20T21:45:15Z",
+      "side": 1,
+      "message": "There should be a corresponding .gitignore.\n\nSuggest rm -f to avoid errors if missing\n\nSuggest building into the top dir rather than into subdirs.",
+      "revId": "ff34370550f47da7e529093bbd36a86991c3337b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50347a4_c42d067c",
+        "filename": "go/src/infra/cros/karte/cmd/karte/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-20T21:45:15Z",
+      "side": 1,
+      "message": "should be named new* for a constructor.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "ff34370550f47da7e529093bbd36a86991c3337b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
