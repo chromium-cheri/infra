@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134bba0f_d3b95963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T18:44:11Z",
+      "side": 1,
+      "message": "Could we add tests for this CL before submitting it? I have a pending CL to enable React testing: https://chromium-review.googlesource.com/c/infra/infra/+/2837597 ",
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c39f4d3_cfd5595b",
+        "filename": "appengine/monorail/static_src/elements/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T18:44:11Z",
+      "side": 1,
+      "message": "Optional nit: If we want to be very slightly less verbose, we could potentially define a type for this particular function type and re-use it across a few places.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7fc102_7ffbb774",
+        "filename": "appengine/monorail/static_src/elements/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T18:44:11Z",
+      "side": 1,
+      "message": "Nit: Maybe a one line doc for this? I sort of miss require JS doc from non-TypeScript since human readable comments are still nice.",
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb7b8e9_cc898b0a",
+        "filename": "appengine/monorail/static_src/elements/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-20T18:44:11Z",
+      "side": 1,
+      "message": "Nit: Since these are reused, could we create shared constants for these strings?",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
