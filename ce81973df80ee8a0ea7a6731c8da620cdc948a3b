@@ -297,6 +297,24 @@
       "parentUuid": "280c2b98_5af3273a",
       "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1439dca1_d39978e4",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-20T03:05:09Z",
+      "side": 1,
+      "message": "Wow, I had no idea it could change behavior based on the name that clang is invoked as. That would be wonderful as it\u0027s more consistent with how we set up our cross-compile toolchains on Linux.\n\nThat said, this cross-compile setup for 3pp maybe semi-temporary -- we\u0027d like to just get everything bootstrapped and then run the builders on native ARM64, giving us the added ability to run tests on the packages before uploading them.",
+      "parentUuid": "cacc9220_748d4aaf",
+      "revId": "ce81973df80ee8a0ea7a6731c8da620cdc948a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
