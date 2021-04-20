@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1965eecb_c6cecca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8636b3_9afb51b5",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f7e80803_52e31f54",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54ecf01_987e54b7",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T16:58:17Z",
+      "side": 1,
+      "message": "Golang\u0027s regexp package is sadly not as succinct as the Python equivalent when it comes to regexp. I\u0027ve made the switch and it doesn\u0027t really simplify the code, although it does make it slightly less brittle.",
+      "parentUuid": "1294d4b3_97f01402",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df58b588_b1b29306",
@@ -101,6 +137,24 @@
       "writtenOn": "2021-04-19T23:09:34Z",
       "side": 1,
       "message": "Example branch name in func doc would be helpful.",
+      "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ada4104_f4564354",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-20T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df58b588_b1b29306",
       "revId": "c88b2b2550e09217e449ece486e0444c3174c347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
