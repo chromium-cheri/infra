@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd55e716_04b2d4bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-20T00:10:55Z",
+      "side": 1,
+      "message": "Thanks!  I\u0027ll update the rest of the code later to incorporate your suggestions.  Added two comments below, and really curious to hear your thoughts on the first one.",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbee67d8_15272c6a",
@@ -94,6 +111,24 @@
       "writtenOn": "2021-04-19T20:16:17Z",
       "side": 1,
       "message": "Nit: I think this file could benefit from a brief JS Doc at the beginning describing what it does.\n\nOne thing that would be helpful for me to understand better would be if you\u0027re using any particular Redux state organization strategy. For example, with Monorail, we like to organize using the Ducks approach: https://github.com/erikras/ducks-modular-redux",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5036c6_585a653f",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-20T00:10:55Z",
+      "side": 1,
+      "message": "Pretty new to Redux so this may not make sense.  However, if I understand the ducks thing, it\u0027s a way to organize actions, actionTypes, and reducers?  I\u0027m trying to use the Redux Toolkit (https://redux-toolkit.js.org/) suggested way, which I believe:\n1) Auto-generates actionTypes and the action creators\n2) Wraps all the reducers in the createSlice function and exposes a metricsSlice.reducer object\n\nOne thing about this file is that almost all write operations to the state potentially kick off async loads, so the actions are not actually directly used except by the tests.  Instead everything is done via thunks, which then internally dispatch actions to mutate state.",
+      "parentUuid": "78353504_24b1253c",
       "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +238,30 @@
       "writtenOn": "2021-04-19T20:16:17Z",
       "side": 1,
       "message": "Are these reducers directly mutating the Redux state that\u0027s being passed in? \n\nIf so, one of Redux\u0027s essential best practices is to avoid mutating Redux state: https://redux.js.org/style-guide/style-guide#do-not-mutate-state",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98734632_61137fca",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-20T00:10:55Z",
+      "side": 1,
+      "message": "They\u0027re not.  This leverages some fancy magic that Redux Toolkit\u0027s createSlice does to avoid mutating state: https://redux-toolkit.js.org/api/createSlice",
+      "parentUuid": "c617660f_b56cdd09",
       "range": {
         "startLine": 162,
         "startChar": 6,
