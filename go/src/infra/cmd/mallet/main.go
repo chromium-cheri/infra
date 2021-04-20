@@ -42,7 +42,7 @@ func getApplication() *cli.Application {
 			inventory.DutList,
 			subcommands.Section("Experiments"),
 			tasks.Recovery,
-			runlocal.RepairCmd,
+			runlocal.LabpackCmd,
 		},
 	}
 }
