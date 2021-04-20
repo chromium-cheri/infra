@@ -102,6 +102,11 @@ func updateAssetInfoFromHart(ufsAssetInfo, hartAssetInfo *ufspb.AssetInfo) *ufsp
 		// Update CostCenter if it's changed
 		ufsAssetInfo.CostCenter = hartAssetInfo.GetCostCenter()
 	}
+	if ufsAssetInfo.GetGpn() != hartAssetInfo.GetGpn() {
+		updated = true
+		// Update GPN if it's changed
+		ufsAssetInfo.Gpn = hartAssetInfo.GetGpn()
+	}
 	if ufsAssetInfo.GetGoogleCodeName() != hartAssetInfo.GetGoogleCodeName() {
 		updated = true
 		// Update GoogleCodeName if it's changed
