@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04dd5a41_427348cd",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/rename_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-20T18:22:21Z",
+      "side": 1,
+      "message": "os as default.",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d13f859_ca00f388",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/rename_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-20T18:22:21Z",
+      "side": 1,
+      "message": "print new dut info.",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8be39dda_cdbf5da9",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/rename_labstation.go",
         "patchSetId": 2
