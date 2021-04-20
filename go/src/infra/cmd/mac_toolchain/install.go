@@ -154,7 +154,12 @@ func finalizeInstall(ctx context.Context, xcodeAppPath, xcodeVersion, packageIns
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		err := RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-runFirstLaunch")
 		if err != nil {
-			return errors.Annotate(err, "failed to install Xcode packages").Err()
+			return errors.Annotate(err, "failed when invoking xcodebuild -runFirstLaunch").Err()
+		}
+		// This command is needed to avoid a potential compile time issue.
+		_, err = RunOutput(ctx, "xcrun", "simctl", "list")
+		if err != nil {
+			return errors.Annotate(err, "failed when invoking `xcrun simctl list`").Err()
 		}
 		return nil
 	})
@@ -183,6 +188,7 @@ type InstallArgs struct {
 	kind                   KindType
 	serviceAccountJSON     string
 	packageInstallerOnBots string
+	withRuntime            bool
 }
 
 func installXcode(ctx context.Context, args InstallArgs) error {
@@ -191,6 +197,16 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	}
 	if err := installPackages(ctx, args.xcodeVersion, args.xcodeAppPath, args.cipdPackagePrefix, args.kind, args.serviceAccountJSON); err != nil {
 		return err
+	}
+	simulatorDirPath := filepath.Join(args.xcodeAppPath, XcodeIOSSimulatorRuntimeRelPath)
+	_, statErr := os.Stat(simulatorDirPath)
+	// Only install the default runtime when |withRuntime| arg is true and the
+	// Xcode package installed doesn't have runtime folder (backwards
+	// compatibility for former Xcode packages).
+	if args.withRuntime && os.IsNotExist(statErr) {
+		if err := installRuntime(ctx, "", args.xcodeVersion, simulatorDirPath, args.cipdPackagePrefix, args.serviceAccountJSON); err != nil {
+			return err
+		}
 	}
 	if needToAcceptLicense(ctx, args.xcodeAppPath, args.acceptedLicensesFile) {
 		if err := acceptLicense(ctx, args.xcodeAppPath); err != nil {
