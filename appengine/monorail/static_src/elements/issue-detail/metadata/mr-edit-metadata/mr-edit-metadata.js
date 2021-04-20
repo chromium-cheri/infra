@@ -14,6 +14,7 @@ import 'elements/chops/chops-chip/chops-chip.js';
 import 'elements/framework/mr-error/mr-error.js';
 import 'elements/framework/mr-warning/mr-warning.js';
 import 'elements/help/mr-cue/mr-cue.js';
+import 'elements/react/mr-react-autocomplete.tsx';
 import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
 import {store, connectStore} from 'reducers/base.js';
 import {UserInputError} from 'shared/errors.js';
@@ -23,7 +24,7 @@ import {displayNameToUserRef, labelStringToRef, componentStringToRef,
   issueRefToString, issueRefsToStrings, filteredUserDisplayNames,
   valueToFieldValue, fieldDefToName,
 } from 'shared/convertersV0.js';
-import {isEmptyObject, equalsIgnoreCase} from 'shared/helpers.js';
+import {arrayDifference, isEmptyObject, equalsIgnoreCase} from 'shared/helpers.js';
 import {NON_EDITING_KEY_EVENTS} from 'shared/dom-helpers.js';
 import * as issueV0 from 'reducers/issueV0.js';
 import * as permissions from 'reducers/permissions.js';
@@ -378,15 +379,12 @@ export class MrEditMetadata extends connectStore(LitElement) {
         ` : ''}
         Owner:
       </label>
-      <mr-edit-field
-        id="ownerInput"
-        .name=${'Owner'}
-        .type=${'USER_TYPE'}
-        .initialValues=${this.ownerName ? [this.ownerName] : []}
-        .acType=${'owner'}
-        .placeholder=${ownerPresubmit.placeholder}
-        @change=${this._processChanges}
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="ownerInput"
+        vocabularyName="owner"
+        .defaultValue=${this.ownerName}
+        .onChange=${this._onChange.bind(this, 'owner')}
+      ></mr-react-autocomplete>
     `;
   }
 
@@ -397,16 +395,14 @@ export class MrEditMetadata extends connectStore(LitElement) {
   _renderCC() {
     return html`
       <label for="ccInput" @click=${this._clickLabelForCustomInput}>CC:</label>
-      <mr-edit-field
-        id="ccInput"
-        .name=${'CC'}
-        .type=${'USER_TYPE'}
-        .initialValues=${this._ccNames}
-        .derivedValues=${this._derivedCCs}
-        .acType=${'member'}
-        @change=${this._processChanges}
-        multi
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="ccInput"
+        vocabularyName="member"
+        .defaultValue=${this._ccNames}
+        .fixedValues=${this._derivedCCs}
+        .multiple=${true}
+        .onChange=${this._onChange.bind(this, 'cc')}
+      ></mr-react-autocomplete>
     `;
   }
 
@@ -420,15 +416,13 @@ export class MrEditMetadata extends connectStore(LitElement) {
         for="componentsInput"
         @click=${this._clickLabelForCustomInput}
       >Components:</label>
-      <mr-edit-field
-        id="componentsInput"
-        .name=${'component'}
-        .type=${'STR_TYPE'}
-        .initialValues=${componentRefsToStrings(this.components)}
-        .acType=${'component'}
-        @change=${this._processChanges}
-        multi
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="componentsInput"
+        vocabularyName="component"
+        .defaultValue=${componentRefsToStrings(this.components)}
+        .multiple=${true}
+        .onChange=${this._onChange.bind(this, 'components')}
+      ></mr-react-autocomplete>
     `;
   }
 
@@ -522,15 +516,14 @@ export class MrEditMetadata extends connectStore(LitElement) {
   _renderLabels() {
     return html`
       <label for="labelsInput" @click=${this._clickLabelForCustomInput}>Labels:</label>
-      <mr-edit-field
-        id="labelsInput"
-        .acType=${'label'}
-        .initialValues=${this.labelNames}
-        .derivedValues=${this.derivedLabels}
-        .name=${'labels'}
-        @change=${this._processChanges}
-        multi
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="labelsInput"
+        vocabularyName="label"
+        .defaultValue=${this.labelNames}
+        .fixedValues=${this.derivedLabels}
+        .multiple=${true}
+        .onChange=${this._onChange.bind(this, 'labels')}
+      ></mr-react-autocomplete>
     `;
   }
 
@@ -646,6 +639,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
     this.presubmitDebounceTimeOut = DEBOUNCED_PRESUBMIT_TIME_OUT;
     this.saving = false;
     this.isDirty = false;
+    this._values = {};
   }
 
   /** @override */
@@ -942,30 +936,28 @@ export class MrEditMetadata extends connectStore(LitElement) {
         }
       }
 
-      if (this._canEditOwner) {
-        const ownerInput = this.querySelector('#ownerInput');
-        if (ownerInput) {
-          const newOwner = ownerInput.value;
-          if (newOwner !== this.ownerName) {
-            result.ownerRef = displayNameToUserRef(newOwner);
-          }
-        }
+      if (this._values.owner !== undefined &&
+          this._values.owner !== this.ownerName) {
+        result.ownerRef = displayNameToUserRef(this._values.owner);
       }
 
-      if (this._canEditCC) {
-        this._updateDeltaWithAddedAndRemoved(
-            result, 'cc', 'ccRefs', displayNameToUserRef);
-      }
+      this._updateDeltaWithAddedAndRemoved2(
+        result, 'ccRefs', this._ccNames,
+        arrayDifference(this._values.cc, this._derivedCCs, equalsIgnoreCase),
+        displayNameToUserRef);
 
       if (this._canEditIssue) {
         const blockerAddFn = (refString) =>
           issueStringToBlockingRef({projectName, localId}, refString);
         const blockerRemoveFn = (refString) =>
           issueStringToRef(refString, projectName);
-        this._updateDeltaWithAddedAndRemoved(
-            result, 'labels', 'labelRefs', labelStringToRef);
-        this._updateDeltaWithAddedAndRemoved(
-            result, 'components', 'compRefs', componentStringToRef);
+        this._updateDeltaWithAddedAndRemoved2(
+          result, 'labelRefs', this.labelNames,
+          arrayDifference(this._values.labels, this.derivedLabels, equalsIgnoreCase),
+          labelStringToRef);
+        this._updateDeltaWithAddedAndRemoved2(
+          result, 'compRefs', componentRefsToStrings(this.components),
+          this._values.components, componentStringToRef);
         this._updateDeltaWithAddedAndRemoved(
             result, 'blockedOn', 'blockedOnRefs',
             blockerAddFn, blockerRemoveFn);
@@ -1013,6 +1005,39 @@ export class MrEditMetadata extends connectStore(LitElement) {
       delta[key + 'Remove'] = (delta[key + 'Remove'] || []).concat(
           valuesRemove.map(removeFn || addFn));
     }
+  }
+
+  /**
+   * Helper function for adding values for a single field to a delta.
+   * @param {IssueDelta} delta A delta Object that's edited in place.
+   * @param {string} fieldName Name of the field being edited.
+   * @param {string} key The key in the delta Object that changes will be
+   *   saved in.
+   * @param {function(string): any} addFn A function to specify how to format
+   *   the message for a given added field.
+   * @param {function(string): any} removeFn A function to specify how to format
+   *   the message for a given removed field.
+   */
+  _updateDeltaWithAddedAndRemoved2(delta, key, initialValues, values, addFn, removeFn) {
+    if (!values) return;
+
+    const valuesAdd = arrayDifference(values, initialValues, equalsIgnoreCase);
+    if (valuesAdd && valuesAdd.length) {
+      delta[key + 'Add'] = (delta[key + 'Add'] || []).concat(
+          valuesAdd.map(addFn));
+    }
+
+    const valuesRemove =
+        arrayDifference(initialValues, values, equalsIgnoreCase);
+    if (valuesRemove && valuesRemove.length) {
+      delta[key + 'Remove'] = (delta[key + 'Remove'] || []).concat(
+          valuesRemove.map(removeFn || addFn));
+    }
+  }
+
+  _onChange(key, event, value, _reason) {
+    this._values = {...this._values, [key]: value};
+    this._processChanges(event);
   }
 
   _processChanges(e) {
