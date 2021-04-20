@@ -1,0 +1,14 @@
+
+configs {
+    benchmark: "system_health.common_desktop"
+    bot_configs: "linux-perf"
+    bot_configs: "Win 7 Perf"
+    stories: "browse:news:cnn:2018"
+    stories: "browse:search:google:2018"
+}
+
+configs {
+    benchmark: "system_health.common_mobile"
+    bot_configs: "android-pixel2-perf"
+    stories: "load:media:youtube:2018"
+}
