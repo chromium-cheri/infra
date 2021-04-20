@@ -2,14 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from recipe_engine import post_process
+import os
+import subprocess
 
+from recipe_engine import post_process
 from PB.recipes.infra.windows_image_builder import input as input_pb
 
 DEPS = [
     'recipe_engine/platform',
     'recipe_engine/properties',
     'recipe_engine/step',
+    'windows_adk',
 ]
 
 PROPERTIES = input_pb.Inputs
@@ -22,8 +25,12 @@ def RunSteps(api, inputs):
   if not inputs.config_path:
       raise api.step.StepFailure("`config_path` is a required property")
 
+  api.windows_adk.ensure_win_adk()
+  api.windows_adk.ensure_win_adk_winpe()
+
   with api.step.nest('read user config') as r:
       r.logs['read user config'] = 'succeed'
+
 
 def GenTests(api):
 
