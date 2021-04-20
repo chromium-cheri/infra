@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381ed156_742a21dc",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-04-20T19:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d019dc8f_9925f103",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "7dde8791262e5906781ea919f9dbec951df1b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ebd8d28_0efacf01",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-20T01:18:41Z",
       "side": 1,
       "message": "if AssertWinAdkPresent is only used here, you don\u0027t need a wrapper function for it as it\u0027s actually an one-line function. The assertion error is always captured. ensure_func() could be simplified as:\n\ndef ensure_***():\n    if os.path.isdir(path):\n        // if you want to exclude this line in code coverage in unittest, add nocover\n        return # pragma: nocover \n\n    // assuming you\u0027re already in an api module class\n    with self.m.step.nest(\u0027ensure stable_version tool\u0027):\n        // infra_steps indicates whether you want to treat this as an infra failure\n        with self.m.context(infra_steps\u003dTrue): \n            install_***()",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "7dde8791262e5906781ea919f9dbec951df1b69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac371650_8471bc88",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-04-20T19:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebd8d28_0efacf01",
       "range": {
         "startLine": 81,
         "startChar": 2,
