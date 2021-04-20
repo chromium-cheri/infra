@@ -22,6 +22,30 @@
       },
       "revId": "ac747f3a0ab46c05c19562371105a751d863d3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bbdae8_5889a577",
+        "filename": "go/src/infra/cmd/mallet/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-20T20:22:26Z",
+      "side": 1,
+      "message": "The name \"run\" is not informative. It could also reasonably refer to running the production version of the command remotely. I am going to rethink and fix up the naming scheme for this bit of functionality within mallet, but I don\u0027t want to fix up the package renaming inside the moved files as part of this specific commit.",
+      "parentUuid": "791cf362_8b76261d",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "ac747f3a0ab46c05c19562371105a751d863d3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
