@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac9dc97_12c6561b",
+        "filename": "go/src/infra/cros/internal/testplan/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-04-20T18:10:12Z",
+      "side": 1,
+      "message": "nit: maybe we should add something more descriptive to the user here? Users may not understand what HasPresence() returned false might mean.",
+      "revId": "29f3a77386b15321d94be977b4c6022c7abfd67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
