@@ -9,6 +9,7 @@ package repo
 import (
 	"encoding/xml"
 	"fmt"
+	"io/ioutil"
 	"regexp"
 	"strings"
 
@@ -196,4 +197,25 @@ func UpdateManifestElements(reference *Manifest, rawManifest []byte) ([]byte, er
 	manifest = regexp.MustCompile(`\s+>`).ReplaceAllString(manifest, ">")
 
 	return []byte(manifest), nil
+}
+
+// UpdateManifestElementsInFile performs the same operation as UpdateManifestElements
+// but operates on a specific manifest file, handling all input/output.
+func UpdateManifestElementsInFile(path string, reference *Manifest) error {
+	data, err := LoadManifestFromFileRaw(path)
+	if err != nil {
+		return err
+	}
+
+	manifest := &Manifest{}
+	if err := xml.Unmarshal(data, manifest); err != nil {
+		return errors.Annotate(err, "failed to unmarshal %s", path).Err()
+	}
+
+	if data, err := UpdateManifestElements(reference, data); err != nil {
+		return err
+	} else if err := ioutil.WriteFile(path, data, 0644); err != nil {
+		return errors.Annotate(err, "failed to write manifest").Err()
+	}
+	return nil
 }

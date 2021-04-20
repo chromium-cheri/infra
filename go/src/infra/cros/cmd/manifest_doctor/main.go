@@ -28,7 +28,7 @@ func cmdLocalManifestBrancher() *subcommands.Command {
 				"Minimum milestone of branches to consider. Used directly "+
 					"in selecting release branches and indirectly for others.")
 			b.Flags.Var(luciflag.CommaList(&b.projects), "projects",
-				"Comma-separated list of project names to consider. "+
+				"Comma-separated list of project paths to consider. "+
 					"At least one project is required.")
 			return b
 		}}
