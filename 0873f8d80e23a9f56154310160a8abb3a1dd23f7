@@ -16,6 +16,190 @@
       "message": "!bump",
       "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5fda1d_d70392cb",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "\"login: admin\" no longer works on go113. Make sure this service doesn\u0027t expose any /internal/* endpoints without doing proper authorization. Looks like all of them use RequireCron, so it should be fine.\n\nAlso the entire \"handlers\" section can be removed now, since all handlers are identical.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c0b124_be867c2d",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "is this actually used? I don\u0027t think it is. gaesecrets is initialized explicitly, not as a part of the server startup.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652f73ba_f8cae658",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "is this actually used?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3f7399_4c04e392",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "This no longer exists, you can remove it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033662ae_bee844db",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "nit: move below to other go.chromum.org/luci imports",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7a5ed6_8a2b18b1",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "This will result in empty HTTP reply with status code 200. Please keep\n\n  http.Error(c.Writer, \"Internal server error\", http.StatusInternalServerError)",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272cedd8_bb6e3fe0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "nit: \n\n  mwCron :\u003d mwBase.Extend(gaemiddleware.RequireCron, config.Middleware)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89306ac_3074d3c0",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-20T21:15:09Z",
+      "side": 1,
+      "message": "these are already installed by default, so you need only:\n\n  srv.UnaryServerInterceptor \u003d config.Interceptor",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
