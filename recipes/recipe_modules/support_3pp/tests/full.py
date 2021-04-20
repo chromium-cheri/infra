@@ -683,6 +683,26 @@ def GenTests(api):
                      "read 'dir_build_tools/self_dependency/3pp.pb'"),
              api.file.read_text(spec)))
 
+  spec = '''
+  create {
+    source { script { name: "fetch.py" } }
+  }
+  create {
+    platform_re: "mac-arm64.*"
+    build { tool: "tools/self_dependency" }
+  }
+  upload { pkg_prefix: "tools" }
+  '''
+  yield (api.test('cross-compile-self-dep-mac') + api.platform('mac', 64) +
+         api.properties(GOOS='mac', GOARCH='arm64') +
+         api.properties(key_path=KEY_PATH) + api.step_data(
+             'find package specs',
+             api.file.glob_paths(['dir_build_tools/self_dependency/3pp.pb'])) +
+         api.step_data(
+             mk_name("load package specs",
+                     "read 'dir_build_tools/self_dependency/3pp.pb'"),
+             api.file.read_text(spec)))
+
   def links_include(check, step_odict, step, link_name):
     check(
         'step result for %s contained link named %s' % (step, link_name),
