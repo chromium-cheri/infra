@@ -150,7 +150,7 @@ func TestLoadManifestTree_success(t *testing.T) {
 		},
 	}
 
-	res, err := LoadManifestTree("test_data/foo.xml")
+	res, err := LoadManifestTree("test_data/foo.xml", true)
 	assert2.NilError(t, err)
 	if err = ManifestMapEq(expectedResults, res); err != nil {
 		t.Errorf(err.Error())
@@ -158,12 +158,12 @@ func TestLoadManifestTree_success(t *testing.T) {
 }
 
 func TestLoadManifestTree_bad_include(t *testing.T) {
-	_, err := LoadManifestTree("test_data/bogus.xml")
+	_, err := LoadManifestTree("test_data/bogus.xml", true)
 	assert2.ErrorContains(t, err, "bad-include.xml")
 }
 
 func TestLoadManifestTree_bad_xml(t *testing.T) {
-	_, err := LoadManifestTree("test_data/invalid.xml")
+	_, err := LoadManifestTree("test_data/invalid.xml", true)
 	assert2.ErrorContains(t, err, "unmarshal")
 }
 
@@ -203,7 +203,7 @@ func TestWrite(t *testing.T) {
 	_, err = os.Stat(tmpPath)
 	assert2.NilError(t, err)
 	// Make sure manifest was marshalled and written correctly.
-	manifestMap, err := LoadManifestTree(tmpPath)
+	manifestMap, err := LoadManifestTree(tmpPath, true)
 	assert2.NilError(t, err)
 	assert2.Assert(t, reflect.DeepEqual(manifest, manifestMap["foo.xml"]))
 }
@@ -469,7 +469,7 @@ func TestMergeManifests(t *testing.T) {
 func TestLoadManifestFromFileWithIncludes(t *testing.T) {
 	expectedProjectNames := []string{"baz", "fiz", "buz", "project"}
 
-	res, err := LoadManifestFromFileWithIncludes("test_data/foo.xml")
+	res, err := LoadManifestFromFileWithIncludes("test_data/foo.xml", true)
 	assert2.NilError(t, err)
 
 	projectNames := make([]string, len(res.Projects))
