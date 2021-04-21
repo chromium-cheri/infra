@@ -69,6 +69,24 @@
       "parentUuid": "e5ad1962_957c7176",
       "revId": "47b995aa428586c22f5cb6e58305c8d0701ed1ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a586d9d6_7baadb93",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-21T20:09:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e3e20a3_e533c183",
+      "revId": "47b995aa428586c22f5cb6e58305c8d0701ed1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
