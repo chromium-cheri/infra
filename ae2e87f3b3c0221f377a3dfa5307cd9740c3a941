@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dff6f0_6acc55cc",
+        "filename": "go/src/infra/cmd/shivas/utils/generic_rename_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-21T20:18:48Z",
+      "side": 1,
+      "message": "Nice abstraction.\n\nPut a TODO for existing rename cmds: Machine/Nic/Switch?",
+      "revId": "ae2e87f3b3c0221f377a3dfa5307cd9740c3a941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdb6ebd_68e0309d",
+        "filename": "go/src/infra/cmd/shivas/utils/generic_rename_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-21T20:18:48Z",
+      "side": 1,
+      "message": "renamedResource or renamedEntity?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "ae2e87f3b3c0221f377a3dfa5307cd9740c3a941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
