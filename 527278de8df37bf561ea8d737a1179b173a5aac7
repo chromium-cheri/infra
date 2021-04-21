@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96edf987_d864fe6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-04-21T20:42:20Z",
+      "side": 1,
+      "message": "Traffic split is currently configured to route 100% of requests back to Python.",
+      "revId": "527278de8df37bf561ea8d737a1179b173a5aac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
