@@ -16,6 +16,133 @@
       "message": "Andrew, is there any way to create an option that would add multiple flags? Ideally this would be one option that added `--single-branch --branch {branch}`.",
       "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acf9f60_cef7e0c8",
+        "filename": "go/src/infra/cros/internal/git/genoptions/genoptions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "Maybe add a new field to the Option struct here (e.g., \"AdditionalFlags\") and then define a new method on Option (e.g. \"GetFlags\") that would return name + additional flags. The Go templates can use struct fields or methods, so the template could call this method.\n\nNote that depth implies single-branch, and depth might be helpful in this case?",
+      "parentUuid": "7ea6f64c_263b5545",
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985b74e9_24cf093c",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "I think most golang tools ignore files with the regexp \"^// Code generated .* DO NOT EDIT\\.$\" (https://golang.org/pkg/cmd/go/internal/generate/). We can delete the \"MANUALLY\" and see if this improves? Or just remove the trailing whitespace. Probably do this in another CL.",
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7b35c8_5554a508",
+        "filename": "go/src/infra/cros/internal/repo/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "Nit: Should be \"marshals\"?",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964f732a_2a6d0c3d",
+        "filename": "go/src/infra/cros/internal/repo/repotool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "Nit: Shouldn\u0027t users of the package be able to pass a context if they want, e.g. for deadlines?",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103f6192_5b75c8e2",
+        "filename": "go/src/infra/cros/internal/repo/repotool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "sync?",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02dbf44_5d128b4e",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:28:15Z",
+      "side": 1,
+      "message": "Supposed to be commented out?",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 27
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
