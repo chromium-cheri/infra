@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210b77ab_b11b4e05",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/rename_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-21T06:21:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04dd5a41_427348cd",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d13f859_ca00f388",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c3246f_f8c828a2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/rename_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-21T06:21:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d13f859_ca00f388",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be39dda_cdbf5da9",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-04-19T18:17:45Z",
       "side": 1,
       "message": "Can we just use rename dut for both dut and labstation?",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0185ce5_c4e7acd2",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/rename_labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-21T06:21:55Z",
+      "side": 1,
+      "message": "It\u0027s better to have both. Will avoid a lot of enduser confusion",
+      "parentUuid": "8be39dda_cdbf5da9",
       "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
