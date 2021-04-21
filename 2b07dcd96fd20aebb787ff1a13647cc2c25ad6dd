@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19306419_baf45a75",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-21T22:39:28Z",
+      "side": 1,
+      "message": "Thanks for taking the time to think through this all.\n\nI agree with all three of your points. And branch_util did indeed get faster (by orders of magnitude) when it switched to using the REST API. Technically, though (and this is being a bit pedantic), this tool would not have the same performance jump because creating a full checkout is a prerequisite for running the tool, not part of the tool itself.\n\nIf we proceed with the model that this will primarily be run on a bot via regularly scheduled recipe, I think the checkout approach is the way to go, given that it really does not take too much time to get the checkout from cache. While this CL has been out for review I\u0027ve also finished a version of the Golang tool that uses a checkout, so I think it at least makes sense to first land that version and then potentially return for a REST API refactor after I return from OOO in May.",
+      "parentUuid": "39612f60_01f6a41f",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e5f1fbb_91de2c82",
         "filename": "go/src/infra/cros/internal/branch/parser.go",
         "patchSetId": 2

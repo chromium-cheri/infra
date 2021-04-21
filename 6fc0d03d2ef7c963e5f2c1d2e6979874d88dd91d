@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79eda5c4_3c9c8dec",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-21T22:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadea4db_b3b7f651",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de7a492a_e14e4d6c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-21T17:06:10Z",
       "side": 1,
       "message": "Optional: Consider using \"comma ok\" idiom to indicate a missing value (similar to maps): https://golang.org/doc/effective_go#maps.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff460772_152faaf8",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-21T22:39:28Z",
+      "side": 1,
+      "message": "Ack, I was also thinking of returning an error but ultimately decided that it would be a bit lighterweight to just return -1 given that this is an internal utility function and the result is just being compared to another int.\n\nFor now I\u0027ll leave it as is but maybe as this library grows (hopefully to be the single source of branch parsing logic as per engeg\u0027s wishes), we should make these functions public and more robust.",
+      "parentUuid": "de7a492a_e14e4d6c",
       "range": {
         "startLine": 33,
         "startChar": 3,
