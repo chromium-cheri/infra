@@ -61,6 +61,7 @@
     },
     "chromium.memory": {
       "excluded_builders": [
+        "android-asan",
         "Android CFI"
       ]
     },
