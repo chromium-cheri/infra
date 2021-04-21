@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39612f60_01f6a41f",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:06:10Z",
+      "side": 1,
+      "message": "Yeah, I think if assuming there\u0027s a checkout simplifies things a lot we should go with it. \n\nI was think there are some benefits to the REST API that make it worth considering:\n\n1. Can work on branches concurrently, b/c working on a branch wouldn\u0027t require it to actually be checked out (and only one branch can actually be checked out at a time). Probably better control over concurrency / parallelism overall, since it would be done by Go vs. relying on `repo -j` (not sure if we actually plan to use repo for anything though).\n\n2. Less data to get from GoB, i.e. we only need the local_manifest.xml files, which has a size \u003c\u003c the whole repo.\n\n3. No reliance / manipulation on local filesystem state, which could cause annoyance for local users (they\u0027ll have other branches checked out after the command), any complications when run on the recipe (i.e. more caching of checkouts to manage).\n\nCon is it\u0027s maybe more overhead to use the REST API to create changes, and we can\u0027t execute commands that require a full checkout.\n\nOne thing I was thinking about: Didn\u0027t branch tool move from using a checkout to using REST API and speed up a lot?",
+      "parentUuid": "3cb153d4_f92bc980",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "2b07dcd96fd20aebb787ff1a13647cc2c25ad6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e5f1fbb_91de2c82",
         "filename": "go/src/infra/cros/internal/branch/parser.go",
         "patchSetId": 2

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadea4db_b3b7f651",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:06:10Z",
+      "side": 1,
+      "message": "Nit: Won\u0027t golint complain about this? (\"Comment should start with extractBuildNum\").",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7a492a_e14e4d6c",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:06:10Z",
+      "side": 1,
+      "message": "Optional: Consider using \"comma ok\" idiom to indicate a missing value (similar to maps): https://golang.org/doc/effective_go#maps.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "6fc0d03d2ef7c963e5f2c1d2e6979874d88dd91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

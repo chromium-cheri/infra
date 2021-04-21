@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e86dbd3_3b58582e",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T17:06:10Z",
+      "side": 1,
+      "message": "Nit: compile regexp as a global var, like branchRegexp.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "623366a4ee6cd3f2a9965aad452d2fd51a55f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
