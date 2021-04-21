@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64e2a7e_3b8315ea",
+        "filename": "go/src/infra/unifiedfleet/app/controller/labstation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-21T01:32:13Z",
+      "side": 1,
+      "message": "\u003e \"refrencing\" is a possible misspelling of \"referencing\".\n\nPlease fix.",
+      "parentUuid": "189175be_32dbfe51",
+      "range": {
+        "startLine": 312,
+        "startChar": 20,
+        "endLine": 312,
+        "endChar": 30
+      },
+      "revId": "7a08336445c6961f68667735a95dac953392d66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
