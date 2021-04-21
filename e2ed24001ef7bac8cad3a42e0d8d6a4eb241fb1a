@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed24e72_479d6856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-21T22:02:35Z",
+      "side": 1,
+      "message": "great. What can I do to get your LGTM? diffing isn\u0027t really in scope of this CL.",
+      "parentUuid": "02959ef4_86ccc591",
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0203ada8_987710a6",
@@ -145,6 +163,30 @@
       "side": 1,
       "message": "It might be okay to store in git, assuming we don\u0027t change it frequently and won\u0027t grow (x2) in the next couple of years. Another approach we can take is to have it inside presubmit hook. If any DIR_METADATA is changed, we can ask user to verify diff looks good. I feel the latter is better while having the same implementation complexity.",
       "parentUuid": "877534ac_8f040505",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385b814d_a52854e2",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-21T22:02:35Z",
+      "side": 1,
+      "message": "storing in git sgtm.",
+      "parentUuid": "f4920cc9_af798fdf",
       "range": {
         "startLine": 41,
         "startChar": 18,
