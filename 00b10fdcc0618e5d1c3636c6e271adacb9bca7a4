@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb645db_c76fa89d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-21T00:51:20Z",
+      "side": 1,
+      "message": "We are still not enabling syncMachinestoAsset?",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec126ba_8e57f1b5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/assetinfo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-21T00:51:20Z",
+      "side": 1,
+      "message": "move to a different CL. Easier for reverting.",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
