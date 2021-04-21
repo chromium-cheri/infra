@@ -318,8 +318,8 @@ func (p *Project) GetAnnotation(name string) (string, bool) {
 
 // LoadManifestFromFile loads the manifest at the given file into a
 // Manifest struct.
-func LoadManifestFromFile(file string) (Manifest, error) {
-	manifestMap, err := LoadManifestTree(file)
+func LoadManifestFromFile(file string, resolveImplicitLinks bool) (Manifest, error) {
+	manifestMap, err := LoadManifestTree(file, resolveImplicitLinks)
 	if err != nil {
 		return Manifest{}, err
 	}
@@ -343,8 +343,8 @@ func LoadManifestFromFileRaw(file string) ([]byte, error) {
 
 // LoadManifestFromFileWithIncludes loads the manifest at the given files but also
 // calls MergeManifests to resolve includes.
-func LoadManifestFromFileWithIncludes(file string) (*Manifest, error) {
-	manifestMap, err := LoadManifestTree(file)
+func LoadManifestFromFileWithIncludes(file string, resolveImplicitLinks bool) (*Manifest, error) {
+	manifestMap, err := LoadManifestTree(file, resolveImplicitLinks)
 	if err != nil {
 		return nil, err
 	}
@@ -382,7 +382,7 @@ func (m *Manifest) ResolveImplicitLinks() *Manifest {
 // LoadManifestTree loads the manifest at the given file path into
 // a Manifest struct. It also loads all included manifests.
 // Returns a map mapping manifest filenames to file contents.
-func LoadManifestTree(file string) (map[string]*Manifest, error) {
+func LoadManifestTree(file string, resolveImplicitLinks bool) (map[string]*Manifest, error) {
 	results := make(map[string]*Manifest)
 
 	data, err := ioutil.ReadFile(file)
@@ -394,14 +394,16 @@ func LoadManifestTree(file string) (map[string]*Manifest, error) {
 		return nil, errors.Annotate(err, "failed to unmarshal %s", file).Err()
 	}
 	manifest.XMLName = xml.Name{}
-	manifest = manifest.ResolveImplicitLinks()
+	if resolveImplicitLinks {
+		manifest = manifest.ResolveImplicitLinks()
+	}
 	results[filepath.Base(file)] = manifest
 
 	// Recursively fetch manifests listed in "include" elements.
 	for _, incl := range manifest.Includes {
 		// Include paths are relative to the manifest location.
 		inclPath := filepath.Join(filepath.Dir(file), incl.Name)
-		subResults, err := LoadManifestTree(inclPath)
+		subResults, err := LoadManifestTree(inclPath, resolveImplicitLinks)
 		if err != nil {
 			return nil, err
 		}
@@ -459,7 +461,7 @@ func GetRepoToRemoteBranchToSourceRootFromManifests(ctx context.Context, authedC
 // GetRepoToRemoteBranchToSourceRootFromManifestFile constructs a Gerrit project to path
 // mapping by reading manifests from the specified root manifest file.
 func GetRepoToRemoteBranchToSourceRootFromManifestFile(file string) (map[string]map[string]string, error) {
-	manifests, err := LoadManifestTree(file)
+	manifests, err := LoadManifestTree(file, true)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to load local manifest %s", file).Err()
 	}
