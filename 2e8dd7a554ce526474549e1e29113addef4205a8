@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5075d3a7_0a53e3f4",
+        "filename": "appengine/monorail/static_src/elements/react/ReactAutocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-21T18:23:31Z",
+      "side": 1,
+      "message": "Ahh, that\u0027s a shame. We can leave it, then.",
+      "parentUuid": "4c6ae7ab_5a284068",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7fc102_7ffbb774",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Done. The TS style guide has guidance on JSDoc comments. Apparently any comments with /** */ are parsed by tools.\ngo/tsstyle#jsdoc-vs-comments\n\nAdded some details about what ReactAutocomplete and ReduxAutocomplete are and why they differ.",
       "parentUuid": "bf7fc102_7ffbb774",
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f2f3d0_eb7f71ea",
+        "filename": "appengine/monorail/static_src/elements/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-21T18:23:31Z",
+      "side": 1,
+      "message": "Awesome, thanks for the comments.",
+      "parentUuid": "e6889f43_16815c48",
       "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +179,30 @@
       "side": 1,
       "message": "Less convinced about the utility of string constants if typos are going to be caught by the typechecker.",
       "parentUuid": "9fb7b8e9_cc898b0a",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "2e8dd7a554ce526474549e1e29113addef4205a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e58327_3561a246",
+        "filename": "appengine/monorail/static_src/elements/react/mr-react-autocomplete.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-21T18:23:31Z",
+      "side": 1,
+      "message": "Good point. There could still be typos in the switch statements, though, right? IIUC, typechecking would mostly protect against vocabularyName not having typos.",
+      "parentUuid": "c30f941e_c3fd5686",
       "range": {
         "startLine": 119,
         "startChar": 9,
