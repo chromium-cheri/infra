@@ -16,6 +16,23 @@
       "message": "I\u0027m CCing all analyzer owners here as FYI: After landing and deploying this, and before crbug.com/1201312 is resolved, the source of truth for analyzer owner/component would be in tricium source code instead of in the tricium config for your project.",
       "revId": "1e9fd412aa2cd44fae26faacbb2598d0052e7c08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be06bc6f_277079a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-21T19:38:38Z",
+      "side": 1,
+      "message": "This is LGTM. I can\u0027t say i\u0027m super happy about email hardcoding right here, but i\u0027m also not convinced rolling out new server-side config is worth the effort.",
+      "revId": "1e9fd412aa2cd44fae26faacbb2598d0052e7c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
