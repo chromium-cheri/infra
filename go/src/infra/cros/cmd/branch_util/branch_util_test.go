@@ -642,7 +642,7 @@ func TestCreate(t *testing.T) {
 	}
 
 	// Set exported var with working manifest
-	branch.WorkingManifest, err = repo.LoadManifestFromFile(workingManifest.Name())
+	branch.WorkingManifest, err = repo.LoadManifestFromFile(workingManifest.Name(), true)
 	if err != nil {
 		t.Error("Error: Failed to set brach.WorkingManifest")
 		return

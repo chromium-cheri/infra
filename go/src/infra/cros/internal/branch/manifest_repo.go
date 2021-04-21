@@ -195,7 +195,7 @@ func (m *ManifestRepo) listManifests(rootPaths []string) ([]string, error) {
 
 	for _, path := range rootPaths {
 		path = filepath.Join(m.ProjectCheckout, path)
-		manifestMap, err := loadManifestTree(path)
+		manifestMap, err := loadManifestTree(path, true)
 		if err != nil {
 			// It is only correct to continue when a file does not exist,
 			// not because of other errors (like invalid XML).

@@ -157,7 +157,7 @@ func InitWorkingManifest(manifestURL, br string) error {
 	manifestPath := filepath.Join(ManifestCheckout, "default.xml")
 
 	// Read in manifest from file (and resolve includes).
-	manifest, err := repo.LoadManifestFromFileWithIncludes(manifestPath)
+	manifest, err := repo.LoadManifestFromFileWithIncludes(manifestPath, true)
 	if err != nil {
 		return errors.Annotate(err, "failed to load manifests").Err()
 	}
