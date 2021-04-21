@@ -149,7 +149,7 @@ func (c *createBranch) Run(a subcommands.Application, args []string,
 
 	if c.file != "" {
 		// Branch from file.
-		file, err := repo.LoadManifestFromFileWithIncludes(c.file)
+		file, err := repo.LoadManifestFromFileWithIncludes(c.file, true)
 		if err != nil {
 			branch.LogErr(errors.Annotate(err, "Error: Failed to load manifest from file ").Err().Error())
 			return 1
@@ -174,7 +174,7 @@ func (c *createBranch) Run(a subcommands.Application, args []string,
 			branch.LogErr("%s\n", err.Error())
 			return 1
 		}
-		branch.WorkingManifest, err = repo.LoadManifestFromFile(wm.Name())
+		branch.WorkingManifest, err = repo.LoadManifestFromFile(wm.Name(), true)
 		if err != nil {
 			err = errors.Annotate(err, "failed to load manifests").Err()
 			branch.LogErr("%s\n", err.Error())

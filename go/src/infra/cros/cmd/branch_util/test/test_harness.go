@@ -529,7 +529,7 @@ func (r *CrosRepoHarness) AssertManifestProjectRepaired(
 
 	for _, file := range manifestFiles {
 		filePath := filepath.Join(tmpDir, file)
-		manifest, err := repo.LoadManifestFromFile(filePath)
+		manifest, err := repo.LoadManifestFromFile(filePath, true)
 		if err != nil {
 			return errors.Annotate(err, "failed to load manifest file %s", file).Err()
 		}
