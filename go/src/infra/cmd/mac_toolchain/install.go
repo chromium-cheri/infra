@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -15,25 +16,42 @@ import (
 	"go.chromium.org/luci/common/system/filesystem"
 )
 
-func installPackages(ctx context.Context, xcodeVersion, xcodeAppPath, cipdPackagePrefix string, kind KindType, serviceAccountJSON string) error {
+// Installs the cpid package to |rootPath| of specified |kind|, find package
+// as input |cipdPackagePrefix| & |ref|.
+func installPackages(ctx context.Context, ref, rootPath, cipdPackagePrefix string, kind KindType, serviceAccountJSON string) error {
 	cipdArgs := []string{
 		"-ensure-file", "-",
-		"-root", xcodeAppPath,
+		"-root", rootPath,
 	}
 	if serviceAccountJSON != "" {
 		cipdArgs = append(cipdArgs, "-service-account-json", serviceAccountJSON)
 	}
 	cipdCheckArgs := append([]string{"puppet-check-updates"}, cipdArgs...)
 	cipdEnsureArgs := append([]string{"ensure"}, cipdArgs...)
-	ensureSpec := cipdPackagePrefix + "/mac " + xcodeVersion + "\n"
-	if kind == iosKind {
-		ensureSpec += cipdPackagePrefix + "/ios " + xcodeVersion + "\n"
+
+	ensureSpec := ""
+	switch kind {
+	case macKind:
+		ensureSpec += fmt.Sprintf("%s/%s %s\n", cipdPackagePrefix, MacPackageName, ref)
+	case iosKind:
+		ensureSpec += fmt.Sprintf("%s/%s %s\n%s/%s %s\n", cipdPackagePrefix, MacPackageName, ref, cipdPackagePrefix, IosPackageName, ref)
+	case iosRuntimeKind:
+		ensureSpec += fmt.Sprintf("%s/%s %s\n", cipdPackagePrefix, IosRuntimePackageName, ref)
+	default:
+		return errors.Reason("unknown package kind: %s", kind).Err()
 	}
+
 	// Check if `cipd ensure` will do something. Note: `cipd puppet-check-updates`
 	// returns code 0 when `cipd ensure` has work to do, and "fails" otherwise.
 	// TODO(sergeyberezin): replace this with a better option when
 	// https://crbug.com/788032 is fixed.
 	if err := RunWithStdin(ctx, ensureSpec, "cipd", cipdCheckArgs...); err != nil {
+		// The rest logic ensures the Xcode is intact so it only applies to
+		// iosKind or macKind.
+		if kind != macKind && kind != iosKind {
+			return nil
+		}
+		xcodeAppPath := rootPath
 		// Sometimes Xcode cache in bots loses Contents/Developer/usr and CIPD
 		// doesn't check if the package is intact. Add an additional check and
 		// only return when the directory exists.
@@ -61,8 +79,8 @@ func installPackages(ctx context.Context, xcodeVersion, xcodeAppPath, cipdPackag
 	//
 	// TODO(sergeyberezin): remove this once crbug.com/803158 is resolved and all
 	// currently used Xcode versions are re-uploaded.
-	if err := RunCommand(ctx, "chmod", "-R", "u+w", xcodeAppPath); err != nil {
-		return errors.Annotate(err, "failed to update Xcode.app permissions in %s", xcodeAppPath).Err()
+	if err := RunCommand(ctx, "chmod", "-R", "u+w", rootPath); err != nil {
+		return errors.Annotate(err, "failed to update package permissions in %s for %s", rootPath, kind).Err()
 	}
 	return nil
 }
