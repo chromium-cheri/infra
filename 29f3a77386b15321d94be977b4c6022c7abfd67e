@@ -16,6 +16,24 @@
       "message": "nit: maybe we should add something more descriptive to the user here? Users may not understand what HasPresence() returned false might mean.",
       "revId": "29f3a77386b15321d94be977b4c6022c7abfd67e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4f9d7a_7559d7d5",
+        "filename": "go/src/infra/cros/internal/testplan/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-21T16:30:10Z",
+      "side": 1,
+      "message": "Changed this to check that the requirement is a singular message field, since this is an expectation of all requirements anyway, and it is a subset of the HasPresence check, but is probably easier to understand.\n\nAdded comment about why it must be a singular message. Since this is only determined by `requirementFields` and the proto schema, it should be impossible for code that passes unit tests, i.e. it is something people editing the code might see, but not the end users that call `test_plan validate ...` (why I thought a panic instead of error made sense).",
+      "parentUuid": "0ac9dc97_12c6561b",
+      "revId": "29f3a77386b15321d94be977b4c6022c7abfd67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
