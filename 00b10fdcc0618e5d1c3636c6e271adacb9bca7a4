@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62108ccf_af059b96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-21T12:18:53Z",
+      "side": 1,
+      "message": "you mean syncMachinesFromAssets? suggest to enable it in a separate CL and carefully check what\u0027s synced...",
+      "parentUuid": "fbb645db_c76fa89d",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec126ba_8e57f1b5",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/assetinfo.proto",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-21T00:51:20Z",
       "side": 1,
       "message": "move to a different CL. Easier for reverting.",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302577e3_731d0322",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/assetinfo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-21T12:18:53Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6ec126ba_8e57f1b5",
       "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
