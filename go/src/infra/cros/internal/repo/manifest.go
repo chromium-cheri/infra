@@ -394,7 +394,6 @@ func LoadManifestTree(file string) (map[string]*Manifest, error) {
 		return nil, errors.Annotate(err, "failed to unmarshal %s", file).Err()
 	}
 	manifest.XMLName = xml.Name{}
-	manifest = manifest.ResolveImplicitLinks()
 	results[filepath.Base(file)] = manifest
 
 	// Recursively fetch manifests listed in "include" elements.
