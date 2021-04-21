@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e329514_7006fbfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-21T20:55:33Z",
+      "side": 1,
+      "message": "Presubmit fails due to govet; skipping because we don\u0027t plan to fix the warning (it\u0027s non-trivial).",
+      "revId": "36aeaddc7885881d869fa94608692dff2a696e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
