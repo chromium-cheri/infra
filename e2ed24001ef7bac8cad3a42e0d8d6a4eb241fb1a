@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b635243a_7f7e1518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-21T03:24:59Z",
+      "side": 1,
+      "message": "Josip, WDYT about the semantics?",
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0203ada8_987710a6",
@@ -62,6 +79,30 @@
       "side": 1,
       "message": "Well, the difference between changing a function and metadata is that function will probably fail due to unit and integration tests, whereas this will be a silent thing.\n\nI feel we will hit the issue fairly soon if import is used extensively. E.g. it\u0027s enough that one modifies COMMON_METADATA file and moves some of its content to its parent.\n\nAssuming metadata files are not frequently updated and dirmd output is fairly small (less than 1MB), we could store it in the repo. Would that be okay? If not, diff could be sufficient if folks do actually check it.",
       "parentUuid": "3f9b3d8c_23913946",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877534ac_8f040505",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-21T03:24:59Z",
+      "side": 1,
+      "message": "It is 655KB.",
+      "parentUuid": "3d75f2dc_0ffc5b42",
       "range": {
         "startLine": 41,
         "startChar": 18,
