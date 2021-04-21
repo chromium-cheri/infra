@@ -201,7 +201,7 @@ func TestRepairManifestsOnDisk(t *testing.T) {
 	err = manifestRepo.RepairManifestsOnDisk(branchMap)
 	assert.NilError(t, err)
 	// Read repaired manifests from disk, check expectations.
-	defaultManifestMap, err := repo.LoadManifestTree(manifestPath["default.xml"])
+	defaultManifestMap, err := repo.LoadManifestTree(manifestPath["default.xml"], true)
 
 	assert.NilError(t, err)
 	assert.Assert(t,
@@ -209,7 +209,7 @@ func TestRepairManifestsOnDisk(t *testing.T) {
 	assert.Assert(t,
 		reflect.DeepEqual(defaultManifest, *defaultManifestMap["default.xml"]))
 
-	officialManifestMap, err := repo.LoadManifestTree(manifestPath["official.xml"])
+	officialManifestMap, err := repo.LoadManifestTree(manifestPath["official.xml"], true)
 	assert.NilError(t, err)
 	assert.Assert(t,
 		reflect.DeepEqual(officialManifest, *officialManifestMap["official.xml"]))
