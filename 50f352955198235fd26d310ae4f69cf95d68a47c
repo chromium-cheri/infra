@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010146093",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2840614?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30202709_399b8b56",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-22T00:45:46Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "50f352955198235fd26d310ae4f69cf95d68a47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010146093",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2840614?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d7ebbca_a37b6646",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-22T00:45:46Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "50f352955198235fd26d310ae4f69cf95d68a47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010146093",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2840614?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ca68f71_57750128",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-22T00:45:46Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "50f352955198235fd26d310ae4f69cf95d68a47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
