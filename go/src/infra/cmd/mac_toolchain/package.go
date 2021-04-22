@@ -260,6 +260,25 @@ func packageXcode(ctx context.Context, xcodeAppPath string, cipdPackagePrefix, s
 	return nil
 }
 
+// Packages runtime & rest of Xcode.
+func packageRuntimeAndXcode(ctx context.Context, xcodeAppPath string, cipdPackagePrefix, serviceAccountJSON, outputDir string) error {
+	runtimePath := filepath.Join(xcodeAppPath, XcodeIOSSimulatorRuntimeRelPath, XcodeIOSSimulatorRuntimeFilename)
+	packageRuntimeArgs := PackageRuntimeArgs{
+		xcodeAppPath:       xcodeAppPath,
+		runtimePath:        runtimePath,
+		cipdPackagePrefix:  cipdPackagePrefix,
+		serviceAccountJSON: serviceAccountJSON,
+		outputDir:          outputDir,
+	}
+	if err := packageRuntime(ctx, packageRuntimeArgs); err != nil {
+		return errors.Annotate(err, "Error when packaging runtime.").Err()
+	}
+	if err := packageXcode(ctx, xcodeAppPath, cipdPackagePrefix, serviceAccountJSON, outputDir); err != nil {
+		return errors.Annotate(err, "Error when packaging rest of Xcode.").Err()
+	}
+	return nil
+}
+
 // PackageRuntimeArgs are the parameters for packageRuntime() to keep them
 // manageable.
 type PackageRuntimeArgs struct {
