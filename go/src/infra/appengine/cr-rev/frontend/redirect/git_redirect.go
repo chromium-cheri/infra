@@ -93,7 +93,7 @@ func (r *codesearchRedirect) Diff(c1, c2 models.Commit) (string, error) {
 	}
 
 	url = fmt.Sprintf(
-		"%s%s/+/%s...%s",
+		"%s%s/+/%s..%s",
 		url, c1.Repository, c1.CommitHash, c2.CommitHash)
 	return url, nil
 }
