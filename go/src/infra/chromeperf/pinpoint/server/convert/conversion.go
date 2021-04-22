@@ -296,6 +296,7 @@ func jsonJobToProto(l *jsonJob) (*pinpoint.Job, error) {
 				}
 			}(),
 		},
+		StepLables: l.StepLabels,
 	}
 
 	// Only set ResultFiles if the job is finished, as documented in the API.
