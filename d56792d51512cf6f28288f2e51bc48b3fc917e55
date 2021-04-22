@@ -34,6 +34,24 @@
       "parentUuid": "aba18304_a5d88a49",
       "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e641d7b1_bb34659c",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-04-22T23:34:16Z",
+      "side": 0,
+      "message": "Just to be clear, I could rename ConvertFromJSON() to NewGTestResult() or add a nil check inside ToProtos(), instead, but found that moving r.buf to ToProtos() was the easiest choice.",
+      "parentUuid": "3d9db0da_e181e09f",
+      "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
