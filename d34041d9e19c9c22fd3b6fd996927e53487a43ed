@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ff7aa8_fb3f669c",
+        "filename": "go/src/infra/cros/karte/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-22T23:14:07Z",
+      "side": 1,
+      "message": "I tried adding a dependency and it breaks the build. `sudo` cleans the environment, so `sudo make docker` would fail if `docker` depended on build.\n\nI added an @ so it\u0027s invisible by default",
+      "parentUuid": "5e390bb7_72535778",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "d34041d9e19c9c22fd3b6fd996927e53487a43ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dc36b2a_d043b36b",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-04-20T23:26:34Z",
       "side": 1,
       "message": "You should build the binary in the dockerfile too, for reproducibility and such.",
+      "revId": "d34041d9e19c9c22fd3b6fd996927e53487a43ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18202c9_07c1122b",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-22T23:14:07Z",
+      "side": 1,
+      "message": "That is at odds with what UFS does and figuring out how to pull in enough of the toolchain that the build succeeds is nontrivial. I will add a TODO.",
+      "parentUuid": "5dc36b2a_d043b36b",
       "revId": "d34041d9e19c9c22fd3b6fd996927e53487a43ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
