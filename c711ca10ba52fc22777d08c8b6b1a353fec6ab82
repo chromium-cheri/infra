@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6d2360_b5d1d856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-22T04:05:22Z",
+      "side": 1,
+      "message": "Can the labels ",
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0efa9442_8a2bc1d1",
@@ -82,6 +99,29 @@
         "startChar": 18,
         "endLine": 365,
         "endChar": 29
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0993425_4c1085f2",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-22T04:05:22Z",
+      "side": 1,
+      "message": "Can the labels be associated with the attempts instead? I guess I\u0027m missing why we need this at this level.",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 27
       },
       "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
