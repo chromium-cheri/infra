@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4ecd6a_fe80fff4",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T08:38:15Z",
+      "side": 1,
+      "message": "I guess the intention here is provide a better name for understanding because quests is some internal concept from a legacy system. I\u0027m fine with making it same as the source.",
+      "parentUuid": "9e69d6cf_3936d725",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "3556868032fb4a496638f45ac146823eec089f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0104ff3_fbd1737f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-22T06:23:20Z",
       "side": 1,
       "message": "Can we add an assertion that we can find the label in one of the three labels we expect to see -- \u0027Build\u0027, \u0027Test\u0027, \u0027Get values\u0027?",
+      "range": {
+        "startLine": 963,
+        "startChar": 6,
+        "endLine": 963,
+        "endChar": 35
+      },
+      "revId": "3556868032fb4a496638f45ac146823eec089f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6e8d9a_63b8e5e6",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T08:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0104ff3_fbd1737f",
       "range": {
         "startLine": 963,
         "startChar": 6,
