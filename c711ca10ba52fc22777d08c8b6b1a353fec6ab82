@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd02efca_9f7c8e41",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T06:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0efa9442_8a2bc1d1",
+      "range": {
+        "startLine": 1505,
+        "startChar": 1,
+        "endLine": 1505,
+        "endChar": 11
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14fcea8_9e62dae9",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-22T04:02:35Z",
       "side": 1,
       "message": "Typo: “each”",
+      "range": {
+        "startLine": 364,
+        "startChar": 44,
+        "endLine": 364,
+        "endChar": 49
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712354bc_4c85f38f",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T06:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14fcea8_9e62dae9",
       "range": {
         "startLine": 364,
         "startChar": 44,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6715b8c_a0c127df",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T06:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42fcb7bb_dabf50f7",
+      "range": {
+        "startLine": 365,
+        "startChar": 18,
+        "endLine": 365,
+        "endChar": 29
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0993425_4c1085f2",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-04-22T04:05:22Z",
       "side": 1,
       "message": "Can the labels be associated with the attempts instead? I guess I\u0027m missing why we need this at this level.",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 27
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444117cd_43e1248e",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/convert/conversion.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-22T06:13:50Z",
+      "side": 1,
+      "message": "Move the label into execution. We may have more dynamic executions so it can be more flexible for us to label the step.",
+      "parentUuid": "d0993425_4c1085f2",
       "range": {
         "startLine": 299,
         "startChar": 2,
