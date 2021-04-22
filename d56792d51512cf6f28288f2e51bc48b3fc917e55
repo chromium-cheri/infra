@@ -16,6 +16,24 @@
       "message": "curious why it was removed from here",
       "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9db0da_e181e09f",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-04-22T23:30:51Z",
+      "side": 0,
+      "message": "It removed it, because\n\n1) GTestResult.ToProtos() panic, if ConvertFromJSON() was not called before.\n2) ConvertFromJSON() can be called only if GTestResult{} is constructed, but there is no NewGTestResult{}.\n3) I don\u0027t find any docs mentioning that ConvertFromJSON must be called prior to ToProtos(), or panic().\n\nI felt like declaring buf as a field of GTestResult just makes GTestResult broken half way w/o gaining visible benefits. The only benefit I can think of r.buf is if a GTestResult object is reused with different ConvertFromJSON() inputs, but ConvertFromJSON() always creates a new r.buf instance.\n\nBy moving r.buf inside ToProtos() as a local variable, GTestResult{} doesn\u0027t have any of the above isseus. JSONTest.ToProtos() was implemented in this way for the same, I guess?",
+      "parentUuid": "aba18304_a5d88a49",
+      "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
