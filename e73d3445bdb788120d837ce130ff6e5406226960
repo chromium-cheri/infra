@@ -22,6 +22,30 @@
       },
       "revId": "e73d3445bdb788120d837ce130ff6e5406226960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33878d5f_c04e29d3",
+        "filename": "go/src/infra/tools/result_adapter/json.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-04-22T22:06:53Z",
+      "side": 1,
+      "message": "toProtos(\n  // special. ctx is always located as the first arg.\n  ctx context.Context\n\n  // dest is another special. It\u0027s not really an input.\n  // It\u0027s a storage where the outputs are stored.\n  dest *[]*sinkpb.TestResult,\n\n  // another special arg. buf is not an input, either.\n  // It is used as an interim storage to increase memory efficiency.\n  // However, it has nothing to do with the business logic directly.\n  buf *butes.Buffer\n\n  // Below args are input args that are handled by the business logic directly.\n  globalTags\n  normPathToFullPath\n  testLocations\n  ...\n  // perhaps, if more params have to be added in the future, it will likely\n  // because of additional business requirements, and it\u0027d seem reasonable to\n  // be placed in this arg group?\n)\n\n\nI thought that it makes sense to group args in the above layout, but I\u0027m open to revert this change, as it can also be just my personal preference.",
+      "parentUuid": "66f9a4a8_b42a5746",
+      "range": {
+        "startLine": 300,
+        "startChar": 79,
+        "endLine": 300,
+        "endChar": 113
+      },
+      "revId": "e73d3445bdb788120d837ce130ff6e5406226960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
