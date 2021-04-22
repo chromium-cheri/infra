@@ -51,6 +51,156 @@
       "message": "Do we need to decouple these changes so that it passes presubmit?",
       "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730862f8_4d88019e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "I think you have to add unittest together with api.py, or add more \"# pragma: nocover\" to skip unittest check. Without unittest you will get some failure msg like `FATAL: Insufficient coverage...` in presubmit.\n\nYou can run `./recipies.py test train` locally in this repo to check the failures when your debug.\n\nAlso there seems existing several python grammar errors. I find some but probably not full of it. Adding unittest will automatically find them.`",
+      "parentUuid": "47dcb9ef_42db2106",
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99488d5a_e7e02d99",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "For the error of \"no module named windows_adk ...\", you need a windows_adk/__init__.py to claim this module:\n\nin __init__.py:\n\nDEPS \u003d [\n    \u0027recipe_engine/cipd\u0027,\n    \u0027recipe_engine/context\u0027,\n    \u0027recipe_engine/step\u0027,\n]\n\n\nin api.py:\n\nomit your DEPS code\n\nimport os\nimport subprocess\n\nfrom recipe_engine import recipe_api\nfrom recipe_engine.recipe_api import Property\n\nclass WindowsADKApi(recipe_api.RecipeApi):\n...",
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabad1a2_43bb5ca7",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d34833_6a55fd45",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "first the default value cannot work with args/kwargs well in python2 I think. Secondly, even if you want to pass in a win_adk_dir without a default value, you have to define it as a PROPERTY, e.g. in __init__.py, you claim that\n\nfrom recipe_engine.recipe_api import Property\n\nPROPERTIES \u003d {\n  \u0027$infra/windows_adk\u0027: Property(\n    help\u003d\u0027Properties specifically for the infra windows_sdk module.\u0027,\n    param_name\u003d\u0027win_adk_dir\u0027,\n    kind\u003dstr,\n    default\u003d\"whatever the default value is\",\n  )\n}\n\nthen you can reference it here:\ndef __init__(self, win_adk_dir, *args, **kwargs):\n...\n\nOtherwise, you probably want to pop it from kwargs, e.g. kwargs.pop(\u0027win_adk_dir\u0027, WIN_ADK_DIR)",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 73
+      },
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ae69e2_ad279086",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "cannot use a self.** as default value. Either use const WIN_ADK_DIR, or set it to self._win_adk_dir inside the function if path is empty",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c1da71_e3220754",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901ef01a_52d5f56e",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-22T06:02:49Z",
+      "side": 1,
+      "message": "should these be const also?",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 71
+      },
+      "revId": "3385fd60518882329f6cce4fe71e03f6fe1c2c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
