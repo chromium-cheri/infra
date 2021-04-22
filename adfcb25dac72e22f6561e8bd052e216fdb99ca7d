@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c24d8a_01ba315e",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-22T05:17:53Z",
+      "side": 1,
+      "message": "Curious why two different versions of this one are needed?",
+      "range": {
+        "startLine": 950,
+        "startChar": 30,
+        "endLine": 950,
+        "endChar": 35
+      },
+      "revId": "adfcb25dac72e22f6561e8bd052e216fdb99ca7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
