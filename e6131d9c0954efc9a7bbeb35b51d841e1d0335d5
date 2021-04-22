@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca99643_0c652965",
+        "filename": "go/src/infra/cros/internal/git/genoptions/genoptions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "OK, I\u0027ll work on this in a follow-on CL.",
+      "parentUuid": "5acf9f60_cef7e0c8",
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "985b74e9_24cf093c",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4f7421_3ef5f57a",
+        "filename": "go/src/infra/cros/internal/git/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "985b74e9_24cf093c",
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f7b35c8_5554a508",
@@ -66,6 +102,30 @@
       "writtenOn": "2021-04-21T17:28:15Z",
       "side": 1,
       "message": "Nit: Should be \"marshals\"?",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 20
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c15135f_6ef5d211",
+        "filename": "go/src/infra/cros/internal/repo/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7b35c8_5554a508",
       "range": {
         "startLine": 517,
         "startChar": 11,
@@ -99,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b90ced5_37cc28c4",
+        "filename": "go/src/infra/cros/internal/repo/repotool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964f732a_2a6d0c3d",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "103f6192_5b75c8e2",
@@ -122,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecded22d_4005e3b4",
+        "filename": "go/src/infra/cros/internal/repo/repotool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "103f6192_5b75c8e2",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02dbf44_5d128b4e",
@@ -135,6 +243,30 @@
       "writtenOn": "2021-04-21T17:28:15Z",
       "side": 1,
       "message": "Supposed to be commented out?",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 27
+      },
+      "revId": "e6131d9c0954efc9a7bbeb35b51d841e1d0335d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5660f76_3aad01f3",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-22T00:00:32Z",
+      "side": 1,
+      "message": "thanks.",
+      "parentUuid": "d02dbf44_5d128b4e",
       "range": {
         "startLine": 313,
         "startChar": 1,
