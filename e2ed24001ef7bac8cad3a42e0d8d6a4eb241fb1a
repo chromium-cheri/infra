@@ -221,6 +221,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61b05a7_896e2403",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-22T18:38:19Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t realize this was blocked on me 😊\n\nStoring in git sgtm too.",
+      "parentUuid": "812b86a2_a4638b43",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77a3077_751086ce",
