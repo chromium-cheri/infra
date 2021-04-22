@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3cbe3e_5f273a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-04-22T04:02:35Z",
+      "side": 1,
+      "message": "Just a couple of typos.",
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efa9442_8a2bc1d1",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-04-22T04:02:35Z",
+      "side": 1,
+      "message": "Similarly s/Lables/Labels/ throughout this file.",
+      "range": {
+        "startLine": 1505,
+        "startChar": 1,
+        "endLine": 1505,
+        "endChar": 11
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14fcea8_9e62dae9",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-04-22T04:02:35Z",
+      "side": 1,
+      "message": "Typo: “each”",
+      "range": {
+        "startLine": 364,
+        "startChar": 44,
+        "endLine": 364,
+        "endChar": 49
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fcb7bb_dabf50f7",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-04-22T04:02:35Z",
+      "side": 1,
+      "message": "Typo.  Should be “step_labels”.",
+      "range": {
+        "startLine": 365,
+        "startChar": 18,
+        "endLine": 365,
+        "endChar": 29
+      },
+      "revId": "c711ca10ba52fc22777d08c8b6b1a353fec6ab82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
