@@ -413,9 +413,10 @@ func addExperimentDetails(l *jsonJob, j *pinpoint.Job) errors.MultiError {
 	}
 	for _, attempt := range l.State[0].Attempts {
 		a := &pinpoint.Attempt{}
-		for _, ex := range attempt.Executions {
+		for i, ex := range attempt.Executions {
 			x := &pinpoint.Execution{
 				Completed: ex.Completed,
+				Label:     l.StepLabels[i],
 			}
 			for _, ed := range ex.Details {
 				d := &pinpoint.ExecutionDetails{
@@ -432,9 +433,10 @@ func addExperimentDetails(l *jsonJob, j *pinpoint.Job) errors.MultiError {
 	}
 	for _, attempt := range l.State[1].Attempts {
 		a := &pinpoint.Attempt{}
-		for _, ex := range attempt.Executions {
+		for i, ex := range attempt.Executions {
 			x := &pinpoint.Execution{
 				Completed: ex.Completed,
+				Label:     l.StepLabels[i],
 			}
 			for _, ed := range ex.Details {
 				d := &pinpoint.ExecutionDetails{

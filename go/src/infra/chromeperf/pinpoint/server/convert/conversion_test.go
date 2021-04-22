@@ -959,9 +959,15 @@ func TestJobToProto(t *testing.T) {
 				// Value quest executions, which is defined for most Pinpoint A/B experiments.
 				for _, a := range results.AChangeResult.Attempts {
 					So(len(a.Executions), ShouldBeBetweenOrEqual, 2, 3)
+					for _, e := range a.Executions {
+						So(e.Label, ShouldNotBeEmpty)
+					}
 				}
 				for _, a := range results.BChangeResult.Attempts {
 					So(len(a.Executions), ShouldBeBetweenOrEqual, 2, 3)
+					for _, e := range a.Executions {
+						So(e.Label, ShouldNotBeEmpty)
+					}
 				}
 			})
 		})
