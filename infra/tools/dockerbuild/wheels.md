@@ -2444,6 +2444,20 @@ wheel: <
 
 * *universal*
 
+## **isort-py3**
+
+### 5.8.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/isort-py3"
+  version: "version:5.8.0"
+>
+```
+
+
+* *universal*
+
 ## **itsdangerous**
 
 ### 1.1.0
@@ -5377,6 +5391,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/yapf-py2_py3"
   version: "version:0.30.0"
+>
+```
+
+
+* *universal*
+
+### 0.31.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/yapf-py2_py3"
+  version: "version:0.31.0"
 >
 ```
 
