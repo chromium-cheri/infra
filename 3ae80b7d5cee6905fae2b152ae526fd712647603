@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cb1ab4_bf0171e9",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-22T18:49:07Z",
+      "side": 1,
+      "message": "For my understanding, this is only for use in tests?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "3ae80b7d5cee6905fae2b152ae526fd712647603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a90291c_8400f48e",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-22T18:49:07Z",
+      "side": 1,
+      "message": "Nit: Specify what this return value is in the comment, since it is not obvious w/o reading the code.",
+      "range": {
+        "startLine": 364,
+        "startChar": 92,
+        "endLine": 364,
+        "endChar": 98
+      },
+      "revId": "3ae80b7d5cee6905fae2b152ae526fd712647603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
