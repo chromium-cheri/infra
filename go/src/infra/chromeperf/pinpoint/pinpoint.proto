@@ -361,6 +361,9 @@ message Job {
   // If present, the reason provided for when a job is cancelled.
   string cancellation_reason = 7;
 
+  // Labels for illustrating the purpose of eache step in the result
+  repeated string step_lables = 11;
+
   oneof results {
     BisectionResults bisection_results = 8;
     ABExperimentResults ab_experiment_results = 9;

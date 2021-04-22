@@ -949,6 +949,7 @@ func TestJobToProto(t *testing.T) {
 			p, err := JobToProto(strings.NewReader(string(lj)))
 			So(err, ShouldBeNil)
 			So(p, ShouldNotBeNil)
+			So(len(p.StepLables), ShouldEqual, 3)
 			Convey("Then we find the experiment URLs", func() {
 				results := p.GetAbExperimentResults()
 				So(results, ShouldNotBeNil)
