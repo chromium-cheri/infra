@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bbdda4_f0083543",
+        "filename": "go/src/infra/cros/cmd/branch_util/test/test_harness.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-23T19:31:07Z",
+      "side": 1,
+      "message": "typo.",
+      "range": {
+        "startLine": 536,
+        "startChar": 47,
+        "endLine": 536,
+        "endChar": 58
+      },
+      "revId": "2b14f0d1585100d818111c89cbfd07a9426c4cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf6299a_4b0c7dc7",
+        "filename": "go/src/infra/cros/internal/repo/manifest_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-23T19:31:07Z",
+      "side": 1,
+      "message": "Having ResolveImplicitLinks both modify the receiver and return a new modified copy is kind of confusing, and doesn\u0027t seem to add utility anywhere (and I guess a slight waste of memory to create a copy that isn\u0027t used, not sure if this could ever cause noticeable issues).\n\nCould we change the function to not return anything, and just modify the receiver?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "2b14f0d1585100d818111c89cbfd07a9426c4cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
