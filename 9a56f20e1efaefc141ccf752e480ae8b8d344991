@@ -16,6 +16,24 @@
       "message": "Note: After submitting this I realized it was not entirely correct.\n\nAs-is it uses the Analyzer field of the Comment, which is the user-provided first part of the \"Category\"; but this isn\u0027t always the same as the \"Function name\" in the project config.\n\nFix in https://chromium-review.googlesource.com/c/infra/infra/+/2848591",
       "revId": "9a56f20e1efaefc141ccf752e480ae8b8d344991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4a2b44_68aebb5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-04-23T21:41:07Z",
+      "side": 1,
+      "message": "sorry, I think I missed this CL review.\n\nI\u0027m wondering can we still call `getFunctionRun` to get the Function entity and switch on the name of the function instead of relying on the user-provided text?\n\nfwiw, I checked the comment entities of some recent Tricium Runs. All of them has the Analyzer field equal to the function name.",
+      "parentUuid": "05e35eba_6b898c26",
+      "revId": "9a56f20e1efaefc141ccf752e480ae8b8d344991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
