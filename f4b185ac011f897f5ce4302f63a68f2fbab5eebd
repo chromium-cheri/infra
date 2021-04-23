@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a48ee8f_16585f74",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbee67d8_15272c6a",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527c10e0_b98d048d",
@@ -106,6 +130,30 @@
       "writtenOn": "2021-04-19T20:16:17Z",
       "side": 1,
       "message": "If it\u0027s helpful, consider using our shared prpc-client.ts library to avoid duplicating logic to fetch data from a pRPC API: \n\nhttps://source.chromium.org/chromium/infra/infra/+/master:crdx/packages/prpc-client/src/prpc-client.ts \n\nYou can install prpc-client with \n\n`npm install @chopsui/prpc-client`",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8766b14_187e7f33",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527c10e0_b98d048d",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -169,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8943932_06091afc",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff1a637_ef771279",
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66eecac5_72491105",
@@ -182,6 +248,30 @@
       "writtenOn": "2021-04-19T20:16:17Z",
       "side": 1,
       "message": "Nit: It\u0027d be helpful to have some documentation explaining what format the strings used for these keys are in.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245ea79b_b84bf141",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66eecac5_72491105",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -238,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c681acf6_2a617596",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Very cool.  Didn\u0027t know you could do that!",
+      "parentUuid": "bbde0650_ae40b16a",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4555714a_2c73ba6e",
@@ -251,6 +365,30 @@
       "writtenOn": "2021-04-19T20:16:17Z",
       "side": 1,
       "message": "Nit: A one line comment on this function may be helpful.",
+      "range": {
+        "startLine": 136,
+        "startChar": 9,
+        "endLine": 136,
+        "endChar": 29
+      },
+      "revId": "f4b185ac011f897f5ce4302f63a68f2fbab5eebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd555a7_5e9045fd",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/metricsSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T05:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4555714a_2c73ba6e",
       "range": {
         "startLine": 136,
         "startChar": 9,
