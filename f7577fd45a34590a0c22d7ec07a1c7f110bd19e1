@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd63a35d_78633bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-23T16:13:46Z",
+      "side": 1,
+      "message": "Will send.",
+      "parentUuid": "85de6002_498ac241",
+      "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "010b9535_38cbed09",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-04-23T16:08:24Z",
       "side": 1,
       "message": "I don\u0027t know Go at all but isn\u0027t this a NOP?",
+      "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca8383f_6d27ea08",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-23T16:13:46Z",
+      "side": 1,
+      "message": "i know it looks weird for anyone outside of Go, but this is a common technique to capture the variable for the closure below\nhttps://github.com/golang/go/wiki/CommonMistakes#using-goroutines-on-loop-iterator-variables",
+      "parentUuid": "010b9535_38cbed09",
       "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
