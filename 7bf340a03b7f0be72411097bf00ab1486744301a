@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a32ab8e_46dcff5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-23T18:29:59Z",
+      "side": 1,
+      "message": "I had thought that this would be a bigger fix and wanted to get on with local manifest branching. Went back and made the broader change to decouple io and ResolveImplicitLinks.",
+      "parentUuid": "b0e70c57_b326c589",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "7bf340a03b7f0be72411097bf00ab1486744301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc6087f_b2b75078",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T01:40:34Z",
       "side": 1,
       "message": "Can we add an example to the above Manifest to test that ResolveImplicitLinks is called?",
+      "range": {
+        "startLine": 153,
+        "startChar": 13,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "7bf340a03b7f0be72411097bf00ab1486744301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c722299_3fab1bae",
+        "filename": "go/src/infra/cros/internal/repo/manifest_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-04-23T18:29:59Z",
+      "side": 1,
+      "message": "Irrelevant after bigger refactor, see other thread.",
+      "parentUuid": "1bc6087f_b2b75078",
       "range": {
         "startLine": 153,
         "startChar": 13,
