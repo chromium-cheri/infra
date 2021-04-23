@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85de6002_498ac241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-04-23T16:08:24Z",
+      "side": 1,
+      "message": "This seems plausible, but I don\u0027t know Go at all so I can\u0027t be sure.\n\nIf you send me an updated version I can test it on Windows to see if the change makes a difference, which is ultimately what matters.",
+      "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010b9535_38cbed09",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-04-23T16:08:24Z",
+      "side": 1,
+      "message": "I don\u0027t know Go at all but isn\u0027t this a NOP?",
+      "revId": "f7577fd45a34590a0c22d7ec07a1c7f110bd19e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
