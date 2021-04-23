@@ -16,6 +16,24 @@
       "message": "Not sure if this is the right way to do this.  If there\u0027s a better way let me know.",
       "revId": "6a9f2a8b038288b542ad3cb38fd9b2ac1e1b52fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61575103_92e60b59",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-04-23T19:08:24Z",
+      "side": 1,
+      "message": "This is a good question - I\u0027m not 100% happy with how we handled this problem in Monorail, but we basically ended up creating a global prpcClient instance that can be imported into both tests and files - https://source.chromium.org/chromium/infra/infra/+/master:appengine/monorail/static_src/prpc-client-instance.js;l\u003d13?q\u003dprpc-client\u0026ss\u003dchromium%2Finfra%2Finfra:appengine%2Fmonorail%2Fstatic_src%2F \n\nSince tests are using the same instance as components and other code, stubbing methods like the call method ends up working. This way of using prpcClient is feels a bit strange.\n\nA less global dependent way to spy on prpcClient would be allowing function callers to pass in their own prpcClient instance. Then, your test could use this to pass in an instance with a with a spied call() method. I think this would be a reasonable way to avoid having to spy on prototypes.",
+      "parentUuid": "dd5c30ae_9d2def3e",
+      "revId": "6a9f2a8b038288b542ad3cb38fd9b2ac1e1b52fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
