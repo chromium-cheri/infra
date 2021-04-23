@@ -290,6 +290,30 @@
       },
       "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09048e60_9b5b0107",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-23T02:26:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfd82719_8745101a",
+      "range": {
+        "startLine": 43,
+        "startChar": 57,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "e2ed24001ef7bac8cad3a42e0d8d6a4eb241fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
