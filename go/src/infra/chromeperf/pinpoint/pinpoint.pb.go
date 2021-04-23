@@ -37,6 +37,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type RunType int32
+
+const (
+	RunType_UNSET RunType = 0
+	RunType_AB    RunType = 1
+	RunType_AA    RunType = 2
+	RunType_BB    RunType = 3
+)
+
+// Enum value maps for RunType.
+var (
+	RunType_name = map[int32]string{
+		0: "UNSET",
+		1: "AB",
+		2: "AA",
+		3: "BB",
+	}
+	RunType_value = map[string]int32{
+		"UNSET": 0,
+		"AB":    1,
+		"AA":    2,
+		"BB":    3,
+	}
+)
+
+func (x RunType) Enum() *RunType {
+	p := new(RunType)
+	*p = x
+	return p
+}
+
+func (x RunType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RunType) Descriptor() protoreflect.EnumDescriptor {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[0].Descriptor()
+}
+
+func (RunType) Type() protoreflect.EnumType {
+	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[0]
+}
+
+func (x RunType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RunType.Descriptor instead.
+func (RunType) EnumDescriptor() ([]byte, []int) {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP(), []int{0}
+}
+
 // Supported statistics for when performing statistical analysis/comparisons.
 type TelemetryBenchmark_Statistic int32
 
@@ -96,11 +148,11 @@ func (x TelemetryBenchmark_Statistic) String() string {
 }
 
 func (TelemetryBenchmark_Statistic) Descriptor() protoreflect.EnumDescriptor {
-	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[0].Descriptor()
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[1].Descriptor()
 }
 
 func (TelemetryBenchmark_Statistic) Type() protoreflect.EnumType {
-	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[0]
+	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[1]
 }
 
 func (x TelemetryBenchmark_Statistic) Number() protoreflect.EnumNumber {
@@ -152,11 +204,11 @@ func (x JobSpec_ComparisonMode) String() string {
 }
 
 func (JobSpec_ComparisonMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[1].Descriptor()
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[2].Descriptor()
 }
 
 func (JobSpec_ComparisonMode) Type() protoreflect.EnumType {
-	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[1]
+	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[2]
 }
 
 func (x JobSpec_ComparisonMode) Number() protoreflect.EnumNumber {
@@ -210,11 +262,11 @@ func (x Job_State) String() string {
 }
 
 func (Job_State) Descriptor() protoreflect.EnumDescriptor {
-	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[2].Descriptor()
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[3].Descriptor()
 }
 
 func (Job_State) Type() protoreflect.EnumType {
-	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[2]
+	return &file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes[3]
 }
 
 func (x Job_State) Number() protoreflect.EnumNumber {
@@ -1920,6 +1972,256 @@ func (x *CancelJobRequest) GetReason() string {
 	return ""
 }
 
+// Consumed by batchexperiment-telemetry-start to kick off a set of Pinpoint jobs
+// Consumed by batchexperiment-telemetry-analyze to determine which summary metrics should be computed
+type RunConfig struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The benchmark (example: system_health.common_desktop)
+	Benchmark string `protobuf:"bytes,1,opt,name=benchmark,proto3" json:"benchmark,omitempty"`
+	// The bot cfgs to run on (example: win-10-perf)
+	BotConfigs []string `protobuf:"bytes,2,rep,name=bot_configs,json=botConfigs,proto3" json:"bot_configs,omitempty"`
+	// The stories to run, formatted as benchmark_name/story_name (example:
+	// system_health.common_desktop/load_news_nytimes_2019)
+	Stories []string `protobuf:"bytes,3,rep,name=stories,proto3" json:"stories,omitempty"`
+}
+
+func (x *RunConfig) Reset() {
+	*x = RunConfig{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[23]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RunConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunConfig) ProtoMessage() {}
+
+func (x *RunConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[23]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunConfig.ProtoReflect.Descriptor instead.
+func (*RunConfig) Descriptor() ([]byte, []int) {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *RunConfig) GetBenchmark() string {
+	if x != nil {
+		return x.Benchmark
+	}
+	return ""
+}
+
+func (x *RunConfig) GetBotConfigs() []string {
+	if x != nil {
+		return x.BotConfigs
+	}
+	return nil
+}
+
+func (x *RunConfig) GetStories() []string {
+	if x != nil {
+		return x.Stories
+	}
+	return nil
+}
+
+type RunConfigSet struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Configs []*RunConfig `protobuf:"bytes,1,rep,name=configs,proto3" json:"configs,omitempty"`
+}
+
+func (x *RunConfigSet) Reset() {
+	*x = RunConfigSet{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[24]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RunConfigSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunConfigSet) ProtoMessage() {}
+
+func (x *RunConfigSet) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[24]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunConfigSet.ProtoReflect.Descriptor instead.
+func (*RunConfigSet) Descriptor() ([]byte, []int) {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *RunConfigSet) GetConfigs() []*RunConfig {
+	if x != nil {
+		return x.Configs
+	}
+	return nil
+}
+
+type BatchJob struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Url       string  `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	Type      RunType `protobuf:"varint,2,opt,name=type,proto3,enum=pinpoint.RunType" json:"type,omitempty"`
+	BotConfig string  `protobuf:"bytes,3,opt,name=bot_config,json=botConfig,proto3" json:"bot_config,omitempty"`
+	Benchmark string  `protobuf:"bytes,4,opt,name=benchmark,proto3" json:"benchmark,omitempty"`
+	Story     string  `protobuf:"bytes,5,opt,name=story,proto3" json:"story,omitempty"`
+}
+
+func (x *BatchJob) Reset() {
+	*x = BatchJob{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[25]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *BatchJob) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchJob) ProtoMessage() {}
+
+func (x *BatchJob) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[25]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchJob.ProtoReflect.Descriptor instead.
+func (*BatchJob) Descriptor() ([]byte, []int) {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *BatchJob) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *BatchJob) GetType() RunType {
+	if x != nil {
+		return x.Type
+	}
+	return RunType_UNSET
+}
+
+func (x *BatchJob) GetBotConfig() string {
+	if x != nil {
+		return x.BotConfig
+	}
+	return ""
+}
+
+func (x *BatchJob) GetBenchmark() string {
+	if x != nil {
+		return x.Benchmark
+	}
+	return ""
+}
+
+func (x *BatchJob) GetStory() string {
+	if x != nil {
+		return x.Story
+	}
+	return ""
+}
+
+type BatchJobSet struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Experiment *Experiment `protobuf:"bytes,1,opt,name=experiment,proto3" json:"experiment,omitempty"`
+	Jobs       []*BatchJob `protobuf:"bytes,2,rep,name=jobs,proto3" json:"jobs,omitempty"`
+}
+
+func (x *BatchJobSet) Reset() {
+	*x = BatchJobSet{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[26]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *BatchJobSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchJobSet) ProtoMessage() {}
+
+func (x *BatchJobSet) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[26]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchJobSet.ProtoReflect.Descriptor instead.
+func (*BatchJobSet) Descriptor() ([]byte, []int) {
+	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *BatchJobSet) GetExperiment() *Experiment {
+	if x != nil {
+		return x.Experiment
+	}
+	return nil
+}
+
+func (x *BatchJobSet) GetJobs() []*BatchJob {
+	if x != nil {
+		return x.Jobs
+	}
+	return nil
+}
+
 type TelemetryBenchmark_StoryTagList struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1934,7 +2236,7 @@ type TelemetryBenchmark_StoryTagList struct {
 func (x *TelemetryBenchmark_StoryTagList) Reset() {
 	*x = TelemetryBenchmark_StoryTagList{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[23]
+		mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[27]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1947,7 +2249,7 @@ func (x *TelemetryBenchmark_StoryTagList) String() string {
 func (*TelemetryBenchmark_StoryTagList) ProtoMessage() {}
 
 func (x *TelemetryBenchmark_StoryTagList) ProtoReflect() protoreflect.Message {
-	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[23]
+	mi := &file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[27]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2242,29 +2544,59 @@ var file_infra_chromeperf_pinpoint_pinpoint_proto_rawDesc = []byte{
 	0x69, 0x6e, 0x74, 0x2e, 0x63, 0x72, 0x2e, 0x64, 0x65, 0x76, 0x2f, 0x4a, 0x6f, 0x62, 0x52, 0x04,
 	0x6e, 0x61, 0x6d, 0x65, 0x12, 0x1b, 0x0a, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x02,
 	0x20, 0x01, 0x28, 0x09, 0x42, 0x03, 0xe0, 0x41, 0x02, 0x52, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f,
-	0x6e, 0x32, 0xdc, 0x02, 0x0a, 0x08, 0x50, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x12, 0x51,
-	0x0a, 0x0b, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c, 0x65, 0x4a, 0x6f, 0x62, 0x12, 0x1c, 0x2e,
-	0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c,
-	0x65, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x0d, 0x2e, 0x70, 0x69,
-	0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4a, 0x6f, 0x62, 0x22, 0x15, 0x82, 0xd3, 0xe4, 0x93,
-	0x02, 0x0f, 0x22, 0x08, 0x2f, 0x76, 0x31, 0x2f, 0x6a, 0x6f, 0x62, 0x73, 0x3a, 0x03, 0x6a, 0x6f,
-	0x62, 0x12, 0x4b, 0x0a, 0x06, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x12, 0x17, 0x2e, 0x70, 0x69,
-	0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71,
+	0x6e, 0x22, 0x64, 0x0a, 0x09, 0x52, 0x75, 0x6e, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x1c,
+	0x0a, 0x09, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x6d, 0x61, 0x72, 0x6b, 0x18, 0x01, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x09, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x6d, 0x61, 0x72, 0x6b, 0x12, 0x1f, 0x0a, 0x0b,
+	0x62, 0x6f, 0x74, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28,
+	0x09, 0x52, 0x0a, 0x62, 0x6f, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x73, 0x12, 0x18, 0x0a,
+	0x07, 0x73, 0x74, 0x6f, 0x72, 0x69, 0x65, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x09, 0x52, 0x07,
+	0x73, 0x74, 0x6f, 0x72, 0x69, 0x65, 0x73, 0x22, 0x3d, 0x0a, 0x0c, 0x52, 0x75, 0x6e, 0x43, 0x6f,
+	0x6e, 0x66, 0x69, 0x67, 0x53, 0x65, 0x74, 0x12, 0x2d, 0x0a, 0x07, 0x63, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x13, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f,
+	0x69, 0x6e, 0x74, 0x2e, 0x52, 0x75, 0x6e, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x07, 0x63,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x73, 0x22, 0x96, 0x01, 0x0a, 0x08, 0x42, 0x61, 0x74, 0x63, 0x68,
+	0x4a, 0x6f, 0x62, 0x12, 0x10, 0x0a, 0x03, 0x75, 0x72, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x03, 0x75, 0x72, 0x6c, 0x12, 0x25, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x0e, 0x32, 0x11, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x52,
+	0x75, 0x6e, 0x54, 0x79, 0x70, 0x65, 0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12, 0x1d, 0x0a, 0x0a,
+	0x62, 0x6f, 0x74, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x09, 0x62, 0x6f, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x1c, 0x0a, 0x09, 0x62,
+	0x65, 0x6e, 0x63, 0x68, 0x6d, 0x61, 0x72, 0x6b, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x09,
+	0x62, 0x65, 0x6e, 0x63, 0x68, 0x6d, 0x61, 0x72, 0x6b, 0x12, 0x14, 0x0a, 0x05, 0x73, 0x74, 0x6f,
+	0x72, 0x79, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x73, 0x74, 0x6f, 0x72, 0x79, 0x22,
+	0x6b, 0x0a, 0x0b, 0x42, 0x61, 0x74, 0x63, 0x68, 0x4a, 0x6f, 0x62, 0x53, 0x65, 0x74, 0x12, 0x34,
+	0x0a, 0x0a, 0x65, 0x78, 0x70, 0x65, 0x72, 0x69, 0x6d, 0x65, 0x6e, 0x74, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x0b, 0x32, 0x14, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x45, 0x78,
+	0x70, 0x65, 0x72, 0x69, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x0a, 0x65, 0x78, 0x70, 0x65, 0x72, 0x69,
+	0x6d, 0x65, 0x6e, 0x74, 0x12, 0x26, 0x0a, 0x04, 0x6a, 0x6f, 0x62, 0x73, 0x18, 0x02, 0x20, 0x03,
+	0x28, 0x0b, 0x32, 0x12, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x42, 0x61,
+	0x74, 0x63, 0x68, 0x4a, 0x6f, 0x62, 0x52, 0x04, 0x6a, 0x6f, 0x62, 0x73, 0x2a, 0x2c, 0x0a, 0x07,
+	0x52, 0x75, 0x6e, 0x54, 0x79, 0x70, 0x65, 0x12, 0x09, 0x0a, 0x05, 0x55, 0x4e, 0x53, 0x45, 0x54,
+	0x10, 0x00, 0x12, 0x06, 0x0a, 0x02, 0x41, 0x42, 0x10, 0x01, 0x12, 0x06, 0x0a, 0x02, 0x41, 0x41,
+	0x10, 0x02, 0x12, 0x06, 0x0a, 0x02, 0x42, 0x42, 0x10, 0x03, 0x32, 0xdc, 0x02, 0x0a, 0x08, 0x50,
+	0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x12, 0x51, 0x0a, 0x0b, 0x53, 0x63, 0x68, 0x65, 0x64,
+	0x75, 0x6c, 0x65, 0x4a, 0x6f, 0x62, 0x12, 0x1c, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e,
+	0x74, 0x2e, 0x53, 0x63, 0x68, 0x65, 0x64, 0x75, 0x6c, 0x65, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71,
 	0x75, 0x65, 0x73, 0x74, 0x1a, 0x0d, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e,
-	0x4a, 0x6f, 0x62, 0x22, 0x19, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x13, 0x12, 0x11, 0x2f, 0x76, 0x31,
-	0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x3d, 0x6a, 0x6f, 0x62, 0x73, 0x2f, 0x2a, 0x7d, 0x12, 0x53,
-	0x0a, 0x08, 0x4c, 0x69, 0x73, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x12, 0x19, 0x2e, 0x70, 0x69, 0x6e,
-	0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1a, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74,
-	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x22, 0x10, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x0a, 0x12, 0x08, 0x2f, 0x76, 0x31, 0x2f, 0x6a,
-	0x6f, 0x62, 0x73, 0x12, 0x5b, 0x0a, 0x09, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x4a, 0x6f, 0x62,
-	0x12, 0x1a, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x43, 0x61, 0x6e, 0x63,
-	0x65, 0x6c, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x0d, 0x2e, 0x70,
-	0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4a, 0x6f, 0x62, 0x22, 0x23, 0x82, 0xd3, 0xe4,
-	0x93, 0x02, 0x1d, 0x22, 0x18, 0x2f, 0x76, 0x31, 0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x3d, 0x6a,
-	0x6f, 0x62, 0x73, 0x2f, 0x2a, 0x7d, 0x3a, 0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x3a, 0x01, 0x2a,
-	0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x4a, 0x6f, 0x62, 0x22, 0x15, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x0f, 0x22, 0x08, 0x2f, 0x76, 0x31,
+	0x2f, 0x6a, 0x6f, 0x62, 0x73, 0x3a, 0x03, 0x6a, 0x6f, 0x62, 0x12, 0x4b, 0x0a, 0x06, 0x47, 0x65,
+	0x74, 0x4a, 0x6f, 0x62, 0x12, 0x17, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e,
+	0x47, 0x65, 0x74, 0x4a, 0x6f, 0x62, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x0d, 0x2e,
+	0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4a, 0x6f, 0x62, 0x22, 0x19, 0x82, 0xd3,
+	0xe4, 0x93, 0x02, 0x13, 0x12, 0x11, 0x2f, 0x76, 0x31, 0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x3d,
+	0x6a, 0x6f, 0x62, 0x73, 0x2f, 0x2a, 0x7d, 0x12, 0x53, 0x0a, 0x08, 0x4c, 0x69, 0x73, 0x74, 0x4a,
+	0x6f, 0x62, 0x73, 0x12, 0x19, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4c,
+	0x69, 0x73, 0x74, 0x4a, 0x6f, 0x62, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1a,
+	0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4a, 0x6f,
+	0x62, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x10, 0x82, 0xd3, 0xe4, 0x93,
+	0x02, 0x0a, 0x12, 0x08, 0x2f, 0x76, 0x31, 0x2f, 0x6a, 0x6f, 0x62, 0x73, 0x12, 0x5b, 0x0a, 0x09,
+	0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x4a, 0x6f, 0x62, 0x12, 0x1a, 0x2e, 0x70, 0x69, 0x6e, 0x70,
+	0x6f, 0x69, 0x6e, 0x74, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x4a, 0x6f, 0x62, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x0d, 0x2e, 0x70, 0x69, 0x6e, 0x70, 0x6f, 0x69, 0x6e, 0x74,
+	0x2e, 0x4a, 0x6f, 0x62, 0x22, 0x23, 0x82, 0xd3, 0xe4, 0x93, 0x02, 0x1d, 0x22, 0x18, 0x2f, 0x76,
+	0x31, 0x2f, 0x7b, 0x6e, 0x61, 0x6d, 0x65, 0x3d, 0x6a, 0x6f, 0x62, 0x73, 0x2f, 0x2a, 0x7d, 0x3a,
+	0x63, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x3a, 0x01, 0x2a, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f,
+	0x33,
 }
 
 var (
@@ -2279,86 +2611,95 @@ func file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescGZIP() []byte {
 	return file_infra_chromeperf_pinpoint_pinpoint_proto_rawDescData
 }
 
-var file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_infra_chromeperf_pinpoint_pinpoint_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
 var file_infra_chromeperf_pinpoint_pinpoint_proto_goTypes = []interface{}{
-	(TelemetryBenchmark_Statistic)(0),       // 0: pinpoint.TelemetryBenchmark.Statistic
-	(JobSpec_ComparisonMode)(0),             // 1: pinpoint.JobSpec.ComparisonMode
-	(Job_State)(0),                          // 2: pinpoint.Job.State
-	(*TelemetryBenchmark)(nil),              // 3: pinpoint.TelemetryBenchmark
-	(*GTestBenchmark)(nil),                  // 4: pinpoint.GTestBenchmark
-	(*GitilesCommit)(nil),                   // 5: pinpoint.GitilesCommit
-	(*GerritChange)(nil),                    // 6: pinpoint.GerritChange
-	(*GitilesCommitRange)(nil),              // 7: pinpoint.GitilesCommitRange
-	(*Bisection)(nil),                       // 8: pinpoint.Bisection
-	(*Experiment)(nil),                      // 9: pinpoint.Experiment
-	(*MonorailIssue)(nil),                   // 10: pinpoint.MonorailIssue
-	(*JobSpec)(nil),                         // 11: pinpoint.JobSpec
-	(*ScheduleJobRequest)(nil),              // 12: pinpoint.ScheduleJobRequest
-	(*Change)(nil),                          // 13: pinpoint.Change
-	(*ExecutionDetails)(nil),                // 14: pinpoint.ExecutionDetails
-	(*Execution)(nil),                       // 15: pinpoint.Execution
-	(*Attempt)(nil),                         // 16: pinpoint.Attempt
-	(*ChangeResult)(nil),                    // 17: pinpoint.ChangeResult
-	(*BisectionResults)(nil),                // 18: pinpoint.BisectionResults
-	(*ABExperimentResults)(nil),             // 19: pinpoint.ABExperimentResults
-	(*Job)(nil),                             // 20: pinpoint.Job
-	(*ResultFile)(nil),                      // 21: pinpoint.ResultFile
-	(*GetJobRequest)(nil),                   // 22: pinpoint.GetJobRequest
-	(*ListJobsRequest)(nil),                 // 23: pinpoint.ListJobsRequest
-	(*ListJobsResponse)(nil),                // 24: pinpoint.ListJobsResponse
-	(*CancelJobRequest)(nil),                // 25: pinpoint.CancelJobRequest
-	(*TelemetryBenchmark_StoryTagList)(nil), // 26: pinpoint.TelemetryBenchmark.StoryTagList
-	(*structpb.Struct)(nil),                 // 27: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),           // 28: google.protobuf.Timestamp
+	(RunType)(0),                            // 0: pinpoint.RunType
+	(TelemetryBenchmark_Statistic)(0),       // 1: pinpoint.TelemetryBenchmark.Statistic
+	(JobSpec_ComparisonMode)(0),             // 2: pinpoint.JobSpec.ComparisonMode
+	(Job_State)(0),                          // 3: pinpoint.Job.State
+	(*TelemetryBenchmark)(nil),              // 4: pinpoint.TelemetryBenchmark
+	(*GTestBenchmark)(nil),                  // 5: pinpoint.GTestBenchmark
+	(*GitilesCommit)(nil),                   // 6: pinpoint.GitilesCommit
+	(*GerritChange)(nil),                    // 7: pinpoint.GerritChange
+	(*GitilesCommitRange)(nil),              // 8: pinpoint.GitilesCommitRange
+	(*Bisection)(nil),                       // 9: pinpoint.Bisection
+	(*Experiment)(nil),                      // 10: pinpoint.Experiment
+	(*MonorailIssue)(nil),                   // 11: pinpoint.MonorailIssue
+	(*JobSpec)(nil),                         // 12: pinpoint.JobSpec
+	(*ScheduleJobRequest)(nil),              // 13: pinpoint.ScheduleJobRequest
+	(*Change)(nil),                          // 14: pinpoint.Change
+	(*ExecutionDetails)(nil),                // 15: pinpoint.ExecutionDetails
+	(*Execution)(nil),                       // 16: pinpoint.Execution
+	(*Attempt)(nil),                         // 17: pinpoint.Attempt
+	(*ChangeResult)(nil),                    // 18: pinpoint.ChangeResult
+	(*BisectionResults)(nil),                // 19: pinpoint.BisectionResults
+	(*ABExperimentResults)(nil),             // 20: pinpoint.ABExperimentResults
+	(*Job)(nil),                             // 21: pinpoint.Job
+	(*ResultFile)(nil),                      // 22: pinpoint.ResultFile
+	(*GetJobRequest)(nil),                   // 23: pinpoint.GetJobRequest
+	(*ListJobsRequest)(nil),                 // 24: pinpoint.ListJobsRequest
+	(*ListJobsResponse)(nil),                // 25: pinpoint.ListJobsResponse
+	(*CancelJobRequest)(nil),                // 26: pinpoint.CancelJobRequest
+	(*RunConfig)(nil),                       // 27: pinpoint.RunConfig
+	(*RunConfigSet)(nil),                    // 28: pinpoint.RunConfigSet
+	(*BatchJob)(nil),                        // 29: pinpoint.BatchJob
+	(*BatchJobSet)(nil),                     // 30: pinpoint.BatchJobSet
+	(*TelemetryBenchmark_StoryTagList)(nil), // 31: pinpoint.TelemetryBenchmark.StoryTagList
+	(*structpb.Struct)(nil),                 // 32: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),           // 33: google.protobuf.Timestamp
 }
 var file_infra_chromeperf_pinpoint_pinpoint_proto_depIdxs = []int32{
-	26, // 0: pinpoint.TelemetryBenchmark.story_tags:type_name -> pinpoint.TelemetryBenchmark.StoryTagList
-	0,  // 1: pinpoint.TelemetryBenchmark.statistic:type_name -> pinpoint.TelemetryBenchmark.Statistic
-	7,  // 2: pinpoint.Bisection.commit_range:type_name -> pinpoint.GitilesCommitRange
-	6,  // 3: pinpoint.Bisection.patch:type_name -> pinpoint.GerritChange
-	5,  // 4: pinpoint.Experiment.base_commit:type_name -> pinpoint.GitilesCommit
-	6,  // 5: pinpoint.Experiment.base_patch:type_name -> pinpoint.GerritChange
-	5,  // 6: pinpoint.Experiment.experiment_commit:type_name -> pinpoint.GitilesCommit
-	6,  // 7: pinpoint.Experiment.experiment_patch:type_name -> pinpoint.GerritChange
-	1,  // 8: pinpoint.JobSpec.comparison_mode:type_name -> pinpoint.JobSpec.ComparisonMode
-	8,  // 9: pinpoint.JobSpec.bisection:type_name -> pinpoint.Bisection
-	9,  // 10: pinpoint.JobSpec.experiment:type_name -> pinpoint.Experiment
-	3,  // 11: pinpoint.JobSpec.telemetry_benchmark:type_name -> pinpoint.TelemetryBenchmark
-	4,  // 12: pinpoint.JobSpec.gtest_benchmark:type_name -> pinpoint.GTestBenchmark
-	10, // 13: pinpoint.JobSpec.monorail_issue:type_name -> pinpoint.MonorailIssue
-	11, // 14: pinpoint.ScheduleJobRequest.job:type_name -> pinpoint.JobSpec
-	5,  // 15: pinpoint.Change.commit:type_name -> pinpoint.GitilesCommit
-	6,  // 16: pinpoint.Change.patch:type_name -> pinpoint.GerritChange
-	14, // 17: pinpoint.Execution.details:type_name -> pinpoint.ExecutionDetails
-	27, // 18: pinpoint.Execution.exception:type_name -> google.protobuf.Struct
-	15, // 19: pinpoint.Attempt.executions:type_name -> pinpoint.Execution
-	16, // 20: pinpoint.ChangeResult.attempts:type_name -> pinpoint.Attempt
-	13, // 21: pinpoint.ChangeResult.change:type_name -> pinpoint.Change
-	17, // 22: pinpoint.BisectionResults.results:type_name -> pinpoint.ChangeResult
-	17, // 23: pinpoint.ABExperimentResults.a_change_result:type_name -> pinpoint.ChangeResult
-	17, // 24: pinpoint.ABExperimentResults.b_change_result:type_name -> pinpoint.ChangeResult
-	2,  // 25: pinpoint.Job.state:type_name -> pinpoint.Job.State
-	28, // 26: pinpoint.Job.create_time:type_name -> google.protobuf.Timestamp
-	28, // 27: pinpoint.Job.last_update_time:type_name -> google.protobuf.Timestamp
-	11, // 28: pinpoint.Job.job_spec:type_name -> pinpoint.JobSpec
-	18, // 29: pinpoint.Job.bisection_results:type_name -> pinpoint.BisectionResults
-	19, // 30: pinpoint.Job.ab_experiment_results:type_name -> pinpoint.ABExperimentResults
-	21, // 31: pinpoint.Job.result_files:type_name -> pinpoint.ResultFile
-	20, // 32: pinpoint.ListJobsResponse.jobs:type_name -> pinpoint.Job
-	12, // 33: pinpoint.Pinpoint.ScheduleJob:input_type -> pinpoint.ScheduleJobRequest
-	22, // 34: pinpoint.Pinpoint.GetJob:input_type -> pinpoint.GetJobRequest
-	23, // 35: pinpoint.Pinpoint.ListJobs:input_type -> pinpoint.ListJobsRequest
-	25, // 36: pinpoint.Pinpoint.CancelJob:input_type -> pinpoint.CancelJobRequest
-	20, // 37: pinpoint.Pinpoint.ScheduleJob:output_type -> pinpoint.Job
-	20, // 38: pinpoint.Pinpoint.GetJob:output_type -> pinpoint.Job
-	24, // 39: pinpoint.Pinpoint.ListJobs:output_type -> pinpoint.ListJobsResponse
-	20, // 40: pinpoint.Pinpoint.CancelJob:output_type -> pinpoint.Job
-	37, // [37:41] is the sub-list for method output_type
-	33, // [33:37] is the sub-list for method input_type
-	33, // [33:33] is the sub-list for extension type_name
-	33, // [33:33] is the sub-list for extension extendee
-	0,  // [0:33] is the sub-list for field type_name
+	31, // 0: pinpoint.TelemetryBenchmark.story_tags:type_name -> pinpoint.TelemetryBenchmark.StoryTagList
+	1,  // 1: pinpoint.TelemetryBenchmark.statistic:type_name -> pinpoint.TelemetryBenchmark.Statistic
+	8,  // 2: pinpoint.Bisection.commit_range:type_name -> pinpoint.GitilesCommitRange
+	7,  // 3: pinpoint.Bisection.patch:type_name -> pinpoint.GerritChange
+	6,  // 4: pinpoint.Experiment.base_commit:type_name -> pinpoint.GitilesCommit
+	7,  // 5: pinpoint.Experiment.base_patch:type_name -> pinpoint.GerritChange
+	6,  // 6: pinpoint.Experiment.experiment_commit:type_name -> pinpoint.GitilesCommit
+	7,  // 7: pinpoint.Experiment.experiment_patch:type_name -> pinpoint.GerritChange
+	2,  // 8: pinpoint.JobSpec.comparison_mode:type_name -> pinpoint.JobSpec.ComparisonMode
+	9,  // 9: pinpoint.JobSpec.bisection:type_name -> pinpoint.Bisection
+	10, // 10: pinpoint.JobSpec.experiment:type_name -> pinpoint.Experiment
+	4,  // 11: pinpoint.JobSpec.telemetry_benchmark:type_name -> pinpoint.TelemetryBenchmark
+	5,  // 12: pinpoint.JobSpec.gtest_benchmark:type_name -> pinpoint.GTestBenchmark
+	11, // 13: pinpoint.JobSpec.monorail_issue:type_name -> pinpoint.MonorailIssue
+	12, // 14: pinpoint.ScheduleJobRequest.job:type_name -> pinpoint.JobSpec
+	6,  // 15: pinpoint.Change.commit:type_name -> pinpoint.GitilesCommit
+	7,  // 16: pinpoint.Change.patch:type_name -> pinpoint.GerritChange
+	15, // 17: pinpoint.Execution.details:type_name -> pinpoint.ExecutionDetails
+	32, // 18: pinpoint.Execution.exception:type_name -> google.protobuf.Struct
+	16, // 19: pinpoint.Attempt.executions:type_name -> pinpoint.Execution
+	17, // 20: pinpoint.ChangeResult.attempts:type_name -> pinpoint.Attempt
+	14, // 21: pinpoint.ChangeResult.change:type_name -> pinpoint.Change
+	18, // 22: pinpoint.BisectionResults.results:type_name -> pinpoint.ChangeResult
+	18, // 23: pinpoint.ABExperimentResults.a_change_result:type_name -> pinpoint.ChangeResult
+	18, // 24: pinpoint.ABExperimentResults.b_change_result:type_name -> pinpoint.ChangeResult
+	3,  // 25: pinpoint.Job.state:type_name -> pinpoint.Job.State
+	33, // 26: pinpoint.Job.create_time:type_name -> google.protobuf.Timestamp
+	33, // 27: pinpoint.Job.last_update_time:type_name -> google.protobuf.Timestamp
+	12, // 28: pinpoint.Job.job_spec:type_name -> pinpoint.JobSpec
+	19, // 29: pinpoint.Job.bisection_results:type_name -> pinpoint.BisectionResults
+	20, // 30: pinpoint.Job.ab_experiment_results:type_name -> pinpoint.ABExperimentResults
+	22, // 31: pinpoint.Job.result_files:type_name -> pinpoint.ResultFile
+	21, // 32: pinpoint.ListJobsResponse.jobs:type_name -> pinpoint.Job
+	27, // 33: pinpoint.RunConfigSet.configs:type_name -> pinpoint.RunConfig
+	0,  // 34: pinpoint.BatchJob.type:type_name -> pinpoint.RunType
+	10, // 35: pinpoint.BatchJobSet.experiment:type_name -> pinpoint.Experiment
+	29, // 36: pinpoint.BatchJobSet.jobs:type_name -> pinpoint.BatchJob
+	13, // 37: pinpoint.Pinpoint.ScheduleJob:input_type -> pinpoint.ScheduleJobRequest
+	23, // 38: pinpoint.Pinpoint.GetJob:input_type -> pinpoint.GetJobRequest
+	24, // 39: pinpoint.Pinpoint.ListJobs:input_type -> pinpoint.ListJobsRequest
+	26, // 40: pinpoint.Pinpoint.CancelJob:input_type -> pinpoint.CancelJobRequest
+	21, // 41: pinpoint.Pinpoint.ScheduleJob:output_type -> pinpoint.Job
+	21, // 42: pinpoint.Pinpoint.GetJob:output_type -> pinpoint.Job
+	25, // 43: pinpoint.Pinpoint.ListJobs:output_type -> pinpoint.ListJobsResponse
+	21, // 44: pinpoint.Pinpoint.CancelJob:output_type -> pinpoint.Job
+	41, // [41:45] is the sub-list for method output_type
+	37, // [37:41] is the sub-list for method input_type
+	37, // [37:37] is the sub-list for extension type_name
+	37, // [37:37] is the sub-list for extension extendee
+	0,  // [0:37] is the sub-list for field type_name
 }
 
 func init() { file_infra_chromeperf_pinpoint_pinpoint_proto_init() }
@@ -2644,6 +2985,54 @@ func file_infra_chromeperf_pinpoint_pinpoint_proto_init() {
 			}
 		}
 		file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*RunConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*RunConfigSet); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*BatchJob); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*BatchJobSet); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_infra_chromeperf_pinpoint_pinpoint_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*TelemetryBenchmark_StoryTagList); i {
 			case 0:
 				return &v.state
@@ -2675,8 +3064,8 @@ func file_infra_chromeperf_pinpoint_pinpoint_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_chromeperf_pinpoint_pinpoint_proto_rawDesc,
-			NumEnums:      3,
-			NumMessages:   24,
+			NumEnums:      4,
+			NumMessages:   28,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
