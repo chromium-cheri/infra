@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e70c57_b326c589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-23T01:40:34Z",
+      "side": 1,
+      "message": "Does this mean having callers do something like:\n\n```\nmanifest :\u003d \u003cread fn\u003e\nmanifest \u003d manifest.ResolveImplicitLinks()\n```\n?\n\nAnd if so, why is it not possible now?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "7bf340a03b7f0be72411097bf00ab1486744301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc6087f_b2b75078",
+        "filename": "go/src/infra/cros/internal/repo/manifest_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-23T01:40:34Z",
+      "side": 1,
+      "message": "Can we add an example to the above Manifest to test that ResolveImplicitLinks is called?",
+      "range": {
+        "startLine": 153,
+        "startChar": 13,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "7bf340a03b7f0be72411097bf00ab1486744301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
