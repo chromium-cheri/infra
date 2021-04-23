@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d86b585_fb1c54cf",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:41:36Z",
+      "side": 1,
+      "message": "*nit* consider to put them into a struct when the list of argument is long.",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 123
+      },
+      "revId": "8461d5c1e834e4218707a9b6c4bc0f04d55250c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859a8234_1175609a",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:41:36Z",
+      "side": 1,
+      "message": "type for ref, rootPath?",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 45
+      },
+      "revId": "8461d5c1e834e4218707a9b6c4bc0f04d55250c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
