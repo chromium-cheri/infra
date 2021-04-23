@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a2c4ec18abd79e60e4638a2827b6b1173994322e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01b868d_c2c06336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-04-23T01:55:03Z",
+      "side": 1,
+      "message": "I assume you code-reviewed all of these rolls.",
+      "revId": "a2c4ec18abd79e60e4638a2827b6b1173994322e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
