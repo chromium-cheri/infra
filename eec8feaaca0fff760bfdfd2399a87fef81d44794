@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57470b4_d8fbe596",
+        "filename": "go/src/infra/cros/karte/Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-23T20:06:41Z",
+      "side": 1,
+      "message": "This... defeats the purpose of a Makefile.\n\nWhy not target the output?\n\ncmd/karteserver/karteserver: $(glob *.go)\n  go build -o $@ ./cmd/karteserver",
+      "revId": "eec8feaaca0fff760bfdfd2399a87fef81d44794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32bc04c_583f3ca9",
+        "filename": "go/src/infra/cros/karte/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-23T20:06:41Z",
+      "side": 1,
+      "message": "The dockerfile should be building karteserver itself and not using the binary compiled externally.",
+      "parentUuid": "725f0960_e2062700",
+      "revId": "ff34370550f47da7e529093bbd36a86991c3337b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50347a4_c42d067c",
