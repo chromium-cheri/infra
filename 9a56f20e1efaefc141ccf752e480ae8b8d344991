@@ -34,6 +34,24 @@
       "parentUuid": "05e35eba_6b898c26",
       "revId": "9a56f20e1efaefc141ccf752e480ae8b8d344991",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f87365_09b4b1b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-23T21:54:10Z",
+      "side": 1,
+      "message": "Actually, you know what, you\u0027re right. I believe that in track.Comment (the datastore entity), the analyzer name is the function name from the config (relevant line https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/tricium/appengine/backend/rpc_worker_done.go;l\u003d102).\n\nSome of the confusion comes from the fact that inside of track.Comment there\u0027s a serialized protobuf also called Comment, and the field Category in there is the one provided by the analyzer itself.\n\nSo, in fact, no more change needs to be done and I\u0027ll just abandon the CL I uploaded.",
+      "parentUuid": "0c4a2b44_68aebb5f",
+      "revId": "9a56f20e1efaefc141ccf752e480ae8b8d344991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
