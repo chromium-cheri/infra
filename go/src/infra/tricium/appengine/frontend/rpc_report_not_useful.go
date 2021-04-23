@@ -72,18 +72,18 @@ func reportNotUseful(c context.Context, commentID string) (*tricium.ReportNotUse
 func responseForComment(comment *track.Comment) *tricium.ReportNotUsefulResponse {
 	comp := "Infra>Platform>Tricium>Analyzer"
 	switch comment.Analyzer {
-	case "Analyze":
+	case "Format": // Fuchsia
+		return &tricium.ReportNotUsefulResponse{Owner: "maruel@google.com", MonorailComponent: comp}
+	case "Lint": // Fuchsia
 		return &tricium.ReportNotUsefulResponse{Owner: "maruel@google.com", MonorailComponent: comp}
 	case "ClangTidy":
 		return &tricium.ReportNotUsefulResponse{Owner: "gbiv@chromium.org", MonorailComponent: comp}
-	case "ChromiumosWrapper":
+	case "ShellCheck":
 		return &tricium.ReportNotUsefulResponse{Owner: "bmgordon@google.com", MonorailComponent: comp}
 	case "Metrics":
 		return &tricium.ReportNotUsefulResponse{Owner: "isherman@chromium.org", MonorailComponent: "Internals>Metrics>Tricium"}
-	case "OilpanAnalyzer":
+	case "Oilpan":
 		return &tricium.ReportNotUsefulResponse{Owner: "yukiy@chromium.org", MonorailComponent: comp}
-	case "PDFiumWrapper":
-		return &tricium.ReportNotUsefulResponse{Owner: "nigi@chromium.org", MonorailComponent: comp}
 	default:
 		return &tricium.ReportNotUsefulResponse{Owner: "qyearsley@chromium.org", MonorailComponent: comp}
 	}
