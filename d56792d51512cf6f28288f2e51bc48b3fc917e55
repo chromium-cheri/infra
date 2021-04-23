@@ -52,6 +52,24 @@
       "parentUuid": "3d9db0da_e181e09f",
       "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71d31c7_b024467b",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-04-23T01:57:20Z",
+      "side": 0,
+      "message": "yeah, this code is weird (I have noticed this before).",
+      "parentUuid": "e641d7b1_bb34659c",
+      "revId": "d56792d51512cf6f28288f2e51bc48b3fc917e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
