@@ -140,6 +140,24 @@
       "parentUuid": "634de7bb_0daf02be",
       "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01d1489_6214d8ca",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/labstation/rename_labstation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-23T18:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "895ed539_a0ae14fd",
+      "revId": "712caa4b6e7c72e18be9bbc887849a0460db0a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
