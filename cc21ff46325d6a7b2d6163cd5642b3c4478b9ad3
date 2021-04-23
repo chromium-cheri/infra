@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d4d521_c826e159",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:57:34Z",
+      "side": 1,
+      "message": "missing types?\n\nAlso, for new function, consider to build a struct",
+      "range": {
+        "startLine": 210,
+        "startChar": 37,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e41c864_2a6682d4",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:57:34Z",
+      "side": 1,
+      "message": "consider a new struct\n\nalso, missing types for many input arguments",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 112
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05710e8c_0ac1b70c",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:57:34Z",
+      "side": 1,
+      "message": "use a pass in context so that caller could cancel this Run(...) call",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 94
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43dee41_672447cd",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:57:34Z",
+      "side": 1,
+      "message": "error?",
+      "range": {
+        "startLine": 187,
+        "startChar": 95,
+        "endLine": 187,
+        "endChar": 98
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a39beb_f1c6a539",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-23T17:57:34Z",
+      "side": 1,
+      "message": "instead of return 1, return a error\n\nhere and below",
+      "range": {
+        "startLine": 191,
+        "startChar": 9,
+        "endLine": 191,
+        "endChar": 10
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
