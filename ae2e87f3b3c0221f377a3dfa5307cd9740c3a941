@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588fd1ab_fd76d663",
+        "filename": "go/src/infra/cmd/shivas/utils/generic_rename_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-23T00:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85dff6f0_6acc55cc",
+      "revId": "ae2e87f3b3c0221f377a3dfa5307cd9740c3a941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fdb6ebd_68e0309d",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-21T20:18:48Z",
       "side": 1,
       "message": "renamedResource or renamedEntity?",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "ae2e87f3b3c0221f377a3dfa5307cd9740c3a941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ae6d93_180fa4eb",
+        "filename": "go/src/infra/cmd/shivas/utils/generic_rename_cmd.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-23T00:08:07Z",
+      "side": 1,
+      "message": "Changed to renamedResource",
+      "parentUuid": "0fdb6ebd_68e0309d",
       "range": {
         "startLine": 103,
         "startChar": 1,
