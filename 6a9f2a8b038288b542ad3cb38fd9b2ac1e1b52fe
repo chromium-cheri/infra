@@ -34,6 +34,24 @@
       "parentUuid": "dd5c30ae_9d2def3e",
       "revId": "6a9f2a8b038288b542ad3cb38fd9b2ac1e1b52fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b500700_b235384e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/api/metrics.test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-04-23T19:20:59Z",
+      "side": 1,
+      "message": "I think this way is slightly better than before.  I don\u0027t love relying on the global either, but I also don\u0027t like the idea of asking calls to pass in something that they really should have no awareness about.",
+      "parentUuid": "61575103_92e60b59",
+      "revId": "6a9f2a8b038288b542ad3cb38fd9b2ac1e1b52fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
