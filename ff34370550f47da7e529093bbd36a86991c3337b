@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1c9378_55a9bcc4",
+        "filename": "go/src/infra/cros/karte/Makefile",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-23T20:14:26Z",
+      "side": 1,
+      "message": "Why try to duplicate a build environment as a docker container if there\u0027s already a build environment outside which provides reproducible builds? Trying to build infra.git go code inside a docker container is very painful and it will be breaking all the time since it is not a supported way of building infra go code.\n\nSee also https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/README.md for how to hook up the image to the CI.",
+      "parentUuid": "b32bc04c_583f3ca9",
+      "revId": "ff34370550f47da7e529093bbd36a86991c3337b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50347a4_c42d067c",
