@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ecabad_d60f482b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-25T00:24:20Z",
+      "side": 1,
+      "message": "How can I mock this out?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 63
+      },
+      "revId": "9195566e12e0849412ebe53f3cf0f0db362cfd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
