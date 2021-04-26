@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca61165_7d63c318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-26T14:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c7c05f_169a773f",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "d5da14ac0b7832f6542984d82251fd72cff110b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2eb86c4_0f6b38ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-26T14:50:24Z",
       "side": 1,
       "message": "Why don\u0027t we just unify these?  You can detect whether there\u0027s one or more right?  Then it\u0027s a single option.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 123
+      },
+      "revId": "d5da14ac0b7832f6542984d82251fd72cff110b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa03614_b23ee0f0",
+        "filename": "go/src/infra/cmd/crosfleet/internal/dut/lease.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-26T14:54:37Z",
+      "side": 1,
+      "message": "They actually both work exactly the same (i.e. -dim could take multiple comma-separated values). My original thinking was that more is easier since users can\u0027t do the wrong flag on accident.\n\nThe context is that \"skylab create-test\" had \"dims\", and \"skylab lease-dut\" had \"dim\", so to make things easier to use without breaking anyone\u0027s scripts, I added both flags for everyone.",
+      "parentUuid": "f2eb86c4_0f6b38ff",
       "range": {
         "startLine": 179,
         "startChar": 0,
