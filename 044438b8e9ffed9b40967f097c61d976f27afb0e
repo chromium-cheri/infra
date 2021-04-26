@@ -190,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3d92954_cec8b3c0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T23:27:54Z",
+      "side": 1,
+      "message": "I can already tell you that this is one of the most requested features for Pinpoint -- running jobs across multiple configurations and combinatorial testing (taking all pairs between N changes and consolidating results).\n\nIf we\u0027re going to do this at all we need to leverage the queueing that Pinpoint affords us by creating the jobs in parallel _and_ be able to wait for all concurrently.",
+      "parentUuid": "8f481dca_2bddcf67",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad5dcac_6389b169",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
         "patchSetId": 26
