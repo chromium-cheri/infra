@@ -10,14 +10,17 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"regexp"
 
 	"infra/appengine/depot_tools_metrics/schema"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/appengine"
 )
@@ -27,6 +30,8 @@ const (
 	datasetID string = "metrics"
 	tableID   string = "depot_tools"
 )
+
+var serviceAccountRe = regexp.MustCompile(`^[^@]+@chops-service-accounts\.iam\.gserviceaccount\.com$`)
 
 func main() {
 	r := router.New()
@@ -41,15 +46,21 @@ func main() {
 	appengine.Main()
 }
 
-// CheckTrustedIP continues if the request in coming from a corp machine,
-// and thus a Googler; or exits with a 403 status code otherwise.
+// CheckTrustedIP continues if the request in coming from a corp machine (proxy
+// for "is a Googler") or from a service account. Exits with a 403 status code
+// otherwise.
 func CheckTrustedIP(c *router.Context, next router.Handler) {
+	id := auth.CurrentIdentity(c.Context)
+	switch {
+	// The request comes from a service account.
+	case id.Kind() == identity.User && serviceAccountRe.MatchString(id.Value()):
+		next(c)
 	// TRUSTED_IP_REQUEST=1 means the request is coming from a corp machine.
-	if c.Request.Header.Get("X-AppEngine-Trusted-IP-Request") != "1" {
+	case c.Request.Header.Get("X-AppEngine-Trusted-IP-Request") == "1":
+		next(c)
+	default:
 		http.Error(c.Writer, "Access Denied: You're not on corp.", http.StatusForbidden)
-		return
 	}
-	next(c)
 }
 
 // shouldUploadHandler handles the '/should-upload' endpoint, which is used by
