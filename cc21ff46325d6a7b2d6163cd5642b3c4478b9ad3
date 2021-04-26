@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48136e41_92ee57d1",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:38:27Z",
+      "side": 1,
+      "message": "Ack. For missing types, I checked we could have the type following the last argument for consecutive args of the same type. https://tour.golang.org/basics/5\n\nPer style guide, using struct instead of a list of arguments is recommended for long lists of args, so I thought not using a struct is better for readability here since these are short?",
+      "parentUuid": "d9d4d521_c826e159",
+      "range": {
+        "startLine": 210,
+        "startChar": 37,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e41c864_2a6682d4",
         "filename": "go/src/infra/cmd/mac_toolchain/install.go",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T17:57:34Z",
       "side": 1,
       "message": "consider a new struct\n\nalso, missing types for many input arguments",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 235,
+        "endChar": 112
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac40c9d_6b2cc6e9",
+        "filename": "go/src/infra/cmd/mac_toolchain/install.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:38:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e41c864_2a6682d4",
       "range": {
         "startLine": 235,
         "startChar": 44,
@@ -93,6 +141,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff7b2cb_ba8a67df",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:38:27Z",
+      "side": 1,
+      "message": "The added Run() functions are structured the same as current other Run() functions. It seems they are following the structure given in the \"github.com/maruel/subcommands\" commandline package. \nhttps://github.com/maruel/subcommands/blob/e82ce8f3af113ac6d0afb44bab30fcdef71afcc0/sample-simple/main.go#L72",
+      "parentUuid": "e43dee41_672447cd",
+      "range": {
+        "startLine": 187,
+        "startChar": 95,
+        "endLine": 187,
+        "endChar": 98
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878a658c_1fa4cdf3",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:38:27Z",
+      "side": 1,
+      "message": "The added Run() functions are structured the same as current other Run() functions. It seems they are following the structure given in the \"github.com/maruel/subcommands\" commandline package. \nhttps://github.com/maruel/subcommands/blob/e82ce8f3af113ac6d0afb44bab30fcdef71afcc0/sample-simple/main.go#L72\n\nSo it looks we should follow as others here. Context looks to be part of |subcommands.Application| structure passed in. (see main() function in main.go)",
+      "parentUuid": "05710e8c_0ac1b70c",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 94
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28a39beb_f1c6a539",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-04-23T17:57:34Z",
       "side": 1,
       "message": "instead of return 1, return a error\n\nhere and below",
+      "range": {
+        "startLine": 191,
+        "startChar": 9,
+        "endLine": 191,
+        "endChar": 10
+      },
+      "revId": "cc21ff46325d6a7b2d6163cd5642b3c4478b9ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e233b7a_944ed094",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:38:27Z",
+      "side": 1,
+      "message": "The return values also follow the other existing Run() functions in this file and the example given in the \"github.com/maruel/subcommands\" commandline package. \nhttps://github.com/maruel/subcommands/blob/e82ce8f3af113ac6d0afb44bab30fcdef71afcc0/sample-simple/main.go#L72\n\nIt looks returning 0 or 1 is fine, since it\u0027s directly used in |os.Exit(subcommands.Run(application, nil))|.",
+      "parentUuid": "28a39beb_f1c6a539",
       "range": {
         "startLine": 191,
         "startChar": 9,
