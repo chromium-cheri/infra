@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f481dca_2bddcf67",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-26T17:16:31Z",
+      "side": 1,
+      "message": "Fixed error handling. If people end up using this, I\u0027ll refactor it to kick the jobs off with more parallelism.",
+      "parentUuid": "b228c94d_d7caf8da",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad5dcac_6389b169",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
         "patchSetId": 26
