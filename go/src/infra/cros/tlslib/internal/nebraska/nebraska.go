@@ -12,6 +12,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"log"
 	"net/http"
@@ -251,11 +252,24 @@ func (e env) DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads
 func (e env) StartNebraska(cmdline []string) (Process, error) {
 	log.Printf("Nebraska command line: %v", cmdline)
 	cmd := exec.Command(cmdline[0], cmdline[1:]...)
+	stderr, err := cmd.StderrPipe()
+	if err != nil {
+		return nil, fmt.Errorf("start Nebraska: %s", err)
+	}
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, fmt.Errorf("start Nebraska: %s", err)
+	}
 	if err := cmd.Start(); err != nil {
 		return nil, fmt.Errorf("start Nebraska: %s", err)
 	}
 	p := &proc{cmd: cmd, terminated: make(chan struct{})}
 	go func() {
+		output, err := ioutil.ReadAll(io.MultiReader(stdout, stderr))
+		if err != nil {
+			log.Printf("Failed to get output of %s: %s", p, err)
+		}
+		log.Printf("%s output: %s", p, output)
 		p.cmd.Wait()
 		close(p.terminated)
 	}()
