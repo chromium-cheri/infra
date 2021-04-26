@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02170bff_5081255b",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-26T17:01:25Z",
+      "side": 1,
+      "message": "Would it make sense to use https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20210423011301-d32d7e52773c/common/errors#MultiError (or another existing multi error package, e.g. https://github.com/hashicorp/go-multierror)?\n\nIf we want a cros-specific one, putting it in a shared location probably makes sense.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "571c8c6078225df04fe4bd24e0ff85c1ee806a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b202bd5e_77569661",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-26T17:01:25Z",
+      "side": 1,
+      "message": "Why assume the first remote is the one to use? If we only expect one, we could return an err if there is more than one.",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "571c8c6078225df04fe4bd24e0ff85c1ee806a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86035d36_d2f636ec",
+        "filename": "go/src/infra/cros/internal/osutils/osutils.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-04-26T17:01:25Z",
+      "side": 1,
+      "message": "Nit: What is the point of defer here, since return is called immediately after?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "571c8c6078225df04fe4bd24e0ff85c1ee806a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
