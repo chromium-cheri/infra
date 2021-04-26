@@ -12,6 +12,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/ioutil"
 	"log"
 	"net/http"
@@ -142,8 +143,9 @@ func (n *Server) start(ctx context.Context, gsPathPrefix string, payloads []*tls
 	}
 	log.Printf("%s started", n.proc)
 	if err := n.checkPort(ctx); err != nil {
+		name := fmt.Sprintf("%s", n.proc)
 		n.Close()
-		return fmt.Errorf("start Nebraska: %s", err)
+		return fmt.Errorf("start %s: %s", name, err)
 	}
 	log.Printf("Nebraska is listening on %d", n.port)
 	return nil
@@ -251,20 +253,35 @@ func (e env) DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads
 func (e env) StartNebraska(cmdline []string) (Process, error) {
 	log.Printf("Nebraska command line: %v", cmdline)
 	cmd := exec.Command(cmdline[0], cmdline[1:]...)
+	//*
+	stderr, err := cmd.StderrPipe()
+	if err != nil {
+		return nil, fmt.Errorf("start Nebraska: %s", err)
+	}
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, fmt.Errorf("start Nebraska: %s", err)
+	}
+	//*/
 	if err := cmd.Start(); err != nil {
 		return nil, fmt.Errorf("start Nebraska: %s", err)
 	}
-	p := &proc{cmd: cmd, terminated: make(chan struct{})}
+	p := &proc{cmd: cmd, Terminated: make(chan struct{})}
 	go func() {
+		output, err := ioutil.ReadAll(io.MultiReader(stdout, stderr))
+		if err != nil {
+			log.Printf("get output of %s: %s", p, err)
+		}
+		log.Printf("%s output: %s", p, output)
 		p.cmd.Wait()
-		close(p.terminated)
+		close(p.Terminated)
 	}()
 	return p, nil
 }
 
 type proc struct {
 	cmd        *exec.Cmd
-	terminated chan struct{}
+	Terminated chan struct{}
 }
 
 func (p proc) Stop() error {
@@ -273,7 +290,7 @@ func (p proc) Stop() error {
 		return fmt.Errorf("stop %s: %s", p, err)
 	}
 	select {
-	case <-p.terminated:
+	case <-p.Terminated:
 		log.Printf("%s was exited", p)
 	case <-time.After(2 * time.Second):
 		if err := p.cmd.Process.Kill(); err != nil {
