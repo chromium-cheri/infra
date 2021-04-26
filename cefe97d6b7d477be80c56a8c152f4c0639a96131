@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f2e250_90f461db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-26T23:10:39Z",
+      "side": 1,
+      "message": "PTAL\n\nShould fix https://logs.chromium.org/logs/infradata-gae/buildbucket/cr-buildbucket.appspot.com/8848850267761173376/+/u/deploying_chrome-infra-packages-dev/stdout\n\nThe problem is when building tarballs with mixed runtimes (e.g. one GAE module using go111, another using go113), we end up with either go111 incarnation of a go package, or go113 one. They are different because they may have different set of files in them, after filtering through go build tags.\n\nThis CLs makes sure all incarnations are visited and the result is \"merged\".",
+      "revId": "cefe97d6b7d477be80c56a8c152f4c0639a96131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
