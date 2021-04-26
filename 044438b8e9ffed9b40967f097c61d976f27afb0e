@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259f452e_c1c03c22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "I\u0027m not sure we want to have a different command for this. Let\u0027s discuss this offline first, because we can teach the current command to support structured input without creating a different command.",
+      "range": {
+        "startLine": 13,
+        "startChar": 15,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4065b39_70c32c4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "Let\u0027s use a neutral directory name please?",
+      "range": {
+        "startLine": 13,
+        "startChar": 251,
+        "endLine": 13,
+        "endChar": 258
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6761c368_3d6f7c9a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batch_cfgs/test.textproto",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "Let\u0027s not use text proto because this doesn\u0027t handle repetition and structured references well. I\u0027d prefer YAML for these kinds of inputs instead.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dea37d1_69a1ffd3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "What does noise mean and what\u0027s the difference? Why isn\u0027t this always set to \"true\"?",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b228c94d_d7caf8da",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "These are being done synchronously, and also doesn\u0027t handle errors encountered. Is that by design?",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad5dcac_6389b169",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "Why is this change required?",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b14f28_f6753fcd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "Why are these changes required?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 50
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d8fc0a_b9f2be9c",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 26
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-26T03:38:08Z",
+      "side": 1,
+      "message": "Consider moving these CLI-specific protos to a different proto definition. I\u0027m also not convinced a proto is required for this, if it\u0027s only going to be used in the CLI.",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 0
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
