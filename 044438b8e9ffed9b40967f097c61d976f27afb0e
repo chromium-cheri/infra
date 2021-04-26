@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2673aaad_2e5d32cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-26T15:44:16Z",
+      "side": 1,
+      "message": "Done 🤦‍♂️",
+      "parentUuid": "a4065b39_70c32c4a",
+      "range": {
+        "startLine": 13,
+        "startChar": 251,
+        "endLine": 13,
+        "endChar": 258
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6761c368_3d6f7c9a",
@@ -83,6 +107,30 @@
       "writtenOn": "2021-04-26T03:38:08Z",
       "side": 1,
       "message": "What does noise mean and what\u0027s the difference? Why isn\u0027t this always set to \"true\"?",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26905d89_1d327369",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-26T15:44:16Z",
+      "side": 1,
+      "message": "This controls if A/A and B/B Pinpoint jobs are kicked off (as described in RegisterFlags).\n\nThe goal for this feature is to establish trust in the release-to-release report we\u0027re generating. When this tool is used for other purposes, we may not need to do that, so we might as well use the Pinpoint capacity on other things.",
+      "parentUuid": "3dea37d1_69a1ffd3",
       "range": {
         "startLine": 171,
         "startChar": 9,
@@ -141,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65e2e20f_eef74c25",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-26T15:44:16Z",
+      "side": 1,
+      "message": "In practice, we are only outputting to stdout. Removing this allows us to not have to pass a.Out everywhere without changing the functionality.",
+      "parentUuid": "bad5dcac_6389b169",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05b14f28_f6753fcd",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
         "patchSetId": 26
@@ -152,6 +224,30 @@
       "writtenOn": "2021-04-26T03:38:08Z",
       "side": 1,
       "message": "Why are these changes required?",
+      "range": {
+        "startLine": 178,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 50
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7ffeff_4062efdb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-26T15:44:16Z",
+      "side": 1,
+      "message": "Done (see above)",
+      "parentUuid": "05b14f28_f6753fcd",
       "range": {
         "startLine": 178,
         "startChar": 3,
