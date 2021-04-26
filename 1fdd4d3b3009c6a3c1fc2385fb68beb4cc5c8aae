@@ -22,6 +22,30 @@
       },
       "revId": "1fdd4d3b3009c6a3c1fc2385fb68beb4cc5c8aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c2c93a_ef4d5ed4",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T18:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7352344_4a4cd370",
+      "range": {
+        "startLine": 264,
+        "startChar": 28,
+        "endLine": 264,
+        "endChar": 125
+      },
+      "revId": "1fdd4d3b3009c6a3c1fc2385fb68beb4cc5c8aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
