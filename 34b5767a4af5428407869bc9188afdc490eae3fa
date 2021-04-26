@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59eb8c6d_8bc821f1",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:50:59Z",
+      "side": 1,
+      "message": "It seems it\u0027s accepted as predefined return arguments: https://tour.golang.org/basics/7\n\nThe \"return\"s between line 88 - 108 are for the function |func(path string, info os.FileInfo, err error) error| passed into |filepath.Walk| in line 88, so it\u0027s only returning an error for that function.\n\nI added return values to last line of this function for readability.",
+      "parentUuid": "c96a4fe2_c4de473a",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 50
+      },
+      "revId": "34b5767a4af5428407869bc9188afdc490eae3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e750dc61_5e2ca361",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T17:38:39Z",
       "side": 1,
       "message": "consider to use a struct when calling function with a long list of arguments",
+      "range": {
+        "startLine": 190,
+        "startChar": 19,
+        "endLine": 190,
+        "endChar": 106
+      },
+      "revId": "34b5767a4af5428407869bc9188afdc490eae3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23284e5_ea998907",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-04-26T17:50:59Z",
+      "side": 1,
+      "message": "Ack. Since it\u0027s an existing function, I think minimizing changes here would reduce the risk of breaking existing things.",
+      "parentUuid": "e750dc61_5e2ca361",
       "range": {
         "startLine": 190,
         "startChar": 19,
