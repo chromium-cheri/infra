@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "405d98d7_de08fdb2",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-27T19:15:23Z",
+      "side": 1,
+      "message": "What about a Y/N confirmation before kicking off multiple builds? That\u0027s actually what skylab backfill-request does.\n\nTypically this is used by TPMs or release testers who want to retry everything with a certain build label.",
+      "parentUuid": "8e651ac2_e881af18",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 151
+      },
+      "revId": "fcfcb785d774c5cbcdf3406c6ee29262510d3287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba644941_0eed574c",
         "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-27T17:24:49Z",
       "side": 1,
       "message": "\u0027args\u0027 or some such might be more readable?",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 7
+      },
+      "revId": "fcfcb785d774c5cbcdf3406c6ee29262510d3287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707407fa_b28480fe",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-27T19:15:23Z",
+      "side": 1,
+      "message": "Done. I think c stands for command, but definitely less readable.",
+      "parentUuid": "ba644941_0eed574c",
       "range": {
         "startLine": 63,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd509abe_8e7451c5",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-27T19:15:23Z",
+      "side": 1,
+      "message": "That\u0027s slick. Never thought of that before.",
+      "parentUuid": "1cc3e4ca_63dacdac",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 68
+      },
+      "revId": "fcfcb785d774c5cbcdf3406c6ee29262510d3287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ebadb5f_2ecfb76f",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-27T17:24:49Z",
       "side": 1,
       "message": ", but not both",
+      "range": {
+        "startLine": 112,
+        "startChar": 38,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "fcfcb785d774c5cbcdf3406c6ee29262510d3287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccbf3e4_979cd94d",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-27T19:15:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ebadb5f_2ecfb76f",
       "range": {
         "startLine": 112,
         "startChar": 38,
