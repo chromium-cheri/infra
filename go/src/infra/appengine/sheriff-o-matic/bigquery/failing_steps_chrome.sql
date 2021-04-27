@@ -41,14 +41,13 @@ WITH
       `RESULTDB_PROJECT.chromium.ci_test_results`
     WHERE
       partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+      AND expected = false
+      # We do not care about unexpectedly passed tests.
+      AND status != 'PASS'
     GROUP BY
       build_id,
       step_name,
       test_name
-    HAVING
-      # We do not care about unexpectedly passed tests.
-      LOGICAL_AND(not expected)
-      AND LOGICAL_AND(status != 'PASS')
   )
 SELECT
   project,
