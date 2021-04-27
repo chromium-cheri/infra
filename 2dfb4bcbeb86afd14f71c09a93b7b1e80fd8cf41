@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3604bee_10479e0c",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "golangci-lint is a tool name. It should be a generic name? like go-linter, lint-check etc",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0e378f_3b7ec6cb",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "Why does it need to be a dedicated builder? Can\u0027t the lint check run on presubmit?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603d9b77_e046d3d6",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "Move to \"if go_files\" block?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea6cb9f_7fdab9a6",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "nit: foo\nI have seen only Japanese engineers use hoge, fuga.",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d03b36_89e8090b",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3084eb2b_a3137391",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-27T12:49:26Z",
+      "side": 1,
+      "message": "It would be easier to read to extract L64-L99 as a function.",
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
