@@ -16,6 +16,23 @@
       "message": "Added repository referenced in discussion about bug. Is this readme externally facing?",
       "revId": "ce8489aef2286d11b53690acdea0b4239a02b4dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd82794_3705358f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-04-27T22:25:41Z",
+      "side": 1,
+      "message": "Everything LGTM! and I think you can use `Bug: 1191140` in the CL description. Use bug number should be enough.",
+      "revId": "ce8489aef2286d11b53690acdea0b4239a02b4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
