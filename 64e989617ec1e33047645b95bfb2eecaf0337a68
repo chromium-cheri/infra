@@ -176,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "207e5148_f5d90154",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-27T23:32:11Z",
+      "side": 1,
+      "message": "We can, if we add a map for caching client instance. The client may create differently based on per url\u0027s host and namespace.",
+      "parentUuid": "c1414e06_a8361acd",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44d91312_4cd9f95c",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
         "patchSetId": 1
@@ -187,6 +211,30 @@
       "writtenOn": "2021-04-27T06:57:06Z",
       "side": 1,
       "message": "What is this supposed to do? Are you missing the O_EXCL flag?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec6b6df_f526dd14",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-04-27T23:32:11Z",
+      "side": 1,
+      "message": "The CL marked WIP and this is only for testing. I want to get some early feedback and also if someone know the reason of getting 403 from isolation (Maybe the way I use oauth2 is wrong)",
+      "parentUuid": "44d91312_4cd9f95c",
       "range": {
         "startLine": 171,
         "startChar": 1,
