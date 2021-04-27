@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2ce85b_93e9fbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-27T21:25:07Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "93f834c20b8c590a7af65eeb7f96f2bf670a91b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaa5f53_e7ef0c62",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-27T21:25:07Z",
+      "side": 1,
+      "message": "make has a realpath function?  $(realpath blah)",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 7
+      },
+      "revId": "93f834c20b8c590a7af65eeb7f96f2bf670a91b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca377f54_10e97249",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-27T21:25:07Z",
+      "side": 1,
+      "message": "ack, I think nodir objected to this?  I favor whatever chops infra policy exists, my original comment was a general preference in the absence of such a policy.",
+      "revId": "93f834c20b8c590a7af65eeb7f96f2bf670a91b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
