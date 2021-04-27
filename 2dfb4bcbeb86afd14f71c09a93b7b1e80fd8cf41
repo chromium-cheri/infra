@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe08229_f966c7a3",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-27T13:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603d9b77_e046d3d6",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 54
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ea6cb9f_7fdab9a6",
@@ -182,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fa40dd_0b795c3e",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-27T13:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c6a19d_a272681e",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d03b36_89e8090b",
@@ -195,6 +243,30 @@
       "writtenOn": "2021-04-27T12:49:26Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2e3a4c_c1c9b30b",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-27T13:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d03b36_89e8090b",
       "range": {
         "startLine": 79,
         "startChar": 42,
@@ -236,6 +308,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "3084eb2b_a3137391",
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f79f0c_1339a324",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-27T13:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96247096_ae73f192",
       "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
