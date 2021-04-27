@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0498a5ea_167b35e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-27T14:50:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t wait for the job to finish running - it returns after the job is created (~1s). Which does mean a couple mins of runtime for a large set of jobs. But, given later jobs will end up in a queue, this won\u0027t impact total runtime.\n\nThe wait-for-complete part of this will be implemented as a part of batchexperiment-telemetry-analyze.\n\nIn any case, I\u0027ll refactor this in the next week or so (right now I\u0027m in the middle of implementing results analysis).",
+      "parentUuid": "f3d92954_cec8b3c0",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bad5dcac_6389b169",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
         "patchSetId": 26
