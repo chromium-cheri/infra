@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed4e020_fe2508fa",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/backfill.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-04-27T23:46:29Z",
+      "side": 1,
+      "message": "Resolved offline; adding a y/n confirmation is better. Added it.",
+      "parentUuid": "fb0a9a3f_622a1c57",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 151
+      },
+      "revId": "fcfcb785d774c5cbcdf3406c6ee29262510d3287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba644941_0eed574c",
