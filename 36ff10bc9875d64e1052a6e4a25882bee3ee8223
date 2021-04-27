@@ -34,6 +34,24 @@
       "parentUuid": "78ef96a8_ba59670d",
       "revId": "36ff10bc9875d64e1052a6e4a25882bee3ee8223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8f4aab_cda9f586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-04-27T15:53:50Z",
+      "side": 1,
+      "message": "I can\u0027t remember the details, but there was a concern for retried builds, iirc. do you have an idea of what that could be?",
+      "parentUuid": "88566910_3902c3f9",
+      "revId": "36ff10bc9875d64e1052a6e4a25882bee3ee8223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
