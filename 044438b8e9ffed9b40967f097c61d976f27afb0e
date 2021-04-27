@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddcc4f8a_eb5f454a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T23:27:14Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this distinction is useful. Consider the case when you have more than two CLs (which is an extension to the current set-up, but not that different):\n\n- CL1, CL2, CL3\n- config1, config2\n\nGetting the pairwise combinations of CL1, CL2, CL3 yields:\n\n- CL1, CL2\n- CL2, CL3\n- CL1, CL3\n\nIf in case CL1 \u003d\u003d CL3, then you\u0027re getting A/A and A/B tests with the added advantage of doubling the samples.\n\nWhen starting the jobs, the API shouldn\u0027t make batch testing more special than pairwise testing as they\u0027re equivalent. The advantage of doing the pairwise testing is that it\u0027s generic from a user perspective and isn\u0027t specific to a user journey that only a small population of users that have access to the tool will need to know about.",
+      "parentUuid": "26905d89_1d327369",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 23
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b228c94d_d7caf8da",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
         "patchSetId": 26
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "This doesn\u0027t wait for the job to finish running - it returns after the job is created (~1s). Which does mean a couple mins of runtime for a large set of jobs. But, given later jobs will end up in a queue, this won\u0027t impact total runtime.\n\nThe wait-for-complete part of this will be implemented as a part of batchexperiment-telemetry-analyze.\n\nIn any case, I\u0027ll refactor this in the next week or so (right now I\u0027m in the middle of implementing results analysis).",
       "parentUuid": "f3d92954_cec8b3c0",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 2
+      },
+      "revId": "044438b8e9ffed9b40967f097c61d976f27afb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64481222_8dfad915",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/batchexperiment_telemetry_start.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T23:27:14Z",
+      "side": 1,
+      "message": "Waiting for a job (or jobs) to finish is a flag in `experiment-telemetry-start` which is why I\u0027m really not happy with a different command for starting a batch of jobs which have a different implementation/behaviour than what `experiment-telemetry-start` already provides.\n\nTake this as a very strong suggestion that we should incorporate this functionality into `experiment-telemetry-start` instead of having a different command for running a collection of jobs.\n\nAlso, please hold off on the results analysis work until you\u0027ve had a chance to read the design doc -- you and I should sync because I\u0027m implementing the generic analysis result summarization for A/B experiments, so we don\u0027t have to duplicate the (subtle) work required to get that right.",
+      "parentUuid": "0498a5ea_167b35e5",
       "range": {
         "startLine": 161,
         "startChar": 1,
