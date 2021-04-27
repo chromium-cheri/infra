@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "841d253d_c1d19581",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/app.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5fda1d_d70392cb",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c0b124_be867c2d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-20T21:15:09Z",
       "side": 1,
       "message": "is this actually used? I don\u0027t think it is. gaesecrets is initialized explicitly, not as a part of the server startup.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edab44a7_4637bebc",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Removed it",
+      "parentUuid": "c8c0b124_be867c2d",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e487e200_534d676e",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "No, Removed it",
+      "parentUuid": "652f73ba_f8cae658",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3f7399_4c04e392",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-20T21:15:09Z",
       "side": 1,
       "message": "This no longer exists, you can remove it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee7546c_fd58510b",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/appengine/handlers.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3f7399_4c04e392",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c731d37_13f0c79f",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "033662ae_bee844db",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7a5ed6_8a2b18b1",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-04-20T21:15:09Z",
       "side": 1,
       "message": "This will result in empty HTTP reply with status code 200. Please keep\n\n  http.Error(c.Writer, \"Internal server error\", http.StatusInternalServerError)",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc75a863_11342cff",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7a5ed6_8a2b18b1",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd81599b_8132a206",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272cedd8_bb6e3fe0",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d89306ac_3074d3c0",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-04-20T21:15:09Z",
       "side": 1,
       "message": "these are already installed by default, so you need only:\n\n  srv.UnaryServerInterceptor \u003d config.Interceptor",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "0873f8d80e23a9f56154310160a8abb3a1dd23f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9582bb5b_269cc16a",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/frontend/frontend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T22:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89306ac_3074d3c0",
       "range": {
         "startLine": 26,
         "startChar": 0,
