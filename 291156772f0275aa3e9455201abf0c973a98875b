@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07399769_ed053154",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T13:22:17Z",
+      "side": 1,
+      "message": "nit: early exit rocks 😊\n\nif not go_files:\n  return",
+      "revId": "291156772f0275aa3e9455201abf0c973a98875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
