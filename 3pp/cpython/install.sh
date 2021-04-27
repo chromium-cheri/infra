@@ -209,6 +209,9 @@ for x in "${SETUP_LOCAL_ATTACH[@]}"; do
   SETUP_LOCAL_FLAGS+=(--attach "$x")
 done
 
+echo Using `which $INTERP`
+echo PYTHONPATH=$PYTHONPATH
+$INTERP -c "import sys; print sys.path"
 $INTERP -s -S "$SCRIPT_DIR/python_mod_gen.py" \
   --pybuilddir $(cat pybuilddir.txt) \
   --output ./Modules/Setup.local \
