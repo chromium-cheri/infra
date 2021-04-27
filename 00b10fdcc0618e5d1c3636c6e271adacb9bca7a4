@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd15f41f_9c14a686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T23:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823cd447_2ca00ac8",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec126ba_8e57f1b5",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6ec126ba_8e57f1b5",
+      "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbe6263_b7158a80",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/assetinfo.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-27T23:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "302577e3_731d0322",
       "revId": "00b10fdcc0618e5d1c3636c6e271adacb9bca7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
