@@ -5,14 +5,17 @@
 from recipe_engine.recipe_api import Property
 
 DEPS = [
-  'depot_tools/osx_sdk',
-  'infra_checkout',
-  'recipe_engine/buildbucket',
-  'recipe_engine/context',
-  'recipe_engine/json',
-  'recipe_engine/platform',
-  'recipe_engine/properties',
-  'recipe_engine/step',
+    'depot_tools/osx_sdk',
+    'infra_checkout',
+    'recipe_engine/buildbucket',
+    'recipe_engine/cipd',
+    'recipe_engine/context',
+    'recipe_engine/json',
+    'recipe_engine/platform',
+    'recipe_engine/properties',
+    'recipe_engine/raw_io',
+    'recipe_engine/step',
+    'recipe_engine/tricium',
 ]
 
 PROPERTIES = {
@@ -56,6 +59,43 @@ def RunSteps(api, GOARCH, go_version_variant, run_integration_tests):
   with api.context(env=env), api.osx_sdk('mac'), co.go_env():
     if is_presubmit:
       co.run_presubmit()
+
+      go_files = sorted(
+          [f for f in co.get_changed_files() if f.endswith('.go')])
+
+      if go_files:
+        linter = api.cipd.ensure_tool('tools/golangci-lint/${platform}',
+                                      'version:2@1.39.0')
+        result = api.step(
+            'run golangci-lint',
+            [linter, 'run', '--out-format=json', '--issues-exit-code=0'] +
+            go_files,
+            step_test_data=lambda: api.json.test_api.output_stream({
+                "Issues": [{
+                    "FromLinter": "deadcode",
+                    "Text": "`foo` is unused",
+                    "Severity": "",
+                    "SourceLines": ["func foo() {}"],
+                    "Pos": {
+                        "Filename": "client/cmd/isolate/lib/batch_archive.go",
+                        "Offset": 7960,
+                        "Line": 250,
+                        "Column": 6
+                    },
+                    "HunkPos": 4,
+                    "ExpectedNoLintLinter": ""
+                }],
+            }),
+            stdout=api.json.output())
+
+        for issue in result.stdout.get("Issues", []):
+          pos = issue["Pos"]
+          line = pos["Line"]
+          api.tricium.add_comment("golangci-lint (%s)" % issue["FromLinter"],
+                                  issue["Text"], pos["Filename"], line,
+                                  line + 1, pos["Column"] - 1, 0)
+
+        api.tricium.write_comments()
     else:
       api.step('go build', ['go', 'build', 'go.chromium.org/luci/...'])
       api.step('go test', ['go', 'test', 'go.chromium.org/luci/...'])
@@ -80,12 +120,15 @@ def GenTests(api):
       api.properties(revision='1'*40)
     )
 
-  yield (
-    api.test('presubmit_try_job') +
-    api.buildbucket.try_build(
-        'infra', 'try', 'Luci-go Presubmit', change_number=607472, patch_set=2,
-    ) + api.step_data('presubmit', api.json.output([[]]))
-  )
+  yield (api.test('presubmit_try_job') + api.buildbucket.try_build(
+      'infra',
+      'try',
+      'Luci-go Presubmit',
+      change_number=607472,
+      patch_set=2,
+  ) + api.step_data('presubmit', api.json.output([[]])) + api.step_data(
+      'get change list',
+      stdout=api.raw_io.output('client/cmd/isolate/lib/batch_archive.go\n')))
 
   yield (
     api.test('override_GOARCH') +
