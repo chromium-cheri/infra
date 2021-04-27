@@ -4,9 +4,10 @@
 
 """Definitions of CQ for the infra/gerrit-plugins repos."""
 
-load("//lib/build.star", "build")
+load("//lib/infra.star", "infra")
 
 BASE_REPO_URL = "https://chromium.googlesource.com/infra/gerrit-plugins/"
+BUILDER_NAME = "Gerrit Plugins Presubmit"
 
 luci.cq_group(
     name = "gerrit-plugins",
@@ -17,8 +18,18 @@ luci.cq_group(
     ),
 )
 
-build.presubmit(
-    name = "Gerrit Plugins Presubmit",
+luci.builder(
+    name = BUILDER_NAME,
+    bucket = "try",
+    executable = infra.recipe("gerrit_plugins"),
+    dimensions = {
+        "os": "Ubuntu-16.04",
+        "cpu": "x86-64",
+        "pool": "luci.flex.try",
+    },
+)
+
+luci.cq_tryjob_verifier(
+    builder = BUILDER_NAME,
     cq_group = "gerrit-plugins",
-    repo_name = "gerrit_plugins",
 )
