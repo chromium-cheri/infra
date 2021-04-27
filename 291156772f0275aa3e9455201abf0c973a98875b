@@ -16,6 +16,24 @@
       "message": "nit: early exit rocks 😊\n\nif not go_files:\n  return",
       "revId": "291156772f0275aa3e9455201abf0c973a98875b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a6a134_d249e0ec",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-27T13:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07399769_ed053154",
+      "revId": "291156772f0275aa3e9455201abf0c973a98875b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
