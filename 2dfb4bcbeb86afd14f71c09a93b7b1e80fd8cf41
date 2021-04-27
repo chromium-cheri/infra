@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab74a24b_7e49b12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T12:58:12Z",
+      "side": 1,
+      "message": "+Quinten FYI",
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3604bee_10479e0c",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef26bb99_916d28de",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T12:58:12Z",
+      "side": 1,
+      "message": "The `in api.buildbucket.builder_name.lower()` is really lame -- but it\u0027s my fault.\nI did this for legacy reasons, but today we really should pass these as clear input (e.g. like ` GOARCH, go_version_variant, run_integration_tests` above).",
+      "parentUuid": "e3604bee_10479e0c",
+      "range": {
+        "startLine": 45,
+        "startChar": 15,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c0e378f_3b7ec6cb",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 3
@@ -37,6 +78,30 @@
       "writtenOn": "2021-04-27T12:49:26Z",
       "side": 1,
       "message": "Why does it need to be a dedicated builder? Can\u0027t the lint check run on presubmit?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce86bc2c_d092dbe6",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T12:58:12Z",
+      "side": 1,
+      "message": "Once Tricium is part of LUCI CV, any tryjob will be allowed to emit tricium comments.\nTill then, however, it\u0027s better to have a separate builder.",
+      "parentUuid": "2c0e378f_3b7ec6cb",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -95,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32c6a19d_a272681e",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T12:58:12Z",
+      "side": 1,
+      "message": "*my* $0.02: I\u0027m a fan of sprucing up test data for fun, but opinions differ widely on this one.",
+      "parentUuid": "0ea6cb9f_7fdab9a6",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34d03b36_89e8090b",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 3
@@ -129,6 +218,24 @@
       "writtenOn": "2021-04-27T12:49:26Z",
       "side": 1,
       "message": "It would be easier to read to extract L64-L99 as a function.",
+      "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96247096_ae73f192",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T12:58:12Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "3084eb2b_a3137391",
       "revId": "2dfb4bcbeb86afd14f71c09a93b7b1e80fd8cf41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
