@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bf26d2_fee01e48",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-27T21:41:59Z",
+      "side": 1,
+      "message": "There is limited buffering for stdout/stderr since they appear to be simple pipes, and MultiReader reads one before the other, so there is a chance for deadlock (nebraska is blocked on writing to stderr but we won\u0027t start reading stderr until stdout closes, which won\u0027t happen until nebraska exits).",
+      "revId": "2630f6f6f9a2bb3480f50928686fcced545e9f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
