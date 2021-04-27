@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ef96a8_ba59670d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-04-27T00:47:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this logic is in two places. If we restrict token generation to Swarming task creation, we can leverage it from both Python and Go ScheduleBuild calls (both currently invoke this TQ).",
+      "revId": "36ff10bc9875d64e1052a6e4a25882bee3ee8223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
