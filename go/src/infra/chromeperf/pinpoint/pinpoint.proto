@@ -112,6 +112,9 @@ message TelemetryBenchmark {
     MEDIAN = 6;
     PCT90 = 7;
     PCT99 = 8;
+    PALTB = 9;
+    PAEQB = 10;
+    PAGTB = 11;
   }
 
   // The statistic to extract. If unspecified defaults to "NONE", i.e. use all
@@ -413,4 +416,61 @@ message CancelJobRequest {
     (google.api.resource_reference) = { type: "api.pinpoint.cr.dev/Job" }
   ];
   string reason = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+message MetricConfig {
+  // The metric (example: largestContentfulPaint)
+  string metric = 1;
+
+  // The summary metric(s) to compute
+  // Note, one-sided t tests will be computed by default
+  // for both improvement and regression
+  repeated TelemetryBenchmark.Statistic statistics = 2;
+}
+
+// Consumed by batchexperiment-telemetry-start to kick off a set of Pinpoint jobs
+// Consumed by batchexperiment-telemetry-analyze to generate an analysis of a set of Pinpoint jobs
+message RunConfig {
+  // The benchmark (example: system_health.common_desktop)
+  string benchmark = 1;
+
+  // The bot cfgs to run on (example: win-10-perf)
+  repeated string bot_configs = 2;
+
+  // The stories to run, formatted as benchmark_name/story_name (example:
+  // system_health.common_desktop/load_news_nytimes_2019)
+  repeated string stories = 3;
+
+  // The metrics and summary statistics to be computed
+  repeated MetricConfig metrics = 4;
+}
+
+// A set of RunConfigs
+message RunConfigSet {
+  repeated RunConfig configs = 1;
+}
+
+enum RunType {
+  UNSET = 0;
+  AB = 1;
+  AA = 2;
+  BB = 3;
+}
+
+// A Pinpoint run kicked off by batchexperiment-telemetry-start.
+// Consumed by batchexperiment-telemetry-analyze.
+message BatchJob {
+  string url_aa = 1;
+  string url_bb = 2;
+  string url_ab = 3;
+  string bot_config = 4;
+  string benchmark = 5;
+  string story = 6;
+}
+
+// A set of BatchJobs, and the commits/patches/etc. used to generate these jobs.
+message BatchJobSet {
+  // Contains information on A and B (tree position, patches, etc.)
+  Experiment experiment = 1;
+  repeated BatchJob jobs = 2;
 }
