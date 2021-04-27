@@ -16,6 +16,185 @@
       "message": "Got 403 from isolatedclient. dberiss@ do you have any idea?",
       "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f4bf12_7ff30c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "Please add unit tests like for the GetJob and similar commands.",
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e31a00_b0686245",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "I\u0027m OK with the idea of a different command, but can we name this differently? Maybe use `artifacts` or `outputs` instead?",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73231fd2_1945aab4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "Can you describe this without referring to \"isolations\"?\n\nAlso, we never refer to \u0027assets\u0027 anywhere in Pinpoint, so this doesn\u0027t make much sense to someone already familiar with the system.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707b1ef8_8a24fe71",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "398e2bfc_40fa815e",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c242b3_efaf6c27",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of exposing these implementation details to the UI.\n\nI think we need to make a couple of changes first before we can make this intuitive to use. For example, we can make this explicit that we\u0027re only ever going to download test results -- we should know that when the job is an A/B experiment, that we\u0027ll hard-code the downloading of test runs rather than asking users to know about these implementation details.\n\nA flag for saying \u0027--outputs\u003dtest\u0027 means the CLI should understand what that means, instead of asking the user to say \u0027--filter\u003dTest:isolate\u0027. What happens if the job used RBE-CAS under the covers, do we need to ask users to provide a different filter in that case? Should we make them care?\n\nIn particular, I think we should be supporting something like:\n\n```\n$ pinpoint download-outputs --select\u003dbuild,test,trace \u003cjob id\u003e\n```\n\nThe default will be `--select\u003dtest` because that information would be the most relevant for analysis later on.\n\nIn the rendering of the results from `get-job` we should have a friendlier format (not default to the marshalled proto) that shows the URLs to test results without exposing the names. This way we don\u0027t need to ask users to know about filtering on `Test` and `isolate`. Something like:\n\n```\n$ pinpoint get-job \u003cjob id\u003e\nA/B Experiment at https://pinpoint-dot-chromeperf.appspot.com/...\nCreated: 20YY-MM-DD 23:59:59 UTC\nStarted: ...\nDuration: ...\nConfiguration: ...\nBenchmark: ...\n\u003cmore metadata\u003e\n\nA Config: \u003chash\u003e+\u003ccl number / patchset\u003e\nBuild results: https://...\nTest results:\n  \u003ctask id\u003e: https://...\n  ...\nTraces:\n  https://...\n\nB Config: \u003chash\u003e+\u003ccl number / patchset\u003e\nBuild results: https://...\nTest results:\n  \u003ctask id\u003e: https://...\n  ...\nTrace results:\n  ...\n\nA/B Experiment Result:\n  https://storage.googleapis.com/...\n```\n\nThis way, when we do `pinpoint help download-outputs` we can explain that the `--select` field can refer to the results in the output (Build, Test, Traces).\n\nDoes that make sense?",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c92b36_838fb136",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "I think using named return values is a bit confusing, can we initialize these in the function instead and return explicitly?",
+      "range": {
+        "startLine": 104,
+        "startChar": 61,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1414e06_a8361acd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "Can we re-use this client instance instead of creating one when we want to download to a given directory?",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d91312_4cd9f95c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-27T06:57:06Z",
+      "side": 1,
+      "message": "What is this supposed to do? Are you missing the O_EXCL flag?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
