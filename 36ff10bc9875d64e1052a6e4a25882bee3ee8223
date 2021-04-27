@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure why this logic is in two places. If we restrict token generation to Swarming task creation, we can leverage it from both Python and Go ScheduleBuild calls (both currently invoke this TQ).",
       "revId": "36ff10bc9875d64e1052a6e4a25882bee3ee8223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88566910_3902c3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-27T15:41:44Z",
+      "side": 1,
+      "message": "The idea was that token should be created at build creation time -- there is no need to regenerate it every time. But what you did is also fine, i think. So, LGTM.\n\nHowever, since the only UpdateBuild code is now in Go, you can also generate the token at the build creation time in Go, with a TODO to start creating more sophisticated tokens.",
+      "parentUuid": "78ef96a8_ba59670d",
+      "revId": "36ff10bc9875d64e1052a6e4a25882bee3ee8223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
