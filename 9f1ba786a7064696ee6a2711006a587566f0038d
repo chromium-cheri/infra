@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9650ce99_6ac46033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-04-27T17:10:10Z",
+      "side": 1,
+      "message": "LGTM -- great that you could implement it in the recipe itself without adding too much complexity or another analyzer in infra.git/go/src/infra/tricium/functions.",
+      "revId": "9f1ba786a7064696ee6a2711006a587566f0038d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
