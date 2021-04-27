@@ -121,7 +121,7 @@ func (gj *getJob) Run(ctx context.Context, a subcommands.Application, args []str
 	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
 	fmt.Println(out)
 
-	resp, err = gj.waitForJobMixin.waitForJob(ctx, c, resp, a.GetOut())
+	resp, err = gj.waitForJobMixin.waitForJob(ctx, c, resp)
 	if err != nil {
 		return err
 	}
@@ -165,6 +165,21 @@ func (wj *waitJob) RegisterFlags(p Param) {
 	`))
 }
 
+func WaitForJob(ctx context.Context, c pinpoint.PinpointClient, name string, quiet bool) (*pinpoint.Job, error) {
+	req := &pinpoint.GetJobRequest{Name: pinpoint.LegacyJobName(name)}
+	resp, err := c.GetJob(ctx, req)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed during GetJob").Err()
+	}
+
+	// Force `wait` to true because we're always meant to wait with wait-job.
+	w := &waitForJobMixin{
+		wait:  true,
+		quiet: quiet,
+	}
+	return w.waitForJob(ctx, c, resp)
+}
+
 func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []string) error {
 	if wj.name == "" {
 		return errors.Reason("must set -name").Err()
@@ -175,18 +190,7 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		return err
 	}
 
-	req := &pinpoint.GetJobRequest{Name: pinpoint.LegacyJobName(wj.name)}
-	resp, err := c.GetJob(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "failed during GetJob").Err()
-	}
-
-	// Force `wait` to true because we're always meant to wait with wait-job.
-	w := &waitForJobMixin{
-		wait:  true,
-		quiet: wj.quiet,
-	}
-	job, err := w.waitForJob(ctx, c, resp, a.GetOut())
+	job, err := WaitForJob(ctx, c, wj.name, wj.quiet)
 	if err != nil {
 		return err
 	}
@@ -227,6 +231,43 @@ func (cj *cancelJob) RegisterFlags(p Param) {
 	`))
 }
 
+func CancelJob(ctx context.Context, c pinpoint.PinpointClient,
+	name, reason string, force bool) error {
+	fmt.Println(name)
+	legacyName := pinpoint.LegacyJobName(name)
+	{
+		job, err := c.GetJob(ctx, &pinpoint.GetJobRequest{Name: legacyName})
+		if err != nil {
+			return errors.Annotate(err, "failed during GetJob").Err()
+		}
+		out := prototext.MarshalOptions{Multiline: true}.Format(job)
+		fmt.Println(out)
+		fmt.Println("-----------------------------------------")
+	}
+
+	if !force {
+		fmt.Print("Are you sure you want to cancel the above job? (y/N) ")
+
+		sc := bufio.NewScanner(os.Stdin)
+		if !sc.Scan() || !strings.EqualFold(sc.Text(), "y") {
+			return errors.Reason("cancelled").Err()
+		}
+	}
+
+	req := &pinpoint.CancelJobRequest{
+		Name:   pinpoint.LegacyJobName(name),
+		Reason: reason,
+	}
+	resp, err := c.CancelJob(ctx, req)
+	if err != nil {
+		return errors.Annotate(err, "failed during CancelJob").Err()
+	}
+	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
+	fmt.Println(out)
+	fmt.Printf("\nJob cancelled, see %s\n", legacyURL(name))
+	return nil
+}
+
 func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []string) error {
 	if len(args) != 1 {
 		return errors.Reason("Must specify reason as the only positional argument").Err()
@@ -241,37 +282,5 @@ func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []
 		return err
 	}
 
-	legacyName := pinpoint.LegacyJobName(cj.name)
-
-	{
-		job, err := c.GetJob(ctx, &pinpoint.GetJobRequest{Name: legacyName})
-		if err != nil {
-			return errors.Annotate(err, "failed during GetJob").Err()
-		}
-		out := prototext.MarshalOptions{Multiline: true}.Format(job)
-		fmt.Println(out)
-		fmt.Println("-----------------------------------------")
-	}
-
-	if !cj.force {
-		fmt.Print("Are you sure you want to cancel the above job? (y/N) ")
-
-		sc := bufio.NewScanner(os.Stdin)
-		if !sc.Scan() || !strings.EqualFold(sc.Text(), "y") {
-			return errors.Reason("cancelled").Err()
-		}
-	}
-
-	req := &pinpoint.CancelJobRequest{
-		Name:   pinpoint.LegacyJobName(cj.name),
-		Reason: reason,
-	}
-	resp, err := c.CancelJob(ctx, req)
-	if err != nil {
-		return errors.Annotate(err, "failed during CancelJob").Err()
-	}
-	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
-	fmt.Println(out)
-	fmt.Printf("\nJob cancelled, see %s\n", legacyURL(cj.name))
-	return nil
+	return CancelJob(ctx, c, cj.name, reason, cj.force)
 }

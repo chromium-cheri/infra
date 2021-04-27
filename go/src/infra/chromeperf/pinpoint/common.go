@@ -22,6 +22,7 @@ import (
 )
 
 const legacyPrefix = "jobs/legacy-"
+const urlPrefix = "https://pinpoint-dot-chromeperf.appspot.com/job/"
 
 // LegacyJobName takes an ID (e.g. just a string of hex digits) and turns it
 // into a fully-qualified job name compatible with the legacy pinpoint service.
@@ -29,6 +30,9 @@ const legacyPrefix = "jobs/legacy-"
 // TODO(chowski): reuse this function throughout the codebase instead of
 // continuing to hard-code the logic in multiple places.
 func LegacyJobName(jobID string) string {
+	if strings.HasPrefix(jobID, urlPrefix) {
+		jobID = strings.Replace(jobID, urlPrefix, "", 1)
+	}
 	if strings.HasPrefix(jobID, legacyPrefix) {
 		return jobID
 	}

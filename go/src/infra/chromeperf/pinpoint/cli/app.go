@@ -31,6 +31,9 @@ func application(p Param) *cli.Application {
 		},
 		Commands: []*subcommands.Command{
 			cmdTelemetryExperiment(p),
+			cmdBatchTelemetryExperiment(p),
+			cmdBatchTelemetryExperimentAnalyze(p),
+			cmdBatchTelemetryExperimentTerminate(p),
 			cmdListJobs(p),
 			cmdGetJob(p),
 			cmdWaitJob(p),
