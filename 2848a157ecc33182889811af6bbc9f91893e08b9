@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d553869d_95ce110c",
+        "filename": "infra/config/subprojects/gerrit-plugins.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-04-28T22:03:38Z",
+      "side": 1,
+      "message": "Yeah, that sounds good.",
+      "parentUuid": "d5f9a8c1_6aa6bc45",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "2848a157ecc33182889811af6bbc9f91893e08b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d894254e_b3f3f24d",
         "filename": "infra/config/subprojects/gerrit-plugins.star",
         "patchSetId": 3
