@@ -140,6 +140,30 @@
       },
       "revId": "073ff911fef580333769936b6309010335e6a749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77c07d1_d8d34b08",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-28T18:10:55Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/master:go/src/go.chromium.org/luci/cv/internal/diagnostic/server.go;l\u003d398;drc\u003dcfc2d5a0631d1d28431df996fbb4b2b78bcef672",
+      "parentUuid": "4238591b_b2c6ca4b",
+      "range": {
+        "startLine": 67,
+        "startChar": 38,
+        "endLine": 67,
+        "endChar": 89
+      },
+      "revId": "073ff911fef580333769936b6309010335e6a749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
