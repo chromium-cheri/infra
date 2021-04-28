@@ -74,7 +74,7 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		oldMachine := proto.Clone(machine).(*ufspb.Machine)
 
 		machine.ResourceState = ufspb.State_STATE_SERVING
-		// Fill the rack/zone OUTPUT only fields for indexing machinelse table/vm table
+		// Fill the rack/zone/nic OUTPUT only fields for indexing machinelse table/vm table
 		setOutputField(ctx, machine, lse)
 
 		// Assign ip configs
@@ -236,6 +236,13 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 					return err
 				}
 				setOutputField(ctx, machine, machinelse)
+				nics, err := registration.QueryNicByPropertyName(ctx, "machine", machine.GetName(), false)
+				if err != nil {
+					return errors.Annotate(err, "unable to get nics with machine %s", machine.GetName()).Err()
+				}
+				if len(nics) > 0 {
+					machinelse.Nic = nics[0].GetName()
+				}
 				if err := updateIndexingForMachineLSEResources(ctx, oldMachinelse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
 					return errors.Annotate(err, "failed to update zone indexing").Err()
 				}
