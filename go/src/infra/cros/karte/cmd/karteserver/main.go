@@ -9,18 +9,15 @@ package main
 // application starts.
 
 import (
+	"flag"
 	"fmt"
 
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
-)
 
-// Entrypoint is the server entrypoint. It installs services
-// and sets up background processes.
-func entrypoint(srv *server.Server) error {
-	return fmt.Errorf("not implemented")
-}
+	"infra/cros/karte/app/config"
+)
 
 // Transfer control to the LUCI server
 func main() {
@@ -28,5 +25,16 @@ func main() {
 		gaeemulation.NewModuleFromFlags(),
 	}
 
-	server.Main(nil, modules, entrypoint)
+	fs := flag.CommandLine
+	cfgPath := ""
+	fs.StringVar(&cfgPath, "karte-config", "", "Path to Karte config file")
+
+	cfgLoader := config.NewLoader(cfgPath)
+
+	server.Main(nil, modules, func(src *server.Server) error {
+		if err := cfgLoader.Reload(); err != nil {
+			return err
+		}
+		return fmt.Errorf("not implemented")
+	})
 }
