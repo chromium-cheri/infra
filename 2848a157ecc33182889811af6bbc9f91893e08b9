@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f9a8c1_6aa6bc45",
+        "filename": "infra/config/subprojects/gerrit-plugins.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-04-28T20:43:36Z",
+      "side": 1,
+      "message": "That\u0027d make sense. This builder runs a plugin\u0027s tests. Maybe we can rename it to Gerrit Plugins Tester? WDYT",
+      "parentUuid": "e78a0602_335fd7fb",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "2848a157ecc33182889811af6bbc9f91893e08b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "190889dd_1d0d69dd",
