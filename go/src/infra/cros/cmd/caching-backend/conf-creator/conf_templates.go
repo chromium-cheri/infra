@@ -6,6 +6,12 @@ package main
 
 const keepalivedTemplate = `# This file is generated. DO NOT EDIT.
 
+vrrp_script chk_caching_backend_health {
+	script "curl http://localhost:8082/check_health"
+    interval 3  # In second.
+	weight 60
+}
+
 vrrp_instance CacheServer {
   state {{ .State }}
   interface {{ .Interface }}
@@ -18,6 +24,9 @@ vrrp_instance CacheServer {
   authentication {
         auth_type PASS
         auth_pass PASSWORD
+  }
+  track_script {
+	chk_caching_backend_health
   }
   virtual_ipaddress {
         {{ .VirtualIP }}
