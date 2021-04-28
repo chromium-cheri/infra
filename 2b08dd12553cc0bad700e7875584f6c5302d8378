@@ -52,6 +52,24 @@
       "parentUuid": "2fc13bc4_7b156040",
       "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6234b0_8dfc0af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-04-28T05:24:55Z",
+      "side": 1,
+      "message": "The shard failed because of a failed pre_test (https://screenshot.googleplex.com/ACLdoKPqDm8utMi) and I think pre_tests are treated differently (i.e. there\u0027s no result for it in output.json so ResultDB doesn\u0027t know about it either)\n\nBut now we have this sheriff reported bug, I think maybe it\u0027s worth looping in browser_infra or gtest owner to have a better idea on how should we treat the pre tests. I\u0027ll update the bug.",
+      "parentUuid": "f9d85f1b_8b292526",
+      "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
