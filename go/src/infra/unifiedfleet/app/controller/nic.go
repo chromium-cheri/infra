@@ -116,6 +116,53 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 			}
 		}
 
+		if nic.GetMachine() != oldNicCopy.GetMachine() {
+			logging.Infof(ctx, "updating corresponding host records")
+			lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", nic.GetMachine(), false)
+			if err != nil {
+				return err
+			}
+			oldLses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", oldNicCopy.GetMachine(), false)
+			if err != nil {
+				return err
+			}
+			var newLseName string
+			var lsesToUpdate []*ufspb.MachineLSE
+			if len(lses) > 0 {
+				newLseName = lses[0].GetName()
+				lses[0].Nic = nic.GetName()
+				lsesToUpdate = append(lsesToUpdate, lses[0])
+			}
+			var oldLseName string
+			if len(oldLses) > 0 {
+				oldLseName = oldLses[0].GetName()
+				oldLses[0].Nic = ""
+				lsesToUpdate = append(lsesToUpdate, oldLses[0])
+			}
+			if len(lsesToUpdate) > 0 {
+				if _, err := inventory.BatchUpdateMachineLSEs(ctx, lsesToUpdate); err != nil {
+					return err
+				}
+			}
+			logging.Infof(ctx, "Rename dhcp record from %q to %q", oldLseName, newLseName)
+			if _, err := hc.netUdt.renameDHCP(ctx, oldLseName, newLseName, nic.GetMacAddress()); err != nil {
+				return err
+			}
+		} else if nic.GetMacAddress() != oldNicCopy.GetMacAddress() {
+			lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", nic.GetMachine(), false)
+			if err != nil {
+				return err
+			}
+			if len(lses) > 0 {
+				logging.Infof(ctx, "updating corresponding dhcp record for host %q", lses[0].GetName())
+				// Set the correct hostname for the nic's corresponding dhcp configs
+				hc.netUdt.Hostname = lses[0].GetName()
+				if _, err := hc.netUdt.updateDHCPWithMac(ctx, nic.GetMacAddress()); err != nil {
+					return err
+				}
+			}
+		}
+
 		// Update nic entry
 		if _, err := registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic}); err != nil {
 			return errors.Annotate(err, "UpdateNic - unable to batch update nic %s", nic.Name).Err()
