@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010327603",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2857521?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3539e7fe_55b8828e",
+        "filename": "infra/config/generated/tricium-prod.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T22:06:31Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "8316b0f6c63b7c8447e6839d174df2fe5d5409ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
