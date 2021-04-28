@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919523f6_e2698afa",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-28T05:23:35Z",
+      "side": 1,
+      "message": "nit: assign it to a temp variable? e.g. luci_dir",
+      "range": {
+        "startLine": 104,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 42
+      },
+      "revId": "8d888d23044d7da7d437cc9dbac1651d379b4f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
