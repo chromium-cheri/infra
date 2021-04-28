@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d2218e_9efe8d4d",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T22:31:37Z",
+      "side": 1,
+      "message": "Canonical way to use buffers is\n\n var buf bytes.Buffer\n cmd.Stderr \u003d \u0026buf\n\nhttps://pkg.go.dev/bytes#Buffer",
+      "revId": "1846f7d24d64fdc7eb0f0d07b0a57557ef7102a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c586093b_65de6d1b",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T22:31:37Z",
+      "side": 1,
+      "message": "Use %q instead",
+      "range": {
+        "startLine": 263,
+        "startChar": 26,
+        "endLine": 263,
+        "endChar": 27
+      },
+      "revId": "1846f7d24d64fdc7eb0f0d07b0a57557ef7102a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
