@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142f791b_48f1c0b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-28T10:59:47Z",
+      "side": 1,
+      "message": "but why do you need to trigger it in CQ? to get some data about what the builder will find?\n\nFWIW, until Tricium is folded into LUCI CV, there is no reason to trigger this builder in CQ.",
+      "revId": "027c024f2dba750636fdefbd3a6f6c8ab1b35033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
