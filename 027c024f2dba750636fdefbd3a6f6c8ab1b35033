@@ -16,6 +16,24 @@
       "message": "but why do you need to trigger it in CQ? to get some data about what the builder will find?\n\nFWIW, until Tricium is folded into LUCI CV, there is no reason to trigger this builder in CQ.",
       "revId": "027c024f2dba750636fdefbd3a6f6c8ab1b35033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fce2379_16fd3013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-28T11:06:31Z",
+      "side": 1,
+      "message": "I see, let me revert this then.\nThis made it easier to debug the recipe with led.",
+      "parentUuid": "142f791b_48f1c0b8",
+      "revId": "027c024f2dba750636fdefbd3a6f6c8ab1b35033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
