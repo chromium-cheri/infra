@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1e8f93_b124faf5",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-28T07:04:58Z",
+      "side": 0,
+      "message": "This overwrites cwd.",
+      "range": {
+        "startLine": 103,
+        "startChar": 62,
+        "endLine": 103,
+        "endChar": 73
+      },
+      "revId": "027c024f2dba750636fdefbd3a6f6c8ab1b35033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
