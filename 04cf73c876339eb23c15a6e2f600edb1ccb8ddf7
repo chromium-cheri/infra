@@ -16,6 +16,23 @@
       "message": "Do I write config correctly?",
       "revId": "04cf73c876339eb23c15a6e2f600edb1ccb8ddf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4764b4d_ad926afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-28T10:58:00Z",
+      "side": 1,
+      "message": "Takuto, if you can wait ~1.5 days, Yiwei will release lucicfg support for Tricium, and will test it on infra, and then adding new verifier can be an awesome test 😊\n\nYou decide if you want to land this CL now. It does look correct to me, but I\u0027m not really an expert.",
+      "revId": "04cf73c876339eb23c15a6e2f600edb1ccb8ddf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
