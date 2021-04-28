@@ -16,6 +16,24 @@
       "message": "Am I using this right? Should I use Bot or User identity kind?",
       "revId": "e97519c3d1ffc25904a901fda583d617d799d4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43dadb5_5362f8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-28T14:58:26Z",
+      "side": 1,
+      "message": "User is correct, your approach seems OK, though I left you a suggestion.\n\nNOTE: I didn\u0027t review the entire CL in detail,",
+      "parentUuid": "2fe61c6c_1eabf2ec",
+      "revId": "e97519c3d1ffc25904a901fda583d617d799d4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
