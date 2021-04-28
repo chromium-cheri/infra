@@ -1,0 +1,22 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package karte.config;
+
+option go_package = "infra/cros/karte/app/config";
+
+// Config is a configuration object that stores settings for
+// The Karte Server.
+// Next tag: 2
+message Config {
+  Karte karte = 1;
+};
+
+// Karte is a configuration object that includes settings such
+// as the handler timeout.
+// Next tag: 1
+message Karte {
+};
