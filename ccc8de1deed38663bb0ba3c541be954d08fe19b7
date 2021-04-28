@@ -22,6 +22,30 @@
       },
       "revId": "ccc8de1deed38663bb0ba3c541be954d08fe19b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57648c0_52aaaed0",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-28T07:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f75f1d_6bc3db2f",
+      "range": {
+        "startLine": 155,
+        "startChar": 33,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "ccc8de1deed38663bb0ba3c541be954d08fe19b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
