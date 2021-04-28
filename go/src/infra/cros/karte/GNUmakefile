@@ -37,6 +37,14 @@ gen:
 clean:
 	$(IENV) $(RM) ./cmd/karte/karte ./cmd/karteserver/karteserver
 
+# run integration tests
+.PHONY: integ
+integ:
+	$(IENV) prove
+
+.PHONY: prove
+prove: integ
+
 # Add a target for removing the generated files.
 # It is easier to keep the generated files in sync if there's
 # a straightforward way to remove them.
