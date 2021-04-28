@@ -16,6 +16,24 @@
       "message": "This refers to ARCHFLAGS, which is a python thing, right?\n\nSame question here as in the other CL: is it possible to pass flags in some other way? There\u0027s ths `cross_triple` thing that looks like it\u0027s made for this -- at least explain somewhere why that isn\u0027t sufficient.",
       "revId": "926ec3deebed7423889b9e4e1e0e84f445a95ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701a57bb_e69111f4",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-04-28T06:13:37Z",
+      "side": 1,
+      "message": "I don\u0027t really want to rely completely on ARCHFLAGS or another mechanism; wheels can do a lot of random things in their setup.py, and we have cases as well like the cryptograpy wheel which builds openssl and needs this set.\n\nBasically this makes it work the most similar to our dockcross platforms, which is to say the default compiler only produces cross-compiled code.\n\nSince this is a stopgap until we can do our own builds on ARM64 natively, I\u0027ll leave it this way, with some extra comments.",
+      "parentUuid": "d201219d_b944a92e",
+      "revId": "926ec3deebed7423889b9e4e1e0e84f445a95ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
