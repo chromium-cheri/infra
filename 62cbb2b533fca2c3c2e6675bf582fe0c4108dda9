@@ -25,6 +25,32 @@
       },
       "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010311701",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2855151?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb4324aa_6e7b2723",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/invalid-presets.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T13:02:46Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
