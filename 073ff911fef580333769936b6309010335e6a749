@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "520fbaa2_865fd68f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-04-28T17:42:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "702811a0_39a1c24b",
+      "range": {
+        "startLine": 32,
+        "startChar": 31,
+        "endLine": 32,
+        "endChar": 80
+      },
+      "revId": "073ff911fef580333769936b6309010335e6a749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51400a9a_7b452a99",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "560af35a_0a5f4ae0",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-04-28T17:42:43Z",
+      "side": 1,
+      "message": "Ack. Will remove, this is for testing purposes :)",
+      "parentUuid": "51400a9a_7b452a99",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "073ff911fef580333769936b6309010335e6a749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1326c5c2_4cad430c",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-28T14:58:26Z",
       "side": 1,
       "message": "this is fine. But also consider creating a new \n  https://chrome-infra-auth.appspot.com/ \ngroup, making \n  *@chops-service-accounts.iam.gserviceaccount.com\na member,\nand then checking here for identity to be a member of this group.\n\nThen, you\u0027d be able to opt more accounts / projects into collecting metrics w/o re-deploying the app.",
+      "range": {
+        "startLine": 67,
+        "startChar": 38,
+        "endLine": 67,
+        "endChar": 89
+      },
+      "revId": "073ff911fef580333769936b6309010335e6a749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4238591b_b2c6ca4b",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-04-28T17:42:43Z",
+      "side": 1,
+      "message": "How would I check for membership?",
+      "parentUuid": "1326c5c2_4cad430c",
       "range": {
         "startLine": 67,
         "startChar": 38,
