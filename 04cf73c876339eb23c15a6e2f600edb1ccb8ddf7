@@ -51,6 +51,24 @@
       "parentUuid": "e4764b4d_ad926afc",
       "revId": "04cf73c876339eb23c15a6e2f600edb1ccb8ddf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1282591_e24ff223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-04-28T23:51:03Z",
+      "side": 1,
+      "message": "Hi Takuto, Tricium won\u0027t pick up your change because of the bug fixed here: https://crrev.com/c/2857521.\n\nI\u0027ve just migrated to use lucicfg to generate  Tricium configuration for luci-go. So, I have uploaded a new PS that migrate your analyzer as well. PTAL. \n\nNote that, even though your builder appears in the cq config. `mode_allowlist` will make sure your builder won\u0027t be launched for cq dryrun or full run.",
+      "parentUuid": "854fbc89_e50b9d90",
+      "revId": "04cf73c876339eb23c15a6e2f600edb1ccb8ddf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
