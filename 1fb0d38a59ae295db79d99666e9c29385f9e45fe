@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eb512c_b5370ea5",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-04-28T06:29:49Z",
+      "side": 1,
+      "message": "Why is experiment_percentage necessary?",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "1fb0d38a59ae295db79d99666e9c29385f9e45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
