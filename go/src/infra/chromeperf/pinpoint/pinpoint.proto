@@ -414,3 +414,47 @@ message CancelJobRequest {
   ];
   string reason = 2 [(google.api.field_behavior) = REQUIRED];
 }
+
+message MetricConfig {
+  // The metric (example: largestContentfulPaint)
+  string metric = 1;
+
+  // The summary metric(s) to compute
+  // Note, one-sided t tests will be computed by default
+  // for both improvement and regression
+  repeated TelemetryBenchmark.Statistic statistics = 2;
+}
+
+// Consumed by batchexperiment-telemetry-start to kick off a set of Pinpoint jobs
+message RunConfig {
+  // The benchmark (example: system_health.common_desktop)
+  string benchmark = 1;
+
+  // The bot cfgs to run on (example: win-10-perf)
+  repeated string bot_configs = 2;
+
+  // The stories to run (example: load_news_nytimes_2019)
+  repeated string stories = 3;
+
+  // Story tags to run. If this overlaps with stories,
+  // you will get multiple runs of the same story
+  // (which is not a bad thing)
+  repeated string story_tags = 4;
+
+  // The metrics and summary statistics to be computed
+  repeated MetricConfig metrics = 5;
+}
+
+// A set of RunConfigs
+message RunConfigSet {
+  repeated RunConfig configs = 1;
+}
+
+message BatchRun {
+  RunConfigSet config = 1;
+
+  // This is populated by batchexperiment_telemetry_start
+  // and consumed by batchexperiment_telemetry_analyze
+  string id = 2;
+  Experiment experiment = 3;
+}

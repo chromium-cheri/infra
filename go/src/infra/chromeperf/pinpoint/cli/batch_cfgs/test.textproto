@@ -1,0 +1,14 @@
+
+configs {
+    benchmark: "loading.desktop"
+    bot_configs: "linux-perf"
+    bot_configs: "Win 7 Perf"
+    stories: "AirBnB_warm"
+    stories: "ArsTechnica_warm"
+}
+
+configs {
+    benchmark: "system_health.common_mobile"
+    bot_configs: "android-pixel2-perf"
+    stories: "browse:news:cnn:2020"
+}
