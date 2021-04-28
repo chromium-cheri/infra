@@ -34,6 +34,24 @@
       "parentUuid": "558b3ba9_7828e8ac",
       "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d85f1b_8b292526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-04-28T02:39:20Z",
+      "side": 1,
+      "message": "It turns out that step failed due to a failing shard, not flaky tests. Abandoning this CL.",
+      "parentUuid": "2fc13bc4_7b156040",
+      "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
