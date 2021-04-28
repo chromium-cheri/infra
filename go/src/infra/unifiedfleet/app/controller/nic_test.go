@@ -15,6 +15,7 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/model/configuration"
 	. "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
@@ -422,6 +423,26 @@ func TestUpdateNic(t *testing.T) {
 			_, err := registration.CreateNic(ctx, nic)
 			So(err, ShouldBeNil)
 
+			lse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "lse-partial-update-mac",
+				Hostname: "lse-partial-update-mac",
+				Machines: []string{"machine-8"},
+				Nic:      "nic-8",
+			})
+			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
+				Name:     "lse-partial-update-mac2",
+				Hostname: "lse-partial-update-mac2",
+				Machines: []string{"machine-8-8"},
+			})
+			dhcp := &ufspb.DHCPConfig{
+				Hostname:   lse.GetName(),
+				Ip:         "fake_ip",
+				Vlan:       "fake_vlan",
+				MacAddress: nic.GetMacAddress(),
+			}
+			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp})
+			So(err, ShouldBeNil)
+
 			machine1 = &ufspb.Machine{
 				Name: "machine-8-8",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -440,6 +461,20 @@ func TestUpdateNic(t *testing.T) {
 			nic, err = UpdateNic(ctx, nic1, &field_mask.FieldMask{Paths: []string{"macAddress", "machine"}})
 			So(err, ShouldBeNil)
 			So(nic.GetMacAddress(), ShouldEqual, "nic-8-address")
+			// new machine's corresponding host has new dhcp record, new nic
+			lse, err = inventory.GetMachineLSE(ctx, "lse-partial-update-mac2")
+			So(err, ShouldBeNil)
+			So(lse.GetNic(), ShouldEqual, "nic-8")
+			dhcp, err = configuration.GetDHCPConfig(ctx, "lse-partial-update-mac2")
+			So(err, ShouldBeNil)
+			So(dhcp.GetMacAddress(), ShouldEqual, "nic-8-address")
+			// old machine's corresponding host has empty dhcp record, empty nic
+			dhcp, err = configuration.GetDHCPConfig(ctx, "lse-partial-update-mac")
+			So(err, ShouldNotBeNil)
+			So(dhcp, ShouldBeNil)
+			lse, err = inventory.GetMachineLSE(ctx, "lse-partial-update-mac")
+			So(err, ShouldBeNil)
+			So(lse.GetNic(), ShouldBeEmpty)
 		})
 
 		Convey("Partial Update nic mac address - duplicated mac address", func() {
