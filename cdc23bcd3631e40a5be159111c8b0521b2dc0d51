@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010330321",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2855150?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d6d9719_18cb34a5",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:46:40Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 228,
+        "startChar": 14,
+        "endLine": 228,
+        "endChar": 23
+      },
+      "revId": "cdc23bcd3631e40a5be159111c8b0521b2dc0d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010330321",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2855150?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11aa2a60_7a4d7959",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:46:40Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 140,
+        "startChar": 10,
+        "endLine": 140,
+        "endChar": 19
+      },
+      "revId": "cdc23bcd3631e40a5be159111c8b0521b2dc0d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
