@@ -15,8 +15,10 @@
 package cli
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
+	"infra/chromeperf/pinpoint"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -27,6 +29,8 @@ import (
 
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"google.golang.org/protobuf/encoding/prototext"
 )
 
 type experimentBaseRun struct {
@@ -162,6 +166,102 @@ const (
 	defaultGerritHost  = "chromium-review.googlesource.com"
 	defaultRepository  = "chromium/src"
 )
+
+func (e *experimentBaseRun) GetExperiment() *pinpoint.Experiment {
+	exp := pinpoint.Experiment{
+		BaseCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.baseCommit,
+		},
+		ExperimentCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.expCommit,
+		},
+	}
+	if e.baseCL.clNum > 0 {
+		exp.BasePatch = &pinpoint.GerritChange{
+			Host:     e.gerritHost,
+			Project:  e.repository,
+			Change:   e.baseCL.clNum,
+			Patchset: e.baseCL.patchSet,
+		}
+	}
+	if e.expCL.clNum > 0 {
+		exp.ExperimentPatch = &pinpoint.GerritChange{
+			Host:     e.gerritHost,
+			Project:  e.repository,
+			Change:   e.expCL.clNum,
+			Patchset: e.expCL.patchSet,
+		}
+	}
+	return &exp
+}
+
+func newTelemetryBenchmark(benchmark, measurement, story string,
+	storyTags, extraArgs []string) *pinpoint.TelemetryBenchmark {
+	tb := &pinpoint.TelemetryBenchmark{
+		Benchmark:   benchmark,
+		Measurement: measurement,
+	}
+	if len(story) > 0 {
+		tb.StorySelection = &pinpoint.TelemetryBenchmark_Story{
+			Story: story,
+		}
+	}
+	if len(storyTags) > 0 {
+		tb.StorySelection = &pinpoint.TelemetryBenchmark_StoryTags{
+			StoryTags: &pinpoint.TelemetryBenchmark_StoryTagList{
+				StoryTags: storyTags,
+			},
+		}
+	}
+	tb.ExtraArgs = extraArgs
+	return tb
+}
+
+func (e *experimentBaseRun) ExecuteTelemetryJob(ctx context.Context,
+	c pinpoint.PinpointClient,
+	experiment *pinpoint.Experiment,
+	bot_cfg, benchmark, measurement, story string,
+	storyTags, extraArgs []string) (*pinpoint.Job, error) {
+	js := &pinpoint.JobSpec{
+		ComparisonMode: pinpoint.JobSpec_PERFORMANCE,
+		Config:         bot_cfg,
+
+		// This is hard-coded for Chromium Telemetry.
+		Target: "performance_test_suite",
+		JobKind: &pinpoint.JobSpec_Experiment{
+			Experiment: experiment,
+		},
+		Arguments: &pinpoint.JobSpec_TelemetryBenchmark{
+			TelemetryBenchmark: newTelemetryBenchmark(
+				benchmark, measurement, story, storyTags, extraArgs),
+		},
+	}
+
+	if e.issue.issueID != 0 {
+		js.MonorailIssue = &pinpoint.MonorailIssue{
+			Project: e.issue.project,
+			IssueId: e.issue.issueID,
+		}
+	}
+	j, err := c.ScheduleJob(ctx, &pinpoint.ScheduleJobRequest{Job: js})
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to ScheduleJob").Err()
+	}
+	jobURL, err := legacyJobURL(j)
+	var out string
+	if err != nil {
+		logging.Errorf(ctx, "ERROR: %s", err)
+		out = prototext.Format(j)
+	} else {
+		out = jobURL
+	}
+	fmt.Printf("Pinpoint job scheduled: %s\n", out)
+	return j, nil
+}
 
 // guessRepositoryDefaults returns appropriate default values for a variety of
 // flags. If no good default value can be inferred from the environment, or an
