@@ -16,6 +16,24 @@
       "message": "I think alert query is supposed to fetch only consistent failures?",
       "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc13bc4_7b156040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-04-28T01:46:30Z",
+      "side": 1,
+      "message": "Hmm, but at the same time, browser_tests step can fail with only flaky tests.\n\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20MSan%20Tests/28228/overview\n\nShould we instruct the users to not mark the step as failed when there are only flaky tests?\nI don\u0027t really understand why the summary says \"flaky failures [ignored]:\", yet the step still has a failed status.",
+      "parentUuid": "558b3ba9_7828e8ac",
+      "revId": "2b08dd12553cc0bad700e7875584f6c5302d8378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
