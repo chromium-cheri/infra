@@ -46,7 +46,7 @@ def apply_golangci_lint(api, co):
   if not go_files:
     return  # pragma: no cover
 
-  linter = api.cipd.ensure_tool('tools/golangci-lint/${platform}',
+  linter = api.cipd.ensure_tool('infra/3pp/tools/golangci-lint/${platform}',
                                 'version:2@1.39.0')
   result = api.step(
       'run golangci-lint',
