@@ -48,6 +48,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d894254e_b3f3f24d",
+        "filename": "infra/config/subprojects/gerrit-plugins.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-04-28T21:20:22Z",
+      "side": 1,
+      "message": "fyi: no need for this, as there are no changes on that branch anymore",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "2848a157ecc33182889811af6bbc9f91893e08b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "190889dd_1d0d69dd",
