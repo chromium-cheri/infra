@@ -81,6 +81,274 @@
       },
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91408a70_5b4177df",
+        "filename": "go/src/infra/cros/karte/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "Fix indentation.  protobuf uses 2 spaces.\n\nUnclear what this timeout is for.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dc5523_a1a0eb11",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "fix capitalization",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec1044a_1030ddd2",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "Why are there two separate methods?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3fa9d0_c0a1d576",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "If there\u0027s only a single implementation, you shouldn\u0027t create an interface for it as you can use the impl type directly.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bff4b23_97aa5e7a",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "Don\u0027t use atomic.  I know you like playing with things, but keep that in personal projects and out of production code.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7fc794_92247b80",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "More idiomatic:\n\n var loader leaderImpl",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f559702_5354461f",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "Don\u0027t use global vars like, keep all global var interactions in main to prevent surprises.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bfd1da_7cff1e2e",
+        "filename": "go/src/infra/cros/karte/app/config/loader_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "I don\u0027t see these tests providing any value.  What kind of regression are you expecting these tests to catch?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ea41af_d93c5f0c",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "This file looks especially unrelated to the rest of the CL.  Can you delay it for a future CL where it\u0027s easier to see how it\u0027s used?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3019cf18_b724f63a",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "default timeout for what?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c183107f_14e6832b",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "s/var/const",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b40ca3_d09536b6",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "Fix doc comment?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7da22a_e10f6552",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "This describes the entrypoint and not the function that makes the entrypoint.  It\u0027s confusing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e415f47_7beecc7f",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-04-28T23:28:00Z",
+      "side": 1,
+      "message": "typo?  Why is src server?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
