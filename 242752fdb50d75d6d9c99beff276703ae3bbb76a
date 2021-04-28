@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010329697",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2857523?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f33a1d1_94e96ba0",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:29:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 223,
+        "startChar": 14,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "242752fdb50d75d6d9c99beff276703ae3bbb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010329697",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2857523?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1eb0269_0cfabf34",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:29:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "242752fdb50d75d6d9c99beff276703ae3bbb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010329697",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2857523?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "66ad5865_32226481",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:29:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 27
+      },
+      "revId": "242752fdb50d75d6d9c99beff276703ae3bbb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010329697",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2857523?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "025b174d_7675e8ff",
+        "filename": "infra/config/subprojects/luci-go.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-04-28T23:29:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 130,
+        "startChar": 10,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "242752fdb50d75d6d9c99beff276703ae3bbb76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
