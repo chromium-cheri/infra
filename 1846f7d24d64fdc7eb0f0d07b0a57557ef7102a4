@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f668ff00_183154c5",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-04-28T23:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d2218e_9efe8d4d",
+      "revId": "1846f7d24d64fdc7eb0f0d07b0a57557ef7102a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c586093b_65de6d1b",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-28T22:31:37Z",
       "side": 1,
       "message": "Use %q instead",
+      "range": {
+        "startLine": 263,
+        "startChar": 26,
+        "endLine": 263,
+        "endChar": 27
+      },
+      "revId": "1846f7d24d64fdc7eb0f0d07b0a57557ef7102a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2982963e_e0913182",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-04-28T23:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c586093b_65de6d1b",
       "range": {
         "startLine": 263,
         "startChar": 26,
