@@ -16,6 +16,24 @@
       "message": "LGTM. Could you add a comment to also check for file type when implementing mcsv support?",
       "revId": "0971571d45cd5bb1478aca01147a259ff4e65d69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc267066_a14cd49b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-04-29T23:31:56Z",
+      "side": 1,
+      "message": "Something like this https://chromium-review.googlesource.com/c/infra/infra/+/2861318",
+      "parentUuid": "333d532d_79a7d9c4",
+      "revId": "0971571d45cd5bb1478aca01147a259ff4e65d69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
