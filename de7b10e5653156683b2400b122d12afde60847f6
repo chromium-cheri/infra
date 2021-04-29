@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cea02d_8b8f931e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T00:51:21Z",
+      "side": 1,
+      "message": "I think this CL conflates two mostly independent things:\n1. Ability to append files to an existing archive (basically \u0027a\u0027 mode).\n2. Ability to append files without using `root` (it might be useful even when creating a new zip).\n\nPlease consider separating these two feature, e.g. implement `a` mode (should be relatively trivial), and separately introduce an option where `root` can be None (regardless if updating new files or creating new ones). In this mode `archive_name` should be required (and the recipe should check it is given before calling resources/zip.py, so this is testable in unit tests). add_dir will have to learn to accept `archive_name` too.",
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a65b0b_86f2fe01",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T00:51:21Z",
+      "side": 1,
+      "message": "Maybe just add `mode` here (with default being \u0027w\u0027 and set to \u0027a\u0027 when using update_package)? Then in zip(...) just pass `mode` through the JSON.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0779fb2_26deab94",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T00:51:21Z",
+      "side": 1,
+      "message": "this will work correctly only if archive_name is set",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2075093_37afb5e9",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T00:51:21Z",
+      "side": 1,
+      "message": "this will not work correctly, it needs `root` in order to derive the name inside the archive",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
