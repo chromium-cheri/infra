@@ -181,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "231123fe_8bff49c1",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36dc5523_a1a0eb11",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec1044a_1030ddd2",
@@ -194,6 +218,24 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "Why are there two separate methods?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33beaae_dc025c1c",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec1044a_1030ddd2",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -221,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bcaf7ad_6dafd7ca",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3fa9d0_c0a1d576",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bff4b23_97aa5e7a",
@@ -234,6 +300,24 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "Don\u0027t use atomic.  I know you like playing with things, but keep that in personal projects and out of production code.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15762b14_217adda1",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Done. changed to use sync/mutex instead.",
+      "parentUuid": "0bff4b23_97aa5e7a",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -255,6 +339,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579d556c_03b3a32d",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7fc794_92247b80",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f559702_5354461f",
@@ -268,6 +370,24 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "Don\u0027t use global vars like, keep all global var interactions in main to prevent surprises.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4f8725_95b5fa3a",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Function removed.",
+      "parentUuid": "2f559702_5354461f",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -306,6 +426,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165cae17_a0d5a44e",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6ea41af_d93c5f0c",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3019cf18_b724f63a",
@@ -319,6 +457,24 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "default timeout for what?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2892f3_7b2c46a2",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3019cf18_b724f63a",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +502,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77a8022_737b7f61",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c183107f_14e6832b",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b40ca3_d09536b6",
@@ -359,6 +539,24 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "Fix doc comment?",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcabce1_195f82bc",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89b40ca3_d09536b6",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
