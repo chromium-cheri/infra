@@ -16,6 +16,24 @@
       "message": "Remove this https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto;l\u003d71 ?",
       "revId": "2824aa4c72f98d557ed0b4bcb0539aebfde7a132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e96618e_da9dead8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-29T19:14:19Z",
+      "side": 1,
+      "message": "this is still output only by definition I think, we\u0027re not updating the nic to whatever nic, just switch the nic within the machine that the lse contains. Similar to what we allow now, specify a nic plus a ip/vlan when we add ip to a host.",
+      "parentUuid": "1e950c2d_41855d97",
+      "revId": "2824aa4c72f98d557ed0b4bcb0539aebfde7a132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
