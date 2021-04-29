@@ -202,6 +202,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68ef70df_3f394918",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T17:03:31Z",
+      "side": 1,
+      "message": "Allen, what do you think of taking a dependency on LUCI config?",
+      "parentUuid": "33495985_f3cdf0ec",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36dc5523_a1a0eb11",
         "filename": "go/src/infra/cros/karte/app/config/loader.go",
         "patchSetId": 2
