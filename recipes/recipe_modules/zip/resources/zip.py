@@ -18,7 +18,8 @@ def zip_with_subprocess(root, output, entries):
   Works only on Linux and Mac, uses system 'zip' program.
 
   Args:
-    root: absolute path to a directory that will become a root of the archive.
+    root: absolute path to a directory that will become a root of the archive,
+          or empty string if updating an existing zip file.
     output: absolute path to a destination archive.
     entries: list of dicts, describing what to zip, see zip/api.py.
 
@@ -49,7 +50,7 @@ def zip_with_subprocess(root, output, entries):
   proc = subprocess.Popen(
       args=['zip', '-1', '--recurse-paths', '--symlinks', '-@', output],
       stdin=subprocess.PIPE,
-      cwd=root)
+      cwd=root or None)
   proc.communicate('\n'.join(items_to_zip))
   return proc.returncode
 
@@ -60,15 +61,20 @@ def zip_with_python(root, output, entries):
   Works everywhere where python works (Windows and Posix).
 
   Args:
-    root: absolute path to a directory that will become a root of the archive.
+    root: absolute path to a directory that will become a root of the archive,
+          or empty string if updating an existing zip file.
     output: absolute path to a destination archive.
     entries: list of dicts, describing what to zip, see zip/api.py.
 
   Returns:
     Exit code (0 on success).
   """
+  if root:
+    mode = 'w'
+  else:
+    mode = 'a'
   with zipfile.ZipFile(
-      output, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as zip_file:
+      output, mode, zipfile.ZIP_DEFLATED, allowZip64=True) as zip_file:
 
     def add(path, archive_name):
       assert path.startswith(root), path
@@ -108,11 +114,15 @@ def main():
   data = json.load(sys.stdin)
   entries = data['entries']
   output = data['output']
-  root = data['root'].rstrip(os.path.sep) + os.path.sep
-
-  # Archive root directory should exist and be an absolute path.
-  assert os.path.exists(root), root
-  assert os.path.isabs(root), root
+  root = data.get('root', '')
+  if root:
+    root = root.rstrip(os.path.sep) + os.path.sep
+    # Archive root directory should exist and be an absolute path.
+    assert os.path.exists(root), root
+    assert os.path.isabs(root), root
+  else:
+    # If root isn't given, then this is updating an existing zip file.
+    assert os.path.exists(output), output
 
   # Output zip path should be an absolute path.
   assert os.path.isabs(output), output

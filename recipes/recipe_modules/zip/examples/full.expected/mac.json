@@ -55,6 +55,15 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::zip]/resources/zip.py"
+    ],
+    "name": "zipping more updates",
+    "stdin": "{\"entries\": [{\"archive_name\": \"renamed_a\", \"path\": \"[CLEANUP]/zip-example_tmp_1/update_a\", \"type\": \"file\"}, {\"archive_name\": \"renamed_b\", \"path\": \"[CLEANUP]/zip-example_tmp_1/update_b\", \"type\": \"file\"}], \"output\": \"[CLEANUP]/zip-example_tmp_1/more.zip\"}"
+  },
+  {
+    "cmd": [
       "echo",
       "[CLEANUP]/zip-example_tmp_1/more.zip"
     ],

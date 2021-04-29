@@ -27,6 +27,23 @@ class ZipApi(recipe_api.RecipeApi):
     """
     return ZipPackage(self, root, output)
 
+  def update_package(self, output):
+    """Returns ZipPackage object that can be used to update an existing package.
+
+    Usage:
+      pkg = api.zip.update_package(output)
+      pkg.add_file(root.join('file'))
+      pkg.add_directory(root.join('directory'))
+      yield pkg.zip('updating zip step')
+
+    Args:
+      output: path to a zip file to update.
+
+    Returns:
+      ZipPackage object.
+    """
+    return ZipPackage(self, None, output)
+
   def directory(self, step_name, directory, output):
     """Step to compress a single directory.
 
@@ -92,7 +109,8 @@ class ZipPackage(object):
       path: absolute path to a file, should be in |root| subdirectory.
       archive_name: name of the file in the archive, if non-None
     """
-    assert self._root.is_parent_of(path), path
+    if self._root:
+      assert self._root.is_parent_of(path), path
     self._entries.append({
         'type': 'file',
         'path': str(path),
@@ -106,7 +124,8 @@ class ZipPackage(object):
       path: absolute path to a directory, should be in |root| subdirectory.
     """
     # TODO(vadimsh): Implement 'exclude' filter.
-    assert self._root.is_parent_of(path) or path == self._root, path
+    if self._root:
+      assert self._root.is_parent_of(path) or path == self._root, path
     self._entries.append({
         'type': 'dir',
         'path': str(path),
@@ -117,8 +136,9 @@ class ZipPackage(object):
     script_input = {
         'entries': self._entries,
         'output': str(self._output),
-        'root': str(self._root),
     }
+    if self._root:
+      script_input['root'] = str(self._root)
     step_result = self._module.m.python(
         name=step_name,
         script=self._module.resource('zip.py'),
