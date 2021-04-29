@@ -51,7 +51,8 @@
     },
     "chromium.linux": {
       "excluded_builders": [
-        "Leak Detection Linux"
+        "Leak Detection Linux",
+        "linux-bionic-rel"
       ]
     },
     "chromium.mac": {
@@ -61,7 +62,10 @@
     },
     "chromium.memory": {
       "excluded_builders": [
-        "Android CFI"
+        "android-asan",
+        "Android CFI",
+        "Linux ASan LSan (bionic)",
+        "Linux TSan (bionic)"
       ]
     },
     "chromium.win": {

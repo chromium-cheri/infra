@@ -28,6 +28,12 @@ func NilError(t *testing.T, err error) {
 
 // ErrorContains checks that the given string exists in an error.
 func ErrorContains(t *testing.T, err error, s string) {
+	t.Helper()
+
+	if err == nil {
+		t.Fatalf("assert failed: nil error")
+	}
+
 	if !strings.Contains(err.Error(), s) {
 		t.Fatalf("assert failed: %v does not contain \"%s\"", err, s)
 	}
@@ -54,5 +60,18 @@ func StringsEqual(t *testing.T, a, b string) {
 	t.Helper()
 	if a != b {
 		t.Fatalf("assert failed: \"%s\" != \"%s\"", a, b)
+	}
+}
+
+// StringArrsEqual checks that the two string arrays are equal.
+func StringArrsEqual(t *testing.T, a, b []string) {
+	t.Helper()
+	if len(a) != len(b) {
+		t.Fatalf("assert failed: \"%s\" != \"%s\"", a, b)
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			t.Fatalf("assert failed: \"%s\" != \"%s\"", a, b)
+		}
 	}
 }

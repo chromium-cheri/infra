@@ -5,6 +5,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/json"
@@ -14,7 +15,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"unicode"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -80,7 +80,6 @@ type GTestResults struct {
 
 	// TestLocations maps test names to their location in code.
 	TestLocations map[string]*Location `json:"test_locations"`
-	buf           *strings.Builder
 }
 
 // GTestRunResult represents the per_iteration_data as described in
@@ -114,9 +113,7 @@ type Link struct {
 //
 // The receiver is cleared and its fields overwritten.
 func (r *GTestResults) ConvertFromJSON(reader io.Reader) error {
-	*r = GTestResults{
-		buf: &strings.Builder{},
-	}
+	*r = GTestResults{}
 	if err := json.NewDecoder(reader).Decode(r); err != nil {
 		return err
 	}
@@ -160,6 +157,7 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 		ret = append(ret, tr)
 	}
 
+	var buf bytes.Buffer
 	for _, data := range r.PerIterationData {
 		// Sort the test name to make the output deterministic.
 		testNames = testNames[:0]
@@ -180,7 +178,7 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 
 			for i, result := range data[name] {
 				// Store the processed test result into the correct part of the overall map.
-				rpb, err := r.convertTestResult(ctx, testID, name, result)
+				rpb, err := r.convertTestResult(ctx, &buf, testID, name, result)
 				if err != nil {
 					return nil, errors.Annotate(err,
 						"iteration %d of test %s failed to convert run result", i, name).Err()
@@ -274,7 +272,7 @@ func extractGTestParameters(testID string) (baseID string, err error) {
 	return
 }
 
-func (r *GTestResults) convertTestResult(ctx context.Context, testID, name string, result *GTestRunResult) (*sinkpb.TestResult, error) {
+func (r *GTestResults) convertTestResult(ctx context.Context, buf *bytes.Buffer, testID, name string, result *GTestRunResult) (*sinkpb.TestResult, error) {
 	status, expected, err := fromGTestStatus(result.Status)
 	if err != nil {
 		return nil, err
@@ -300,8 +298,9 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 		tr.Duration = msToDuration(result.ElapsedTimeMs)
 	}
 
-	// Write the summary.
-	var snippet string
+	summaryData := map[string]interface{}{}
+
+	// snippet
 	if result.OutputSnippetBase64 != "" {
 		outputBytes, err := base64.StdEncoding.DecodeString(result.OutputSnippetBase64)
 		if err != nil {
@@ -309,46 +308,40 @@ func (r *GTestResults) convertTestResult(ctx context.Context, testID, name strin
 			// convert a summary.
 			logging.Warningf(ctx, "Failed to convert OutputSnippetBase64 %q", result.OutputSnippetBase64)
 		} else {
-			snippet = string(outputBytes)
-		}
-	}
-	r.buf.Reset()
-	links := make(map[string]string, len(result.Links))
-	l := new(Link)
-	s := new(string)
-	for lName, link := range result.Links {
-		switch {
-		case json.Unmarshal(link, l) == nil:
-			links[lName] = l.Content
-		case json.Unmarshal(link, s) == nil:
-			links[lName] = *s
-		default:
-			fmt.Println(json.Unmarshal(link, s))
-			return nil, errors.Reason("unsupported data format for a link: %q", string(link)).Err()
+			tr.Artifacts = map[string]*sinkpb.Artifact{"snippet": {
+				Body:        &sinkpb.Artifact_Contents{Contents: outputBytes},
+				ContentType: "text/plain",
+			}}
+			summaryData["text_artifacts"] = []string{"snippet"}
 		}
 	}
 
-	err = summaryTmpl.ExecuteTemplate(r.buf, "gtest", map[string]interface{}{
-		"snippet": strings.ToValidUTF8(snippet, string(unicode.ReplacementChar)),
-		"links":   links,
-	})
-	if err != nil {
-		return nil, err
-	}
-	stackTrace := r.buf.String()
+	// links
+	if len(result.Links) > 0 {
+		links := make(map[string]string, len(result.Links))
+		l := new(Link)
+		s := new(string)
 
-	if tr.Expected && len(stackTrace) <= maxSummaryLength {
-		// Expected results usually have a short snippet, so just keep it in summaryHtml.
-		tr.SummaryHtml = stackTrace
-	} else if len(stackTrace) > 0 {
-		a := &sinkpb.Artifact{
-			Body:        &sinkpb.Artifact_Contents{Contents: []byte(stackTrace)},
-			ContentType: "text/plain",
+		for lName, link := range result.Links {
+			switch {
+			case json.Unmarshal(link, l) == nil:
+				links[lName] = l.Content
+			case json.Unmarshal(link, s) == nil:
+				links[lName] = *s
+			default:
+				return nil, errors.Reason("unsupported data format for a link: %q", string(link)).Err()
+			}
 		}
+		summaryData["links"] = links
+	}
 
-		// TODO(crbug.com/1099606): Remove this summaryHtml when artifact embedding is done.
-		tr.SummaryHtml = `<p><text-artifact artifact-id="stack_trace" /></p>`
-		tr.Artifacts = map[string]*sinkpb.Artifact{"stack_trace": a}
+	// Write the summary html
+	if len(summaryData) > 0 {
+		buf.Reset()
+		if err := summaryTmpl.ExecuteTemplate(buf, "gtest", summaryData); err != nil {
+			return nil, err
+		}
+		tr.SummaryHtml = buf.String()
 	}
 
 	// Store the test code location.

@@ -167,6 +167,14 @@ func JobToValues(job *pinpoint.JobSpec, userEmail string) (url.Values, error) {
 			return nil, errors.Reason("Unsupported story_selection in TelemetryBenchmark").
 				InternalReason("story_selection is %v", s).Err()
 		}
+		if tb.ExtraArgs != nil {
+			e, err := json.Marshal(tb.ExtraArgs)
+			if err != nil {
+				return nil, errors.Reason("failed to marshal extra args").
+					InternalReason("extra args is %v", tb.ExtraArgs).Err()
+			}
+			v.Set("extra_test_args", string(e))
+		}
 	case *pinpoint.JobSpec_GtestBenchmark:
 		gb := args.GtestBenchmark
 		v.Set("benchmark", gb.Benchmark)
@@ -209,7 +217,7 @@ type jsonJob struct {
 	Metric              string                  `json:"metric,omitempty"`
 	Name                string                  `json:"name,omitempty"`
 	Project             *string                 `json:"project,omitempty"`
-	StepLabels          []string                `json:"quests,omitempty"`
+	Quests              []string                `json:"quests,omitempty"`
 	ResultsURL          string                  `json:"results_url,omitempty"`
 	StartedTime         microTime               `json:"started_time,omitempty"`
 	State               []struct {
@@ -413,9 +421,10 @@ func addExperimentDetails(l *jsonJob, j *pinpoint.Job) errors.MultiError {
 	}
 	for _, attempt := range l.State[0].Attempts {
 		a := &pinpoint.Attempt{}
-		for _, ex := range attempt.Executions {
+		for i, ex := range attempt.Executions {
 			x := &pinpoint.Execution{
 				Completed: ex.Completed,
+				Label:     l.Quests[i],
 			}
 			for _, ed := range ex.Details {
 				d := &pinpoint.ExecutionDetails{
@@ -432,9 +441,10 @@ func addExperimentDetails(l *jsonJob, j *pinpoint.Job) errors.MultiError {
 	}
 	for _, attempt := range l.State[1].Attempts {
 		a := &pinpoint.Attempt{}
-		for _, ex := range attempt.Executions {
+		for i, ex := range attempt.Executions {
 			x := &pinpoint.Execution{
 				Completed: ex.Completed,
+				Label:     l.Quests[i],
 			}
 			for _, ed := range ex.Details {
 				d := &pinpoint.ExecutionDetails{

@@ -12,6 +12,7 @@ Includes CI configs for the following subprojects:
   * Codesearch.
   * Gsubtreed crons.
   * WPT autoroller crons.
+  * Chromium Gerrit plugins.
   * Chromium tarball publisher.
   * Chromium LKGR finder cron.
   * CrOS DUT flashing cron job.
@@ -24,7 +25,7 @@ Includes CI configs for the following subprojects:
   * https://chromium.googlesource.com/infra/testing/expect_tests
 """
 
-lucicfg.check_version("1.23.1", "Please update depot_tools")
+lucicfg.check_version("1.24.1", "Please update depot_tools")
 
 # Enable LUCI Realms support.
 lucicfg.enable_experiment("crbug.com/1085650")
@@ -45,6 +46,7 @@ lucicfg.config(
         "luci-scheduler.cfg",
         "project.cfg",
         "realms.cfg",
+        "tricium-prod.cfg",
     ],
     fail_on_warnings = True,
     lint_checks = ["default"],
@@ -58,6 +60,7 @@ luci.project(
     notify = "luci-notify.appspot.com",
     scheduler = "luci-scheduler.appspot.com",
     swarming = "chromium-swarm.appspot.com",
+    tricium = "tricium-prod.appspot.com",
     acls = [
         # Publicly readable.
         acl.entry(
@@ -179,6 +182,7 @@ exec("//subprojects/build.star")
 exec("//subprojects/codesearch.star")
 exec("//subprojects/depot_tools.star")
 exec("//subprojects/expect_tests.star")
+exec("//subprojects/gerrit-plugins.star")
 exec("//subprojects/infra.star")
 exec("//subprojects/lkgr.star")
 exec("//subprojects/luci-go.star")

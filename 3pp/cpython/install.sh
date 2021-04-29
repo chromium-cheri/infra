@@ -43,7 +43,6 @@ else
 fi
 
 # First see if we have to build a runnable python; we'll need it later.
-INTERP=python2
 if [[ $_3PP_PLATFORM == "$_3PP_TOOL_PLATFORM" ]]; then  # not cross compiling
   # we need to make all the rest of the stuff like _struct and _functools in
   # order to use this interpreter. If we're cross compiling then we're using
@@ -74,6 +73,16 @@ if [[ $_3PP_PLATFORM == "$_3PP_TOOL_PLATFORM" ]]; then  # not cross compiling
   make install < /dev/null
 
   INTERP=$(pwd)/host_interp/bin/python
+elif [[ $_3PP_PLATFORM == mac* ]]; then
+  # When cross-compiling on Mac, explicitly force the system python2, so
+  # we don't pick up vpython-native's python2 from $PATH. Running vpython
+  # with "-s -S" below causes problems where built-in modules such as argparse
+  # can't be loaded.
+  INTERP=/usr/bin/python2
+else
+  # When cross-compiling on Linux, use the host python2 in the docker
+  # container.
+  INTERP=python2
 fi
 
 # OpenSSL 1.1.1 depends on pthread, so it needs to come LAST. Python's
@@ -106,6 +115,14 @@ if [[ $_3PP_PLATFORM == mac* ]]; then
   SETUP_LOCAL_SKIP+=(_tkinter)
   # QuickTime.framework is no longer present on macOS 10.15
   SETUP_LOCAL_SKIP+=(_Qt)
+
+  # For use with cross-compiling.
+  if [[ $_3PP_TOOL_PLATFORM == mac-arm64 ]]; then
+      host_cpu="aarch64"
+  else
+      host_cpu="x86_64"
+  fi
+  EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS --build=${host_cpu}-apple-darwin"
 else
   # Linux Python (Ubuntu) installations use 4-byte Unicode.
   UNICODE_TYPE=ucs4
@@ -144,13 +161,13 @@ else
   # linking that in instead?
   SETUP_LOCAL_ATTACH+=('crypt::-lcrypt')
   SETUP_LOCAL_ATTACH+=("$DEPS_PREFIX/lib/libnsl.a")
-
-  # Assert blindly that the target distro will have /dev/ptmx and not /dev/ptc.
-  # This is likely to be true, since all linuxes that we know of have this
-  # configuration.
-  export ac_cv_file__dev_ptmx=y
-  export ac_cv_file__dev_ptc=n
 fi
+
+# Assert blindly that the target distro will have /dev/ptmx and not /dev/ptc.
+# This is likely to be true, since all linuxes that we know of have this
+# configuration.
+export ac_cv_file__dev_ptmx=y
+export ac_cv_file__dev_ptc=n
 
 # Generate our configure script.
 autoconf

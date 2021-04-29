@@ -1181,3 +1181,21 @@ func (fs *FleetServerImpl) DeleteAsset(ctx context.Context, req *ufsAPI.DeleteAs
 	err = controller.DeleteAsset(ctx, name)
 	return &empty.Empty{}, err
 }
+
+// RenameAsset renames the asset from database.
+func (fs *FleetServerImpl) RenameAsset(ctx context.Context, req *ufsAPI.RenameAssetRequest) (rsp *ufspb.Asset, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	name := util.RemovePrefix(req.Name)
+	newName := util.RemovePrefix(req.NewName)
+	rsp, err = controller.RenameAsset(ctx, name, newName)
+	if err != nil {
+		return
+	}
+	rsp.Name = util.AddPrefix(util.AssetCollection, rsp.Name)
+	return
+}

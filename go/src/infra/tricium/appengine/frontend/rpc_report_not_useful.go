@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"strings"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/ptypes"
@@ -61,19 +62,32 @@ func reportNotUseful(c context.Context, commentID string) (*tricium.ReportNotUse
 		return nil, err
 	}
 
-	// The ancestor FunctionRun should contain an owner and component.
-	f, err := getFunctionRun(c, comment)
-	if err != nil {
-		// Even if we fail to get the functionRun, we have still
-		// successfully incremented the not useful count already.
-		logging.WithError(err).Warningf(c, "Failed to get FunctionRun.")
-		return &tricium.ReportNotUsefulResponse{}, nil
-	}
+	return responseForComment(comment), nil
+}
 
-	return &tricium.ReportNotUsefulResponse{
-		Owner:             f.Owner,
-		MonorailComponent: f.MonorailComponent,
-	}, nil
+// responseForComment returns bug-filing information for a comment.
+//
+// Looks up hard-coded bug owner and component information. This is intended to
+// be a temporary hack until there is another way to specify bug filing
+// information; see crbug.com/1201312.
+func responseForComment(comment *track.Comment) *tricium.ReportNotUsefulResponse {
+	const comp = "Infra>Platform>Tricium>Analyzer"
+	switch name := comment.Analyzer; {
+	case name == "Analyze" || strings.HasPrefix(name, "FuchsiaTricium"):
+		return &tricium.ReportNotUsefulResponse{Owner: "maruel@google.com", MonorailComponent: comp}
+	case name == "ClangTidy" || name == "ChromiumTryLinuxClangTidyRel":
+		return &tricium.ReportNotUsefulResponse{Owner: "gbiv@chromium.org", MonorailComponent: comp}
+	case name == "ChromiumosWrapper" || name == "ChromeosInfraTricium":
+		return &tricium.ReportNotUsefulResponse{Owner: "bmgordon@google.com", MonorailComponent: comp}
+	case name == "Metrics" || name == "ChromiumTryTriciumMetricsAnalysis":
+		return &tricium.ReportNotUsefulResponse{Owner: "isherman@chromium.org", MonorailComponent: "Internals>Metrics>Tricium"}
+	case name == "OilpanAnalyzer" || name == "ChromiumTryTriciumOilpanAnalysis":
+		return &tricium.ReportNotUsefulResponse{Owner: "yukiy@chromium.org", MonorailComponent: comp}
+	case name == "PDFiumWrapper" || name == "PdfiumTryPdfiumAnalysis":
+		return &tricium.ReportNotUsefulResponse{Owner: "nigi@chromium.org", MonorailComponent: comp}
+	default:
+		return &tricium.ReportNotUsefulResponse{Owner: "qyearsley@chromium.org", MonorailComponent: comp}
+	}
 }
 
 func getCommentByID(c context.Context, id string) (*track.Comment, error) {
@@ -95,7 +109,6 @@ func incrementCount(c context.Context, comment *track.Comment) error {
 	if err := ds.Get(c, feedback); err != nil {
 		return errors.Annotate(err, "failed to get CommentFeedback").Err()
 	}
-	// TODO(qyearsley): Add protection against multiple clicks by one user.
 	feedback.NotUsefulReports++
 	if err := ds.Put(c, feedback); err != nil {
 		return errors.Annotate(err, "failed to store CommentFeedback").Err()

@@ -137,6 +137,9 @@ service Fleet {
   // Delete delete the machineLSE
   rpc DeleteMachineLSE(DeleteMachineLSERequest) returns (google.protobuf.Empty);
 
+  // Rename the machine lse
+  rpc RenameMachineLSE(RenameMachineLSERequest) returns (models.MachineLSE);
+
   // ImportMachineLSEs imports machine LSEs & all related infos.
   rpc ImportMachineLSEs(ImportMachineLSEsRequest) returns (google.rpc.Status);
 
@@ -318,6 +321,9 @@ service Fleet {
 
   // Delete delete the asset
   rpc DeleteAsset(DeleteAssetRequest) returns (google.protobuf.Empty);
+
+  // Rename the asset
+  rpc RenameAsset(RenameAssetRequest) returns (models.asset);
 
   // BatchGetKVMs retrieves a batch of kvms
   rpc BatchGetKVMs(BatchGetKVMsRequest) returns (BatchGetKVMsResponse);
@@ -1086,6 +1092,20 @@ message DeleteMachineLSERequest {
   ];
 }
 
+message RenameMachineLSERequest {
+  // The name of the MachineLSE to rename
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/MachineLSE" }
+  ];
+
+  // The new name of the MachineLSE
+  string new_name = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/MachineLSE" }
+  ];
+}
+
 message ImportMachineLSEsRequest {
   oneof source {
     MachineDBSource machine_db_source = 1;
@@ -1828,6 +1848,20 @@ message ListAssetsResponse {
 message DeleteAssetRequest {
   // The name of the asset to delete
   string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Asset" }
+  ];
+}
+
+message RenameAssetRequest {
+  // The name of the Asset to rename
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Asset" }
+  ];
+
+  // The new name of the Asset.
+  string new_name = 2 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.resource_reference) = { type: "unified-fleet-system.appspot.com/Asset" }
   ];

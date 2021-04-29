@@ -5,6 +5,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"strings"
@@ -18,9 +19,19 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+const snippetInSummaryHtml = `<p><text-artifact artifact-id="snippet" /></p>`
+
 func TestGTestConversions(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
+
+	textArt := func(s string) *sinkpb.Artifact {
+		a := &sinkpb.Artifact{
+			Body:        &sinkpb.Artifact_Contents{Contents: []byte(s)},
+			ContentType: "text/plain",
+		}
+		return a
+	}
 
 	Convey(`From JSON works`, t, func() {
 		str := `{
@@ -79,9 +90,7 @@ func TestGTestConversions(t *testing.T) {
 				}
 			}`
 
-		results := &GTestResults{
-			buf: &strings.Builder{},
-		}
+		results := &GTestResults{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
 		So(err, ShouldBeNil)
 		So(results.AllTests, ShouldResemble, []string{"FooTest.TestDoBar", "FooTest.TestDoBaz"})
@@ -136,20 +145,18 @@ func TestGTestConversions(t *testing.T) {
 				"test_locations": {}
 			}`
 
-		results := &GTestResults{
-			buf: &strings.Builder{},
-		}
+		results := &GTestResults{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
 		So(err, ShouldBeNil)
 		So(len(results.AllTests), ShouldEqual, 0)
 	})
 
 	Convey("convertTestResult", t, func() {
+		var buf bytes.Buffer
 		convert := func(result *GTestRunResult) *sinkpb.TestResult {
-			r := &GTestResults{
-				buf: &strings.Builder{},
-			}
-			tr, err := r.convertTestResult(ctx, "testId", "TestName", result)
+			r := &GTestResults{}
+			buf := &bytes.Buffer{}
+			tr, err := r.convertTestResult(ctx, buf, "testId", "TestName", result)
 			So(err, ShouldBeNil)
 			return tr
 		}
@@ -189,7 +196,10 @@ func TestGTestConversions(t *testing.T) {
 					LosslessSnippet:     true,
 					OutputSnippetBase64: "WyBSVU4gICAgICBdIEZvb1Rlc3QuVGVzdERvQmFyCigxMCBtcyk=",
 				})
-				So(tr.SummaryHtml, ShouldEqual, "<div><pre>[ RUN      ] FooTest.TestDoBar\n(10 ms)</pre></div>")
+				So(tr.SummaryHtml, ShouldEqual, snippetInSummaryHtml)
+				So(tr.Artifacts["snippet"], ShouldResembleProto, textArt(
+					"[ RUN      ] FooTest.TestDoBar\n(10 ms)",
+				))
 			})
 
 			Convey("invalid does not cause a fatal error", func() {
@@ -207,10 +217,11 @@ func TestGTestConversions(t *testing.T) {
 					LosslessSnippet:     true,
 					OutputSnippetBase64: "WyBSVU4gICAgICBdIEZvb1Rlc3QuVGVzdERvQmFyCigxMCBtcyk=",
 				})
-				So(tr.SummaryHtml, ShouldEqual, `<p><text-artifact artifact-id="stack_trace" /></p>`)
+				So(tr.SummaryHtml, ShouldEqual, snippetInSummaryHtml)
 				So(tr.Artifacts, ShouldHaveLength, 1)
-				So(tr.Artifacts["stack_trace"].ContentType, ShouldEqual, "text/plain")
-				So(tr.Artifacts["stack_trace"].GetContents(), ShouldResemble, []byte("<div><pre>[ RUN      ] FooTest.TestDoBar\n(10 ms)</pre></div>"))
+				So(tr.Artifacts["snippet"], ShouldResemble, textArt(
+					"[ RUN      ] FooTest.TestDoBar\n(10 ms)",
+				))
 			})
 		})
 
@@ -223,9 +234,8 @@ func TestGTestConversions(t *testing.T) {
 							Line: 54,
 						},
 					},
-					buf: &strings.Builder{},
 				}
-				tr, err := results.convertTestResult(ctx, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
+				tr, err := results.convertTestResult(ctx, &buf, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
 				So(err, ShouldBeNil)
 				So(tr.TestMetadata, ShouldResembleProto, &pb.TestMetadata{
 					Name: "TestName",
@@ -244,9 +254,8 @@ func TestGTestConversions(t *testing.T) {
 							Line: 54,
 						},
 					},
-					buf: &strings.Builder{},
 				}
-				tr, err := results.convertTestResult(ctx, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
+				tr, err := results.convertTestResult(ctx, &buf, "testId", "TestName", &GTestRunResult{Status: "SUCCESS"})
 				So(err, ShouldBeNil)
 				So(tr.TestMetadata.Location, ShouldResembleProto, &pb.TestLocation{
 					Repo:     chromiumSrcRepo,
@@ -265,8 +274,7 @@ func TestGTestConversions(t *testing.T) {
 					"logcat": json.RawMessage(`{"content": "https://luci-logdog.appspot.com/v/?s=logcat"}`),
 				},
 			})
-			So(tr.SummaryHtml, ShouldContainSubstring,
-				`<a href="https://luci-logdog.appspot.com/v/?s=logcat">logcat</a>`)
+			So(tr.SummaryHtml, ShouldEqual, `<ul><li><a href="https://luci-logdog.appspot.com/v/?s=logcat">logcat</a></li></ul>`)
 		})
 	})
 
@@ -385,7 +393,6 @@ func TestGTestConversions(t *testing.T) {
 						},
 					},
 				},
-				buf: &strings.Builder{},
 			}
 
 			testResults, err := results.ToProtos(ctx)
