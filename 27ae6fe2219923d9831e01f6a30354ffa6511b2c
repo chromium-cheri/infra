@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46dbe57_48ddb2fe",
+        "filename": "go/src/infra/cros/karte/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1d51d6_46d34dd4",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce824c1a_c1490303",
