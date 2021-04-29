@@ -157,6 +157,30 @@
       },
       "revId": "e8a50a2e9d723d4ff6ae6128de880339be446dae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e1f08b_349f3c86",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1376756
+      },
+      "writtenOn": "2021-04-29T18:07:11Z",
+      "side": 1,
+      "message": "yeah. it does show some inconsistency of using Constant once here and the rests are all literal. Hmm, reduce code redundant is also important. go with what you see fit",
+      "parentUuid": "3d6931c4_bb4bdb48",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "e8a50a2e9d723d4ff6ae6128de880339be446dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
