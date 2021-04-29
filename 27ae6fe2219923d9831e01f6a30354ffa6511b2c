@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a1d51d6_46d34dd4",
+        "filename": "go/src/infra/cros/karte/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T01:19:35Z",
+      "side": 1,
+      "message": "nit: prefer to use `ctx context.Context`. You may still see `c` in luci-go code, but we are opportunistically replacing it with `ctx`. This is important because some go linters (in particular the one in google3) complain about it.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce824c1a_c1490303",
         "filename": "go/src/infra/cros/karte/app/config/config.go",
         "patchSetId": 2
@@ -96,6 +119,41 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "Fix indentation.  protobuf uses 2 spaces.\n\nUnclear what this timeout is for.",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55abb6ee_91e11383",
+        "filename": "go/src/infra/cros/karte/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T01:19:35Z",
+      "side": 1,
+      "message": "Is this a timeout for HTTP handlers? Does it *really* need to be a dynamically changable configuration? Using protos and dynamic config reloading is waste of effort for parameters that change very infrequently.\n\nIn particular for HTTP timeouts, there\u0027s already `-default-request-timeout` flag, just change its value in Kubernetes configs (or wherever you deploy the server). See https://chromium.googlesource.com/infra/luci/luci-go/+/17682aa6be37/server/server.go#384\n\nIf you want to hardcode a different default value (e.g. 5m), pass \u0026server.Options{DefaultRequestTimeout: 5 * time.Minute} as first argument to server.Main(...) instead of nil.\n\nI strongly advice you to use CLI flags for mostly static simple configuration. Protos makes sense if you need to configure some deeply nested structures, or if you want the configuration to be picked up without server restarts.",
+      "parentUuid": "91408a70_5b4177df",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33495985_f3cdf0ec",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T01:19:35Z",
+      "side": 1,
+      "message": "This looks like it based on qscheduler code. qscheduler code is not a great code, since it was written as a GAE app first, then quickly and dirtily migrated to Kubernetes under time pressure when the GAE app started to buckle under memory pressure. We didn\u0027t have many libraries at that time.\n\nThese days for dynamic structured configs I suggest you to use LUCI Config service via \"go.chromium.org/luci/config/server/cfgmodule\" module, possibly with Datastore-backed cache via \"go.chromium.org/luci/config/server/cfgcache\". It is comparable amount of code, but it would provide a more standard (in Chops) workflow of versioning configs in https://chrome-internal.googlesource.com/infradata/config/+/refs/heads/master/configs/ and would also enable pre-commit config validation checks (you defined them in your service via `Validator` callback, and LUCI Config service will magically invoke this callback to test new configs before starting to serve them).\n\nIf you don\u0027t want to depend on LUCI Config, this is fine, ignore what I said.",
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -323,6 +381,29 @@
         "startChar": 18,
         "endLine": 26,
         "endChar": 36
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e493ace1_d5349ae4",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-04-29T01:19:35Z",
+      "side": 1,
+      "message": "why this indirection? Are you expecting to have multiple different entry points? A more direct approach is:\n\n  package impl\n\n  type Services struct {\n    Config config.Loader\n    OtherStuff other.Stuff\n    ...\n  }\n\n  func Main(cb func(srv *server.Server, svc *Services) error) {\n    modules :\u003d ... // all modules that Services depend on\n    server.Main(nil, modules, func(srv *server.Server) error {\n      svc :\u003d \u0026Services{}\n      // Initialize all services.\n      ...\n      return cb(srv, svc)\n    })\n  }\n\n  // In cmd/binary1/main.go\n\n  func main() {\n    impl.Main(func(srv *server.Server, svc *impl.Services) error {\n      // Initialize this specific server using already configured `svc`.\n    })\n  }\n\n  // In cmd/binary2/main.go\n\n  func main() {\n    impl.Main(func(srv *server.Server, svc *impl.Services) error {\n      // Initialize this specific server using already configured `svc`.\n    })\n  }\n\nBut again, if you have only one server, consider just doing everything in a single callback.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 55
       },
       "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
