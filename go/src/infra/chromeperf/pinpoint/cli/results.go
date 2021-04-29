@@ -159,9 +159,7 @@ func (wjm *waitForJobMixin) RegisterFlags(flags *flag.FlagSet, uc userConfig) {
 func (wjm *waitForJobMixin) waitForJob(
 	ctx context.Context,
 	c pinpoint.PinpointClient,
-	j *pinpoint.Job,
-	o io.Writer,
-) (*pinpoint.Job, error) {
+	j *pinpoint.Job) (*pinpoint.Job, error) {
 	if !wjm.wait || j == nil {
 		return j, nil
 	}
@@ -177,13 +175,13 @@ func (wjm *waitForJobMixin) waitForJob(
 		}
 		if !wjm.quiet && lastJob.GetLastUpdateTime().AsTime() != resp.GetLastUpdateTime().AsTime() {
 			out := prototext.MarshalOptions{Multiline: true}.Format(lastJob)
-			fmt.Fprintln(o, out)
-			fmt.Fprintln(o, "--------------------------------")
+			fmt.Println(out)
+			fmt.Println("--------------------------------")
 		}
 		lastJob = resp
 		if s := lastJob.State; s != pinpoint.Job_RUNNING && s != pinpoint.Job_PENDING {
 			if !wjm.quiet {
-				fmt.Fprintf(o, "Final state for job %q: %v\n", lastJob.Name, s)
+				fmt.Printf("Final state for job %q: %v\n", lastJob.Name, s)
 			}
 			break
 		}
