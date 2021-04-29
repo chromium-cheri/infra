@@ -453,6 +453,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62e8115a_5cbf6ee0",
+        "filename": "go/src/infra/cros/karte/app/config/loader_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:54:44Z",
+      "side": 1,
+      "message": "They\u0027re here 1) to guard against conditionals with erroneously inverted states and 2) to make sure that the edge cases of the API (what happens when you try to grab a config when none has been loaded) behave consistently.\n\nThey caught at least one issue when I was changing the code as part of this review.",
+      "parentUuid": "f0bfd1da_7cff1e2e",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6ea41af_d93c5f0c",
         "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
         "patchSetId": 2
@@ -649,6 +667,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9494149_a68c86cd",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:54:44Z",
+      "side": 1,
+      "message": "I added the indirection because I thought that closing over config loader to make it available inside the body of the function literal was weird and a \"curried\" function would be easier to read.\n\nFunction removed and inlined.",
+      "parentUuid": "e493ace1_d5349ae4",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e415f47_7beecc7f",
@@ -662,6 +704,30 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "typo?  Why is src server?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d215b5_93402b29",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-04-29T16:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e415f47_7beecc7f",
       "range": {
         "startLine": 28,
         "startChar": 13,
