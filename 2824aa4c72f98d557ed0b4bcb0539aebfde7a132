@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e950c2d_41855d97",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-29T03:01:03Z",
+      "side": 1,
+      "message": "Remove this https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto;l\u003d71 ?",
+      "revId": "2824aa4c72f98d557ed0b4bcb0539aebfde7a132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
