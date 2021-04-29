@@ -34,6 +34,24 @@
       "parentUuid": "1e950c2d_41855d97",
       "revId": "2824aa4c72f98d557ed0b4bcb0539aebfde7a132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a18ac8_b78e6062",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-04-29T19:35:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e96618e_da9dead8",
+      "revId": "2824aa4c72f98d557ed0b4bcb0539aebfde7a132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
