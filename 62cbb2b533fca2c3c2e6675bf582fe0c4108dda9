@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0b9f4a_d1ed7aee",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-29T02:21:05Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "b4920d12_f40a7df0",
+      "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c76350e_7f3b8c58",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-29T01:33:11Z",
       "side": 1,
       "message": "We have almost same check in experimentTelemetryRun.Run. Maybe consider merging them together. I think checking the final request after applying the presest is enough.",
+      "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ef1ddd_10bacf35",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-29T02:21:05Z",
+      "side": 1,
+      "message": "That makes the abstraction \"leaky\" -- the intent here is to validate the preset is well-formed, and let the caller determine what to do in case it is.",
+      "parentUuid": "4c76350e_7f3b8c58",
       "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -49,6 +85,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "b013b51d_5fa4bea4",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "62cbb2b533fca2c3c2e6675bf582fe0c4108dda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065f06cd_f0d70eaa",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/invalid-presets.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-04-29T02:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81fef5b4_4f123e66",
       "range": {
         "startLine": 14,
         "startChar": 30,
