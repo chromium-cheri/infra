@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055dd1f6_77d6b3d6",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2021-04-29T16:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a65b0b_86f2fe01",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0779fb2_26deab94",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cd195c_bc58921b",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2021-04-29T16:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0779fb2_26deab94",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2075093_37afb5e9",
@@ -130,6 +178,30 @@
       "writtenOn": "2021-04-29T00:51:21Z",
       "side": 1,
       "message": "this will not work correctly, it needs `root` in order to derive the name inside the archive",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77718b3_ab5ce214",
+        "filename": "recipes/recipe_modules/zip/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2021-04-29T16:53:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2075093_37afb5e9",
       "range": {
         "startLine": 120,
         "startChar": 6,
