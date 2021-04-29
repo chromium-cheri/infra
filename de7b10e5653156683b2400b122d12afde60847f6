@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de7bad9_9a978854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2021-04-29T16:18:48Z",
+      "side": 1,
+      "message": "Actually, I\u0027ll go ahead and add it here anyway, just so we have it. Should be easy enough to then migrate to the archive module if we want.",
+      "parentUuid": "a96cfce3_dc9473f7",
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a65b0b_86f2fe01",
