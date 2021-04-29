@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0e4866_b1e5ba7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2021-04-29T15:01:04Z",
+      "side": 1,
+      "message": "Thanks. I\u0027m not actually interested in the \"no root\" case, and was in fact just cheating and overloading that to trigger the \u0027a\u0027 mode case. I\u0027ll undo that and add distinct \u0027a\u0027 mode handling.",
+      "parentUuid": "71cea02d_8b8f931e",
+      "revId": "de7b10e5653156683b2400b122d12afde60847f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a65b0b_86f2fe01",
