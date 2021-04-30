@@ -22,6 +22,8 @@ ASSETS_DIFF_FAILURE_MESSAGE = '''
 
 
 def RunSteps(api):
+  # Need to enable support for symlinks on Windows
+  api.git('config', '--global', 'core.symlinks', 'true', name='set symlinks')
   co = api.infra_checkout.checkout('luci_py', patch_root='infra/luci')
   co.gclient_runhooks()
 
