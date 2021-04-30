@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc4a675_8f9e5892",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-30T03:46:40Z",
+      "side": 1,
+      "message": "Could you say that this is necessary for unittest in luci-py?",
+      "revId": "1f5870f2f52b7ede6f46f90d88a8f718be51be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08da9f1e_10338e54",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-30T03:46:40Z",
+      "side": 1,
+      "message": "better to run this only in Windows?",
+      "revId": "1f5870f2f52b7ede6f46f90d88a8f718be51be35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
