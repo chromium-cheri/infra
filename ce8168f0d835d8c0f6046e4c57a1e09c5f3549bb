@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90703b22_1b93ce70",
+        "filename": "go/src/infra/unifiedfleet/app/controller/network_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-30T08:15:30Z",
+      "side": 1,
+      "message": "it\u0027s not exactly renaming, mac address is probably updated also.",
+      "parentUuid": "84fa6a29_484547b8",
+      "revId": "ce8168f0d835d8c0f6046e4c57a1e09c5f3549bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a335526d_b035e4ce",
         "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-29T02:55:45Z",
       "side": 1,
       "message": "Is it possible to move block line 102-line 116 here?\n\nand modify case \"machines\" block in line 186?",
+      "revId": "ce8168f0d835d8c0f6046e4c57a1e09c5f3549bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48ab737_4c4d67c9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-30T08:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a335526d_b035e4ce",
       "revId": "ce8168f0d835d8c0f6046e4c57a1e09c5f3549bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-04-29T02:55:45Z",
       "side": 1,
       "message": "check realm permission to update lse?\n\nlog change event for machinelse.",
+      "revId": "ce8168f0d835d8c0f6046e4c57a1e09c5f3549bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b78447_9cdddd63",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nic.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-04-30T08:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225760be_0c9fe718",
       "revId": "ce8168f0d835d8c0f6046e4c57a1e09c5f3549bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
