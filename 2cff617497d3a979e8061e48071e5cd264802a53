@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988dbf19_3ac863fb",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-04-30T05:36:30Z",
+      "side": 1,
+      "message": "Could you use start_dir\nhttps://ci.chromium.org/ui/p/infra/builders/try/luci-py-try-win10-64/b8848551971676007040/steps?succeeded\u003dtrue\u0026debug\u003dtrue\nfor cwd like L32 when re-landing this?",
+      "revId": "2cff617497d3a979e8061e48071e5cd264802a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
