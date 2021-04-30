@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 5: Code-Review+1\n\nThanks! Will this be rolled out automatically, or do I need to take any action?",
       "revId": "14283e18882c8697b37595c8dfcad43cdc8c5cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2a60ff_383633c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-04-30T21:31:59Z",
+      "side": 1,
+      "message": "No, Xinyu or Jason have to deploy it.",
+      "parentUuid": "4126d84a_b5b55242",
+      "revId": "14283e18882c8697b37595c8dfcad43cdc8c5cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
