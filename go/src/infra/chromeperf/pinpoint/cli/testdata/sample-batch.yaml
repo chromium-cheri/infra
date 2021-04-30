@@ -1,0 +1,13 @@
+batch_experiment:
+  - benchmark: loading.desktop
+    configs:
+      - linux-perf
+      - Win 7 Perf
+    stories:
+      - AirBnB_warm
+      - ArsTechnica_warm
+  - benchmark: system_health.common_mobile
+    configs:
+      - android-pixel2-perf
+    stories:
+      - browse:news:cnn:2020
