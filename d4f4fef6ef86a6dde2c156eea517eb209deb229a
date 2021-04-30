@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755f38b7_6042084a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/sample-batch.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-30T22:38:44Z",
+      "side": 1,
+      "message": "Merge into sample-presets.yaml",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "d4f4fef6ef86a6dde2c156eea517eb209deb229a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
