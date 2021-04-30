@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95fe7dd_b6605bb7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-30T22:53:19Z",
+      "side": 1,
+      "message": "- Remove and move to .md docs\n- Add batch explanation from other CL",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "ec68f99b790e9f087940fabffaf4ab6ddac8102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7873cb06_d077a0bf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-30T22:53:19Z",
+      "side": 1,
+      "message": "lowercase (?)",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "ec68f99b790e9f087940fabffaf4ab6ddac8102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c006dabc_375297c4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-30T22:53:19Z",
+      "side": 1,
+      "message": "lowercase?",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "ec68f99b790e9f087940fabffaf4ab6ddac8102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4050ca0_a9ca45fe",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-04-30T22:53:19Z",
+      "side": 1,
+      "message": "The logs are equivalent, but DeepEqual returns false. I\u0027m missing something subtle.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 55
+      },
+      "revId": "ec68f99b790e9f087940fabffaf4ab6ddac8102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
