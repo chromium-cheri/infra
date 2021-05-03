@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd90d3f_b02edb8c",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-03T13:37:39Z",
+      "side": 1,
+      "message": "this is not good. fix is in https://crrev.com/c/2867645.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "49309337ed7d672284a993050f81d3b8df64ae7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
