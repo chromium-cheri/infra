@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415eb1f4_d1300a4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-03T19:45:15Z",
+      "side": 1,
+      "message": "Commit message should be more specific, e.g. Add OWNERS file",
+      "revId": "0322b27016c44a9783fa1e329e072254ed0b1f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e01c836_9b5b4a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-03T19:45:15Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "0322b27016c44a9783fa1e329e072254ed0b1f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac144b0_21e40b15",
+        "filename": "go/src/infra/cros/recovery/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-03T19:45:15Z",
+      "side": 1,
+      "message": "Missing newline at end",
+      "revId": "0322b27016c44a9783fa1e329e072254ed0b1f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
