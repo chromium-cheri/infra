@@ -16,6 +16,24 @@
       "message": "Why do we have three different protos to update for this?",
       "revId": "ea3a583dee3cf32fa27499be47d243c097a7712e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9892fe5e_73b75f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-03T19:44:15Z",
+      "side": 1,
+      "message": "i am not sure that we fully deccouple from chromeos protos.\nUfs has copy of chromeos\ninventory as we still use v1 protos to work with host-info file",
+      "parentUuid": "23be86ce_0537e1e7",
+      "revId": "ea3a583dee3cf32fa27499be47d243c097a7712e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
