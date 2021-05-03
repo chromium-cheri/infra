@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8441225_a6b5b201",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-03T15:56:26Z",
+      "side": 1,
+      "message": "We don\u0027t have the uuid package. How do I add it to the project?",
+      "parentUuid": "7044e861_04ca4edd",
+      "range": {
+        "startLine": 227,
+        "startChar": 20,
+        "endLine": 227,
+        "endChar": 52
+      },
+      "revId": "ec68f99b790e9f087940fabffaf4ab6ddac8102f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4050ca0_a9ca45fe",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
         "patchSetId": 8
