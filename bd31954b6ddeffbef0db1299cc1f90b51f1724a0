@@ -51,6 +51,24 @@
       "parentUuid": "a07d5a67_b6c2fe3f",
       "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8352cd_d00d0a57",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-03T20:44:54Z",
+      "side": 1,
+      "message": "I agree we should have both in -dev while we still support kitchen; Practically speaking, though, since we don\u0027t have alerts on these -dev builders anyway, the quantity of each is unclear to me.",
+      "parentUuid": "0c607ad4_44a81210",
+      "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
