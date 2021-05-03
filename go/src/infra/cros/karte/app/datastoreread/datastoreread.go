@@ -1,0 +1,27 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package datastoreread
+
+import (
+	"context"
+	"fmt"
+
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"infra/cros/karte/app/types"
+)
+
+// ActionEntities reads off all action entities from datastore.
+func ActionEntities(ctx context.Context, items int32, pageToken string) ([]*types.ActionEntity, error) {
+	query := datastore.NewQuery(types.ActionKind).Limit(items)
+	if query == nil {
+		return nil, fmt.Errorf("failed to construct query")
+	}
+	var entities []*types.ActionEntity
+	if err := datastore.GetAll(ctx, query, &entities); err != nil {
+		return nil, err
+	}
+	return entities, nil
+}
