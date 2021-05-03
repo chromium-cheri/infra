@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335135a3_012af449",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-03T20:55:51Z",
+      "side": 1,
+      "message": "afaiu, this is a noop since cmd is \"luciexe\". Worst case I\u0027ll revert.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "3c88893b0c3de835e9dd90dfcd421e31a979675b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
