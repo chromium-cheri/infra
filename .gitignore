@@ -33,5 +33,6 @@ reasons.sqlite
 .DS_Store
 .coverage
 .expect_tests_coverage*
-.vscode
 .idea
+.*.sw?
+.vscode
