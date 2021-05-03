@@ -523,6 +523,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d979f2_93a874ae",
+        "filename": "go/src/infra/cros/karte/app/config/loader_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-03T21:30:09Z",
+      "side": 1,
+      "message": "Done. switching to LUCI config.",
+      "parentUuid": "62e8115a_5cbf6ee0",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ea41af_d93c5f0c",
@@ -688,6 +706,30 @@
       "writtenOn": "2021-04-28T23:28:00Z",
       "side": 1,
       "message": "This describes the entrypoint and not the function that makes the entrypoint.  It\u0027s confusing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 36
+      },
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e952be_8f45d46d",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-03T21:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7da22a_e10f6552",
       "range": {
         "startLine": 25,
         "startChar": 18,
