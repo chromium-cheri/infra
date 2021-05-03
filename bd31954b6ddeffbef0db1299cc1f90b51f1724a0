@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffddc8c_5dd0762c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-03T20:08:42Z",
+      "side": 1,
+      "message": "+iannucci@ in case you have opinion.",
+      "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07d5a67_b6c2fe3f",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-05-03T17:11:17Z",
       "side": 1,
       "message": "The dev builders actually get reverted back to kitchen. Shall we add `luci.recipe.defaults.use_bbagent.set(True)` into `dev.star`?",
+      "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c607ad4_44a81210",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-03T20:08:42Z",
+      "side": 1,
+      "message": "I considered that, but that will switch *everything* to bbagent,\nyet I think there is value in running both bbagent and kitchen on -dev.\nSo, I decided to keep both.\nNote that some modern bbagent-based builders are still here -- I\u0027ve renamed them in the latest patchset. PTAL.",
+      "parentUuid": "a07d5a67_b6c2fe3f",
       "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
