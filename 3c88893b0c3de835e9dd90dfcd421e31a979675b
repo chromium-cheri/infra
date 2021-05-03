@@ -22,6 +22,30 @@
       },
       "revId": "3c88893b0c3de835e9dd90dfcd421e31a979675b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03dd16d_8bf89c58",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-03T20:57:15Z",
+      "side": 1,
+      "message": "yep this is a noop; buildbucket SHOULD launch all tasks with this experiment set, since it _actually_ used bbagent (due to exe.cmd[0] !\u003d \u0027recipes\u0027)",
+      "parentUuid": "335135a3_012af449",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "3c88893b0c3de835e9dd90dfcd421e31a979675b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
