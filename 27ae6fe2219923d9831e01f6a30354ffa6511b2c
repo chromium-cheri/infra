@@ -236,6 +236,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44ca2cd_d3527c50",
+        "filename": "go/src/infra/cros/karte/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-03T21:29:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6ebe22c_106b9023",
+      "revId": "27ae6fe2219923d9831e01f6a30354ffa6511b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36dc5523_a1a0eb11",
