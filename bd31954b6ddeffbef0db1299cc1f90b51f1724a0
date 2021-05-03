@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07d5a67_b6c2fe3f",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-05-03T17:11:17Z",
+      "side": 1,
+      "message": "The dev builders actually get reverted back to kitchen. Shall we add `luci.recipe.defaults.use_bbagent.set(True)` into `dev.star`?",
+      "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
