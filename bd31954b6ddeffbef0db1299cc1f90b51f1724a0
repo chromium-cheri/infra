@@ -69,6 +69,24 @@
       "parentUuid": "0c607ad4_44a81210",
       "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b83492_c87c31f8",
+        "filename": "infra/config/generated/cr-buildbucket-dev.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-05-03T20:46:55Z",
+      "side": 1,
+      "message": "fwiw, we do have a builder that is running in kitchen mode in dev[1] to prevent we accidentally break anything in kitchen.\n\nI\u0027m not against the idea to add slightly more kitchen builders in dev since the existing builder is running very simple recipe. Maybe a better way is to set the use_bbagent experiment to 50% so that if we see the build fail every other time, we know either kitchen or bbagent goes wrong? WDYT?\n\n\n\n[1]: https://chromium.googlesource.com/infra/experimental/+/e63848eb12a838b32f76e0d97c002578ee6a7c27/cr-buildbucket-dev.cfg#39",
+      "parentUuid": "0c607ad4_44a81210",
+      "revId": "bd31954b6ddeffbef0db1299cc1f90b51f1724a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
