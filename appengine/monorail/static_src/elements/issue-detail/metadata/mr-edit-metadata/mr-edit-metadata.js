@@ -14,6 +14,7 @@ import 'elements/chops/chops-chip/chops-chip.js';
 import 'elements/framework/mr-error/mr-error.js';
 import 'elements/framework/mr-warning/mr-warning.js';
 import 'elements/help/mr-cue/mr-cue.js';
+import 'react/mr-react-autocomplete.tsx';
 import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
 import {store, connectStore} from 'reducers/base.js';
 import {UserInputError} from 'shared/errors.js';
@@ -378,15 +379,11 @@ export class MrEditMetadata extends connectStore(LitElement) {
         ` : ''}
         Owner:
       </label>
-      <mr-edit-field
-        id="ownerInput"
-        .name=${'Owner'}
-        .type=${'USER_TYPE'}
-        .initialValues=${this.ownerName ? [this.ownerName] : []}
-        .acType=${'owner'}
-        .placeholder=${ownerPresubmit.placeholder}
-        @change=${this._processChanges}
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="ownerInput"
+        vocabularyName="owner"
+        .defaultValue=${this.ownerName}
+      ></mr-react-autocomplete>
     `;
   }
 
