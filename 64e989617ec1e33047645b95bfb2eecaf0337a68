@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1d125f_17141a62",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e31a00_b0686245",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73231fd2_1945aab4",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-27T06:57:06Z",
       "side": 1,
       "message": "Can you describe this without referring to \"isolations\"?\n\nAlso, we never refer to \u0027assets\u0027 anywhere in Pinpoint, so this doesn\u0027t make much sense to someone already familiar with the system.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40832621_f094060b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73231fd2_1945aab4",
       "range": {
         "startLine": 43,
         "startChar": 14,
@@ -95,6 +143,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "398e2bfc_40fa815e",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d3b93d_7ffeebc9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "707b1ef8_8a24fe71",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -141,6 +213,30 @@
       "writtenOn": "2021-04-27T06:57:06Z",
       "side": 1,
       "message": "I think using named return values is a bit confusing, can we initialize these in the function instead and return explicitly?",
+      "range": {
+        "startLine": 104,
+        "startChar": 61,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2aefa0_36f4ee95",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "I think using named return values is useful for complex return values. The name of the return value is part of the function signature and easy for understanding.",
+      "parentUuid": "74c92b36_838fb136",
       "range": {
         "startLine": 104,
         "startChar": 61,
@@ -222,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9358dfb2_75ee91f5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc296e1_502bb90a",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d91312_4cd9f95c",
@@ -283,6 +403,30 @@
       "side": 1,
       "message": "Explained a bit offline, but we need to use the auth credentials of the user. We can\u0027t use \u0027WithAnonymousClient\u0027 here because the assets we\u0027re trying to get require a google.com signin. It should be documented somewhere from the isolatedclient whether we can use the luci-auth package\u0027s credentials, or whether it already does that.",
       "parentUuid": "2ec6b6df_f526dd14",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 29
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920f8dfe_acdfb409",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-04T05:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed214194_231b604f",
       "range": {
         "startLine": 171,
         "startChar": 1,
