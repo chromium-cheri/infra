@@ -153,7 +153,7 @@ else
   #
   # This set of symbols was determined by trial, see:
   # - crbug.com/763792
-  LDFLAGS="$LDFLAGS -Wl,--version-script=$SCRIPT_DIR/gnu_version_script.txt"
+  LDFLAGS_NODIST="$LDFLAGS -Wl,--version-script=$SCRIPT_DIR/gnu_version_script.txt"
 
   # The "crypt" module needs to link against glibc's "crypt" function. We link
   # it statically because our docker environment uses libcrypt.so.2, which isn't
