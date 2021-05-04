@@ -181,6 +181,30 @@
       },
       "revId": "e8a50a2e9d723d4ff6ae6128de880339be446dae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9324091d_f65f5edc",
+        "filename": "go/src/infra/cmd/mac_toolchain/package.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-04T17:33:22Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll land as current way, so no need to add a constant for each literal.",
+      "parentUuid": "64e1f08b_349f3c86",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "e8a50a2e9d723d4ff6ae6128de880339be446dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
