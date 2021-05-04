@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd405f1_8e28092e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-04T05:27:31Z",
+      "side": 1,
+      "message": "Nice find!\n\nConsider a comment in the install.sh scripts about why we\u0027re using _NODIST (essentially what you wrote in the CL description).\n",
+      "revId": "2b4b31df2c27eadc36817dd00474a1e189a7d43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
