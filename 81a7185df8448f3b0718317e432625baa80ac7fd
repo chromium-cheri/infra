@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38c0d57f_7041841b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-04T14:58:15Z",
+      "side": 1,
+      "message": "I did. But, it feels awkward to me to specify so much information on the command line (which is why the original implementation was a single file).",
+      "parentUuid": "3b98bccf_8a4ec017",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "81a7185df8448f3b0718317e432625baa80ac7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc2332f_e0dd0aaa",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
         "patchSetId": 12
