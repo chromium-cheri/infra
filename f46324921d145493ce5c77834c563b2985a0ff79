@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2049d946_03c15c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-05-04T21:25:53Z",
+      "side": 1,
+      "message": "PTAL. Needed to deploy Logdog `logs` module once it switches to server.Server. Turns out \"runtime: go\" is some older Go version, not the latest one. Need to explicitly pass \"runtime: go1.15\" to make it compile.",
+      "revId": "f46324921d145493ce5c77834c563b2985a0ff79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
