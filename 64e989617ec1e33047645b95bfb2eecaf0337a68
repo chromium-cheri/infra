@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3678d692_490f1160",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Let\u0027s not start with the hack or even expose it: we should only have `-select` and limit what we\u0027re allowing users to download to begin with (keep the semantics simple from the user interface, and hide the implementation details).",
+      "parentUuid": "e85565ed_c8f060af",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74c92b36_838fb136",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
         "patchSetId": 1
@@ -261,6 +285,30 @@
       "side": 1,
       "message": "I think using named return values is useful for complex return values. The name of the return value is part of the function signature and easy for understanding.",
       "parentUuid": "74c92b36_838fb136",
+      "range": {
+        "startLine": 104,
+        "startChar": 61,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "64e989617ec1e33047645b95bfb2eecaf0337a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68591120_72d9f402",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/assets.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand though why there needs to be two lists. Couldn\u0027t this be a single list of two values: the desired destination filename and the URL to download?",
+      "parentUuid": "4c2aefa0_36f4ee95",
       "range": {
         "startLine": 104,
         "startChar": 61,

@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5733190a_e42fb1b9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Please do not panic. Return an error and let the caller handle the error.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6d4265_ccc732cd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Is it a result or is it an artifact?",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e0829c_bb2b5a03",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Are we still calling it a filter? Or we calling it a selection?",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4948560_3d59e92e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Is there a reason we\u0027re naming them \"A\" and \"B\" instead of, say, synthesizing a name from the base/experiment commit and the CL number?",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4aed41f_ef8b2b68",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Probably want to rename into a directory which includes the job id for the downloaded artifacts?",
+      "range": {
+        "startLine": 124,
+        "startChar": 28,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce41df8_2b253dd6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Please annotate with an error with additional information -- say something about the job ID maybe?",
+      "range": {
+        "startLine": 125,
+        "startChar": 9,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f48ce3_7a40c59b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Why do we have two lists? Wouldn\u0027t a single list of URLs to download be sufficient?",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 2
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e2915e_5e930a0e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-04T07:03:30Z",
+      "side": 1,
+      "message": "Again, let\u0027s not used named results for improved readability.",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 7
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
