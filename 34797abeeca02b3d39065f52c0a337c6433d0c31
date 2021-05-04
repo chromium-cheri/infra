@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73217dff_4842663c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-04T16:04:30Z",
+      "side": 1,
+      "message": "So you\u0027re proposing replacing Starlark configs with SourceTestPlan proto?",
+      "parentUuid": "4ed7c011_a46dca90",
+      "revId": "34797abeeca02b3d39065f52c0a337c6433d0c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a14f888c_b7a8466a",
         "filename": "go/src/infra/cros/internal/testplan/output.go",
         "patchSetId": 2
