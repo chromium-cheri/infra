@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42c61d37_93aea300",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-05T00:24:45Z",
+      "side": 1,
+      "message": "Let me say it another way: with the current approach, there\u0027s no way to override what\u0027s in the file, and there\u0027s no way to experiment with a subset or slight modification to the batch arguments.\n\nI would think this user interface is too limiting.\n\nSupporting the flags doesn\u0027t mean it\u0027s the only way that it will work -- rather the flags will be the source of truth, and the presets will be precisely the convenience function that it\u0027s meant to be. This is already how the flags and presets work today, changing that seems like the wrong direction.\n\nThere\u0027s also the issue of reproducibility. If we don\u0027t support providing the information in flags, then we can\u0027t make sure the inputs in the files are the same. Sharing commands with full information in the command-line will then start requiring information that isn\u0027t provided in the command making debugging harder.",
+      "parentUuid": "38c0d57f_7041841b",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "81a7185df8448f3b0718317e432625baa80ac7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc2332f_e0dd0aaa",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
         "patchSetId": 12
