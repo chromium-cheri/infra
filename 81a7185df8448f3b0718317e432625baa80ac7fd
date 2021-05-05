@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c84ae85b_3c2aca5b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-05T23:30:58Z",
+      "side": 1,
+      "message": "This is already a well known convention for command-line tools -- configuration files define defaults and flags always win.\n\nThe order is typically:\n\n- environment variable\n- config files\n- flags\n\nThe flags are the most direct control for users. If they cannot override configuration files then that\u0027s an ergonomics bug.\n\nNote, this is already how the presets work today. The presets never override flags that are provided in the command. This is the same for the user configuration files.\n\nI\u0027ll keep pushing that just because one use-case requires a large input, does not mean all use-cases will require large inputs. In the (not recommended) case of creating thousands of jobs in combinatorial testing, I would say that\u0027s an anti-pattern that should be avoided (there should only really be 10^2 jobs max for it to make any reasonable progress).\n\nThe more common use-case today is defining one benchmark, one story tag, on multiple platforms (desktops for example, or for mobile-only measurements some mobile platforms). We are not building this just for the very large use-case.\n\nIn the off chance that we end up with a combination of flags induced by the preset file that don\u0027t fit within the shell command line limit, then I can see that using the definition in the preset file is the only way. That should not be the only way for all use-cases.\n\nThere are users already today that approximate the batching by running individual Pinpoint jobs on different platforms with the same inputs. They write scripts to make that happen and make it easier. We should be catering to them, and not requiring the presets file to get the functionality that\u0027s being implemented here.",
+      "parentUuid": "0a720b0d_1bdac765",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "81a7185df8448f3b0718317e432625baa80ac7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc2332f_e0dd0aaa",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
         "patchSetId": 12
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "3686efdf_17094adb",
+      "range": {
+        "startLine": 98,
+        "startChar": 90,
+        "endLine": 98,
+        "endChar": 102
+      },
+      "revId": "81a7185df8448f3b0718317e432625baa80ac7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6c3294_bf7a1192",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-05T23:30:58Z",
+      "side": 1,
+      "message": "I\u0027d suggest reducing the information in this \"help\" text and moving more of it to the docs.",
+      "parentUuid": "49303dfb_76c61415",
       "range": {
         "startLine": 98,
         "startChar": 90,
