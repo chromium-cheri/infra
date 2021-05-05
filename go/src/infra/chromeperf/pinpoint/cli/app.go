@@ -35,6 +35,7 @@ func application(p Param) *cli.Application {
 			cmdGetJob(p),
 			cmdWaitJob(p),
 			cmdCancelJob(p),
+			cmdDownloadArtifacts(p),
 			cmdConfig(p),
 			subcommands.CmdHelp,
 		},
