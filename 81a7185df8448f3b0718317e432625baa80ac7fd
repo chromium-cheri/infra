@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2362c7f1_6af63a2d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-05T17:16:40Z",
+      "side": 1,
+      "message": "- \u003c...\u003e there\u0027s no way to experiment with a subset or slight modification to the batch arguments.\nThe user can modify their presets file (ideally, large presets would have their own files). The part that concerns me with using the CLI to specify modifications to a batch is the batches will likely be large (they are for the Chrome Health use case, and presumably will be for perf-on-CQ), with multiple benchmarks. Not all configs, and not all stories exist in each benchmark, which means you could inadvertently specify a CLI flag that results in invalid combinations.\n\n- On Reproducibility\nProviding CLI flags + the preset YAML in a bug report is not an unreasonable request. Furthermore, we would need the user to provide that info with the current version of Pinpoint CLI, if something wacky was going on with combining --preset and --story-tags, for example.",
+      "parentUuid": "42c61d37_93aea300",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 65
+      },
+      "revId": "81a7185df8448f3b0718317e432625baa80ac7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfc2332f_e0dd0aaa",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
         "patchSetId": 12
