@@ -1,44 +1,35 @@
-#!/usr/bin/env bash
+#!/usr/bin/env vpython3
 
-# This is a simple integration test.
-# It stands up karteserver and check that it
-# responds to a hello world request.
-#
-# As written, this test is only designed to be
-# run locally.
+# Copyright 2021 The Chromium OS Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 
-# Write test plan.
-echo "1..1"
+# Check hello-world RPC no auth.
 
-# die: write lines of error messages to stderr
-# then exit with exit status 1 (nonconfigurable)
-die() {
-  1>&2 printf '%s\n' "$@"
-  exit 1
-}
+import os
+import urllib.request
 
-# cleanup cleans up the task in the global variable
-# cpid, which should be the karte server.
-# Harmlessly does nothing if cipd is not set.
-cleanup() {
-  kill -2 "$cpid" 1>/dev/null 2>/dev/null
-}
-trap 'kill -2 "$cpid"' EXIT
+from commands import *
 
-# Navigate to the project root.
-cd -P -- "$(dirname "$0")" || die 'cannot find own directory'
-cd -P .. || die 'cannot chdir'
-test -f ./GNUmakefile || die 'not in project root'
-test -f ./cmd/karteserver/karteserver || die 'no karteserver executable'
+mydir = os.path.dirname(os.path.abspath(__file__))
+os.chdir(mydir)
+os.chdir('..')
 
+print("1..2")
 
-# Quietly run the karteserver in the background and wait for it to
-# be ready.
-(timeout 20s ./cmd/karteserver/karteserver 1>/dev/null 2>/dev/null)&
-cpid=$!
-sleep 1
+check_project_root()
 
-response="$(curl localhost:8800/hello-world 2>&1)" || die 'test failed'
-printf '%s\n' "$response" | grep -q 'Hello world' || die 'unexpected response'
-echo "ok 1"
-exit 0
+background("./cmd/karteserver/karteserver", silent=True)
+sleep(1)
+
+contents = urlopen("http://localhost:8800/hello-world").read()
+
+if b"Hello world" in contents:
+    print("ok 1")
+else:
+    print(f"not ok 1 -- {s(contents)}")
+
+if b"4a9cd07f-6dd9-4d00-9f99-4086b58045cb" in contents:
+    print("ok 2")
+else:
+    print(f"not ok 2 -- {s(contents)}")
