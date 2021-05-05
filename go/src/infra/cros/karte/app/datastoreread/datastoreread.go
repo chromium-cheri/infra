@@ -6,20 +6,35 @@ package datastoreread
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"infra/cros/karte/app/types"
+	"infra/cros/karte/app/constants"
 )
 
 // ActionEntities reads off all action entities from datastore.
 func ActionEntities(ctx context.Context, items int32, pageToken string) ([]*types.ActionEntity, error) {
-	query := datastore.NewQuery(types.ActionKind).Limit(items)
+	query := datastore.NewQuery(constants.ActionKind).Limit(items)
 	if query == nil {
 		return nil, fmt.Errorf("failed to construct query")
 	}
 	var entities []*types.ActionEntity
+	if err := datastore.GetAll(ctx, query, &entities); err != nil {
+		return nil, err
+	}
+	return entities, nil
+}
+
+// ObservationEntities reads off all action entities from datastore.
+func ObservationEntities(ctx context.Context, items int32, pageToken string) ([]*types.ObservationEntity, error) {
+	query := datastore.NewQuery(constants.ObservationKind).Limit(items)
+	if query == nil {
+		return nil, errors.New("failed to construct query")
+	}
+	var entities []*types.ObservationEntity
 	if err := datastore.GetAll(ctx, query, &entities); err != nil {
 		return nil, err
 	}
