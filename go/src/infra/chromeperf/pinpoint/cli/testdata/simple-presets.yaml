@@ -16,3 +16,20 @@ presets:
     telemetry_experiment:
       extra_args:
         - "--extra_complex_args"
+  batch:
+    telemetry_batch_experiment:
+      - benchmark: loading.desktop
+        configs:
+          - linux-perf
+          - Win 7 Perf
+        stories:
+          - AirBnB_warm
+          - ArsTechnica_warm
+      - benchmark: system_health.common_mobile
+        configs:
+          - android-pixel2-perf
+        stories:
+          - browse:news:cnn:2020
+        story_tags:
+          - tag_a
+          - tag_b
