@@ -12,15 +12,17 @@ DEPS = [
 from recipe_engine.recipe_api import Property
 from recipe_engine.config import ConfigGroup, Single
 
-WIN_ADK_DIR = ('C:\Program Files (x86)\Windows Kits\\10'
-               '\Assessment and Deployment Kit')
-
 PROPERTIES = {
     'win_adk_refs':
         Property(
             help='Refs to pull windows adk',
             param_name='win_adk_refs',
             kind=str,
-            default='latest',
-        ),
+            default='latest'),
+    'win_adk_winpe_refs':
+        Property(
+            help='Refs to pull win-pe add-on',
+            param_name='win_adk_winpe_refs',
+            kind=str,
+            default='latest'),
 }
