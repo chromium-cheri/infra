@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81e4fd54_3378b84d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-05T01:50:33Z",
+      "side": 1,
+      "message": "This is trying to keep same with a_change_result and b_change_result. I think form the result like a_change_result and b_change_result is generally a bad idea. Maybe using an array instead?\n\nAnd also I think keep it same with the result structure is important because user will be confused we they find get-job response is totally different from the download result. Also we can change to base_a_change_result and experiment_change_result in the proto.",
+      "parentUuid": "b4948560_3d59e92e",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 2
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4aed41f_ef8b2b68",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
         "patchSetId": 6
@@ -152,6 +176,30 @@
       "writtenOn": "2021-05-04T07:03:30Z",
       "side": 1,
       "message": "Why do we have two lists? Wouldn\u0027t a single list of URLs to download be sufficient?",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 2
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f2eba3_1ea241f9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-05T01:50:33Z",
+      "side": 1,
+      "message": "It\u0027s not sufficient.\n\n```\nmessage ABExperimentResults {\n  ChangeResult a_change_result \u003d 1;\n  ChangeResult b_change_result \u003d 2;\n}\n```\n\nWe don\u0027t know it\u0027s an a_change_result or b_change_result if we put them into a single list. Also this type of code duplication (same in the conversion.go) makes me thinking using two seperate fields instead of an array is generally a bad idea.",
+      "parentUuid": "83f48ce3_7a40c59b",
       "range": {
         "startLine": 181,
         "startChar": 1,
