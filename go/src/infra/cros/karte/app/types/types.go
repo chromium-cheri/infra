@@ -4,12 +4,15 @@
 
 package types
 
-// ActionKind is the kind of an action
-const ActionKind = "ActionKind"
-
 // ActionEntity is the datastore entity for actions.
 type ActionEntity struct {
 	_kind string `gae:"$kind,ActionKind"`
 	ID    string `gae:"$id"`
 	proto []byte `gae:"proto"`
+}
+
+// ObservationEntity is the datastore entity for observations.
+type ObservationEntity struct {
+	_kind string `gae:"$kind,ObservationKind"`
+	ID    string `gae:"$id"`
 }
