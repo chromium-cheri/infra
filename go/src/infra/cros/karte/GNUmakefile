@@ -40,7 +40,7 @@ clean:
 # run integration tests
 .PHONY: integ
 integ:
-	$(IENV) prove
+	$(IENV) prove --shuffle -j 1
 
 .PHONY: prove
 prove: integ
