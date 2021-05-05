@@ -17,17 +17,16 @@ package cli
 import (
 	"context"
 	"fmt"
-
 	"infra/chromeperf/pinpoint"
-	"infra/chromeperf/pinpoint/cli/identify"
 	"infra/chromeperf/pinpoint/cli/render"
+	"sync"
 
+	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/common/logging"
-	"google.golang.org/protobuf/encoding/prototext"
 )
 
 type experimentTelemetryRun struct {
@@ -42,21 +41,22 @@ func cmdTelemetryExperiment(p Param) *subcommands.Command {
 		ShortDesc: "starts a telemetry a/b experiment",
 		LongDesc: text.Doc(`
 		experiment-telemetry-start schedules an A/B experiment between two
-		builds (a base and experiment) generating results.  The extra
+		builds (a base and experiment) generating results. Alternatively, a set
+		of A/B experiments can be kicked off using a preset (see below). The extra
 		telemetry arguments are passed to the invocation of the benchmark
 		runner as-is.  To differentiate flags for the subcommand, you can use
 		'--':
-		
+
 		experiment-telemetry-start -benchmark=... -- --enable_features ...
-		
+
 		The extra telemetry args will be treated as a space-separated list.
-		
+
 		Comparing at different commits:
 			experiment-telemetry-start -benchmark=... -base-commit <...> -exp-commit <...>
-			
+
 		Applying non-chromium/src patches:
 			experiment-telemetry-start -project=v8 ...
-			
+
 		Waiting for and downloading results:
 			experiment-telemetry-start -benchmark=... -wait -download-results
 
@@ -65,8 +65,10 @@ func cmdTelemetryExperiment(p Param) *subcommands.Command {
 		You can define pre-set configuration options in a YAML file which
 		follows the given structure:
 
+		For a single test:
+
 			presets:
-			  <name>:
+			  <single_run_name>:
 			    telemetry_experiment:
 					config: ...
 					story_selection:
@@ -75,19 +77,29 @@ func cmdTelemetryExperiment(p Param) *subcommands.Command {
 					measurement: ...
 					extra_args:
 						- "..."
-			  ...
 
-		Pinpoint will look for the presets file in the following order:
+		For a set of tests:
 
-			- Provided as a flag -presets-file=<filename>
-			- The PINPOINT_PRESETS environment variable (containing a file name)
-			- The "presets_file" setting in the user-specific config ( run
-			'pinpoint config --help' for details)
-			- A file in the current directory named '.pinpoint-presets.yaml'
+			presets:
+			  <multiple_run_name>:
+			  	telemetry_batch_experiment:
+					- benchmark: ...
+				      configs: [ ... ]
+					  stories: [ ... ]
+					  story_tags: [ ... ]
+					  extra_args: [ ... ]
+					- benchmark: ...
+					  configs: [ ... ]
+					  stories: [ ... ]
+					  story_tags: [ ... ]
+					  extra_args: [ ... ]
 
-		To select a preset, use the -preset flag to fill out the defaults for
-		the kind of job to run.  Note that you can still override options
-		that can be modified through flags provided to the command.
+		The cross product is taken of each benchmark + config + (story or story tags) combination.
+
+		To use a preset, provide the following:
+		- A preset file, via --presets_file, or via one of the convinience methods described in
+		  https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/chromeperf/doc/pinpoint/cli/job-presets.md
+		- The preset name via the --preset flag
 		`),
 		CommandRun: wrapCommand(p, func() pinpointCommand {
 			return &experimentTelemetryRun{}
@@ -114,7 +126,40 @@ func (e *experimentTelemetryRun) RegisterFlags(p Param) {
 	`))
 }
 
-func newTelemetryBenchmark(benchmark, measurement, story string, storyTags, extraArgs []string) *pinpoint.TelemetryBenchmark {
+func getExperiment(e *experimentTelemetryRun) *pinpoint.Experiment {
+	exp := pinpoint.Experiment{
+		BaseCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.baseCommit,
+		},
+		ExperimentCommit: &pinpoint.GitilesCommit{
+			Host:    e.gitilesHost,
+			Project: e.repository,
+			GitHash: e.expCommit,
+		},
+	}
+	if e.baseCL.clNum > 0 {
+		exp.BasePatch = &pinpoint.GerritChange{
+			Host:     e.gerritHost,
+			Project:  e.repository,
+			Change:   e.baseCL.clNum,
+			Patchset: e.baseCL.patchSet,
+		}
+	}
+	if e.expCL.clNum > 0 {
+		exp.ExperimentPatch = &pinpoint.GerritChange{
+			Host:     e.gerritHost,
+			Project:  e.repository,
+			Change:   e.expCL.clNum,
+			Patchset: e.expCL.patchSet,
+		}
+	}
+	return &exp
+}
+
+func newTelemetryBenchmark(benchmark, measurement, story string,
+	storyTags, extraArgs []string) *pinpoint.TelemetryBenchmark {
 	tb := &pinpoint.TelemetryBenchmark{
 		Benchmark:   benchmark,
 		Measurement: measurement,
@@ -135,26 +180,116 @@ func newTelemetryBenchmark(benchmark, measurement, story string, storyTags, extr
 	return tb
 }
 
+func executeTelemetryJob(e *experimentTelemetryRun,
+	wg *sync.WaitGroup,
+	errC chan error,
+	ctx context.Context,
+	c pinpoint.PinpointClient,
+	experiment *pinpoint.Experiment,
+	bot_cfg, benchmark, measurement, story string,
+	storyTags, extraArgs []string) {
+	defer wg.Done()
+	js := &pinpoint.JobSpec{
+		ComparisonMode: pinpoint.JobSpec_PERFORMANCE,
+		Config:         bot_cfg,
+
+		// This is hard-coded for Chromium Telemetry.
+		Target: "performance_test_suite",
+		JobKind: &pinpoint.JobSpec_Experiment{
+			Experiment: experiment,
+		},
+		Arguments: &pinpoint.JobSpec_TelemetryBenchmark{
+			TelemetryBenchmark: newTelemetryBenchmark(
+				benchmark, measurement, story, storyTags, extraArgs),
+		},
+	}
+
+	if e.issue.issueID != 0 {
+		js.MonorailIssue = &pinpoint.MonorailIssue{
+			Project: e.issue.project,
+			IssueId: e.issue.issueID,
+		}
+	}
+	j, err := c.ScheduleJob(ctx, &pinpoint.ScheduleJobRequest{Job: js})
+	if err != nil {
+		errC <- errors.Annotate(err, "failed to ScheduleJob").Err()
+		return
+	}
+	jobURL, err := render.JobURL(j)
+	if err != nil {
+		errC <- err
+		return
+	}
+	fmt.Printf("Pinpoint job scheduled: %s\n", jobURL)
+
+	// Wait and download all jobs
+	j, err = e.waitForJobMixin.waitForJob(ctx, c, j)
+	if err != nil {
+		errC <- err
+		return
+	}
+	err = e.downloadResultsMixin.doDownloadResults(ctx, j)
+	if err != nil {
+		errC <- err
+		return
+	}
+}
+
+func runBatchJob(e *experimentTelemetryRun,
+	wg *sync.WaitGroup,
+	errC chan error,
+	ctx context.Context,
+	c pinpoint.PinpointClient,
+	batch_id string,
+	batch_experiments []telemetryBatchExperiment,
+	experiment *pinpoint.Experiment,
+	flag_configuration, flag_story string,
+	flag_storyTags, extraArgs []string) {
+	for _, config := range batch_experiments {
+		bot_configs := config.Configs
+		if len(flag_configuration) > 0 {
+			bot_configs = []string{flag_configuration}
+		}
+		for _, bot_config := range bot_configs {
+			stories := config.Stories
+			if len(flag_story) > 0 {
+				stories = []string{flag_story}
+			}
+			for _, story := range stories {
+				wg.Add(1)
+				go executeTelemetryJob(e, wg, errC, ctx, c, experiment,
+					bot_config, config.Benchmark, "", story, []string{},
+					extraArgs) // TODO: Add BatchID
+			}
+			story_tags := config.StoryTags
+			if len(flag_storyTags) > 0 {
+				story_tags = flag_storyTags
+			}
+			if len(story_tags) > 0 {
+				wg.Add(1)
+				go executeTelemetryJob(e, wg, errC, ctx, c, experiment,
+					bot_config, config.Benchmark, "", "", story_tags,
+					extraArgs) // TODO: Add BatchID
+			}
+		}
+	}
+}
+
 func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Application, args []string) error {
 	p, err := e.getPreset(ctx)
 	if err != nil {
 		logging.Warningf(ctx, "unable to load preset: %s", err)
 	}
 	// Try loading from the preset if both -story and -story_tags are empty.
-	if len(e.story) == 0 && len(e.storyTags) == 0 {
+	if len(e.story) == 0 && len(e.storyTags) == 0 && p.TelemetryExperiment != nil {
 		if p.TelemetryExperiment.StorySelection.Story != "" {
 			e.story = p.TelemetryExperiment.StorySelection.Story
 		} else if len(p.TelemetryExperiment.StorySelection.StoryTags) > 0 {
 			e.storyTags = p.TelemetryExperiment.StorySelection.StoryTags
-		} else {
-			// This means we don't have either defined even after we check the
-			// preset.
-			e.GetFlags().Usage()
-			return errors.Reason("pick one of -story or -story-tags").Err()
 		}
 	}
 
-	if len(e.story) > 0 && len(e.storyTags) > 0 {
+	if ((len(e.story) > 0 && len(e.storyTags) > 0) || (len(e.story) == 0 && len(e.storyTags) == 0)) && p.TelemetryBatchExperiment == nil {
 		e.GetFlags().Usage()
 		return errors.Reason("pick one of -story or -story-tags").Err()
 	}
@@ -165,83 +300,39 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 	}
 
 	// Use the presets if any of the Telemetry-specific flags aren't set.
-	if e.benchmark == "" {
-		e.benchmark = p.TelemetryExperiment.Benchmark
+	if p.TelemetryExperiment != nil {
+		if e.benchmark == "" {
+			e.benchmark = p.TelemetryExperiment.Benchmark
+		}
+		if e.configuration == "" {
+			e.configuration = p.TelemetryExperiment.Config
+		}
 	}
-	if e.configuration == "" {
-		e.configuration = p.TelemetryExperiment.Config
-	}
+
 	extraArgs := e.Flags.Args()
-	if len(extraArgs) == 0 {
+	if len(extraArgs) == 0 && p.TelemetryExperiment != nil {
 		extraArgs = p.TelemetryExperiment.ExtraArgs
 	}
 
-	js := &pinpoint.JobSpec{
-		ComparisonMode: pinpoint.JobSpec_PERFORMANCE,
-		Config:         e.configuration,
-		UserAgent:      identify.UserAgent,
-
-		// This is hard-coded for Chromium Telemetry.
-		Target: "performance_test_suite",
-		JobKind: &pinpoint.JobSpec_Experiment{
-			Experiment: &pinpoint.Experiment{
-				BaseCommit: &pinpoint.GitilesCommit{
-					Host:    e.gitilesHost,
-					Project: e.repository,
-					GitHash: e.baseCommit,
-				},
-				ExperimentCommit: &pinpoint.GitilesCommit{
-					Host:    e.gitilesHost,
-					Project: e.repository,
-					GitHash: e.expCommit,
-				},
-			},
-		},
-		Arguments: &pinpoint.JobSpec_TelemetryBenchmark{
-			TelemetryBenchmark: newTelemetryBenchmark(
-				e.benchmark, e.measurement, e.story, e.storyTags, extraArgs),
-		},
-	}
-	exp := js.GetExperiment()
-
-	if e.issue.issueID != 0 {
-		js.MonorailIssue = &pinpoint.MonorailIssue{
-			Project: e.issue.project,
-			IssueId: e.issue.issueID,
-		}
-	}
-	if e.baseCL.clNum > 0 {
-		exp.BasePatch = &pinpoint.GerritChange{
-			Host:     e.gerritHost,
-			Project:  e.repository,
-			Change:   e.baseCL.clNum,
-			Patchset: e.baseCL.patchSet,
-		}
-	}
-	if e.expCL.clNum > 0 {
-		exp.ExperimentPatch = &pinpoint.GerritChange{
-			Host:     e.gerritHost,
-			Project:  e.repository,
-			Change:   e.expCL.clNum,
-			Patchset: e.expCL.patchSet,
-		}
-	}
-	j, err := c.ScheduleJob(ctx, &pinpoint.ScheduleJobRequest{Job: js})
-	if err != nil {
-		return errors.Annotate(err, "failed to ScheduleJob").Err()
-	}
-	jobURL, err := render.JobURL(j)
-	var out string
-	if err != nil {
-		logging.Errorf(ctx, "ERROR: %s", err)
-		out = prototext.Format(j)
+	// Start all job(s)
+	experiment := getExperiment(e)
+	var wg sync.WaitGroup
+	errC := make(chan error)
+	if p.TelemetryBatchExperiment == nil {
+		wg.Add(1)
+		go executeTelemetryJob(e, &wg, errC, ctx, c, experiment,
+			e.configuration, e.benchmark, e.measurement, e.story, e.storyTags, extraArgs)
 	} else {
-		out = jobURL
+		batch_id := uuid.New().String()
+		fmt.Println("Created the following job batch: ", batch_id)
+		runBatchJob(e, &wg, errC, ctx, c, batch_id,
+			*p.TelemetryBatchExperiment, experiment,
+			e.configuration, e.story, e.storyTags, extraArgs)
 	}
-	fmt.Fprintf(a.GetOut(), "Pinpoint job scheduled: %s\n", out)
-	j, err = e.waitForJobMixin.waitForJob(ctx, c, j, a.GetOut())
-	if err != nil {
-		return err
+	wg.Wait()
+	close(errC)
+	for err := range errC {
+		logging.Warningf(ctx, "%s", err)
 	}
-	return e.downloadResultsMixin.doDownloadResults(ctx, j)
+	return nil
 }
