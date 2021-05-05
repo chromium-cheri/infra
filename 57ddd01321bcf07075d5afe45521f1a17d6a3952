@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d7a5ee_7267d34e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-05T06:16:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e0829c_bb2b5a03",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 58
+      },
+      "revId": "57ddd01321bcf07075d5afe45521f1a17d6a3952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4948560_3d59e92e",
