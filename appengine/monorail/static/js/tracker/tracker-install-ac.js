@@ -29,7 +29,7 @@ function TKR_install_ac() {
     if (input.id.startsWith('member') || input.dataset.acType === 'member') return TKR_memberListStore;
 
     if (input.id == 'admin_names_editor') return TKR_memberListStore;
-    if (input.id.startsWith('owner')) return TKR_ownerStore;
+    if (input.id.startsWith('owner') && input.id != 'ownerInput') return TKR_ownerStore;
     if (input.name == 'needs_perm' || input.name == 'grants_perm') {
       return TKR_customPermissionsStore;
     }
