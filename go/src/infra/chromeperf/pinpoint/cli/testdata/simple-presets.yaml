@@ -1,18 +1,34 @@
-# Sample test data for presets
 presets:
-  basic: &basic
-    telemetry_experiment:
-      config: linux-perf
-      story_selection:
+  basic:
+    telemetry_experiments: &anchor_example
+        - benchmark: some-benchmark
+          configs:
+            - linux-perf
+          story_tags:
+            - all
+          measurement: some-measurement
+          extra_args:
+            - "--extra_args"
+            - "something"
+  # complex:
+  # telemetry_experiments:
+  #      - <<: *anchor_example
+  #        extra_args:
+  #        - "--extra_complex_args"
+  batch:
+    telemetry_experiments:
+      - benchmark: loading.desktop
+        configs:
+          - linux-perf
+          - Win 7 Perf
+        stories:
+          - AirBnB_warm
+          - ArsTechnica_warm
+      - benchmark: system_health.common_mobile
+        configs:
+          - android-pixel2-perf
+        stories:
+          - browse:news:cnn:2020
         story_tags:
-          - all
-      benchmark: some-benchmark
-      measurement: some-measurement
-      extra_args:
-        - "--extra_args"
-        - "something"
-  complex:
-    <<: *basic
-    telemetry_experiment:
-      extra_args:
-        - "--extra_complex_args"
+          - tag_a
+          - tag_b
