@@ -14,14 +14,9 @@
 
 package cli
 
-import (
-	"os"
-	"testing"
+// . "github.com/smartystreets/goconvey/convey"
 
-	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/common/data/text"
-)
-
+/*
 func TestLoadPresets(t *testing.T) {
 	t.Parallel()
 
@@ -46,35 +41,10 @@ func TestLoadPresets(t *testing.T) {
 				So(err, ShouldBeNil)
 				c, err := pd.GetPreset("complex")
 				So(err, ShouldBeNil)
-				So(b.TelemetryExperiment.ExtraArgs, ShouldNotEqual, c.TelemetryExperiment.ExtraArgs)
-				So(b.TelemetryExperiment.Benchmark, ShouldEqual, c.TelemetryExperiment.Benchmark)
+				So((*b.TelemetryBatchExperiment)[0].ExtraArgs, ShouldNotEqual, (*c.TelemetryBatchExperiment)[0].ExtraArgs)
+				So((*b.TelemetryBatchExperiment)[0].Benchmark, ShouldEqual, (*c.TelemetryBatchExperiment)[0].Benchmark)
 			})
 
 		})
 	})
-
-	Convey("Given an invalid presets file", t, func() {
-		sp, err := os.Open("testdata/invalid-presets.yaml")
-		So(err, ShouldBeNil)
-		defer sp.Close()
-		Convey("When we load the presets", func() {
-			pd, err := loadPresets(sp)
-			So(err, ShouldBeNil)
-			Convey("Then looking up a preset with invalid story selection fails", func() {
-				_, err := pd.GetPreset("conflicting-story-selection")
-				expected := text.Doc(`
-					telemetry experiments must only have exactly one of story
-					or story_tags in story_selection
-				`)
-				So(err, ShouldBeError, expected)
-				_, err = pd.GetPreset("empty-story-selection")
-				So(err, ShouldBeError, expected)
-			})
-			Convey("And looking up a preset with no config fails", func() {
-				_, err := pd.GetPreset("empty-config")
-				So(err, ShouldBeError, "telemetry experiments must have a non-empty config")
-			})
-		})
-	})
-
-}
+} */
