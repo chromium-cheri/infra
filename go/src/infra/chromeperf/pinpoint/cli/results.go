@@ -71,7 +71,6 @@ func downloadResultsToDir(ctx context.Context, gcs *storage.Client, dstDir strin
 }
 
 type downloadResultsMixin struct {
-	resultsDir      string
 	downloadResults bool
 	openResults     bool
 }
@@ -80,13 +79,9 @@ type downloadResultsMixin struct {
 // add some support in the pinpointCommand wrapper type somehow.
 func (drm *downloadResultsMixin) RegisterFlags(flags *flag.FlagSet, userCfg userConfig) {
 	flags.BoolVar(&drm.downloadResults, "download-results", userCfg.DownloadResults, text.Doc(`
-		If set, results are downloaded to the -results-dir.  Note that files
+		If set, results are downloaded to the -work-dir.  Note that files
 		will NOT be overwritten if they exist already (an error will be
 		printed).  Override default from user configuration file.
-	`))
-	flags.StringVar(&drm.resultsDir, "results-dir", userCfg.ResultsDir, text.Doc(`
-		Ignored unless -download-results is set; the directory to store
-		results in.
 	`))
 	flags.BoolVar(&drm.openResults, "open-results", false, text.Doc(`
 		Ignored unless -download-results is set; if set, the results will
@@ -95,7 +90,7 @@ func (drm *downloadResultsMixin) RegisterFlags(flags *flag.FlagSet, userCfg user
 	`))
 }
 
-func (drm *downloadResultsMixin) doDownloadResults(ctx context.Context, job *pinpoint.Job) error {
+func (drm *downloadResultsMixin) doDownloadResults(ctx context.Context, workDir string, job *pinpoint.Job) error {
 	if !drm.downloadResults || job.GetName() == "" {
 		return nil
 	}
@@ -117,7 +112,7 @@ func (drm *downloadResultsMixin) doDownloadResults(ctx context.Context, job *pin
 
 	var errs errors.MultiError
 	for _, result := range job.GetResultFiles() {
-		dstFile, err := downloadResultsToDir(ctx, gcs, drm.resultsDir, result)
+		dstFile, err := downloadResultsToDir(ctx, gcs, workDir, result)
 		if err != nil {
 			errs = append(errs, err)
 			continue
