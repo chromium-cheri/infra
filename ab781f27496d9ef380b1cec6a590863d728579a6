@@ -22,6 +22,30 @@
       },
       "revId": "ab781f27496d9ef380b1cec6a590863d728579a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7266a70_e98e4644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-06T16:10:01Z",
+      "side": 1,
+      "message": "It is not a typo. I want to add lines for @google accounts that people don\u0027t use with this Gerrit server and comment them out ... if I don\u0027t do this then some people have two accounts and others only have one.",
+      "parentUuid": "c49fc6c9_7ff0f092",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 44
+      },
+      "revId": "ab781f27496d9ef380b1cec6a590863d728579a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
