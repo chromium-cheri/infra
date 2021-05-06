@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26bd4ef9_35021c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-05-06T06:58:38Z",
+      "side": 1,
+      "message": "I think we first need to make test works for both symlink enabled and disabled case during switch.",
+      "revId": "09cdea7792233061facff966ab5d4f4112d2b75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
