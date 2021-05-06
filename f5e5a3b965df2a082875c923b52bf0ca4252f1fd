@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6174ab_1cfdcd14",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-06T23:47:59Z",
+      "side": 1,
+      "message": "ctx is conventional for all contexts (unless rctx is some LUCI convention).",
+      "range": {
+        "startLine": 28,
+        "startChar": 64,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "f5e5a3b965df2a082875c923b52bf0ca4252f1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2fd4b3_5312fea8",
+        "filename": "go/src/infra/cros/karte/t/karteserver_01.t",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-06T23:47:59Z",
+      "side": 1,
+      "message": "This is non-standard in our repos AFAIK, don\u0027t do it.  You should be able to get very close just using go test and the normal/LUCI libs.",
+      "revId": "f5e5a3b965df2a082875c923b52bf0ca4252f1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
