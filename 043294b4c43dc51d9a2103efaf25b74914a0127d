@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a96fdf1_767d51f0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-06T13:04:40Z",
+      "side": 1,
+      "message": "After thinking the code structure and common usage, it\u0027s common to wait-job or get-job until finished so change it to a MixIn and remove the standalone command. Use get-job with --download-artifacts won\u0027t be more difficult than a seperate command.",
+      "parentUuid": "d5992658_5920ae9b",
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7de47b6_312e5783",
@@ -106,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1319be_23890a00",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-06T13:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb904d4_913ff506",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f48aeb3e_418b0ad2",
@@ -153,6 +195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49676f6_5a927340",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-06T13:04:40Z",
+      "side": 1,
+      "message": "After refactoring the code. Change to part of the get-job command with --download-artifacts",
+      "parentUuid": "9a272615_4a1e50dc",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c8caa2_ba20f1f6",
@@ -190,6 +256,30 @@
       "side": 1,
       "message": "get-job, wait-job or cancel-job are using -name instead of positional argument. I prefer positional argument for this usage. Are you pleasant with changing all these commands together in this CL or in a seperate CL?",
       "parentUuid": "f5c8caa2_ba20f1f6",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eada67f_de0c37ce",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-06T13:04:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ff6402d_3fa00315",
       "range": {
         "startLine": 76,
         "startChar": 2,
@@ -260,6 +350,30 @@
       "writtenOn": "2021-05-06T01:46:31Z",
       "side": 1,
       "message": "Same comment here, see logic in `download-results` on how to make this more user-friendly.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c9519d_0e9ff9c9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-06T13:04:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e94f5e73_b6a5ff50",
       "range": {
         "startLine": 129,
         "startChar": 1,
