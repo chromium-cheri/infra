@@ -14,6 +14,7 @@ import 'elements/chops/chops-chip/chops-chip.js';
 import 'elements/framework/mr-error/mr-error.js';
 import 'elements/framework/mr-warning/mr-warning.js';
 import 'elements/help/mr-cue/mr-cue.js';
+import 'react/mr-react-autocomplete.tsx';
 import {cueNames} from 'elements/help/mr-cue/cue-helpers.js';
 import {store, connectStore} from 'reducers/base.js';
 import {UserInputError} from 'shared/errors.js';
@@ -378,15 +379,12 @@ export class MrEditMetadata extends connectStore(LitElement) {
         ` : ''}
         Owner:
       </label>
-      <mr-edit-field
-        id="ownerInput"
-        .name=${'Owner'}
-        .type=${'USER_TYPE'}
-        .initialValues=${this.ownerName ? [this.ownerName] : []}
-        .acType=${'owner'}
-        .placeholder=${ownerPresubmit.placeholder}
-        @change=${this._processChanges}
-      ></mr-edit-field>
+      <mr-react-autocomplete
+        label="ownerInput"
+        vocabularyName="owner"
+        .value=${this._values.owner}
+        .onChange=${this._onChange.bind(this, 'owner')}
+      ></mr-react-autocomplete>
     `;
   }
 
@@ -629,6 +627,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
       saving: {type: Boolean},
       isDirty: {type: Boolean},
       _debouncedProcessChanges: {type: Object},
+      _values: {type: Object},
     };
   }
 
@@ -646,6 +645,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
     this.presubmitDebounceTimeOut = DEBOUNCED_PRESUBMIT_TIME_OUT;
     this.saving = false;
     this.isDirty = false;
+    this._values = {};
   }
 
   /** @override */
@@ -656,6 +656,13 @@ export class MrEditMetadata extends connectStore(LitElement) {
   /** @override */
   firstUpdated() {
     this.hasRendered = true;
+  }
+
+  /** @override */
+  updated(changedProperties) {
+    if (changedProperties.has('ownerName')) {
+      this._values.owner = this.ownerName;
+    }
   }
 
   get disabled() {
@@ -765,6 +772,8 @@ export class MrEditMetadata extends connectStore(LitElement) {
    * Resets the edit form values to their default values.
    */
   reset() {
+    this._values.owner = this.ownerName;
+
     const form = this.querySelector('#editForm');
     if (!form) return;
 
@@ -942,14 +951,8 @@ export class MrEditMetadata extends connectStore(LitElement) {
         }
       }
 
-      if (this._canEditOwner) {
-        const ownerInput = this.querySelector('#ownerInput');
-        if (ownerInput) {
-          const newOwner = ownerInput.value;
-          if (newOwner !== this.ownerName) {
-            result.ownerRef = displayNameToUserRef(newOwner);
-          }
-        }
+      if (this._values.owner !== this.ownerName) {
+        result.ownerRef = displayNameToUserRef(this._values.owner);
       }
 
       if (this._canEditCC) {
@@ -1013,6 +1016,11 @@ export class MrEditMetadata extends connectStore(LitElement) {
       delta[key + 'Remove'] = (delta[key + 'Remove'] || []).concat(
           valuesRemove.map(removeFn || addFn));
     }
+  }
+
+  _onChange(key, event, value, _reason) {
+    this._values = {...this._values, [key]: value};
+    this._processChanges(event);
   }
 
   _processChanges(e) {
