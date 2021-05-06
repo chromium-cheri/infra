@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97d4fd2_36248977",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "General question: do we want to make this a separate command, or will extending \u0027download-results\u0027 be OK? I\u0027m thinking the artifact download logic is useful on its own as a mixin, so that we can make it part of the future `analyze` subcommand.",
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7de47b6_312e5783",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Naming-wise, consider the verb form here, just `select` will be easier to remember and type.",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb904d4_913ff506",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Consider adding support for this in the user configs right away.",
+      "range": {
+        "startLine": 68,
+        "startChar": 37,
+        "endLine": 68,
+        "endChar": 50
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48aeb3e_418b0ad2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "I think the default artifacts dir should be `os.TempDir()` and the job ID will always be used as a subdirectory in there. So if this is not provided, artifacts for job 1000 will be in `/tmp/pinpoint-job-1000/`",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c8caa2_ba20f1f6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Consider making the job id a positional argument?",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4262f092_8dfa56ac",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "See `download-results` which handles the case where the user is asked whether they want to overwrite the contents of a file. Let\u0027s follow model here instead of erroring out.\n\nIt also means having a --force option will be helpful.",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94f5e73_b6a5ff50",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Same comment here, see logic in `download-results` on how to make this more user-friendly.",
+      "range": {
+        "startLine": 129,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7b8175_ba012f73",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of taking in a modifiable argument, is there a reason why we don\u0027t just build the map and return it? That way the caller decides what to do with conflicting keys if the maps need to be merged?",
+      "range": {
+        "startLine": 204,
+        "startChar": 134,
+        "endLine": 204,
+        "endChar": 159
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d48271a_3ee9d27f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "This might be better as a global constant?",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5353cfc_46b6dcbb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "This is insufficient, because we can run an experiment between two different patchsets for the same change.",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56728b1_8f32bf18",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "conflicting keys",
+      "range": {
+        "startLine": 229,
+        "startChar": 48,
+        "endLine": 229,
+        "endChar": 62
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0776a6b3_f8ae3ec6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Do the fields need to be exported?\n\nAlso, since they\u0027re all `string` and undocumented, we should just have them in a single line:\n\n```\ntype isolatedObject struct {\n  host, namespace, digest string\n}\n```",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 17
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1237bde_6e92c1be",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-06T01:46:31Z",
+      "side": 1,
+      "message": "Maybe name this as `fromIsolatedURL`?",
+      "range": {
+        "startLine": 250,
+        "startChar": 5,
+        "endLine": 250,
+        "endChar": 21
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
