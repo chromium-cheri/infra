@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a85948b6_bccb3114",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-06T18:52:09Z",
+      "side": 1,
+      "message": "(holding off until we settle on everything else)",
+      "parentUuid": "a5dfac00_e756829e",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "302cb5cf_72908b3b",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
         "patchSetId": 7
