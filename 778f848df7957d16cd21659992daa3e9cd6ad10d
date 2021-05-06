@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "154bb62e_44e97fe1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-06T23:07:28Z",
+      "side": 1,
+      "message": "That sounds reasonable (and trivial).",
+      "parentUuid": "47816970_1af62acf",
+      "range": {
+        "startLine": 124,
+        "startChar": 42,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "778f848df7957d16cd21659992daa3e9cd6ad10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "507a8d64_e6036d52",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-06T23:01:47Z",
       "side": 1,
       "message": "Nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "778f848df7957d16cd21659992daa3e9cd6ad10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8f0532_d6e6ccb5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-06T23:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "507a8d64_e6036d52",
       "range": {
         "startLine": 1,
         "startChar": 13,
