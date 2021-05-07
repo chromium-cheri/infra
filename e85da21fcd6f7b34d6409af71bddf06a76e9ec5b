@@ -50,6 +50,190 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "397a7c2b_dde4f0fe",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "nit: We\u0027re not really executing the job, we\u0027re scheduling it. Please rename to `scheduleTelemetryJob`?",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e553c3_8442fef8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "Consider creating an array using `make` instead?\n\n```\nbatch_experiments :\u003d make([]telemetryBatchExperiment, 0)\n```\n\nAlso, I would suggest following the pattern of updating the flags before creating this batch. This way you can make the function that\u0027s taking the inputs return a fully-formed set of data, instead of modifying an output argument.",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4d4a2c_dfe8f13e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "nit: t.Parallel() as the first line in the test?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 37
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e900c66a_7935a140",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "Is \"Commingling\" a typo? Or did you mean \"overriding\"?",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56ca0c2_2777a759",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "Also, `t.Parallel()` first line in the test?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 58
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e888193d_56804417",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "must? 😊",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb193be_9866fbad",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "must? 😊",
+      "range": {
+        "startLine": 208,
+        "startChar": 31,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a67778_ef1ffddf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "Please be very careful in renaming flags because this breaks backward compatibility. I would even go so far and say we should keep the singular names and document that it can handle a list.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 5
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "302cb5cf_72908b3b",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
         "patchSetId": 7
@@ -61,6 +245,30 @@
       "writtenOn": "2021-05-06T18:44:46Z",
       "side": 1,
       "message": "I can\u0027t get this to parse. Strangely, if I paste this blob into an online YAML parser, it appears to work correctly. Any ideas?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfd3a9f_83a3cd39",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 1,
+      "message": "This may be a limitation in the library that we\u0027re using. Technically this should work, but you might need to hack around this particular case by explicitly creating an object:\n\n```\ncomplex:\n  - {\n      \u003c\u003c: *anchor_example\n      extra_args:\n        ...\n    }\n```",
+      "parentUuid": "302cb5cf_72908b3b",
       "range": {
         "startLine": 13,
         "startChar": 1,

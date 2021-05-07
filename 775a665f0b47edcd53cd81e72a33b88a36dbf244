@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5b7969_ab04e85f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 0,
+      "message": "Why are we removing this check? I would have thought we\u0027d expand this validation instead?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf1fe02_8a5e30b5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 0,
+      "message": "Why are we removing the validation?",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8832af7f_ccfc2f7b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T02:17:27Z",
+      "side": 0,
+      "message": "Why are we removing the explicit output writer? Now that we\u0027re running these potentially in a concurrent context, the output parameter would be needed so that the output could be buffered and written out better.\n\nIn fact, it might make sense to take a callback instead which takes a structure that would be formatted explicitly, instead of assuming we\u0027re printing to stdout directly.",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 26
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
