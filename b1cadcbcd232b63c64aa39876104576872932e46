@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e74e0db_aacfc501",
+        "filename": "go/src/infra/cmd/shivas/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-05-07T06:26:25Z",
+      "side": 1,
+      "message": "we\u0027re actually trying to uploading the update time of a \"unit\" as the version key in State. See s[\"lab_config_version_index\"] \u0026 s[\"dut_state_version_index\"] below. Is there any configs\u0027 update time can be used as version index for scheduling unit?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 29
+      },
+      "revId": "b1cadcbcd232b63c64aa39876104576872932e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
