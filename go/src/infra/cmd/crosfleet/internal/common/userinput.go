@@ -8,12 +8,14 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 )
 
 // CLIPrompt prompts the user for a y/n input on CLI.
-func CLIPrompt(w io.Writer, r io.Reader, reason string, defaultResponse bool) (bool, error) {
-	if err := prompt(w, reason, defaultResponse); err != nil {
+func CLIPrompt(reason string, defaultResponse bool) (bool, error) {
+	writer := os.Stdout
+	if err := prompt(writer, reason, defaultResponse); err != nil {
 		return false, err
 	}
 	for {
@@ -27,10 +29,10 @@ func CLIPrompt(w io.Writer, r io.Reader, reason string, defaultResponse bool) (b
 		case "y", "yes":
 			return true, nil
 		case "n", "no":
-			fmt.Fprintf(w, "User aborted session\n")
+			fmt.Fprintf(writer, "User aborted session\n")
 			return false, nil
 		default:
-			if err := reprompt(w, response); err != nil {
+			if err := reprompt(writer, response); err != nil {
 				return false, err
 			}
 		}
@@ -49,8 +51,8 @@ func prompt(w io.Writer, reason string, defaultResponse bool) error {
 	return b.Flush()
 }
 
-func getPromptResponse(r io.Reader) (string, error) {
-	b := bufio.NewReader(r)
+func getPromptResponse() (string, error) {
+	b := bufio.NewReader(os.Stdin)
 	i, err := b.ReadString('\n')
 	if err != nil {
 		return "", fmt.Errorf("error getting prompt response: %s", err)
