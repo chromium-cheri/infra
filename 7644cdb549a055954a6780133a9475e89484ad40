@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa53f18_bfe46b15",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-05-07T02:57:22Z",
+      "side": 1,
+      "message": "This is a very weird alignment. It looks like someone forgot to release Tab key. Please either don\u0027t change it or convert to use 4 leading spaces:\n\n  cmd \u003d subprocess.Popen(\n      [\n         ...\n      ],\n      stdin\u003d...,\n      universal_newlines\u003dTrue)",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 49
+      },
+      "revId": "7644cdb549a055954a6780133a9475e89484ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
