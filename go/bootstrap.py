@@ -460,7 +460,6 @@ def get_go_environ_diff(layout):
 
       # Infra Go workspace is not ready for modules yet, attempting to use
       # them will cause pain.
-      'GOPROXY': 'off',
       'GO111MODULE': 'off',
   }
 
