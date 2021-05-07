@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5703db67_ee42603f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:14:01Z",
+      "side": 1,
+      "message": "I\u0027m not comfortable with this change from an ergonomics perspective.\n\nWhen I define a single preset, I would like to not provide lists of configs and measurements. We shouldn\u0027t be forcing folks to define lists of these.\n\nSo I\u0027d prefer if we kept in the configuration file a differentiation between a preset for a single benchmark, config, story/story_tag.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 94
+      },
+      "revId": "76140ab7ddc007b4a442cbdb94aa73eb21462c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
