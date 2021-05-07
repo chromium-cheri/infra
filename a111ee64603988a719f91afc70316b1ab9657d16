@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55803ce8_530aaad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T19:28:19Z",
+      "side": 1,
+      "message": "PTAL, configuring our ES Lint in Monorail to better support TypeScript with React.\n\n+gatong@ as an optional reviewer since he also recently set up something similar for CBI stats. Also sharing this change just in case anything we\u0027re going here is useful for other React/TypeScript users. ",
+      "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dc4fb9_c3c540be",
+        "filename": "appengine/monorail/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T19:28:19Z",
+      "side": 1,
+      "message": "This was disabled because it required any anonymous functions that returned JSX to need names, which seemed overaggressive to me.",
+      "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
