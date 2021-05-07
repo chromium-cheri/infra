@@ -493,6 +493,30 @@
       },
       "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09af06b2_294713c0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:49:45Z",
+      "side": 1,
+      "message": "Something like https://paste.googleplex.com/4726241279082496 parses, but doesn\u0027t unmarshal because of the presence of anchor_examples.\n\nIs there a way to create an anchor to a single array element? I have yet to find one.",
+      "parentUuid": "ecfd3a9f_83a3cd39",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
