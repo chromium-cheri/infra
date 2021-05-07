@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec50723_d5f21c7c",
+        "filename": "go/src/infra/chromeperf/alert_groups/models/alert_group.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T10:13:25Z",
+      "side": 1,
+      "message": "I would suggest creating an interface, one that defined the basic operations you\u0027re looking to perform with these domain objects -- in particular the create, retrieve, update, and delete operations you need to perform.\n\nThis pattern is typically called a DAO (https://en.wikipedia.org/wiki/Data_access_object), which can hide the details of whether you\u0027re accessing a real database or one that\u0027s fake even though you\u0027re encoding the business logic required in the domain.\n\nYou can then choose to inject a \"delegate\" which wraps the operations to the underlying database. You can pick a delegate that\u0027s the fake in the unittest or pick a real datastore delegate when you\u0027re doing end-to-end testing.\n\nFor end-to-end testing you can follow the guide referred to from https://pkg.go.dev/cloud.google.com/go/datastore#hdr-Google_Cloud_Datastore_Emulator which should show how setting up the emulator as a subprocess in the test, and setting the environment variables, and setting up the client _after_ setting up the environment variable (or through the context when creating a client) should allow you to create a connection to the emulator.\n\nI recommend against starting with the end-to-end test though as I\u0027d think implementing the business logic and testing that in isolation is more important at the beginning to get right.",
+      "revId": "5260173a1175e6082ea1ba93d75b51be50cd4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7c02ae_913410c4",
+        "filename": "go/src/infra/chromeperf/alert_groups/models/alert_group_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T10:13:25Z",
+      "side": 1,
+      "message": "I\u0027m positive there\u0027s a way to set the credentials in the context, once you\u0027ve set up the emulator as a subprocess.\n\nhttps://cloud.google.com/datastore/docs/tools/datastore-emulator\n\nOne of the things you\u0027re likely going to need is to provide one or more options to the call to `datastore.NewClient(...)` as documented here:\n\nhttps://pkg.go.dev/cloud.google.com/go/datastore#NewClient",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "5260173a1175e6082ea1ba93d75b51be50cd4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
