@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cdd1ba_16801080",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-07T05:52:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b224acd_4ff62e63",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "1a47d4c450760b3a1844a7ad031e0a7453136670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f69516_90e49cb1",
@@ -85,6 +109,30 @@
       "writtenOn": "2021-05-07T04:46:17Z",
       "side": 1,
       "message": "I\u0027d suggest instead unpacking to vars in the for statement:\n    for name, version in ...",
+      "range": {
+        "startLine": 116,
+        "startChar": 62,
+        "endLine": 116,
+        "endChar": 68
+      },
+      "revId": "1a47d4c450760b3a1844a7ad031e0a7453136670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d053116_b502141a",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-07T05:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f69516_90e49cb1",
       "range": {
         "startLine": 116,
         "startChar": 62,
