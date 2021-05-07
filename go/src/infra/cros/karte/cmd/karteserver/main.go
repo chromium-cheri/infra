@@ -25,9 +25,9 @@ func main() {
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
-		srv.Routes.GET("/hello-world", router.MiddlewareChain{}, func(rctx *router.Context) {
-			logging.Debugf(rctx.Context, "Hello world. a2c29304-30e1-41a2-b85e-e7f85eef4fd9/")
-			rctx.Writer.Write([]byte("Hello world. 4a9cd07f-6dd9-4d00-9f99-4086b58045cb."))
+		srv.Routes.GET("/hello-world", router.MiddlewareChain{}, func(ctx *router.Context) {
+			logging.Debugf(ctx.Context, "Hello world. a2c29304-30e1-41a2-b85e-e7f85eef4fd9/")
+			ctx.Writer.Write([]byte("Hello world. 4a9cd07f-6dd9-4d00-9f99-4086b58045cb."))
 		})
 
 		return nil
