@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	"go.chromium.org/luci/gae/service/datastore"
@@ -18,6 +19,19 @@ func ActionEntities(ctx context.Context, items int32) ([]*ActionEntity, error) {
 		return nil, fmt.Errorf("failed to construct query")
 	}
 	var entities []*ActionEntity
+	if err := datastore.GetAll(ctx, query, &entities); err != nil {
+		return nil, err
+	}
+	return entities, nil
+}
+
+// ObservationEntities reads off all action entities from datastore.
+func ObservationEntities(ctx context.Context, items int32, pageToken string) ([]*ObservationEntity, error) {
+	query := datastore.NewQuery(ObservationKind).Limit(items)
+	if query == nil {
+		return nil, errors.New("failed to construct query")
+	}
+	var entities []*ObservationEntity
 	if err := datastore.GetAll(ctx, query, &entities); err != nil {
 		return nil, err
 	}
