@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b69750d_33169a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T09:51:42Z",
+      "side": 1,
+      "message": "We typically prefix commits with the project name, to disambiguate with the rest of the CLs that make it into the repository (and so we get hashtags automatically added).\n\nHow about we use `chromeperf:` as a prefix, and we qualify which service we\u0027re defining in this commit message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "f9f65b42930cbbfe2399252802527e2badd0263c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88051c22_58e65ea2",
+        "filename": "go/src/infra/chromeperf/alert_groups/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T09:51:42Z",
+      "side": 1,
+      "message": "Please make this a flag?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "f9f65b42930cbbfe2399252802527e2badd0263c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
