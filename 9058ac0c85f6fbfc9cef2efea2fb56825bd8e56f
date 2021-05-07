@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b60081_fba8caac",
+        "filename": "go/src/infra/cmd/crosfleet/internal/common/cli.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-07T19:19:01Z",
+      "side": 0,
+      "message": "This code doesn\u0027t do anything. Left over from when I wasn\u0027t totally sure how to set up nested commands.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "9058ac0c85f6fbfc9cef2efea2fb56825bd8e56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
