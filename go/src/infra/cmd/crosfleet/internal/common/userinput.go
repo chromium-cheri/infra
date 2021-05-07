@@ -8,11 +8,14 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 )
 
 // CLIPrompt prompts the user for a y/n input on CLI.
-func CLIPrompt(w io.Writer, r io.Reader, reason string, defaultResponse bool) (bool, error) {
+func CLIPrompt(reason string, defaultResponse bool) (bool, error) {
+	w := os.Stdout
+	r := os.Stdin
 	if err := prompt(w, reason, defaultResponse); err != nil {
 		return false, err
 	}
