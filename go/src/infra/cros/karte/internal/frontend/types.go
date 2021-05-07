@@ -8,14 +8,17 @@ import (
 	kartepb "infra/cros/karte/api"
 )
 
-// ActionKind is the kind of an action
-const ActionKind = "ActionKind"
-
-// ActionEntity is the datastore entity for actions.
+// ActionEntity is the datastore entitiy for actions.
 type ActionEntity struct {
 	_kind string `gae:"$kind,ActionKind"`
 	ID    string `gae:"$id"`
 	proto []byte `gae:"proto"`
+}
+
+// ObservationEntity is the datastore entity for observations.
+type ObservationEntity struct {
+	_kind string `gae:"$kind,ObservationKind"`
+	ID    string `gae:"$id"`
 }
 
 // ConvertActionEntityToAction converts a datastore action entity to an action proto.
@@ -39,12 +42,12 @@ func ConvertActionEntitiesToActions(es ...*ActionEntity) []*kartepb.Action {
 
 // ConvertObservationEntityToObservation converts a datastore observation entity to an observation proto.
 // TODO(gregorynisbet): replace with type once defined.
-func ConvertObservationEntityToObservation(e interface{}) *kartepb.Observation {
+func ConvertObservationEntityToObservation(e *ObservationEntity) *kartepb.Observation {
 	panic("not implemented")
 }
 
 // ConvertObservationEntitiesToObservations converts a slice of datastore observation entities to a slice of observation protos.
 // TODO(gregorynisbet): replace with type once defined.
-func ConvertObservationEntitiesToObservations(es interface{}) []*kartepb.Observation {
+func ConvertObservationEntitiesToObservations(es ...*ObservationEntity) []*kartepb.Observation {
 	panic("not implemented")
 }
