@@ -90,16 +90,31 @@ class Cryptography(Builder):
           cwd=openssl_dir,
       )
 
+      # We run the setup.py script under vpython, so we can pre-install the
+      # setup_reqirements. This is necessary for platforms where packaged
+      # wheels for the setup_requirements do not exist on pypi.org.
+
       # TODO: Use the version from the platform rather than hardcoding this?
       if wheel.plat.pyversion == 'py2':
-        py_binary = 'python2.7'
+        py_binary = 'vpython'
+        vpython_spec = '.vpython'
       else:
-        py_binary = 'python3.8'
+        py_binary = 'vpython3'
+        vpython_spec = '.vpython3'
 
       # Build "cryptography".
       d = {
         'prefix': prefix,
       }
+
+      with open(os.path.join(crypt_dir, vpython_spec), 'w') as spec:
+        for dep in [('cffi/${vpython_platform}', '1.14.5'),
+                    ('pycparser-py2_py3', '2.17')]:
+          spec.write('wheel: <\n')
+          spec.write('  name: "infra/python/wheels/%s"\n' % dep[0])
+          spec.write('  version: "version:%s"\n' % dep[1])
+          spec.write('>\n')
+
       util.check_run_script(
           system,
           dx,
