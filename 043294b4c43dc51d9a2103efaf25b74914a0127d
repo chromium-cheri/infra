@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907a6e9b_016231e4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "Yes, and that way we can also make download-results support selecting some of the data for debugging. This is already the case -- wait-job and get-job have the --download-results flag as well.",
+      "parentUuid": "2a96fdf1_767d51f0",
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7de47b6_312e5783",
@@ -290,6 +308,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71077898_4a7c86eb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "I think changing it later to support either should be good (e.g. if -name isn\u0027t provided, then we\u0027ll check the positional arg) and make it mutually exclusive.",
+      "parentUuid": "9eada67f_de0c37ce",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4262f092_8dfa56ac",
@@ -327,6 +369,30 @@
       "side": 1,
       "message": "```\n\tflags.BoolVar(\u0026drm.downloadResults, \"download-results\", userCfg.DownloadResults, text.Doc(`\n\t\tIf set, results are downloaded to the -results-dir.  Note that files\n\t\twill NOT be overwritten if they exist already (an error will be\n\t\tprinted).  Override default from user configuration file.\n\t`))\n```\n\nand also in result.go\n\n```\n\tif err :\u003d os.Rename(tmp.Name(), dstFile); err !\u003d nil {\n\t\treturn \"\", err\n\t}\n```\n\nI think `download-results` has the same behaviour and can\u0027t force overwrite the file. Also overwrite directory based on user input is much dangerous (Compare rm -rf and rm -f). User can easily wrap the command with a cleanup script.",
       "parentUuid": "4262f092_8dfa56ac",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e3b164_227758b2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "Huh. I distinctly remember asking for that in a previous review. Oh well, probably worth changing to ask for confirmation instead. I remember there\u0027s places where we do that.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/chromeperf/pinpoint/cli/job_commands.go;l\u003d256?q\u003dforce\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2Fchromeperf%2Fpinpoint%2F",
+      "parentUuid": "03fbc1af_f0e47764",
       "range": {
         "startLine": 96,
         "startChar": 1,
@@ -478,6 +544,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "324a277a_3092d4c5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "Huh. That\u0027s... surprising. #TIL",
+      "parentUuid": "64e887af_e1c83d1e",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5353cfc_46b6dcbb",
@@ -515,6 +605,30 @@
       "side": 1,
       "message": "This is supported. Both commit and patch are passed in the arguments. base is confusing here, it means base path or base part of the path. Maybe dirName is better.",
       "parentUuid": "c5353cfc_46b6dcbb",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 2
+      },
+      "revId": "043294b4c43dc51d9a2103efaf25b74914a0127d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64fe539_a3a564e9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "No, I meant two `GerritChange` instances can have the same `Change` but a different `Patchset`. So you can have a:\n\nbase+cl0/1\nexp+cl0/2\n\nwhere base \u003d\u003d exp, and with the current implementation it looks like we don\u0027t encode the \u0027/1\u0027 and \u0027/2\u0027 parts if they\u0027re provided.",
+      "parentUuid": "55f3bf0c_fe53c3c0",
       "range": {
         "startLine": 218,
         "startChar": 1,

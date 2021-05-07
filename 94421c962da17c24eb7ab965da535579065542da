@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb00de42_2005ad0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "job artifacts?",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9338684e_f4b53563",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "artifacts",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991ab9b5_754fadf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "I think this is no longer correct?",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 45
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b96389_c93e5da1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "test results",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82abf67a_59f961c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "We\u0027re getting there, thanks for the patience!",
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19451013_2b774c53",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "parsing",
+      "range": {
+        "startLine": 85,
+        "startChar": 38,
+        "endLine": 85,
+        "endChar": 43
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6951575_cfddbcfd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "renaming ?",
+      "range": {
+        "startLine": 89,
+        "startChar": 38,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e950ee_adea1603",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "maybe use %q instead so that it\u0027s automatically quoting the strings for better readability?",
+      "range": {
+        "startLine": 89,
+        "startChar": 53,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377a5aea_2989102d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "job artifacts ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 42,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de00acc_5c425d86",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "Working",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 6
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333c22ed_54b61ee1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "for the tool",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07154fa4_2eeecd70",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "select-artifacts?",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e039638b_40331546",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "nit: I should have done this elsewhere, but maybe sort alphabetically?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e390ad1_65751139",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "Please also update the .md file for the feature documentation.",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 21
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9914acef_fff7928b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:03:36Z",
+      "side": 1,
+      "message": "downloaded by default.",
+      "range": {
+        "startLine": 194,
+        "startChar": 56,
+        "endLine": 194,
+        "endChar": 66
+      },
+      "revId": "94421c962da17c24eb7ab965da535579065542da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
