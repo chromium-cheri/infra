@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d77010_e39ed4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-07T20:55:32Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d61f0be65b47a089ec8819f4172c239c3bd27e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1153c723_88d25a54",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/lsedeployment/update_lse_deployment.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-07T20:55:32Z",
+      "side": 1,
+      "message": "validate that it\u0027s not undefined",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 64
+      },
+      "revId": "d61f0be65b47a089ec8819f4172c239c3bd27e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
