@@ -39,6 +39,24 @@
       "message": "This is non-standard in our repos AFAIK, don\u0027t do it.  You should be able to get very close just using go test and the normal/LUCI libs.",
       "revId": "f5e5a3b965df2a082875c923b52bf0ca4252f1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eac4f79_cf45785e",
+        "filename": "go/src/infra/cros/karte/t/karteserver_01.t",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T00:09:26Z",
+      "side": 1,
+      "message": "AFAICT we don\u0027t have a pre-existing way of doing this kind of integration test (spawn a few processes and see how they interact).\n\nIs rewriting the test to use vpython acceptable?",
+      "parentUuid": "de2fd4b3_5312fea8",
+      "revId": "f5e5a3b965df2a082875c923b52bf0ca4252f1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
