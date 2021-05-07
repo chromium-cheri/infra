@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf273e7_2ea89dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:02:46Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "90c3774749d9bea964c57ebeef6d86d57cc849f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48897c2_b1371978",
+        "filename": "go/src/infra/chromeperf/alert_groups/alert_groups.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:02:46Z",
+      "side": 1,
+      "message": "Please follow the aip.dev guidelines on field naming. This should be `name` instead of `id`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "90c3774749d9bea964c57ebeef6d86d57cc849f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0404d190_3526c3ad",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint_grpc.pb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-07T04:02:46Z",
+      "side": 1,
+      "message": "Was this added by the tooling? Did you follow the instructions in:\n\nhttps://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/chromeperf/README.md\n\nand\n\nhttps://chromium.googlesource.com/infra/infra//+/HEAD/go/README.md#get-the-code",
+      "revId": "90c3774749d9bea964c57ebeef6d86d57cc849f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
