@@ -116,6 +116,30 @@
       },
       "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33dc228_e5092bea",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:23:23Z",
+      "side": 0,
+      "message": "In the current implementation, this was always being set to subcommands.Application.GetOut() - https://github.com/maruel/subcommands/blob/v1.1.0/subcommands.go#L27 , which aliases to stdout. So, may as well clean things up by not passing subcommands.Application everywhere.\n\n^ that was before we made things concurrent. Now, this results in a looooot of output when run with a batch, so we should talk about this (I don\u0027t fully understand how this works).",
+      "parentUuid": "8832af7f_ccfc2f7b",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 26
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
