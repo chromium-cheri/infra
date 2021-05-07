@@ -34,6 +34,12 @@ export class MrUserLink extends connectStore(LitElement) {
           vertical-align: bottom;
           cursor: pointer;
         }
+        i.inline-icon-unseen {
+          font-size: var(--chops-icon-font-size);
+          color: #7b1fa2;
+          vertical-align: bottom;
+          cursor: pointer;
+        }
         i.material-icons[hidden] {
           display: none;
         }
@@ -82,12 +88,13 @@ export class MrUserLink extends connectStore(LitElement) {
   render() {
     const availability = this._getAvailability();
     const userLink = this._getUserLink();
+    const user = this.referencedUsers.get(this.userRef.displayName) || {};
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">
       <i
         id="availability-icon"
-        class="material-icons inline-icon"
+        class=${user.last_visit_timestamp ? "material-icons inline-icon" : "material-icons inline-icon-unseen"}
         title="${availability}"
         ?hidden="${!(this.showAvailabilityIcon && availability)}"
       >schedule</i>
