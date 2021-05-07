@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd424c6_863878ac",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 0,
+      "message": "Readded single-run validation and added some for batches",
+      "parentUuid": "4d5b7969_ab04e85f",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cf1fe02_8a5e30b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-07T02:17:27Z",
       "side": 0,
       "message": "Why are we removing the validation?",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5838422_44d947e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 0,
+      "message": "Readded (should have just commented it out while I was figuring out the yaml issue)",
+      "parentUuid": "9cf1fe02_8a5e30b5",
       "range": {
         "startLine": 56,
         "startChar": 1,

@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e863b45f_e7b9deab",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397a7c2b_dde4f0fe",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30e553c3_8442fef8",
@@ -94,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c354afb_533f62d4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "1st part - done.\n\n2nd part - This doesn\u0027t work for the case where we have a set of telemetryBatchExperiments (how would each of these get extracted into the flags)? Also, the order in which transformations are applied here is in order of increasing precedence.",
+      "parentUuid": "30e553c3_8442fef8",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 2
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d4d4a2c_dfe8f13e",
@@ -107,6 +155,30 @@
       "writtenOn": "2021-05-07T02:17:27Z",
       "side": 1,
       "message": "nit: t.Parallel() as the first line in the test?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 37
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c30f72_5f2365a6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4d4a2c_dfe8f13e",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -163,6 +235,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48dcecb_c1309135",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56ca0c2_2777a759",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 58
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b54654_4115b5c0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e900c66a_7935a140",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 42
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e888193d_56804417",
@@ -176,6 +296,30 @@
       "writtenOn": "2021-05-07T02:17:27Z",
       "side": 1,
       "message": "must? 😊",
+      "range": {
+        "startLine": 162,
+        "startChar": 18,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec17e89_d9c151a1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e888193d_56804417",
       "range": {
         "startLine": 162,
         "startChar": 18,
@@ -209,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e24baad_c1b053e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb193be_9866fbad",
+      "range": {
+        "startLine": 208,
+        "startChar": 31,
+        "endLine": 208,
+        "endChar": 37
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a67778_ef1ffddf",
@@ -222,6 +390,30 @@
       "writtenOn": "2021-05-07T02:17:27Z",
       "side": 1,
       "message": "Please be very careful in renaming flags because this breaks backward compatibility. I would even go so far and say we should keep the singular names and document that it can handle a list.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 5
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ee4099_1e4ab80a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Changed so that both cfg and cfgs are identical",
+      "parentUuid": "f5a67778_ef1ffddf",
       "range": {
         "startLine": 119,
         "startChar": 1,

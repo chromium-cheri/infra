@@ -22,6 +22,30 @@
       },
       "revId": "76140ab7ddc007b4a442cbdb94aa73eb21462c73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73da26e_fcbdb044",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-07T17:04:00Z",
+      "side": 1,
+      "message": "Readded support for the single preset",
+      "parentUuid": "5703db67_ee42603f",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 94
+      },
+      "revId": "76140ab7ddc007b4a442cbdb94aa73eb21462c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
