@@ -22,6 +22,30 @@
       },
       "revId": "7644cdb549a055954a6780133a9475e89484ad40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebe1ad5_d17a2c12",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-05-07T03:00:30Z",
+      "side": 1,
+      "message": "Hmm, `git cl format` sticks to this format even if I changed here like\n\n```\n   cmd \u003d subprocess.Popen(\n     [\n       \u0027cipd.bat\u0027 if sys.platform \u003d\u003d \u0027win32\u0027 else \u0027cipd\u0027,\n       \u0027ensure\u0027,\n       \u0027-ensure-file\u0027,\n       \u0027-\u0027,\n       \u0027-root\u0027,\n       toolset_root,\n     ],\n     stdin\u003dsubprocess.PIPE,\n     universal_newlines\u003dTru\n```",
+      "parentUuid": "8aa53f18_bfe46b15",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 49
+      },
+      "revId": "7644cdb549a055954a6780133a9475e89484ad40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
