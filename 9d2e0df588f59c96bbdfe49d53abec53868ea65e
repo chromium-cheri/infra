@@ -16,6 +16,24 @@
       "message": "You should just add everyone for consistency.",
       "revId": "9d2e0df588f59c96bbdfe49d53abec53868ea65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2c9f8f_a7c09f01",
+        "filename": "go/src/infra/cros/karte/OWNERS",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T00:00:43Z",
+      "side": 1,
+      "message": "The users that are commented out are the ones that cannot be resolved when creating a CL. There\u0027s a bug against Gerrit to track this.",
+      "parentUuid": "d7ad0cef_3df3bab1",
+      "revId": "9d2e0df588f59c96bbdfe49d53abec53868ea65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
