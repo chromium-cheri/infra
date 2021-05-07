@@ -8,8 +8,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/grpc/prpc"
-	codes "google.golang.org/grpc/codes"
-	status "google.golang.org/grpc/status"
 
 	kartepb "infra/cros/karte/api"
 )
@@ -25,12 +23,28 @@ func NewKarteFrontend() kartepb.KarteServer {
 
 // ListActions lists the actions that Karte knows about.
 func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListActionsRequest) (*kartepb.ListActionsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "ListActions not implemented")
+	entities, resultTok, err := GetActionEntities(ctx, req.GetPageSize(), req.GetPageToken())
+	if err != nil {
+		return nil, err
+	}
+	actions := ConvertActionEntitiesToActions(entities...)
+	return &kartepb.ListActionsResponse{
+		Actions:       actions,
+		NextPageToken: resultTok,
+	}, nil
 }
 
 // ListObservations lists the observations that Karte knows about.
-func (k *karteFrontend) ListObservations(context.Context, *kartepb.ListObservationsRequest) (*kartepb.ListObservationsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "ListObservations not implemented")
+func (k *karteFrontend) ListObservations(ctx context.Context, req *kartepb.ListObservationsRequest) (*kartepb.ListObservationsResponse, error) {
+	entities, resultTok, err := GetObservationEntities(ctx, req.GetPageSize(), req.GetPageToken())
+	if err != nil {
+		return nil, err
+	}
+	observations := ConvertObservationEntitiesToObservations(entities...)
+	return &kartepb.ListObservationsResponse{
+		Observations:  observations,
+		NextPageToken: resultTok,
+	}, nil
 }
 
 // InstallServices takes a Karte frontend and exposes it to a LUCI prpc.Server.
