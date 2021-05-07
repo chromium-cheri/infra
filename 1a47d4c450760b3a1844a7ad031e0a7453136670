@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b224acd_4ff62e63",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-05-07T04:54:53Z",
+      "side": 1,
+      "message": "Yeah, and it worked after a few changes. I didn\u0027t know it fetched CFFI under the hood. If we\u0027re okay with using the CFFI from PyPI at build-time then I guess this is fine.",
+      "parentUuid": "2a3faa23_3215ac60",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "1a47d4c450760b3a1844a7ad031e0a7453136670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87f69516_90e49cb1",
         "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
         "patchSetId": 4
