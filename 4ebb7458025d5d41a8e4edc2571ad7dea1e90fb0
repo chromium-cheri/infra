@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2ddcf2_17548819",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Nit: Don\u0027t forget to link https://crbug.com/monorail/5627 to your commit, so that people can trace which bug report this change came from and vice versa. :D \n\nFor a reminder, you can add a bug number to your commit message like so:\n\nBug: monorail:5627\n\nTo know that the bug number was added correctly, you can look in the Gerrit UI and see if \"monorail:5627\" links to your issue.",
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e92e404_cc4fa6f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Looks great to me with just a few minor suggestions on ways to clean up the code a bit. \n\nGreat work on this! I\u0027m excited by how much digging you were able to do to get this change working. 😄\n",
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc92f62_ff73beab",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-user-link/mr-user-link.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Nit: Since the color is the only thing that changes between these two CSS classes, you can potentially change .inline-icon-unseen to only set the color. This will allow us to have less duplicate CSS, which will make future changes to styles easier. \n\nIn this model, you might use a class structure like this: \n\nCase 1: Icon is in default state - user has visited.\n\n  class\u003d\"inline-icon\"\n\nCase 2: Icon is in never visited state.\n\n  class\u003d\"inline-icon inline-icon-unseen\"\n\nThis is similar to the method of using CSS to change UI state mentioned in Maintainable CSS: https://maintainablecss.com/chapters/state/",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e47356_02bfe8c8",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-user-link/mr-user-link.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Nit: You can reference our existing CSS variable [1] for this specific purple here by using: \n\ncolor: var(--chops-purple-700);\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static/css/chopsui-normal.css;l\u003d6 - File containing most of our CSS variables for Monorail. \n[2] https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties - Browser docs on how CSS variables work in general. These are different than CSS variables you might have seen before in CSS preprocessors like Sass - they\u0027re built into the browser.",
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98abcfd9_8b2d6c67",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-user-link/mr-user-link.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Optional nit: To deduplicate the \"material-icons\" part of the class name (and incorporating the comment from above on less duplicate classes, you can do something like: \n\n  class\u003d${`material-icon inline-icon ${user.last_visit_timestamp ? \u0027\u0027: \u0027inline-icon-unseen\u0027}`}",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 111
+      },
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b72342_f0a6d510",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-user-link/mr-user-link.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-07T17:57:41Z",
+      "side": 1,
+      "message": "Nit: In this case, I think it might also be a good idea to test to make sure that \"inline-icon-unseen\" isn\u0027t set in this case - this tests a bit more thoroughly for possible cases where user visited looks the same user never visited. You could add an additional assert that looks something like this: \n\n\nassert.isFalse(availabilityIcon.classList.contains(\"inline-icon-unseen\"));",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 70
+      },
+      "revId": "4ebb7458025d5d41a8e4edc2571ad7dea1e90fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
