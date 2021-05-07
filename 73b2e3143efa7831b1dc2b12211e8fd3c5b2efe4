@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8402f372_49a17606",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T17:15:32Z",
+      "side": 1,
+      "message": "Ack. Done.",
+      "parentUuid": "af1e957f_2824cb4d",
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38c07871_7f834e31",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-07T00:11:55Z",
       "side": 1,
       "message": "Should be unexported since other packages don\u0027t need it.",
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a39b66_33cef5e8",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T17:15:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38c07871_7f834e31",
       "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9958ccff_2e4501f5",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T17:15:32Z",
+      "side": 1,
+      "message": "Ack. I decided to use the not implemented code rather than delegating to or using the unimplementedserver in the generated file. I decided to do this because other CLs further up the stack provide an implementation for these methods.",
+      "parentUuid": "20763106_b3537c22",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2db86e9_6f1bba1d",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-05-07T00:11:55Z",
       "side": 1,
       "message": "Are you going to delete this at some point?  Since you\u0027re adding actual endpoints, there\u0027s no need for the placeholder presumably.",
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a89d94_f65df0c3",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-07T17:15:32Z",
+      "side": 1,
+      "message": "I was planning to keep it. At least one other project has a hello world route and it could be useful in the future for checking whether Karte is alive. \n\nI will add a TODO to remove it.",
+      "parentUuid": "f2db86e9_6f1bba1d",
       "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
