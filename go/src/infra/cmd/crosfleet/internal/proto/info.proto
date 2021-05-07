@@ -37,3 +37,7 @@ message LeaseInfo {
 message LeaseInfoList {
   repeated LeaseInfo Leases = 1;
 }
+
+message BuildList {
+  repeated buildbucket.v2.Build Builds = 1;
+}
