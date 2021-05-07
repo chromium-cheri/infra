@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a3faa23_3215ac60",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-07T04:50:44Z",
+      "side": 1,
+      "message": "Hm, have you tried building the cryptography wheel with your 3.9 changes?\n\nThe other, slightly more annoying option I was trying to avoid is copying vpython into the container.",
+      "parentUuid": "55a9a29b_d0ff7c0e",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "1a47d4c450760b3a1844a7ad031e0a7453136670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87f69516_90e49cb1",
         "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
         "patchSetId": 4
