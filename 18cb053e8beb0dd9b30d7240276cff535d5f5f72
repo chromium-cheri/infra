@@ -51,6 +51,24 @@
       "message": "Thanks!",
       "revId": "18cb053e8beb0dd9b30d7240276cff535d5f5f72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d092b1_4eca4469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-08T08:21:58Z",
+      "side": 1,
+      "message": "Yep, the rule only applies to method and function docstrings.\nhttps://google.github.io/styleguide/jsguide.html#jsdoc-method-and-function-comments",
+      "parentUuid": "6a03f836_b0812f27",
+      "revId": "18cb053e8beb0dd9b30d7240276cff535d5f5f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
