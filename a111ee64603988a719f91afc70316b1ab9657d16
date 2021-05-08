@@ -68,6 +68,24 @@
       "parentUuid": "ed915383_ca47587e",
       "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0568a91c_56dc4797",
+        "filename": "appengine/monorail/static_src/react/mr-react-autocomplete.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-08T02:32:11Z",
+      "side": 1,
+      "message": "Whoops, sorry I intended for this comment to apply broadly to all the docstrings.",
+      "parentUuid": "c17e290a_ee2052a6",
+      "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
