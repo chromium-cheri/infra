@@ -33,6 +33,23 @@
       "message": "This was disabled because it required any anonymous functions that returned JSX to need names, which seemed overaggressive to me.",
       "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed915383_ca47587e",
+        "filename": "appengine/monorail/static_src/react/mr-react-autocomplete.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-08T00:05:11Z",
+      "side": 1,
+      "message": "style nit: function docstrings in imperative rather than declarative form. \"Fetches the description\" rather than \"Function to fetch the description\"",
+      "revId": "a111ee64603988a719f91afc70316b1ab9657d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
