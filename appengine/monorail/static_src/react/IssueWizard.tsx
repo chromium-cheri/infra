@@ -16,7 +16,7 @@ export function IssueWizard(): ReactElement {
 }
 
 /**
- * Function to render the issue filzing wizard page.
+ * Renders the issue filzing wizard page.
  * @param {HTMLElement} mount HTMLElement that the React component should be
  *   added to.
  */
