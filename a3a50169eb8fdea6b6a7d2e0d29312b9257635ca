@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56f25ef_a43b4dca",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T05:01:41Z",
+      "side": 1,
+      "message": "does this need to be exported?",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 141,
+        "endChar": 36
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de27ee19_5358f47a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T05:01:41Z",
+      "side": 1,
+      "message": "Does this need to be exported?",
+      "range": {
+        "startLine": 203,
+        "startChar": 25,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0929f090_772b1cbc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T05:01:41Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
