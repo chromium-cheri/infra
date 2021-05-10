@@ -25,6 +25,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/cmd/fleet-tlw/internal/utils"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
@@ -265,7 +266,7 @@ func (s *tlwServer) GetDut(ctx context.Context, req *tls.GetDutRequest) (*tls.Du
 	if name == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "GetDut: empty name in request")
 	}
-
+	ctx = utils.SetupUFSContext(ctx)
 	licenses, err := getUFSDeviceLicenses(ctx, s.ufsClient, name)
 	if err != nil {
 		return nil, status.Errorf(codes.FailedPrecondition, "GetDut: %s", err.Error())
