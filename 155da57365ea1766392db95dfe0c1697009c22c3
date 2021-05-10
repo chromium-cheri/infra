@@ -16,6 +16,24 @@
       "message": "This looks... broken?",
       "revId": "155da57365ea1766392db95dfe0c1697009c22c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3f6097_93239bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-10T07:46:54Z",
+      "side": 1,
+      "message": "Ah, seems like the changes in pinpoint_grpc.pb.go were submitted in https://crrev.com/c/2861646 . I just had old checkout. That\u0027s why the bots are failing. Abandoning this CL.",
+      "parentUuid": "55c08c87_d98000af",
+      "revId": "155da57365ea1766392db95dfe0c1697009c22c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
