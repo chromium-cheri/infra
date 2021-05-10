@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7453f5_3c4190ce",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-05-10T22:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9811ef_f7f3a71a",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 29
+      },
+      "revId": "8be084a7c0838003b42667c4850d29ed4a5eb674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f595bfe9_361c56a5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-10T21:14:56Z",
       "side": 1,
       "message": "\"luci-logdog-dev\" (assuming you really want to dump logs there)",
+      "range": {
+        "startLine": 86,
+        "startChar": 29,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "8be084a7c0838003b42667c4850d29ed4a5eb674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37285f7_cb5306b4",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-05-10T22:00:46Z",
+      "side": 1,
+      "message": "😂 done",
+      "parentUuid": "f595bfe9_361c56a5",
       "range": {
         "startLine": 86,
         "startChar": 29,
