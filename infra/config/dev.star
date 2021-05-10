@@ -81,7 +81,11 @@ luci.project(
     ],
 )
 
-luci.logdog(gs_bucket = "chromium-luci-logdog")
+luci.logdog(
+    gs_bucket = "chromium-luci-logdog",
+    cloud_logging_project = "luci-logdog-dev.appspot.com",
+    use_global_logdog_account = True,
+)
 
 luci.bucket(name = "ci")
 
