@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777ad43c_4c601dcc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T03:09:10Z",
+      "side": 1,
+      "message": "What happens when you provide both flags in the command line?",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 4
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48a5dae_21777f2d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T03:09:10Z",
+      "side": 1,
+      "message": "This is not concurrent-write friendly. I suggest creating a synchronizing wrapper around stdout and use that instead.",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a511d0a_c934e27c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T03:09:10Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this if you use `ShouldResemble` instead.\n\nhttps://github.com/smartystreets/goconvey/wiki/Assertions",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c0ef78_03a2be0f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T03:09:10Z",
+      "side": 1,
+      "message": "This looks like it could be:\n\n```\nSo(actual, ShouldResemble, expected)\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 47
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
