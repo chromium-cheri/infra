@@ -33,6 +33,46 @@
       "message": "Uh, wait.",
       "revId": "de32b0227c1c1f59fddbdc364c35a305e8e2ff87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce96722b_8de6961f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T23:48:47Z",
+      "side": 1,
+      "message": "LGTM\n\nwith one suggestion.",
+      "revId": "de32b0227c1c1f59fddbdc364c35a305e8e2ff87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada8a338_95828dca",
+        "filename": "go/src/infra/chromeperf/pinpoint/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T23:48:47Z",
+      "side": 1,
+      "message": "Please use a number instead? If we\u0027re limiting this to just the port number then we should ensure that it\u0027s a valid number. At the point of use we can use `fmt.Sprintf(\":%d\", *port)` instead.",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 82
+      },
+      "revId": "de32b0227c1c1f59fddbdc364c35a305e8e2ff87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
