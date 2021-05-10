@@ -46,6 +46,30 @@
       },
       "revId": "3184debe07832c4827c09c86074e12b7a6b1de3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe543d3_b14c9e3a",
+        "filename": "go/src/infra/chromeperf/doc/pinpoint/cli/user-configs.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-10T07:14:15Z",
+      "side": 0,
+      "message": "It\u0027s the reverse, we already have users that know this flag so removing it is a problem. If you want to make one an alias of another, then we\u0027d have to implement that and document it, and deprecate one.\n\nWe\u0027re introducing a new concept (the working directory) which applies to artifacts for now. I don\u0027t see a good reason to change the existing behaviour where the downloaded results (the .html files) would be considered artifacts, because they\u0027re a different concept (these are the results of the experiment/bisection, they\u0027re not the generated artifacts that are used to generate the results).\n\nThe option of keeping both sounds OK to me, but removing one without letting users know about the deprecation sounds like a bad experience to me.",
+      "parentUuid": "0951dc0b_4125e820",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 165
+      },
+      "revId": "3184debe07832c4827c09c86074e12b7a6b1de3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
