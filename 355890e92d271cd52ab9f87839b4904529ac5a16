@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c643580_a8885936",
+        "filename": "go/src/infra/cros/karte/client/listactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-10T19:20:46Z",
+      "side": 1,
+      "message": "Karte CLI tool actions or API actions?\n\nI think CLI list is default when we run CLI without any command?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ecfd86_fba16397",
+        "filename": "go/src/infra/cros/karte/client/listactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-10T19:20:46Z",
+      "side": 1,
+      "message": "please add descriptions to understand what for it will be used?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b2cf28b_9e665790",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-10T19:20:46Z",
+      "side": 1,
+      "message": "I though we set it to run default actions?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
