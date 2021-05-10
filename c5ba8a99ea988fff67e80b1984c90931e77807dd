@@ -16,6 +16,24 @@
       "message": "Do you have a link of the bug, explaining the context behind this patch?\nPlease add it to the description, if there is. thanks",
       "revId": "c5ba8a99ea988fff67e80b1984c90931e77807dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f901f370_00dd1090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-10T21:07:35Z",
+      "side": 1,
+      "message": "No bug. Just cleaning up things I noticed.\n\nBut rough idea is that being tied down to 16.04 will make migration to 18.04 harder.",
+      "parentUuid": "982f9167_1d5f369f",
+      "revId": "c5ba8a99ea988fff67e80b1984c90931e77807dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
