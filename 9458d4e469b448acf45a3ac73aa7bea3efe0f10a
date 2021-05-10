@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0811c0f_9f31e6cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-05-10T16:23:22Z",
+      "side": 1,
+      "message": "The infra-try-presubmit errors seem to be due to pylint being unable to recognize python3 type hints. Any suggestions as to how to use a pylint version which does not fail on that?",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
