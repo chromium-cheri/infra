@@ -16,6 +16,24 @@
       "message": "Something that occurred to me is some of the 3pp package install scripts might be expecting python[3] in the docker container. Have you checked to see if this might break any of those?",
       "revId": "0dbbfa5eee811c616e6c8d661db197f09e34b3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4faa3499_12e1995c",
+        "filename": "infra/tools/dockerbuild/resources/install-03-python.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-10T06:08:40Z",
+      "side": 0,
+      "message": "For example the gcloud package, which is why we landed https://chromium-review.googlesource.com/c/infra/infra/+/2812541",
+      "parentUuid": "3f7d07a3_84064e4c",
+      "revId": "0dbbfa5eee811c616e6c8d661db197f09e34b3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
