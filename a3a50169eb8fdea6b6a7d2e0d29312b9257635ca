@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2107e3a2_b9811928",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-10T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56f25ef_a43b4dca",
+      "range": {
+        "startLine": 141,
+        "startChar": 29,
+        "endLine": 141,
+        "endChar": 36
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de27ee19_5358f47a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eeb19a0_309e1672",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-10T06:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de27ee19_5358f47a",
+      "range": {
+        "startLine": 203,
+        "startChar": 25,
+        "endLine": 203,
+        "endChar": 34
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0929f090_772b1cbc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-10T05:01:41Z",
       "side": 1,
       "message": "Why do we need this?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1766ba7_001d6a10",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-10T06:21:24Z",
+      "side": 1,
+      "message": "For `r.tCache, err \u003d newTokenCache(ctx, cacheDir)`.\n\nIf we use :\u003d, We hava to create a temp variable for r.tCache.\n```\ntCache, err :\u003d newTokenCache(ctx, cacheDir)\nif err !\u003d nil { ... }\nr.tCache \u003d tCache\n```\n\nOr\n```\nvar err error\nif r.tCache, err \u003d newTokenCache(ctx, cacheDir); err !\u003d nil { ... }\n```\n\nBoth are fine to me.",
+      "parentUuid": "0929f090_772b1cbc",
       "range": {
         "startLine": 68,
         "startChar": 2,
