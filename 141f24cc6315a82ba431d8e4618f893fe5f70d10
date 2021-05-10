@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7811b14_797a9a7e",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-10T06:00:25Z",
+      "side": 1,
+      "message": "As we discussed, consider running the exact version we\u0027re expecting (e.g. python2.7, python3.8, etc.) just as a consistency check that everything is set up correctly.",
+      "revId": "141f24cc6315a82ba431d8e4618f893fe5f70d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
