@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6af3c2f4_08a1884a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-11T05:48:44Z",
+      "side": 1,
+      "message": "Yea, because we\u0027re not sure what info we will have to call getDUT from UFS, for example, we only have DUTID in single DUT use case and only have hostname in multi-DUTs use case.",
+      "parentUuid": "f10a98af_d324b9b1",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65fdb0da_a16f48c3",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-11T03:15:11Z",
       "side": 1,
       "message": "if we did not set the value then maybe rename to IS_FLEET_SCHEDULING_UNIT ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712e10e0_0ee066e0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-11T05:48:44Z",
+      "side": 1,
+      "message": "Given environment variables are a global namespace, we want our thing have certain prefix, e.g. SKYLAB, FLEET, and it\u0027s probably a bit wired to name it as FLEET_IS_SCHEDULING_UNIT?..",
+      "parentUuid": "65fdb0da_a16f48c3",
       "range": {
         "startLine": 65,
         "startChar": 15,
