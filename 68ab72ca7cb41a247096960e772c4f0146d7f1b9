@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59758798_3562c748",
+        "filename": "go/src/infra/chromeperf/workflows/templates_config.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-11T08:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8418ce04_05563e2f",
+      "revId": "68ab72ca7cb41a247096960e772c4f0146d7f1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf9e128_4b4ef1a9",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-11T08:39:49Z",
       "side": 1,
       "message": "you need to make\n```\noption go_package \u003d \"infra/chromeperf/workflows_servers;workflows\";\n```\n\nor change package name of go in this dir to workflows_server.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "68ab72ca7cb41a247096960e772c4f0146d7f1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce216a6a_cb1610bf",
+        "filename": "go/src/infra/chromeperf/workflows_server/templates_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-11T08:52:32Z",
+      "side": 1,
+      "message": "Ah, I see how it works now, thanks! :)",
+      "parentUuid": "daf9e128_4b4ef1a9",
       "range": {
         "startLine": 19,
         "startChar": 0,
