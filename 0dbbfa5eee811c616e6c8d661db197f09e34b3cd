@@ -52,6 +52,24 @@
       "parentUuid": "4faa3499_12e1995c",
       "revId": "0dbbfa5eee811c616e6c8d661db197f09e34b3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7654026_e0b3019d",
+        "filename": "infra/tools/dockerbuild/resources/install-03-python.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-11T00:08:23Z",
+      "side": 0,
+      "message": "If we keep python in the docker image I worry about problems like PYTHONPATH pointing to an unexpected place.\n\nWould you be able to test the 3pp build with run_locally.sh, adding tools/cpython as a \u0027tool\u0027 dependency for gcloud, and see if any other problems come up?",
+      "parentUuid": "28a88304_b7b0f6b6",
+      "revId": "0dbbfa5eee811c616e6c8d661db197f09e34b3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

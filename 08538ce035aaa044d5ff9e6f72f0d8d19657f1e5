@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19dca588_3ae52ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-11T00:08:23Z",
+      "side": 1,
+      "message": "Is it possible to separate this into 2 CLs:\n1) Add installation of the CIPD python package",
+      "revId": "08538ce035aaa044d5ff9e6f72f0d8d19657f1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
