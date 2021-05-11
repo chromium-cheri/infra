@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1aa149a_7fdb7d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-11T01:21:30Z",
+      "side": 1,
+      "message": "PTAL, I timeboxed working on CSS changes to about 2 hours. In that time, the only thing I was able to get done was changing the accent color to use our blue. I\u0027m okay with this. \n\nAfter using the new autocomplete more, I feel like the visual inconsistency doesn\u0027t really bother me that much. We could go back and consider changing the legacy autocomplete to use black text since that\u0027s a bit more standard. ",
+      "revId": "d827c20ef609516e7e1361903dc5a277ac85e30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
