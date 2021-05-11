@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "293ba087_4361295e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-11T16:28:47Z",
+      "side": 1,
+      "message": "Right to having name of unit always can help us to drive it and simplify the flow 😊\n\nif no reason to create new struct then let\u0027s just pass values",
+      "parentUuid": "6af3c2f4_08a1884a",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65fdb0da_a16f48c3",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Given environment variables are a global namespace, we want our thing have certain prefix, e.g. SKYLAB, FLEET, and it\u0027s probably a bit wired to name it as FLEET_IS_SCHEDULING_UNIT?..",
       "parentUuid": "65fdb0da_a16f48c3",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba89e6a_f3a02544",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-11T16:28:47Z",
+      "side": 1,
+      "message": "what about FLEET_SETUP_IS_MUTI_UNIT? it answering for is. as i mentioned before the variable asking to provide name of setup instead provide `True` or empty. Maybe we can still look to option to provide the name if setup and compare if value is empty of not? And probably we can use it later as source.\n\nWhat do you think?",
+      "parentUuid": "712e10e0_0ee066e0",
       "range": {
         "startLine": 65,
         "startChar": 15,
