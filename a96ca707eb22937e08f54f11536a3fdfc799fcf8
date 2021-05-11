@@ -16,6 +16,24 @@
       "message": "Why do we use \".../alert_groups/proto\" but \".../pinpoint\" (without the proto subfolder)?\n\nPS: I actually have similar CL :) https://crrev.com/c/2887039 . I think, let\u0027s proceed with your one.",
       "revId": "a96ca707eb22937e08f54f11536a3fdfc799fcf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2927edcf_b2195c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-11T09:37:43Z",
+      "side": 1,
+      "message": "Change status to \"unresolved\".",
+      "parentUuid": "2f37f28b_c865a357",
+      "revId": "a96ca707eb22937e08f54f11536a3fdfc799fcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
