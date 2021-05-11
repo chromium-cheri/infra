@@ -15,6 +15,7 @@ import (
 
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir"
+	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit"
 )
 
 // closer interface to wrap Close method with providing context.
@@ -69,7 +70,10 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	if err != nil {
 		return nil, errors.Annotate(err, "create task result directory").Err()
 	}
-	i.loadDUTHarness(ctx)
+	err = i.loadDUTHarness(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "load DUTHarness").Err()
+	}
 	for _, dh := range i.DUTs {
 		for _, o := range o {
 			// There could be options that configure only Info,
@@ -96,10 +100,26 @@ func Open(ctx context.Context, b *swmbot.Info, o ...Option) (i *Info, err error)
 	return i, nil
 }
 
-func (i *Info) loadDUTHarness(ctx context.Context) {
-	d := makeDUTHarness(i.Info)
-	d.DUTID = i.Info.DUTID
-	i.DUTs = append(i.DUTs, d)
+func (i *Info) loadDUTHarness(ctx context.Context) error {
+	if i.Info.IsSchedulingUnit {
+		su, err := schedulingunit.GetSchedulingUnitFromUFS(ctx, i.Info, i.Info.BotDUTID)
+		if err != nil {
+			return errors.Annotate(err, "Failed to get Scheduling unit from UFS").Err()
+		}
+		for _, hostname := range su.GetMachineLSEs() {
+			d := makeDUTHarness(i.Info)
+			// If the bot is hosting a scheduling unit, we only knows hostname of each
+			// DUTs instead of their id.
+			d.DUTName = hostname
+			i.DUTs = append(i.DUTs, d)
+		}
+	} else {
+		d := makeDUTHarness(i.Info)
+		// For single DUT bot, the BotDUTID is the device's id field in UFS.
+		d.DUTID = i.Info.BotDUTID
+		i.DUTs = append(i.DUTs, d)
+	}
+	return nil
 }
 
 func (i *Info) makeTaskResultsDir() error {
