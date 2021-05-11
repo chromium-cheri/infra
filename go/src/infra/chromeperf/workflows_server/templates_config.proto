@@ -14,9 +14,11 @@
 
 syntax = "proto3";
 
-import "infra/chromeperf/workflows/workflow_templates.proto";
+package main;
 
-option go_package = "main";
+option go_package = "infra/chromeperf/workflows_server;main";
+
+import "infra/chromeperf/workflows/workflow_templates.proto";
 
 message WorkflowTemplatesConfig {
   repeated workflows.WorkflowTemplate templates = 1;
