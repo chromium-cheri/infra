@@ -164,6 +164,30 @@
       },
       "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0f0bef_32703922",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-11T05:28:08Z",
+      "side": 1,
+      "message": "I\u0027m fine with any of these. `var err error` is just a common pratice in go to avoid some scope limitation.",
+      "parentUuid": "8f768b55_4e86c0c8",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a3a50169eb8fdea6b6a7d2e0d29312b9257635ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
