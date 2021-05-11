@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece52170_b7b9f5f6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-11T23:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293ba087_4361295e",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fdb0da_a16f48c3",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "what about FLEET_SETUP_IS_MUTI_UNIT? it answering for is. as i mentioned before the variable asking to provide name of setup instead provide `True` or empty. Maybe we can still look to option to provide the name if setup and compare if value is empty of not? And probably we can use it later as source.\n\nWhat do you think?",
       "parentUuid": "712e10e0_0ee066e0",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546ca984_cc5af527",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-11T23:33:24Z",
+      "side": 1,
+      "message": "We can create another ENV like FLEET_MANAGED_DUTS in bot script to store \"label-managed_duts\" dimension. But as I mentioned in offline sync, we probably can\u0027t rely on swarming dimension to provide us hostnames of all DUTs a SU has, because we may have different type of SU and their managed_dut dimension may not include all DUTs it has in inventory based on their state.",
+      "parentUuid": "2ba89e6a_f3a02544",
       "range": {
         "startLine": 65,
         "startChar": 15,
