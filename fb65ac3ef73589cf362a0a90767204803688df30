@@ -16,6 +16,24 @@
       "message": "why this doesn\u0027t have diff of pb.go?",
       "revId": "fb65ac3ef73589cf362a0a90767204803688df30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9cdfd9_6585ebdb",
+        "filename": "go/src/infra/chromeperf/workflows_server/templates_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-11T08:30:38Z",
+      "side": 1,
+      "message": "For some reason the file wasn\u0027t there before and I forgot to include the new file when uploading the changes. Done.",
+      "parentUuid": "cda248eb_82477046",
+      "revId": "fb65ac3ef73589cf362a0a90767204803688df30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
