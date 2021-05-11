@@ -26,13 +26,21 @@ func cmdCompute() *subcommands.Command {
 			message, same as "export" subcommand.
 			The returned mapping contains entries only for the explicitly
 			specified target dirs. Each entry includes inherited metadata.
+
+			Unlike export subcommand, this subcommand reads metadata from only the
+			targets and their ancestors up to the ROOT. This is not the same semantics
+			as git-ls-files, because it might read gitignored-files, but this should
+			be extremely rare because it is confusing to have ignored DIR_METADATA
+			in the middle of the ancestry chain. This might indicate that DIR_METADATA
+			files are used incorrectly.
+			This can be changed though.
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &computeRun{}
 			r.RegisterOutputFlag()
 
 			// -root does not have a default intentionally, otherwise it is easy
-			// to run `dirmd compute` from no a repo root and notice the problem.
+			// to run `dirmd compute` from not a repo root and not notice the problem.
 			r.Flags.StringVar(&r.root, "root", "", "Path to the root directory")
 			return r
 		},
