@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6fc702_b67462d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-05-11T19:01:24Z",
+      "side": 1,
+      "message": "One thing to note is that moving the rate-limiting check down puts it after cache invalidation, potentially increasing the server load a bit. The alternative is to add another exception block around the rate limiter, that\u0027s just a little less clean.",
+      "revId": "c9b56c306f1d13a8e72135322cc69db932dc70d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
