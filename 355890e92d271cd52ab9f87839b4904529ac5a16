@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdab1f50_deaaf0f6",
+        "filename": "go/src/infra/cros/karte/client/listactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-11T20:37:16Z",
+      "side": 1,
+      "message": "This is the CLI tool.\n\nKarte is the client. Karteserver is the server.",
+      "parentUuid": "4c643580_a8885936",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ecfd86_fba16397",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291d9ed2_b77d1faa",
+        "filename": "go/src/infra/cros/karte/client/listactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-11T20:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ecfd86_fba16397",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b2cf28b_9e665790",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-10T19:20:46Z",
       "side": 1,
       "message": "I though we set it to run default actions?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "355890e92d271cd52ab9f87839b4904529ac5a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f08686a_e1238098",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-11T20:37:16Z",
+      "side": 1,
+      "message": "I\u0027m afraid I don\u0027t understand. The ClientID and the ClientSecret here are both blank intentionally. I will add a TODO to replace it with real credentials.",
+      "parentUuid": "2b2cf28b_9e665790",
       "range": {
         "startLine": 20,
         "startChar": 1,
