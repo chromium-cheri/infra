@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225a4ef1_ebb83e7c",
+        "filename": "go/src/infra/cros/karte/internal/convert/convert.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T23:21:00Z",
+      "side": 1,
+      "message": "I think these belong next to the ActionEntity type.\n\nAlso, recommend dropping the reflection and interface{}.  KISS, YAGNI, etc.\n\nAlso, these are unused so not sure how these are going to be used.  If you need these, you probably want the proto -\u003e ds direction as well.\n\nRecommend moving these to a CL that actually uses them.\n\nSame comment applies to the rest of this CL, actually, but the rest of this CL looks like standard CRUD stuff so the present me will allow it.",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2eb1b8_03f35618",
+        "filename": "go/src/infra/cros/karte/internal/datastoreread/datastoreread.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T23:21:00Z",
+      "side": 1,
+      "message": "datastoreread is a long package name, and the way it splits the code is unconventional.  Recommend a single datastore package that contains the datastore types + read + write/update/delete definitions.\n\nFor comparison, the http package contains both the server and client code. The json package contains both encoding and decoding code.\n\nTo deal with the name collision with the go.chromium.org/luci/gae/service/datastore package, suggest calling it karteds, or writing the package such that users don\u0027t have to also import go.chromium.org/luci/gae/service/datastore\n\nFor example, you can alias/copy any needed types/functions from go.chromium.org/luci/gae/service/datastore to this package.  Usually aliasing things isn\u0027t recommended, but as this is a karte internal package the scope of the damage to readability is limited and offset by the benefit from having a single internal datastore package.",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e5f7ac_81974b66",
+        "filename": "go/src/infra/cros/karte/internal/datastoreread/datastoreread.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T23:21:00Z",
+      "side": 1,
+      "message": "Unused?  Drop it, you can add it easily later as this package is internal and thus the blast radius for a signature change is restricted.\n\nOn a speculative note, I don\u0027t think this is where you want to be paging (hence KISS, YAGNI).",
+      "range": {
+        "startLine": 17,
+        "startChar": 54,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa12f24f_0b443ee9",
+        "filename": "go/src/infra/cros/karte/internal/datastorewrite/datastorewrite.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T23:21:00Z",
+      "side": 1,
+      "message": "This function is redundant given the latter.\n\nThe nil check is redundant I think, as datastore.Put would presumably catch it.\n\nI don\u0027t agree with \"must put non-zero entities\".  That artificially makes the function less flexible (e.g., think a sum/reduce function that can\u0027t take an empty list, or a for loop that throws an error without at least one iteration).\n\nFor future reference, if you want to enforce non-zero variadic, you can do\n\n func Foo(x Thing, y... []Thing) {\n   y \u003d append([]Thing{x}, y...)\n }",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0c7d70_c59a904e",
+        "filename": "go/src/infra/cros/karte/internal/types/types.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T23:21:00Z",
+      "side": 1,
+      "message": "See comment on datastoreread about merging this.",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
