@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f364ee4e_8680b368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-05-11T23:30:08Z",
+      "side": 1,
+      "message": "I\u0027m not an owner and don\u0027t know Go but I skimmed the CL and had one comment.",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67335e61_5e6ec7e3",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-05-11T23:30:08Z",
+      "side": 1,
+      "message": "Does this work when cross-compiling for Windows on Linux? In that case the building is running on Linux, on a case insensitive file system, but the resultant binary will run on Windows. If the output of dirmd is not used in that context then this doesn\u0027t matter.",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
