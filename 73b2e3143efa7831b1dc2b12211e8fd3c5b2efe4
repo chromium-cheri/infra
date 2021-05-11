@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08857f9_0c45685d",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-11T23:33:59Z",
+      "side": 1,
+      "message": "Honest question. Doing that makes it harder to grep for \"not implemented\" or similar to confirm that all the not-implemented methods have been implemented. Are you proposing adding and removing the unimplementedserver field as needed?",
+      "parentUuid": "bc337539_5c57a2c8",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2db86e9_6f1bba1d",
