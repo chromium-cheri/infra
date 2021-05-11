@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588f4579_aa5aa6b3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-11T15:23:02Z",
+      "side": 1,
+      "message": "I was going to hold off until everything settled down, but done.",
+      "parentUuid": "d3db5b0b_683172af",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "397a7c2b_dde4f0fe",
@@ -498,6 +522,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de338fc2_5eca1a85",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-11T15:23:02Z",
+      "side": 1,
+      "message": "The later one takes precedence",
+      "parentUuid": "1f5249dd_831f1b31",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 5
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "302cb5cf_72908b3b",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
         "patchSetId": 7
@@ -581,6 +629,30 @@
       "side": 1,
       "message": "Yes:\n\n```\nkey_array:\n  - \u0026anchor {\n      something: value\n    }\n  - {\n      \u003c\u003c: *anchor\n      something: else\n    }\n```\n\nDoes that work?",
       "parentUuid": "09af06b2_294713c0",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "e85da21fcd6f7b34d6409af71bddf06a76e9ec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e79257_1d9975d3",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/testdata/simple-presets.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-11T15:23:02Z",
+      "side": 1,
+      "message": "It did not, but it did help me find a way that does!",
+      "parentUuid": "670b22c9_65034c09",
       "range": {
         "startLine": 13,
         "startChar": 1,
