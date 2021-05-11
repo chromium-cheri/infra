@@ -80,7 +80,7 @@ type downloadResultsMixin struct {
 // add some support in the pinpointCommand wrapper type somehow.
 func (drm *downloadResultsMixin) RegisterFlags(flags *flag.FlagSet, userCfg userConfig) {
 	flags.BoolVar(&drm.downloadResults, "download-results", userCfg.DownloadResults, text.Doc(`
-		If set, results are downloaded to the -results-dir.  Note that files
+		If set, results are downloaded to the -work-dir.  Note that files
 		will NOT be overwritten if they exist already (an error will be
 		printed).  Override default from user configuration file.
 	`))
