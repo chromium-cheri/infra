@@ -34,6 +34,24 @@
       "parentUuid": "19dca588_3ae52ff9",
       "revId": "08538ce035aaa044d5ff9e6f72f0d8d19657f1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f73e782_f2c16b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-11T05:29:08Z",
+      "side": 1,
+      "message": "Yes, but as discussed, it\u0027s probably better to bundle these changes since we want to start using the new docker container version immediately in conjunction with the dockerbuild changes. This is fine as-is.",
+      "parentUuid": "f6e309bb_5e6bb45b",
+      "revId": "08538ce035aaa044d5ff9e6f72f0d8d19657f1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
