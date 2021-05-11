@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a0aac2_b64a4c95",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-11T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a511d0a_c934e27c",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7c0ef78_03a2be0f",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-05-10T03:09:10Z",
       "side": 1,
       "message": "This looks like it could be:\n\n```\nSo(actual, ShouldResemble, expected)\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 47
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460cda05_82085a3f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-11T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c0ef78_03a2be0f",
       "range": {
         "startLine": 273,
         "startChar": 2,
