@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cff9610_c2a9a61f",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-11T17:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc1b86b_d2f06e0c",
+      "revId": "b3a1ad80c458e6e3a5937ed737d7ffb8fb52c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e853ec4c_236bffcd",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-05-11T02:54:54Z",
       "side": 1,
       "message": "nit: placeholder: string \u003d \u0027\u0027",
+      "revId": "b3a1ad80c458e6e3a5937ed737d7ffb8fb52c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be584524_aa7d6a27",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-11T17:51:18Z",
+      "side": 1,
+      "message": "Leaving this out for now since I got a \"eslint@typescript-eslint/no-inferrable-types\" warning when trying to add this - it looks like our linter recommends not adding types in cases where it\u0027s trivial to infer them.",
+      "parentUuid": "e853ec4c_236bffcd",
       "revId": "b3a1ad80c458e6e3a5937ed737d7ffb8fb52c834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
