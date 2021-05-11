@@ -33,6 +33,24 @@
       "message": "Does this work when cross-compiling for Windows on Linux? In that case the building is running on Linux, on a case insensitive file system, but the resultant binary will run on Windows. If the output of dirmd is not used in that context then this doesn\u0027t matter.",
       "revId": "f9e292292c753e260896da38eac537c9d593c82f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c88acff_f74ed1dd",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-11T23:41:13Z",
+      "side": 1,
+      "message": "yes, it is the value of \"GOOS\" special variable. The way cross-compilation works in Go, is that you pass GOOS\u003dwindows env variable, e.g.\n\n  GOOS\u003dwindows go build",
+      "parentUuid": "67335e61_5e6ec7e3",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
