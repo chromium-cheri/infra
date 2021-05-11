@@ -18,6 +18,7 @@ import (
 	invV2 "infra/appengine/cros/lab_inventory/api/v1"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir"
+	"infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit"
 	"infra/libs/skylab/inventory"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -109,9 +110,22 @@ func (i *Info) loadDUTHarness(ctx context.Context) {
 	if i.err != nil {
 		return
 	}
-	d := makeDUTHarness(i.Info)
-	d.DUTID = i.Info.DUTID
-	i.DUTs = append(i.DUTs, d)
+	if i.Info.IsSchedulingUnit {
+		su, err := schedulingunit.GetSchedulingUnitFromUFS(ctx, i.Info, i.Info.BotDUTID)
+		if err != nil {
+			i.err = errors.Annotate(err, "Failed to get Scheduling unit from UFS").Err()
+			return
+		}
+		for _, hostname := range su.GetMachineLSEs() {
+			d := makeDUTHarness(i.Info)
+			d.DUTName = hostname
+			i.DUTs = append(i.DUTs, d)
+		}
+	} else {
+		d := makeDUTHarness(i.Info)
+		d.DUTID = i.Info.BotDUTID
+		i.DUTs = append(i.DUTs, d)
+	}
 }
 
 func (i *Info) makeResultsDir() {
