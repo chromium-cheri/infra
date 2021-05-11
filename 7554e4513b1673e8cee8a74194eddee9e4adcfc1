@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfd733a_051f8146",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-11T21:22:08Z",
+      "side": 1,
+      "message": "Move this to fleet.proto file?",
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d64d6b8_bca29dee",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-11T21:22:08Z",
+      "side": 1,
+      "message": "[(google.api.field_behavior) \u003d REQUIRED] to make it aip.dev compliant.",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6740801f_b5e2445c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-11T21:22:08Z",
+      "side": 1,
+      "message": "value",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691cdc5b_3b3360d8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-11T21:22:08Z",
+      "side": 1,
+      "message": "[(google.api.field_behavior) \u003d REQUIRED]",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
