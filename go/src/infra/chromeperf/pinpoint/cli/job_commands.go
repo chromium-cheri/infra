@@ -125,7 +125,7 @@ func (gj *getJob) Run(ctx context.Context, a subcommands.Application, args []str
 	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
 	fmt.Println(out)
 
-	resp, err = gj.waitForJob(ctx, c, resp, a.GetOut())
+	resp, err = gj.waitForJob(ctx, c, resp)
 	if err != nil {
 		return err
 	}
@@ -202,7 +202,7 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		wait:  true,
 		quiet: wj.quiet,
 	}
-	job, err := w.waitForJob(ctx, c, resp, a.GetOut())
+	job, err := w.waitForJob(ctx, c, resp)
 	if err != nil {
 		return err
 	}
