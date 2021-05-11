@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0f65d5_58a46494",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "artifacts?",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5ac0ab_c36b1bf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "s/retrieves/retrieve/",
+      "range": {
+        "startLine": 11,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7a3f8c_1182567e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "LGTM % some requests.",
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9897a0ea_6e52f0e5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "This used to be `os.TempDir()` -- please fix?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504732e6_e4c1d42c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/config.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "This used to be spelled `--results-dir\u003d` -- please fix?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 12
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f33579f_6a555220",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "Maybe for later, but it looks like these two can be made concurrent with each other.",
+      "range": {
+        "startLine": 246,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 2
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a631c4c_51a45c1b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-11T05:35:47Z",
+      "side": 1,
+      "message": "This should be `-results-dir` -- please fix?",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "3bea6c5b89b28b65ef16dfd8df192fad20441189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
