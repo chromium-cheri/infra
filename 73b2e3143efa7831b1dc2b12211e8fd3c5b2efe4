@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc337539_5c57a2c8",
+        "filename": "go/src/infra/cros/karte/app/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T22:56:42Z",
+      "side": 1,
+      "message": "I recommend embedding the unimplementedserver for methods that are added in the future.  Of course, you can always add a placeholder method (or implement it) for each new method, but that\u0027s tedious.",
+      "parentUuid": "9958ccff_2e4501f5",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2db86e9_6f1bba1d",
         "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
         "patchSetId": 5
@@ -149,6 +173,24 @@
       "side": 1,
       "message": "I was planning to keep it. At least one other project has a hello world route and it could be useful in the future for checking whether Karte is alive. \n\nI will add a TODO to remove it.",
       "parentUuid": "f2db86e9_6f1bba1d",
+      "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695254c6_87a497c2",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-11T22:56:42Z",
+      "side": 1,
+      "message": "If we want an \"alive\" check, we should add one specifically for that use case.",
+      "parentUuid": "c4a89d94_f65df0c3",
       "revId": "73b2e3143efa7831b1dc2b12211e8fd3c5b2efe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
