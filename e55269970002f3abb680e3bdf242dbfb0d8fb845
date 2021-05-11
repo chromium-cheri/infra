@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cccbd9_94a98127",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-05-11T23:14:38Z",
+      "side": 1,
+      "message": "anything special about twelve?",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "e55269970002f3abb680e3bdf242dbfb0d8fb845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1689263_6a162c22",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-05-11T23:14:38Z",
+      "side": 1,
+      "message": "nit: Sprintf in the actual value here in case we ever change it.",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "e55269970002f3abb680e3bdf242dbfb0d8fb845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
