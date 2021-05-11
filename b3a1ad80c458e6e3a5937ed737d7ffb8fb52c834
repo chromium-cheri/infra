@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9005d4_eb5c3490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-11T01:41:12Z",
+      "side": 1,
+      "message": "PTAL, this functionality turned out to be relatively trivial to keep - as long as we have a placeholder property exposed, we can just pass in the same value we used to pass into \u003cmr-edit-field\u003e. ",
+      "revId": "b3a1ad80c458e6e3a5937ed737d7ffb8fb52c834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
