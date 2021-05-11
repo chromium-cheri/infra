@@ -60,7 +60,7 @@ func (r *tagRun) run(ctx context.Context, args []string) error {
 	if err := r.validate(); err != nil {
 		return err
 	}
-	mapping, err := dirmd.ReadMapping(r.root, dirmdpb.MappingForm_REDUCED)
+	mapping, err := dirmd.ReadMapping(ctx, dirmdpb.MappingForm_REDUCED, r.root)
 	if err != nil {
 		return err
 	}
