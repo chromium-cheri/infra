@@ -309,6 +309,7 @@ func jsonJobToProto(l *jsonJob) (*pinpoint.Job, error) {
 			Config:              l.Cfg,
 			Target:              l.Arguments["target"],
 			UserAgent:           ua,
+			BatchId:             "some-batch-id",
 			MonorailIssue: func() *pinpoint.MonorailIssue {
 				if l.Project == nil || l.BugID == 0 {
 					return nil
