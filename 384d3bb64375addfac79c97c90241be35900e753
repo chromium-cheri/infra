@@ -16,6 +16,24 @@
       "message": "if it\u0027s easy to feed input/glance output of the tool, consider also Mac s.t. whoever needs to debug can more easily repro it locally on their macbooks as this would allow them to just download mac version locally with the same git_revision tag.\n\n(otherwise, their only way would be to get into infra/go/env.py and manually build it)",
       "revId": "384d3bb64375addfac79c97c90241be35900e753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f205fe_ad3299e6",
+        "filename": "build/packages/test_plan.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-11T21:11:50Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "359fd564_99341b70",
+      "revId": "384d3bb64375addfac79c97c90241be35900e753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
