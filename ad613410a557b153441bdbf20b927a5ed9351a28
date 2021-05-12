@@ -16,6 +16,23 @@
       "message": "LGTM\n\nHowever, it would be really nice if we had tests for this so we can see what the expected outputs look like.",
       "revId": "ad613410a557b153441bdbf20b927a5ed9351a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a892203_7358e3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-12T05:49:53Z",
+      "side": 1,
+      "message": "Replacing gcs client and isolate client with a interface so we can test these is in the plan.",
+      "revId": "ad613410a557b153441bdbf20b927a5ed9351a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
