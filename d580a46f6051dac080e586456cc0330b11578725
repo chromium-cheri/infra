@@ -46,6 +46,30 @@
       },
       "revId": "d580a46f6051dac080e586456cc0330b11578725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f39387_ed8e9bd8",
+        "filename": "build/packages/test_plan.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-12T00:31:09Z",
+      "side": 1,
+      "message": "just 386 (32-bit version! does your code even work if `int` is 32-bit?)",
+      "parentUuid": "d1cf26d3_0e3e6a27",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "d580a46f6051dac080e586456cc0330b11578725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
