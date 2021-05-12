@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172e9552_69278c20",
+        "filename": "infra/tools/dockerbuild/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-12T03:29:00Z",
+      "side": 1,
+      "message": "Would it be better to follow the example in the newer Python docs? https://docs.python.org/3.8/library/shutil.html#rmtree-example\n\n(note S_IWUSR vs S_IWRITE)",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "fc098d780d5d8925db63271edc6be16435945988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
