@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9482860_3966bdae",
+        "filename": "go/src/infra/cros/karte/internal/convert/convert.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T22:13:12Z",
+      "side": 1,
+      "message": "ping?",
+      "parentUuid": "225a4ef1_ebb83e7c",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f2eb1b8_03f35618",
         "filename": "go/src/infra/cros/karte/internal/datastoreread/datastoreread.go",
         "patchSetId": 13
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "The wrappers will catch type errors. I think we should leave them in.\n\nI\u0027m changing the length-zero check to panic when the function is called out of contract.",
       "parentUuid": "fa12f24f_0b443ee9",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca098898_e069a2e2",
+        "filename": "go/src/infra/cros/karte/internal/datastorewrite/datastorewrite.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T22:13:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure your response addresses any of my points.  I\u0027m okay with the wrapper enforcing Entity type vs interface{}\n\nWhy does PutActionEntity exist if PutActionEntities can do the exact same thing?  \n\nWhy is there a nil check when the code behaves exactly the same without the check (albeit with a slightly different error message since datastore.Put is returning the error?\n\nWhy is putting zero entities an error?  There are use cases that make the code simpler\n\n func blah() {\n   var e []Entity\n   e \u003d figureOutEntitiesToUpdate() // may be empty\n   PutEntities(e...)\n }\n\nvs\n\n func blah() {\n   var e []Entity\n   e \u003d figureOutEntitiesToUpdate() // may be empty\n   if len(e) !\u003d 0 {\n     PutEntities(e...)\n   }\n }\n\nCompare to\n\n func blah() {\n   var e []Entity\n   e \u003d figureOutEntitiesToUpdate() // may be empty\n   for _, e :\u003d range e {\n     PutEntity(e)\n   }\n }\n\nYou would not write\n\n func blah() {\n   var e []Entity\n   e \u003d figureOutEntitiesToUpdate() // may be empty\n   if len(e) !\u003d 0 {  // for loop errors if e is empty\n     for _, e :\u003d range e {\n       PutEntity(e)\n     }\n   }\n }",
+      "parentUuid": "c0659c1c_6b255b1e",
       "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
