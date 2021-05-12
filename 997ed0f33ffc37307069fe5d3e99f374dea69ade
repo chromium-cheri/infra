@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98daaa0_67f973a0",
+        "filename": "go/src/infra/cros/cmd/branch_util/branch_util_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 0,
+      "message": "Fixed this TODO, see custom matcher above.",
+      "revId": "997ed0f33ffc37307069fe5d3e99f374dea69ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bc72c7_a5e4910a",
+        "filename": "go/src/infra/cros/cmd/branch_util/branch_util_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 0,
+      "message": "Removed this fn to test actual branch_util code.",
+      "revId": "997ed0f33ffc37307069fe5d3e99f374dea69ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

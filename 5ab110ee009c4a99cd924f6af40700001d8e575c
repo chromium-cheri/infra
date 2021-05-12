@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dd6764_04924859",
+        "filename": "go/src/infra/cros/cmd/branch_util/branch_util_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 1,
+      "message": "fakeCreateRemoteBranchesAPI uses repo harness functions to create branches in the appropriate (locally faked) remotes, which allows us to mock the API (by bypassing it).",
+      "revId": "5ab110ee009c4a99cd924f6af40700001d8e575c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac3ecf5_550fc8e6",
+        "filename": "go/src/infra/cros/cmd/branch_util/branch_util_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 1,
+      "message": "The new TestCreate... tests are more or less a straight copy from the original V1 tests.",
+      "revId": "5ab110ee009c4a99cd924f6af40700001d8e575c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1af725_86a8d4bd",
+        "filename": "go/src/infra/cros/cmd/branch_util/create.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "5ab110ee009c4a99cd924f6af40700001d8e575c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10d2f4c_e532d63c",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-12T20:09:10Z",
+      "side": 1,
+      "message": "Remove this comment, bad copy.",
+      "revId": "5ab110ee009c4a99cd924f6af40700001d8e575c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
