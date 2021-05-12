@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ee89d0_1d8d8c1e",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-12T01:07:22Z",
+      "side": 1,
+      "message": "\u003e \u003e Nothing is being filtered here so the url in the comment doesn\u0027t make sense to me. If this is about preserving sslice capacity, we should just say that.\n\u003e \n\u003e WDYM? Redundant directories are being filtered here. Dirs are added to red in L199 conditionally.\n\nI overlooked the fact that ret elements will override dirs elements on append.",
+      "parentUuid": "4a899e14_7164973b",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67335e61_5e6ec7e3",
