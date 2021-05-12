@@ -18,7 +18,7 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"infra/chromeperf/pinpoint"
+	"infra/chromeperf/pinpoint/proto"
 	"os"
 	"path/filepath"
 	"strings"
@@ -75,7 +75,7 @@ func getFactorySettings(ctx context.Context, serviceDomain string) (
 	return tCache, tlsCreds, nil
 }
 
-func (r *baseCommandRun) pinpointClient(ctx context.Context) (pinpoint.PinpointClient, error) {
+func (r *baseCommandRun) pinpointClient(ctx context.Context) (proto.PinpointClient, error) {
 	r.initClientFactory.Do(func() {
 		// We're setting up the client factory here, so that the end commands
 		// do the connection on-demand. If we ever need to support a scripting
