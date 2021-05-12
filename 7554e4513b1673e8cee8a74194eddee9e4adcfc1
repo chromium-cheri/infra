@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10aec187_7e004fef",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-12T19:24:45Z",
+      "side": 1,
+      "message": "I\u0027m assuming that we can\u0027t ref the proto instead of duplicating it. Correct?",
+      "parentUuid": "0415c262_46c3f1cd",
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d64d6b8_bca29dee",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
         "patchSetId": 4
