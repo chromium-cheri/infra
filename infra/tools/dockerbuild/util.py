@@ -7,6 +7,7 @@ import datetime
 import logging
 import os
 import shutil
+import stat
 import tempfile
 import urllib
 import urlparse
@@ -43,10 +44,14 @@ def copy_to(src, dest_dir):
 
 
 def removeall(path):
+  def onerror(f, path, _):
+    os.chmod(path, stat.S_IWUSR)
+    f(path)
+
   if os.path.isfile(path):
     os.remove(path)
   else:
-    shutil.rmtree(path)
+    shutil.rmtree(path, onerror=onerror)
 
 
 class NamedAnonymousFile(object):
