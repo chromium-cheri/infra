@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32abb1c_5fb9b239",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T21:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c59fd421_023fbe5c",
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d64d6b8_bca29dee",
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "just follow the aip.dev requirement, not all google3 protos follows these requirements though.",
       "parentUuid": "711e27bc_2cea2ac3",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be4fb28_6d18f3fc",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T21:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b86023f_b72ca31c",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -227,6 +269,30 @@
       "side": 1,
       "message": "Same as above.",
       "parentUuid": "691cdc5b_3b3360d8",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2411380_9734437d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T21:12:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f23cb5_84d61cb6",
       "range": {
         "startLine": 30,
         "startChar": 26,
