@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0659c1c_6b255b1e",
+        "filename": "go/src/infra/cros/karte/internal/datastorewrite/datastorewrite.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-12T21:00:23Z",
+      "side": 1,
+      "message": "The wrappers will catch type errors. I think we should leave them in.\n\nI\u0027m changing the length-zero check to panic when the function is called out of contract.",
+      "parentUuid": "fa12f24f_0b443ee9",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac0c7d70_c59a904e",
         "filename": "go/src/infra/cros/karte/internal/types/types.go",
         "patchSetId": 13
