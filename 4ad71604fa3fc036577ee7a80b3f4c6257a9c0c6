@@ -230,6 +230,30 @@
       },
       "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8995e6f_8347a7af",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-12T04:49:46Z",
+      "side": 1,
+      "message": "Renamed it to FLEET_MULTIDUTS_FLAG",
+      "parentUuid": "5ddd7874_b300daa0",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "4ad71604fa3fc036577ee7a80b3f4c6257a9c0c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

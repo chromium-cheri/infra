@@ -39,6 +39,30 @@
       },
       "revId": "2411c4f6ade8d8ff591c4d47ba5990631534361c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a28bec_d45d29e5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-12T04:49:46Z",
+      "side": 1,
+      "message": "The concern was accidentally have both ChromeosDeviceId and Hostname set as non-empty value in GetChromeOSDeviceDataRequest will confuse UFS, but after dig a bit seems UFS can handle such scenario, so removed the func.",
+      "parentUuid": "45f39ca5_872d5185",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "2411c4f6ade8d8ff591c4d47ba5990631534361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
