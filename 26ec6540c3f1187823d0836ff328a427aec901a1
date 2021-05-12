@@ -16,6 +16,24 @@
       "message": "Move the file to controller? Eventually you will write hwid table in UFS.",
       "revId": "26ec6540c3f1187823d0836ff328a427aec901a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3803499_060be807",
+        "filename": "go/src/infra/unifiedfleet/app/util/hwid.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T19:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc03bb0_c526ea23",
+      "revId": "26ec6540c3f1187823d0836ff328a427aec901a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
