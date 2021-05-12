@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0415c262_46c3f1cd",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T18:49:10Z",
+      "side": 1,
+      "message": "This is a copy of https://source.corp.google.com/piper///depot/google3/google/internal/chromeos/hwid/v2/hwid_service.proto;l\u003d116?q\u003dGetDutLabelResponse\n\nStill makes sense to move to fleet.proto?",
+      "parentUuid": "fcfd733a_051f8146",
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d64d6b8_bca29dee",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-11T21:22:08Z",
       "side": 1,
       "message": "[(google.api.field_behavior) \u003d REQUIRED] to make it aip.dev compliant.",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711e27bc_2cea2ac3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T18:49:10Z",
+      "side": 1,
+      "message": "I kept it the same as the proto defined in google3: https://source.corp.google.com/piper///depot/google3/google/internal/chromeos/hwid/v2/hwid_service.proto;l\u003d116?q\u003dGetDutLabelResponse\n\nI can change it if it makes sense. WDYT?",
+      "parentUuid": "3d64d6b8_bca29dee",
       "range": {
         "startLine": 28,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef59c072_f58d7848",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T18:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6740801f_b5e2445c",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691cdc5b_3b3360d8",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-05-11T21:22:08Z",
       "side": 1,
       "message": "[(google.api.field_behavior) \u003d REQUIRED]",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f23cb5_84d61cb6",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-12T18:49:10Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "691cdc5b_3b3360d8",
       "range": {
         "startLine": 30,
         "startChar": 26,
