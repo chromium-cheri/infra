@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55b5ec2_7901125e",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "Suggest making this package internal to recovery, e.g.\n\ngo/src/infra/cros/recovery/internal/tlw",
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2ef70a_d2708c54",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "s//Package tlw provides an abstract representation of the TLW API which is used by recovery./",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 97
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3131d7ea_1f997ff7",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "The Tlw is redundant since the package name is always included when used:\n\n tlw.TlwAccess\n\ncompared to\n\n tlw.Access\n\nAlso recommend calling it API since access is an unusual name\n\n tlw.API",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5d49b1_b4789921",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "should not use underscore names in Go\n\n resourceName",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb3bd7b_c984d3ee",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "Don\u0027t depend on the tls.SetDutPowerSupply for now since it\u0027s not finalized/approved.",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 81
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566a11ad_788197b8",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:42:52Z",
+      "side": 1,
+      "message": "s//everything",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
