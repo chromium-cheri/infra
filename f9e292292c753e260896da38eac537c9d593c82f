@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a899e14_7164973b",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T00:31:52Z",
+      "side": 1,
+      "message": "\u003e Nothing is being filtered here so the url in the comment doesn\u0027t make sense to me. If this is about preserving sslice capacity, we should just say that.\n\nWDYM? Redundant directories are being filtered here. Dirs are added to red in L199 conditionally.\n \n\u003e Also, line below does the same thing, so perhaps we want to do the same thing there.\n\nDo you mean acceptedNormalized \u003d dirs[:0]?\nThat wouldn\u0027t work because it L199 would be overwriting what L198 just did.\n\ndirs[:0] reuses the memory\n\n\u003e \n\u003e But, given that we are filtering some results, perhaps we might be over allocating slice capacity.\n\nI expect most of the dirs to be non-redundant, so I think most of the time len(acceptedNormalized) will reach cap(acceptedNormalized)",
+      "parentUuid": "c92f8b16_27546dde",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67335e61_5e6ec7e3",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 4
@@ -83,6 +101,24 @@
       "writtenOn": "2021-05-12T00:13:22Z",
       "side": 1,
       "message": "Does this change mean that chromium/src output will change too? If so, do we foresee any issues?",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f8e80d_68c98817",
+        "filename": "go/src/infra/tools/dirmd/read_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T00:31:52Z",
+      "side": 1,
+      "message": "no. The values in the test changed only because the pass testdata/root as the root, which is different from the repo root. In chromium/src case we will pass the repo root (the src dir), so the keys would stay the same.",
+      "parentUuid": "c0087004_2dd56516",
       "revId": "f9e292292c753e260896da38eac537c9d593c82f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
