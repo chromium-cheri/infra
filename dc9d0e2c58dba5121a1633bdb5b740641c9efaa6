@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c700a0_82a3ba23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "Responding to Andrii\u0027s comments.\nTurns out chromeos code is in the same repo, so I will fix the builder failures in the next patchset.",
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d5f1ff_60aacf67",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-05-12T15:46:43Z",
       "side": 1,
       "message": "the",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc1cf82_74421c34",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_compute.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d5f1ff_60aacf67",
       "range": {
         "startLine": 37,
         "startChar": 25,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfab6e8_29b64752",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42ac2493_291f680e",
+      "range": {
+        "startLine": 182,
+        "startChar": 63,
+        "endLine": 182,
+        "endChar": 65
+      },
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1738dca_2e2f95c7",
@@ -77,6 +142,24 @@
       "writtenOn": "2021-05-12T15:46:43Z",
       "side": 1,
       "message": "If user specifies random-casing on case-insensitive FS (e.g. Win),\nthis won\u0027t work: https://play.golang.com/p/68uveiYzuPs \n\nSorting by normalized values definitely will work, and good enough given O(100) dirs.\n\nOptimization nuts:\nbut to avoid N*logN normalizations, we need equivalent of python\u0027s `sorted(seq, key\u003d...)` https://docs.python.org/3/howto/sorting.html#key-functions, but writing one\u0027s from scratch is pita of index tracking.\n\nOne trick I\u0027d consider is sorting by len(dir), since this ensures that parent dirs are considered before their (grand)-children.\n  Ugly detail: in general, I believe one can make parent dir *string* longer than child via unicode tricks. However, since presumably `dirmd` is expecting all input/output paths in UTF-8, we have a guaranteed unique representation for each rune.",
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4081de3a_0d0b8c3e",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "Good catch! Thanks. sorted by length.\n\nI think this is OK even if there are long runes. Added an explanatory comment.",
+      "parentUuid": "b1738dca_2e2f95c7",
       "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c6a280_20639d91",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d9d0cc1_0ae5fef5",
+      "range": {
+        "startLine": 284,
+        "startChar": 18,
+        "endLine": 284,
+        "endChar": 27
+      },
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c27125e_a5857751",
@@ -117,6 +224,24 @@
       "writtenOn": "2021-05-12T15:46:43Z",
       "side": 1,
       "message": "is `defer eg.Wait()` above actually necessary (e.g. code is meant to panic) or just defensive coding?",
+      "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6dcd10_fff2647a",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:52:12Z",
+      "side": 1,
+      "message": "defensive coding, like most defers.\nA future programmer might add code between eg initialization and func return, especially because there is like a hundred of LOCs between the two.",
+      "parentUuid": "3c27125e_a5857751",
       "revId": "dc9d0e2c58dba5121a1633bdb5b740641c9efaa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
