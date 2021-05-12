@@ -46,6 +46,30 @@
       },
       "revId": "fc098d780d5d8925db63271edc6be16435945988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4efd4db_90adb412",
+        "filename": "infra/tools/dockerbuild/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-12T04:13:49Z",
+      "side": 1,
+      "message": "Ah, good to know. Still I think it\u0027w worth changing just so it\u0027s clear we aren\u0027t doing something \"different\" (you could also add a comment referencing that example)",
+      "parentUuid": "48b6e679_114db1e4",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "fc098d780d5d8925db63271edc6be16435945988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
