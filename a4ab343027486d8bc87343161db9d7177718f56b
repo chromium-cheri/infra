@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8172a83d_56aeb71e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-12T15:55:44Z",
+      "side": 1,
+      "message": "This is before any concurrent ops are kicked off. Does this need to be switched?",
+      "parentUuid": "0f3ab52b_0826d31c",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a511d0a_c934e27c",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
         "patchSetId": 12
