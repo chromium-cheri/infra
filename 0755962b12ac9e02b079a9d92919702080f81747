@@ -16,6 +16,23 @@
       "message": "do we still want to have this?",
       "revId": "0755962b12ac9e02b079a9d92919702080f81747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7a663b_b2e7b317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-12T16:07:19Z",
+      "side": 1,
+      "message": "folks seem not to respect golint anyway (I see warnings often), so I don\u0027t see a regression at least.",
+      "revId": "0755962b12ac9e02b079a9d92919702080f81747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
