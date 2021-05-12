@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3727c3_b2cf5e7c",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/metrics/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T01:01:41Z",
+      "side": 0,
+      "message": "Oh yeah, this was a demo of getting host status events from a long time ago",
+      "revId": "750fa8228495ee639c89b2174c4cb99a9d088ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a417cea8_92dd5791",
