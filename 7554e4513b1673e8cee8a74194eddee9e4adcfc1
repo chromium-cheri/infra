@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c59fd421_023fbe5c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-05-12T20:08:58Z",
+      "side": 1,
+      "message": "yes, it\u0027s a response proto duplicated from google3 service. Should be here instead of fleet.proto as fleet.proto is only containing UFS\u0027s RPCs\u0027 related protos.",
+      "parentUuid": "10aec187_7e004fef",
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d64d6b8_bca29dee",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
         "patchSetId": 4
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "I kept it the same as the proto defined in google3: https://source.corp.google.com/piper///depot/google3/google/internal/chromeos/hwid/v2/hwid_service.proto;l\u003d116?q\u003dGetDutLabelResponse\n\nI can change it if it makes sense. WDYT?",
       "parentUuid": "3d64d6b8_bca29dee",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "7554e4513b1673e8cee8a74194eddee9e4adcfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b86023f_b72ca31c",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/hwid.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-05-12T20:08:58Z",
+      "side": 1,
+      "message": "just follow the aip.dev requirement, not all google3 protos follows these requirements though.",
+      "parentUuid": "711e27bc_2cea2ac3",
       "range": {
         "startLine": 28,
         "startChar": 25,
