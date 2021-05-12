@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c92f8b16_27546dde",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-12T00:13:22Z",
+      "side": 1,
+      "message": "Nothing is being filtered here so the url in the comment doesn\u0027t make sense to me. If this is about preserving sslice capacity, we should just say that.\n\nAlso, line below does the same thing, so perhaps we want to do the same thing there.\n\nBut, given that we are filtering some results, perhaps we might be over allocating slice capacity.",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67335e61_5e6ec7e3",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 4
@@ -49,6 +66,23 @@
       "side": 1,
       "message": "yes, it is the value of \"GOOS\" special variable. The way cross-compilation works in Go, is that you pass GOOS\u003dwindows env variable, e.g.\n\n  GOOS\u003dwindows go build",
       "parentUuid": "67335e61_5e6ec7e3",
+      "revId": "f9e292292c753e260896da38eac537c9d593c82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0087004_2dd56516",
+        "filename": "go/src/infra/tools/dirmd/read_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-12T00:13:22Z",
+      "side": 1,
+      "message": "Does this change mean that chromium/src output will change too? If so, do we foresee any issues?",
       "revId": "f9e292292c753e260896da38eac537c9d593c82f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
