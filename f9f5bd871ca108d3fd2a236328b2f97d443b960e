@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450fb716_cefe1e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-05-12T19:37:58Z",
+      "side": 1,
+      "message": "Unfortunately this broke GAE deploys: https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8847466579887768608/overview\n\nError message: # golang.org/x/net/http2\n/layers/google.go.appengine_gopath/gopath/src/golang.org/x/net/http2/client_conn_pool.go:305:6: undefined: errors.Is\n/layers/google.go.appengine_gopath/gopath/src/golang.org/x/net/http2/server.go:234:72: undefined: tls.VersionTLS13\n\nLooks like golang.org/x/net is no longer compatible with go113. I\u0027ll pin it to a previous version.\n\n",
+      "revId": "f9f5bd871ca108d3fd2a236328b2f97d443b960e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
