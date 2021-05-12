@@ -94,6 +94,30 @@
       },
       "revId": "d580a46f6051dac080e586456cc0330b11578725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59cd0e2d_73491328",
+        "filename": "build/packages/test_plan.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-12T14:30:34Z",
+      "side": 1,
+      "message": "Thanks.\n\nProbably mindless copy-pasta for most.\nFor some software that really must run on *every* LUCI bot, e.g. cipd itself,\nwe had to make pure 32-bit Win binaries to run on true 32-bit bots, which couldn\u0027t possibly run 64-bit code. I don\u0027t think we have such machines any more though, so perhaps we should get rid of them, too.",
+      "parentUuid": "8399c226_4b74e3e8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "d580a46f6051dac080e586456cc0330b11578725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
