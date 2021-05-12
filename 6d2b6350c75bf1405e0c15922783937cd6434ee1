@@ -16,6 +16,24 @@
       "message": "What is this (unrelated?) change?",
       "revId": "6d2b6350c75bf1405e0c15922783937cd6434ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d3b68c_0ea48f25",
+        "filename": "go/src/infra/cros/cmd/lucifer/admintaskcmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-12T01:18:43Z",
+      "side": 1,
+      "message": "It\u0027s a change to accommodate multi-DUTs use case in SSW, where we need differentiate different lucifer run for DUTs. I extracted it to an independent CL since it\u0027s not actually related to remove metrics.",
+      "parentUuid": "532220fb_693b9e6a",
+      "revId": "6d2b6350c75bf1405e0c15922783937cd6434ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
