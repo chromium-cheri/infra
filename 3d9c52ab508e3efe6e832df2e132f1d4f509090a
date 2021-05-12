@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6985b0_630df149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-12T20:01:26Z",
+      "side": 1,
+      "message": "Let\u0027s keep this for now.  The purpose of the prototype is also to provide a TLW for local development/experimentation.  Fleet TLW is not intended to be able to run locally/on workstation.",
+      "revId": "3d9c52ab508e3efe6e832df2e132f1d4f509090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
