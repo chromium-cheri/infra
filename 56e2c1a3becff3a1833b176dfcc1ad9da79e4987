@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c817dbf_05bd7589",
+        "filename": "go/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-12T23:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49bbc4ca_ee6b1ba0",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "56e2c1a3becff3a1833b176dfcc1ad9da79e4987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e898158_8145aa79",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-12T22:52:44Z",
       "side": 1,
       "message": "consider \n\n  if os.path.abspath(bootstrap.__file__) in (want, want + \u0027c\u0027):",
+      "revId": "56e2c1a3becff3a1833b176dfcc1ad9da79e4987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcad4f0c_9991c438",
+        "filename": "go/env.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-12T23:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e898158_8145aa79",
       "revId": "56e2c1a3becff3a1833b176dfcc1ad9da79e4987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
