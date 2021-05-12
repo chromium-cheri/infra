@@ -188,6 +188,30 @@
       },
       "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86860a7_0b490cfb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-12T00:41:15Z",
+      "side": 0,
+      "message": "For progress, I\u0027m fine with logging. But for results of operations, I\u0027m not fine with using logging.",
+      "parentUuid": "7c142b9a_fff61f85",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 26
+      },
+      "revId": "775a665f0b47edcd53cd81e72a33b88a36dbf244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f3ab52b_0826d31c",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-12T00:41:15Z",
+      "side": 1,
+      "message": "It depends -- and you probably want the LUCI logging facilities instead to be consistent with the other chrome infra tools.\n\nStandard output is usually reserved for non-optional output information while logs are for debugging. Because logs can typically be suppressed and/or output to /dev/null, those shouldn\u0027t be used for useful output of commands. There\u0027s a long tradition in UNIX tools of using standard output for results of operations, in this case output that includes relevant information (like batch id) would be best provided in the standard output so that other tools (and humans!) can use this information.",
+      "parentUuid": "fd2b315e_629e260c",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a511d0a_c934e27c",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
         "patchSetId": 12
