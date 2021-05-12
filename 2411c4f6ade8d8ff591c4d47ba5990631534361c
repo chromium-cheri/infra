@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b50b5c7_6a9e7206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-12T01:15:44Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2411c4f6ade8d8ff591c4d47ba5990631534361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f39ca5_872d5185",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-12T01:15:44Z",
+      "side": 1,
+      "message": "the message confusing, maybe shuffle the checks \n`\nif dutID \u003d\u003d \"\" \u0026\u0026 dutName \u003d\u003d \"\" {\n    return fmt.Errorf(\"Expecting dutID or dutName but both args are empty.\")\n}\nif dutID !\u003d \"\" \u0026\u0026 dutName !\u003d \"\" {\n    return fmt.Errorf(\"Expecting only one parameter from dutID, dutName\")\n} \nreturn nil\n`\n\nWhy we cannot allow pass two values?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "2411c4f6ade8d8ff591c4d47ba5990631534361c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
