@@ -5,6 +5,8 @@ package util
 
 import (
 	"testing"
+
+	"infra/cros/internal/assert"
 )
 
 func TestUnorderedEqual(t *testing.T) {
@@ -30,4 +32,16 @@ func TestUnorderedContains(t *testing.T) {
 	if UnorderedContains(a, c) {
 		t.Fatalf("UnorderedEqual: got true, expected false")
 	}
+}
+
+func TestHasSubarrString(t *testing.T) {
+	a := []string{"a", "b", "c", "d"}
+	b := []string{"b", "c"}
+	c := []string{"b", "d"}
+	d := []string{"a", "b", "c", "d", "e"}
+
+	assert.Assert(t, HasSubarrString(a, b))
+	assert.Assert(t, HasSubarrString(a, a))
+	assert.Assert(t, !HasSubarrString(a, c))
+	assert.Assert(t, !HasSubarrString(a, d))
 }

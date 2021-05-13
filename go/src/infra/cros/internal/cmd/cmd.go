@@ -12,6 +12,8 @@ import (
 	"os/exec"
 	"reflect"
 	"strings"
+
+	"infra/cros/internal/util"
 )
 
 // CommandRunner is the common interface for this module.
@@ -37,9 +39,12 @@ type FakeCommandRunner struct {
 	Stdout      string
 	Stderr      string
 	ExpectedCmd []string
-	ExpectedDir string
-	FailCommand bool
-	FailError   string
+	// ExpectedCmdPartial just needs to match some contiguous subarray of the
+	// command. Superceded by ExpectedCmd, if that field is set.
+	ExpectedCmdPartial []string
+	ExpectedDir        string
+	FailCommand        bool
+	FailError          string
 }
 
 // RunCommand runs a command (not actually).
@@ -52,6 +57,12 @@ func (c FakeCommandRunner) RunCommand(ctx context.Context, stdoutBuf, stderrBuf 
 			expectedCmd := strings.Join(c.ExpectedCmd, " ")
 			actualCmd := strings.Join(cmd, " ")
 			return fmt.Errorf("wrong cmd; expected %s got %s", expectedCmd, actualCmd)
+		}
+	} else if len(c.ExpectedCmdPartial) > 0 {
+		if !util.HasSubarrString(cmd, c.ExpectedCmdPartial) {
+			expectedCmd := strings.Join(c.ExpectedCmd, " ")
+			actualCmd := strings.Join(cmd, " ")
+			return fmt.Errorf("wrong cmd; %s did not contain %s", expectedCmd, actualCmd)
 		}
 	}
 	if c.ExpectedDir != "" {
