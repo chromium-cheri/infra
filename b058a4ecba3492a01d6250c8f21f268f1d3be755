@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "b058a4ecba3492a01d6250c8f21f268f1d3be755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e1e105_66a2c85e",
+        "filename": "go/src/infra/unifiedfleet/cmd/ufs-service/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-05-13T21:36:14Z",
+      "side": 1,
+      "message": "please add comments (the same as commit msg) here to explicitly indicate that it wants to block skylab tooling, and not client A,B,C",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 39
+      },
+      "revId": "b058a4ecba3492a01d6250c8f21f268f1d3be755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
