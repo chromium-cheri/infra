@@ -70,6 +70,24 @@
       "parentUuid": "f4870721_9db3f092",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd30f53c_c1dd231c",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-13T19:53:40Z",
+      "side": 1,
+      "message": "Right, but my point is the SchedulingUnit here is meaning different compare to the SchedulingUnit in UFS right?\n\n\nOk, so the getDut you mentioned in:\n\"\"\"\ndut, err :\u003d GetDut(name)\nif err !\u003d nil {\n   dutNames \u003d append(dutNames, dut.name)\n}\n\"\"\"\nis different compare to getDut you defined in this file then?\n\nWe can sync/clarify it a GVC if you want to save some cycle.",
+      "parentUuid": "97503517_55f4ee5b",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
