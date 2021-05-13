@@ -10,7 +10,7 @@ from .builder import Builder
 from . import util
 from . import source
 
-from .builder import InstallCipdPythonPackage, StageWheelForPackage
+from .builder import SetupPythonPackages, StageWheelForPackage
 
 
 class MySQLPython(Builder):
@@ -59,22 +59,19 @@ class MySQLPython(Builder):
           else:
             f.write(line)
 
+      env = {'LDFLAGS': '-lstdc++'}
       cmd = [
-        InstallCipdPythonPackage(system, wheel, tdir), '-m', 'pip', 'wheel',
-        '--no-deps',
-        '--only-binary=:all:',
-        '--wheel-dir', tdir,
-        '.',
+          SetupPythonPackages(system, wheel, tdir, env),
+          '-m',
+          'pip',
+          'wheel',
+          '--no-deps',
+          '--only-binary=:all:',
+          '--wheel-dir',
+          tdir,
+          '.',
       ]
 
-      util.check_run(
-          system,
-          dx,
-          tdir,
-          cmd,
-          cwd=build_dir,
-          env={
-            'LDFLAGS': '-lstdc++'
-          })
+      util.check_run(system, dx, tdir, cmd, cwd=build_dir, env=env)
 
       StageWheelForPackage(system, tdir, wheel)
