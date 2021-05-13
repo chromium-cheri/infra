@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaffc6d8_3823bdcf",
+        "filename": "go/src/infra/cros/karte/app/convert/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-05-13T20:18:18Z",
+      "side": 1,
+      "message": "flyby: use `switch src :\u003d src.(type) {` to avoid having to repeat the type that you\u0027re matching against. See https://golang.org/ref/spec#Type_switches",
+      "revId": "b5648dc11baf92bc6039de06c0e4cfc7bc4e2f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
