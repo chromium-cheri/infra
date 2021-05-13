@@ -16,6 +16,24 @@
       "message": "The return value may need include error here based on how you going to decide if a target is SchedulingUnit, you may need logic like:\n\nvar duts []*tls.Dut\ndut, err :\u003d GetDut(name)\nif err \u003d\u003d nil {\n    duts.append(dut)\n} else if status.Code(err) \u003d\u003d codes.NotFound {\n    getDUTsForSchedulingUnit(duts, name)....\n}\nelse {\n    return err\n}",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b682b4a9_a4794cd6",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T15:36:55Z",
+      "side": 1,
+      "message": "I split it to the two functions\n1) ListSchedulingUnitToResources. to get list of dut-names of unit\n2) get dut info per dut-name.\n\nit will simplify the flow and make it clear what for.\n\n\nfor ListSchedulingUnitToResources i will use logic like you mentioned.\n\nvar dutNames []string\nres, err :\u003d getSchedulingUnit(name)\nif err !\u003d nil {\n   //loop to get names from resepone\n   return dutNames\n}\ndut, err :\u003d GetDut(name)\nif err !\u003d nil {\n   dutNames \u003d append(dutNames, dut.name)\n} \nreturn dutNames, errors.New(the name is related to any dut-names)",
+      "parentUuid": "2691cce5_e0c7a89c",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
