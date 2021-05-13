@@ -52,6 +52,24 @@
       "parentUuid": "b682b4a9_a4794cd6",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97503517_55f4ee5b",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T19:17:27Z",
+      "side": 1,
+      "message": "the error from GetDut is device not found. we can tell generate it locally \n\nI think any setup in the lab is unit and scheduling unit is the unit agains which we scheduled the task/test.\n\nThe DUTs it self is our resources so the name is convert unit to resource-names.\n\nWe do not expect to get list of hostnames, as hostname is what known by tlw but not above. We use only resource-name which abstract hostname+port.\n\nListSchedulingUnitToResources: unit-name to list of resource names\nGetDut: get dut-info by resource-name (like what we have for particular DUT setup)",
+      "parentUuid": "f4870721_9db3f092",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
