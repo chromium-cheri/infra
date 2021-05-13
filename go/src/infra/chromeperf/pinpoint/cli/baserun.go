@@ -15,6 +15,7 @@
 package cli
 
 import (
+	"bufio"
 	"context"
 	"flag"
 	"fmt"
@@ -162,4 +163,33 @@ func wrapCommand(p Param, newCmd func() pinpointCommand) func() subcommands.Comm
 		cmd.RegisterFlags(p)
 		return wrappedPinpointCommand{cmd}
 	}
+}
+
+func promptRemove(path string) error {
+	if _, err := os.Stat(path); os.IsNotExist(err) {
+		return nil
+	}
+
+	// Return if it's not terminal
+	stat, err := os.Stdin.Stat()
+	if err != nil {
+		return errors.Annotate(err, "failed checking stdin stat").Err()
+	}
+	if (stat.Mode() & os.ModeCharDevice) == 0 {
+		return errors.Reason("file exist: %s", path).Err()
+	}
+
+	fmt.Printf("File %s exist, enter 'y' to force remove the file: ", path)
+	r := bufio.NewReader(os.Stdin)
+	l, err := r.ReadString('\n')
+	if err != nil {
+		return errors.Annotate(err, "failed reading line").Err()
+	}
+	if strings.TrimSpace(l) != "y" {
+		return errors.Reason("file exist: %s", path).Err()
+	}
+	if err := os.RemoveAll(path); err != nil {
+		return errors.Annotate(err, "failed removing: %s", path).Err()
+	}
+	return nil
 }

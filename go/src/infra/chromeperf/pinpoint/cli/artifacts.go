@@ -69,6 +69,18 @@ func (dam *downloadArtifactsMixin) doDownloadArtifacts(ctx context.Context, http
 }
 
 func (dam *downloadArtifactsMixin) downloadExperimentArtifacts(ctx context.Context, httpClient *http.Client, workDir string, job *proto.Job) error {
+	id, err := pinpoint.LegacyJobID(job.Name)
+	if err != nil {
+		return errors.Annotate(err, "failed parsing pinpoint job name").Err()
+	}
+	dst, err := filepath.Abs(filepath.Join(workDir, id))
+	if err != nil {
+		return errors.Annotate(err, "failed getting absolute file path from %q %q", workDir, id).Err()
+	}
+	if err := promptRemove(dst); err != nil {
+		return errors.Annotate(err, "cannot download artifacts").Err()
+	}
+
 	urls := make(abExperimentURLs)
 	if err := urls.fromJob(job, dam.selectArtifacts); err != nil {
 		return errors.Annotate(err, "failed filtering urls").Err()
@@ -83,18 +95,10 @@ func (dam *downloadArtifactsMixin) downloadExperimentArtifacts(ctx context.Conte
 	if err := downloadIsolatedURLs(ctx, isolatedclients, tmp, urls); err != nil {
 		return err
 	}
-	id, err := pinpoint.LegacyJobID(job.Name)
-	if err != nil {
-		return errors.Annotate(err, "failed parsing pinpoint job name").Err()
-	}
-	dst, err := filepath.Abs(filepath.Join(workDir, id))
-	if err != nil {
-		return errors.Annotate(err, "failed getting absolute file path from %q %q", workDir, id).Err()
-	}
 	if err := os.Rename(tmp, dst); err != nil {
 		return errors.Annotate(err, "failed renaming file from %q to %q", tmp, dst).Err()
 	}
-	logging.Infof(ctx, "Downloaded artifacts %q", dst)
+	logging.Infof(ctx, "Downloaded all artifacts to: %q", dst)
 	return nil
 }
 
@@ -122,6 +126,7 @@ func downloadIsolatedURLs(ctx context.Context, clients *isolatedClientsCache, ba
 			errs <- errors.Annotate(err, "failed downloading artifacts from isolated: %s", u).Err()
 			return
 		}
+		logging.Infof(ctx, "Downloaded artifacts from %q", u)
 		return
 	}
 	for path, u := range urls {
