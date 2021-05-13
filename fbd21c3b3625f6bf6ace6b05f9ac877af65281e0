@@ -16,6 +16,24 @@
       "message": "Maybe we can use this. https://pkg.go.dev/golang.org/x/sync/errgroup\nIt combines the function of errs and WaitGroup.",
       "revId": "fbd21c3b3625f6bf6ace6b05f9ac877af65281e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22290ed_05e6c78f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T02:48:31Z",
+      "side": 1,
+      "message": "That\u0027s insufficient in capturing all the errors like we do here.",
+      "parentUuid": "6504dc24_0d7030c0",
+      "revId": "fbd21c3b3625f6bf6ace6b05f9ac877af65281e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
