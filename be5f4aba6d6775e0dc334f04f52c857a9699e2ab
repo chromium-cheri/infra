@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8ff828_e9f4d8d9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "I think this is better written out to standard output so that tools parsing the output can look for the path.\n\nThis is better done in the `doDownloadArtifacts` function where we can take an io.Writer which represents the output stream.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9ae13e_05b473a7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "Does this really need to be informational? Maybe Debugf?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f8a427_016df525",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "Maybe \"Path\" instead of \"File\"?",
+      "range": {
+        "startLine": 182,
+        "startChar": 13,
+        "endLine": 182,
+        "endChar": 17
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc83bcec_addaa012",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "removal of",
+      "range": {
+        "startLine": 182,
+        "startChar": 47,
+        "endLine": 182,
+        "endChar": 53
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572c13eb_21f602ce",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "exists",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 26
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63d376e_51c04ab9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "This should take an io.Writer parameter, and print to that instead of assuming stdout.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ed0e3a_2c5920fb",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T06:24:23Z",
+      "side": 1,
+      "message": "exists",
+      "range": {
+        "startLine": 189,
+        "startChar": 29,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
