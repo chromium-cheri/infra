@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30fc534_e9965d35",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T18:00:25Z",
+      "side": 1,
+      "message": "Changed to jobRepoURLPath.",
+      "parentUuid": "7436174e_563a9bf5",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "2dbda645eeb0f96de9eaec442a4158e713236e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27b2712_04f55d4b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-13T17:55:15Z",
       "side": 1,
       "message": "This can be:\n```\n        u, err :\u003d url.Parse(rawProvisioningURL)\n\tif err !\u003d nil {\n\t\treturn nil, err\n\t}\n        u.Path \u003d  fmt.Sprintf(\"static/%s/autotest/packages\", crosVersion)\n\treturn \u0026u, nil\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 7
+      },
+      "revId": "2dbda645eeb0f96de9eaec442a4158e713236e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92da42d0_f846868b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T18:00:25Z",
+      "side": 1,
+      "message": "Done. I err on the verbose side too often.",
+      "parentUuid": "e27b2712_04f55d4b",
       "range": {
         "startLine": 116,
         "startChar": 1,
