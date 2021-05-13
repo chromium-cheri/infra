@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda37fc7_dcad5a73",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T18:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37d9943_6a9cdf1e",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7e70db_b90ce4bd",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4ced29_eba05e72",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T18:17:06Z",
+      "side": 1,
+      "message": "Done.\n\nTo answer Jack\u0027s question, we \"know\" it in the sense that other parts of autoserv depend on there to be no leading/trailing slashes. I am working on a separate CL to model it as a partial URL, since that\u0027s what it is.",
+      "parentUuid": "ed7e70db_b90ce4bd",
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e0469ce_b3f52b8a",
@@ -89,6 +131,30 @@
       "writtenOn": "2021-05-13T18:06:10Z",
       "side": 1,
       "message": "nit: not want, this is given/set?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022e845d_7ba6489d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T18:17:06Z",
+      "side": 1,
+      "message": "Yep, copy-paste error I think. Changed.",
+      "parentUuid": "8e0469ce_b3f52b8a",
       "range": {
         "startLine": 85,
         "startChar": 1,
