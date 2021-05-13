@@ -34,6 +34,24 @@
       "parentUuid": "2691cce5_e0c7a89c",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4870721_9db3f092",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-13T18:17:01Z",
+      "side": 1,
+      "message": "So based on your description, you do actually need return error from GetDut?\n\nAlso, it looks like what the function actually does is convert a UFS entity name(could be hostname of DUTs or name of SU) to a list of hostnames, in this case probably rename the function to avoid confusion(since it\u0027s not applies to just SchedulingUnit).",
+      "parentUuid": "b682b4a9_a4794cd6",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
