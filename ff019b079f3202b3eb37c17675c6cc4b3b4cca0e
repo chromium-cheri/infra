@@ -88,6 +88,24 @@
       "parentUuid": "97503517_55f4ee5b",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9944cc2c_231861df",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T20:06:30Z",
+      "side": 1,
+      "message": "yes, right.\n\nlet do sync after f20 meeting",
+      "parentUuid": "fd30f53c_c1dd231c",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
