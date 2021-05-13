@@ -40,3 +40,16 @@ func UnorderedContains(arr, has []string) bool {
 	}
 	return true
 }
+
+// HasSubarrString checks that the arr contains the specified subarr.
+func HasSubarrString(arr, subarr []string) bool {
+	if len(subarr) > len(arr) {
+		return false
+	}
+	for i := 0; i <= len(arr)-len(subarr); i += 1 {
+		if reflect.DeepEqual(arr[i:i+len(subarr)], subarr) {
+			return true
+		}
+	}
+	return false
+}
