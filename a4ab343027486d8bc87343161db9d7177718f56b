@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c76d471a_09b6f6ff",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T00:54:10Z",
+      "side": 1,
+      "message": "Yes. Please use the output stream associated with the application. This is because we could switch/change the output stream given that Application is an interface.\n\nhttps://pkg.go.dev/github.com/maruel/subcommands#Application",
+      "parentUuid": "8172a83d_56aeb71e",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 11
+      },
+      "revId": "a4ab343027486d8bc87343161db9d7177718f56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a511d0a_c934e27c",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
         "patchSetId": 12
