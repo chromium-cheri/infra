@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb6b491_a365ae74",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55b5ec2_7901125e",
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2ef70a_d2708c54",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-12T20:42:52Z",
       "side": 1,
       "message": "s//Package tlw provides an abstract representation of the TLW API which is used by recovery./",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 97
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348c16a4_f816d0ac",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc2ef70a_d2708c54",
       "range": {
         "startLine": 5,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac2d521_85df5437",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "3131d7ea_1f997ff7",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5d49b1_b4789921",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-05-12T20:42:52Z",
       "side": 1,
       "message": "should not use underscore names in Go\n\n resourceName",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce2bd51_fe9a7ebe",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Sorry. Too many protos. I was confused. Done",
+      "parentUuid": "aa5d49b1_b4789921",
       "range": {
         "startLine": 20,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38ad0bb_77f8c518",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eeb3bd7b_c984d3ee",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 81
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "566a11ad_788197b8",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-05-12T20:42:52Z",
       "side": 1,
       "message": "s//everything",
+      "range": {
+        "startLine": 50,
+        "startChar": 12,
+        "endLine": 50,
+        "endChar": 22
+      },
+      "revId": "b76baf87ca63b9c34fa80c79ed8480bd8f947983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185b255c_d0735892",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T00:53:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "566a11ad_788197b8",
       "range": {
         "startLine": 50,
         "startChar": 12,
