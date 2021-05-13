@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b1328df_4d7de15a",
+        "filename": "go/src/infra/cros/internal/cmd/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-13T21:45:46Z",
+      "side": 1,
+      "message": "What if neither are set?",
+      "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7677bff_1502e178",
         "filename": "go/src/infra/cros/internal/util/collections.go",
         "patchSetId": 3
