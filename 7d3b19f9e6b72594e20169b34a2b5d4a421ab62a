@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1723882c_84041910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-13T21:24:27Z",
+      "side": 1,
+      "message": "LGTM. Would have been better if we split the string at `/` and checked the first option",
+      "revId": "7d3b19f9e6b72594e20169b34a2b5d4a421ab62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
