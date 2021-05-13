@@ -16,6 +16,24 @@
       "message": "nit: since this always sets the label regardless of whether a version label already exists, would a better fn name be setCrosVersion?",
       "revId": "633d66dc1dec13eea87af41ae12e8f970ca8d702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9dbfe2_c13781d0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-13T16:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db23d8a_fee6b58b",
+      "revId": "633d66dc1dec13eea87af41ae12e8f970ca8d702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
