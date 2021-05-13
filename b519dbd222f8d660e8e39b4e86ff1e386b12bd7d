@@ -22,6 +22,30 @@
       },
       "revId": "b519dbd222f8d660e8e39b4e86ff1e386b12bd7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ccc34a_0b069f13",
+        "filename": "go/src/infra/chromeperf/doc/pinpoint/cli/job-presets.md",
+        "patchSetId": 19
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-13T04:10:13Z",
+      "side": 1,
+      "message": "It\u0027s meant to be similar to the example above. I had a typo in the \u0026batch_anchor_example block, it\u0027s fixed now.",
+      "parentUuid": "a40a6b7d_6c820157",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "b519dbd222f8d660e8e39b4e86ff1e386b12bd7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

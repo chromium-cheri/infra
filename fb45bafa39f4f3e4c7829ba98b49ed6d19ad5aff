@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42526217_245fafb1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-13T04:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e4903d_3a7c833f",
+      "range": {
+        "startLine": 281,
+        "startChar": 35,
+        "endLine": 281,
+        "endChar": 55
+      },
+      "revId": "fb45bafa39f4f3e4c7829ba98b49ed6d19ad5aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff60877_77610105",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379d211f_d0a15ca6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-13T04:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff60877_77610105",
+      "range": {
+        "startLine": 288,
+        "startChar": 41,
+        "endLine": 288,
+        "endChar": 61
+      },
+      "revId": "fb45bafa39f4f3e4c7829ba98b49ed6d19ad5aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d545e0d_b71b3eb2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-13T00:54:10Z",
       "side": 1,
       "message": "Please revert and use an output writer.",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "fb45bafa39f4f3e4c7829ba98b49ed6d19ad5aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4238d0_16c6227b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/results.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-13T04:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d545e0d_b71b3eb2",
       "range": {
         "startLine": 168,
         "startChar": 1,
