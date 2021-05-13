@@ -46,6 +46,30 @@
       },
       "revId": "e3a177b6736e18f6e7957c60ed18948bcfc8c282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d71b5e_f596caae",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-05-13T19:29:49Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "5a1096a3_159a25ff",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "e3a177b6736e18f6e7957c60ed18948bcfc8c282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
