@@ -16,6 +16,24 @@
       "message": "drive by comment, you\u0027re making too many packages (or alternatively, packages sliced in the wrong dimension).  As noted in the previous CL comment, all of these should be in a single datastore package.\n\nYes:\n\ndatastore package: read write constants types\nbigquery package: read write constants types\n...\n\nNo:\n\nread package: datastore bigquery ...\nwrite package: datastore bigquery ...\nconstants package: datastore bigquery ...\ntypes package: datastore bigquery ...",
       "revId": "f2ba8a65df44be581e0d0e882c7bc86a9359dfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d6372d_fbfa7fe0",
+        "filename": "go/src/infra/cros/karte/internal/constants/constants.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-13T18:08:22Z",
+      "side": 0,
+      "message": "Done. Packages consolidated into one package.",
+      "parentUuid": "fee02991_17572aa2",
+      "revId": "f2ba8a65df44be581e0d0e882c7bc86a9359dfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
