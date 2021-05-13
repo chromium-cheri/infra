@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed7e70db_b90ce4bd",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-13T18:09:03Z",
+      "side": 1,
+      "message": "do we know that crosVersion will always be passed without leading or trailing slashes? does that even matter?",
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e0469ce_b3f52b8a",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
         "patchSetId": 3
