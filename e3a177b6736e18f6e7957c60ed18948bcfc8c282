@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9758dfe5_ae6a71cc",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-05-13T16:06:03Z",
+      "side": 1,
+      "message": "shouldn\u0027t be this kept as 16.04, IIUC of the description?",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "e3a177b6736e18f6e7957c60ed18948bcfc8c282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
