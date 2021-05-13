@@ -16,6 +16,24 @@
       "message": "flyby: use `switch src :\u003d src.(type) {` to avoid having to repeat the type that you\u0027re matching against. See https://golang.org/ref/spec#Type_switches",
       "revId": "b5648dc11baf92bc6039de06c0e4cfc7bc4e2f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13722f96_e79be657",
+        "filename": "go/src/infra/cros/karte/app/convert/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-13T20:28:23Z",
+      "side": 1,
+      "message": "Thank you! That\u0027s actually really helpful. I was thinking there must be a better way to do this than casting the type to something I know it is.",
+      "parentUuid": "aaffc6d8_3823bdcf",
+      "revId": "b5648dc11baf92bc6039de06c0e4cfc7bc4e2f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
