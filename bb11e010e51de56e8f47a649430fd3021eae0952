@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa72bfa_13fa1e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T22:58:19Z",
+      "side": 1,
+      "message": "The primary user of this manifest is the Pinpoint CLI, when we re-run analysis over an already downloaded set of artifacts. We\u0027re using YAML because it\u0027s more human-readable so it\u0027s helpful for debugging.",
+      "parentUuid": "2499f08b_ad26e8f1",
+      "revId": "bb11e010e51de56e8f47a649430fd3021eae0952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bdf7037_4b89b3b0",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-13T20:43:28Z",
       "side": 1,
       "message": "nit: singular `artifactFile`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "bb11e010e51de56e8f47a649430fd3021eae0952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8f596a_54f1ca19",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-13T22:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdf7037_4b89b3b0",
       "range": {
         "startLine": 72,
         "startChar": 5,
