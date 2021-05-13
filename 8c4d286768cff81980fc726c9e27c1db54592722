@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ca88c3_cfe0ad85",
+        "filename": "go/src/infra/cros/internal/cmd/cmd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-13T21:47:45Z",
+      "side": 1,
+      "message": "Then we don\u0027t make any asserts on cmd contents. This is a common use case. More generally, most of the fields/features of the fake command runner are opt-in (e.g. whether or not to return specific stdout/stderr, which aspects of the invocation to assert on).",
+      "parentUuid": "1b1328df_4d7de15a",
+      "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7677bff_1502e178",
