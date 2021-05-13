@@ -17,9 +17,9 @@ package cli
 import (
 	"context"
 	"flag"
-	"fmt"
 	"io"
 	"io/ioutil"
+	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -165,9 +165,7 @@ func (wjm *waitForJobMixin) RegisterFlags(flags *flag.FlagSet, uc userConfig) {
 func (wjm *waitForJobMixin) waitForJob(
 	ctx context.Context,
 	c proto.PinpointClient,
-	j *proto.Job,
-	o io.Writer,
-) (*proto.Job, error) {
+	j *proto.Job) (*proto.Job, error) {
 	if !wjm.wait || j == nil {
 		return j, nil
 	}
@@ -183,13 +181,13 @@ func (wjm *waitForJobMixin) waitForJob(
 		}
 		if !wjm.quiet && lastJob.GetLastUpdateTime().AsTime() != resp.GetLastUpdateTime().AsTime() {
 			out := prototext.MarshalOptions{Multiline: true}.Format(lastJob)
-			fmt.Fprintln(o, out)
-			fmt.Fprintln(o, "--------------------------------")
+			log.Println(out)
+			log.Println("--------------------------------")
 		}
 		lastJob = resp
 		if s := lastJob.State; s != proto.Job_RUNNING && s != proto.Job_PENDING {
 			if !wjm.quiet {
-				fmt.Fprintf(o, "Final state for job %q: %v\n", lastJob.Name, s)
+				log.Printf("Final state for job %q: %v\n", lastJob.Name, s)
 			}
 			break
 		}
