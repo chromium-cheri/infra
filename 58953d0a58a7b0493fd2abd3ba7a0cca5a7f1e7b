@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2589f97_ec0fe07f",
+        "filename": "go/src/infra/cros/internal/util/collections.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-13T21:22:38Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to just squash the arrays and use regex or contains? This just seems expensive.",
+      "revId": "58953d0a58a7b0493fd2abd3ba7a0cca5a7f1e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
