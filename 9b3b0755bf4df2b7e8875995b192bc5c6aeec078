@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ded626_1c016b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-05-13T13:48:00Z",
+      "side": 1,
+      "message": "Let me know if https://source.chromium.org/chromium/infra/infra/+/main:bootstrap/cipd/doc/infra/tools/protoc/ is not necessary anymore, I can remove that in another CL.",
+      "revId": "9b3b0755bf4df2b7e8875995b192bc5c6aeec078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
