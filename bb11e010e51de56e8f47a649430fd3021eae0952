@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2499f08b_ad26e8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-13T20:43:28Z",
+      "side": 1,
+      "message": "do you expect to have any consumers of this manifest, besides the pinpoint cli? or is it primarily to persist some internal information between cli invocations?",
+      "revId": "bb11e010e51de56e8f47a649430fd3021eae0952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdf7037_4b89b3b0",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-13T20:43:28Z",
+      "side": 1,
+      "message": "nit: singular `artifactFile`?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "bb11e010e51de56e8f47a649430fd3021eae0952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
