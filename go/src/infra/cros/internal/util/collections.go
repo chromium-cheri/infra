@@ -7,6 +7,7 @@ package util
 
 import (
 	"reflect"
+	"strings"
 )
 
 // UnorderedEqual checks that the two arrays contain the same elements, but
@@ -39,4 +40,12 @@ func UnorderedContains(arr, has []string) bool {
 		}
 	}
 	return true
+}
+
+// HasSubarrString checks that the arr contains the specified subarr.
+func HasSubarrString(arr, subarr []string) bool {
+	arrStr := strings.Join(arr, ",")
+	subarrStr := strings.Join(subarr, ",")
+
+	return strings.Contains(arrStr, subarrStr)
 }

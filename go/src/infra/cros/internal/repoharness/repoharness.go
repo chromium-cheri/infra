@@ -382,16 +382,21 @@ func (r *RepoHarness) Checkout(manifestProject RemoteProject, branch, manifestFi
 		return "", errors.Annotate(err, "failed to clone remote manifest project").Err()
 	}
 
+	repoPath, err := repo.EnsureRepoTool()
+	if err != nil {
+		return "", errors.Annotate(err, "failed to ensure depot_tools on path").Err()
+	}
+
 	initArgs := repo.InitArgs{
 		ManifestURL:    manifestRepoCheckout,
 		ManifestBranch: branch,
 		ManifestFile:   manifestFile,
 	}
 	ctx := context.Background()
-	if err := repo.Init(ctx, checkoutPath, "repo", initArgs); err != nil {
+	if err := repo.Init(ctx, checkoutPath, repoPath, initArgs); err != nil {
 		return "", errors.Annotate(err, "failed to repo init").Err()
 	}
-	if err := repo.Sync(ctx, checkoutPath, "repo"); err != nil {
+	if err := repo.Sync(ctx, checkoutPath, repoPath); err != nil {
 		return "", errors.Annotate(err, "failed to repo sync").Err()
 	}
 
