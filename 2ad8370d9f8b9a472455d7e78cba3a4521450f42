@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a74b11f2_323be404",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-05-13T18:10:58Z",
+      "side": 1,
+      "message": "Should use:\n`path.Join(\"static\", crosVersion, \"autotest/packages\")`",
+      "parentUuid": "ed7e70db_b90ce4bd",
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e0469ce_b3f52b8a",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
         "patchSetId": 3
