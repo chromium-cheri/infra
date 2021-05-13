@@ -52,6 +52,24 @@
       "parentUuid": "35bb2217_51526b2b",
       "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1dae90_71470cc2",
+        "filename": "go/src/infra/cros/internal/util/collections.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-13T21:38:54Z",
+      "side": 1,
+      "message": "More so that that I\u0027m not sure that we want\nHasSubarrString([\"abc\", \"d\", \"e\"], [\"a\", \"b\", \"c\"]) \u003d\u003d true.",
+      "parentUuid": "2d5533bf_bf96fabf",
+      "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
