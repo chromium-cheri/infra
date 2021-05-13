@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e11634c_4fcce870",
+        "filename": "go/src/infra/cros/karte/internal/convert/convert.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-13T17:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9482860_3966bdae",
+      "revId": "1956d238202f10d1fd440bec1e6fbf66776214e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f2eb1b8_03f35618",
