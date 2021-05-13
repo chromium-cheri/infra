@@ -16,6 +16,23 @@
       "message": "Let me know if https://source.chromium.org/chromium/infra/infra/+/main:bootstrap/cipd/doc/infra/tools/protoc/ is not necessary anymore, I can remove that in another CL.",
       "revId": "9b3b0755bf4df2b7e8875995b192bc5c6aeec078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a342a1_c080b150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-13T18:54:52Z",
+      "side": 1,
+      "message": "lgtm; I think I need to also switch the recipe engine to the 3pp package, too",
+      "revId": "9b3b0755bf4df2b7e8875995b192bc5c6aeec078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
