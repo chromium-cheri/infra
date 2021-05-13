@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a1bd6a_4a3b9a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T01:52:05Z",
+      "side": 1,
+      "message": "Will merge tomorrow.",
+      "revId": "021f176c71a2363fdaa6ddc4e701a952e7214ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcda1983_5884eb74",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-05-13T01:04:00Z",
       "side": 1,
       "message": "probably need to return error also",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "021f176c71a2363fdaa6ddc4e701a952e7214ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743f2a0c_b04d2cc4",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T01:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcda1983_5884eb74",
       "range": {
         "startLine": 20,
         "startChar": 27,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a269eb03_600897fb",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T01:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0aa8b13_23b92515",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "021f176c71a2363fdaa6ddc4e701a952e7214ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b95d28ed_24571c90",
@@ -87,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f1e811_c5291758",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T01:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b95d28ed_24571c90",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "021f176c71a2363fdaa6ddc4e701a952e7214ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9784e23_e1589885",
@@ -100,6 +189,30 @@
       "writtenOn": "2021-05-13T01:04:00Z",
       "side": 1,
       "message": "Go constants are also PowerSupplyActionUnknown",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "021f176c71a2363fdaa6ddc4e701a952e7214ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b118b4_0be0335a",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-13T01:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9784e23_e1589885",
       "range": {
         "startLine": 74,
         "startChar": 1,
