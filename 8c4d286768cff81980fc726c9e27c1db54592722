@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7677bff_1502e178",
+        "filename": "go/src/infra/cros/internal/util/collections.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-13T21:32:29Z",
+      "side": 1,
+      "message": "Why not just \"\"?\n\nHow about the input arr \u003d [\u0027abcd,efgh\u0027,\u0027ijkl\u0027] and subarr \u003d [\u0027d\u0027, \u0027e\u0027]",
+      "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
