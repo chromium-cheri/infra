@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a82ad3b_2b7569bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-05-13T18:06:10Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37d9943_6a9cdf1e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-05-13T18:06:10Z",
+      "side": 1,
+      "message": "nit: This takes any URL can converts it to PkgStagingURL.\n`convertToPkgStagingURL()`.",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 32
+      },
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0469ce_b3f52b8a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/hostinfo_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-05-13T18:06:10Z",
+      "side": 1,
+      "message": "nit: not want, this is given/set?",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "2ad8370d9f8b9a472455d7e78cba3a4521450f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
