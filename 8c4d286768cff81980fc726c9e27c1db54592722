@@ -16,6 +16,24 @@
       "message": "Why not just \"\"?\n\nHow about the input arr \u003d [\u0027abcd,efgh\u0027,\u0027ijkl\u0027] and subarr \u003d [\u0027d\u0027, \u0027e\u0027]",
       "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bb2217_51526b2b",
+        "filename": "go/src/infra/cros/internal/util/collections.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-13T21:34:06Z",
+      "side": 1,
+      "message": "Oh, good catch. Wouldn\u0027t the empty string as a delimiter have the same problem? Maybe we need to go back to the more expensive approach, as any possible delimiter could show up inside of an element and yield false positives.",
+      "parentUuid": "f7677bff_1502e178",
+      "revId": "8c4d286768cff81980fc726c9e27c1db54592722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
