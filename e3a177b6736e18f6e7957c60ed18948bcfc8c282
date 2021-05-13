@@ -22,6 +22,30 @@
       },
       "revId": "e3a177b6736e18f6e7957c60ed18948bcfc8c282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1096a3_159a25ff",
+        "filename": "infra/config/subprojects/luci-py.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-13T19:16:08Z",
+      "side": 1,
+      "message": "description was about `luci-py-try-xenial-64`\n\nthe presubmit must be able to run most linuxes, so i don\u0027t think we need to be very careful here.",
+      "parentUuid": "9758dfe5_ae6a71cc",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "e3a177b6736e18f6e7957c60ed18948bcfc8c282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
