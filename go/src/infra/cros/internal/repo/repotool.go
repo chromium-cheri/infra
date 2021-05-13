@@ -10,18 +10,45 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io/ioutil"
 	"log"
 	"os"
+	"os/exec"
+	"path/filepath"
 	"strings"
 	"time"
 
 	"infra/cros/internal/cmd"
+	"infra/cros/internal/git"
+)
+
+const (
+	depotToolsURL string = "https://chromium.googlesource.com/chromium/tools/depot_tools"
 )
 
 var (
 	// CommandRunnerImpl exists for testing purposes.
 	CommandRunnerImpl cmd.CommandRunner = cmd.RealCommandRunner{}
 )
+
+// Ensure that the repo tool is installed. Returns path of tool and error.
+func EnsureRepoTool() (string, error) {
+	path, err := exec.LookPath("repo")
+	// Repo is already on the path.
+	if err == nil {
+		return path, nil
+	}
+
+	dir, err := ioutil.TempDir("", "depot_tools")
+	if err != nil {
+		return "", err
+	}
+
+	if err := git.Clone(depotToolsURL, dir); err != nil {
+		return "", err
+	}
+	return filepath.Join(dir, "repo"), nil
+}
 
 type InitArgs struct {
 	// --manifest-url/-u value, if any.

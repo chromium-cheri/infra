@@ -37,9 +37,12 @@ type FakeCommandRunner struct {
 	Stdout      string
 	Stderr      string
 	ExpectedCmd []string
-	ExpectedDir string
-	FailCommand bool
-	FailError   string
+	// ExpectedCmdPartial just needs to match some contiguous subarray of the
+	// command. Superceded by ExpectedCmd, if that field is set.
+	ExpectedCmdPartial []string
+	ExpectedDir        string
+	FailCommand        bool
+	FailError          string
 }
 
 // RunCommand runs a command (not actually).
@@ -52,6 +55,12 @@ func (c FakeCommandRunner) RunCommand(ctx context.Context, stdoutBuf, stderrBuf 
 			expectedCmd := strings.Join(c.ExpectedCmd, " ")
 			actualCmd := strings.Join(cmd, " ")
 			return fmt.Errorf("wrong cmd; expected %s got %s", expectedCmd, actualCmd)
+		}
+	} else if len(c.ExpectedCmdPartial) > 0 {
+		partialStr := strings.Join(c.ExpectedCmdPartial, " ")
+		cmdStr := strings.Join(cmd, " ")
+		if !strings.Contains(cmdStr, partialStr) {
+			return fmt.Errorf("wrong cmd; %s did not contain %s", cmdStr, partialStr)
 		}
 	}
 	if c.ExpectedDir != "" {
