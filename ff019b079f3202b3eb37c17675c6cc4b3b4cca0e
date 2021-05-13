@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2691cce5_e0c7a89c",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-13T04:24:20Z",
+      "side": 1,
+      "message": "The return value may need include error here based on how you going to decide if a target is SchedulingUnit, you may need logic like:\n\nvar duts []*tls.Dut\ndut, err :\u003d GetDut(name)\nif err \u003d\u003d nil {\n    duts.append(dut)\n} else if status.Code(err) \u003d\u003d codes.NotFound {\n    getDUTsForSchedulingUnit(duts, name)....\n}\nelse {\n    return err\n}",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
