@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b4c8ea_94e6ef6b",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T20:25:49Z",
+      "side": 1,
+      "message": "What\u0027s TargetUnit?  DUT?  or also other things like Labstation?  Suggest calling it TargetResource, I don\u0027t think we use the term \"unit\" anywhere.",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
