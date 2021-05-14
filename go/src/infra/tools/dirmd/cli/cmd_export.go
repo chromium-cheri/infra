@@ -49,7 +49,7 @@ func cmdExport() *subcommands.Command {
 			`))
 			r.Flags.StringVar(&r.formString, "form", "original", text.Doc(`
 				The form of the returned mapping.
-				Valid values: "original", "reduced", "computed", "full".
+				Valid values: "original", "reduced", "computed", "full", "computed-non-recursive".
 				See chrome.dir_meta.MappingForm protobuf enum for their descriptions.
 			`))
 			return r
@@ -80,15 +80,25 @@ func (r *exportRun) run(ctx context.Context, args []string) error {
 		r.roots = []string{"."}
 	}
 
-	formInt, ok := dirmdpb.MappingForm_value[strings.ToUpper(r.formString)]
-	if !ok {
-		return errors.Reason("invalid value of -form").Err()
+	form, err := r.parseForm()
+	if err != nil {
+		return err
 	}
-	form := dirmdpb.MappingForm(formInt)
 
 	mapping, err := dirmd.ReadMapping(ctx, form, r.roots...)
 	if err != nil {
 		return err
 	}
 	return r.writeMapping(mapping)
+}
+
+func (r *exportRun) parseForm() (dirmdpb.MappingForm, error) {
+	s := r.formString
+	s = strings.ReplaceAll(s, "-", "_")
+	s = strings.ToUpper(s)
+	formInt, ok := dirmdpb.MappingForm_value[s]
+	if !ok {
+		return 0, errors.Reason("invalid value of -form").Err()
+	}
+	return dirmdpb.MappingForm(formInt), nil
 }

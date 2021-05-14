@@ -10,9 +10,9 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
-	"go.chromium.org/luci/common/errors"
 
 	"infra/tools/dirmd"
+	dirmdpb "infra/tools/dirmd/proto"
 )
 
 func cmdCompute() *subcommands.Command {
@@ -21,9 +21,8 @@ func cmdCompute() *subcommands.Command {
 		ShortDesc: "compute metadata for the given target directories",
 		LongDesc: text.Doc(`
 			Compute metadata for the given target directories.
+			This is an alias for "dirmd export -form computed-non-recursive -root TARGET1 -root TARGET2...".
 
-			The output format is JSON form of chrome.dir_meta.Mapping protobuf
-			message, same as "export" subcommand.
 			The returned mapping contains entries only for the explicitly
 			specified target dirs. Each entry includes inherited metadata.
 
@@ -43,9 +42,8 @@ func cmdCompute() *subcommands.Command {
 			r := &computeRun{}
 			r.RegisterOutputFlag()
 
-			// -root does not have a default intentionally, otherwise it is easy
-			// to run `dirmd compute` from not a repo root and not notice the problem.
-			r.Flags.StringVar(&r.root, "root", "", "Path to the root directory")
+			// TODO(nodir): remove when all usages are gone.
+			r.Flags.String("root", "", "Deprecated, ignored")
 			return r
 		},
 	}
@@ -53,7 +51,6 @@ func cmdCompute() *subcommands.Command {
 
 type computeRun struct {
 	baseCommandRun
-	root string
 }
 
 func (r *computeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -62,11 +59,7 @@ func (r *computeRun) Run(a subcommands.Application, args []string, env subcomman
 }
 
 func (r *computeRun) run(ctx context.Context, targets []string) error {
-	if r.root == "" {
-		return errors.Reason("-root is required").Err()
-	}
-
-	mapping, err := dirmd.ReadComputed(r.root, targets...)
+	mapping, err := dirmd.ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED_NON_RECURSIVE, targets...)
 	if err != nil {
 		return err
 	}
