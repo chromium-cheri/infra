@@ -22,6 +22,30 @@
       },
       "revId": "faed6b672236d2c43a227c4f126bc638ce323087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804c9e98_0ac70a65",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T19:28:51Z",
+      "side": 1,
+      "message": "realpath is a function in GNU make, it will only resolve paths relative to the current working directory and not to things on the PATH. for example, $(realpath ls), in a makefile, returns the empty string rather than returning \"/usr/bin/ls\" or \"/bin/ls\".\n\nThe reason for adding this is the `sudo docker $(IENV...)` part down below. `sudo` removes entries from the PATH, so without this change it cannot find vpython. This is due to how env.py works.",
+      "parentUuid": "eeec604b_7f1a6a67",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "faed6b672236d2c43a227c4f126bc638ce323087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
