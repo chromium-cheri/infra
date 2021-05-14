@@ -22,6 +22,30 @@
       },
       "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea96008_3459ba55",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:02:04Z",
+      "side": 1,
+      "message": "So multi-dut introduces the Scheduling Unit for scheduling anything. From representation of running anything in the lab any Setup (DUT+servo+peripherals) in the lab represent itself as unit, then some unit can be combine together to represent more complex unit like DUT1+DUT2+servos+.... \n\nThe TargetUnit has meaning or tell which unit are you targeting. Probably just call it unit will be enough.",
+      "parentUuid": "87b4c8ea_94e6ef6b",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
