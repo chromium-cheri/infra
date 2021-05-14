@@ -10,42 +10,25 @@ import (
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
-	"go.chromium.org/luci/common/errors"
 
 	"infra/tools/dirmd"
+	dirmdpb "infra/tools/dirmd/proto"
 )
 
 func cmdCompute() *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: `compute -root ROOT TARGET1 [TARGET2...]`,
+		UsageLine: `compute DIR1 [DIR2...]`,
 		ShortDesc: "compute metadata for the given target directories",
 		LongDesc: text.Doc(`
-			Compute metadata for the given target directories.
-
-			The output format is JSON form of chrome.dir_meta.Mapping protobuf
-			message, same as "export" subcommand.
-			The returned mapping contains entries only for the explicitly
-			specified target dirs. Each entry includes inherited metadata.
-
-			Unlike export subcommand, this subcommand reads metadata from only the
-			targets and their ancestors up to the ROOT. This is different from export
-			subcommand which uses git-ls-files:
-			1) compute subcommand normally reads much fewer files.
-			2) compute subcommand does not respect git-ignored files.
-
-			The latter indicates a slightly different semantics, but this should not
-			make any difference in the vast majority of cases because it is confusing to
-			have git-ignored DIR_METADATA in the middle of the ancestry chain, which
-			might indicate that DIR_METADATA files are used incorrectly.
-			This can be fixed, but it would come with a performance penalty.
+			Compute metadata only for the given target directories, non-recursively.
+			This is an alias for "dirmd read -form computed-non-recursive TARGET1 TARGET2...".
 		`),
 		CommandRun: func() subcommands.CommandRun {
 			r := &computeRun{}
 			r.RegisterOutputFlag()
 
-			// -root does not have a default intentionally, otherwise it is easy
-			// to run `dirmd compute` from not a repo root and not notice the problem.
-			r.Flags.StringVar(&r.root, "root", "", "Path to the root directory")
+			// TODO(nodir): remove when all usages are gone.
+			r.Flags.String("root", "", "Deprecated, ignored")
 			return r
 		},
 	}
@@ -53,7 +36,6 @@ func cmdCompute() *subcommands.Command {
 
 type computeRun struct {
 	baseCommandRun
-	root string
 }
 
 func (r *computeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -61,12 +43,8 @@ func (r *computeRun) Run(a subcommands.Application, args []string, env subcomman
 	return r.done(ctx, r.run(ctx, args))
 }
 
-func (r *computeRun) run(ctx context.Context, targets []string) error {
-	if r.root == "" {
-		return errors.Reason("-root is required").Err()
-	}
-
-	mapping, err := dirmd.ReadComputed(r.root, targets...)
+func (r *computeRun) run(ctx context.Context, dirs []string) error {
+	mapping, err := dirmd.ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED_NON_RECURSIVE, dirs...)
 	if err != nil {
 		return err
 	}
