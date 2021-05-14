@@ -33,6 +33,24 @@
       "message": "does it need to be public? why not keep in internal?",
       "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75712832_67c7ed3e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T19:30:39Z",
+      "side": 1,
+      "message": "I discussed this with Allen over chat. The libraries here should be internal. However, when Karte has more functionality, we will need a public client library that mallet (for example) can use. When that day comes, we will create this library in a different location.",
+      "parentUuid": "3bda6386_33419b8f",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
