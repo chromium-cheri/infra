@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e3025c_d67ecf3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-14T01:41:38Z",
+      "side": 1,
+      "message": "PTAL. The sole purpose of this mechanical CL is to reduce the diff in the next CL, which actually matters.",
+      "revId": "9ef01dff942a86b07630dd0b857f4d90c7c5e413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
