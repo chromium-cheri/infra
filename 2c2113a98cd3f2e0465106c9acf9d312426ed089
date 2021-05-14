@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c043ac0e_79045aec",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T20:46:42Z",
+      "side": 1,
+      "message": "More or less straight copies from test_harness.go.",
+      "revId": "2c2113a98cd3f2e0465106c9acf9d312426ed089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
