@@ -94,6 +94,30 @@
       },
       "revId": "faed6b672236d2c43a227c4f126bc638ce323087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5d31c4_9b343a97",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T23:48:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c111c6e4_ec5fed83",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "faed6b672236d2c43a227c4f126bc638ce323087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
