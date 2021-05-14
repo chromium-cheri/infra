@@ -201,6 +201,7 @@ func newTelemetryBenchmark(benchmark, measurement, story string, storyTags, extr
 
 func scheduleTelemetryJob(e *experimentTelemetryRun,
 	wg *sync.WaitGroup,
+	rate_limiter chan bool,
 	errC chan error,
 	ctx context.Context,
 	o io.Writer,
@@ -210,6 +211,7 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 	bot_cfg, benchmark, measurement, story string,
 	storyTags, extraArgs []string) {
 	defer wg.Done()
+	defer func() { <-rate_limiter }()
 	js := &proto.JobSpec{
 		BatchId:        batch_id,
 		ComparisonMode: proto.JobSpec_PERFORMANCE,
@@ -243,9 +245,16 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 		return
 	}
 	fmt.Printf("Pinpoint job scheduled: %s\n", jobURL)
+}
 
-	// Wait and download all jobs
-	j, err = e.waitForJob(ctx, c, j, o)
+func waitAndDownloadJob(e *experimentTelemetryRun,
+	wg *sync.WaitGroup,
+	errC chan error,
+	ctx context.Context,
+	o io.Writer,
+	c proto.PinpointClient,
+	j *proto.Job) {
+	j, err := e.waitForJob(ctx, c, j, o)
 	if err != nil {
 		errC <- err
 		return
@@ -274,19 +283,22 @@ func runBatchJob(e *experimentTelemetryRun,
 	batch_id string,
 	batch_experiments []telemetryBatchExperiment,
 	experiment *proto.Experiment) {
+	rate_limiter := make(chan bool, MAX_CONCURRENCY)
 	for _, config := range batch_experiments {
 		for _, bot_config := range config.Configs {
 			for _, story := range config.Stories {
 				wg.Add(1)
-				go scheduleTelemetryJob(e, wg, errC, ctx, o, c, batch_id,
-					experiment, bot_config, config.Benchmark,
+				rate_limiter <- true
+				go scheduleTelemetryJob(e, wg, rate_limiter, errC, ctx, o,
+					c, batch_id, experiment, bot_config, config.Benchmark,
 					config.Measurement, story,
 					[]string{}, config.ExtraArgs)
 			}
 			if len(config.StoryTags) > 0 {
 				wg.Add(1)
-				go scheduleTelemetryJob(e, wg, errC, ctx, o, c, batch_id,
-					experiment, bot_config, config.Benchmark,
+				rate_limiter <- true
+				go scheduleTelemetryJob(e, wg, rate_limiter, errC, ctx, o,
+					c, batch_id, experiment, bot_config, config.Benchmark,
 					config.Measurement, "",
 					config.StoryTags, config.ExtraArgs)
 			}
