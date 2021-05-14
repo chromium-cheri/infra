@@ -225,7 +225,9 @@ func ReadComputed(root string, targets ...string) (*Mapping, error) {
 		}
 	}
 
-	r.ComputeAll()
+	if err := r.ComputeAll(); err != nil {
+		return nil, err
+	}
 
 	// Filter by targets.
 	ret := NewMapping(len(targets))
