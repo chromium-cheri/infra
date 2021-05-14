@@ -19,6 +19,9 @@ func TestRead(t *testing.T) {
 	t.Parallel()
 
 	testDataKey := "go/src/infra/tools/dirmd/testdata"
+	dummyRepos := map[string]*dirmdpb.Repo{
+		".": {Imports: map[string]*dirmdpb.Metadata{}},
+	}
 
 	Convey(`ReadMapping`, t, func() {
 		ctx := context.Background()
@@ -58,6 +61,7 @@ func TestRead(t *testing.T) {
 					// "subdir_with_owners/empty_subdir" is not present because it has
 					// no metadata.
 				},
+				Repos: dummyRepos,
 			})
 		})
 
@@ -91,6 +95,7 @@ func TestRead(t *testing.T) {
 					// "subdir_with_owners/empty_subdir" is not present because it has
 					// no metadata.
 				},
+				Repos: dummyRepos,
 			})
 		})
 
@@ -134,6 +139,7 @@ func TestRead(t *testing.T) {
 						},
 					},
 				},
+				Repos: dummyRepos,
 			})
 		})
 
@@ -166,6 +172,44 @@ func TestRead(t *testing.T) {
 						Monorail: &dirmdpb.Monorail{
 							Project:   "chromium",
 							Component: "Some>Component",
+						},
+					},
+				},
+				Repos: dummyRepos,
+			})
+		})
+
+		Convey(`Computed with imports`, func() {
+			importsKey := testDataKey + "/imports"
+			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, "testdata/imports")
+			So(err, ShouldBeNil)
+			So(m.Proto(), ShouldResembleProto, &dirmdpb.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					importsKey: {
+						TeamEmail: "team-email@chromium.org",
+					},
+					importsKey + "/subdir": {
+						TeamEmail: "team-email@chromium.org",
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium", // from FOO_METADATA
+							Component: "bar",      // from BAR_METADATA
+						},
+					},
+				},
+				Repos: map[string]*dirmdpb.Repo{
+					".": {
+						Imports: map[string]*dirmdpb.Metadata{
+							"//" + importsKey + "/import-files/FOO_METADATA": {
+								Monorail: &dirmdpb.Monorail{
+									Project:   "chromium",
+									Component: "foo",
+								},
+							},
+							"//" + importsKey + "/import-files/BAR_METADATA": {
+								Monorail: &dirmdpb.Monorail{
+									Component: "bar",
+								},
+							},
 						},
 					},
 				},
@@ -202,6 +246,7 @@ func TestRead(t *testing.T) {
 						},
 					},
 				},
+				Repos: dummyRepos,
 			})
 		})
 	})

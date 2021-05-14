@@ -40,28 +40,27 @@ func init() {
 	}
 }
 
+// ReadFile reads metadata from a file.
+func ReadFile(fileName string) (*dirmdpb.Metadata, error) {
+	contents, err := ioutil.ReadFile(fileName)
+	if err != nil {
+		return nil, err
+	}
+
+	ret := &dirmdpb.Metadata{}
+	return ret, prototext.Unmarshal(contents, ret)
+}
+
 // ReadMetadata reads metadata from a single directory.
 // See also ReadMapping.
 //
 // Returns (nil, nil) if the metadata is not defined.
 func ReadMetadata(dir string) (*dirmdpb.Metadata, error) {
-	fullPath := filepath.Join(dir, Filename)
-	contents, err := ioutil.ReadFile(fullPath)
-	switch {
-	case os.IsNotExist(err):
-		// Try the legacy file.
-		md, _, err := ReadOwners(dir)
-		return md, err
-
-	case err != nil:
-		return nil, err
+	md, err := ReadFile(filepath.Join(dir, Filename))
+	if os.IsNotExist(err) {
+		md, _, err = ReadOwners(dir)
 	}
-
-	var ret dirmdpb.Metadata
-	if err := prototext.Unmarshal(contents, &ret); err != nil {
-		return nil, errors.Annotate(err, "failed to parse %q", fullPath).Err()
-	}
-	return &ret, nil
+	return md, err
 }
 
 // ReadMapping reads all metadata from files in git in the given directories.
@@ -92,7 +91,8 @@ func ReadMapping(ctx context.Context, form dirmdpb.MappingForm, dirs ...string) 
 	}
 
 	// Group all dirs by the repo root.
-	byRepoRoot, err := dirsByRepoRoot(ctx, dirs)
+	// Unlike Mapping.Repos, a mapping key is an absolute os-native file path.
+	repos, err := dirsByRepoRoot(ctx, dirs)
 	if err != nil {
 		return nil, err
 	}
@@ -102,19 +102,26 @@ func ReadMapping(ctx context.Context, form dirmdpb.MappingForm, dirs ...string) 
 		semReadMetadata: semaphore.NewWeighted(int64(runtime.NumCPU())),
 	}
 	// Find the metadata root, i.e. the root dir of the root repo.
-	if r.Root, err = findMetadataRoot(byRepoRoot); err != nil {
+	if r.Root, err = findMetadataRoot(repos); err != nil {
 		return nil, err
 	}
 
 	// Read the metadata files concurrently.
 	eg, ctx := errgroup.WithContext(ctx)
 	defer eg.Wait()
-	for repoRoot, repoDirs := range byRepoRoot {
-		repoRoot := repoRoot
-		for _, dir := range removeRedundantDirs(repoDirs...) {
+	for _, repo := range repos {
+		repo := repo
+
+		relRepoPath, err := filepath.Rel(r.Root, repo.absRoot)
+		if err != nil {
+			return nil, err
+		}
+		r.Repos[filepath.FromSlash(relRepoPath)] = &repo.Repo
+
+		for _, dir := range removeRedundantDirs(repo.dirs...) {
 			dir := dir
 			eg.Go(func() error {
-				err := r.ReadGitFiles(ctx, repoRoot, dir, form == dirmdpb.MappingForm_FULL)
+				err := r.ReadGitFiles(ctx, repo, dir, form == dirmdpb.MappingForm_FULL)
 				return errors.Annotate(err, "failed to process %q", dir).Err()
 			})
 		}
@@ -133,10 +140,16 @@ func ReadMapping(ctx context.Context, form dirmdpb.MappingForm, dirs ...string) 
 	return &r.Mapping, err
 }
 
+type repoInfo struct {
+	dirmdpb.Repo
+	absRoot string
+	dirs    []string
+}
+
 // findMetadataRoot returns the root directory of the root repo.
-func findMetadataRoot(byRepoRoot map[string][]string) (string, error) {
-	rootSlice := make([]string, 0, len(byRepoRoot))
-	for rr := range byRepoRoot {
+func findMetadataRoot(repos map[string]*repoInfo) (string, error) {
+	rootSlice := make([]string, 0, len(repos))
+	for rr := range repos {
 		rootSlice = append(rootSlice, rr)
 	}
 	sort.Strings(rootSlice)
@@ -154,10 +167,10 @@ func findMetadataRoot(byRepoRoot map[string][]string) (string, error) {
 }
 
 // dirsByRepoRoot groups directories by the root of the git repo they reside in.
-func dirsByRepoRoot(ctx context.Context, dirs []string) (map[string][]string, error) {
+func dirsByRepoRoot(ctx context.Context, dirs []string) (map[string]*repoInfo, error) {
 	var mu sync.Mutex
 	// Most likely, dirs are in different repos, so allocate len(dirs) entries.
-	ret := make(map[string][]string, len(dirs))
+	ret := make(map[string]*repoInfo, len(dirs))
 	eg, ctx := errgroup.WithContext(ctx)
 	for _, dir := range dirs {
 		dir := dir
@@ -167,11 +180,19 @@ func dirsByRepoRoot(ctx context.Context, dirs []string) (map[string][]string, er
 			if err != nil {
 				return err
 			}
-			repoRoot := string(bytes.TrimSpace(stdout))
+			absRoot := string(bytes.TrimSpace(stdout))
 
 			mu.Lock()
-			ret[repoRoot] = append(ret[repoRoot], dir)
-			mu.Unlock()
+			defer mu.Unlock()
+			repo := ret[absRoot]
+			if repo == nil {
+				repo = &repoInfo{
+					Repo:    dirmdpb.Repo{Imports: map[string]*dirmdpb.Metadata{}},
+					absRoot: absRoot,
+				}
+				ret[absRoot] = repo
+			}
+			repo.dirs = append(repo.dirs, dir)
 			return nil
 		})
 	}
@@ -257,9 +278,9 @@ type mappingReader struct {
 //
 // It uses "git-ls-files <dir>" to discover the files, so for example it ignores
 // files outside of the repo. See more in `git ls-files -help`.
-func (r *mappingReader) ReadGitFiles(ctx context.Context, absRepoRoot, absTreeRoot string, preserveFileStructure bool) error {
+func (r *mappingReader) ReadGitFiles(ctx context.Context, repo *repoInfo, absTreeRoot string, preserveFileStructure bool) error {
 	// First, determine the key prefix.
-	keyPrefixNative, err := filepath.Rel(r.Root, absRepoRoot)
+	keyPrefixNative, err := filepath.Rel(r.Root, repo.absRoot)
 	if err != nil {
 		return err
 	}
@@ -272,7 +293,7 @@ func (r *mappingReader) ReadGitFiles(ctx context.Context, absRepoRoot, absTreeRo
 	// metadata files.
 
 	eg.Go(func() error {
-		cmd := exec.CommandContext(ctx, gitBinary, "-C", absRepoRoot, "ls-files", "--full-name", absTreeRoot)
+		cmd := exec.CommandContext(ctx, gitBinary, "-C", repo.absRoot, "ls-files", "--full-name", absTreeRoot)
 		stdout, err := cmd.StdoutPipe()
 		if err != nil {
 			return err
@@ -314,16 +335,38 @@ func (r *mappingReader) ReadGitFiles(ctx context.Context, absRepoRoot, absTreeRo
 				}
 				defer r.semReadMetadata.Release(1)
 
-				absDir := filepath.Join(absRepoRoot, filepath.FromSlash(relDir))
-				switch md, err := ReadMetadata(absDir); {
+				absDir := filepath.Join(repo.absRoot, filepath.FromSlash(relDir))
+				md, err := ReadMetadata(absDir)
+				switch {
 				case err != nil:
 					return errors.Annotate(err, "failed to read metadata from %q", absDir).Err()
-				case md != nil:
-					r.mu.Lock()
-					r.Dirs[key] = md
-					r.mu.Unlock()
+				case md == nil:
+					return nil
 				}
 
+				r.mu.Lock()
+				defer r.mu.Unlock()
+
+				r.Dirs[key] = md
+
+				// If the file imports other files, read them too.
+				for _, im := range md.Imports {
+					im := im
+					if _, ok := repo.Imports[im]; !ok {
+						repo.Imports[im] = nil // mark as seen
+						eg.Go(func() error {
+							importFileName := filepath.Join(repo.absRoot, filepath.FromSlash(strings.TrimPrefix(im, "//")))
+							md, err := ReadFile(importFileName)
+							if err != nil {
+								return errors.Annotate(err, "failed to read %q", importFileName).Err()
+							}
+							r.mu.Lock()
+							repo.Imports[im] = md
+							r.mu.Unlock()
+							return nil
+						})
+					}
+				}
 				return nil
 			})
 		}
@@ -335,6 +378,8 @@ func (r *mappingReader) ReadGitFiles(ctx context.Context, absRepoRoot, absTreeRo
 
 // readUpMissing reads metadata of directories on the node path from target to
 // root, and stops as soon as it finds a directory with metadata.
+//
+// TODO(crbug.com/1179786): populate Mapping.Repos[i].Imports.
 func (r *mappingReader) readUpMissing(target string) error {
 	root := filepath.Clean(r.Root)
 	target = filepath.Clean(target)
