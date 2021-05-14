@@ -15,7 +15,7 @@ func TestReadActionEntityFromEmptyDatastore(t *testing.T) {
 	t.Parallel()
 	ctx := gaetesting.TestingContext()
 	datastore.GetTestable(ctx).Consistent(true)
-	entities, err := ActionEntities(ctx, 100)
+	entities, err := GetActionEntities(ctx, 100)
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
@@ -33,7 +33,7 @@ func TestReadSingleActionEntityFromDatastore(t *testing.T) {
 	}); err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
-	entities, err := ActionEntities(ctx, 100)
+	entities, err := GetActionEntities(ctx, 100)
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
