@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"fmt"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -101,36 +102,70 @@ func ReadMapping(ctx context.Context, form dirmdpb.MappingForm, dirs ...string) 
 		Mapping:         *NewMapping(0),
 		semReadMetadata: semaphore.NewWeighted(int64(runtime.NumCPU())),
 	}
+	r.eg, ctx = errgroup.WithContext(ctx)
+	defer r.eg.Wait()
+
 	// Find the metadata root, i.e. the root dir of the root repo.
 	if r.Root, err = findMetadataRoot(byRepoRoot); err != nil {
 		return nil, err
 	}
 
 	// Read the metadata files concurrently.
-	eg, ctx := errgroup.WithContext(ctx)
-	defer eg.Wait()
 	for repoRoot, repoDirs := range byRepoRoot {
 		repoRoot := repoRoot
-		for _, dir := range removeRedundantDirs(repoDirs...) {
-			dir := dir
-			eg.Go(func() error {
-				err := r.ReadGitFiles(ctx, repoRoot, dir, form == dirmdpb.MappingForm_FULL)
-				return errors.Annotate(err, "failed to process %q", dir).Err()
-			})
+
+		if form == dirmdpb.MappingForm_COMPUTED_NON_RECURSIVE {
+			for _, dir := range repoDirs {
+				dir := dir
+				r.eg.Go(func() error {
+					err := r.readUpMissing(ctx, repoRoot, dir)
+					return errors.Annotate(err, "failed to process %q", dir).Err()
+				})
+			}
+		} else {
+
+			repoDirs = removeRedundantDirs(repoDirs...)
+			for _, dir := range repoDirs {
+				dir := dir
+				r.eg.Go(func() error {
+					err := r.ReadGitFiles(ctx, repoRoot, dir, form == dirmdpb.MappingForm_FULL)
+					return errors.Annotate(err, "failed to process %q", dir).Err()
+				})
+			}
 		}
 	}
-	if err := eg.Wait(); err != nil {
+	if err := r.eg.Wait(); err != nil {
 		return nil, err
 	}
 
 	// Finally, bring the mapping to the desired form.
 	switch form {
+	case dirmdpb.MappingForm_COMPUTED_NON_RECURSIVE:
+		if err := r.Mapping.ComputeAll(); err != nil {
+			return nil, err
+		}
+		// Trim down the mapping.
+		ret := NewMapping(len(dirs))
+		for _, target := range dirs {
+			key, err := r.DirKey(target)
+			if err != nil {
+				panic(err) // Impossible: we have just used these paths above.
+			}
+			ret.Dirs[key] = r.Mapping.Dirs[key]
+		}
+		return ret, nil
+
 	case dirmdpb.MappingForm_REDUCED:
-		err = r.Mapping.Reduce()
+		if err := r.Mapping.Reduce(); err != nil {
+			return nil, err
+		}
 	case dirmdpb.MappingForm_COMPUTED, dirmdpb.MappingForm_FULL:
-		err = r.Mapping.ComputeAll()
+		if err := r.Mapping.ComputeAll(); err != nil {
+			return nil, err
+		}
 	}
-	return &r.Mapping, err
+
+	return &r.Mapping, nil
 }
 
 // findMetadataRoot returns the root directory of the root repo.
@@ -209,37 +244,6 @@ func removeRedundantDirs(dirs ...string) []string {
 	return ret
 }
 
-// ReadComputed returns computed metadata for the target directories.
-// All returned metadata includes inherited metadata, starting from root.
-// The returned mapping includes entries only for targets.
-//
-// Reads metadata files only for directories that are on the node path from
-// root to each of the targets. In particular, does not necessarily read
-// the entire tree under root, so this is more efficient than ReadMapping.
-func ReadComputed(root string, targets ...string) (*Mapping, error) {
-	r := &mappingReader{Root: root}
-	for _, target := range targets {
-		if err := r.readUpMissing(target); err != nil {
-			return nil, errors.Annotate(err, "failed to read metadata for %q", target).Err()
-		}
-	}
-
-	if err := r.ComputeAll(); err != nil {
-		return nil, err
-	}
-
-	// Filter by targets.
-	ret := NewMapping(len(targets))
-	for _, target := range targets {
-		key, err := r.DirKey(target)
-		if err != nil {
-			panic(err) // Impossible: we have just used these paths above.
-		}
-		ret.Dirs[key] = r.Mapping.Dirs[key]
-	}
-	return ret, nil
-}
-
 // mappingReader reads Mapping from the file system.
 type mappingReader struct {
 	// Root is an absolute path to the metadata root directory.
@@ -251,6 +255,7 @@ type mappingReader struct {
 
 	mu              sync.Mutex
 	semReadMetadata *semaphore.Weighted
+	eg              *errgroup.Group
 }
 
 // ReadGitFiles reads metadata files-in-git under dir and adds them to r.Mapping.
@@ -265,114 +270,106 @@ func (r *mappingReader) ReadGitFiles(ctx context.Context, absRepoRoot, absTreeRo
 	}
 	keyPrefix := filepath.ToSlash(keyPrefixNative)
 
-	eg, ctx := errgroup.WithContext(ctx)
-	defer eg.Wait()
-
 	// Concurrently start `git ls-files`, read its output and read the discovered
 	// metadata files.
 
-	eg.Go(func() error {
-		cmd := exec.CommandContext(ctx, gitBinary, "-C", absRepoRoot, "ls-files", "--full-name", absTreeRoot)
-		stdout, err := cmd.StdoutPipe()
-		if err != nil {
+	cmd := exec.CommandContext(ctx, gitBinary, "-C", absRepoRoot, "ls-files", "--full-name", absTreeRoot)
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+	if err := cmd.Start(); err != nil {
+		return errors.Annotate(err, "failed to start `git ls-files`").Err()
+	}
+	defer cmd.Wait() // do not exit the func until the subprocess exits.
+
+	seen := stringset.New(0)
+	scan := bufio.NewScanner(stdout)
+	for scan.Scan() {
+		relFileName := scan.Text()      // slash-separated, relative to repo root
+		relDir := path.Dir(relFileName) // slash-separated, relative to repo root
+		key := path.Join(keyPrefix, relDir)
+
+		if preserveFileStructure {
+			// Ensure the existence of the directory is recorded even if there is no metadata.
+			r.mu.Lock()
+			if _, ok := r.Dirs[key]; !ok {
+				r.Dirs[key] = nil
+			}
+			r.mu.Unlock()
+		}
+
+		if base := path.Base(relFileName); base != Filename && base != OwnersFilename {
+			// Not a metadata file.
+			continue
+		}
+		if !seen.Add(relDir) {
+			// Already seen this dir.
+			continue
+		}
+
+		absDir := filepath.Join(absRepoRoot, filepath.FromSlash(relDir))
+		r.goReadDir(ctx, absDir, key)
+	}
+	return scan.Err()
+}
+
+func (r *mappingReader) goReadDir(ctx context.Context, absDir, key string) {
+	// Schedule a read.
+	r.eg.Go(func() error {
+		if err := r.semReadMetadata.Acquire(ctx, 1); err != nil {
 			return err
 		}
-		if err := cmd.Start(); err != nil {
-			return errors.Annotate(err, "failed to start `git ls-files`").Err()
+		defer r.semReadMetadata.Release(1)
+
+		md, err := ReadMetadata(absDir)
+		switch {
+		case err != nil:
+			return errors.Annotate(err, "failed to read metadata from %q", absDir).Err()
+		case md == nil:
+			return nil
 		}
-		defer cmd.Wait() // do not exit the func until the subprocess exits.
 
-		seen := stringset.New(0)
-		scan := bufio.NewScanner(stdout)
-		for scan.Scan() {
-			relFileName := scan.Text()      // slash-separated, relative to repo root
-			relDir := path.Dir(relFileName) // slash-separated, relative to repo root
-			key := path.Join(keyPrefix, relDir)
+		r.mu.Lock()
+		defer r.mu.Unlock()
 
-			if preserveFileStructure {
-				// Ensure the existence of the directory is recorded even if there is no metadata.
-				r.mu.Lock()
-				if _, ok := r.Dirs[key]; !ok {
-					r.Dirs[key] = nil
-				}
-				r.mu.Unlock()
-			}
-
-			if base := path.Base(relFileName); base != Filename && base != OwnersFilename {
-				// Not a metadata file.
-				continue
-			}
-			if !seen.Add(relDir) {
-				// Already seen this dir.
-				continue
-			}
-
-			// Schedule a read.
-			eg.Go(func() error {
-				if err := r.semReadMetadata.Acquire(ctx, 1); err != nil {
-					return err
-				}
-				defer r.semReadMetadata.Release(1)
-
-				absDir := filepath.Join(absRepoRoot, filepath.FromSlash(relDir))
-				switch md, err := ReadMetadata(absDir); {
-				case err != nil:
-					return errors.Annotate(err, "failed to read metadata from %q", absDir).Err()
-				case md != nil:
-					r.mu.Lock()
-					r.Dirs[key] = md
-					r.mu.Unlock()
-				}
-
-				return nil
-			})
-		}
-		return scan.Err()
+		r.Dirs[key] = md
+		return nil
 	})
-
-	return eg.Wait()
 }
 
 // readUpMissing reads metadata of directories on the node path from target to
 // root, and stops as soon as it finds a directory with metadata.
-func (r *mappingReader) readUpMissing(target string) error {
-	root := filepath.Clean(r.Root)
-	target = filepath.Clean(target)
+func (r *mappingReader) readUpMissing(ctx context.Context, root, dir string) error {
+	key, err := r.DirKey(dir)
+	if err != nil {
+		return err
+	}
 
 	for {
-		key, err := r.DirKey(target)
-		switch {
-		case err != nil:
-			return err
-		case r.Dirs[key] != nil:
-			// Exit early.
-			return nil
+		r.mu.Lock()
+		_, seen := r.Dirs[key]
+		r.mu.Unlock()
+		if seen {
+			break
 		}
 
-		switch meta, err := ReadMetadata(target); {
-		case err != nil:
-			return errors.Annotate(err, "failed to read metadata of %q", target).Err()
+		r.goReadDir(ctx, dir, key)
 
-		case meta != nil:
-			if r.Dirs == nil {
-				r.Dirs = map[string]*dirmdpb.Metadata{}
-			}
-			r.Dirs[key] = meta
-		}
-
-		if target == root {
+		if dir == root {
 			return nil
 		}
 
 		// Go up.
-		parent := filepath.Dir(target)
-		if parent == target {
-			// We have reached the root of the file system, but not `root`.
-			// This is impossible because DirKey would have failed.
-			panic("impossible")
+		parentDir := filepath.Dir(dir)
+		if parentDir == dir {
+			panic(fmt.Sprintf("%q: reached the root of the file system, but not %q", dir, root))
 		}
-		target = parent
+		dir = parentDir
+		// Do not call r.DirKey - it makes a sys
+		key = path.Dir(key)
 	}
+	return nil
 }
 
 // DirKey returns a r.Dirs key for the given dir on the file system.

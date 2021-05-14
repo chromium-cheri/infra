@@ -34,6 +34,10 @@ enum MappingForm {
   // Like ORIGINAL, but each entry includes inherited metadata.
   COMPUTED = 1;
 
+    // Like COMPUTED, but metadata is read only for the explicitly specified
+  // directories. Typically reading a non-recursive form is much faster.
+  COMPUTED_NON_RECURSIVE = 4;
+
   // Like COMPUTED, but a Dirs entry exists even if the directory does not
   // define any metadata.
   FULL = 2;
