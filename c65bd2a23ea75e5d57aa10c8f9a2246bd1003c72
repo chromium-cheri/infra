@@ -16,6 +16,24 @@
       "message": "Is switching to a bigger base container acceptable?",
       "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9734e48_5b35a6c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T23:53:47Z",
+      "side": 1,
+      "message": "Oh i missed it, That is kind of. ok til you start you dev instance somewhere.\nas everything is local then it is ok, for now. just need switch back before you will try to deploy it to cloud",
+      "parentUuid": "ef4ed8dd_c074a0b1",
+      "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
