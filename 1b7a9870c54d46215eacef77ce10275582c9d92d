@@ -35,6 +35,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4fbb37_8853f199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:52:25Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef57636_28173fb2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:52:25Z",
+      "side": 1,
+      "message": "comment: GetActionEntities may be a better name here.  The Go convention against getter methods named GetFoo are\n\n1. for methods on objects, not functions\n2. for methods that are semantically getters (look up a struct field, possibly with some processing).  This calls out to datastore.",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66a34f4_cd75669a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastorewrite.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:52:25Z",
+      "side": 1,
+      "message": "Echoing the sentiment of an earlier comment, for a reader, having the read/write split is annoying (and also the read/write/type split to a lesser extent).  I want to see all of the directly related functions together with the type, not open three separate files.",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bda6386_33419b8f",
@@ -66,6 +123,46 @@
       "side": 1,
       "message": "I discussed this with Allen over chat. The libraries here should be internal. However, when Karte has more functionality, we will need a public client library that mallet (for example) can use. When that day comes, we will create this library in a different location.",
       "parentUuid": "3bda6386_33419b8f",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322d806d_98018a63",
+        "filename": "go/src/infra/cros/karte/internal/frontend/types.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:52:25Z",
+      "side": 1,
+      "message": "Should be exported field?",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca71b2f_04a0883a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/types.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:52:25Z",
+      "side": 1,
+      "message": "might want to panic here, don\u0027t think there\u0027s a use case for ever having a a nil *ActionEntity value.",
       "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
