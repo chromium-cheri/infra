@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06092dc_3beba80e",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Hostname is fine.",
+      "parentUuid": "5baa427d_bcc846ca",
+      "range": {
+        "startLine": 18,
+        "startChar": 12,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5e555e8_06c33faa",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925a03a2_1d13da6f",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5e555e8_06c33faa",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6d98b9f_a47b56b6",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-05-14T20:19:49Z",
       "side": 1,
       "message": "Has to be separate strings\n\n\"-i\", \"2\",",
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51972958_8bd2c65c",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b6d98b9f_a47b56b6",
       "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80377803_71703139",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Yes, that was left over. Thank you.\n\nWill capture out later when introduce proper logger to print them only to debug thread to less pollute the output.",
+      "parentUuid": "4d2ca40f_9202838a",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9af592d_69e77698",
         "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
         "patchSetId": 6
@@ -106,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b73c859_d6522487",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Not quite got you.",
+      "parentUuid": "a9af592d_69e77698",
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91c79f89_8991a5a0",
         "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
         "patchSetId": 6
@@ -117,6 +225,30 @@
       "writtenOn": "2021-05-14T20:19:49Z",
       "side": 1,
       "message": "The bool is useless?  It\u0027s the same as checking the error.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a6bff9_3d7d9d6a",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T21:37:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91c79f89_8991a5a0",
       "range": {
         "startLine": 38,
         "startChar": 8,
