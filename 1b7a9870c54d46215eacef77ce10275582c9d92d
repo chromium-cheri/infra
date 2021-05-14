@@ -116,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "749b7e50_5bf63136",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastorewrite.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T21:04:26Z",
+      "side": 1,
+      "message": "merged the read/write split. Will merge type in subsequent CL.",
+      "parentUuid": "b66a34f4_cd75669a",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bda6386_33419b8f",
