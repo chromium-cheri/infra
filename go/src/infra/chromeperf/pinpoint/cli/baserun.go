@@ -35,6 +35,8 @@ import (
 	"google.golang.org/grpc/credentials"
 )
 
+const MAX_CONCURRENCY = 2
+
 type baseCommandRun struct {
 	subcommands.CommandRunBase
 	endpoint string
