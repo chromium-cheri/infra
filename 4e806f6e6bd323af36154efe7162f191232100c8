@@ -16,6 +16,63 @@
       "message": "friendly ping.",
       "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bb9e3e_2e3c4f26",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T17:07:29Z",
+      "side": 1,
+      "message": "do we need option to read by name?",
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e33c6c_593fe553",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T17:07:29Z",
+      "side": 1,
+      "message": "please set proper name like \u0027limit\u0027 or \u0027pageLimit\u0027\n\ndoes the function set default value if you will set 0? or some recommending value?",
+      "range": {
+        "startLine": 15,
+        "startChar": 41,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f98d72_32765226",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T17:07:29Z",
+      "side": 1,
+      "message": "Is it just shells for future logic testing?",
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
