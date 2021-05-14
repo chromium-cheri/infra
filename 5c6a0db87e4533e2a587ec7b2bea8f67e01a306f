@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23eb89af_e267e250",
+        "filename": "go/src/infra/tools/dirmd/proto/mapping.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-05-14T18:55:30Z",
+      "side": 1,
+      "message": "Do you mean ancestors? That\u0027s what I understand from the example, with foo being an ancestor of foo/bar, but not included.\n\nIf you mean descendants, maybe the example below should be \u0027may include metadata for \"foo\", and \"foo/bar\", but not \"foo/baz\"\u0027?",
+      "range": {
+        "startLine": 38,
+        "startChar": 54,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "5c6a0db87e4533e2a587ec7b2bea8f67e01a306f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
