@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cf8f4f_3b09547e",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffd5a7e_d27644a0",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2337617_079e004f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-14T21:04:38Z",
       "side": 1,
       "message": "Very nit: By definition, most errors aren\u0027t expected to happen in normal execution so adding this is a bit redundant (i.e. it doesn\u0027t seem much more unexpected than other errors in the fn.).",
+      "range": {
+        "startLine": 59,
+        "startChar": 81,
+        "endLine": 59,
+        "endChar": 105
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7852f33e_ce6eed5f",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2337617_079e004f",
       "range": {
         "startLine": 59,
         "startChar": 81,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9562309_e5e29a36",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T21:36:54Z",
+      "side": 1,
+      "message": "I think this is a good idea, what complicates it is that the tool is completely unaware of whether it\u0027s pushing to a proper \"remote\" remote or one of the locally created repositories. In other words, no harness code is invoked when the tool pushes to e.g. refs/for/main%submit. So we\u0027d need to add harness code that retroactively watches refs/for/...%submit and mirrors to the corresponding refs/heads/....\n\nThis would not be so bad, I think. We could add a function like ProcessSubmittedChanges that lazily updates the appropriate refs/heads/... refs.",
+      "parentUuid": "74b62fc3_9ddff041",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89b8ca36_af2dd5a3",
         "filename": "go/src/infra/cros/internal/repo/update.go",
         "patchSetId": 23
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-14T21:04:38Z",
       "side": 1,
       "message": "Nit: elses are unnecessary (since each branch is always returning) and make this harder to read imo.",
+      "range": {
+        "startLine": 228,
+        "startChar": 3,
+        "endLine": 228,
+        "endChar": 7
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ab5293_8cf0e194",
+        "filename": "go/src/infra/cros/internal/repo/update.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T21:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b8ca36_af2dd5a3",
       "range": {
         "startLine": 228,
         "startChar": 3,
