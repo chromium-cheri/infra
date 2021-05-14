@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9370c985_2ccfc3be",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-14T04:05:58Z",
+      "side": 1,
+      "message": "nit: Go has a naming preference that we should use JobID here for non-generated code.",
+      "revId": "9ff6a82724da8a0b78ba64900978a8fe24aeb935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
