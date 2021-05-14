@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b277086_ab451da0",
+        "filename": "go/src/infra/cros/karte/internal/frontend/constants.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:59:07Z",
+      "side": 1,
+      "message": "My previous comment about splitting packages applies to files as well.  Don\u0027t split by type/constants/read/write, split by domain (datastore, http, etc.)",
+      "revId": "77b2e2ac6c22845f68ed2685e1003f51a99e8376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ef694e_40c90c5a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:59:07Z",
+      "side": 1,
+      "message": "unused pageToken",
+      "range": {
+        "startLine": 33,
+        "startChar": 59,
+        "endLine": 33,
+        "endChar": 68
+      },
+      "revId": "77b2e2ac6c22845f68ed2685e1003f51a99e8376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5215d7d9_e0366bfd",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:59:07Z",
+      "side": 1,
+      "message": "// A limit of zero means that no limit is applied",
+      "revId": "77b2e2ac6c22845f68ed2685e1003f51a99e8376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb160573_739935b6",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastorewrite.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:59:07Z",
+      "side": 1,
+      "message": "Previous CL comments apply",
+      "revId": "77b2e2ac6c22845f68ed2685e1003f51a99e8376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e030b109_6f773ca6",
+        "filename": "go/src/infra/cros/karte/internal/frontend/types.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-14T19:59:07Z",
+      "side": 1,
+      "message": "not implemented?",
+      "revId": "77b2e2ac6c22845f68ed2685e1003f51a99e8376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
