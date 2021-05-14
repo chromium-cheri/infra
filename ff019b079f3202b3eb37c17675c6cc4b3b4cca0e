@@ -106,6 +106,24 @@
       "parentUuid": "fd30f53c_c1dd231c",
       "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f683b87c_5b7bea27",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T01:48:52Z",
+      "side": 1,
+      "message": "Resolved in offline chat.",
+      "parentUuid": "9944cc2c_231861df",
+      "revId": "ff019b079f3202b3eb37c17675c6cc4b3b4cca0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
