@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67ed856f_435fad7e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-14T23:01:48Z",
+      "side": 1,
+      "message": "I think we want a clear boundary which we can say from this layer I only responsible to recover a Single setup(DUT+servo+peripherals), the equivalent thing right now is \"lucifer\" cli, so where would be our new boundary?(asking as I thought it was recovery).",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24ff996_4fc59227",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-14T23:01:48Z",
+      "side": 1,
+      "message": "Seems you don\u0027t need return error(at least for the moment).",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87b4c8ea_94e6ef6b",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 3
