@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b01d715_ffb4c5eb",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T23:28:05Z",
+      "side": 1,
+      "message": "To run action for each DUT separate will be perform by strategy. i will create shell in a few CLs later after add actions.\n\nRecovery is SSW+lucifer -\u003e Strategy is like old-labpack",
+      "parentUuid": "67ed856f_435fad7e",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a24ff996_4fc59227",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-14T23:01:48Z",
       "side": 1,
       "message": "Seems you don\u0027t need return error(at least for the moment).",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6022bb_1a1aaad7",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T23:28:05Z",
+      "side": 1,
+      "message": "Keeped if for now as wanted to collect as will add verification part for incomming data. to avoid creating object with wrong data or missing data which we expect to have.",
+      "parentUuid": "a24ff996_4fc59227",
       "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
