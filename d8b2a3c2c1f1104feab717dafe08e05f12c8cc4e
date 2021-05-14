@@ -22,6 +22,30 @@
       },
       "revId": "d8b2a3c2c1f1104feab717dafe08e05f12c8cc4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d59e29_c7e5aa94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-14T21:37:42Z",
+      "side": 1,
+      "message": "From informal conversations with Robbie, it seems like luciexe isn\u0027t fully complete/fully ready to support external teams.",
+      "parentUuid": "7c1a150f_3a94cea9",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "d8b2a3c2c1f1104feab717dafe08e05f12c8cc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
