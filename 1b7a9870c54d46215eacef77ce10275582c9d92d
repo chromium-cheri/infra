@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b9b9f3_21e2aea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T19:26:41Z",
+      "side": 1,
+      "message": "defer to Allen",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bda6386_33419b8f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-14T19:26:41Z",
+      "side": 1,
+      "message": "does it need to be public? why not keep in internal?",
+      "revId": "1b7a9870c54d46215eacef77ce10275582c9d92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
