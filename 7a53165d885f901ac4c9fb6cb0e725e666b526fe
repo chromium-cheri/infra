@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffd5a7e_d27644a0",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-14T21:04:38Z",
+      "side": 1,
+      "message": "Optional: Changing to\n\n```\nif ! hasChanges {\n  fmt.Printf(...)\n  return nil\n}\n\ncommitMsg :\u003d ...\n```\n\nwould be nicer to read b/c it would unindent the branch that actually does something.\n\ngo/go-style/decisions#indent-error-flow.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2337617_079e004f",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-14T21:04:38Z",
+      "side": 1,
+      "message": "Very nit: By definition, most errors aren\u0027t expected to happen in normal execution so adding this is a bit redundant (i.e. it doesn\u0027t seem much more unexpected than other errors in the fn.).",
+      "range": {
+        "startLine": 59,
+        "startChar": 81,
+        "endLine": 59,
+        "endChar": 105
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b62fc3_9ddff041",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-14T21:04:38Z",
+      "side": 1,
+      "message": "Would it make sense to have the harness \"submit\" changes pushed to %submit (i.e. the way real Gerrit would act) or make a function on the harness to keep track of changes pushed to %submit (could it just keep a map from branch -\u003e file contents submitted)?",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b8ca36_af2dd5a3",
+        "filename": "go/src/infra/cros/internal/repo/update.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-14T21:04:38Z",
+      "side": 1,
+      "message": "Nit: elses are unnecessary (since each branch is always returning) and make this harder to read imo.",
+      "range": {
+        "startLine": 228,
+        "startChar": 3,
+        "endLine": 228,
+        "endChar": 7
+      },
+      "revId": "7a53165d885f901ac4c9fb6cb0e725e666b526fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
