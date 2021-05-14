@@ -5,6 +5,8 @@
 from recipe_engine import post_process
 from recipe_engine.recipe_api import Property
 
+from RECIPE_MODULES.infra.support_3pp.resolved_spec import PACKAGE_EPOCH
+
 DEPS = [
   'recipe_engine/buildbucket',
   'recipe_engine/cipd',
@@ -254,7 +256,7 @@ def GenTests(api):
   create {
     source { cipd {
       pkg: "source/deep_dep"
-      default_version: "1.0.0"
+      default_version: "latest"
       original_download_url: "https://some.internet.example.com"
     } }
   }
@@ -663,6 +665,31 @@ def GenTests(api):
                        package_prefix='')
       + api.post_process(post_process.StepCommandRE, 'echo package_prefix',
                          ['echo', 'experimental'])
+      + api.post_process(post_process.StatusSuccess)
+      + api.post_process(post_process.DropExpectation)
+  )
+
+  # test fetching latest for source CIPD package
+  pkg = 'dir_deps/deep_dep'
+  yield (api.test('source-cipd-latest-test')
+      + api.properties(GOOS='linux', GOARCH='amd64', use_new_checkout=True)
+      + api.step_data('find package specs',
+                      api.file.glob_paths(['%s/3pp.pb' % pkg]))
+      + api.step_data(
+          mk_name("load package specs", "read '%s/3pp.pb'" % pkg),
+          api.file.read_text(pkgs_dict[pkg]))
+      + api.step_data(
+          mk_name("building deps/deep_dep",
+                  "cipd describe source/deep_dep"),
+          api.cipd.example_describe(
+              'source/deep_dep',
+              version='latest',
+              test_data_tags=['version:1.2.3-cr0']))
+      + api.post_process(
+          post_process.StepCommandContains,
+          mk_name("building deps/deep_dep",
+                  "cipd describe 3pp/deps/deep_dep/linux-amd64"),
+          ['-version', 'version:%s@1.2.3-cr0' % PACKAGE_EPOCH])
       + api.post_process(post_process.StatusSuccess)
       + api.post_process(post_process.DropExpectation)
   )
