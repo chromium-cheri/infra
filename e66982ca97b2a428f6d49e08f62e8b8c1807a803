@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bbe54d_a03482c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-14T19:39:12Z",
+      "side": 1,
+      "message": "If this CL gets landed, we could revert crrev.com/c/2713533 since this CL could resolve the issue I have for packaging the internal sdk",
+      "revId": "e66982ca97b2a428f6d49e08f62e8b8c1807a803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
