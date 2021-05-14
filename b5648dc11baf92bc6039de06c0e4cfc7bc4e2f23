@@ -34,6 +34,24 @@
       "parentUuid": "aaffc6d8_3823bdcf",
       "revId": "b5648dc11baf92bc6039de06c0e4cfc7bc4e2f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bc9526_37aaa91b",
+        "filename": "go/src/infra/cros/karte/app/convert/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1151324
+      },
+      "writtenOn": "2021-05-14T17:59:12Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a pretty awkward construction and a little obscure if you haven\u0027t used type switches much. Happy to lend a hand :)",
+      "parentUuid": "13722f96_e79be657",
+      "revId": "b5648dc11baf92bc6039de06c0e4cfc7bc4e2f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
