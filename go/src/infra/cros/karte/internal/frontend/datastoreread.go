@@ -12,9 +12,9 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
-// ActionEntities reads off all action entities from datastore.
+// GetActionEntities reads off all action entities from datastore.
 // A limit of zero means that no limit is applied.
-func ActionEntities(ctx context.Context, limit int32) ([]*ActionEntity, error) {
+func GetActionEntities(ctx context.Context, limit int32) ([]*ActionEntity, error) {
 	if limit < 0 {
 		return nil, fmt.Errorf("limit cannot be negative: %d", limit)
 	}
