@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6250e7_eb18efb6",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T18:44:33Z",
+      "side": 1,
+      "message": "Yes we will need that feature at some point, but I\u0027ll add it in later. The functions here will grow more options as time goes on.",
+      "parentUuid": "21bb9e3e_2e3c4f26",
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57e33c6c_593fe553",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1760414f_340a0dd3",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T18:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e33c6c_593fe553",
+      "range": {
+        "startLine": 15,
+        "startChar": 41,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f98d72_32765226",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-05-14T17:07:29Z",
       "side": 1,
       "message": "Is it just shells for future logic testing?",
+      "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0256ea3a_0888d806",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-14T18:44:33Z",
+      "side": 1,
+      "message": "Yes and no. The tests will be more detailed in the future when I add more fields to the action and observation protos. However, the tests do do something now.",
+      "parentUuid": "f4f98d72_32765226",
       "revId": "4e806f6e6bd323af36154efe7162f191232100c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
