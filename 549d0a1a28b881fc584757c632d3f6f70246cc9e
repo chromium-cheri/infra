@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9a25b7_fc90f60d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-14T22:31:17Z",
+      "side": 1,
+      "message": "I\u0027m guessing we should bump this up. Any ideas?",
+      "range": {
+        "startLine": 38,
+        "startChar": 23,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "549d0a1a28b881fc584757c632d3f6f70246cc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
