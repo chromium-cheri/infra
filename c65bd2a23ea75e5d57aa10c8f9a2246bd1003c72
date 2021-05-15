@@ -70,6 +70,24 @@
       "parentUuid": "302514fd_be930989",
       "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b829afcd_c1dce0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-15T04:07:44Z",
+      "side": 1,
+      "message": "I plan to use the big container in dev locally and for the dev cloud project. I am doing this because the big container has a shell and is easier to inspect locally. The small container does not have a shell.\n\nI will switch to the small, distroless base image in the future.\n\nIf we have a policy against using the ubuntu container for the dev cloud project, then I will not use the ubuntu container for the dev cloud project. However, as far as I know, we do not have a policy like that.",
+      "parentUuid": "16e3b5df_6904f636",
+      "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
