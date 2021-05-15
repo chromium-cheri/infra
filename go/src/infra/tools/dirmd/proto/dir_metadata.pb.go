@@ -188,6 +188,9 @@ type Metadata struct {
 	// * The order of imports is significant: if the same attribute is defined in
 	//   two imported files, then the later one wins.
 	// * Values defined in the importee override values in the imported files.
+	//
+	// Imports in import files are not supported.
+	// Only DIR_METADATA files are allowed to use this field.
 	Imports []string `protobuf:"bytes,10,rep,name=imports,proto3" json:"imports,omitempty"`
 	// Monorail metadata. Its component field should always map to the same
 	// team_email field (see below) for every directory that it is listed in.
