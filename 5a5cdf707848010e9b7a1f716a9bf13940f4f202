@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c6208f_d0585fdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec11aa2_38e30366",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5f2279_27080209",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-17T16:34:00Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963d7415_c01152dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5f2279_27080209",
       "range": {
         "startLine": 26,
         "startChar": 25,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f5b56e_524fb112",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e66290f_7f1058df",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "739ab3af_57ec42c7",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d34067f_6480473d",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739ab3af_57ec42c7",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b828b0be_2fafb470",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-05-17T16:34:00Z",
       "side": 1,
       "message": "nit: consider \"chrome.dir_meta enum MappingForm\" as it\u0027s faster to copy-paste into codesearch, while `chrome.dir_meta.MappingForm` gives the cmd_export.go 😊",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9606370f_ffb1d256",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b828b0be_2fafb470",
       "range": {
         "startLine": 61,
         "startChar": 8,
@@ -152,6 +260,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ced77c26_f5af4729",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61291108_1ab68c3d",
+      "range": {
+        "startLine": 361,
+        "startChar": 63,
+        "endLine": 361,
+        "endChar": 65
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73a61890_5bd0d5b7",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 17
@@ -169,6 +301,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f9ae0c9c_5ffc646e",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "done, ptal",
+      "parentUuid": "73a61890_5bd0d5b7",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "362c3f2c_7a08a200",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 17
@@ -180,6 +330,30 @@
       "writtenOn": "2021-05-17T16:34:00Z",
       "side": 1,
       "message": "afaiu, it\u0027s possible that 2 goroutines would concurrently be reading the same dir, right?\n\n(not saying it\u0027s bad, just making sure this possibility for ack-ed)",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb57a06b_d1aaeedf",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-17T21:01:17Z",
+      "side": 1,
+      "message": "fixed :)",
+      "parentUuid": "362c3f2c_7a08a200",
       "range": {
         "startLine": 379,
         "startChar": 0,
