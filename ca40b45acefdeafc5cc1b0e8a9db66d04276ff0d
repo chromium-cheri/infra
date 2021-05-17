@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6982e1b0_d54c9233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-17T19:40:13Z",
+      "side": 1,
+      "message": "I know this is post-hoc, so feel free to ignore",
+      "revId": "ca40b45acefdeafc5cc1b0e8a9db66d04276ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a551d861_db6bb0fd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-17T19:40:13Z",
+      "side": 1,
+      "message": "This appears to create as many concurrent requests as there are urls. Can that potentially be a lot (enough to cause problems)? One could implement a limit on concurrency with https://pkg.go.dev/go.chromium.org/luci/common/sync/parallel#WorkPool or a similar approach.",
+      "revId": "ca40b45acefdeafc5cc1b0e8a9db66d04276ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
