@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb73efee_cd340836",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-17T23:05:54Z",
+      "side": 1,
+      "message": "Ack, so assume after strategy run, recovery will responsible for update data back to UFS?",
+      "parentUuid": "6b01d715_ffb4c5eb",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a24ff996_4fc59227",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Keeped if for now as wanted to collect as will add verification part for incomming data. to avoid creating object with wrong data or missing data which we expect to have.",
       "parentUuid": "a24ff996_4fc59227",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92178192_649cc584",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-17T23:05:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a6022bb_1a1aaad7",
       "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
