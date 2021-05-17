@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c39e719_a0eea315",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-17T18:35:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80377803_71703139",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9af592d_69e77698",
@@ -208,6 +232,24 @@
       "side": 1,
       "message": "Not quite got you.",
       "parentUuid": "a9af592d_69e77698",
+      "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c79e27_4f21e84a",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-17T18:35:51Z",
+      "side": 1,
+      "message": "Oh, i got it. Done.",
+      "parentUuid": "7b73c859_d6522487",
       "revId": "b14df32a041d25b6314636dc8c30cb04d60e4246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
