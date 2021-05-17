@@ -16,6 +16,24 @@
       "message": "The LED job https://luci-milo.appspot.com/swarming/task/539455401725c710?server\u003dchrome-swarming.appspot.com is launched on top of this CL, and packages the 3pp files from the CL crrev.com/i/3834932.\n\nIt seems working fine as expected :)",
       "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a98dbad_91ff907f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-17T19:59:01Z",
+      "side": 1,
+      "message": "Also, if this CL finally lands, then the CL crrev.com/c/2713533 is no longer needed for my project and can be reverted.",
+      "parentUuid": "4329f50d_9ddbc97b",
+      "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
