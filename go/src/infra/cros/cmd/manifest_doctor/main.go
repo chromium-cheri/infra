@@ -11,8 +11,12 @@ import (
 	"os"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/cli"
 	luciflag "go.chromium.org/luci/common/flag"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
 func cmdLocalManifestBrancher() *subcommands.Command {
@@ -72,7 +76,7 @@ type localManifestBrancher struct {
 }
 
 // GetApplication returns an instance of the application.
-func GetApplication() *cli.Application {
+func GetApplication(authOpts auth.Options) *cli.Application {
 	return &cli.Application{
 		Name: "manifest_doctor",
 
@@ -81,12 +85,18 @@ func GetApplication() *cli.Application {
 		},
 
 		Commands: []*subcommands.Command{
+			authcli.SubcommandInfo(authOpts, "auth-info", false),
+			authcli.SubcommandLogin(authOpts, "auth-login", false),
+			authcli.SubcommandLogout(authOpts, "auth-logout", false),
 			cmdLocalManifestBrancher(),
+			cmdProjectBuildspec(authOpts),
 		},
 	}
 }
 
 func main() {
-	app := GetApplication()
+	opts := chromeinfra.DefaultAuthOptions()
+	opts.Scopes = []string{gerrit.OAuthScope, auth.OAuthScopeEmail}
+	app := GetApplication(opts)
 	os.Exit(subcommands.Run(app, nil))
 }

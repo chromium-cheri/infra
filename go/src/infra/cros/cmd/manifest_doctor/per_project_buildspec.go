@@ -1,0 +1,89 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
+)
+
+const (
+	chromeInternalHost      = "chrome-internal.googlesource.com"
+	manifestInternalProject = "chromeos/manifest-internal"
+)
+
+type projectBuildspec struct {
+	subcommands.CommandRunBase
+	authFlags authcli.Flags
+	buildspec string
+	project   string
+}
+
+func cmdProjectBuildspec(authOpts auth.Options) *subcommands.Command {
+	return &subcommands.Command{
+		UsageLine: "project-buildspec --buildspec=85/13277.0.0.xml --project_name=",
+		ShortDesc: "Create a project-specific buildspec for a specific project/program and version",
+		CommandRun: func() subcommands.CommandRun {
+			b := &projectBuildspec{}
+			b.authFlags = authcli.Flags{}
+			b.authFlags.Register(b.GetFlags(), authOpts)
+			b.Flags.StringVar(&b.buildspec, "buildspec", "",
+				"Path to manifest within manifest-versions repo, relative to "+
+					"https://chrome-internal.googlesource.com/chromeos/manifest-versions/+/HEAD/buildspecs/ "+
+					"e.g. 85/13277.0.0.xml")
+			b.Flags.StringVar(&b.project, "project", "",
+				"Name of the project/program to create the project-specific buildspec for")
+			return b
+		}}
+}
+
+func (b *projectBuildspec) validate() error {
+	if b.buildspec == "" {
+		return fmt.Errorf("--buildspec required")
+	}
+
+	if b.project == "" {
+		return fmt.Errorf("--project required")
+	}
+
+	return nil
+}
+
+func (b *projectBuildspec) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	flag.Parse()
+
+	if err := b.validate(); err != nil {
+		log.Printf("error validating args: %v", err)
+		return 1
+	}
+
+	ctx := context.Background()
+	authOpts, err := b.authFlags.Options()
+	if err != nil {
+		log.Print(err)
+		return 2
+	}
+	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		log.Print(err)
+		return 3
+	}
+
+	if err := CreateProjectBuildspec(authedClient); err != nil {
+		return 4
+	}
+
+	return 0
+}
+
+func CreateProjectBuildspec(authedClient *http.Client) error {
+	return nil
+}
