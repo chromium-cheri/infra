@@ -67,6 +67,24 @@
       "message": "I checked it ~8 weeks ago and I was still being used. Are you sure that\u0027s not the case any more?",
       "revId": "b833375cd8926469809ac565a7ec1358ca70c77f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55e367e_ed2734c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T21:26:48Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/zip_release_commits/__main__.py;l\u003d17?q\u003d%22libs.git2%22\u0026ss\u003dchromium\u0026start\u003d11\nand internal botmap_updater 😞",
+      "parentUuid": "c4d75f24_b20bb031",
+      "revId": "b833375cd8926469809ac565a7ec1358ca70c77f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
