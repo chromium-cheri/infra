@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f4196df_cf58d034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Nit: This should be Bug: monorail:9314\n\nWithout \"monorail:\", this ends up linking to crbug.com/9314 instead of crbug.com/monorail/9314, which ends up being a different bug 9314 (on the Chromium project instead of the Monorail one).",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ac848cec_b70e8ed8",
@@ -14,6 +31,195 @@
       "writtenOn": "2021-05-17T17:51:31Z",
       "side": 1,
       "message": "Great progress on this, Olivia! It\u0027s especially great to see test coverage for the major branch paths too. Do you happen to have a dev deployment we could poke around at?",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229e219a_2a0c8a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "To elaborate on Philip\u0027s point here, you can do a dev deployment to monorail-dev by running: \n\n`make deploy_dev` \n\nThis will upload your change to https://monorail-dev.appspot.com/, which can be really nice for new UI changes because it allows you to send a demo of your changes to other team members or users.",
+      "parentUuid": "ac848cec_b70e8ed8",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8cc0c6_b0764e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Markdown code looks good to me with a few nits. There are a few high level comments we should address before submitting: \n\n1. As Philip pointed out, it\u0027d be really nice to have a dev deployment for this CL so other people could test. \n2. It looks this CL accidentally caught a few file changes from older CLs - we\u0027ll want to make sure your local git branches are properly updated, so that Gerrit doesn\u0027t keep carrying these old changes around. ",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c3f922_859b3e10",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-user-link/mr-user-link.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "It looks like this code from a past CL accidentally got inside of this commit. This usually happens for me if I accidentally create a new branch based on my old branch. \n\nTo fix this, usually what I do would be running this command: \n\n`gclient sync`\n\ngclient sync will update your Git checkout to be based on the main branch which should tell your local checkout that these \u003cmr-user-link\u003e changes have already been submitted. \n\nOnce you finish syncing, you can run `git cl upload` again to merge your changes.\n\nIn the future, you can avoid this by creating a new branch using: \n\n`git new-branch \u003cbranch_name\u003e` \n\ngit new-branch is a depot_tools command that tells Git to create a new branch from main (rather than the branch you were previously on)",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6927e4e_866e04c2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Nit: Because we don\u0027t care about the output of `templates` for the shouldRenderMarkdown() case, we can move the entire `if(shouldRenderMarkdown())` clause to the first line of render(), before runs is calculated. \n\nWhat this does is that, in the case when Markdown is rendered, it saves us from having to do the work of calculating runs since we don\u0027t need this variable for the Markdown case.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 32
+      },
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717652a5_6f46a895",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Nit: This line is very long (over 80 characters), so we should probably split it up into two lines. \n\nTo make it easier to format code lines in the future, I recommend installing the ESLint plugin for VS Code: https://marketplace.visualstudio.com/items?itemName\u003ddbaeumer.vscode-eslint \n\nThis plugin will automatically highlight known code formatting issues and even has an autofix capability for autofixable problems.",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3befe0c5_b76814ff",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Nit: In this case, a variable named something like `headerText` might be more descriptive since textContent is a very general term.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa57755_a3f8cc3e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "We\u0027ll also want to make sure to add this same property passing into \u003cmr-description\u003e where \u003cmr-comment-content\u003e is also used: \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/elements/framework/mr-comment-content/mr-description.js;l\u003d70 \n\nThis should look something like:\n\n```\n\u003cmr-comment-content\n   .content\u003d${selectedDescription.content}\n   .author\u003d${selectedDescription.commenter.displayName}\n\u003e\u003c/mr-comment-content\u003e\n```\n\nBasically `selectedDescription` is the equivalent of this.comment for \u003cmr-description\u003e.",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea05a08_af40246f",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Optional suggestion: To allow testing Markdown on monorail-dev while we could add \u0027monkeyrail\u0027 as an enabled project while we\u0027re coding Markdown. \n\nWhat that would do is that it would cause Markdown to be enabled in our test project: https://monorail-dev.appspot.com/p/monkeyrail/issues/list \n\nWhich might be nice because then other people on Workflow team (including whoever deploys Monorail some week) could try out your Markdown feature even before it\u0027s been fully launched to users.",
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1044b1_009b7518",
+        "filename": "appengine/monorail/static_src/shared/md-helper.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "Wording nit: \"disabled projects\" might feel a bit cleaner.",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792ffb3f_6ad83ceb",
+        "filename": "appengine/monorail/templates/project/people-detail-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T18:02:09Z",
+      "side": 1,
+      "message": "This also seems to be old code from an old change as well.",
       "revId": "dd15ab76f16345facd8ffa121c759a48eefdfdcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
