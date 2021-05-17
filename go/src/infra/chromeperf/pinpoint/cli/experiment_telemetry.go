@@ -201,7 +201,9 @@ func newTelemetryBenchmark(benchmark, measurement, story string, storyTags, extr
 
 func scheduleTelemetryJob(e *experimentTelemetryRun,
 	wg *sync.WaitGroup,
+	rate_limiter chan bool,
 	errC chan error,
+	jobsC chan *proto.Job,
 	ctx context.Context,
 	o io.Writer,
 	c proto.PinpointClient,
@@ -210,6 +212,7 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 	bot_cfg, benchmark, measurement, story string,
 	storyTags, extraArgs []string) {
 	defer wg.Done()
+	defer func() { <-rate_limiter }()
 	js := &proto.JobSpec{
 		BatchId:        batch_id,
 		ComparisonMode: proto.JobSpec_PERFORMANCE,
@@ -237,15 +240,27 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 		errC <- errors.Annotate(err, "failed to ScheduleJob").Err()
 		return
 	}
+	jobsC <- j
 	jobURL, err := render.JobURL(j)
 	if err != nil {
 		errC <- err
 		return
 	}
 	fmt.Printf("Pinpoint job scheduled: %s\n", jobURL)
+}
 
-	// Wait and download all jobs
-	j, err = e.waitForJob(ctx, c, j, o)
+func waitAndDownloadJob(e *experimentTelemetryRun,
+	wg *sync.WaitGroup,
+	rate_limiter chan bool,
+	errC chan error,
+	ctx context.Context,
+	o io.Writer,
+	c proto.PinpointClient,
+	j *proto.Job) {
+	defer wg.Done()
+	defer func() { <-rate_limiter }()
+
+	j, err := e.waitForJob(ctx, c, j, o)
 	if err != nil {
 		errC <- err
 		return
@@ -266,32 +281,67 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 }
 
 func runBatchJob(e *experimentTelemetryRun,
-	wg *sync.WaitGroup,
 	errC chan error,
 	ctx context.Context,
 	o io.Writer,
 	c proto.PinpointClient,
 	batch_id string,
 	batch_experiments []telemetryBatchExperiment,
-	experiment *proto.Experiment) {
+	experiment *proto.Experiment) []*proto.Job {
+
+	jobs := []*proto.Job{}
+	jobsC := make(chan *proto.Job)
+	var wg_jobs sync.WaitGroup
+	wg_jobs.Add(1)
+	go func() {
+		for j := range jobsC {
+			jobs = append(jobs, j)
+		}
+		wg_jobs.Done()
+	}()
+
+	var wg_start sync.WaitGroup
+	rate_limiter := make(chan bool, MAX_CONCURRENCY)
 	for _, config := range batch_experiments {
 		for _, bot_config := range config.Configs {
 			for _, story := range config.Stories {
-				wg.Add(1)
-				go scheduleTelemetryJob(e, wg, errC, ctx, o, c, batch_id,
-					experiment, bot_config, config.Benchmark,
+				wg_start.Add(1)
+				rate_limiter <- true
+				go scheduleTelemetryJob(e, &wg_start, rate_limiter, errC, jobsC, ctx, o,
+					c, batch_id, experiment, bot_config, config.Benchmark,
 					config.Measurement, story,
 					[]string{}, config.ExtraArgs)
 			}
 			if len(config.StoryTags) > 0 {
-				wg.Add(1)
-				go scheduleTelemetryJob(e, wg, errC, ctx, o, c, batch_id,
-					experiment, bot_config, config.Benchmark,
+				wg_start.Add(1)
+				rate_limiter <- true
+				go scheduleTelemetryJob(e, &wg_start, rate_limiter, errC, jobsC, ctx, o,
+					c, batch_id, experiment, bot_config, config.Benchmark,
 					config.Measurement, "",
 					config.StoryTags, config.ExtraArgs)
 			}
 		}
 	}
+	wg_start.Wait()
+	close(jobsC)
+	wg_jobs.Wait()
+	return jobs
+}
+
+func waitAndDownloadBatchJob(e *experimentTelemetryRun,
+	errC chan error,
+	ctx context.Context,
+	o io.Writer,
+	c proto.PinpointClient,
+	jobs []*proto.Job) {
+	var wg sync.WaitGroup
+	rate_limiter := make(chan bool, MAX_CONCURRENCY)
+	for _, job := range jobs {
+		wg.Add(1)
+		rate_limiter <- true
+		go waitAndDownloadJob(e, &wg, rate_limiter, errC, ctx, o, c, job)
+	}
+	wg.Wait()
 }
 
 func handleErrors(ctx context.Context, wg *sync.WaitGroup, errC chan error) {
@@ -320,19 +370,17 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 	batch_id := uuid.New().String()
 	fmt.Fprintf(a.GetOut(), "Created job batch: %s\n", batch_id)
 
-	// Start all job(s)
 	var wg_errs sync.WaitGroup
 	errC := make(chan error)
 	wg_errs.Add(1)
 	go handleErrors(ctx, &wg_errs, errC)
 
-	var wg_jobs sync.WaitGroup
-	runBatchJob(e, &wg_jobs, errC, ctx, a.GetOut(), c, batch_id,
+	jobs := runBatchJob(e, errC, ctx, a.GetOut(), c, batch_id,
 		batch_experiments, experiment)
-	wg_jobs.Wait()
+
+	waitAndDownloadBatchJob(e, errC, ctx, a.GetOut(), c, jobs)
 
 	close(errC)
-	wg_errs.Wait()
-
+	wg_errs.Wait() // Wait for handleErrors to return
 	return nil
 }

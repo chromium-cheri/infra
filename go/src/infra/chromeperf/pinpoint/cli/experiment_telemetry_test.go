@@ -119,7 +119,7 @@ func TestBatchKickoff(t *testing.T) {
 		go handleErrors(context.Background(), &wg_errs, errC)
 
 		var wg sync.WaitGroup
-		runBatchJob(&runner, &wg, errC, context.Background(), os.Stdout, c, "", batch_experiments, &experiment)
+		jobs := runBatchJob(&runner, errC, context.Background(), os.Stdout, c, "", batch_experiments, &experiment)
 		wg.Wait()
 		close(errC)
 		wg_errs.Wait()
@@ -165,6 +165,7 @@ func TestBatchKickoff(t *testing.T) {
 		fmt.Printf("%s\n", c.Jobs)
 		fmt.Printf("%s\n", expected)
 		So(cmp.Equal(c.Jobs, expected, cmpopts.SortSlices(less)), ShouldBeTrue)
+		So(len(jobs), ShouldEqual, 6)
 	})
 }
 
