@@ -17,9 +17,6 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
 # $PATCH_VERSION.
 PY_VERSION="$_3PP_VERSION+${_3PP_PATCH_VERSION}"
 
-CPPFLAGS="-I$DEPS_PREFIX/include"
-LDFLAGS="-L$DEPS_PREFIX/lib"
-
 export CONFIG_ARGS="--host $CROSS_TRIPLE"
 
 # This module is broken, and seems to reference a non-existent symbol
@@ -84,6 +81,9 @@ else
   # container.
   INTERP=python2
 fi
+
+CPPFLAGS="-I$DEPS_PREFIX/include"
+LDFLAGS="-L$DEPS_PREFIX/lib"
 
 # OpenSSL 1.1.1 depends on pthread, so it needs to come LAST. Python's
 # Makefile has an LDLAST to allow some ldflags to be the very last thing on
