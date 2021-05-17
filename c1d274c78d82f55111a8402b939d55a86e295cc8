@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfa6214_08adb921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-17T20:28:39Z",
+      "side": 1,
+      "message": "Hi folks, I\u0027m fixing up some random errors reported by go vet ./... that I found. It\u0027s hard to tell for certain whether this test depends on stopping immediately after encountering an error in one of its threads. I\u0027m guessing that it doesn\u0027t since there does not seem to be any explicit synchronization at the call sites that I modified. Thanks.",
+      "revId": "c1d274c78d82f55111a8402b939d55a86e295cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
