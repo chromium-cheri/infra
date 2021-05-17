@@ -94,14 +94,22 @@ type telemetryExperimentArtifactsManifest struct {
 }
 
 func (dam *downloadArtifactsMixin) downloadExperimentArtifacts(ctx context.Context, httpClient *http.Client, workDir string, job *proto.Job) error {
+	id, err := pinpoint.LegacyJobID(job.Name)
+	if err != nil {
+		return errors.Annotate(err, "failed parsing pinpoint job name").Err()
+	}
+	dst, err := filepath.Abs(filepath.Join(workDir, id))
+	if err != nil {
+		return errors.Annotate(err, "failed getting absolute file path from %q %q", workDir, id).Err()
+	}
+	if err := promptRemove(dst); err != nil {
+		return errors.Annotate(err, "cannot download artifacts").Err()
+	}
+
 	urls := make(abExperimentURLs)
 	m, err := urls.fromJob(job, dam.selectArtifacts)
 	if err != nil {
 		return errors.Annotate(err, "failed filtering urls").Err()
-	}
-	id, err := pinpoint.LegacyJobID(job.Name)
-	if err != nil {
-		return errors.Annotate(err, "failed parsing pinpoint job name").Err()
 	}
 
 	// Once we've validated the inputs, we'll proceed to downloading the
@@ -127,14 +135,11 @@ func (dam *downloadArtifactsMixin) downloadExperimentArtifacts(ctx context.Conte
 	if err := ioutil.WriteFile(filepath.Join(tmp, "manifest.yaml"), manifest, 0600); err != nil {
 		return errors.Annotate(err, "failed writing manifest file").Err()
 	}
-	dst, err := filepath.Abs(filepath.Join(workDir, id))
-	if err != nil {
-		return errors.Annotate(err, "failed getting absolute file path from %q %q", workDir, id).Err()
-	}
+
 	if err := os.Rename(tmp, dst); err != nil {
 		return errors.Annotate(err, "failed renaming file from %q to %q", tmp, dst).Err()
 	}
-	logging.Infof(ctx, "Downloaded artifacts %q", dst)
+	logging.Infof(ctx, "Downloaded all artifacts to: %q", dst)
 	return nil
 }
 
@@ -162,6 +167,7 @@ func downloadIsolatedURLs(ctx context.Context, clients *isolatedClientsCache, ba
 			errs <- errors.Annotate(err, "failed downloading artifacts from isolated: %s", u).Err()
 			return
 		}
+		logging.Infof(ctx, "Downloaded artifacts from %q", u)
 		return
 	}
 	for path, u := range urls {
