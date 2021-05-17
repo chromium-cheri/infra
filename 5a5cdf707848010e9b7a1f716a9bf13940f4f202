@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec11aa2_38e30366",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5f2279_27080209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 26,
+        "startChar": 25,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e66290f_7f1058df",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "21",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739ab3af_57ec42c7",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "nit: empty line between",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b828b0be_2fafb470",
+        "filename": "go/src/infra/tools/dirmd/cli/cmd_read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "nit: consider \"chrome.dir_meta enum MappingForm\" as it\u0027s faster to copy-paste into codesearch, while `chrome.dir_meta.MappingForm` gives the cmd_export.go 😊",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869a8c0a_7d863c00",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "👍 refactoring",
+      "range": {
+        "startLine": 280,
+        "startChar": 1,
+        "endLine": 350,
+        "endChar": 0
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61291108_1ab68c3d",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 361,
+        "startChar": 63,
+        "endLine": 361,
+        "endChar": 65
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a61890_5bd0d5b7",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "if you are still touching this code, it\u0027d be cool document what \"ancestor\" means... at least for me it wasn\u0027t intuitive that it means going up the dir tree (maybe document nearestAncestor())",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362c3f2c_7a08a200",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T16:34:00Z",
+      "side": 1,
+      "message": "afaiu, it\u0027s possible that 2 goroutines would concurrently be reading the same dir, right?\n\n(not saying it\u0027s bad, just making sure this possibility for ack-ed)",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
