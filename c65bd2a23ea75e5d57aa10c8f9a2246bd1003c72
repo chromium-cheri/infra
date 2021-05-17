@@ -88,6 +88,24 @@
       "parentUuid": "16e3b5df_6904f636",
       "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd3115c_e13a0869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-17T04:57:48Z",
+      "side": 1,
+      "message": "Right. i think there is no polucy for that.\n\nAs service small it probably better use small instance so simplicity.\nfrom my point i can say if we need big instance then yes let use one. but if we know that everything has to fixed and tested on dev,staging services then why do we need anything extra on the prod?",
+      "parentUuid": "b829afcd_c1dce0f5",
+      "revId": "c65bd2a23ea75e5d57aa10c8f9a2246bd1003c72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
