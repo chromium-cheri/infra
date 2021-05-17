@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe24a383_f6301097",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "User can set work dir in that case.",
+      "parentUuid": "9d8ff828_e9f4d8d9",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a9ae13e_05b473a7",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-13T06:24:23Z",
       "side": 1,
       "message": "Does this really need to be informational? Maybe Debugf?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94318a9f_5b1e671e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "It can be used as a progress indicator.",
+      "parentUuid": "4a9ae13e_05b473a7",
       "range": {
         "startLine": 129,
         "startChar": 2,
@@ -139,6 +187,102 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3319805b_2a78ddfd",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572c13eb_21f602ce",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 26
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572bb2b3_2f3c650f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "We check if the tool is in a terminal before fmt.Printf. Is there any case that a writer is useful?",
+      "parentUuid": "c63d376e_51c04ab9",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db362a5b_ac52a847",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc83bcec_addaa012",
+      "range": {
+        "startLine": 182,
+        "startChar": 47,
+        "endLine": 182,
+        "endChar": 53
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93039c23_eb6463ba",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f8a427_016df525",
+      "range": {
+        "startLine": 182,
+        "startChar": 13,
+        "endLine": 182,
+        "endChar": 17
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29ed0e3a_2c5920fb",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-05-13T06:24:23Z",
       "side": 1,
       "message": "exists",
+      "range": {
+        "startLine": 189,
+        "startChar": 29,
+        "endLine": 189,
+        "endChar": 34
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86a7062_c58c442f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-17T02:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ed0e3a_2c5920fb",
       "range": {
         "startLine": 189,
         "startChar": 29,
