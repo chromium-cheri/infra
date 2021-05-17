@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03df0884_a4bfcfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-17T21:44:18Z",
+      "side": 1,
+      "message": "Looks great, thanks for uploading a demo here, too! \n\nOne small thing - it looks like the CL is still showing old changed files. I\u0027m not sure why, but it seems like maybe `gclient sync` wasn\u0027t enough. \n\nOne other thing I often do in situations like this is creating a new branch with just the files I want changed. You can do that like so: \n\n```\ngit new-branch \u003cnew-branch-name\u003e\ngit checkout \u003cold-branch-name\u003e -- static_src/elements/framework/mr-comment-content/* static_src/elements/issue-detail/* static_src/shared/*\ngit commit -a -m \"Your commit message here. Whatever you put here will be the next patchset name.\"\ngit cl issue 2898523\ngit cl upload\n```\n\nWhere \u003cold-branch-name\u003e is the name of the branch you used for this CL and \u003cnew-branch-name\u003e is any name you want for a new branch. \n\n`git checkout \u003cold-branch-name\u003e -- \u003cfiles here\u003e` tells Git to checkout specific files from another branch you have locally. In this line, I added references to all the files in this CL we want to keep. \n`git cl issue 2898523` tells Git to link a new branch with this code review (ID 2898523). ",
+      "revId": "25994535cdbae532de8d90843fe44d3972980c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
