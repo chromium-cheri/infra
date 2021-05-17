@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00270572_457a838e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-17T02:51:12Z",
+      "side": 1,
+      "message": "That would be a bad user experience -- it would be much better if the user can just see the final directory in the output instead of asking them to guess and search for themselves.",
+      "parentUuid": "fe24a383_f6301097",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a9ae13e_05b473a7",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It can be used as a progress indicator.",
       "parentUuid": "4a9ae13e_05b473a7",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 15
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25552be4_c0f70748",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/artifacts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-17T02:51:12Z",
+      "side": 1,
+      "message": "But this becomes noisy (I tried this in a previous CL and a dedicated progress indicator would be a lot better than reading through tens of messages that look the same).",
+      "parentUuid": "94318a9f_5b1e671e",
       "range": {
         "startLine": 129,
         "startChar": 2,
@@ -278,6 +326,30 @@
         "startChar": 13,
         "endLine": 182,
         "endChar": 17
+      },
+      "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9379ec7e_767ecad8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-17T02:51:12Z",
+      "side": 1,
+      "message": "Yes, in the concurrent case where you have multiple parts of the code trying to write things into standard output.",
+      "parentUuid": "572bb2b3_2f3c650f",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 72
       },
       "revId": "be5f4aba6d6775e0dc334f04f52c857a9699e2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
