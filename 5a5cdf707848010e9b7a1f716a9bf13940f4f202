@@ -319,6 +319,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1bc965c8_bddad2a8",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T21:16:30Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "parentUuid": "f9ae0c9c_5ffc646e",
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "362c3f2c_7a08a200",
         "filename": "go/src/infra/tools/dirmd/read.go",
         "patchSetId": 17
@@ -354,6 +372,30 @@
       "side": 1,
       "message": "fixed :)",
       "parentUuid": "362c3f2c_7a08a200",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "5a5cdf707848010e9b7a1f716a9bf13940f4f202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2df2a2_a136bdbe",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-17T21:16:30Z",
+      "side": 1,
+      "message": "Came here again to see this 😊 -- I actually first thought it was unsafe to do because of reliance on the results from early exist being available -- but I see now that isn\u0027t the case. LGTM.",
+      "parentUuid": "cb57a06b_d1aaeedf",
       "range": {
         "startLine": 379,
         "startChar": 0,
