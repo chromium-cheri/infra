@@ -53,7 +53,7 @@ def usage():
   Run all tests and generate an HTML report:
     ./test.py test infra --html-report /path/to/report/folder
   Run one given test in the infra package:
-    ./test.py test infra/libs/git2/test:*testCommitBogus
+    ./test.py test infra/libs/decorators/test:*testBasic
 
   See expect_tests documentation for more details
   """ % sys.argv[0])
