@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "334a1fcd_75f950a5",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T14:49:39Z",
+      "side": 1,
+      "message": "In other instances in our codebase \"repair\" is perhaps not the best verb, but in this case the local_manifest on the branch is in fact invalid/wrong, because it still points to ToT refs instead of the branched equivalents.",
+      "parentUuid": "27cbbf1a_1701b6f9",
+      "revId": "ccf66ed2a2c09b3b7130d882090ea5128bdb006e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff09aac2_466d33b3",
