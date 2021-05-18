@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd70e6c_beab2dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "not done",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47523f20_55409496",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutharness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "This should be cleaner once you fix makeDUTHarness constructor, you can handle the single DUT and scheduling cases separately.",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee183c9_fb39c7fb",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "Merge with if line",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140bf00e_728a3f50",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "Avoid big and/or nested conditional blocks.\n\nIn this case, you can use a guard pattern to minimized indented code.\n\n func() {\n  if !i.Info.IsSchedulingUnit {\n    ...\n    return\n  }\n  // Bigger/more indented scheduling unit logic here.\n }",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50932b5_237aa658",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "Echoing previous comment, it\u0027s better to keep all the initialization in the constructor makeDUTHarness.  It\u0027s harder to understand if the callers to makeDUTHarness need to do extra work.\n\nThis includes setting fields like DUTName and also calling the methods like makeHostInfo()",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cdabf6_21a58c50",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit/schedulingunit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "It\u0027s kind of overkill to create an entire package for a single 8 line function, recommend moving this function to harness.go",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbeec5e_abccbba3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit/schedulingunit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "Move this request down closer to where it\u0027s used.\n\nIt\u0027s more conventional to see\n\nmake client\nmake request\ndo request\nmake request\ndo request\n...",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3729b137_79cda801",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "This comment can be a separate CL",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3c450f_77634723",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "Suggest // comment to be consistent.\n\nIndentation with /* comment is confusing.",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd050bdb_3ebc7c19",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "s//We want to run tasks sequentially to avoid:",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 19
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5d17fe_5bb42818",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-18T01:03:15Z",
+      "side": 1,
+      "message": "s//may cause them to timeout or fail",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
