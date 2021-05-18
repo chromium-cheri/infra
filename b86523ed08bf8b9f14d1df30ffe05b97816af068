@@ -259,6 +259,24 @@
       "parentUuid": "4a576b08_616487fc",
       "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c9b890_d4706654",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T17:15:32Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t 100% happy with the workflow here, and I think this use case is starting to stretch the limits of what\u0027s possible with the repo harness. Part of the challenge in adding the map(s) to the repo harness is that repoharness fakes, not mocks, the entire host/remote structure. The good part of this is that we get really accurate/realistic tests for things like branch_util, the downside that we have much less control over the faked git repos once they\u0027re created.\n\nIf we switch this tool to use the gerrit API instead of a checkout/raw git commands, then the tests will be a bit simpler and we can just mock out the relevant API calls.",
+      "parentUuid": "4a576b08_616487fc",
+      "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
