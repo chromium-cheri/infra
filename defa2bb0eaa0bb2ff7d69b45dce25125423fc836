@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d67bb17_a6f379a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-18T06:41:19Z",
+      "side": 1,
+      "message": "Why is this in infra/infra and not in chromium/src ?",
+      "revId": "defa2bb0eaa0bb2ff7d69b45dce25125423fc836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9510e6_f1c4c03e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets/chrome_health.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-18T06:41:19Z",
+      "side": 1,
+      "message": "Nit: I might suggest providing comments on how to run these, and what the schema this file follows. Links to the schema should be sufficient, and if you want, an example command of how to run this would be nice too.",
+      "revId": "defa2bb0eaa0bb2ff7d69b45dce25125423fc836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
