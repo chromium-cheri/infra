@@ -33,6 +33,24 @@
       "message": "Actually unclear whether this is sufficient. Some builds, like the ffi wheel, do this:\n\nif sys.maxsize \u003e 2**32:\n  (assume 64-bit)\n\nso in addition to setting these variables correctly we\u0027d need to run a 32-bit python. Even doing that, running our 32-bit python 3pp package, sys.maxsize \u003e 2**32 returns true on my x64 windows machine. I\u0027m wondering if it only really _works_ if running on a 32-bit version of the OS / possibly on actual 32-bit hardware.\n",
       "revId": "214cf6b69f23c6039dd60ae5409d5d78bd2d50b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038b838e_20e7ddc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-18T06:08:43Z",
+      "side": 1,
+      "message": "Actually that seems to be an odd effect running in the mingw64 shell. Running from cmd, that sys.maxsize test does work as expected with 32-bit python. So then our challenge will just be running the wheel builds using 32-bit python :-/",
+      "parentUuid": "1b322832_0a92356c",
+      "revId": "214cf6b69f23c6039dd60ae5409d5d78bd2d50b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
