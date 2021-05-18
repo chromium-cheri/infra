@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b3d7580_4072ca1b",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T15:48:37Z",
+      "side": 1,
+      "message": "Does `git show-refs` ever actually return a ref w/ \"refs/for\" or \"%submit\" in it? Or is this not actually running the command on repos?",
+      "range": {
+        "startLine": 359,
+        "startChar": 12,
+        "endLine": 359,
+        "endChar": 54
+      },
+      "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b683798_99e9d7e0",
         "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
         "patchSetId": 2
@@ -66,6 +89,24 @@
       "writtenOn": "2021-05-17T23:44:19Z",
       "side": 1,
       "message": "If I understand correctly this requires a new branch on every upstream repository named with temporaryBranch name?",
+      "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce19ff82_41b6574f",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T15:48:37Z",
+      "side": 1,
+      "message": "+1, it seems like unit tests shouldn\u0027t affect actual production state? Not interacting w/ real GoB / Gerrit would also make the tests run a lot faster (I realize this is probably a larger discussion than this CL).",
+      "parentUuid": "7b683798_99e9d7e0",
       "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

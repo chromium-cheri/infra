@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fdcf94_1a8396cb",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T15:48:37Z",
+      "side": 1,
+      "message": "Should be just \"ref\"?",
+      "range": {
+        "startLine": 364,
+        "startChar": 58,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8924a9f_89400470",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T15:48:37Z",
+      "side": 1,
+      "message": "Might be worthwhile to make branch a fn. in the git package.",
+      "range": {
+        "startLine": 365,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a94f4cc_3905b745",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T15:48:37Z",
+      "side": 1,
+      "message": "If an error in one of these fns. will cause later ones to definitely fail (i.e. if Init fails, none of the other commands can run), each should probably have it\u0027s own `if err !\u003d nil { return err }`.",
+      "range": {
+        "startLine": 392,
+        "startChar": 3,
+        "endLine": 392,
+        "endChar": 19
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
