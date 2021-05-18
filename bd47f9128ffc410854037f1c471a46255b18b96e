@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "067cd325_ce0cb78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T18:41:14Z",
+      "side": 1,
+      "message": "Cleared CR+1 because I introduced slightly more substantial changes (general CLI refactor, copied mostly from branch_util).",
+      "revId": "bd47f9128ffc410854037f1c471a46255b18b96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
