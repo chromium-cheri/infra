@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cbbf1a_1701b6f9",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-18T01:23:29Z",
+      "side": 1,
+      "message": "\"repair\" implies to me that it was degraded or wrong in some capacity, is that really what we\u0027re going here? Can we think of a more appropriate verb?",
+      "revId": "ccf66ed2a2c09b3b7130d882090ea5128bdb006e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff09aac2_466d33b3",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-18T01:23:29Z",
+      "side": 1,
+      "message": "Why don\u0027t we have a info level logger to write to, then people can specify their log level...",
+      "revId": "ccf66ed2a2c09b3b7130d882090ea5128bdb006e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
