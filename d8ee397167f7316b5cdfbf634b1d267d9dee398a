@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c29a5e_69c4caaa",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T16:13:19Z",
+      "side": 1,
+      "message": "Nit: add an example project_name here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 61,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "d8ee397167f7316b5cdfbf634b1d267d9dee398a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d955e3_333cef5f",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-18T16:13:19Z",
+      "side": 1,
+      "message": "Optional: luci\u0027s doc fn. would make these multi-line docstrings cleaner: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20210518095611-04d9c67c5320/common/data/text#Doc.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "d8ee397167f7316b5cdfbf634b1d267d9dee398a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
