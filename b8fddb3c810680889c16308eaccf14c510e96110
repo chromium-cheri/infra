@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f317604_15d3d848",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-18T16:56:36Z",
+      "side": 1,
+      "message": "There\u0027s a concurrency bug here - config can change before func() executes (TestBatchKickoff uncovers this). What would be the clean way to deal with this?",
+      "range": {
+        "startLine": 294,
+        "startChar": 44,
+        "endLine": 294,
+        "endChar": 60
+      },
+      "revId": "b8fddb3c810680889c16308eaccf14c510e96110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
