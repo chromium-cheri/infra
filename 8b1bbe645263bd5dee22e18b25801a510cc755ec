@@ -16,6 +16,23 @@
       "message": "This is a minor incremental change; just tested by running ./recipes.py test run.",
       "revId": "8b1bbe645263bd5dee22e18b25801a510cc755ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53b7a49_7d08b8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-18T21:25:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8b1bbe645263bd5dee22e18b25801a510cc755ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
