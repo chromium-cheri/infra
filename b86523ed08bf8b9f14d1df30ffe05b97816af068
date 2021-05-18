@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7942d253_c3988d4e",
+        "filename": "go/src/infra/cros/internal/git/git.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-18T16:12:24Z",
+      "side": 1,
+      "message": "I support the trims...\n\nWonder why git would be spitting out random whitespace...",
+      "parentUuid": "77f1d66c_253f8ea4",
+      "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3d7580_4072ca1b",
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "The repo harness is totally hermetic -- all remotes are locally faked and there are no network calls. George and I talked a bit offline, I believe his concern is regarding whether or not there\u0027s a less circuitous workflow within all the local git repos.",
       "parentUuid": "ce19ff82_41b6574f",
+      "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf17bba_2e96c6ab",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-18T16:12:24Z",
+      "side": 1,
+      "message": "I might still not understand, this _does_ require, in production, an actual branch resident on remote?",
+      "parentUuid": "edb35eb9_7398a22e",
       "revId": "b86523ed08bf8b9f14d1df30ffe05b97816af068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
