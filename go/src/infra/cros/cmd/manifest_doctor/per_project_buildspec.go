@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"path/filepath"
 	"strings"
 
 	"github.com/maruel/subcommands"
@@ -14,6 +15,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/gcloud/gs"
 
 	"infra/cros/internal/branch"
 	"infra/cros/internal/gerrit"
@@ -91,6 +93,45 @@ func (b *projectBuildspec) Run(a subcommands.Application, args []string, env sub
 	return 0
 }
 
+// gsPath returns the appropriate GS path for the given project/version.
+func gsPath(projectName, buildspec string) (gs.Path, error) {
+	if strings.HasPrefix(projectName, "chromeos/project") {
+		tokens := strings.Split(projectName, "/")
+		bucket := fmt.Sprintf("chromeos-%s-%s", tokens[2], tokens[3])
+		relPath := filepath.Join("buildspecs/", buildspec)
+		return gs.MakePath(bucket, relPath), nil
+	}
+	// TODO(b:187795796): Add support for program repos, once GS buckets are
+	// located/created.
+	return "", fmt.Errorf("unsupported project name")
+}
+
+// writeFileToGS writes the specified data to the specified gs path.
+var writeFileToGS = func(ctx context.Context, authedClient *http.Client, gsPath gs.Path, data []byte) error {
+	gsClient, err := gs.NewProdClient(ctx, authedClient.Transport)
+	if err != nil {
+		return errors.Annotate(err, "new Google Storage client").Err()
+	}
+
+	gsWriter, err := gsClient.NewWriter(gsPath)
+	if err != nil {
+		return err
+	}
+	_, err = gsWriter.Write(data)
+	if err != nil {
+		return errors.Annotate(err, "error writing manifest to gs path %v", gsPath).Err()
+	}
+
+	if err := gsWriter.Close(); err != nil {
+		if strings.Contains(err.Error(), "Error 404") {
+			return fmt.Errorf("GS returned 404, are you sure that bucket %s exists?", gsPath.Bucket())
+		}
+		return errors.Annotate(err, "error writing manifest to gs path %v", gsPath).Err()
+	}
+
+	return nil
+}
+
 // CreateProjectBuildspec creates a project/program-specific buildspec as
 // outlined in go/per-project-buildspecs.
 func (b *projectBuildspec) CreateProjectBuildspec(authedClient *http.Client) error {
@@ -139,14 +180,20 @@ func (b *projectBuildspec) CreateProjectBuildspec(authedClient *http.Client) err
 		}
 	}
 
-	// For now, just print the manifest to stdout.
-	output, err := localManifest.ToBytes()
+	localManifestRaw, err := localManifest.ToBytes()
 	if err != nil {
 		return err
 	}
-	LogOut("%s\n", string(output))
 
-	// TODO(b:187795796): Upload to the appropriate GS bucket.
+	// Upload project buildspec to appropriate GS bucket.
+	uploadPath, err := gsPath(b.project, b.buildspec)
+	if err != nil {
+		return err
+	}
+
+	if err := writeFileToGS(ctx, authedClient, uploadPath, localManifestRaw); err != nil {
+		return err
+	}
 
 	return nil
 }
