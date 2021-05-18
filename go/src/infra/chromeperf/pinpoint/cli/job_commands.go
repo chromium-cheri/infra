@@ -64,6 +64,7 @@ func (lj *listJobs) Run(ctx context.Context, a subcommands.Application, args []s
 		return err
 	}
 
+	fmt.Printf("Filter: " + lj.filter + "\n")
 	req := &proto.ListJobsRequest{Filter: lj.filter}
 	resp, err := c.ListJobs(ctx, req)
 	if err != nil {
