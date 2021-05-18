@@ -511,6 +511,15 @@ func (m *Manifest) GetUniqueProject(name string) (Project, error) {
 	return project, nil
 }
 
+// ParseManifest parses a manifest from the given byte array.
+func ParseManifest(contents []byte) (*Manifest, error) {
+	manifest := &Manifest{}
+	if err := xml.Unmarshal(contents, manifest); err != nil {
+		return nil, errors.Annotate(err, "failed to unmarshal data").Err()
+	}
+	return manifest, nil
+}
+
 // ToBytes marshals the manifest into a raw byte array.
 func (m *Manifest) ToBytes() ([]byte, error) {
 	data, err := xml.MarshalIndent(m, "", "  ")
