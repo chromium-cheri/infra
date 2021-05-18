@@ -69,6 +69,30 @@
       },
       "revId": "d8b2a3c2c1f1104feab717dafe08e05f12c8cc4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6903cf_c9985e20",
+        "filename": "build/packages/manifest_doctor.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T14:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e0630a_458f8851",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "d8b2a3c2c1f1104feab717dafe08e05f12c8cc4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
