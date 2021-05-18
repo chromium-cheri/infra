@@ -16,6 +16,189 @@
       "message": "Not the greatest code coverage. 😞",
       "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c12776_6101333b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Generally LGTM with some nits. \n\nSome high level points to apply across files: \n\n* Make sure to ad license headers to these. \n* Consider adding TODOs to test files where we\u0027d like to eventually increase test coverage. ",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6604ed1b_71179f2d",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Nit: Don\u0027t forget to add license headers~",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b485f98f_c1bec633",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Nit: Could we document the return type for this function?",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c3413d_0acfc189",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Nit: Per Google TS style guide[1], \"Use optional fields (on interfaces or classes) and parameters rather than a |undefined type.\"\n\nIn this case, I think this would look like: \n\nparams?: URLSearchParams \u003d undefined\n\n[1] https://google.github.io/styleguide/tsguide.html#optionals-vs-undefined-type",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb7c77c_9a179f9e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Optional nit: When it makes sense, it can be a good practice to either assign TODOs to a person or an issue. ie: TODO(gatong): or TODO(crbug.com/1234):",
+      "range": {
+        "startLine": 310,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 10
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "940a790a_5efe1394",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/datasSourcesSlice.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Nit: Could we add TODOs to add more tests to these files?",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd51c4b_a2ef21e5",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/PreferencesStore.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "What React version are you using? In later versions of React, it\u0027s possible to add fragments with this syntax: \n\n\u003c\u003e{props.children}\u003c/\u003e\n\nSee: https://reactjs.org/docs/fragments.html#short-syntax",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2ce262_d63c39cd",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/preferencesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Nit: For constants in JavaSccript use CONSTANT_CASE. In this case: \n\nconst LOCAL_STORAGE_KEY \u003d \u0027prefs\u0027;\n\nSee: https://google.github.io/styleguide/jsguide.html#naming-constant-names",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c4c7ae_5c5dc1af",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/preferencesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-18T00:40:07Z",
+      "side": 1,
+      "message": "Optional nit: Can\u0027t find this in a style guide, but I usually end up just using `return;` instead of `return undefined;`, which is a little bit less verbose since `return;` defaults to returning undefined.",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
