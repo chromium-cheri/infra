@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "214cf6b69f23c6039dd60ae5409d5d78bd2d50b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b322832_0a92356c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-18T06:00:22Z",
+      "side": 1,
+      "message": "Actually unclear whether this is sufficient. Some builds, like the ffi wheel, do this:\n\nif sys.maxsize \u003e 2**32:\n  (assume 64-bit)\n\nso in addition to setting these variables correctly we\u0027d need to run a 32-bit python. Even doing that, running our 32-bit python 3pp package, sys.maxsize \u003e 2**32 returns true on my x64 windows machine. I\u0027m wondering if it only really _works_ if running on a 32-bit version of the OS / possibly on actual 32-bit hardware.\n",
+      "revId": "214cf6b69f23c6039dd60ae5409d5d78bd2d50b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
