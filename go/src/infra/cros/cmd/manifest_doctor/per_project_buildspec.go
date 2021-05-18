@@ -9,10 +9,14 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
+
+	"infra/cros/internal/branch"
+	"infra/cros/internal/gerrit"
 )
 
 const (
@@ -77,13 +81,42 @@ func (b *projectBuildspec) Run(a subcommands.Application, args []string, env sub
 		return 3
 	}
 
-	if err := CreateProjectBuildspec(authedClient); err != nil {
+	if err := CreateProjectBuildspec(authedClient, b.buildspec, b.project); err != nil {
+		log.Print(err)
 		return 4
 	}
 
 	return 0
 }
 
-func CreateProjectBuildspec(authedClient *http.Client) error {
+func CreateProjectBuildspec(authedClient *http.Client, buildspec, project string) error {
+	buildspecInfo, err := branch.ParseBuildspec(buildspec)
+	if err != nil {
+		return err
+	}
+	ctx := context.Background()
+	branches, err := gerrit.Branches(ctx, authedClient, chromeInternalHost, manifestInternalProject)
+	if err != nil {
+		return err
+	}
+
+	var releaseBranch string
+	for branch := range branches {
+		if strings.HasPrefix(branch, fmt.Sprintf("refs/heads/release-R%d-", buildspecInfo.ChromeBranch)) {
+			releaseBranch = branch
+			break
+		}
+	}
+	if releaseBranch == "" {
+		return fmt.Errorf("release branch for R%d was not found", buildspecInfo.ChromeBranch)
+	}
+
+	// Make a shallow single-branch checkout of the public manifest repository.
+	_ = releaseBranch
+
+	// Download the internal buildspec using whatever branch_util uses.
+
+	// PinManifestFromManifest baby
+
 	return nil
 }
