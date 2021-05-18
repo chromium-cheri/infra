@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddd9a6e_8a427d75",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee183c9_fb39c7fb",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140bf00e_728a3f50",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-18T01:03:15Z",
       "side": 1,
       "message": "Avoid big and/or nested conditional blocks.\n\nIn this case, you can use a guard pattern to minimized indented code.\n\n func() {\n  if !i.Info.IsSchedulingUnit {\n    ...\n    return\n  }\n  // Bigger/more indented scheduling unit logic here.\n }",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb093567_64713433",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "140bf00e_728a3f50",
       "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b28e694_4dd4be03",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Agree, I can move all DUT initialization steps to makeDUTHarness, would you prefer a separate CL later?",
+      "parentUuid": "e50932b5_237aa658",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43cdabf6_21a58c50",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit/schedulingunit.go",
         "patchSetId": 8
@@ -105,6 +165,24 @@
       "writtenOn": "2021-05-18T01:03:15Z",
       "side": 1,
       "message": "It\u0027s kind of overkill to create an entire package for a single 8 line function, recommend moving this function to harness.go",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02675817_e4cf5ee1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit/schedulingunit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43cdabf6_21a58c50",
       "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b44011_4466dcf2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/schedulingunit/schedulingunit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbeec5e_abccbba3",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3729b137_79cda801",
@@ -139,6 +235,24 @@
       "writtenOn": "2021-05-18T01:03:15Z",
       "side": 1,
       "message": "This comment can be a separate CL",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec49523_6e151f1a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3729b137_79cda801",
       "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +297,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e1664a_9892fba7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd050bdb_3ebc7c19",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 19
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30c0273_5e8b30f7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f3c450f_77634723",
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc5d17fe_5bb42818",
@@ -196,6 +352,30 @@
       "writtenOn": "2021-05-18T01:03:15Z",
       "side": 1,
       "message": "s//may cause them to timeout or fail",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 0
+      },
+      "revId": "d03483d8870a71dbba53997e65e3d225894cc5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16502894_1a5ec83d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-18T03:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5d17fe_5bb42818",
       "range": {
         "startLine": 194,
         "startChar": 4,
