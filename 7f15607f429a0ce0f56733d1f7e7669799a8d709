@@ -116,6 +116,30 @@
       },
       "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8967cc_2dc19119",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T16:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a94f4cc_3905b745",
+      "range": {
+        "startLine": 392,
+        "startChar": 3,
+        "endLine": 392,
+        "endChar": 19
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
