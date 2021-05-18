@@ -16,6 +16,24 @@
       "message": ".xml is really optional?",
       "revId": "a11d5a95b37fbef1e84ccad4dc2eb5663d8376c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5894e08_5fe2c0e9",
+        "filename": "go/src/infra/cros/internal/branch/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T18:30:49Z",
+      "side": 1,
+      "message": "I figured it\u0027d make invoking the project buildspec tool a tad slicker, if the invoker is so inclined. Happy to make mandatory.",
+      "parentUuid": "8e1fd53f_175f3610",
+      "revId": "a11d5a95b37fbef1e84ccad4dc2eb5663d8376c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
