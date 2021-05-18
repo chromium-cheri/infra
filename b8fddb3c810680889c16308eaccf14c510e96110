@@ -22,6 +22,30 @@
       },
       "revId": "b8fddb3c810680889c16308eaccf14c510e96110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa7bfd7_8f3b63df",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-18T16:59:03Z",
+      "side": 1,
+      "message": "Ah, looks like this is one of those rite of passage type of things - https://github.com/golang/go/wiki/CommonMistakes",
+      "parentUuid": "8f317604_15d3d848",
+      "range": {
+        "startLine": 294,
+        "startChar": 44,
+        "endLine": 294,
+        "endChar": 60
+      },
+      "revId": "b8fddb3c810680889c16308eaccf14c510e96110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
