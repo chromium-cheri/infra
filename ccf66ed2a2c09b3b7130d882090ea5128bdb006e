@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6ee05f_e41738f2",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-18T16:27:03Z",
+      "side": 1,
+      "message": "Not trying to be pedantic but maybe `pin`? Not holding anything up on this nit.",
+      "parentUuid": "334a1fcd_75f950a5",
+      "revId": "ccf66ed2a2c09b3b7130d882090ea5128bdb006e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff09aac2_466d33b3",
