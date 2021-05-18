@@ -16,6 +16,87 @@
       "message": "Andrii, this CL has already landed, but I would still appreciate your review. I didn\u0027t receive any comments, but I can\u0027t believe it has no bugs (in fact, I found one - try to find it too!). ",
       "revId": "975718930b272a9b983270c38da3c0bf438fbece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8021483_6b33bfd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-18T16:15:30Z",
+      "side": 1,
+      "message": "i\u0027m very honored, but I am afraid I didn\u0027t spot a bug.\n\nI\u0027m still very new to the domain, so it\u0027s very hard to review, but the CL makes sense to me overall (though ensuring the right locks are being held when shared structs are mutated is certainly non-trivial -- but then again I didn\u0027t find a problem yet)",
+      "parentUuid": "93815bba_34f4cf28",
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a7f74d_779c8e9d",
+        "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-18T16:15:30Z",
+      "side": 1,
+      "message": "I enjoyed the clarity of the doc.",
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836025d1_139132c9",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-18T16:15:30Z",
+      "side": 1,
+      "message": "the \u0026 was puzzling -- looking around I don\u0027t see a problem with it,\nbut why\n  *repoInfo{dirmdpb.Repo}\ninstead of \n  repoInfo{*dirmdpb.Repo}\nor instead of simplest (IMO) ~2 indirection of:\n  *repoInfo{*dirmdpb.Repo}\n?\n\nThe current choice leads to Go runtime having to keep repoInfo objects even after they aren\u0027t useful so long as embedded proto is being used, so IMO the alternatives are better.",
+      "range": {
+        "startLine": 129,
+        "startChar": 43,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6ba851_047ec8fe",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-18T16:15:30Z",
+      "side": 1,
+      "message": "nit: switch mxMd.... would be nice here.",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 15
+      },
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
