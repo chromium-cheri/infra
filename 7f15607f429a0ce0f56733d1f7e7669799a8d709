@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca40547b_5cb631e7",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T16:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66fdcf94_1a8396cb",
+      "range": {
+        "startLine": 364,
+        "startChar": 58,
+        "endLine": 364,
+        "endChar": 66
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8924a9f_89400470",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-18T15:48:37Z",
       "side": 1,
       "message": "Might be worthwhile to make branch a fn. in the git package.",
+      "range": {
+        "startLine": 365,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "7f15607f429a0ce0f56733d1f7e7669799a8d709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82b7329_586bfa92",
+        "filename": "go/src/infra/cros/internal/repoharness/repoharness.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-18T16:08:29Z",
+      "side": 1,
+      "message": "I decided not to in this case because this invocation is more complicated and I didn\u0027t think it was worth the hassle to first-class each of the additional args/flags.",
+      "parentUuid": "f8924a9f_89400470",
       "range": {
         "startLine": 365,
         "startChar": 14,
