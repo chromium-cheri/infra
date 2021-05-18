@@ -16,6 +16,24 @@
       "message": "Please do not omit the change log that `deps.py update` spits out in the end. It should end up in the CL message like https://chromium.googlesource.com/infra/infra/+/7ad561e001cdb13c858e065ef0bb3019aae49601\n\nIt helps figure out what can potentially break.",
       "revId": "350a4f9fa7b1c1b56f14967ea9eee5b84cbfdb64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561b48a8_ba11d46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185234
+      },
+      "writtenOn": "2021-05-18T19:29:30Z",
+      "side": 1,
+      "message": "Sorry, forgot to hit \"save\" in Gerrit after editing the CL description.",
+      "parentUuid": "72d402d4_6ebd1c8c",
+      "revId": "350a4f9fa7b1c1b56f14967ea9eee5b84cbfdb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
