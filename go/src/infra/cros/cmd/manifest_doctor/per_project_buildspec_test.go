@@ -1,11 +1,13 @@
 // Copyright 2021 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+// +build !windows
+
 package main
 
 import (
-	"bytes"
-	"log"
+	"context"
+	"net/http"
 	"reflect"
 	"testing"
 
@@ -15,6 +17,7 @@ import (
 
 	"github.com/golang/mock/gomock"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/common/gcloud/gs"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
@@ -120,22 +123,34 @@ func TestCreateProjectBuildspec(t *testing.T) {
 
 	gerrit.MockGitiles = gitilesMock
 
-	var outputBuf bytes.Buffer
-	stdoutLog := log.New(&outputBuf, "", log.LstdFlags|log.Lmicroseconds)
-	s := &manifestDoctorApplication{application, stdoutLog, nil}
+	// Mock out writeFileToGS.
+	writeFileToGS = func(_ context.Context, _ *http.Client, uploadPath gs.Path, data []byte) error {
+		// Check that gs path is correct.
+		assert.StringsEqual(t, uploadPath.Bucket(), "chromeos-galaxy-milkyway")
+		assert.StringsEqual(t, uploadPath.Filename(), "buildspecs/"+buildspec)
+
+		// Check that project buildspec is correct.
+		got, err := repo.ParseManifest(data)
+		assert.NilError(t, err)
+		expected, err := repo.ParseManifest([]byte(pinnedLocalManifestXML))
+		assert.NilError(t, err)
+		assert.Assert(t, reflect.DeepEqual(got, expected))
+
+		return nil
+	}
+
+	s := &manifestDoctorApplication{application, nil, nil}
 	ret := subcommands.Run(s, []string{
 		"project-buildspec",
 		"--buildspec", buildspec,
 		"--project", project,
 	})
 	assert.Assert(t, ret == 0)
+}
 
-	got, err := repo.ParseManifest(outputBuf.Bytes())
+func TestGsPath(t *testing.T) {
+	got, err := gsPath("chromeos/project/galaxy/milkyway", "90/13811.0.0.xml")
 	assert.NilError(t, err)
-
-	expected, err := repo.ParseManifest([]byte(pinnedLocalManifestXML))
-	assert.NilError(t, err)
-
-	assert.Assert(t, reflect.DeepEqual(got, expected))
-
+	assert.StringsEqual(t, got.Bucket(), "chromeos-galaxy-milkyway")
+	assert.StringsEqual(t, got.Filename(), "buildspecs/90/13811.0.0.xml")
 }
