@@ -51,6 +51,24 @@
       "message": "The implementation looks fine. Is there a bug you could attach this to that has more context about the use case for CipdSource and the \u0027latest\u0027 version?",
       "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc252a8a_e2d1e417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-19T18:24:36Z",
+      "side": 1,
+      "message": "Thanks for the review! I created crbug.com/1210990 to describe the use case. Please LMK if you have any question.",
+      "parentUuid": "2b903da5_8aab1695",
+      "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
