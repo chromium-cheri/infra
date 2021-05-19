@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e807b689_4e188cdf",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-19T15:43:35Z",
+      "side": 1,
+      "message": "Might be nice to use a logging framework with a warn level to make unexpected but non-fatal situations like this stand out more (in the future).",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "9b933b5c4e3348efc9191533487196cf57092fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17819959_5757dcf7",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-19T15:43:35Z",
+      "side": 1,
+      "message": "Are these backwards (dryRun branch is first)?\n\nSomewhat related to the above comment, it might be nice to log every git command (or just every command) at a debug level so callers don\u0027t need to add as much of their own logging.",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "9b933b5c4e3348efc9191533487196cf57092fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
