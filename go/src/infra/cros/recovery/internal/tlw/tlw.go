@@ -5,17 +5,35 @@
 package tlw
 
 import (
-	codes "google.golang.org/grpc/codes"
-	status "google.golang.org/grpc/status"
+	"context"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 )
 
-type tlwClient struct {
+type UFSClient interface {
+	GetSchedulingUnit(ctx context.Context, req *ufsAPI.GetSchedulingUnitRequest, opts ...grpc.CallOption) (rsp *ufspb.SchedulingUnit, err error)
+	GetChromeOSDeviceData(ctx context.Context, req *ufsAPI.GetChromeOSDeviceDataRequest, opts ...grpc.CallOption) (rsp *ufspb.ChromeOSDeviceData, err error)
 }
 
-func NewTLW(ufs, csa string) Access {
+type CSAClient interface {
+	GetStableVersion(ctx context.Context, in *fleet.GetStableVersionRequest, opts ...grpc.CallOption) (*fleet.GetStableVersionResponse, error)
+}
+
+type tlwClient struct {
+	csaClient CSAClient
+	ufsClient UFSClient
+}
+
+func NewTLW(ufs UFSClient, csa CSAClient) Access {
 	c := &tlwClient{}
 	return c
 }
