@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a296ecf_d8dcf496",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f92baa_633434ab",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521b716b_9c1a3c0e",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1098f9_ef5cbd97",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521b716b_9c1a3c0e",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14b4693b_eb2da03a",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-05-19T00:19:51Z",
       "side": 1,
       "message": "This check isn\u0027t entirely right.  It\u0027s possible for the file to exist and still get an error (due to permissions).  The code will still fail either way since probably the WriteFile will also fail, but the error message may be confusing.\n\nsuggest\n\n switch err :\u003d os.Stat(path); t {\n   case err \u003d\u003d nil:\n     return nil\n   case errors.Is(err, os.ErrNotExist):\n     // write default file\n   default:\n     // Due to permission error or some other error that is not the file not existing.\n     return err",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133309a8_20bf830a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "os.Stat won\u0027t catch permission error, but in that case the Open will fail at ioutil.ReadFile with correct log info.\n\nApplied suggested logic for safe(in cases we run into unknown errors).",
+      "parentUuid": "14b4693b_eb2da03a",
       "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de45b966_a4c008ff",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutharness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6918e82f_872cb4ba",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56f5a6b_7b650c37",
@@ -88,6 +166,24 @@
       "writtenOn": "2021-05-19T00:19:51Z",
       "side": 1,
       "message": "Recommend adding two functions, LoadByID and LoadByName.  It\u0027s not best practice to have a function to have either this argument or that argument.\n\nChange loadFromUFS() and load() to take a GetChromeOSDeviceDataRequest so you can reuse most of the code, then in LoadByID and LoadByName you only need to make the GetChromeOSDeviceDataRequest and call load().\n\nAlso same as another comment, better to use hostname rather than name to be clear.",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7cfc78_5648e84f",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56f5a6b_7b650c37",
       "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc627ed_61cae1f2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff6f265_c81e2448",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 11
+      },
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "301fa586_c0681a70",
@@ -128,6 +248,24 @@
       "writtenOn": "2021-05-19T00:19:51Z",
       "side": 1,
       "message": "comment: you may want a more flexible check for this, for example any non-empty string counts or ignore capitalization, in case hypothetically someone uses \"true\" or \"1\"\n\nEntirely up to you",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f81fde8_04d71106",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-19T05:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "301fa586_c0681a70",
       "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
