@@ -72,7 +72,7 @@ var (
 	ZoneTitle                 = []string{"Name", "EnumName", "Department"}
 	StateTitle                = []string{"Name", "EnumName", "Description"}
 	AssetTitle                = []string{"Asset Name", "Zone", "Rack", "Barcode", "Serial Number", "Hardware ID", "Model", "AssetType", "MacAddress", "SKU", "Phase", "Build Target", "Realm", "UpdateTime"}
-	CachingServiceTitle       = []string{"CachingService Name", "Port", "Subnet", "Primary", "Secondary", "State", "Description", "UpdateTime"}
+	CachingServiceTitle       = []string{"CachingService Name", "Port", "Subnets", "Primary", "Secondary", "State", "Description", "UpdateTime"}
 	SchedulingUnitTitle       = []string{"SchedulingUnit Name", "DUTs", "Pools", "Type", "Description", "UpdateTime"}
 )
 
@@ -1604,10 +1604,14 @@ func cachingServiceOutputStrs(pm proto.Message) []string {
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
 		ts = t.Local().Format(timeFormat)
 	}
+	subnets := m.GetServingSubnet()
+	if len(m.GetServingSubnets()) != 0 {
+		subnets = strings.Join(m.GetServingSubnets(), ",")
+	}
 	return []string{
 		ufsUtil.RemovePrefix(m.Name),
 		fmt.Sprintf("%d", m.GetPort()),
-		m.GetServingSubnet(),
+		subnets,
 		m.GetPrimaryNode(),
 		m.GetSecondaryNode(),
 		m.GetState().String(),
