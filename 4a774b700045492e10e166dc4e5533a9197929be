@@ -16,6 +16,24 @@
       "message": "Thanks -- can you please add a test case to the end-to-end smoke test?",
       "revId": "4a774b700045492e10e166dc4e5533a9197929be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb87d74c_dd20cadd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T00:27:41Z",
+      "side": 1,
+      "message": "is https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1198061 fixed?  The e2e test I think you\u0027re talking about is currently t.Skipf\u0027d: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/chromeperf/pinpoint_testing/e2e_smoke_test.go;l\u003d215?q\u003de2e_smoke_test\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Finfra%2Fchromeperf%2F\n\nIf I remove that Skipf and run it on an otherwise unchanged main branch, the test fails with a nil reference in the test assertions. Is there somewhere else I should look to add coverage?",
+      "parentUuid": "c85b724f_bdb85acf",
+      "revId": "4a774b700045492e10e166dc4e5533a9197929be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
