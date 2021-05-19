@@ -22,6 +22,30 @@
       },
       "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea3c453_f262f502",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T18:26:57Z",
+      "side": 1,
+      "message": "Is this for logging/debug output, or is this output line supposed to be consumed by some other process?\n\nIf it\u0027s logging, just use pkg \"log\" for now. If it\u0027s for downstream consumption by something else there are probably safer options than writing this output here.",
+      "parentUuid": "8280fc37_4915efd5",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 55
+      },
+      "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
