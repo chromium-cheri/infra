@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84730c9f_e6578179",
+        "filename": "go/deps.lock",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "Is https://pkg.go.dev/github.com/aclements/go-moremath/stats#MannWhitneyUTestResult insufficient in some way? That package is public and importable (and golang/perf/internal/stats appears to be a fork of it anyways).",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d207f7a5_05847ac8",
+        "filename": "go/deps.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "If you can use github.com/aclements/go-moremath/stats it probably needs to go here too.",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2078ed3f_2a073599",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "how many files will this typically have to read?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3368c653_73c65117",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "Is the idea here is that using the unit information, we can pick the appropriate tail direction for the test and ignore differences that represent improvements? (Or otherwise filter output down to just the regressions?)",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06987409_e16c6dd8",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "// TODO: add tests for unhappy paths with errors\n// TODO: more fine-grained unit tests that don\u0027t have to read from files (analyzeExperiment seems like it could be tested with in-memory structs)?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92694db9_9dc2ee3a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-19T20:30:44Z",
+      "side": 1,
+      "message": "what is the overall gist of the experiment represented by these testdata files? Is it supposed to have any significant differences (either improvements or regressions) in metrics, or just a null result overall?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
