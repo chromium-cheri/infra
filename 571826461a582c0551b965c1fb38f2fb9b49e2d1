@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3190db_e98572b1",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "Fixed - it\u0027s for output further down",
+      "parentUuid": "88b0b296_a1b6a7d7",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8e6bc0_42bb6323",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cc205d_8def1da5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "That looks much better!",
+      "parentUuid": "8c8e6bc0_42bb6323",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4adcc909_d796c623",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-05-19T00:08:50Z",
       "side": 1,
       "message": "add \n\nvar jobsMu sync.Mutex // protects jobs slice",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8858fcda_cbb16ad7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4adcc909_d796c623",
       "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dd49ae_df0bd28f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb95de0_992df3f1",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 4
+      },
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c8c2bd_9642cab3",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-05-19T00:08:50Z",
       "side": 1,
       "message": "I think you can just use `config :\u003d config` here (instead of renaming the iterator `config_loop` above).  It might seem kinda awkward to create a new variable with the same name in a lower scope, but I\u0027ve seen this idiom used elsewhere in chops code.",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf91d9bd_87f3a781",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "That looks much nicer (still weird, but such is life)",
+      "parentUuid": "e4c8c2bd_9642cab3",
       "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38174bcc_eab6eb61",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e86ac3de_a928233c",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc9396ca_76364540",
@@ -139,6 +253,24 @@
       "writtenOn": "2021-05-19T00:08:50Z",
       "side": 1,
       "message": "From the docs: \"WorkPool blocks until all the generator completes and all workers have finished their tasks.\" I think that means the above parallel.WorkPool(...) call will block until all the scheduleTelemetryJob calls are done.\n\nSo (if all of the suggestions/assumptions I\u0027ve made so far actually hold) you won\u0027t need to wait for anything at this point and you can just return jobs, err.",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc133bf_10e4b409",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc9396ca_76364540",
       "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
