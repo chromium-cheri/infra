@@ -62,6 +62,30 @@
       },
       "revId": "9b933b5c4e3348efc9191533487196cf57092fa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df56ec75_159ac453",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-19T18:07:23Z",
+      "side": 1,
+      "message": "Fixed, thanks. And Ack, going to improve logging once I get the basic logic in place.",
+      "parentUuid": "17819959_5757dcf7",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "9b933b5c4e3348efc9191533487196cf57092fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
