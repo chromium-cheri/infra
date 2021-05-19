@@ -34,6 +34,23 @@
       "parentUuid": "4329f50d_9ddbc97b",
       "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b903da5_8aab1695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-19T06:59:18Z",
+      "side": 1,
+      "message": "The implementation looks fine. Is there a bug you could attach this to that has more context about the use case for CipdSource and the \u0027latest\u0027 version?",
+      "revId": "6cf8a043517cc25ca2768a3b9a52d8e3b38c54b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
