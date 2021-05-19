@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e418fa01_1ecdda38",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T21:47:39Z",
+      "side": 1,
+      "message": "These functions are just for loops.  At the moment hard to say if they\u0027re providing any value.",
+      "revId": "2ccb43ec4881205ceba5b8f2bbfdb3e0034a4316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21010914_a15bdb80",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T21:47:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t belong in this CL?",
+      "revId": "2ccb43ec4881205ceba5b8f2bbfdb3e0034a4316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553bccde_6f4a34d8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T21:47:39Z",
+      "side": 1,
+      "message": "There\u0027s no limit check for this one?",
+      "revId": "2ccb43ec4881205ceba5b8f2bbfdb3e0034a4316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a996cdae_1a937fc4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T21:47:39Z",
+      "side": 1,
+      "message": "Don\u0027t need single put",
+      "revId": "2ccb43ec4881205ceba5b8f2bbfdb3e0034a4316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ac5f43_5fb2ae88",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T21:47:39Z",
+      "side": 1,
+      "message": "wrong type?",
+      "range": {
+        "startLine": 115,
+        "startChar": 62,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "2ccb43ec4881205ceba5b8f2bbfdb3e0034a4316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
