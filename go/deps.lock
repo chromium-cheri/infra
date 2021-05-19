@@ -483,6 +483,11 @@ imports:
   subpackages:
   - google
   - jwt
+- name: golang.org/x/perf
+  version: 40a54f11e90963acb1c431127af77c095654c32d
+  repo: https://github.com/golang/perf
+  subpackages:
+  - internal/stats
 - name: golang.org/x/sync
   version: 036812b2e83c0ddf193dd5a34e034151da389d09
   repo: https://go.googlesource.com/sync.git
@@ -519,6 +524,11 @@ imports:
 - name: golang.org/x/xerrors
   version: 5ec99f83aff198f5fbd629d6c8d8eb38a04218ca
   repo: https://go.googlesource.com/xerrors.git
+- name: gonum.org/v1/gonum
+  version: 85aaeceabc3dd1dbef08a30c0992482c4a68dd8f
+  repo: https://github.com/gonum/gonum
+  subpackages:
+  - stat
 - name: google.golang.org/api
   version: 9f7b7f8b7e64e69f1244dd1fb2f1b970720200c5
   repo: https://chromium.googlesource.com/external/github.com/google/google-api-go-client.git
