@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38b6e66d_3ea439db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-19T00:26:49Z",
+      "side": 1,
+      "message": "Thanks for the review. I\u0027ve addressed your feedback in https://chromium-review.googlesource.com/c/infra/infra/+/2903577\n\nThe bug was in the semantics: that SPARSE form must have retained Mixin info - that info is not redundant.",
+      "parentUuid": "f8021483_6b33bfd3",
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2a7f74d_779c8e9d",
         "filename": "go/src/infra/tools/dirmd/proto/dir_metadata.proto",
         "patchSetId": 16
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2240c95_3d0085a5",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-19T00:26:49Z",
+      "side": 1,
+      "message": "that\u0027s a good point! It didn\u0027t occur to me. Done.",
+      "parentUuid": "836025d1_139132c9",
+      "range": {
+        "startLine": 129,
+        "startChar": 43,
+        "endLine": 129,
+        "endChar": 53
+      },
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a6ba851_047ec8fe",
@@ -89,6 +131,30 @@
       "writtenOn": "2021-05-18T16:15:30Z",
       "side": 1,
       "message": "nit: switch mxMd.... would be nice here.",
+      "range": {
+        "startLine": 386,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 15
+      },
+      "revId": "975718930b272a9b983270c38da3c0bf438fbece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dc5005_bc26f3a3",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-19T00:26:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0a6ba851_047ec8fe",
       "range": {
         "startLine": 386,
         "startChar": 5,
