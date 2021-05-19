@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7c8e26_60f95a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2021-05-19T13:41:51Z",
+      "side": 1,
+      "message": "i\u0027m guessing the only real change here is the pylint-1.x to use py2 (which is fine), and the random formatting changes are unrelated noise",
+      "revId": "32caa4513b154aa3ecac395fbd996c463643f436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
