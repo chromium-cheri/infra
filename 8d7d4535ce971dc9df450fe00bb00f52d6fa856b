@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82139f50_63aadfe4",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-19T16:00:34Z",
+      "side": 1,
+      "message": "From https://golang.org/pkg/os/#example_IsNotExist: \"This function predates errors.Is. It only supports errors returned by the os package. New code should use errors.Is(err, os.ErrNotExist).\"\n\nAnother question: Does this allow other types of errors to continue?",
+      "range": {
+        "startLine": 64,
+        "startChar": 54,
+        "endLine": 64,
+        "endChar": 72
+      },
+      "revId": "8d7d4535ce971dc9df450fe00bb00f52d6fa856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a113dc_bc401052",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-19T16:00:34Z",
+      "side": 1,
+      "message": "Should go to stderr?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "8d7d4535ce971dc9df450fe00bb00f52d6fa856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875d85cb_38281e38",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-19T16:00:34Z",
+      "side": 1,
+      "message": "Could we call this one \"setup\" or something similar? Based on the name, I thought it would actually be running the command.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "8d7d4535ce971dc9df450fe00bb00f52d6fa856b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
