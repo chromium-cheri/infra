@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80815fff_9903aa81",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-19T06:36:07Z",
+      "side": 1,
+      "message": "Sorry missed it. Done.",
+      "parentUuid": "795d23bf_bdf656d3",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ed856f_435fad7e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Ack, so assume after strategy run, recovery will responsible for update data back to UFS?",
       "parentUuid": "6b01d715_ffb4c5eb",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c492d1e7_6a900a30",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-19T06:36:07Z",
+      "side": 1,
+      "message": "Right. that will be part of Run method",
+      "parentUuid": "eb73efee_cd340836",
       "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a73fba8_b3c675d7",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-19T06:36:07Z",
+      "side": 1,
+      "message": "right it has to be just internal method. converted to internal and empty. implementation will be landed later. Done.",
+      "parentUuid": "5453df70_63a05cb4",
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b4c8ea_94e6ef6b",
@@ -202,6 +256,30 @@
       "side": 1,
       "message": "Not sure I understand fully, so this is a scheduling unit?",
       "parentUuid": "9ea96008_3459ba55",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b2c116abd9767dfc247a084e0a33c54081034d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dbbd28_237d5983",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-19T06:36:07Z",
+      "side": 1,
+      "message": "Yes, scheduling-unit is represent only groups of the duts in UFS which is really confusing everything.\n\nI placed mode comments on the field. I hope it will help. if nope then i need work on it",
+      "parentUuid": "e98faf70_2972e62a",
       "range": {
         "startLine": 56,
         "startChar": 1,
