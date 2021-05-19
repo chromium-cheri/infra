@@ -203,7 +203,11 @@
       "[CLEANUP]\\.dockerbuild_tmp_1",
       "--upload-sources",
       "wheel-build",
-      "--upload"
+      "--upload",
+      "--platform",
+      "windows-x64",
+      "--platform",
+      "windows-x64-py3"
     ],
     "cwd": "[CACHE]\\builder\\build_wheels\\infra",
     "env": {
