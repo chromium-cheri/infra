@@ -136,6 +136,8 @@ func processCachingServiceUpdateMask(ctx context.Context, oldCs *ufspb.CachingSe
 			oldCs.Port = cs.GetPort()
 		case "serving_subnet":
 			oldCs.ServingSubnet = cs.GetServingSubnet()
+		case "serving_subnets":
+			oldCs.ServingSubnets = cs.GetServingSubnets()
 		case "primary_node":
 			oldCs.PrimaryNode = cs.GetPrimaryNode()
 		case "secondary_node":
@@ -178,6 +180,7 @@ func validateCachingServiceUpdateMask(ctx context.Context, cs *ufspb.CachingServ
 				return status.Error(codes.InvalidArgument, "validateCachingServiceUpdateMask - update_time cannot be updated, it is a output only field")
 			case "port":
 			case "serving_subnet":
+			case "serving_subnets":
 			case "primary_node":
 			case "secondary_node":
 			case "state":
