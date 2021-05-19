@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f92baa_633434ab",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "It\u0027s really confusing how it says \"load botinfo for the DUT\", since the name botinfo means it should be for the bot.  We should to rename/move some more things for multidut so that it\u0027s called something like dutinfo or localdutinfo instead of botinfo.\n\nPersonal suggestions:\n\nrename swmbot.LocalState to swmbot.LocalDUTState, otherwise it sounds like bot state instead of dut state.\nrename botinfo to dutinfo or localdutinfo or dutstate.\nrename current dutinfo to ufsinfo or ufsdutinfo since it\u0027s about loading info from UFS and avoid confusiong with local dut info/state.",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521b716b_9c1a3c0e",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "We may as well do this all the time, even for single dut bots.  That way we reduce the number of special cases we have to handle in code.  We\u0027re already doing it for the primary dut for scheduling unit bots anyway which should already have a state.",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b4693b_eb2da03a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/botinfo/botinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "This check isn\u0027t entirely right.  It\u0027s possible for the file to exist and still get an error (due to permissions).  The code will still fail either way since probably the WriteFile will also fail, but the error message may be confusing.\n\nsuggest\n\n switch err :\u003d os.Stat(path); t {\n   case err \u003d\u003d nil:\n     return nil\n   case errors.Is(err, os.ErrNotExist):\n     // write default file\n   default:\n     // Due to permission error or some other error that is not the file not existing.\n     return err",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6918e82f_872cb4ba",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutharness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "// We overwrite both DUTName and DUTID based on UFS data because in\n// single DUT tasks we don\u0027t have DUTName when we start, and in the\n// scheduling_unit (multi-DUT) tasks we don\u0027t have DUTID when we start.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56f5a6b_7b650c37",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "Recommend adding two functions, LoadByID and LoadByName.  It\u0027s not best practice to have a function to have either this argument or that argument.\n\nChange loadFromUFS() and load() to take a GetChromeOSDeviceDataRequest so you can reuse most of the code, then in LoadByID and LoadByName you only need to make the GetChromeOSDeviceDataRequest and call load().\n\nAlso same as another comment, better to use hostname rather than name to be clear.",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff6f265_c81e2448",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "comment not for this CL, can you also rename DUTName to DUTHostname where applicable?\n\nThe problem is that \"name\" could get confusing.  \"name\" could either mean \"hostname\" or \"resource name\".  The \"resource name\" concept is closer to ID (https://google.aip.dev/122).  Want to make sure we\u0027re clearly identifying hostname vs resource name/id.",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 11
+      },
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301fa586_c0681a70",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-19T00:19:51Z",
+      "side": 1,
+      "message": "comment: you may want a more flexible check for this, for example any non-empty string counts or ignore capitalization, in case hypothetically someone uses \"true\" or \"1\"\n\nEntirely up to you",
+      "revId": "259bac79318ff4c5d7cc9787ee8cebdc0f62f0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
