@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "31df3367_843701ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-05-19T15:45:40Z",
+      "side": 1,
+      "message": "LGTM % Andrew\u0027s comment on backwards if.",
+      "revId": "9b933b5c4e3348efc9191533487196cf57092fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e807b689_4e188cdf",
         "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
         "patchSetId": 1
