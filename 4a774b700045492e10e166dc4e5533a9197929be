@@ -34,6 +34,41 @@
       "parentUuid": "c85b724f_bdb85acf",
       "revId": "4a774b700045492e10e166dc4e5533a9197929be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b6d2b1_96d47892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-19T23:50:39Z",
+      "side": 1,
+      "message": "Interesting. No, we haven\u0027t actively fixed that.\n\nI would think that\u0027s worth fixing (some shenanigans need to be done about extracting a random port for the gRPC service to listen to) but I don\u0027t think it\u0027s worth blocking this CL on.\n\nOne other option is to add a test for `get-job` to see the JSON rendered output. But that\u0027s more work than what this is attempting to do for now.",
+      "parentUuid": "eb87d74c_dd20cadd",
+      "revId": "4a774b700045492e10e166dc4e5533a9197929be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a114b01d_9a2ed66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-19T23:50:39Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4a774b700045492e10e166dc4e5533a9197929be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
