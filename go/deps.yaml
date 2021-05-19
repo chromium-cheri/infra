@@ -582,3 +582,8 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/google/tink.git
   subpackages:
   - go
+- package: gonum.org/v1/gonum
+  version: v0.9.1
+  repo: https://github.com/gonum/gonum
+  subpackages:
+  - stat
