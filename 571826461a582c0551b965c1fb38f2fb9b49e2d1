@@ -290,6 +290,24 @@
       "message": "job :\u003d job",
       "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9d4791_c6f28b1f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-19T15:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c8a9fd_44322736",
+      "revId": "571826461a582c0551b965c1fb38f2fb9b49e2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
