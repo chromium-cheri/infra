@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23a01a0_4345f4c4",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T02:55:58Z",
+      "side": 1,
+      "message": "I think I\u0027m not clear on which logic should live in supported() and what should go in wheel(). Right now it seems like there is duplication. Do we need to worry about wheel() being called if the same condition would have caused supported() to return false?",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05652fc0_80e1adb9",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T02:55:58Z",
+      "side": 1,
+      "message": "Why does this have to be coerced to bool?",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
