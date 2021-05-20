@@ -182,6 +182,7 @@ func BranchLocalManifests(checkout string, projects []string, minMilestone int, 
 
 	errs := []error{}
 	for _, branch := range branches {
+		LogOut("processing branch %s", branch)
 		// Checkout appropriate branch in sentinel project.
 		if err := git.Checkout(manifestInternalPath, branch); err != nil {
 			errs = append(errs, errors.Annotate(err, "failed to checkout branch %s in %s", branch, manifestInternalProjectPath).Err())
@@ -197,6 +198,7 @@ func BranchLocalManifests(checkout string, projects []string, minMilestone int, 
 		}
 
 		for _, path := range projects {
+			LogOut("processing project %s", path)
 			if err := pinLocalManifest(checkout, path, branch, referenceManifest, dryRun); err != nil {
 				errs = append(errs, err)
 			}
