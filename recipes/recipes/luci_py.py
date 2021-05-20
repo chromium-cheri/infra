@@ -36,7 +36,7 @@ def RunSteps(api):
     with api.step.nest('check changes') as presentation:
       changes = _check_changes(api)
       presentation.logs['changes'] = [
-          '%s: %s' % (p, j) for p, j in changes.items()
+          '%s: %s' % (p, j) for p, j in list(changes.items())
       ]
 
     _step_auth_tests(api, changes)
