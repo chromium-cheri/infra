@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ed04ec_ec127f7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-20T18:05:13Z",
+      "side": 1,
+      "message": "I was playing around with futurize to see what different fixes do.\n\nA couple questions from this:\n - Do we mind the performance difference from these changes (e.g. iteritems to items, map(...) to list(map(...)))?\n - Do we mind redefining builtins as done by `futurize` (e.g. from builtins import str, etc.)? If not, we can disable that pylint warning.",
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
