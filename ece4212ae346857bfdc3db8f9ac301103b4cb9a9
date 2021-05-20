@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f91fc0_ef4b7b93",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-05-20T03:15:37Z",
+      "side": 1,
+      "message": "Yes, right now it\u0027s duplicated. `supported` is used for wheel-dump, and I think it\u0027s called before calling `wheel`, but maybe not all the time?\n\n`wheel` can be called when `supported` returns false, if it throws `PlatformNotSupported` then that wheel/platform combo is skipped. It\u0027ll do this in some cases even when `supported` returns true.\n\nIt\u0027s a bit of a mess right now, it should be cleaned up at some point. Do you think that should be done in this CL?",
+      "parentUuid": "a23a01a0_4345f4c4",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05652fc0_80e1adb9",
         "filename": "infra/tools/dockerbuild/builder.py",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-20T02:55:58Z",
       "side": 1,
       "message": "Why does this have to be coerced to bool?",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db9fff6_70fecc3e",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-05-20T03:15:37Z",
+      "side": 1,
+      "message": "Because sometimes it\u0027s None.",
+      "parentUuid": "05652fc0_80e1adb9",
       "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
