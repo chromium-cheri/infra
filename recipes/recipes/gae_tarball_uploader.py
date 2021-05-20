@@ -71,7 +71,7 @@ def RunSteps(api, properties):
   # Wait until all uploads complete.
   built = []
   fails = []
-  for fut in api.futures.iwait(futures.keys()):
+  for fut in api.futures.iwait(list(futures.keys())):
     try:
       built.append(fut.result())
     except api.step.StepFailure:
