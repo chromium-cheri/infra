@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4048f888_91ab5552",
+        "filename": "go/src/infra/chromeperf/alert_groups/models/alert_group.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-20T19:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec50723_d5f21c7c",
+      "revId": "5260173a1175e6082ea1ba93d75b51be50cd4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7c02ae_913410c4",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-07T10:13:25Z",
       "side": 1,
       "message": "I\u0027m positive there\u0027s a way to set the credentials in the context, once you\u0027ve set up the emulator as a subprocess.\n\nhttps://cloud.google.com/datastore/docs/tools/datastore-emulator\n\nOne of the things you\u0027re likely going to need is to provide one or more options to the call to `datastore.NewClient(...)` as documented here:\n\nhttps://pkg.go.dev/cloud.google.com/go/datastore#NewClient",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 73
+      },
+      "revId": "5260173a1175e6082ea1ba93d75b51be50cd4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42de757b_cb491ebe",
+        "filename": "go/src/infra/chromeperf/alert_groups/models/alert_group_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-20T19:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7c02ae_913410c4",
       "range": {
         "startLine": 62,
         "startChar": 3,
