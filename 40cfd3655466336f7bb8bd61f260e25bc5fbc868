@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087c18fe_87d745b9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "nit: \"Run repair locally.\" or \"Run repair from local env.\"",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98cc8833_f493d9c4",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "Run repair against a DUT from local environment.",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991a9133_0ea4dcc1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "Consider put this in LongDesc as well if we\u0027re going to provide this option to user.",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce514e21_15f04dd1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "nit: \"task: %s on %s has completed successfully\"",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ad4731_bae3e08b",
+        "filename": "go/src/infra/cros/recovery/customtlw/customtlw.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "This is a temporary solution",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb37535f_aa7d37c2",
+        "filename": "go/src/infra/cros/recovery/customtlw/customtlw.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-20T06:27:56Z",
+      "side": 1,
+      "message": "Caller is required to provide initialized UFS and CSA client.",
+      "revId": "40cfd3655466336f7bb8bd61f260e25bc5fbc868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
