@@ -22,6 +22,30 @@
       },
       "revId": "c2e1833d960128c516dcf71582b6049aa7a0efc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59266219_810a718d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/baserun.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-20T15:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0291220_be5896ee",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "c2e1833d960128c516dcf71582b6049aa7a0efc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
