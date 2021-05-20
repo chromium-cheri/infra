@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "048a75a3_f2f971f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T23:37:58Z",
+      "side": 1,
+      "message": "Reland notes:\n1) I\u0027ve made absolutely sure now that there\u0027s only a single CIPD instance with the tag 1.9.5-45a720817e4de1df2f173c7e4029e176\n2) https://chromium-review.googlesource.com/c/infra/infra/+/2908282 ensures that we won\u0027t have a runaway package creation problem again.\n",
+      "revId": "cf6c8d5ce26780c4badac1632e0e8162bf718bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
