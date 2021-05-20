@@ -94,6 +94,30 @@
       },
       "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0d7358_fdebd0ac",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-05-20T18:43:23Z",
+      "side": 1,
+      "message": "I think we can avoid this issue altogether now (and do the Fprintf call later from a threadsafe location). See comment below, and if that doesn\u0027t work, we can circle back to this log-vs-Fprintf question?",
+      "parentUuid": "a6dfe91e_1710e0e7",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 55
+      },
+      "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
