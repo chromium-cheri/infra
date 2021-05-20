@@ -118,6 +118,30 @@
       },
       "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd37b60_9e4b6840",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-20T20:28:35Z",
+      "side": 1,
+      "message": "This is useful to get a sense of if things are making forward progress. But - we can still solve the problem by printing in both places.",
+      "parentUuid": "6d0d7358_fdebd0ac",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 55
+      },
+      "revId": "f367498d120bcb3c916ded19bdb98c0047f09837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

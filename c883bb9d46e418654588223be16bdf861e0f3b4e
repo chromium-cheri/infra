@@ -16,6 +16,24 @@
       "message": "Ooooh, actually I think you can avoid trying to safely print from within worker goroutines now.\n\nIterate over the complete job slice here, instead of printing them in the worker goroutines:\n \nfor _, j :\u003d range jobs {\n\tjobURL, err :\u003d render.JobURL(j)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(...)\n\t}\n\tfmt.Fprintf(a.GetOut(), \"Pinpoint job scheduled: %s\\n\", jobURL)\n}",
       "revId": "c883bb9d46e418654588223be16bdf861e0f3b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5600cc14_96c317ae",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-05-20T20:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1674b5a1_635ca389",
+      "revId": "c883bb9d46e418654588223be16bdf861e0f3b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
