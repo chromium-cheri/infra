@@ -115,8 +115,8 @@ var options = []Option{
 	{
 		Name: "branch",
 		Type: reflect.String,
-		Cmds: []*Command{cloneCmd},
-		Doc:  `Branch specifies the branch to clone from. Must be used in conjunction with SingleBranch`,
+		Cmds: []*Command{fetchCmd, cloneCmd},
+		Doc:  `Branch specifies the branch to fetch/clone from.`,
 	},
 }
 
