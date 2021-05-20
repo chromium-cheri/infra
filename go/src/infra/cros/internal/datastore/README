@@ -1,0 +1,12 @@
+The datastore client authenticates with GCP/Firestore using the GOOGLE_APPLICATION_CREDENTIALS
+environment variable, which points to the path of a key for the relevant service account.
+
+On our bots, this key exists at a known location, '/creds/service_accounts/service-account-chromeos.json',
+so the datastore package can handle the setup.
+
+If you'd like to use this package locally (e.g. development), navigate to the "Service Accounts"
+section in the relevant GCP project (likely chromeos-bot) and create a new key for the
+chromeos-ci-prod service account (https://screenshot.googleplex.com/AhYXY3pyVDqA7z3).
+
+Save this someplace on your machine and set the appropriate env variable using
+`export GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json`.
