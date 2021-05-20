@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91be50da_01dce3d5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/caching_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-20T17:34:25Z",
+      "side": 1,
+      "message": "This case will always replace the existing value.\n\nIn this below snippet we support, removal/append/clear for slice - https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/scheduling_unit.go;l\u003d177",
+      "revId": "6868b1926359973c17bf3c4a47a8ae84b4121516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
