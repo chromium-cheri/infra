@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0e81cd_2a8cf744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T05:46:53Z",
+      "side": 1,
+      "message": "Reland notes:\n1) This CL didn\u0027t cause malformed version tags, as I mentioned in the revert CL. These version tags were due to the patch hash that is appended for wheels containing local patches.\n2) The other problem this CL had introduced was triggering a bug where the Linux builder would upload two instances of the wheel, one built as linux-amd64 and one as linux-arm64. This should no longer happen as universal wheels are built as their own \"platform\".\n",
+      "revId": "f532f29a3a1743dea6e6971b213e5e32cad37e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
