@@ -192,6 +192,24 @@
     ]
   },
   {
+    "cmd": [],
+    "name": "performing configuration"
+  },
+  {
+    "cmd": [],
+    "name": "performing configuration.execute config ",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "performing configuration.execute config .offline winpe customization ",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
     "name": "$result"
   }
 ]

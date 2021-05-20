@@ -64,6 +64,7 @@
   * [tricium_infra](#recipes-tricium_infra)
   * [update_submodules_mirror](#recipes-update_submodules_mirror)
   * [windows_adk:examples/ensure](#recipes-windows_adk_examples_ensure)
+  * [windows_adk:examples/exec](#recipes-windows_adk_examples_exec)
   * [windows_image_builder/offline](#recipes-windows_image_builder_offline)
   * [windows_sdk:examples/full](#recipes-windows_sdk_examples_full)
   * [zip:examples/full](#recipes-zip_examples_full)
@@ -885,6 +886,14 @@ Downloads & Installs the Windows ADK.
 &mdash; **def [ensure\_win\_adk\_winpe](/recipes/recipe_modules/windows_adk/api.py#45)(self, refs):**
 
 Ensures that the WinPE add-on is available.
+
+&mdash; **def [execute\_config](/recipes/recipe_modules/windows_adk/api.py#52)(self, config):**
+
+Executes the user config.
+
+&mdash; **def [perform\_winpe\_action](/recipes/recipe_modules/windows_adk/api.py#62)(self):**
+
+Executes the scripts to perform the required action.
 ### *recipe_modules* / [windows\_sdk](/recipes/recipe_modules/windows_sdk)
 
 [DEPS](/recipes/recipe_modules/windows_sdk/__init__.py#5): [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -1275,6 +1284,11 @@ This recipe runs legacy analyzers for the infra repo.
 [DEPS](/recipes/recipe_modules/windows_adk/examples/ensure.py#7): [windows\_adk](#recipe_modules-windows_adk), [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
 
 &mdash; **def [RunSteps](/recipes/recipe_modules/windows_adk/examples/ensure.py#13)(api):**
+### *recipes* / [windows\_adk:examples/exec](/recipes/recipe_modules/windows_adk/examples/exec.py)
+
+[DEPS](/recipes/recipe_modules/windows_adk/examples/exec.py#8): [windows\_adk](#recipe_modules-windows_adk), [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/windows_adk/examples/exec.py#15)(api, image):**
 ### *recipes* / [windows\_image\_builder/offline](/recipes/recipes/windows_image_builder/offline.py)
 
 [DEPS](/recipes/recipes/windows_image_builder/offline.py#10): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [windows\_adk](#recipe_modules-windows_adk), [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step]
