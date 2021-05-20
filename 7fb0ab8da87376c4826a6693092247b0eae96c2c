@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a2a6fc_09f9adbb",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-20T18:14:47Z",
+      "side": 1,
+      "message": "Might want to check that `len(tokens) \u003d\u003d 4`, so we don\u0027t panic on index out of range.",
+      "range": {
+        "startLine": 100,
+        "startChar": 53,
+        "endLine": 100,
+        "endChar": 62
+      },
+      "revId": "7fb0ab8da87376c4826a6693092247b0eae96c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

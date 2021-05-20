@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644cd12e_b2d68312",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-20T18:14:47Z",
+      "side": 1,
+      "message": "Since this isn\u0027t specific to buildspecs, maybe create a new cros/internal/gs package?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2be1348_d3198c9d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-20T18:14:47Z",
+      "side": 1,
+      "message": "I think it would be better to create the client once and pass as a param here, instead of re-creating for each write. A couple reasons:\n\n- Creation might do something non-trivial, e.g. network calls to GS.\n- Makes tests cleaner, you could pass in a fake implementation of `gs.Client` interface.",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d000c3_42c3321c",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-20T18:14:47Z",
+      "side": 1,
+      "message": "Might be good practice to call Close in a defer? If the return value is named, defer can assign to it (to handle the error).",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bc15ac_8cf11d3d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-20T18:14:47Z",
+      "side": 1,
+      "message": "You can cast to a `googleapi.Error` (https://pkg.go.dev/google.golang.org/api/googleapi#Error) to get the code, and might be worth keeping the original error for a 404:\n\n```\nvar ge *googleapi.Error\nif errors.As(err, \u0026ge) \u0026\u0026 ge.Code \u003d\u003d 404 {\n  return errors.Annotate(err, \"GS returned...\").Err()\n} else {\n  return errors.Annotate(err, \"error writing...\").Err()\n}\n  \n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 83
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
