@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6171c5fc_3f4d7d90",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-20T15:58:48Z",
+      "side": 1,
+      "message": "Done. There is some existing Gitiles code in the repo package but I added a new more-straightforward function LoadManifestFromGitiles, will dig back into repo and refactor in a follow-on CL.",
+      "parentUuid": "8716d22c_68da10d1",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 0
+      },
+      "revId": "9662f1601c9d889385391048e57ffc9033888ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ec6c05_9bdde556",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-20T14:12:21Z",
       "side": 1,
       "message": "I think it would be more clear and less prone to breaking later if we put this in the code. \n\n```\nif err :\u003d mu.PinManifestFromManifest(...); errors.Is(err, MissingProjectsError) {\n  LogOut(\"Missing projects: %s\", err.MissingProjects)\n} else {\n  return err\n}\n```\n\nI.e. it\u0027s possible something about the fn. changes so that it returns other types of errors, and knowing about could probably be useful for debugging. Alternatively, if missing projects isn\u0027t really an error, we could just return the missing projects as an array of string.\n\nIn general, I think it\u0027s best not to ignore errors, e.g. go/go-style/decisions#handle-errors.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "9662f1601c9d889385391048e57ffc9033888ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceba522e_6d2a8a32",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-20T15:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ec6c05_9bdde556",
       "range": {
         "startLine": 142,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90a9c3b_2e55516c",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-20T15:58:48Z",
+      "side": 1,
+      "message": "\"tip-of-branch\" refers to the releaseBranch, clarified comment.",
+      "parentUuid": "58623aed_479d610e",
+      "range": {
+        "startLine": 93,
+        "startChar": 9,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "9662f1601c9d889385391048e57ffc9033888ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5096a08b_a10db3e1",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-20T14:12:21Z",
       "side": 1,
       "message": "Since this calls NewAuthenticator, it would fail if someone hasn\u0027t run `auth-logic` locally, which seems confusing for a unit test, especially b/c someone might not be working on this. Calling CreateProjectBuildspec offers similar value as a test and keeps the test hermetic / faster.",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "9662f1601c9d889385391048e57ffc9033888ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e82a5f_924231e5",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-20T15:58:48Z",
+      "side": 1,
+      "message": "This is an existing auth/testing paradigm from branch_util. IIUC, all the auth stuff works automagically within tests (branch_util tests pass on the CQ, for example, which is probably not authd).",
+      "parentUuid": "5096a08b_a10db3e1",
       "range": {
         "startLine": 126,
         "startChar": 20,
