@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"infra/cros/internal/branch"
 	"infra/cros/internal/git"
@@ -97,6 +98,13 @@ func pinLocalManifest(checkout, path, branch string, referenceManifest *repo.Man
 		return fmt.Errorf("project path %s does not exist", projectPath)
 	}
 
+	if err := git.Fetch(projectPath, "cros-internal", branch); err != nil {
+		if strings.Contains(err.Error(), "couldn't find remote ref") {
+			LogOut("branch %s does not exist for project %s, skipping...", branch, path)
+			return nil
+		}
+		return errors.Annotate(err, "failed to fetch branch %s from remote for project %s").Err()
+	}
 	if err := git.Checkout(projectPath, branch); err != nil {
 		return errors.Annotate(err, "failed to checkout branch %s for project %s", branch, path).Err()
 	}
