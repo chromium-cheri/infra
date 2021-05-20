@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060f4319_5642026c",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T03:25:30Z",
+      "side": 1,
+      "message": "Yeah, I see what you mean. Kind of a mess. We can leave this as-is for the moment.",
+      "parentUuid": "40f91fc0_ef4b7b93",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05652fc0_80e1adb9",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Because sometimes it\u0027s None.",
       "parentUuid": "05652fc0_80e1adb9",
+      "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6236da_e70753cc",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T03:25:30Z",
+      "side": 1,
+      "message": "Seems like only when the Spec is initialized in wheel_cryptography.py, wheel_mysql.py, and wheel_opencv.py. All other callers pass either True or False. Could we fix up those 3 call sites in this CL to pass False? I think it would help considerably with the readability of this bit of code.",
+      "parentUuid": "6db9fff6_70fecc3e",
       "revId": "ece4212ae346857bfdc3db8f9ac301103b4cb9a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
