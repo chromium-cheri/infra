@@ -4,12 +4,15 @@
 package main
 
 import (
+	"context"
 	gerrs "errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"infra/cros/internal/branch"
+	ds "infra/cros/internal/datastore"
 	"infra/cros/internal/git"
 	"infra/cros/internal/manifestutil"
 	"infra/cros/internal/osutils"
@@ -23,6 +26,9 @@ import (
 const (
 	// Default location of manifest-internal project.
 	manifestInternalProjectPath = "manifest-internal"
+
+	datastoreProject    = "chromeos-bot"
+	datastoreCollection = "local-manifest-branching"
 )
 
 type localManifestBrancher struct {
@@ -82,7 +88,15 @@ func (b *localManifestBrancher) Run(a subcommands.Application, args []string, en
 		return ret
 	}
 
-	if err := BranchLocalManifests(b.chromeosCheckoutPath, b.projects, b.minMilestone, !b.push); err != nil {
+	ctx := context.Background()
+	client, err := ds.NewClient(ctx, datastoreProject)
+	if err != nil {
+		LogErr(err.Error())
+		return 1
+	}
+	defer client.Close()
+
+	if err := BranchLocalManifests(client, b.chromeosCheckoutPath, b.projects, b.minMilestone, !b.push); err != nil {
 		LogErr(err.Error())
 		return 2
 	}
@@ -160,7 +174,7 @@ func pinLocalManifest(checkout, path, branch string, referenceManifest *repo.Man
 }
 
 // BranchLocalManifests is responsible for doing the actual work of local manifest branching.
-func BranchLocalManifests(checkout string, projects []string, minMilestone int, dryRun bool) error {
+func BranchLocalManifests(dsClient ds.Client, checkout string, projects []string, minMilestone int, dryRun bool) error {
 	branches, err := branch.BranchesFromMilestone(checkout, minMilestone)
 	if err != nil {
 		return errors.Annotate(err, "BranchesFromMilestone failure").Err()
@@ -187,9 +201,40 @@ func BranchLocalManifests(checkout string, projects []string, minMilestone int, 
 			continue
 		}
 
+		// Get SHA of reference manifest.
+		output, err := git.RunGit(manifestInternalPath, []string{"rev-parse", "HEAD"})
+		if err != nil {
+			errs = append(errs, errors.Annotate(err, "failed to rev-parse branch %s in %s", branch, manifestInternalProjectPath).Err())
+			continue
+		}
+		currentSHA := strings.TrimSpace(output.Stdout)
+
+		previousWork, err := dsClient.Get(context.Background(), datastoreCollection, branch)
+		if err != nil {
+			LogErr(errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
+			previousWork = make(map[string]interface{})
+		}
+
 		for _, path := range projects {
+			// If the SHA for the reference manifest hasn't changed since the last update, no need to reprocess this
+			// particular project/branch combo.
+			previousSHA, ok := previousWork[path]
+			if !ok {
+				LogErr("no history for project %s, branch %s, not skipping", path, branch)
+			} else if previousSHA.(string) == currentSHA {
+				LogOut("no change in reference manifest since last pin for project %s, branch %s, skipping...", path, branch)
+				continue
+			}
+
 			if err := pinLocalManifest(checkout, path, branch, referenceManifest, dryRun); err != nil {
 				errs = append(errs, err)
+			}
+
+			// Store optimization data.
+			if !dryRun {
+				if err := dsClient.SetNested(context.Background(), datastoreCollection, branch, path, currentSHA); err != nil {
+					LogErr("failed to store optimization data for project %s, branch %s", path, branch)
+				}
 			}
 		}
 	}

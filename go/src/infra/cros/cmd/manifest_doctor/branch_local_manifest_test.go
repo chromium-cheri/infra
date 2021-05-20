@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"infra/cros/internal/assert"
+	ds "infra/cros/internal/datastore"
 	"infra/cros/internal/repo"
 	rh "infra/cros/internal/repoharness"
 )
@@ -50,7 +51,7 @@ var (
 	}
 )
 
-func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
+func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject, *ds.FakeClient) {
 	config := &rh.Config{
 		Manifest: repo.Manifest{
 			Default: repo.Default{
@@ -71,7 +72,8 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 	assert.NilError(t, err)
 
 	remoteManifestProject := rh.GetRemoteProject(config.Manifest.Projects[0])
-	remoteFooProject := rh.GetRemoteProject(config.Manifest.Projects[1])
+	fooProject := config.Manifest.Projects[1]
+	remoteFooProject := rh.GetRemoteProject(fooProject)
 
 	fetchLocation := harness.Manifest().Remotes[0].Fetch
 
@@ -79,6 +81,8 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 		Name:     "local_manifest.xml",
 		Contents: []byte(fmt.Sprintf(localManifestXML, "main")),
 	}
+
+	expectedSets := make(map[string]map[string]interface{})
 
 	for _, branch := range branches {
 		// Create appropriate branches and files in our sentinel repository,
@@ -90,8 +94,11 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			Name:     "default.xml",
 			Contents: []byte(fmt.Sprintf(referenceManifestXML, branch, fetchLocation)),
 		}
-		_, err := harness.AddFile(remoteManifestProject, branch, referenceManifest)
+		sha, err := harness.AddFile(remoteManifestProject, branch, referenceManifest)
 		assert.NilError(t, err)
+
+		expectedSets[branch] = make(map[string]interface{})
+		expectedSets[branch][fooProject.Path] = sha
 
 		// Create corresponding branches in project directories.
 		if branch != "main" {
@@ -103,17 +110,24 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			assert.NilError(t, err)
 		}
 	}
-	return harness, remoteManifestProject
+	// Return no optimization data to get a full test.
+	f := &ds.FakeClient{
+		T:            t,
+		ExpectedSets: expectedSets,
+		EmptyGets:    true,
+	}
+
+	return harness, remoteManifestProject, f
 }
 
 func TestBranchLocalManifests(t *testing.T) {
-	harness, remoteManifestProject := setUp(t)
+	harness, remoteManifestProject, f := setUp(t)
 	defer harness.Teardown()
 
 	checkout, err := harness.Checkout(remoteManifestProject, "main", "default.xml")
 	assert.NilError(t, err)
 
-	assert.NilError(t, BranchLocalManifests(checkout, []string{"foo/"}, 90, false))
+	assert.NilError(t, BranchLocalManifests(f, checkout, []string{"foo/"}, 90, false))
 	assert.NilError(t, harness.ProcessSubmitRefs())
 
 	checkBranches := map[string]bool{
@@ -144,14 +158,20 @@ func TestBranchLocalManifests(t *testing.T) {
 }
 
 func TestBranchLocalManifestsDryRun(t *testing.T) {
-	r, remoteManifestProject := setUp(t)
+	r, remoteManifestProject, _ := setUp(t)
 	defer r.Teardown()
+
+	// No sets because it's a dry run.
+	f := &ds.FakeClient{
+		T:         t,
+		EmptyGets: true,
+	}
 
 	assert.NilError(t, r.SnapshotRemotes())
 
 	checkout, err := r.Checkout(remoteManifestProject, "main", "default.xml")
 	assert.NilError(t, err)
 
-	assert.NilError(t, BranchLocalManifests(checkout, []string{"foo/"}, 90, true))
+	assert.NilError(t, BranchLocalManifests(f, checkout, []string{"foo/"}, 90, true))
 	assert.NilError(t, r.AssertNoRemoteDiff())
 }
