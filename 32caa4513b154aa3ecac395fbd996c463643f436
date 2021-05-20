@@ -34,6 +34,24 @@
       "parentUuid": "0f7c8e26_60f95a57",
       "revId": "32caa4513b154aa3ecac395fbd996c463643f436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4102c2d1_4005dde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-20T00:21:31Z",
+      "side": 1,
+      "message": "I added yapf: disable around this block so as to not destroy the revision history.",
+      "parentUuid": "12bbe986_91709b37",
+      "revId": "32caa4513b154aa3ecac395fbd996c463643f436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
