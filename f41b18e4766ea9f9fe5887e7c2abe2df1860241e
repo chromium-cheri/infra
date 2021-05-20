@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727bf717_6d5bbef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-20T19:02:04Z",
+      "side": 1,
+      "message": "I\u0027ve added new iteration. PTAL and let me know if I\u0027m moving to the right direction",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c202db1b_d320bd05",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-20T19:02:04Z",
+      "side": 1,
+      "message": "This field is needed for datastore update and delete operations. But it doesn\u0027t belong to the DAO interface (same as other *datastore.Key fields below). How can we bypass this?",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92358930_ba8b4aaf",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-20T19:02:04Z",
+      "side": 1,
+      "message": "It is unclear what to do with such fields if we don\u0027t want to duplicate the model.",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
