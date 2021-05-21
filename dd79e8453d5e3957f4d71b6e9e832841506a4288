@@ -69,6 +69,24 @@
       "parentUuid": "2a0f66b8_57a1d6a9",
       "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9be72ba_ad72d47d",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-21T01:14:48Z",
+      "side": 1,
+      "message": "I\u0027m still not sure what you\u0027re proposing though. This?\n\nif self._spec.patch_version:\n  version \u003d \u0027%s.%s\u0027 % (self._spec.version, self._spec.patch_version)\nelse:\n  version \u003d self._spec.version\n\nI don\u0027t like that as it duplicates the first part of the format.",
+      "parentUuid": "2cb19b58_64fe05af",
+      "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
