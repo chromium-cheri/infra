@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7041bd0d_857ef7ac",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "maybe rename to swarming if all quesried is targeted to work against swarming\n\nas when you do import \"infra/cros/cmd/crosgrep/internal/crosgrep\" it appired twice which can confused and not teeling what for this part of logic.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "fee537f474eea877c3dc5fead38289ca6bd2cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15976a45_e39fde91",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "nit: extra comma",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "fee537f474eea877c3dc5fead38289ca6bd2cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa33939d_c8d796f0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "maybe have it as parameter which can be specified?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "fee537f474eea877c3dc5fead38289ca6bd2cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

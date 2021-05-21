@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b2fe38_e4724bdb",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/cmds/search.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "is some default value then\n- extract as contant to explain why 10\n- make as input value where default value is 10 with description",
+      "range": {
+        "startLine": 61,
+        "startChar": 51,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95392385_f0b07508",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "please make it private",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b538664d_e3a9a501",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "please make it private, if no plans to use over?",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1ff4e1_b5cd9db9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "if make private then you do not need to check it as checked before",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb9a730_3825031d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "[]bigquery.Value - that is the the row from bigquery? maybe create local type for readability?",
+      "range": {
+        "startLine": 36,
+        "startChar": 76,
+        "endLine": 36,
+        "endChar": 92
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe699b0_753505ac",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "please set readable name",
+      "range": {
+        "startLine": 36,
+        "startChar": 66,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8ab7c4_fd6ed15f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "why we use limit if we have end on line 52?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af74acf3_7bbe66aa",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T05:58:23Z",
+      "side": 1,
+      "message": "please more to listtasks.go close to usage",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
