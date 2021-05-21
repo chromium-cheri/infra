@@ -51,6 +51,24 @@
       "parentUuid": "ee1db1d7_a91e6b39",
       "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb19b58_64fe05af",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:12:18Z",
+      "side": 1,
+      "message": "yeah, sure, I was meaning to ditch the \u0027+\u003d\u0027",
+      "parentUuid": "2a0f66b8_57a1d6a9",
+      "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
