@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7de4199_af9b632a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T18:14:15Z",
+      "side": 1,
+      "message": "The default is Info. I would prefer to set up the default here.",
+      "parentUuid": "84fa7a54_5c91d318",
+      "revId": "b0b8d0c57742449556300a2485c8809835e447fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3030be0_ec7c5fcd",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-21T18:00:41Z",
       "side": 1,
       "message": "not implemented?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b0b8d0c57742449556300a2485c8809835e447fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8e6de5_25618077",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T18:14:15Z",
+      "side": 1,
+      "message": "This is intentional to keep the CL small. Added TODO.",
+      "parentUuid": "c3030be0_ec7c5fcd",
       "range": {
         "startLine": 56,
         "startChar": 2,
