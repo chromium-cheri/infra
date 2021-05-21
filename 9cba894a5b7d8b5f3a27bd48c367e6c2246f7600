@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86170195_a37d5535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:14:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9cba894a5b7d8b5f3a27bd48c367e6c2246f7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25054c81_f15152ed",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:14:38Z",
+      "side": 1,
+      "message": "merge with if line since it\u0027s short",
+      "revId": "9cba894a5b7d8b5f3a27bd48c367e6c2246f7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb4a4d5_5523f3ca",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:14:38Z",
+      "side": 1,
+      "message": "You don\u0027t need to marshal and unmarshal the empty state.  In fact, you don\u0027t need to do anything\n\n func (s *Store) retrieveLocalState() error {\n\tdata, err :\u003d ioutil.ReadFile(localDUTInfoFilePath(s.bot, s.dutHostname))\n\tif err !\u003d nil \u0026\u0026 !os.IsNotExist(err) {\n\t\treturn errors.Annotate(err, \"read local state file\").Err()\n\t}\n\tif os.IsNotExist(err) {\n                // Use the default empty state as-is.\n                // If you want a default non-empty state, you can do\n                // s.LocalDUTState \u003d swmbot.LocalDUTState{Blah: \"blah\"}\n                return nil\n\t}\n\tif err :\u003d swmbot.Unmarshal(data, \u0026s.LocalDUTState); err !\u003d nil {\n\t\treturn errors.Annotate(err, \"unmarshal data from state file \").Err()\n\t}\n\treturn nil\n }",
+      "revId": "9cba894a5b7d8b5f3a27bd48c367e6c2246f7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea11222_ea1ea758",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:14:38Z",
+      "side": 1,
+      "message": "s//initialize/",
+      "range": {
+        "startLine": 104,
+        "startChar": 48,
+        "endLine": 104,
+        "endChar": 57
+      },
+      "revId": "9cba894a5b7d8b5f3a27bd48c367e6c2246f7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
