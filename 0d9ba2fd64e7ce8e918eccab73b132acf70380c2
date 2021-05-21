@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9969648_53380b13",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6604ed1b_71179f2d",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b485f98f_c1bec633",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-05-18T00:40:07Z",
       "side": 1,
       "message": "Nit: Could we document the return type for this function?",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c68f168_28e9a88e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b485f98f_c1bec633",
       "range": {
         "startLine": 88,
         "startChar": 21,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6139ca09_36e13185",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c3413d_0acfc189",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 38
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb7c77c_9a179f9e",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-05-18T00:40:07Z",
       "side": 1,
       "message": "Optional nit: When it makes sense, it can be a good practice to either assign TODOs to a person or an issue. ie: TODO(gatong): or TODO(crbug.com/1234):",
+      "range": {
+        "startLine": 310,
+        "startChar": 5,
+        "endLine": 310,
+        "endChar": 10
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f784ce90_92272ea6",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/dataSourcesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb7c77c_9a179f9e",
       "range": {
         "startLine": 310,
         "startChar": 5,
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abd259f_34f19459",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/dataSources/datasSourcesSlice.test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940a790a_5efe1394",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd51c4b_a2ef21e5",
@@ -151,6 +259,30 @@
       "writtenOn": "2021-05-18T00:40:07Z",
       "side": 1,
       "message": "What React version are you using? In later versions of React, it\u0027s possible to add fragments with this syntax: \n\n\u003c\u003e{props.children}\u003c/\u003e\n\nSee: https://reactjs.org/docs/fragments.html#short-syntax",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944c0ccb_f1aadaeb",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/PreferencesStore.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Also did not know that.",
+      "parentUuid": "9dd51c4b_a2ef21e5",
       "range": {
         "startLine": 16,
         "startChar": 9,
@@ -178,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "525b93e3_d46ab744",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/preferencesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc2ce262_d63c39cd",
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c4c7ae_5c5dc1af",
@@ -191,6 +341,30 @@
       "writtenOn": "2021-05-18T00:40:07Z",
       "side": 1,
       "message": "Optional nit: Can\u0027t find this in a style guide, but I usually end up just using `return;` instead of `return undefined;`, which is a little bit less verbose since `return;` defaults to returning undefined.",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "0d9ba2fd64e7ce8e918eccab73b132acf70380c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e189dd9_501ff064",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/preferences/preferencesSlice.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-05-21T17:25:02Z",
+      "side": 1,
+      "message": "Did not know that.  Thanks!",
+      "parentUuid": "c8c4c7ae_5c5dc1af",
       "range": {
         "startLine": 88,
         "startChar": 34,
