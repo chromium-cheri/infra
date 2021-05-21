@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b873f71b_1820b0d0",
+        "filename": "go/deps.lock",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "Nope, that works just fine. Thanks!",
+      "parentUuid": "84730c9f_e6578179",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d207f7a5_05847ac8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c504d141_241a7b5b",
+        "filename": "go/deps.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d207f7a5_05847ac8",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2078ed3f_2a073599",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-05-19T20:30:44Z",
       "side": 1,
       "message": "how many files will this typically have to read?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079f79b0_fa40a3fa",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "There\u0027s 20 files typically, and they can be really big. It\u0027s probably not worth fixing now, but when this number grows to hundreds it might make sense to do this then.",
+      "parentUuid": "2078ed3f_2a073599",
       "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a8fa10a_3e90c174",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "Yes, if the unit is \"smallerIsBetter\" then using the LocationGreater one-tail test might be a good idea, to see if we\u0027re getting regressions. It might even be a good idea to have a p-value for whether we can detect a significant improvement.\n\nFor now, we don\u0027t need it, but what would be nice is something like:\n\n- overall p-value for \"are there significant improvements\"\n- overall p-value for \"are there significant regressions\"\n- overall p-value for \"are there significant differences\" (what we have in this CL)\n\nThat the pass/fail/indeterminate signalling can use the nuance of whether there are many improvements and/or regressions. For now, having significant differences would be sufficient.\n\nDoes that make sense?",
+      "parentUuid": "3368c653_73c65117",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06987409_e16c6dd8",
         "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze_test.go",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2021-05-19T20:30:44Z",
       "side": 1,
       "message": "// TODO: add tests for unhappy paths with errors\n// TODO: more fine-grained unit tests that don\u0027t have to read from files (analyzeExperiment seems like it could be tested with in-memory structs)?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb82a4a8_a66e42a7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "Thanks, added the TODO\u0027s. It will require some more refactoring, which will only be a good thing (and something that can be done later).",
+      "parentUuid": "06987409_e16c6dd8",
       "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +189,24 @@
       "writtenOn": "2021-05-19T20:30:44Z",
       "side": 1,
       "message": "what is the overall gist of the experiment represented by these testdata files? Is it supposed to have any significant differences (either improvements or regressions) in metrics, or just a null result overall?",
+      "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f763e7_cfcb9877",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-21T02:28:15Z",
+      "side": 1,
+      "message": "It has significant differences, and we\u0027re looking for the overall value to be very clear that we can detect them. The source job is this:\n\nhttps://pinpoint-dot-chromeperf.appspot.com/job/11ac8128320000\n\nAnd we can tell that there are many significant differences in the metrics generated from that job. The p-value being almost 0 gives us very high confidence that there are significant differences here and it likely requires human intervention.",
+      "parentUuid": "92694db9_9dc2ee3a",
       "revId": "f4ac39b2436c8e3bc9a92a48633a5048057f17eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
