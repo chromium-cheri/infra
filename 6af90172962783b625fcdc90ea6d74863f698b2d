@@ -16,6 +16,24 @@
       "message": "LongerOpts? It\u0027s up to you, but we\u0027ve had the Default timeout in just a few minutes and that wasn\u0027t enough to span the duration of the quota outage.",
       "revId": "6af90172962783b625fcdc90ea6d74863f698b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a349fa_7802908d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-21T21:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae9e8588_987fd25e",
+      "revId": "6af90172962783b625fcdc90ea6d74863f698b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
