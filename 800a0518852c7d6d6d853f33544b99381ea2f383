@@ -16,6 +16,86 @@
       "message": "I was playing around with futurize to see what different fixes do.\n\nA couple questions from this:\n - Do we mind the performance difference from these changes (e.g. iteritems to items, map(...) to list(map(...)))?\n - Do we mind redefining builtins as done by `futurize` (e.g. from builtins import str, etc.)? If not, we can disable that pylint warning.",
       "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834bb578_11bd6516",
+        "filename": "recipes/recipe_modules/docker/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:15:49Z",
+      "side": 1,
+      "message": "if you do stage1, won\u0027t this use iteritems and then stage2 will be a noop?",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f46404_483faf70",
+        "filename": "recipes/recipe_modules/support_3pp/run_script.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:15:49Z",
+      "side": 1,
+      "message": "what happened here? can you fix the formatting back or is this some yapf nonsense?",
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d729b78_35882779",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:15:49Z",
+      "side": 1,
+      "message": "for example; iwait expects any iterable anyway, there\u0027s no need for this",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c154d8a_27ddf722",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:15:49Z",
+      "side": 1,
+      "message": "similarly, there\u0027s no need for this",
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
