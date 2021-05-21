@@ -22,6 +22,30 @@
       },
       "revId": "fb10958efa811685cc34b2fca26b0ce498c76c0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2207db_fb74a073",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-21T04:35:53Z",
+      "side": 1,
+      "message": "https://docs.python.org/2.7/using/cmdline.html#environment-variables\n\nBasically, we want to use the host-platform python interpreter binary, but make sure that all modules that it loads are for the target platform. This is all so that modules like setuptools, distutils, and sysconfig have the right settings for compiling to the target platform.\n\n(also note that we\u0027re using CIPD python packages that are statically linked, so no need to worry about it trying to load compiled Python modules for the target platform by mistake)",
+      "parentUuid": "060ef632_fbc31268",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 14
+      },
+      "revId": "fb10958efa811685cc34b2fca26b0ce498c76c0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
