@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eb000f_84aeac1e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T18:10:38Z",
+      "side": 1,
+      "message": "I\u0027m going to keep the extra comma. I think we should put a comma after every field in the select.",
+      "parentUuid": "15976a45_e39fde91",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "fee537f474eea877c3dc5fead38289ca6bd2cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa33939d_c8d796f0",
@@ -84,6 +108,30 @@
       "writtenOn": "2021-05-21T05:58:23Z",
       "side": 1,
       "message": "maybe have it as parameter which can be specified?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "fee537f474eea877c3dc5fead38289ca6bd2cc55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7cafbe_2c306fb9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/queries.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T18:10:38Z",
+      "side": 1,
+      "message": "For the very first version, I want to have as many things hardcoded in the sql as possible for simplicity.\n\nLater, I will replace this thing with a query generation library. I don\u0027t want to generate SQL queries dynamically by doing string manipulation if I can avoid it.\n\nI added a TODO.",
+      "parentUuid": "fa33939d_c8d796f0",
       "range": {
         "startLine": 12,
         "startChar": 0,
