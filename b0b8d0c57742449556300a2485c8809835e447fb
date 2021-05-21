@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fa7a54_5c91d318",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T18:00:41Z",
+      "side": 1,
+      "message": "the default is Debug level, do you need setup default here?",
+      "revId": "b0b8d0c57742449556300a2485c8809835e447fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3030be0_ec7c5fcd",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-21T18:00:41Z",
+      "side": 1,
+      "message": "not implemented?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 11
+      },
+      "revId": "b0b8d0c57742449556300a2485c8809835e447fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
