@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de823fa5_02e67403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-21T23:18:41Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e566c7c_3017a40e",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2208,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-21T23:18:41Z",
+      "side": 1,
+      "message": "Assuming that this contains config bundle proto marshalled to bytes, add link to the actual proto file. If the proto file is importable here then replace bytes with proto message type.",
+      "range": {
+        "startLine": 2208,
+        "startChar": 2,
+        "endLine": 2208,
+        "endChar": 26
+      },
+      "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
