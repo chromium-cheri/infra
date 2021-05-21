@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3d4430_7b0441b1",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/crosgrep/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T18:05:14Z",
+      "side": 1,
+      "message": "The limit inside the query and the limit outside the query are different.",
+      "parentUuid": "3d8ab7c4_fd6ed15f",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "5b388ea8a0c678d39b73a47bd4362a760faec37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af74acf3_7bbe66aa",
