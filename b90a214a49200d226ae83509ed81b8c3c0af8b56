@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d607c680_b1235e69",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-21T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644cd12e_b2d68312",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 17
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2be1348_d3198c9d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-20T18:14:47Z",
       "side": 1,
       "message": "I think it would be better to create the client once and pass as a param here, instead of re-creating for each write. A couple reasons:\n\n- Creation might do something non-trivial, e.g. network calls to GS.\n- Makes tests cleaner, you could pass in a fake implementation of `gs.Client` interface.",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03aaef8e_eb1aef65",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-21T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2be1348_d3198c9d",
       "range": {
         "startLine": 111,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f52262_c0f7c4d8",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-21T17:25:07Z",
+      "side": 1,
+      "message": "I think in practice Close is more like \"Flush\". I\u0027d like to keep the logic that looks for a 404, so I think I\u0027ll keep it as-is rather than move it to a defer.",
+      "parentUuid": "06d000c3_42c3321c",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28bc15ac_8cf11d3d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-20T18:14:47Z",
       "side": 1,
       "message": "You can cast to a `googleapi.Error` (https://pkg.go.dev/google.golang.org/api/googleapi#Error) to get the code, and might be worth keeping the original error for a 404:\n\n```\nvar ge *googleapi.Error\nif errors.As(err, \u0026ge) \u0026\u0026 ge.Code \u003d\u003d 404 {\n  return errors.Annotate(err, \"GS returned...\").Err()\n} else {\n  return errors.Annotate(err, \"error writing...\").Err()\n}\n  \n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 83
+      },
+      "revId": "b90a214a49200d226ae83509ed81b8c3c0af8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898eb170_dafdfb33",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-21T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28bc15ac_8cf11d3d",
       "range": {
         "startLine": 126,
         "startChar": 0,
