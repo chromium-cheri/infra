@@ -51,6 +51,24 @@
       "parentUuid": "de120b70_149f0acf",
       "revId": "821702536e4ada21e74d4159a141b4f15fa38917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f092be_4dc0c252",
+        "filename": "go/src/infra/cros/internal/datastore/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-05-21T18:18:03Z",
+      "side": 1,
+      "message": "I mean adding a more dynamic option for bots: something like, check if GOOGLE_APPLICATION_CREDENTIALS is set, and if not *and* is on a bot, set the env. i.e.: allow users on the bot to set GOOGLE_APPLICATION_CREDENTIALS as well, but default to this if they don\u0027t.",
+      "parentUuid": "1b3277b7_d5163cb2",
+      "revId": "821702536e4ada21e74d4159a141b4f15fa38917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
