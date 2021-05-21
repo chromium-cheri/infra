@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc23cf8_4c959caa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "Need to update commit msg",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58a342e_300943f5",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "What is this proto field?",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0666a2e_8cd068c2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "panic?",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c32e34_099d14c9",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "See comment on for loops",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b04fb23_9de12aa8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "See comment about abstracting the query paging.  The main motivation is to avoid the inflation of argument and return values.",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b8cd8e_051208f5",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "Keep the doc comments consistent with GetActionEntities\n\nYou want to disallow zero/no limit too",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba89cdda_474f4c12",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-21T23:03:21Z",
+      "side": 1,
+      "message": "Rename to datastore_test.go",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
