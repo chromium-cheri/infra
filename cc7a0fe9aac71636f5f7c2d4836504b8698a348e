@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907b44f3_b714a37f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T23:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58a342e_300943f5",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0666a2e_8cd068c2",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-21T23:03:21Z",
       "side": 1,
       "message": "panic?",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ba4d61_16977e68",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T23:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0666a2e_8cd068c2",
       "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +152,24 @@
       "writtenOn": "2021-05-21T23:03:21Z",
       "side": 1,
       "message": "Rename to datastore_test.go",
+      "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2c490b_8601e986",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastoreread_test.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-21T23:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba89cdda_474f4c12",
       "revId": "cc7a0fe9aac71636f5f7c2d4836504b8698a348e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
