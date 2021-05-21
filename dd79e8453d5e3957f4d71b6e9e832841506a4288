@@ -87,6 +87,24 @@
       "parentUuid": "2cb19b58_64fe05af",
       "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb441310_8550c297",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-21T01:17:03Z",
+      "side": 1,
+      "message": "just\n\n  version \u003d self._spec.version\n  if self._spec.patch_version:\n    version \u003d \u0027%s.%s\u0027 % (version, self._spec.patch_version)\n\n? It\u0027s really just pedantic since this isn\u0027t performance critical",
+      "parentUuid": "f9be72ba_ad72d47d",
+      "revId": "dd79e8453d5e3957f4d71b6e9e832841506a4288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
