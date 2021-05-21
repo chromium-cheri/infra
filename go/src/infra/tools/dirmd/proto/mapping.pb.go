@@ -37,11 +37,7 @@ const (
 	// To avoid accidental double importing, Metadata.mixins field is cleared
 	// in the COMPUTED form.
 	MappingForm_COMPUTED MappingForm = 1
-	// Like COMPUTED, but the mapping contains metadata only for the explicitly
-	// specified directories. For example, if metadata was requested for
-	// directories "foo/bar" and "foo/baz", then the mapping will contain only
-	// them, and not include "foo" or "foo/bar/qux".
-	//
+	// Like COMPUTED, but the mapping does not include descendants.
 	// Typically reading a sparse mapping is much faster.
 	MappingForm_SPARSE MappingForm = 4
 	// Like COMPUTED, but a Dirs entry exists even if the directory does not
