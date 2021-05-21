@@ -708,3 +708,11 @@ func (fs *FleetServerImpl) DeleteSchedulingUnit(ctx context.Context, req *ufsAPI
 	err = controller.DeleteSchedulingUnit(ctx, name)
 	return &empty.Empty{}, err
 }
+
+// UpdateConfigBundle creates or updates the ConfigBundle from datastore.
+func (fs *FleetServerImpl) UpdateConfigBundle(ctx context.Context, req *ufsAPI.UpdateConfigBundleRequest) (rsp *ufsAPI.UpdateConfigBundleResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	return nil, nil
+}
