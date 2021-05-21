@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f930f131_9230d037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-21T17:43:45Z",
+      "side": 1,
+      "message": "Add a columns for serving_subnets in the table for easy search/indexing.\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/model/caching/caching_service.go;l\u003d32\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/model/caching/caching_service.go;l\u003d32",
+      "revId": "c43e1ea16fdbadc3d5341766dd62291b4575f4f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
