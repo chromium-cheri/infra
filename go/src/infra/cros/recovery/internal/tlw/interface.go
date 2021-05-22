@@ -6,6 +6,8 @@
 package tlw
 
 import (
+	"context"
+
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 )
 
@@ -17,29 +19,29 @@ import (
 // 	Resource Name: TestDevice256, CustomApV3.0
 type Access interface {
 	// Ping the device related to resource name.
-	Ping(resourceName string) (bool, error)
+	Ping(ctx context.Context, resourceName string) (bool, error)
 	// Execute command on the device related to resource name.
-	Run(resourceName, command string) *RunResult
+	Run(ctx context.Context, resourceName, command string) *RunResult
 	// Execute command on servo related to resource name.
 	// Commands will be run against servod on servo-host.
-	CallServod(resourceName, command string) *tls.CallServoResponse
+	CallServod(ctx context.Context, resourceName, command string) *tls.CallServoResponse
 	// Copy file to destination device from local.
-	CopyFileTo(req *CopyRequest) error
+	CopyFileTo(ctx context.Context, req *CopyRequest) error
 	// Copy file from destination device to local.
-	CopyFileFrom(req *CopyRequest) error
+	CopyFileFrom(ctx context.Context, req *CopyRequest) error
 	// Copy directory to destination device from local, recursively.
-	CopyDirectoryTo(req *CopyRequest) error
+	CopyDirectoryTo(ctx context.Context, req *CopyRequest) error
 	// Copy directory from destination device to local, recursively.
-	CopyDirectoryFrom(req *CopyRequest) error
+	CopyDirectoryFrom(ctx context.Context, req *CopyRequest) error
 	// Manage power supply for requested.
-	SetPowerSupply(req *SetPowerSupplyRequest) *SetPowerSupplyResponse
+	SetPowerSupply(ctx context.Context, req *SetPowerSupplyRequest) *SetPowerSupplyResponse
 	// Provide list of resources names related to target unit.
 	// All test and task scheduling against the target unit which can link to 1 or more resources.
-	ListResourcesForUnit(unitName string) ([]string, error)
+	ListResourcesForUnit(ctx context.Context, unitName string) ([]string, error)
 	// Get DUT info per requested resource name from inventory.
-	GetDut(resourceName string) *tls.Dut
+	GetDut(ctx context.Context, resourceName string) (*Dut, error)
 	// Update DUT info into inventory.
-	UpdateDut(dut *tls.Dut) error
+	UpdateDut(ctx context.Context, dut *Dut) error
 }
 
 // RunResult represents result of executed command.
@@ -108,4 +110,9 @@ type SetPowerSupplyResponse struct {
 	Status PowerSupplyResponseStatus
 	// Error details
 	Reason string
+}
+
+// Dut holds info about setup used as testbed.
+type Dut struct {
+	Name string
 }

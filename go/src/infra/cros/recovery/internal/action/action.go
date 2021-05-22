@@ -4,6 +4,14 @@
 
 package action
 
+import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/tlw"
+)
+
 // Status represents result status of an action.
 type Status string
 
@@ -12,28 +20,47 @@ const (
 	Status_FAIL Status = "fail"
 )
 
+var (
+	execMap = make(map[string]Exec)
+)
+
 // Exec represents execution point on Action to perfrom the action.
 // The single Exec can be associated with one or more actions.
-type Exec func(*tls.Dut) ActionResult
+type Exec func(ctx context.Context, a *Input) *Result
 
-// Action holds info of action.
-type Action struct {
-	// Unique code of action.
-	code string
-	// Execution function of action which contains logic represented by this action.
-	check ActionExec
-	// List of action codes which has to be passed to start execution of this action.
-	dependencies []string
-	// Actions which will be executed if the check faction returns fail status.
-	nextActions []string
+// Input holds input data for the action.
+type Input struct {
+	Dut       *tlw.Dut
+	TlwAccess tlw.Access
 }
 
 // Result holds result information of an action.
 type Result struct {
-	status ActionStatus
+	Status Status
 	// True if the action skipped execution as not applicable for some reason.
 	// The reason will be provided by description
-	skipped bool
+	Skipped bool
 	// Detailed information of the reason if action was skipped or failed.
-	description string
+	Description     string
+	UsedNextActions bool
+}
+
+func goodResult() *Result {
+	return &Result{
+		Status: Status_PASS,
+	}
+}
+
+func skipPassResult() *Result {
+	return &Result{
+		Status: Status_PASS,
+	}
+}
+
+func Run(ctx context.Context, execName string, in *Input) (*Result, error) {
+	exec, ok := execMap[execName]
+	if !ok {
+		return nil, errors.Reason("Execution part: %s not found", execName).Err()
+	}
+	return exec(ctx, in), nil
 }

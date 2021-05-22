@@ -75,7 +75,7 @@ func (c *localRepairRun) innerRun(a subcommands.Application, args []string, env 
 	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
 		Host:    e.UFSService,
-		Options: site.DefaultPRPCOptions,
+		Options: site.UFSPRPCOptions,
 	})
 	csa := fleet.NewInventoryPRPCClient(
 		&prpc.Client{
@@ -89,12 +89,7 @@ func (c *localRepairRun) innerRun(a subcommands.Application, args []string, env 
 		Unit:     unit,
 	}
 	tlw := customtlw.NewTlw(ic, csa)
-	r, err := recovery.NewRecovery(ctx, inArgs, tlw)
-	if err != nil {
-		return errors.Annotate(err, "Create recovery instance").Err()
-	}
-	fmt.Fprintf(a.GetOut(), "Created new recovery instance for input: %s\n", inArgs)
-	err = r.Run(ctx)
+	err = recovery.RunRecovery(ctx, inArgs, tlw)
 	if err != nil {
 		return errors.Annotate(err, "Run recovery instance").Err()
 	}
