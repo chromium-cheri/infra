@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d206829b_ea2a68e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-24T19:06:12Z",
+      "side": 1,
+      "message": "We use plural form for slice in shivas filters. \"pools\", \"tags\".",
+      "parentUuid": "84f17a43_5d153d21",
+      "revId": "f9e7fbbeb8381dab8265b3ced1fa19be3534aad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72709162_764bfced",
