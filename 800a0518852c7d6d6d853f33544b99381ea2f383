@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc276b7_b7cbe231",
+        "filename": "recipes/recipe_modules/docker/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-24T23:05:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b423c3b_afcf36b0",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5f46404_483faf70",
