@@ -45,6 +45,23 @@
       },
       "revId": "f9b8986bc7698c43460154c5947630283e0421ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205c7b58_6f9e6423",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-24T19:56:15Z",
+      "side": 1,
+      "message": "I feel this should be outside of if block. Or we should also call it somewhere below too.",
+      "revId": "f9b8986bc7698c43460154c5947630283e0421ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
