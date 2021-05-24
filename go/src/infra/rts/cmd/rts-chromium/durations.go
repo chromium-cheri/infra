@@ -143,7 +143,8 @@ WITH
 		SELECT id, status
 		FROM cr-buildbucket.chromium.builds
 		WHERE create_time BETWEEN TIMESTAMP_SUB(@startTime, INTERVAL 1 DAY) AND TIMESTAMP_ADD(@endTime, INTERVAL 1 DAY)
-		  AND builder.bucket = 'try'
+			AND builder.bucket = 'try'
+			AND builder.builder NOT LIKE "%-rts"
 	),
 
 	tryjobs_with_status AS (
