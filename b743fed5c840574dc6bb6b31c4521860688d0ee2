@@ -105,6 +105,24 @@
       "parentUuid": "3d9698d0_41f764ed",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83000ddb_f1e0783f",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-05-24T23:01:09Z",
+      "side": 1,
+      "message": "Yes excluding experimental builders sounds even better.",
+      "parentUuid": "784e4d1e_b168a275",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
