@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b423c3b_afcf36b0",
+        "filename": "recipes/recipe_modules/docker/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-24T20:55:00Z",
+      "side": 1,
+      "message": "Could you try changing them to:\n\n  from future.utils import iteritems\n\n  iteritems(env or {})\n\n\n?",
+      "parentUuid": "96f17074_bb760811",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5f46404_483faf70",
         "filename": "recipes/recipe_modules/support_3pp/run_script.py",
         "patchSetId": 2
