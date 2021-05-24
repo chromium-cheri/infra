@@ -87,6 +87,24 @@
       "parentUuid": "efaf4afa_2de2c1a5",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784e4d1e_b168a275",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-24T23:00:00Z",
+      "side": 1,
+      "message": "did that. PTAL.",
+      "parentUuid": "3d9698d0_41f764ed",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
