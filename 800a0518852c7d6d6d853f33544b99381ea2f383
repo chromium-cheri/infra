@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96f17074_bb760811",
+        "filename": "recipes/recipe_modules/docker/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-24T17:52:49Z",
+      "side": 1,
+      "message": "futurize --stage1 apparently doesn\u0027t change items -\u003e iteritems. (Tried running stage1 on this file, no changes.",
+      "parentUuid": "834bb578_11bd6516",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 30
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5f46404_483faf70",
         "filename": "recipes/recipe_modules/support_3pp/run_script.py",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2021-05-21T01:15:49Z",
       "side": 1,
       "message": "what happened here? can you fix the formatting back or is this some yapf nonsense?",
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9adcb40f_3e8b0aba",
+        "filename": "recipes/recipe_modules/support_3pp/run_script.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-24T17:52:49Z",
+      "side": 1,
+      "message": "Yapf nonsense, I ran git cl format after running futurize. Formatting reverted.",
+      "parentUuid": "d5f46404_483faf70",
       "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84761b15_77d09b7f",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-24T17:52:49Z",
+      "side": 1,
+      "message": "Thanks.\n\nIndeed, many of the futurize fixes may be unnecessary and need to be manually reviewed.",
+      "parentUuid": "1d729b78_35882779",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c154d8a_27ddf722",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-05-21T01:15:49Z",
       "side": 1,
       "message": "similarly, there\u0027s no need for this",
+      "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3726e7f2_88eb6823",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-05-24T17:52:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c154d8a_27ddf722",
       "revId": "800a0518852c7d6d6d853f33544b99381ea2f383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
