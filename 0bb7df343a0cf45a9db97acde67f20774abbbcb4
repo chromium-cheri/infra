@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c0f6ab_2459e85e",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-24T18:25:39Z",
+      "side": 1,
+      "message": "Nit: I think this name should be something that makes more sense as a \"collection\" of things, I used \"LocalManifestBranchMetadatas\" below, probably could think of a better name.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13788d30_8e3fcf1d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-24T18:25:39Z",
+      "side": 1,
+      "message": "Nit: I think the caller already created a context, it would be better to pass that in here instead of creating a new one.\n\nFrom https://golang.org/pkg/context/:\n\n\"The chain of function calls between them must propagate the Context, optionally replacing it with a derived Context created using WithCancel, WithDeadline, WithTimeout, or WithValue. When a Context is canceled, all Contexts derived from it are also canceled.\"\n\nI.e. we want to propagate deadlines, cancellations, etc. through the program. I don\u0027t think there are any usages of this, so no real behavior change, but doesn\u0027t seem like good practice to create many different background contexts in fns.",
+      "range": {
+        "startLine": 221,
+        "startChar": 36,
+        "endLine": 221,
+        "endChar": 56
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9a0374_db33ebe1",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-24T18:25:39Z",
+      "side": 1,
+      "message": "Doing the reads / writes w/ struct tags would remove the need for casting (below) and make the types more clear. https://pkg.go.dev/cloud.google.com/go/firestore#hdr-Reading. I\u0027m imagining something like:\n\n```\ntype LocalManifestBranchMetadata struct {\n  PathToPrevSHA map[string]string `firestore: prevshas`\n}\n\nbmDoc :\u003d dsClient.Doc(\u0027LocalManifestBranchMetadatas/\u0027 + branch)\ndocsnap, err :\u003d bmDoc.Get(ctx)\nvar bm LocalManifestBranchMetadata{}\ndocsnap.DataTo(\u0026bm)\n```",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe6aa59_06ba8ad9",
+        "filename": "go/src/infra/cros/internal/datastore/datastore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-24T18:25:39Z",
+      "side": 1,
+      "message": "Why call the package datastore if it is using Firestore?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b12df7_10d99295",
+        "filename": "go/src/infra/cros/internal/datastore/datastore.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-24T18:25:39Z",
+      "side": 1,
+      "message": "I think it would be better to use OAuthhttps://pkg.go.dev/go.chromium.org/luci/auth to do this authentication, since this is what we use for authenticating to Gerrit, GS, etc. It would be something like:\n\n`fs.Newclient(ctx, project, option.WithTokenSource(ts)`, where a `TokenSource` is gotten from LUCI\u0027s `Authenticator` (https://pkg.go.dev/go.chromium.org/luci/auth#Authenticator.TokenSource), similar to the authed http client. And we\u0027d need to add \"https://www.googleapis.com/auth/datastore\" to the scopes. \n\nWould be easier for local callers, since they wouldn\u0027t need to authenticate two different ways, and code would be cleaner imo.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
