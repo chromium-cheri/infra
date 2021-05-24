@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb57002_5a662359",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-24T17:55:43Z",
+      "side": 1,
+      "message": "add info that value can be read from env",
+      "range": {
+        "startLine": 36,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 89
+      },
+      "revId": "510915384a8a3397cfb6a9bcdced0a8da87cf242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
