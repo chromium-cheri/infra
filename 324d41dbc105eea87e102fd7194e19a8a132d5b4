@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "324d41dbc105eea87e102fd7194e19a8a132d5b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5bf512_c3cb1cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-05-24T05:57:58Z",
+      "side": 1,
+      "message": "Hi Vadim, we are migrating to luci-auth so using oicd explicitly is not required. Please take a look the change in check_deps.allowlist. Thanks.",
+      "revId": "324d41dbc105eea87e102fd7194e19a8a132d5b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
