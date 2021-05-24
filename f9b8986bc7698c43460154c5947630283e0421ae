@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "019ceae8_9ea713ca",
+        "filename": "go/src/infra/tools/dirmd/proto/mapping.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-24T21:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf20401a_44c692e2",
+      "range": {
+        "startLine": 80,
+        "startChar": 34,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "f9b8986bc7698c43460154c5947630283e0421ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d508aac_73cd2c78",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-22T00:05:44Z",
       "side": 1,
       "message": "Does this include inherited and mixed-in metadata?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "f9b8986bc7698c43460154c5947630283e0421ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba8c26d_bdcc8eea",
+        "filename": "go/src/infra/tools/dirmd/proto/mapping.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-24T21:57:53Z",
+      "side": 1,
+      "message": "no. It is rather an opposite of that.",
+      "parentUuid": "0d508aac_73cd2c78",
       "range": {
         "startLine": 82,
         "startChar": 2,
