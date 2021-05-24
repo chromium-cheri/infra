@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cde076_c4b540e3",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-24T17:57:44Z",
+      "side": 1,
+      "message": "do you still need this limit as it min the scope of selected from query",
+      "range": {
+        "startLine": 68,
+        "startChar": 65,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "cbc57cd1c0a54e10185563d094b90f38bf612d5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
