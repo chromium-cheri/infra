@@ -31,25 +31,94 @@ const swarmingTasksLimit = 10000
 //
 // Sample query for [1621881767, 1621881769, 1234]:
 //
-// SELECT bot.bot_id, task_id, UNIX_SECONDS(end_time),
-// FROM `chromeos-swarming`.swarming.task_results_summary
+//
+// SELECT
+//   bot.bot_id,
+//   task_id,
+//   UNIX_SECONDS(end_time),
+//   (SELECT ARRAY_TO_STRING(values, ",") FROM TRS.bot.dimensions WHERE key = "label-model" LIMIT 1)
+//     AS model,
+// FROM `chromeos-swarming`.swarming.task_results_summary AS TRS
 // WHERE
 //   REGEXP_CONTAINS(bot.bot_id, r'^(?i)crossk[-]')
-//     AND 1621881767 <= UNIX_SECONDS(end_time)
-//     AND 1621881769  > UNIX_SECONDS(end_time)
-//     LIMIT 1234
-//
+//   AND 1621881767 <= UNIX_SECONDS(end_time)
+//   AND 1621881769  > UNIX_SECONDS(end_time)
+// LIMIT 1234
+
 const listSwarmingTasksInRangePattern = "" +
-	"SELECT bot.bot_id, task_id, UNIX_SECONDS(end_time),\n" +
-	"FROM `chromeos-swarming`.swarming.task_results_summary\n" +
+	"SELECT\n" +
+	"  bot.bot_id,\n" +
+	"  task_id,\n" +
+	"  UNIX_SECONDS(end_time),\n" +
+	"  (SELECT ARRAY_TO_STRING(values, ',') FROM TRS.bot.dimensions WHERE key = 'label-model' LIMIT 1) AS model,\n" +
+	"FROM `chromeos-swarming`.swarming.task_results_summary AS TRS\n" +
 	"WHERE\n" +
-	"    REGEXP_CONTAINS(bot.bot_id, r'^(?i)crossk[-]')\n" +
-	"    AND %d <= UNIX_SECONDS(end_time)" +
-	"    AND %d  > UNIX_SECONDS(end_time)" +
-	"LIMIT %d\n"
+	"  REGEXP_CONTAINS(bot.bot_id, r'^(?i)crossk[-]')\n" +
+	"  AND %d <= UNIX_SECONDS(end_time)\n" +
+	"  AND %d  > UNIX_SECONDS(end_time)\n" +
+	"LIMIT %d\n" +
+	""
+
+func formatListSwarmingTasksInRange(start int64, stop int64, limit int) string {
+	return fmt.Sprintf(listSwarmingTasksInRangePattern, start, stop, limit)
+}
+
+// This is the pattern for a query that grabs a number of rows corresponding
+// to swarming tasks out of bigquery.
+//
+// Free vars in order: [%d epoch_time_start, %d epoch_time_end, %s model, %d limit]
+//
+// Note that the interval is closed at the beginning and open at the end
+//
+// Sample query for [1621881767, 1621881769, "FAKE-MODEL", 1234]:
+//
+//
+// SELECT
+//   bot.bot_id,
+//   task_id,
+//   UNIX_SECONDS(end_time),
+//   (SELECT ARRAY_TO_STRING(values, ",") FROM TRS.bot.dimensions WHERE key = "label-model" LIMIT 1)
+//     AS model,
+// FROM `chromeos-swarming`.swarming.task_results_summary AS TRS
+// WHERE
+//   REGEXP_CONTAINS(bot.bot_id, r'^(?i)crossk[-]')
+//   AND 1621881767 <= UNIX_SECONDS(end_time)
+//   AND 1621881769  > UNIX_SECONDS(end_time)
+//   AND (
+//     SELECT SUM(IF("FAKE-MODEL" IN UNNEST(values), 1, 0))
+//     FROM TRS.bot.dimensions
+//     WHERE key = 'label-model'
+//     LIMIT 1
+//   ) > 0
+// LIMIT 1234
+
+const listSwarmingTasksWithModelInRangePattern = "" +
+	"SELECT\n" +
+	"  bot.bot_id,\n" +
+	"  task_id,\n" +
+	"  UNIX_SECONDS(end_time),\n" +
+	"  (SELECT ARRAY_TO_STRING(values, ',') FROM TRS.bot.dimensions WHERE key = 'label-model' LIMIT 1) AS model,\n" +
+	"FROM `chromeos-swarming`.swarming.task_results_summary AS TRS\n" +
+	"WHERE\n" +
+	"  REGEXP_CONTAINS(bot.bot_id, r'^(?i)crossk[-]')\n" +
+	"  AND %d <= UNIX_SECONDS(end_time)\n" +
+	"  AND %d  > UNIX_SECONDS(end_time)\n" +
+	"  AND (\n" +
+	"    SELECT SUM(IF(%q IN UNNEST(values), 1, 0))\n" +
+	"    FROM TRS.bot.dimensions\n" +
+	"    WHERE key = 'label-model'\n" +
+	"    LIMIT 1\n" +
+	"  ) > 0\n" +
+	"LIMIT %d\n" +
+	""
+
+func formatListSwarmingTasksWithModelInRange(start int64, stop int64, model string, limit int) string {
+	return fmt.Sprintf(listSwarmingTasksWithModelInRangePattern, start, stop, model, limit)
+}
 
 type QueryParams struct {
 	limit int
+	model string
 	start int64
 	stop  int64
 }
@@ -79,6 +148,10 @@ func (p *QueryParams) GetStop() int64 {
 	return p.stop
 }
 
+func (p *QueryParams) GetModel() string {
+	return p.model
+}
+
 // Make a list of all swarming tasks with a query limit at a particular time.
 //
 // limit: limit on the number of tasks to return
@@ -88,7 +161,10 @@ func (p *QueryParams) GetStop() int64 {
 func MakeSwarmingTasksInRangeQuery(p QueryParams) string {
 	// Make sure that the variables below are provided in the correct order for the pattern.
 	// If the query changes, the order of its "free variables" may change as well.
-	return fmt.Sprintf(listSwarmingTasksInRangePattern, p.GetStart(), p.GetStop(), p.GetLimit())
+	if p.GetModel() == "" {
+		return formatListSwarmingTasksInRange(p.GetStart(), p.GetStop(), p.GetLimit())
+	}
+	return formatListSwarmingTasksWithModelInRange(p.GetStart(), p.GetStop(), p.GetModel(), p.GetLimit())
 }
 
 // getRowIterator returns a row iterator from a sql query.
@@ -100,22 +176,24 @@ func getRowIterator(ctx context.Context, client *bigquery.Client, sql string) (*
 }
 
 // getSwarmingTasks gets a list of swarming tasks in an arbitrary manner.
-func getSwarmingTasks(ctx context.Context, client *bigquery.Client) (*bigquery.RowIterator, error) {
+func getSwarmingTasks(ctx context.Context, client *bigquery.Client, model string) (*bigquery.RowIterator, error) {
 	logging.Debugf(ctx, "GetSwarmingTasks\n")
 	if client == nil {
 		panic("client cannot be nil")
 	}
-	it, err := getRowIterator(ctx, client, MakeSwarmingTasksInRangeQuery(QueryParams{}))
+	p := QueryParams{}
+	p.model = model
+	it, err := getRowIterator(ctx, client, MakeSwarmingTasksInRangeQuery(p))
 	return it, errors.Annotate(err, "get iterator").Err()
 }
 
 // ExtractNValues extracts N values from a sql query.
-func ExtractNValues(ctx context.Context, client *bigquery.Client) ([]bqRow, error) {
+func ExtractNValues(ctx context.Context, client *bigquery.Client, model string) ([]bqRow, error) {
 	if client == nil {
 		panic("client cannot be nil")
 	}
 	var out []bqRow
-	it, err := getSwarmingTasks(ctx, client)
+	it, err := getSwarmingTasks(ctx, client, model)
 	if err != nil {
 		return nil, errors.Annotate(err, "getting tasks").Err()
 	}
