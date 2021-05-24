@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027ll land it only *after* 18.04 bot comes online.",
       "revId": "be04f84cf1f24aa48781825e7244e4fad7311481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c4af38_e859ba3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-05-24T21:46:59Z",
+      "side": 1,
+      "message": "bot came online https://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dpool%3Aluci.infra.cron\u0026f\u003dos%3AUbuntu-18.04\u0026s\u003did",
+      "revId": "be04f84cf1f24aa48781825e7244e4fad7311481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
