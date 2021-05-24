@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d316e8_c1a659d1",
+        "filename": "appengine/monorail/api/test/resource_name_converters_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-05-24T16:55:48Z",
+      "side": 0,
+      "message": "Interesting. Do you know what this `.lower()` was intended for?",
+      "range": {
+        "startLine": 630,
+        "startChar": 69,
+        "endLine": 630,
+        "endChar": 74
+      },
+      "revId": "558b84098d16ec9a5070e2f740d76be773e11157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
