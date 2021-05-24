@@ -33,6 +33,24 @@
       "message": "Right now, builders can end in -rts OR _rts.",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5243b618_6d3ea02d",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-24T22:48:07Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "389a0284_acc0b7f4",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
