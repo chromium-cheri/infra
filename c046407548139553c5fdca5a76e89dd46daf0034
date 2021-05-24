@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d19c222_07cec6a9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/rpc/fleet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2208,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-24T19:41:39Z",
+      "side": 1,
+      "message": "Proto is sadly not importable without an undesirable fix. We opted for bytes for that reason. Link added.",
+      "parentUuid": "8e566c7c_3017a40e",
+      "range": {
+        "startLine": 2208,
+        "startChar": 2,
+        "endLine": 2208,
+        "endChar": 26
+      },
+      "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe0966c5_d8cf661d",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-05-24T16:53:14Z",
       "side": 1,
       "message": "Move to configuration.go?",
+      "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d93c807_b642cf64",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-05-24T19:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0966c5_d8cf661d",
       "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
