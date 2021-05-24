@@ -72,7 +72,7 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
-	vals, err := swarming.ExtractNValues(ctx, client, maxSwarmingResults)
+	vals, err := swarming.ExtractNValues(ctx, client)
 	if err != nil {
 		return errors.Annotate(err, "extracting values from query").Err()
 	}
