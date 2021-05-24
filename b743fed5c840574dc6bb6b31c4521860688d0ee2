@@ -69,6 +69,24 @@
       "parentUuid": "389a0284_acc0b7f4",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9698d0_41f764ed",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-05-24T22:49:50Z",
+      "side": 1,
+      "message": "thinking about this more... should we exclude all experimental builders? They might be failing because they are experimental and this isn\u0027t CLs\u0027 fault. WDYT?",
+      "parentUuid": "efaf4afa_2de2c1a5",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
