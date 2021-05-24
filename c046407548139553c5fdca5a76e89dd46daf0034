@@ -39,6 +39,23 @@
       },
       "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0966c5_d8cf661d",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-24T16:53:14Z",
+      "side": 1,
+      "message": "Move to configuration.go?",
+      "revId": "c046407548139553c5fdca5a76e89dd46daf0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
