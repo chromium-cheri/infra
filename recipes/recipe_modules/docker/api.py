@@ -137,7 +137,7 @@ class DockerApi(recipe_api.RecipeApi):
       for host_dir, docker_dir in dir_mapping:
         args.extend(['--dir-map', host_dir, docker_dir])
 
-    for k, v in sorted((env or {}).iteritems()):
+    for k, v in sorted((env or {}).items()):
       args.extend(['--env', '%s=%s' % (k, v)])
 
     if inherit_luci_context:
