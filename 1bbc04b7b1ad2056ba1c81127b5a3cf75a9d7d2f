@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41bb423_035ce492",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-24T21:53:42Z",
+      "side": 1,
+      "message": "errors.Is(err, os.ErrNotExist) is now recommended over os.IsNotExist(err): https://golang.org/pkg/os/#IsNotExist",
+      "parentUuid": "8b3a2270_29d11dfd",
+      "range": {
+        "startLine": 86,
+        "startChar": 54,
+        "endLine": 86,
+        "endChar": 83
+      },
+      "revId": "1bbc04b7b1ad2056ba1c81127b5a3cf75a9d7d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa737c6_c3072ac7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-24T21:13:01Z",
       "side": 1,
       "message": "You can just try to create the directory:\n    if err :\u003d os.Mkdir(localManifestPath, os.ModePerm); os.IsNotExists(err) {\n      return err;\n    }",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "1bbc04b7b1ad2056ba1c81127b5a3cf75a9d7d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c46caa_a413cd52",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-24T21:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa737c6_c3072ac7",
       "range": {
         "startLine": 140,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbb537c_d7b9ec0b",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-24T21:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a801ca_2d3e46a2",
+      "range": {
+        "startLine": 181,
+        "startChar": 17,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "1bbc04b7b1ad2056ba1c81127b5a3cf75a9d7d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fa08e5c_ded10971",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-24T21:13:01Z",
       "side": 1,
       "message": "pretty sure this is all the equivalent of os.WriteFile(saveToPath, contents, 0644)",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "1bbc04b7b1ad2056ba1c81127b5a3cf75a9d7d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25865060_c98ca1b1",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-24T21:53:42Z",
+      "side": 1,
+      "message": "Huh, I tried this initially and it threw an error when the file did not exist. I must have been doing something else wrong, because it works now.",
+      "parentUuid": "5fa08e5c_ded10971",
       "range": {
         "startLine": 91,
         "startChar": 0,
