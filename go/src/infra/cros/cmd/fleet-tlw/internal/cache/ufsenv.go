@@ -23,7 +23,7 @@ import (
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
-const refreshInterval = time.Hour
+const refreshInterval = 6 * time.Second
 
 // NewUFSEnv creates an instance of Environment for caching services registered
 // in UFS.
@@ -75,6 +75,7 @@ func (e *ufsEnv) refreshSubnets() error {
 	}
 	e.expire = n.Add(refreshInterval)
 
+	log.Println("Cache: refresh")
 	s, err := e.fetchCachingSubnets()
 	if err != nil {
 		return fmt.Errorf("refresh subnets: %s", err)

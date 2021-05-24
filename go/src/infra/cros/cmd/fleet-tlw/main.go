@@ -15,6 +15,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 )
 
 var (
@@ -37,6 +38,7 @@ func innerMain() error {
 		log.Fatalf("fleet-tlw: %s", err)
 	}
 	s := grpc.NewServer()
+	reflection.Register(s)
 
 	proxySSHSigner, err := authMethodFromKey(*proxySSHKey)
 	if err != nil {
