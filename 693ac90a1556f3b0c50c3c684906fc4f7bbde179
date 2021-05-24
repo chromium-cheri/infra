@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21561126_6ba0f55a",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-24T16:55:29Z",
+      "side": 1,
+      "message": "This may lead to backward compatibility problem.\nDeprecate the old variable and add new one.",
+      "revId": "693ac90a1556f3b0c50c3c684906fc4f7bbde179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
