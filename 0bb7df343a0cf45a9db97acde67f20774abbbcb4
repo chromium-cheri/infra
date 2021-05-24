@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85558b9c_89b36e42",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-24T22:24:41Z",
+      "side": 1,
+      "message": "OK so it turns out that the cloud.google.com firestore package is incompatible with `go vet` -- the former requires a struct tag of `firestore:prevshas` and the latter `firestore:\"prevshas\"`. I will ask in the LUCI chat if there\u0027s a way around this but otherwise will need to switch back to my original approach.",
+      "parentUuid": "6c7773a8_d44709e3",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abe6aa59_06ba8ad9",
         "filename": "go/src/infra/cros/internal/datastore/datastore.go",
         "patchSetId": 6
