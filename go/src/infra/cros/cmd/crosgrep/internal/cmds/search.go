@@ -6,6 +6,7 @@ package cmds
 
 import (
 	"fmt"
+	"os"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
@@ -20,6 +21,9 @@ import (
 // maxSwarmingResults set to 10 temporarily to limit the amount of
 // time it takes queries to run.
 const maxSwarmingResults = 10
+
+// environment variable to use for bigquer project
+const crosgrepBqProjectEnvvar = "CROSGREP_BQ_PROJECT"
 
 // ListAllTasks is a command that lists some swarming tasks in an
 // arbitrary way.
@@ -44,6 +48,15 @@ type listAllTasksCmd struct {
 	bqProject string
 }
 
+// getBqProject returns the cloud project for bigquery explicitly specified on the command line
+// or taken from the CROSGREP_BQ_PROJECT environment variable if no flag is provided.
+func (c *listAllTasksCmd) getBqProject() string {
+	if c.bqProject == "" {
+		return os.Getenv(crosgrepBqProjectEnvvar)
+	}
+	return c.bqProject
+}
+
 func (c *listAllTasksCmd) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err)
@@ -55,7 +68,7 @@ func (c *listAllTasksCmd) Run(a subcommands.Application, args []string, env subc
 func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
 	logging.SetLevel(ctx, c.logLevel)
-	client, err := bigquery.NewClient(ctx, c.bqProject)
+	client, err := bigquery.NewClient(ctx, c.getBqProject())
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
