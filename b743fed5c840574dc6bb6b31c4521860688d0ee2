@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389a0284_acc0b7f4",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-05-24T22:47:02Z",
+      "side": 1,
+      "message": "Right now, builders can end in -rts OR _rts.",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
