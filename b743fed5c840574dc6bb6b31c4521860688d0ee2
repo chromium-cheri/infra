@@ -51,6 +51,24 @@
       "parentUuid": "389a0284_acc0b7f4",
       "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efaf4afa_2de2c1a5",
+        "filename": "go/src/infra/rts/cmd/rts-chromium/durations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-05-24T22:48:15Z",
+      "side": 1,
+      "message": "Also please write a small comment to explain why we shouldn\u0027t include these.",
+      "parentUuid": "389a0284_acc0b7f4",
+      "revId": "b743fed5c840574dc6bb6b31c4521860688d0ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
