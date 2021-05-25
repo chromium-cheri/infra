@@ -4,14 +4,14 @@
 
 import 'sinon';
 import {assert} from 'chai';
-import {MrCodeFontToggle} from './mr-code-font-toggle.js';
+import {MrPrefToggle} from './mr-pref-toggle.js';
 import {prpcClient} from 'prpc-client-instance.js';
 
 let element;
 
-describe('mr-code-font-toggle', () => {
+describe.only('mr-pref-toggle', () => {
   beforeEach(() => {
-    element = document.createElement('mr-code-font-toggle');
+    element = document.createElement('mr-pref-toggle');
     document.body.appendChild(element);
     sinon.stub(prpcClient, 'call').returns(Promise.resolve({}));
   });
@@ -22,7 +22,7 @@ describe('mr-code-font-toggle', () => {
   });
 
   it('initializes', () => {
-    assert.instanceOf(element, MrCodeFontToggle);
+    assert.instanceOf(element, MrPrefToggle);
   });
 
   it('toggling font does not save when user is not logged in', async () => {
@@ -31,14 +31,16 @@ describe('mr-code-font-toggle', () => {
 
     await element.updateComplete;
 
-    const chopsToggle = element.shadowRoot.querySelector('chops-toggle');
+    const chopsToggle = element.shadowRoot.querySelectorAll('chops-toggle');
 
-    chopsToggle.click(); // Toggle it on.
+    for (let toggle of chopsToggle) {
+      toggle.click();
+  }
     await element.updateComplete;
 
     sinon.assert.notCalled(prpcClient.call);
 
-    assert.deepEqual(element.prefs, new Map([['code_font', 'true']]));
+    assert.deepEqual(element.prefs, new Map([['code_font', 'true'], ['render_markdown', 'true']]));
   });
 
   it('toggling font to true saves result', async () => {
