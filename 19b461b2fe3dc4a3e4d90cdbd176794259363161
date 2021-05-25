@@ -22,6 +22,30 @@
       },
       "revId": "19b461b2fe3dc4a3e4d90cdbd176794259363161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84c7d49_cb6bcf59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-05-25T01:09:54Z",
+      "side": 1,
+      "message": "Currently lacros has many component names:\nhttps://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/ash/crosapi/browser_loader.cc;l\u003d44?q\u003dbrowser_loader\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nWe could by default copy it to `/home/chronos/cros-components/lacros-dogfood-dev` as that\u0027s the default for now.\n\nI\u0027ll followup with another CL to take in another argument to redirect  lacros files installation paths.",
+      "parentUuid": "e31d9db2_6c3505bd",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "19b461b2fe3dc4a3e4d90cdbd176794259363161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
