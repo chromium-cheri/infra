@@ -57,6 +57,30 @@
       },
       "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aca679_df311324",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T20:39:33Z",
+      "side": 1,
+      "message": "I think that the query is correct. end_time should be between the smaller and the bigger value.",
+      "parentUuid": "bdee8b89_20b8ffa7",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
