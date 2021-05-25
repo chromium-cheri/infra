@@ -138,6 +138,24 @@
       "message": "suggest making these methods on the entity type since they have long names.  Name could also be shortened to ConvertEntityToAction since having Action in the name twice isn\u0027t really needed for disambiguation.",
       "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d638ea_e526f882",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T19:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62a5db0_53d2ea3d",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
