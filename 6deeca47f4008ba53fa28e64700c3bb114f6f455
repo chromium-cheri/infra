@@ -33,6 +33,23 @@
       "message": "RPM outlet can successfully perform the actions.",
       "revId": "6deeca47f4008ba53fa28e64700c3bb114f6f455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff44b1fc_5e5c8f1f",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T16:17:30Z",
+      "side": 1,
+      "message": "// Name is the resource name.",
+      "revId": "6deeca47f4008ba53fa28e64700c3bb114f6f455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
