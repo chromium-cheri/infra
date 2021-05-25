@@ -16,6 +16,24 @@
       "message": "Click \"Show experimental tryjobs\" https://screenshot.googleplex.com/8eZkh8YXWeG9bst and look at \"infra-try-images\".",
       "revId": "5e909f2861784fbcb8cb883b6ca5fd6f5094f88d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29333942_c1e15b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T23:10:54Z",
+      "side": 1,
+      "message": "Thank you. infra-try-images passes now. `infra-try-bionic-arm64` failed but I think it\u0027s a flake.",
+      "parentUuid": "b0bb14f1_989d4e68",
+      "revId": "5e909f2861784fbcb8cb883b6ca5fd6f5094f88d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
