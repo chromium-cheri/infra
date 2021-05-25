@@ -1,0 +1,10 @@
+name: karte/karte-service
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/cros/karte/cmd/karteserver/Dockerfile
+deterministic: true
+
+build:
+  - go_binary: infra/cros/karte/cmd/karteserver/karteserver
+    # ContextDir defaults to the directory with Dockerfile
+    dest: ${contextdir}/karteserver
