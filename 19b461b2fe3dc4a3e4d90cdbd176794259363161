@@ -46,6 +46,29 @@
       },
       "revId": "19b461b2fe3dc4a3e4d90cdbd176794259363161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f71f31_e4accc41",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-05-25T20:56:32Z",
+      "side": 1,
+      "message": "Nit: Should this just be defined somewhere else?",
+      "range": {
+        "startLine": 232,
+        "startChar": 56,
+        "endLine": 240,
+        "endChar": 2
+      },
+      "revId": "19b461b2fe3dc4a3e4d90cdbd176794259363161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
