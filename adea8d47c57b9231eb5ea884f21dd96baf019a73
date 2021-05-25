@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89335f29_e839f442",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T17:48:29Z",
+      "side": 1,
+      "message": "Move entities decl down just before where it is first used",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b36929_d3da711c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T17:48:29Z",
+      "side": 1,
+      "message": "var nextToken string",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037148ff_427be774",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T17:48:29Z",
+      "side": 1,
+      "message": "simplify:\n\n query :\u003d q.Query\n if q.Token !\u003d \"\" {\n   ...\n   query \u003d query.Start(cursor)\n }",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe6703d_00b05d0d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T17:48:29Z",
+      "side": 1,
+      "message": "doesn\u0027t work if datastore returns fewer than batchSize entities?  I think API-wise it can still page without returning up to the limit.",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62a5db0_53d2ea3d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T17:48:29Z",
+      "side": 1,
+      "message": "suggest making these methods on the entity type since they have long names.  Name could also be shortened to ConvertEntityToAction since having Action in the name twice isn\u0027t really needed for disambiguation.",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
