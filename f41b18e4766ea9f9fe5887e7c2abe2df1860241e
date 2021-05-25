@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cadf6616_0c944b94",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-25T19:02:54Z",
+      "side": 1,
+      "message": "Datastore can ignore missing/un-translated fields simply by ignoring the error that Get function returns.\n\nBut I\u0027m not sure I understand. Do you suggest removing this field? We need it to be able to change the Anomaly group.\n\nThe only way I see how we can implement the DAO pattern here is by defining Anomaly/AlertGroup interface{} with getters/setters/other operations that we would like to perform. And then implement it by this Anomaly/AlertGroup struct.\nBut I\u0027m not sure if it worth it.",
+      "parentUuid": "bea85584_3b7d966d",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "077693c8_0f4cc8f8",
         "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider.go",
         "patchSetId": 9
@@ -259,6 +277,54 @@
       "side": 1,
       "message": "Yeah, as I mentioned, there\u0027s a Google Cloud implementation for it, too (though I would only use it for datastore, not any of the other services, since they revolve around the old appengine APIs).\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/cloud/context_lite.go;l\u003d31",
       "parentUuid": "c4f1e782_3c711163",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce7d6d6_5a6e505a",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-25T19:02:54Z",
+      "side": 1,
+      "message": "I already get this data from the emulator. By \"gcloud beta emulators datastore env-init\". The issue here is that if we don\u0027t specify the port - it may automatically use IPV6 format which currently doesn\u0027t work (https://github.com/googleapis/google-cloud-go/issues/4093). Same for using :0, it returns \":0\" instead of the random port that was allocated.\n\nBut lets see if we can use the emulator that Robbie suggested.",
+      "parentUuid": "86adb0d6_0249b593",
+      "range": {
+        "startLine": 33,
+        "startChar": 99,
+        "endLine": 33,
+        "endChar": 127
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8b6b12_71b56c55",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-25T19:02:54Z",
+      "side": 1,
+      "message": "Yes, that sounds pretty good. This emulator is hard to deal with.\n\nCould you give an example on how to actually use it? The documentation seem to only have properties/functions signatures.",
+      "parentUuid": "d4581bae_9b6c531e",
       "range": {
         "startLine": 33,
         "startChar": 25,
