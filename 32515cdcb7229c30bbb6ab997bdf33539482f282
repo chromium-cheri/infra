@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a439853_796b1645",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-25T15:05:39Z",
+      "side": 1,
+      "message": "Add a case for \"subnets\".",
+      "revId": "32515cdcb7229c30bbb6ab997bdf33539482f282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459467d3_abcae594",
+        "filename": "go/src/infra/unifiedfleet/app/model/caching/caching_service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-25T15:05:39Z",
+      "side": 1,
+      "message": "\"subnets\"",
+      "range": {
+        "startLine": 203,
+        "startChar": 115,
+        "endLine": 203,
+        "endChar": 121
+      },
+      "revId": "32515cdcb7229c30bbb6ab997bdf33539482f282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
