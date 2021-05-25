@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7f8b09_58a54b77",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T20:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6343225_031ed8a3",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "1dfc326367a5a513d570afa961682a11f6ff3e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7163bad2_464a3de2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-25T00:07:44Z",
       "side": 1,
       "message": "this too?",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "1dfc326367a5a513d570afa961682a11f6ff3e0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b17798_05bbf12a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T20:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7163bad2_464a3de2",
       "range": {
         "startLine": 73,
         "startChar": 1,
