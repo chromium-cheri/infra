@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab7fb1_1deba243",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-25T00:07:44Z",
+      "side": 1,
+      "message": "why do we increase the limit?",
+      "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdee8b89_20b8ffa7",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-25T00:07:44Z",
+      "side": 1,
+      "message": "Maybe\n//     AND 1621881767 \u003e\u003d UNIX_SECONDS(end_time)\n//     AND 1621881769 \u003c UNIX_SECONDS(end_time)\n\nRevert condition?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
