@@ -1,0 +1,341 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68668b3_e3e2ea55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: For the commit message, let\u0027s use something human readable like \"[monorail] Add Markdown toggle for enabled projects.\"",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74f573c_1584116c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: No space here. Gerrit ends up not understanding the format with a space.",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64989453_5f1e16fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Looks great to me with mostly some nits. Great working through a lot of different frontend things for this! \n\nOne high level thing - since this change adds a good amount of new UI, let\u0027s upload a demo to App Engine of it - as before, you can run `make deploy_dev` to upload a new version~",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9401f25d_669a600a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: We can remove this blank trailing line. (Here and in the test above).",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3e846d_feaba52c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Update this description to describe that this toggle could be used for any user pref, including code font and markdown.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd35e130_d601e783",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "We can get rid of this if check now that \u003cmr-pref-toggle\u003e is general enough to not need specific cases. Both the if and else case are already identical.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33acad4_0c5bde77",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Let\u0027s rename these properties to make them a bit easier to understand. Suggestion: \n\ntoggleType -\u003e label\nlabel -\u003e title (title is a standard HTML attribute for adding hover tooltips)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a19358a_933278e9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Add initial values for the other properties too.",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d55bf5_a4d70716",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s rename this to something more general like _togglePref(e)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b004e69e_82dd0d36",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "CSS nit: Our two \u003cmr-pref-toggle\u003e elements are very close to each other. We could potentially add margins to them with a CSS line like:\n\nmr-pref-toggle {\n  margin-right: 4px;\n}\n\nOr whatever amount of margin feels right to you.",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b43750_aeee03df",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Indent this one level since it\u0027s inside of new block.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 36
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da5e929_881233e7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: add projectName to `static get properties()` as well",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4343bd7_88d97c0d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Remove .only()",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973c6511_05a2a7ab",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Line break before this line to be consistent with the other test.",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2942e8_0331f5e9",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Thanks for fixing this typo!",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c4bf3e_0b059bf2",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: You can probably remove this line because it does the same thing as `mrCodeFontToggle.label \u003d \"Code font\";` (It sets a title attribute(",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 39
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b76586_3f65f76a",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-25T19:39:31Z",
+      "side": 1,
+      "message": "Nit: Move this after our 3 new lines below so that we\u0027re changing our code font toggle\u0027s properties before we render the code font to the DOM. \n\nNot likely to happen either way, but as it\u0027s currently set up, there\u0027s a very rare chance that someone could briefly see a flash of an empty code font button with no label because the button has rendered before the button\u0027s properties were added.",
+      "range": {
+        "startLine": 512,
+        "startChar": 2,
+        "endLine": 512,
+        "endChar": 62
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
