@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897eb973_36619680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-05-25T02:06:40Z",
+      "side": 1,
+      "message": "Essentially, \"subnets\" is same with \"tags\". (consider that \"a cachingservice serves multiple subnets\" and \"a Resource has multiple tags\"). A filter of \"subnet\" is good enough. It\u0027s too complex and confusing to add a filter of \"subnets\".",
+      "parentUuid": "d206829b_ea2a68e0",
+      "revId": "f9e7fbbeb8381dab8265b3ced1fa19be3534aad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72709162_764bfced",
