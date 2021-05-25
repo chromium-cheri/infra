@@ -176,6 +176,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b7722f9_767c419e",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-25T04:14:26Z",
+      "side": 1,
+      "message": "Just a bit of a drive by... have you benchmarked this? I only mention it because we have the `go.chromium.org/luci/gae/service/datastore` library which provides an extremely fast in-memory fake for all datastore operations, as well as a whole bunch of tools for mocking datastore indexes, consistency, transactions, etc. as well as a transparent memcache/redis caching layer for datastore operations. It also supports both \u0027appengine\u0027 datastore as well as google cloud datastore.\n\nLaunching the datastore emulator like this is very likely to be flaky and will likely slow down the infra testing bots.\n\nLet me know if you want some extra pointers or examples 😊",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d160d5b8_9a2cdf7a",
         "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
         "patchSetId": 9
