@@ -15,7 +15,7 @@ import {userIsMember} from 'shared/helpers.js';
 import {SHARED_STYLES} from 'shared/shared-styles.js';
 import 'elements/framework/links/mr-user-link/mr-user-link.js';
 import 'elements/framework/links/mr-crbug-link/mr-crbug-link.js';
-import 'elements/framework/mr-code-font-toggle/mr-code-font-toggle.js';
+import 'elements/framework/mr-pref-toggle/mr-pref-toggle.js';
 import 'elements/framework/mr-dropdown/mr-dropdown.js';
 import {ISSUE_EDIT_PERMISSION, ISSUE_DELETE_PERMISSION,
   ISSUE_FLAGSPAM_PERMISSION} from 'shared/consts/permissions.js';
@@ -160,9 +160,18 @@ export class MrIssueHeader extends connectStore(LitElement) {
       <div class="issue-actions">
         <div>
           <mr-crbug-link .issue=${this.issue}></mr-crbug-link>
-          <mr-code-font-toggle
+          <mr-pref-toggle
             .userDisplayName=${this.userDisplayName}
-          ></mr-code-font-toggle>
+            toggleType="Code"
+            label="Code font"
+            prefName="code_font"
+          ></mr-pref-toggle>
+          <mr-pref-toggle
+            .userDisplayName=${this.userDisplayName}
+            toggleType="Markdown"
+            label="Render in markdown"
+            prefName="render_markdown"
+          ></mr-pref-toggle>
         </div>
         ${this._issueOptions.length ? html`
           <mr-dropdown
