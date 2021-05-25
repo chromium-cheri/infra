@@ -16,6 +16,52 @@
       "message": "Added code to parse and read the config files. Need to determine how the actions will be carried out. I\u0027m assuming scripts for each type of action + initialization. Lemme know if you have thoughts on how to proceed from here ",
       "revId": "6e8b5a232a9ddcb8f85734d3b66b9a1872690104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e259f331_33ef9a18",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-05-25T20:00:31Z",
+      "side": 1,
+      "message": "Is this a pointer your referencing?",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "6e8b5a232a9ddcb8f85734d3b66b9a1872690104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbd70e1_a4ed1520",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-05-25T20:00:31Z",
+      "side": 1,
+      "message": "was this supposed to be inputs? I see you importing inputs as input_pb on line 7",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "6e8b5a232a9ddcb8f85734d3b66b9a1872690104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
