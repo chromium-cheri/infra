@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49fde5f_37ef4748",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "recovery: Update TLWAccess API\n\nAdd context to all methods.\n\nReplace tlw.Dut struct with local type.",
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0f52e8_699e4a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nFor future reference, it would be slightly better to add the context and replace the Dut in separate CLs.",
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335b7fad_489c2843",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "DutSetupType describes different DUT setups.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 113
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c38a4b_cdaa6da1",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "You should use DUT instead of Dut here because of Go style.  Protobuf has a different style so it\u0027s Dut in the protobuf.",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0783945a_be929511",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "PowerSupplyType describes different power supply types for a DUT.",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 87
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d561f589_84666541",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "Using underscore is unusual here, can this be ACOnly?",
+      "range": {
+        "startLine": 132,
+        "startChar": 44,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c57202a_2b092ae6",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "SetupType describes the setup of the DUT, which affects how it is verified/repaired.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 79
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe97189a_66f9c259",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "PowerSupplyType describes the DUT\u0027s power supply type.",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 66
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b01cc1b_375c05c2",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-25T00:47:17Z",
+      "side": 1,
+      "message": "HardwareState describes the state of hardware components.",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
