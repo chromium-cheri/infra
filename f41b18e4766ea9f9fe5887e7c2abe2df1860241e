@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e549930_fe6206c5",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-25T19:35:10Z",
+      "side": 1,
+      "message": "(Note that if you use the `luci/gae` library there\u0027s a couple different ways to explicitly handle all un-mapped properties. See `gae:\"[-],extra\"` in the GetPLS doc, but also https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#PropertyLoadSaver to get explicit \"load\" and \"save\" events on your model)",
+      "parentUuid": "cadf6616_0c944b94",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "077693c8_0f4cc8f8",
         "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider.go",
         "patchSetId": 9
@@ -325,6 +343,30 @@
       "side": 1,
       "message": "Yes, that sounds pretty good. This emulator is hard to deal with.\n\nCould you give an example on how to actually use it? The documentation seem to only have properties/functions signatures.",
       "parentUuid": "d4581bae_9b6c531e",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424ba71a_378769fc",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-25T19:35:10Z",
+      "side": 1,
+      "message": "Yeah, basically:\n\n  * make a ConfigLite, populating what fields you can\n    * note that if you use https://pkg.go.dev/go.chromium.org/luci/server then the \u0027gaeemulation\u0027 module can set this all up: https://pkg.go.dev/go.chromium.org/luci/server/gaeemulation\n    * this is how it sets up the ConfigLite (https://chromium.googlesource.com/infra/luci/luci-go/+/223f3d25cd73/server/gaeemulation/module.go#90)\n  * use it\u0027s Use method on context to get a new, activated context\n  * use the service/datastore methods on that context\n\nIn the test, make a context using (https://pkg.go.dev/go.chromium.org/luci/gae/impl/memory#Use), and then all the various service/datastore methods will work on that context, too.\n\nHere\u0027s an example datastore model: https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20210524191135-223f3d25cd73/buildbucket/appengine/model#Build\n\nThe documentation on all the various tags and features that your models can have is here https://pkg.go.dev/go.chromium.org/luci/gae/service/datastore#GetPLS.\n\nPlease ping me in chat, too, if you run into any issues.",
+      "parentUuid": "7e8b6b12_71b56c55",
       "range": {
         "startLine": 33,
         "startChar": 25,
