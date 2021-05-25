@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127532e4_ebc496a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-25T02:45:06Z",
+      "side": 1,
+      "message": "\"tag\" filter is a bug in get commands. It should be \"tags\" - same command line argument as add/update command. We already have a bug for this and needs to be fixed.\n\nChange the filter name \"subnet\" to \"subnets\" to keep it same as add/update command line parameter \"subnets\".\n\nRefer \"pools\" filter here - https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/ufs/subcmds/dut/get_dut.go;l\u003d66",
+      "parentUuid": "897eb973_36619680",
+      "revId": "f9e7fbbeb8381dab8265b3ced1fa19be3534aad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72709162_764bfced",
