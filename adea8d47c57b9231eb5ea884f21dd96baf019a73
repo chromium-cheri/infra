@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bd8a7eb_2e4b0368",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-25T17:57:53Z",
+      "side": 1,
+      "message": "Good catch! I was trying to avoid calling the callback every iteration.",
+      "parentUuid": "6fe6703d_00b05d0d",
+      "revId": "adea8d47c57b9231eb5ea884f21dd96baf019a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e62a5db0_53d2ea3d",
         "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
         "patchSetId": 45
