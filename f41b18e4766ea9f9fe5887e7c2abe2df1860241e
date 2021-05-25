@@ -247,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4581bae_9b6c531e",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-05-25T05:38:40Z",
+      "side": 1,
+      "message": "Yeah, as I mentioned, there\u0027s a Google Cloud implementation for it, too (though I would only use it for datastore, not any of the other services, since they revolve around the old appengine APIs).\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/impl/cloud/context_lite.go;l\u003d31",
+      "parentUuid": "c4f1e782_3c711163",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d160d5b8_9a2cdf7a",
         "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
         "patchSetId": 9
