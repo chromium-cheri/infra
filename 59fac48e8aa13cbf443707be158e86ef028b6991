@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9cd100_bb984398",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-25T16:27:58Z",
+      "side": 1,
+      "message": "Nit: Exit codes should be sequential?",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "59fac48e8aa13cbf443707be158e86ef028b6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f614bbeb_f9481e71",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-25T16:27:58Z",
+      "side": 1,
+      "message": "Does a nil client ever actually happen?",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 20
+      },
+      "revId": "59fac48e8aa13cbf443707be158e86ef028b6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51550ba_1f8327e6",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-25T16:27:58Z",
+      "side": 1,
+      "message": "Nit: Mixing usages of datastore and firestore where not necessary is confusing imo.",
+      "range": {
+        "startLine": 261,
+        "startChar": 45,
+        "endLine": 261,
+        "endChar": 64
+      },
+      "revId": "59fac48e8aa13cbf443707be158e86ef028b6991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

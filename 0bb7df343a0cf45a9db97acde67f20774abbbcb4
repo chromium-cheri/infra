@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbab7db0_bd24930f",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-25T16:27:58Z",
+      "side": 1,
+      "message": "Huh, the firestore docs have quotes on the struct tag, like:\n\n```\ntype State struct {\n\tCapital    string  `firestore:\"capital\"`\n\tPopulation float64 `firestore:\"pop\"` // in millions\n}\n```\n\nDoes actual firestore package behave differently?",
+      "parentUuid": "85558b9c_89b36e42",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "0bb7df343a0cf45a9db97acde67f20774abbbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abe6aa59_06ba8ad9",
         "filename": "go/src/infra/cros/internal/datastore/datastore.go",
         "patchSetId": 6
