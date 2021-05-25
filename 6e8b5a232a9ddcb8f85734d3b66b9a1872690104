@@ -62,6 +62,30 @@
       },
       "revId": "6e8b5a232a9ddcb8f85734d3b66b9a1872690104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7deb8dc_edf08272",
+        "filename": "recipes/recipes/windows_image_builder/offline.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-05-25T20:05:54Z",
+      "side": 1,
+      "message": "Oh. My bad. I\u0027ll add a comment to this confusing line. The issue here is using path api to join leads to using the OS directory separator ie \u0027\\\u0027. But as the config path is coming from luci-scheduler it\u0027s separated using \u0027/\u0027. So we split the string and then unwrap the list as inputs to join api. (* does the unwrapping)",
+      "parentUuid": "3dbd70e1_a4ed1520",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 49
+      },
+      "revId": "6e8b5a232a9ddcb8f85734d3b66b9a1872690104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
