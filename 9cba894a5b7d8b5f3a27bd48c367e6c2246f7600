@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2900ff9_5f13e6d5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-05-25T08:10:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a62926d_b92f883e",
+      "revId": "9cba894a5b7d8b5f3a27bd48c367e6c2246f7600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea11222_ea1ea758",
