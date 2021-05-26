@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9ef8f7_9cca0edc",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T18:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255d6faf_0184498e",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "63979524e009a303b5005343a682b7e1b6fdfe6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cfadf1e_f6f2ffc4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-26T18:09:53Z",
       "side": 1,
       "message": "Use \"crbug.com\". \"crbug\" won\u0027t work for public users.",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 29
+      },
+      "revId": "63979524e009a303b5005343a682b7e1b6fdfe6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb72efc_813d3952",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T18:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfadf1e_f6f2ffc4",
       "range": {
         "startLine": 103,
         "startChar": 24,
