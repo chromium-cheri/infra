@@ -81,6 +81,30 @@
       },
       "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7922c54f_02deed6f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T15:59:00Z",
+      "side": 1,
+      "message": "yes, right.",
+      "parentUuid": "d3aca679_df311324",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "24b10a929bc874b3accce03c4d0286f0c9ace5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
