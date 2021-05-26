@@ -1,3 +1,17 @@
+// Copyright 2021 The Chromium Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 package cli
 
 import (
@@ -5,14 +19,62 @@ import (
 	"context"
 	"fmt"
 	"infra/chromeperf/pinpoint"
+	"infra/chromeperf/pinpoint/cli/render"
+	"infra/chromeperf/pinpoint/proto"
+	"io"
 	"os"
 	"strings"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/sync/parallel"
 	"google.golang.org/protobuf/encoding/prototext"
 )
+
+const MaxConcurrency = 5
+
+func waitAndDownloadJob(br *baseCommandRun,
+	wj *waitForJobMixin,
+	drm *downloadResultsMixin,
+	dam *downloadArtifactsMixin,
+	ctx context.Context,
+	o io.Writer,
+	c proto.PinpointClient,
+	j *proto.Job) error {
+	j, err := wj.waitForJob(ctx, c, j, o)
+	if err != nil {
+		return err
+	}
+	if err := drm.doDownloadResults(ctx, j); err != nil {
+		return err
+	}
+	httpClient, err := br.httpClient(ctx)
+	if err != nil {
+		return err
+	}
+	if err := dam.doDownloadArtifacts(ctx, os.Stdout, httpClient, br.workDir, j); err != nil {
+		return err
+	}
+	return nil
+}
+
+func waitAndDownloadJobList(br *baseCommandRun,
+	wj *waitForJobMixin,
+	drm *downloadResultsMixin,
+	dam *downloadArtifactsMixin,
+	ctx context.Context,
+	o io.Writer,
+	c proto.PinpointClient,
+	jobs []*proto.Job) error {
+	err := parallel.WorkPool(MaxConcurrency, func(workC chan<- func() error) {
+		for _, job := range jobs {
+			job := job
+			workC <- func() error { return waitAndDownloadJob(br, wj, drm, dam, ctx, o, c, job) }
+		}
+	})
+	return err
+}
 
 type listJobs struct {
 	baseCommandRun
@@ -48,13 +110,20 @@ func (lj *listJobs) Run(ctx context.Context, a subcommands.Application, args []s
 		return err
 	}
 
-	req := &pinpoint.ListJobsRequest{Filter: lj.filter}
+	req := &proto.ListJobsRequest{Filter: lj.filter}
 	resp, err := c.ListJobs(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "failed during ListJobs").Err()
 	}
-	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
-	fmt.Println(out)
+	if lj.baseCommandRun.json {
+		if err = lj.baseCommandRun.writeJSON(a.GetOut(), resp.Jobs); err != nil {
+			return errors.Annotate(err, "failed rendering jobs").Err()
+		}
+	} else {
+		if err = render.JobListText(a.GetOut(), resp.Jobs); err != nil {
+			return errors.Annotate(err, "failed rendering jobs").Err()
+		}
+	}
 	return nil
 }
 
@@ -62,6 +131,7 @@ type getJob struct {
 	baseCommandRun
 	waitForJobMixin
 	downloadResultsMixin
+	downloadArtifactsMixin
 	name string
 }
 
@@ -80,8 +150,9 @@ func cmdGetJob(p Param) *subcommands.Command {
 }
 
 func (gj *getJob) RegisterFlags(p Param) {
-	gj.baseCommandRun.RegisterFlags(p)
-	gj.downloadResultsMixin.RegisterFlags(&gj.Flags)
+	uc := gj.baseCommandRun.RegisterFlags(p)
+	gj.downloadResultsMixin.RegisterFlags(&gj.Flags, uc)
+	gj.downloadArtifactsMixin.RegisterFlags(&gj.Flags, uc)
 
 	gj.Flags.StringVar(&gj.name, "name", "", text.Doc(`
 		Required; the name of the job to get information about.
@@ -99,25 +170,23 @@ func (gj *getJob) Run(ctx context.Context, a subcommands.Application, args []str
 		return err
 	}
 
-	req := &pinpoint.GetJobRequest{Name: pinpoint.LegacyJobName(gj.name)}
-	resp, err := c.GetJob(ctx, req)
+	req := &proto.GetJobRequest{Name: pinpoint.LegacyJobName(gj.name)}
+	j, err := c.GetJob(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "failed during GetJob").Err()
 	}
-	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
+	out := prototext.MarshalOptions{Multiline: true}.Format(j)
 	fmt.Println(out)
 
-	resp, err = gj.waitForJobMixin.waitForJob(ctx, c, resp, a.GetOut())
-	if err != nil {
-		return err
-	}
-
-	return gj.downloadResultsMixin.doDownloadResults(ctx, resp)
+	return waitAndDownloadJobList(&gj.baseCommandRun,
+		&gj.waitForJobMixin, &gj.downloadResultsMixin,
+		&gj.downloadArtifactsMixin, ctx, a.GetOut(), c, []*proto.Job{j})
 }
 
 type waitJob struct {
 	baseCommandRun
 	downloadResultsMixin
+	downloadArtifactsMixin
 	quiet bool
 	name  string
 }
@@ -140,8 +209,9 @@ func cmdWaitJob(p Param) *subcommands.Command {
 }
 
 func (wj *waitJob) RegisterFlags(p Param) {
-	wj.baseCommandRun.RegisterFlags(p)
-	wj.downloadResultsMixin.RegisterFlags(&wj.Flags)
+	uc := wj.baseCommandRun.RegisterFlags(p)
+	wj.downloadResultsMixin.RegisterFlags(&wj.Flags, uc)
+	wj.downloadArtifactsMixin.RegisterFlags(&wj.Flags, uc)
 	wj.Flags.StringVar(&wj.name, "name", "", text.Doc(`
 		Required; the name of the job to poll.
 		Example: "-name=XXXXXXXXXXXXXX"
@@ -161,8 +231,8 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		return err
 	}
 
-	req := &pinpoint.GetJobRequest{Name: pinpoint.LegacyJobName(wj.name)}
-	resp, err := c.GetJob(ctx, req)
+	req := &proto.GetJobRequest{Name: pinpoint.LegacyJobName(wj.name)}
+	j, err := c.GetJob(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "failed during GetJob").Err()
 	}
@@ -172,12 +242,9 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		wait:  true,
 		quiet: wj.quiet,
 	}
-	job, err := w.waitForJob(ctx, c, resp, a.GetOut())
-	if err != nil {
-		return err
-	}
-
-	return wj.downloadResultsMixin.doDownloadResults(ctx, job)
+	return waitAndDownloadJobList(&wj.baseCommandRun,
+		w, &wj.downloadResultsMixin,
+		&wj.downloadArtifactsMixin, ctx, a.GetOut(), c, []*proto.Job{j})
 }
 
 type cancelJob struct {
@@ -229,15 +296,13 @@ func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []
 
 	legacyName := pinpoint.LegacyJobName(cj.name)
 
-	{
-		job, err := c.GetJob(ctx, &pinpoint.GetJobRequest{Name: legacyName})
-		if err != nil {
-			return errors.Annotate(err, "failed during GetJob").Err()
-		}
-		out := prototext.MarshalOptions{Multiline: true}.Format(job)
-		fmt.Println(out)
-		fmt.Println("-----------------------------------------")
+	job, err := c.GetJob(ctx, &proto.GetJobRequest{Name: legacyName})
+	if err != nil {
+		return errors.Annotate(err, "failed during GetJob").Err()
 	}
+	out := prototext.MarshalOptions{Multiline: true}.Format(job)
+	fmt.Println(out)
+	fmt.Println("-----------------------------------------")
 
 	if !cj.force {
 		fmt.Print("Are you sure you want to cancel the above job? (y/N) ")
@@ -248,7 +313,7 @@ func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []
 		}
 	}
 
-	req := &pinpoint.CancelJobRequest{
+	req := &proto.CancelJobRequest{
 		Name:   pinpoint.LegacyJobName(cj.name),
 		Reason: reason,
 	}
@@ -256,8 +321,12 @@ func (cj *cancelJob) Run(ctx context.Context, a subcommands.Application, args []
 	if err != nil {
 		return errors.Annotate(err, "failed during CancelJob").Err()
 	}
-	out := prototext.MarshalOptions{Multiline: true}.Format(resp)
+	out = prototext.MarshalOptions{Multiline: true}.Format(resp)
 	fmt.Println(out)
-	fmt.Printf("\nJob cancelled, see %s\n", legacyURL(cj.name))
+	if ju, err := render.JobURL(job); err != nil {
+		fmt.Printf("\nJob cancelled, see %s\n", ju)
+	} else {
+		fmt.Printf("\nJob cancelled.\n")
+	}
 	return nil
 }
