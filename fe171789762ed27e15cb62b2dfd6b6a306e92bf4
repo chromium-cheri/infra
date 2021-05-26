@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "503a2ea9_d1a24532",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T02:01:33Z",
+      "side": 1,
+      "message": "I found it\u0027s hard to align the structure, since there are different topics to emphasize in these sections. Can you provide an example of a desired section header structure if it\u0027s needed? Also \"Xcode Package\" sections are pretty unrelated to the new feature added. I reviewed and found the statements are still mostly correct so I didn\u0027t touch the part very much.\n\nI also found the top section already includes the new runtime features in sentence `creating appropriate Xcode CIPD packages and then installing them on demand on bots and developer machines`. Previously Xcode includes 2 packages (ios, mac). Now it\u0027s just 3 packages (added ios_runtime). Could you suggest how to fit in runtime features in top section?",
+      "parentUuid": "64570160_5b048f8b",
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcb1145d_e6165188",
         "filename": "go/src/infra/cmd/mac_toolchain/README.md",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-26T00:48:55Z",
       "side": 1,
       "message": "I think it should also has the following?\n cipd pkg-deploy -root path/to/Xcode.app path/to/out/ios_runtime.cipd",
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9301a67_6e2def26",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T02:01:33Z",
+      "side": 1,
+      "message": "Good catch! We\u0027d need another path for runtime.",
+      "parentUuid": "dcb1145d_e6165188",
       "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +117,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17a5b15_1c5b1e55",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T02:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92297630_f9700403",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63fc515_1ac08827",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T02:01:33Z",
+      "side": 1,
+      "message": "The tool is not versioned. I think it would be hard for users to access legacy versions so it\u0027s not meaningful for word \"new version\". Revised a bit to not mention new or old version.",
+      "parentUuid": "7799a2f0_8bc5f165",
+      "range": {
+        "startLine": 90,
+        "startChar": 16,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4da2ad0_b9313f6b",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-05-26T00:48:55Z",
       "side": 1,
       "message": "I felt this should be under the section \"Installing an Xcode package\"",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a689aa07_90cd33f7",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-05-26T02:01:33Z",
+      "side": 1,
+      "message": "Topic-wise, I feel it should be more suitable here. Human tool users reading this README won\u0027t be interested in this when they want to install an Xcode. I updated \"Installing an Xcode package\" a bit for human users and changed wordings here to let people know the use case of this.",
+      "parentUuid": "f4da2ad0_b9313f6b",
       "range": {
         "startLine": 127,
         "startChar": 4,
