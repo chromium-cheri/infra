@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "610e7f0e_7ece6ff3",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-26T22:17:04Z",
+      "side": 1,
+      "message": "Nit: We\u0027ll probably also want to add some kind of max-height plus overflow to this container, just in case someone makes a really, really long description, which could make this box get quite tall.",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ef3798a_a2686466",
         "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
         "patchSetId": 2
