@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1900aa2b_bed41368",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T18:09:53Z",
+      "side": 1,
+      "message": "How about the following structure?\n\n```\n## Installation\n\n## Working with Xcode package\n### Installing an Xcode package\n### Creating a new Xcode package\n\n## Working with iOS runtime package\n### Runtime types\n### Installing an iOS runtime package\n### Installing an Xcode package without runtime\n### Creating a new iOS runtime package\n\n## Debugging packages\n```\n\nAnother way to group could be:\n```\n## Installation\n\n## Package installation\n### Installing an Xcode package\n### Installing an Xcode package without runtime\n### Installing an iOS runtime package\n\n## Package creation\n### Creating a new Xcode package\n### Creating a new iOS runtime package\n#### iOS Runtime types\n### Debugging packages\n```",
+      "parentUuid": "503a2ea9_d1a24532",
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcb1145d_e6165188",
         "filename": "go/src/infra/cmd/mac_toolchain/README.md",
         "patchSetId": 3
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "Topic-wise, I feel it should be more suitable here. Human tool users reading this README won\u0027t be interested in this when they want to install an Xcode. I updated \"Installing an Xcode package\" a bit for human users and changed wordings here to let people know the use case of this.",
       "parentUuid": "f4da2ad0_b9313f6b",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a438793_c7cb8f27",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T18:09:53Z",
+      "side": 1,
+      "message": "See the group idea in another comment thread.",
+      "parentUuid": "a689aa07_90cd33f7",
       "range": {
         "startLine": 127,
         "startChar": 4,
