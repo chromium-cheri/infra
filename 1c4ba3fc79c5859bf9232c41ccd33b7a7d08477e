@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b54577f_168bc091",
+        "filename": "go/src/infra/unifiedfleet/app/util/input.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1395809
+      },
+      "writtenOn": "2021-05-26T20:09:03Z",
+      "side": 0,
+      "message": "This will fail compilation - https://source.corp.google.com/chromium_infra/go/src/infra/cmd/shivas/ufs/subcmds/cachingservice/get_caching_service.go;l\u003d114",
+      "revId": "1c4ba3fc79c5859bf9232c41ccd33b7a7d08477e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
