@@ -59,7 +59,7 @@ type setupProject struct {
 
 func cmdSetupProject(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: "setup-project --chromeosCheckoutPath=/usr/.../chromiumos " +
+		UsageLine: "setup-project --checkout=/usr/.../chromiumos " +
 			"--program=galaxy --project=milkyway",
 		ShortDesc: "Syncs a ChromiumOS checkout using local_manifests from the specified project.",
 		CommandRun: func() subcommands.CommandRun {
