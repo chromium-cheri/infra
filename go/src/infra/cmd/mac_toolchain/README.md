@@ -77,10 +77,57 @@ To debug the packages locally, run:
 
     mac_toolchain package -output-dir path/to/dir -xcode-path /path/to/Xcode.app
 
-This will drop `mac.cipd` and `ios.cipd` files in `path/to/out` directory and
-will not try to upload the packages to CIPD server.
+This will drop `mac.cipd`, `ios.cipd`, `ios_runtime.cipd` files in `path/to/out`
+directory and will not try to upload the packages to CIPD server.
 
 You can then install Xcode from these local packages with:
 
     cipd pkg-deploy -root path/to/Xcode.app path/to/out/mac.cipd
     cipd pkg-deploy -root path/to/Xcode.app path/to/out/ios.cipd
+
+## Working with iOS runtimes
+
+Since mid 2021, new version mac_toolchain uploads the default iOS runtime and
+the rest of Xcode to different CIPD packages. New mac_toolchain is also able to
+download an Xcode package without any iOS runtime bundled, if the package is
+uploaded with a new version mac_toolchain.
+
+This is useful when we want to assemble an Xcode with it's core program
+and the only runtime needed for iOS test tasks in infra.
+
+### Runtime types
+
+Two types of iOS runtimes are stored in CIPD path
+`infra_internal/ios/xcode/ios_runtime`, distinguished through different
+combinations of tags and refs:
+
+- `manually_uploaded` type: Uploaded with `mac_toolchain upload-runtime`
+ command.
+
+- `xcode_default` type: Uploaded when uploading an Xcode. Packages of this type
+are labeled with both runtime version & Xcode version.
+
+### Upload a runtime
+
+When uploading an Xcode, the runtime bundled in the Xcode version is uploaded
+automatically as an `xcode_default` package.
+
+Use `mac_toolchain upload-runtime` to upload a `manually_uploaded` runtime
+package. It's recommended to only use this command on the official runtimes
+downloaded through Xcode to system library
+`/Library/Developer/CoreSimulator/Profiles/Runtimes/`.
+
+### Download a runtime
+
+Use `mac_toolchain install-runtime`. Either or both runtime version and Xcode
+version are accepted as input. Please read `mac_toolchain help install-runtime`
+to learn the logic of choosing an appropriate runtime with given input
+combinations.
+
+### Download an Xcode package without runtime
+
+Use following command to download an Xcode package without runtime
+
+```
+mac_toolchain install -kind ios -xcode-version SOME_VERSION -output-dir path/to/Xcode.app -with-runtime=False
+```
