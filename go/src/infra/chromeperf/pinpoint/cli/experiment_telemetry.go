@@ -19,7 +19,10 @@ import (
 	"fmt"
 	"infra/chromeperf/pinpoint/cli/render"
 	"io"
+<<<<<<< HEAD
+=======
 	"os"
+>>>>>>> 59e9151981cd199e0c69ae5706d62731b0d5df11
 	"sync"
 
 	"infra/chromeperf/pinpoint/proto"
@@ -244,6 +247,8 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 	return j, nil
 }
 
+<<<<<<< HEAD
+=======
 func waitAndDownloadJob(e *experimentTelemetryRun,
 	ctx context.Context,
 	o io.Writer,
@@ -266,6 +271,7 @@ func waitAndDownloadJob(e *experimentTelemetryRun,
 	return nil
 }
 
+>>>>>>> 59e9151981cd199e0c69ae5706d62731b0d5df11
 func runBatchJob(e *experimentTelemetryRun,
 	ctx context.Context,
 	o io.Writer,
@@ -326,6 +332,8 @@ func runBatchJob(e *experimentTelemetryRun,
 	return jobs, err
 }
 
+<<<<<<< HEAD
+=======
 func waitAndDownloadBatchJob(e *experimentTelemetryRun,
 	ctx context.Context,
 	o io.Writer,
@@ -340,6 +348,7 @@ func waitAndDownloadBatchJob(e *experimentTelemetryRun,
 	return err
 }
 
+>>>>>>> 59e9151981cd199e0c69ae5706d62731b0d5df11
 func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Application, args []string) error {
 	c, err := e.pinpointClient(ctx)
 	if err != nil {
@@ -365,7 +374,14 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 	if err != nil {
 		return errors.Annotate(err, "Failed to start all jobs: ").Err()
 	}
+<<<<<<< HEAD
+
+	err = waitAndDownloadJobList(&e.baseCommandRun,
+		&e.waitForJobMixin, &e.downloadResultsMixin,
+		&e.downloadArtifactsMixin, ctx, a.GetOut(), c, jobs)
+=======
 	err = waitAndDownloadBatchJob(e, ctx, a.GetOut(), c, jobs)
+>>>>>>> 59e9151981cd199e0c69ae5706d62731b0d5df11
 	if err != nil {
 		return errors.Annotate(err, "Failed to wait and download jobs: ").Err()
 	}
