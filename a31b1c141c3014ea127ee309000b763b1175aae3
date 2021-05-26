@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e73726_a810710b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a68668b3_e3e2ea55",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e74f573c_1584116c",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: No space here. Gerrit ends up not understanding the format with a space.",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e525c1d4_f3b20a01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e74f573c_1584116c",
       "range": {
         "startLine": 9,
         "startChar": 14,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1513d98f_c1f18bb3",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9401f25d_669a600a",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e3e846d_feaba52c",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: Update this description to describe that this toggle could be used for any user pref, including code font and markdown.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6980de40_cf823dd4",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3e846d_feaba52c",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c21511_6360f61c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd35e130_d601e783",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33acad4_0c5bde77",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Let\u0027s rename these properties to make them a bit easier to understand. Suggestion: \n\ntoggleType -\u003e label\nlabel -\u003e title (title is a standard HTML attribute for adding hover tooltips)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72124c83_7cbaafeb",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33acad4_0c5bde77",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b585beb7_579f3939",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a19358a_933278e9",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d55bf5_a4d70716",
@@ -174,6 +324,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: Let\u0027s rename this to something more general like _togglePref(e)",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5f3fee_3c787c50",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-pref-toggle/mr-pref-toggle.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d55bf5_a4d70716",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -201,6 +375,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c02d93_ab3f5b92",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b004e69e_82dd0d36",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b43750_aeee03df",
@@ -214,6 +406,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: Indent this one level since it\u0027s inside of new block.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 36
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b480030_e389c7c6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b43750_aeee03df",
       "range": {
         "startLine": 172,
         "startChar": 1,
@@ -241,6 +457,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8659f6_5e541a0c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da5e929_881233e7",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4343bd7_88d97c0d",
@@ -258,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef658b7a_3aaf0eb0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4343bd7_88d97c0d",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973c6511_05a2a7ab",
@@ -271,6 +523,24 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: Line break before this line to be consistent with the other test.",
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210303cd_319d948b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973c6511_05a2a7ab",
       "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -315,6 +585,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590efa4c_9fab60fd",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c4bf3e_0b059bf2",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 39
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99b76586_3f65f76a",
@@ -328,6 +622,30 @@
       "writtenOn": "2021-05-25T19:39:31Z",
       "side": 1,
       "message": "Nit: Move this after our 3 new lines below so that we\u0027re changing our code font toggle\u0027s properties before we render the code font to the DOM. \n\nNot likely to happen either way, but as it\u0027s currently set up, there\u0027s a very rare chance that someone could briefly see a flash of an empty code font button with no label because the button has rendered before the button\u0027s properties were added.",
+      "range": {
+        "startLine": 512,
+        "startChar": 2,
+        "endLine": 512,
+        "endChar": 62
+      },
+      "revId": "a31b1c141c3014ea127ee309000b763b1175aae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87241073_e1e47184",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-05-26T14:48:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b76586_3f65f76a",
       "range": {
         "startLine": 512,
         "startChar": 2,
