@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fdc8c660_0bcffb0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b49fde5f_37ef4748",
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "da0f52e8_699e4a5e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8933c476_33aadf67",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335b7fad_489c2843",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 113
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c38a4b_cdaa6da1",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-05-25T00:47:17Z",
       "side": 1,
       "message": "You should use DUT instead of Dut here because of Go style.  Protobuf has a different style so it\u0027s Dut in the protobuf.",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21de7705_a9ad9e27",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34c38a4b_cdaa6da1",
       "range": {
         "startLine": 116,
         "startChar": 5,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8853cf_9c0a2a1a",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0783945a_be929511",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 87
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d561f589_84666541",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-05-25T00:47:17Z",
       "side": 1,
       "message": "Using underscore is unusual here, can this be ACOnly?",
+      "range": {
+        "startLine": 132,
+        "startChar": 44,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe835408_78f172c3",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "I just tried to keep to what we have in inventory (https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go;l\u003d265) but yes we can update it. Done.",
+      "parentUuid": "d561f589_84666541",
       "range": {
         "startLine": 132,
         "startChar": 44,
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d406500_5ce65a0b",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c57202a_2b092ae6",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 79
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe97189a_66f9c259",
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab56397d_d71603b0",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe97189a_66f9c259",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 66
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b01cc1b_375c05c2",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-05-25T00:47:17Z",
       "side": 1,
       "message": "HardwareState describes the state of hardware components.",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 69
+      },
+      "revId": "f3cca2b3947fef01ba48e409a2ef8d9df4c42e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d27e42f_0d722a9a",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b01cc1b_375c05c2",
       "range": {
         "startLine": 160,
         "startChar": 3,
