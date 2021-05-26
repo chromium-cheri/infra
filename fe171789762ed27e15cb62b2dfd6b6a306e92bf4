@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64570160_5b048f8b",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T00:48:55Z",
+      "side": 1,
+      "message": "Can we update the \"Xcode Package\" sections so that xcode and runtime share the similar structure?\nAlso, it would make sense to highlight the new version of mac_toolchain at the every beginning of this doc.",
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb1145d_e6165188",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T00:48:55Z",
+      "side": 1,
+      "message": "I think it should also has the following?\n cipd pkg-deploy -root path/to/Xcode.app path/to/out/ios_runtime.cipd",
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92297630_f9700403",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T00:48:55Z",
+      "side": 1,
+      "message": "Can you add a link to the crbug that tracked this work, in case users are interested?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 14
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7799a2f0_8bc5f165",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T00:48:55Z",
+      "side": 1,
+      "message": "Does this have a specific version number? Like \"starting from version XXX\"",
+      "range": {
+        "startLine": 90,
+        "startChar": 16,
+        "endLine": 90,
+        "endChar": 27
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4da2ad0_b9313f6b",
+        "filename": "go/src/infra/cmd/mac_toolchain/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-05-26T00:48:55Z",
+      "side": 1,
+      "message": "I felt this should be under the section \"Installing an Xcode package\"",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "fe171789762ed27e15cb62b2dfd6b6a306e92bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
