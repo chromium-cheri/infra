@@ -225,3 +225,23 @@ func Branches(ctx context.Context, authedClient *http.Client, host, project stri
 	}
 	return refs.Revisions, err
 }
+
+// Projects returns a list of projects for a given host.
+func Projects(ctx context.Context, authedClient *http.Client, host string) ([]string, error) {
+	var gc gitilespb.GitilesClient
+	var err error
+	if MockGitiles != nil {
+		gc = MockGitiles
+	} else {
+		if gc, err = gitiles.NewRESTClient(authedClient, host, true); err != nil {
+			return nil, err
+		}
+	}
+	req := &gitilespb.ProjectsRequest{}
+	log.Printf("fetching projects for host %s", host)
+	resp, err := gc.Projects(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp.GetProjects(), err
+}
