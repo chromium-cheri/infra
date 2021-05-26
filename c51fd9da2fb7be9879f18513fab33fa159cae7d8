@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12704612_d74d84dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-26T18:14:18Z",
+      "side": 1,
+      "message": "LGTM with one nit to fix ayeaye\u0027s linter error before submitting. ",
+      "revId": "c51fd9da2fb7be9879f18513fab33fa159cae7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d7559e_cf0434d0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-05-26T18:14:18Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "f7eff333_54ac9e45",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 4
+      },
+      "revId": "c51fd9da2fb7be9879f18513fab33fa159cae7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
