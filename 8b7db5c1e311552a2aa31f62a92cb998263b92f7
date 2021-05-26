@@ -22,6 +22,30 @@
       },
       "revId": "8b7db5c1e311552a2aa31f62a92cb998263b92f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59264cc_505d6864",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-26T19:08:28Z",
+      "side": 1,
+      "message": "I\u0027m working on a CL to generate SQL queries with correct quoting at runtime, but that library is a bit tricky. Can we keep the fairly simple implementation strategy for query generation that we have now and fix it later.\n\nThis query, unfortunately, needs to be a subquery because the name \"model\" is not visible in the where clause.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2919939",
+      "parentUuid": "76027f68_697494dd",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 14
+      },
+      "revId": "8b7db5c1e311552a2aa31f62a92cb998263b92f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
