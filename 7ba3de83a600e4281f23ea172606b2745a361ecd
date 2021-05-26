@@ -39,6 +39,30 @@
       },
       "revId": "7ba3de83a600e4281f23ea172606b2745a361ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b63b2a_99774173",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-05-26T20:41:39Z",
+      "side": 1,
+      "message": "I understand that ServoFirmwareChannel probably needs to be lowercase, but it\u0027s not obvious to me that the other consts have such requirements.",
+      "parentUuid": "e44c3dc7_f810a97d",
+      "range": {
+        "startLine": 119,
+        "startChar": 37,
+        "endLine": 119,
+        "endChar": 44
+      },
+      "revId": "7ba3de83a600e4281f23ea172606b2745a361ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
