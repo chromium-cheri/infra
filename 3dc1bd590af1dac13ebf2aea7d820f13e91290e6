@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f1a74a_870e711f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T22:20:14Z",
+      "side": 1,
+      "message": "a little bit more context, please.",
+      "revId": "3dc1bd590af1dac13ebf2aea7d820f13e91290e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c5b27c_d7339720",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-26T22:20:14Z",
+      "side": 1,
+      "message": "can we combine the queries?\n\nand why we need split them by files?",
+      "revId": "3dc1bd590af1dac13ebf2aea7d820f13e91290e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
