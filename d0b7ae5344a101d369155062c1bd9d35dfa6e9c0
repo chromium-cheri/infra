@@ -16,6 +16,63 @@
       "message": "PTAL.\n\nIt would be nice to revisit the schema at some point in the future and make it more flexible...",
       "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec07d3d1_61cd348e",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-27T20:41:03Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be project/gclient root?",
+      "range": {
+        "startLine": 69,
+        "startChar": 60,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5edf33_cd32ec2c",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-27T20:41:03Z",
+      "side": 1,
+      "message": "We should clarify what\u0027s the unit (I suppose it\u0027s seconds).",
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131dadff_3a76dd81",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-05-27T20:41:03Z",
+      "side": 1,
+      "message": "Perhaps track of states? e.g. not needed / noop, synced, failed.",
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
