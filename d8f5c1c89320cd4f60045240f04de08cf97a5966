@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccf7b41_3ff125da",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T15:53:06Z",
+      "side": 0,
+      "message": "Nit: Since this is unrelated to the main reason for this CL, it would be better in its own change, or at least one about setup_project. E.g. makes the git history / blame confusing to see this change affecting this line.",
+      "range": {
+        "startLine": 62,
+        "startChar": 32,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "d8f5c1c89320cd4f60045240f04de08cf97a5966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
