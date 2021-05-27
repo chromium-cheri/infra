@@ -45,7 +45,6 @@ func loadManifest(m string) (*telemetryExperimentArtifactsManifest, error) {
 }
 
 type measurementSummary struct {
-	Label  string  `yaml:"label"`
 	Min    float64 `yaml:"min"`
 	Median float64 `yaml:"median"`
 	Mean   float64 `yaml:"mean"`
@@ -63,16 +62,15 @@ type statTestSummary struct {
 }
 
 type measurementReport struct {
-	Metric          string               `yaml:"metric"`
-	StatTestSummary []statTestSummary    `yaml:"stat-test-summary"`
-	PValue          float64              `yaml:"p-value"`
-	Measurements    []measurementSummary `yaml:"measurements"`
+	StatTestSummary []statTestSummary             `yaml:"stat-test-summary"`
+	PValue          float64                       `yaml:"p-value"`
+	Measurements    map[string]measurementSummary `yaml:"measurements"` // map[label]
 }
 
 type experimentReport struct {
-	OverallPValue float64             `yaml:"overall-p-value"`
-	Alpha         float64             `yaml:"alpha"`
-	Reports       []measurementReport `yaml:"reports"`
+	OverallPValue float64                      `yaml:"overall-p-value"`
+	Alpha         float64                      `yaml:"alpha"`
+	Reports       map[string]measurementReport `yaml:"reports"` // map[metric_name]
 }
 
 func loadAndMergeHistograms(config *changeConfig, rootDir string) ([]*histograms.Histogram, error) {
@@ -183,7 +181,6 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 	pvs := []float64{}
 	for m, v := range data {
 		mr := measurementReport{
-			Metric: m,
 			PValue: 0,
 		}
 		as := []float64{}
@@ -209,7 +206,6 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 			}
 
 			ms := measurementSummary{
-				Label:  l,
 				Min:    minS,
 				Median: stat.Quantile(0.5, stat.Empirical, h.SampleValues, nil),
 				Mean:   stat.Mean(h.SampleValues, nil),
@@ -219,7 +215,7 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 				Max:    maxS,
 				Count:  len(h.SampleValues),
 			}
-			mr.Measurements = append(mr.Measurements, ms)
+			mr.Measurements[l] = ms
 		}
 		// TODO: Use the unit information to determine whether to use a
 		// one-tail or two-tail test.
@@ -230,7 +226,7 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 			mr.PValue = mwur.P
 			pvs = append(pvs, mwur.P)
 		}
-		r.Reports = append(r.Reports, mr)
+		r.Reports[m] = mr
 	}
 
 	// We'll use the harmonic mean of the p-values to determine whether overall
