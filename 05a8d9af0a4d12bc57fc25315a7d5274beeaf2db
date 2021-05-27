@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bebf40_373cb2ef",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-27T22:54:27Z",
+      "side": 1,
+      "message": "I don\u0027t have an example because it exists to guard against potential problems with the buildbucket data. When the user provides a time range, that range applies to the swarming tasks, not the buildbucket tasks.",
+      "parentUuid": "667b862c_2b1ddfcf",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c1c66c_43d9e950",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-27T22:42:54Z",
       "side": 1,
       "message": "i think a few row missed here",
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b43de6_e40852a0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-27T22:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49c1c66c_43d9e950",
       "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "626b7767_4df9b83f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-27T22:54:27Z",
+      "side": 1,
+      "message": "This condition speeds up the query. We don\u0027t need to look at all the buildbucket records because we filter them before the join.",
+      "parentUuid": "119b0a79_0a32d64a",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7df5c6c_5ee3718f",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-05-27T22:42:54Z",
       "side": 1,
       "message": "i think it expected `%[5]q` or you check present of model i the query?",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2034923c_fa1f40c0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-27T22:54:27Z",
+      "side": 1,
+      "message": "This condition is correct. This clause here checks if the model we were given was empty. If there is an empty model, then the expression from line 68 to line 76 will always be true.",
+      "parentUuid": "c7df5c6c_5ee3718f",
       "range": {
         "startLine": 69,
         "startChar": 7,
