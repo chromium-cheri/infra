@@ -39,6 +39,30 @@
       },
       "revId": "8566f14d70b8d73d4db1885d65f254fda555e005",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdec1b7_daf3f61a",
+        "filename": "3pp/cpython/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-27T04:57:43Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. I didn\u0027t realize I needed to change the quote type when I adapted Owen\u0027s https://chromium-review.googlesource.com/c/infra/infra/+/2896755 to https://chromium-review.googlesource.com/c/infra/infra/+/2901547 .",
+      "parentUuid": "d3858412_e8de97fa",
+      "range": {
+        "startLine": 265,
+        "startChar": 9,
+        "endLine": 265,
+        "endChar": 34
+      },
+      "revId": "8566f14d70b8d73d4db1885d65f254fda555e005",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
