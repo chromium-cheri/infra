@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb47dd2_2a01a455",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-05-27T21:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec07d3d1_61cd348e",
+      "range": {
+        "startLine": 69,
+        "startChar": 60,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5edf33_cd32ec2c",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efeb0f61_7806cd78",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-05-27T21:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5edf33_cd32ec2c",
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "131dadff_3a76dd81",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-05-27T20:41:03Z",
       "side": 1,
       "message": "Perhaps track of states? e.g. not needed / noop, synced, failed.",
+      "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30500735_6ad90dba",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2021-05-27T21:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "131dadff_3a76dd81",
       "revId": "d0b7ae5344a101d369155062c1bd9d35dfa6e9c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
