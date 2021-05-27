@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865861cc_02c1e530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-27T02:05:03Z",
+      "side": 1,
+      "message": "LGTM\n\nAdding more reviewers.\n\nIn the future, please send them to fancl@chromium.org so that someone on the team knows about it too.",
+      "revId": "e78fbbabde0bd15919f8e00d916e40d0147ffd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7d1a94_c2e31904",
+        "filename": "go/src/infra/chromeperf/alert_groups/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-05-27T02:05:03Z",
+      "side": 1,
+      "message": "Please add an empty comment line before this note, to aid with readability.",
+      "revId": "e78fbbabde0bd15919f8e00d916e40d0147ffd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
