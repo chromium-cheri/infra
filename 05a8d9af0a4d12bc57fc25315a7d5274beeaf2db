@@ -199,6 +199,30 @@
       },
       "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e22f2e_74a6781a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-27T23:18:34Z",
+      "side": 1,
+      "message": "Yes. If `model` is equal to `\"\"`, then `MODEL \u003d\u003d \u0027\u0027` evaluates to `TRUE`. `TRUE OR [anything]` is true, so the condition involving the model becomes always true and every record is returned regardless of model.",
+      "parentUuid": "d223487a_ce4d9eeb",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
