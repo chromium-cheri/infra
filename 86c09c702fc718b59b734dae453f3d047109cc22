@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84a074a_e6714d47",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T15:46:15Z",
+      "side": 1,
+      "message": "Yeah, if it\u0027s not available in that package, we can just see how long fetching all projects takes (probably still not that long), and add the prefix in the package if it is a problem.",
+      "parentUuid": "77de168d_78a09428",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc785f5d_a44990cc",
