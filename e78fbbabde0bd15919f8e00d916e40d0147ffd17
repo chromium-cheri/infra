@@ -33,6 +33,24 @@
       "message": "Please add an empty comment line before this note, to aid with readability.",
       "revId": "e78fbbabde0bd15919f8e00d916e40d0147ffd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d8aa19_d9a27a9f",
+        "filename": "go/src/infra/chromeperf/alert_groups/alert_groups.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-05-27T07:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7d1a94_c2e31904",
+      "revId": "e78fbbabde0bd15919f8e00d916e40d0147ffd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
