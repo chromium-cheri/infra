@@ -175,6 +175,30 @@
       },
       "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d223487a_ce4d9eeb",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-27T23:13:31Z",
+      "side": 1,
+      "message": "Can i ask you to give me how it will work?",
+      "parentUuid": "2034923c_fa1f40c0",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
