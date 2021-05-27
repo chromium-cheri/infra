@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b734ed_5d442d8d",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 97,
+        "startChar": 31,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a5c990_80f7f75c",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "Maybe throw an error if both are set.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2afa72_76f825e4",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "I think the Gerrit API can take prefix as an arg, e.g. https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-projects. I think it would be better to have Gerrit do the filtering vs. getting all projects and then filtering.",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc785f5d_a44990cc",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "Could be useful to throw an error or at least print some output if there are no projects at this point (e.g. if a partner has a typo in the program or ACLs are set up incorrectly.",
+      "range": {
+        "startLine": 184,
+        "startChar": 25,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105ae10c_8645ef7c",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "Nit: This doesn\u0027t actually rename (does any Go linting tool say something?)",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220e7875_bf7a582d",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-05-27T14:35:42Z",
+      "side": 1,
+      "message": "Would be nice to de-dup this since it is called in all fns. right now",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
