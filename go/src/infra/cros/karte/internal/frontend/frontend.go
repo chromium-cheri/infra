@@ -6,6 +6,7 @@ package frontend
 
 import (
 	"context"
+	"errors"
 
 	"go.chromium.org/luci/grpc/prpc"
 
@@ -19,6 +20,12 @@ type karteFrontend struct{}
 // NewKarteFrontend produces a new Karte frontend.
 func NewKarteFrontend() kartepb.KarteServer {
 	return &karteFrontend{}
+}
+
+// CreateAction creates an action and then returns the just-created action.
+// TODO(gregorynisbet): Replace CreateAction with a real implementation
+func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateActionRequest) (*kartepb.Action, error) {
+	return nil, errors.New("not implemented")
 }
 
 // ListActions lists the actions that Karte knows about.
