@@ -1,11 +1,15 @@
+<<<<<<< HEAD
 // Copyright 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import { AppState } from '../../app/store';
 
+<<<<<<< HEAD
 const LOCAL_STORAGE_KEY = 'prefs';
 
 /**
@@ -30,6 +34,16 @@ export interface PreferencesState {
 // Preferences stored for the given data source.
 export interface DataSourcePreferences {
   // List of metrics to show.  This brings up what was last viewed by the user.
+=======
+const localStorageKey = 'prefs';
+
+export interface PreferencesState {
+  numPeriods?: number;
+  dataSources: { [name: string]: DataSourcePreferences };
+}
+
+export interface DataSourcePreferences {
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
   metrics?: string[];
 }
 
@@ -43,8 +57,11 @@ export interface UpdateDataSourcePreferences {
   metrics?: string[];
 }
 
+<<<<<<< HEAD
 // This selector is used by the PreferencesStore component to run
 // savePreferences whenever the store is updated.
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 export const selectPreferences = (state: AppState): PreferencesState =>
   state.preferences;
 
@@ -78,6 +95,7 @@ export const {
 
 export default preferencesSlice.reducer;
 
+<<<<<<< HEAD
 // Updates local storage with the saved preferences.  This is called whenever
 // the preferences state is updated.
 export function savePreferences(state: PreferencesState): void {
@@ -93,5 +111,19 @@ export function loadPreferences(): PreferencesState | undefined {
     return JSON.parse(jsonPreferences) as PreferencesState;
   } catch (e) {
     return;
+=======
+export function savePreferences(state: PreferencesState): void {
+  const jsonPreferences = JSON.stringify(state);
+  localStorage.setItem(localStorageKey, jsonPreferences);
+}
+
+export function loadPreferences(): PreferencesState | undefined {
+  const jsonPreferences = localStorage.getItem(localStorageKey);
+  try {
+    if (jsonPreferences === null) return undefined;
+    return JSON.parse(jsonPreferences) as PreferencesState;
+  } catch (e) {
+    return undefined;
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
   }
 }

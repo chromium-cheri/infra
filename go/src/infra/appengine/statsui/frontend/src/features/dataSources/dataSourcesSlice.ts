@@ -1,7 +1,10 @@
+<<<<<<< HEAD
 // Copyright 2021 The Chromium Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 import { AppState, AppThunk } from '../../app/store';
@@ -15,6 +18,7 @@ import {
   setPeriod,
 } from '../metrics/metricsSlice';
 
+<<<<<<< HEAD
 /**
  * The dataSources slice holds information about the data sources available
  * on the backend.  Specifically, it knows:
@@ -48,6 +52,14 @@ export interface DataSourcesState {
 /*
  Definition for a single data source.
 */
+=======
+export interface DataSourcesState {
+  current: string;
+  available: DataSource[];
+  availableMap: { [name: string]: DataSource };
+}
+
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 export interface DataSource {
   name: string;
   prettyName: string;
@@ -55,6 +67,7 @@ export interface DataSource {
   sectionName: string;
   metrics: MetricOption[];
   periods: PeriodOption[];
+<<<<<<< HEAD
   // Key is the name of the metric.  This is automatically built by
   // populateMaps
   metricMap: { [name: string]: MetricOption };
@@ -93,6 +106,26 @@ export interface PeriodOption {
 // object on the DataSource.  This mutates DataSourceState, but returns it
 // as well so that the function can be chained.
 const populateMaps = (state: DataSourcesState): DataSourcesState => {
+=======
+  metricMap: { [name: string]: MetricOption };
+}
+
+export interface MetricOption {
+  name: string;
+  unit: Unit;
+  description: string;
+  isDefault?: boolean;
+  hasSubsections?: boolean;
+}
+
+export interface PeriodOption {
+  name: string;
+  period: Period;
+  isDefault?: boolean;
+}
+
+const populateMaps = (state: DataSourcesState) => {
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
   state.available.forEach((dataSource) => {
     state.availableMap[dataSource.name] = dataSource;
     for (const metric of dataSource.metrics) {
@@ -223,14 +256,20 @@ const empty: DataSource = {
   metricMap: {},
 };
 
+<<<<<<< HEAD
 // Shows the currently selected source, or the empty DataSource if one
 // is not selected.
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 export const selectCurrentSource = (state: AppState): DataSource => {
   if (state.dataSources.current === '') return empty;
   return state.dataSources.availableMap[state.dataSources.current];
 };
 
+<<<<<<< HEAD
 // Returns the currently available data sources.
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 export const selectAvailable = (state: AppState): DataSource[] =>
   state.dataSources.available;
 
@@ -246,6 +285,7 @@ const dataSourcesSlice = createSlice({
 
 const { updateCurrent } = dataSourcesSlice.actions;
 
+<<<<<<< HEAD
 export const actions = dataSourcesSlice.actions;
 
 export default dataSourcesSlice.reducer;
@@ -255,6 +295,13 @@ export default dataSourcesSlice.reducer;
 export const setCurrent = (
   name: string,
   params?: URLSearchParams
+=======
+export default dataSourcesSlice.reducer;
+
+export const setCurrent = (
+  name: string,
+  params: URLSearchParams | undefined = undefined
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
 ): AppThunk => async (dispatch, getState) => {
   const state = getState();
   if (!(name in state.dataSources.availableMap)) {
@@ -266,8 +313,11 @@ export const setCurrent = (
 
   const dataSource = state.dataSources.availableMap[name];
 
+<<<<<<< HEAD
   // Sets the metrics to show based on URL parameters, local storage
   // preferences, or whatever is default for the data source.
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
   let metrics: string[] = [];
   if (params !== undefined && params.has('metric')) {
     metrics = params
@@ -314,8 +364,11 @@ export const setCurrent = (
     date = toTzDate(params.get('date') as string);
   }
 
+<<<<<<< HEAD
   // TODO(gatong): This is a really ugly set of dispatches that needs to be
   // refactored. Should be replaced with a single update.
+=======
+>>>>>>> a6e06ba9ac (Infra Stats: Adding React/TS frontend to view stats)
   await dispatch(updateCurrent(name));
   await dispatch(setDataSource(dataSource.apiDataSource));
   await dispatch(setPeriod(period));
