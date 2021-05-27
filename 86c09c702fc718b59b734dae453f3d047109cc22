@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707f6530_a8d2b9fc",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T15:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b734ed_5d442d8d",
+      "range": {
+        "startLine": 97,
+        "startChar": 31,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a5c990_80f7f75c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-27T14:35:42Z",
       "side": 1,
       "message": "Maybe throw an error if both are set.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ff7da3_fa87944f",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T15:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a5c990_80f7f75c",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77de168d_78a09428",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T15:05:47Z",
+      "side": 1,
+      "message": "The raw API can take a prefix, but the LUCI gitiles client that we use does not: https://pkg.go.dev/go.chromium.org/luci/common/proto/gitiles#ProjectsRequest\n\nI can look into making an upstream change to add support for this, but for the meantime given that we\u0027re just getting a list of strings back, I think this is acceptable. Thoughts?",
+      "parentUuid": "7f2afa72_76f825e4",
+      "range": {
+        "startLine": 150,
+        "startChar": 5,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc785f5d_a44990cc",
         "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-27T14:35:42Z",
       "side": 1,
       "message": "Could be useful to throw an error or at least print some output if there are no projects at this point (e.g. if a partner has a typo in the program or ACLs are set up incorrectly.",
+      "range": {
+        "startLine": 184,
+        "startChar": 25,
+        "endLine": 184,
+        "endChar": 33
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb196da2_5f00b928",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T15:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc785f5d_a44990cc",
       "range": {
         "startLine": 184,
         "startChar": 25,
@@ -106,6 +202,30 @@
       "writtenOn": "2021-05-27T14:35:42Z",
       "side": 1,
       "message": "Nit: This doesn\u0027t actually rename (does any Go linting tool say something?)",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1920f214_dfbfbd76",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T15:05:47Z",
+      "side": 1,
+      "message": "Linting doesn\u0027t say anything. Removed.",
+      "parentUuid": "105ae10c_8645ef7c",
       "range": {
         "startLine": 14,
         "startChar": 1,
