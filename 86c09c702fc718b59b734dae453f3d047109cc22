@@ -281,6 +281,30 @@
       },
       "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44b8caf_8ff07b2d",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-05-27T20:22:54Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "220e7875_bf7a582d",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 2
+      },
+      "revId": "86c09c702fc718b59b734dae453f3d047109cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
