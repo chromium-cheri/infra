@@ -16,6 +16,24 @@
       "message": "I think the max path length is define here\ncat /usr/include/linux/un.h | grep \"define UNIX_PATH_MAX\"",
       "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc144d8_0a36f2eb",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-28T00:35:30Z",
+      "side": 1,
+      "message": "The unix package in go seems to have some constants based on the system headers, but appears to lack that one specifically.\n\nThere are a few other things to consider with this CL, such as whether we can/want to enforce a lower limit across the board (such as 103 based on MacOS and FreeBSD).",
+      "parentUuid": "efc33ec4_15a6973f",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
