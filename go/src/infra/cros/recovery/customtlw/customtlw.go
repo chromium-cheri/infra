@@ -12,6 +12,6 @@ import (
 
 // This is a temporary solution.
 // Caller is required to provide initialized UFS and CSA client..
-func New(ufs tlw.UFSClient, csa tlw.CSAClient) tlw.Access {
+func New(ufs tlw.UFSClient, csa tlw.CSAClient) (tlw.Access, error) {
 	return tlw.New(ufs, csa)
 }

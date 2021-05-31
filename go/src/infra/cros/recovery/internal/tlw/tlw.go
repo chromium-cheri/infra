@@ -34,15 +34,29 @@ type CSAClient interface {
 type tlwClient struct {
 	csaClient CSAClient
 	ufsClient UFSClient
+	ssh       *sshClient
 }
 
 // New build new local TLW Access instance.
-func New(ufs UFSClient, csa CSAClient) Access {
+func New(ufs UFSClient, csa CSAClient) (Access, error) {
+	ssh, err := NewSHHClient()
+	if err != nil {
+		return nil, err
+	}
 	c := &tlwClient{
 		ufsClient: ufs,
 		csaClient: csa,
+		ssh:       ssh,
 	}
-	return c
+	return c, nil
+}
+
+// Close closes all used resources.
+func (c *tlwClient) Close() error {
+	if c != nil {
+		return c.ssh.Close()
+	}
+	return nil
 }
 
 // Ping the device related to resource name.
@@ -57,12 +71,7 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string) error {
 
 // Execute command on the device related to resource name.
 func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *RunResult {
-	return &RunResult{
-		Command:  command,
-		ExitCode: 1,
-		Stdout:   "",
-		Stderr:   "Not implemented",
-	}
+	return c.ssh.Run(resourceName, command)
 }
 
 // Execute command on servo related to resource name.
