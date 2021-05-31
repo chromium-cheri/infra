@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b768174e_3caabb12",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "done in https://crrev.com/c/2927356",
+      "parentUuid": "27ed1bf6_dd3072cb",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78a9f2a_86f8ee6f",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-20T06:51:17Z",
       "side": 1,
       "message": "IIUC the action can be either a verifier or recover action, the name check might be confusing here.",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e62abc_ae796dc5",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "converted to the name, by another CL",
+      "parentUuid": "d78a9f2a_86f8ee6f",
       "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c5fe61_68a1d47a",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "moved to another CL",
+      "parentUuid": "900b2fce_47fe69ab",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de8a0984_86e6d7a7",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-20T06:51:17Z",
       "side": 1,
       "message": "will ActionStatus be declared in later checkin or do you mean Status?",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b83cda3_b195edd4",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "right. moved to another CL",
+      "parentUuid": "de8a0984_86e6d7a7",
       "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12abc068_2f58a954",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "Allen advised to keep state easy to pass/fail. so each action will report pass/fail and skipped:true for logs. moved to another CL",
+      "parentUuid": "58314580_304c69e4",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85567ab3_f75606f9",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-05-20T06:51:17Z",
       "side": 1,
       "message": "s/or/of\n\ns/action/actions",
+      "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f606cd22_d30e4d63",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T03:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85567ab3_f75606f9",
       "revId": "d9425dabcc931de49095858cdead1b5abd87a071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
