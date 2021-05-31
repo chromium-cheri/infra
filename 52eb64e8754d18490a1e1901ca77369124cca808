@@ -46,6 +46,30 @@
       },
       "revId": "52eb64e8754d18490a1e1901ca77369124cca808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bf3915_8e886583",
+        "filename": "docker/swarm_docker/start_swarm_bot.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-05-31T08:18:49Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "ff2dc533_858a9ca5",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "52eb64e8754d18490a1e1901ca77369124cca808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
