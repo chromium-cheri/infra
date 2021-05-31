@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfaa429_b87fbf29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-05-31T22:22:38Z",
+      "side": 1,
+      "message": "I think we talked about changing the implementation of the exe. Since the Windows ADK is a dep that could be used or accessed across multiple recipes, we wanted to remove our specific config driven winpe building code from its API.",
+      "revId": "bbab487332128ba29a9df826665bbb8d56ed94c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
