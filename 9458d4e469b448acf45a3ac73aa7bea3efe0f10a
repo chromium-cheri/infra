@@ -16,6 +16,121 @@
       "message": "The infra-try-presubmit errors seem to be due to pylint being unable to recognize python3 type hints. Any suggestions as to how to use a pylint version which does not fail on that?",
       "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cb2edb_0f306529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "Sorry for the long delay on this. I still need to look at some pieces here in more detail but I wanted to get a few comments back to you.\n",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1953d59_c07ca40a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "I wonder if this is https://crbug.com/1157676 ?",
+      "parentUuid": "e0811c0f_9f31e6cd",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1f4080_8ffe221d",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "typo: ther-\u003ethey",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fa2593_b660400e",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "Is it possible to utilize pkg_resources.parse_version for any of this?",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bff0868_5f1ce430",
+        "filename": "go/src/infra/tools/vpython/utils/libraries.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "Just to make sure I\u0027m following -- we should consider the best match to be the highest version that matches all the constraints, right?",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53a5250_ccbd752c",
+        "filename": "go/src/infra/tools/vpython/utils/python_finder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-05-31T01:17:47Z",
+      "side": 1,
+      "message": "Could you include in a comment more of a high-level description of how the dependencies are located?\n\nJust skimming this I\u0027m a bit confused about why we have to scan for imports if we are just looking at the requires from setup.py. Is it so that we have a concrete import to test the spec with?",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
