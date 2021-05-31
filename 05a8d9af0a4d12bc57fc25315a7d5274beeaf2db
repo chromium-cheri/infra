@@ -223,6 +223,30 @@
       },
       "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3eeb9a_2632ec98",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T22:30:21Z",
+      "side": 1,
+      "message": "chat offline. waiting Gregory.",
+      "parentUuid": "a0e22f2e_74a6781a",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "05a8d9af0a4d12bc57fc25315a7d5274beeaf2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
