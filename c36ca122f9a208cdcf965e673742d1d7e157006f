@@ -52,6 +52,24 @@
       "parentUuid": "e37350aa_d3d0c331",
       "revId": "c36ca122f9a208cdcf965e673742d1d7e157006f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802090c8_161bcb98",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-05-31T23:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4c346a_de252cd1",
+      "revId": "c36ca122f9a208cdcf965e673742d1d7e157006f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
