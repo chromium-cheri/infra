@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69b3ddb_bca41838",
+        "filename": "docker/docker_devices/android/start_swarm_bot.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-05-31T06:13:58Z",
+      "side": 1,
+      "message": "I think this matches with [1-4] instead of 1, 2, 3 or 4.\nNeed to write like `\"...\"[1-4]`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "0ab391304af2962db032e626d76bd6ae61d60830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
