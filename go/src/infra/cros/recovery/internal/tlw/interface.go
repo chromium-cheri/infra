@@ -7,6 +7,7 @@ package tlw
 
 import (
 	"context"
+	"io"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 )
@@ -18,6 +19,7 @@ import (
 // 	Hostname: lab1-row1-rack1-device1, lab1-row1-rack1-ap1
 // 	Resource Name: TestDevice256, CustomApV3.0
 type Access interface {
+	io.Closer
 	// Ping the device related to resource name.
 	Ping(ctx context.Context, resourceName string) error
 	// Execute command on the device related to resource name.
