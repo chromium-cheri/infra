@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6fedb5_876f8d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T22:18:00Z",
+      "side": 1,
+      "message": "refactor in https://crrev.com/c/2927384",
+      "revId": "c3b17631234d14c32b6dd36d3da2618b6b65a8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8c065c_79dc2409",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-05-19T20:39:36Z",
       "side": 1,
       "message": "I\u0027m not fully sure how this is used yet, but usually if you have a type with only a single Run() method, it should just be a function.\n\nExample\n\n x :\u003d NewThing(a, b, c)\n x.Run()\n\nis simpler as\n\n  RunThing(a, b, c)",
+      "revId": "c3b17631234d14c32b6dd36d3da2618b6b65a8e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfb7e75_3fe0b6e5",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-05-31T22:18:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a8c065c_79dc2409",
       "revId": "c3b17631234d14c32b6dd36d3da2618b6b65a8e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
