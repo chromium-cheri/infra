@@ -47,7 +47,12 @@ func New(ufs UFSClient, csa CSAClient) Access {
 
 // Ping the device related to resource name.
 func (c *tlwClient) Ping(ctx context.Context, resourceName string) error {
-	return nil
+	_, err := lookupHostAddress(resourceName)
+	if err != nil {
+		return errors.Annotate(err, "ping by resource name").Err()
+	}
+	// verify ping 4 time for avoid flakiness
+	return ping(resourceName, 4)
 }
 
 // Execute command on the device related to resource name.
