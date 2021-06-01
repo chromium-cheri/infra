@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c05442_248cabaf",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c99e6a_f518a1dc",
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0201aa61_6fda2986",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-01T18:10:43Z",
       "side": 1,
       "message": "Call it Explanation instead?",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e31b386_59a28dba",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0201aa61_6fda2986",
       "range": {
         "startLine": 43,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4969fbe1_377b6a88",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a3ca48_5f7a4ad5",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf5ba41_c72a3b2e",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-01T18:10:43Z",
       "side": 1,
       "message": "The \"Good\" doesn\u0027t seem relevant.",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b73776_10447a5e",
+        "filename": "go/src/infra/cros/recovery/internal/action/action_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Right. Done",
+      "parentUuid": "0cf5ba41_c72a3b2e",
       "range": {
         "startLine": 12,
         "startChar": 16,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db132b9_239cbf82",
+        "filename": "go/src/infra/cros/recovery/internal/action/action_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ce6aa3_a55604ca",
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00d58460_a0a7d9f5",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d034d7_b5f65cf4",
+        "filename": "go/src/infra/cros/recovery/internal/action/action_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Ack. Added as dummy execs as can be used later for testing",
+      "parentUuid": "00d58460_a0a7d9f5",
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb898d4_fe2f3792",
@@ -134,6 +260,24 @@
       "writtenOn": "2021-06-01T18:10:43Z",
       "side": 1,
       "message": "Use subtests for different test cases\n\nhttps://pkg.go.dev/testing#T.Run",
+      "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26caca73_eec329d3",
+        "filename": "go/src/infra/cros/recovery/internal/action/action_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-01T20:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb898d4_fe2f3792",
       "revId": "5411ec113590d1dc0df9802edcbdaf9078ec55d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
