@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f0c6c7_5510a897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Here is how I see the DAO interface and it\u0027s Datastore implementation. WDYT?\n\nCL is still a bit unfinished. I need to:\n- Add more tests (and probably separate them into multiple files)\n- Create a base CL to submit unrelated pinpoint/workflows changes separately",
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

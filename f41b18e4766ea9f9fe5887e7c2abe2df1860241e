@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e886be_805310f9",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "I\u0027ve decided to separate model structs from datastore structs.",
+      "parentUuid": "ff91c625_ec55505d",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92358930_ba8b4aaf",
@@ -141,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d12959_501501e3",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/anomaly.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve decided to separate model struct from datastore struct.",
+      "parentUuid": "5e549930_fe6206c5",
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "077693c8_0f4cc8f8",
@@ -164,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a755056e_68a912c3",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "077693c8_0f4cc8f8",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb20f74_501c48ba",
@@ -177,6 +237,30 @@
       "writtenOn": "2021-05-25T03:02:20Z",
       "side": 1,
       "message": "Here and elsewhere: annotate the error with more actionable information?",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 17
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451a9e8a_d9ea921f",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb20f74_501c48ba",
       "range": {
         "startLine": 46,
         "startChar": 14,
@@ -377,6 +461,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73c644b_3a239459",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Thank you! Done.",
+      "parentUuid": "424ba71a_378769fc",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a24ca13_4caddc4b",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Use in memory implementation as Robbie suggested.",
+      "parentUuid": "1ce7d6d6_5a6e505a",
+      "range": {
+        "startLine": 33,
+        "startChar": 99,
+        "endLine": 33,
+        "endChar": 127
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d160d5b8_9a2cdf7a",
@@ -400,6 +532,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b32349_aa433a30",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Use in memory datastore emulation as Robbie suggested.",
+      "parentUuid": "d160d5b8_9a2cdf7a",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b515bf6b_6cc1657d",
@@ -413,6 +569,30 @@
       "writtenOn": "2021-05-25T03:02:20Z",
       "side": 1,
       "message": "Omit?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "f41b18e4766ea9f9fe5887e7c2abe2df1860241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1c52a8_0eeee252",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/provider_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-01T21:10:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b515bf6b_6cc1657d",
       "range": {
         "startLine": 69,
         "startChar": 2,
