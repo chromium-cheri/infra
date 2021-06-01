@@ -102,6 +102,10 @@ func (dam *downloadArtifactsMixin) downloadExperimentArtifacts(ctx context.Conte
 	if err != nil {
 		return errors.Annotate(err, "failed getting absolute file path from %q %q", workDir, id).Err()
 	}
+
+	if _, err := os.Stat(dst); err == nil {
+		return nil // We've already downloaded this (TODO: Handle this better)
+	}
 	if err := promptRemove(os.Stdout, dst); err != nil {
 		return errors.Annotate(err, "cannot download artifacts").Err()
 	}
@@ -318,6 +322,7 @@ func (urls abExperimentURLs) fromJob(j *proto.Job, selector string) (*telemetryE
 			ExtraArgs: j.JobSpec.GetTelemetryBenchmark().GetExtraArgs(),
 		},
 	}
+	fmt.Printf("\n" + selector + "\n")
 	for _, selector := range strings.Split(selector, ",") {
 		for _, i := range []struct {
 			change *changeConfig
