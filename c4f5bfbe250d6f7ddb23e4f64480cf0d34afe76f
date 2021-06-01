@@ -114,6 +114,23 @@
       },
       "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4ef79f_9e4ec03d",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:00:49Z",
+      "side": 1,
+      "message": "Add comments with some context",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
