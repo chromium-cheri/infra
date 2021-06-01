@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f184d71d_cefe68b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T17:57:09Z",
+      "side": 1,
+      "message": "not luci?",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba22ecb7_b95803ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T17:57:09Z",
+      "side": 1,
+      "message": "Are you sure this is due to the path length?  man says that bind returns ENAMETOOLONG (Filename too long) for that, not EINVAL (Invalid argument)",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e9fb9b78_edd722c6",
