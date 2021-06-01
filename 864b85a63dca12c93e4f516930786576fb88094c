@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a533f6a7_7858f268",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-01T15:57:21Z",
+      "side": 1,
+      "message": "Does waitAndDownloadJobList (and transitively, waitAndDownloadJob) need to mutate all of these gj.baseCommandRun etc mixins? If not, then could it declare the value Mixin types in its signature, so one needn\u0027t dereference them all at every call site like here and line 247?\n\nI generally try to pass struct func parameters by value unless I know it\u0027s a performance issue to make copies, or if I am sure I need to make caller-visible mutations. (*Receiver* parameters are a different story, I tend to use pointers by default for those)",
+      "revId": "864b85a63dca12c93e4f516930786576fb88094c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
