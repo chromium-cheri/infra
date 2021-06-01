@@ -9,8 +9,8 @@
  * @param {string} userName The resource name of the user.
  * @return {User}
  */
-function getUser(userName) {
-  const message = {'name': userName};
+function getUser(angie3120) {
+  const message = {'name': angie3120};
   const url = URL + 'monorail.v3.Users/GetUser';
   return run_(url, message);
 }
