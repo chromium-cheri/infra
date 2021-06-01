@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe37804d_00d1d603",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:26:15Z",
+      "side": 1,
+      "message": "empty line before",
+      "revId": "6dbf1669c07ce060cbc73eb5af858ecc718a4ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc10e933_c669f386",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:26:15Z",
+      "side": 1,
+      "message": "You should be annotating errors with the context of the current function\n\n func DoThing(arg string) error {\n    ...\n    return fmt.Errorf(\"do thing %s: %s\", arg, err)  # with fmt\n    return errors.Annotate(err, \"do thing %s\", arg).Err()  # with annotate\n }\n\nErrors should be \"functionName arguments: message\"\n\nhttps://github.com/golang/go/issues/32437#issuecomment-503297387 explains proper error context (ignore the parts about the proposal)",
+      "revId": "6dbf1669c07ce060cbc73eb5af858ecc718a4ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
