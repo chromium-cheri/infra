@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fb9b78_edd722c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T17:47:39Z",
+      "side": 1,
+      "message": "Should point out that this is a compile time constant, the values here are just the defaults.  Maybe we should replace the abort sock with a fifo",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc33ec4_15a6973f",
@@ -32,6 +49,29 @@
       "side": 1,
       "message": "The unix package in go seems to have some constants based on the system headers, but appears to lack that one specifically.\n\nThere are a few other things to consider with this CL, such as whether we can/want to enforce a lower limit across the board (such as 103 based on MacOS and FreeBSD).",
       "parentUuid": "efc33ec4_15a6973f",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd6397f_3832af0f",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T17:47:39Z",
+      "side": 1,
+      "message": "nit: can be shortened to socketPathLimit",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 27
+      },
       "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
