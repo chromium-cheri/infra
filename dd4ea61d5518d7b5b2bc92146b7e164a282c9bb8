@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9ff3ef_50783998",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T19:28:39Z",
+      "side": 1,
+      "message": "😊",
+      "parentUuid": "bb6354ca_7cc1c183",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d26f958_6d586ebc",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-26T21:41:12Z",
       "side": 1,
       "message": "Nit: var(--chops-gray-800)",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9902392_6013cde2",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T19:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d26f958_6d586ebc",
       "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7634877_b93530b2",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T19:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce43f2e2_be1271d4",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610e7f0e_7ece6ff3",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddb7b4e_5344564a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T19:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610e7f0e_7ece6ff3",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef3798a_a2686466",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-05-26T21:41:12Z",
       "side": 1,
       "message": "Although there\u0027s not too much code here, we\u0027ll still want to write a test to check this case. \n\nA good set of tests for this might check that:\n\n* For some _editedDescription that contains valid Markdown, markdown is rendered in the element with the \"markdown_preview\" class. \n* For some project where Markdown isn\u0027t enabled, no element with the class \"markdown_preview\" exists.",
+      "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78446b7e_a5753d76",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T19:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef3798a_a2686466",
       "revId": "dd4ea61d5518d7b5b2bc92146b7e164a282c9bb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
