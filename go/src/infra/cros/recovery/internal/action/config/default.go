@@ -1,0 +1,54 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package config provides struts to holds and read actions configs.
+package config
+
+// List of plans predefined by system.
+const (
+	PlanVerifyDUT          = "verify_dut"
+	PlanVerifyServo        = "verify_servo"
+	PlanVerifyDUTWithServo = "verify_dut_with_servo"
+)
+
+// Default creates default config.
+func Default() *Config {
+	return &Config{
+		plans: []*Plan{
+			planCrosDutWithServo(),
+		},
+	}
+}
+
+func planCrosDutWithServo() *Plan {
+	actions := []*Action{
+		{
+			Name: "servo_host_ping",
+		},
+		{
+			Name: "servo_host_ssh",
+			Dependencies: []string{
+				"servo_host_ping",
+			},
+		},
+		{
+			Name: "dut_ping",
+		},
+		{
+			Name: "dut_ssh",
+			Dependencies: []string{
+				"dut_ping",
+			},
+		},
+	}
+	return &Plan{
+		Name: PlanVerifyDUTWithServo,
+		Verifiers: []string{
+			"servo_host_ssh",
+			"dut_ping",
+			"dut_ssh",
+		},
+		Actions: actions,
+	}
+}
