@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268f806e_35b7a282",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d1347a2_8e7b905c",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f0006d_c24668e2",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-01T19:41:34Z",
       "side": 1,
       "message": "Nit: Remove .only()",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757efaf9_18be1589",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67f0006d_c24668e2",
       "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965fe1b5_efdff652",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba22b0ff_e1de575c",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90659dd9_870ff775",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9baf8f_4b85a385",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90659dd9_870ff775",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18644203_4257909c",
@@ -111,6 +195,30 @@
       "writtenOn": "2021-06-01T19:41:34Z",
       "side": 1,
       "message": "If we follow the above comment, this could be: \n\nassert.isNotNull(previewMarkdown);\n\nSince the element would be null if no element with the \"markdown_preview\" className existed.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d52056_3518056a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18644203_4257909c",
       "range": {
         "startLine": 115,
         "startChar": 4,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c2d736_b4502df6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5928b6_87c2b300",
+      "range": {
+        "startLine": 119,
+        "startChar": 27,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9b0627_d2e2ee71",
@@ -157,6 +289,24 @@
       "writtenOn": "2021-06-01T19:41:34Z",
       "side": 1,
       "message": "Same comment as above.",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c45b87_d99d7d6c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-01T21:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9b0627_d2e2ee71",
       "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
