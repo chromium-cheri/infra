@@ -318,6 +318,7 @@ func (urls abExperimentURLs) fromJob(j *proto.Job, selector string) (*telemetryE
 			ExtraArgs: j.JobSpec.GetTelemetryBenchmark().GetExtraArgs(),
 		},
 	}
+	fmt.Printf("\n" + selector + "\n")
 	for _, selector := range strings.Split(selector, ",") {
 		for _, i := range []struct {
 			change *changeConfig
