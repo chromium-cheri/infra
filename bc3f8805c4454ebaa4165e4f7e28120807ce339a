@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb6c986_5fe6b4e1",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:17:24Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem necessary to create a new package for this.  This could be in the action package.",
+      "revId": "bc3f8805c4454ebaa4165e4f7e28120807ce339a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d53a53e_26f7b3f3",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:17:24Z",
+      "side": 1,
+      "message": "Errors should be \"functionName arguments: message\"\n\nhttps://github.com/golang/go/issues/32437#issuecomment-503297387 explains proper error context (ignore the parts about the proposal)",
+      "revId": "bc3f8805c4454ebaa4165e4f7e28120807ce339a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a43b446_57f00a02",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-01T18:17:24Z",
+      "side": 1,
+      "message": "What is the difference between Config and Strategy?",
+      "revId": "bc3f8805c4454ebaa4165e4f7e28120807ce339a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
