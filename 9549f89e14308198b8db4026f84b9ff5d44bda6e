@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ba27da_63c2a1b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "LGTM with a few final nits, will +1 after those are resolved.",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1347a2_8e7b905c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Nit: It would be better to use something like \"overflow: auto;\" which only adds a scrollbar if the content is too tall. \n\nOn Mac OS, the scrollbar is invsible, so it\u0027s not as noticeable, but on other OSes like Windows, having a scrollbar for a non-scrollable UI element can be jarring.",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f0006d_c24668e2",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Nit: Remove .only()",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba22b0ff_e1de575c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Nit: Per Google JS style guide, use single quotes instead of double quotes. (ES Lint normally helps with automatically changing this)\n\nOne thing to note that can be confusing sometimes is that we want to use single quotes for JavaScript code but double quotes for HTML code.\n\nSee: https://google.github.io/styleguide/jsguide.html#features-strings-use-single-quotes",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90659dd9_870ff775",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Nit: We can get away with not having an extra id on this element if we use: `element.shadowRoot.querySelector(\u0027.markdown_preview\u0027)`, which allows us to simplify the HTML on the element slightly.",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18644203_4257909c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "If we follow the above comment, this could be: \n\nassert.isNotNull(previewMarkdown);\n\nSince the element would be null if no element with the \"markdown_preview\" className existed.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5928b6_87c2b300",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Nit: Maybe \"disabled\" instead. Projects aren\u0027t rally unapproved for Markdown so much as they haven\u0027t chosen to opt-in to testing.",
+      "range": {
+        "startLine": 119,
+        "startChar": 27,
+        "endLine": 119,
+        "endChar": 37
+      },
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9b0627_d2e2ee71",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-01T19:41:34Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "revId": "9549f89e14308198b8db4026f84b9ff5d44bda6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
