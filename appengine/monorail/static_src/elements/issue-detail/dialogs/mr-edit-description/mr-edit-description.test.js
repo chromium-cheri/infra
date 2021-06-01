@@ -6,7 +6,7 @@ import {assert} from 'chai';
 import {MrEditDescription} from './mr-edit-description.js';
 
 let element;
-describe('mr-edit-description', () => {
+describe.only('mr-edit-description', () => {
   beforeEach(() => {
     element = document.createElement('mr-edit-description');
     document.body.appendChild(element);
@@ -103,5 +103,25 @@ describe('mr-edit-description', () => {
     sendEmail.click();
     await element.updateComplete;
     assert.isFalse(element._sendEmail);
+  });
+
+  it('renders valid markdown description with preview class', async () => {
+    element.projectName = "monkeyrail";
+    element.reset();
+
+    await element.updateComplete;
+
+    const previewMarkdown = element.shadowRoot.getElementById('markdownPreview');
+    assert.isTrue(previewMarkdown.classList.contains("markdown_preview"));
+  });
+
+  it('does not show preview when markdown is disabled', async () => {
+    element.projectName = "unapproved_project";
+    element.reset();
+
+    await element.updateComplete;
+
+    const previewMarkdown = element.shadowRoot.getElementById('markdownPreview');
+    assert.isNull(previewMarkdown);
   });
 });
