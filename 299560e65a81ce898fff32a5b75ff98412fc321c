@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e19ff1b_364fc60b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-02T20:32:36Z",
+      "side": 1,
+      "message": "LGTM with some nits to resolve before submitting. \n\nIt would also be great to upload a demo of this function with `make deploy_dev`",
+      "revId": "299560e65a81ce898fff32a5b75ff98412fc321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec075fe6_6153b0f2",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-02T20:32:36Z",
+      "side": 1,
+      "message": "Nit: These styles are almost identical to https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js;l\u003d59 \n\nLet\u0027s share these styles by moving them to a shared constant similar to MD_STYLES: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/shared/shared-styles.js;l\u003d120 \n\nSharing these styles will make it easier to make sure the preview areas look the same across the description editing and comment editing if we make changes. \n\nWe could call a new constant something like MD_PREVIEW_STYLES",
+      "revId": "299560e65a81ce898fff32a5b75ff98412fc321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8026619_91eba67d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-02T20:32:36Z",
+      "side": 1,
+      "message": "This will cause the Markdown preview to always return true for projects where the toggle is disabled. \n\nLet\u0027s also add a `DEFAULT_MD_PROJECTS.has(this.projectName);` check as well like we did in mr-edit-description, to make sure this only shows up for enabled projects: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/elements/issue-detail/dialogs/mr-edit-description/mr-edit-description.js;l\u003d79",
+      "revId": "299560e65a81ce898fff32a5b75ff98412fc321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4f3384_7464fcc5",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-02T20:32:36Z",
+      "side": 1,
+      "message": "Nit: In this case, you can do: \n\n`if (!this.querySelector(\u0027#commentText\u0027))`\n\nwhich is a bit shorter.",
+      "revId": "299560e65a81ce898fff32a5b75ff98412fc321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c6d250_138c1a0d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-02T20:32:36Z",
+      "side": 1,
+      "message": "Nit: Semicolon at the end of the line.",
+      "revId": "299560e65a81ce898fff32a5b75ff98412fc321c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
