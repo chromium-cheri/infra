@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cc08e8_40245740",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T16:48:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de8cb25a_4b121485",
+      "revId": "2e19589af26f3f830692d4b2cc4d5cba136746eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfc67e7e_28943b50",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-02T04:34:36Z",
       "side": 1,
       "message": "Merge it with the next line given it only used once.",
+      "revId": "2e19589af26f3f830692d4b2cc4d5cba136746eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6355702_76107ccb",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T16:48:35Z",
+      "side": 1,
+      "message": "It just start, it will be used more in further CLs when i will initialize whole Dut object.",
+      "parentUuid": "cfc67e7e_28943b50",
       "revId": "2e19589af26f3f830692d4b2cc4d5cba136746eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
