@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d49f4b5_c3c4dae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:07:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a89217cb652784e675c618fa7f95b0b8d5244ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2e42d8_3da714e4",
+        "filename": "go/src/infra/cros/recovery/internal/action/action_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:07:16Z",
+      "side": 1,
+      "message": "You can parallel the subtests too",
+      "revId": "a89217cb652784e675c618fa7f95b0b8d5244ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
