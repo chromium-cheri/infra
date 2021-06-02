@@ -33,6 +33,24 @@
       "message": "We use assertions for tests currently but it seems like that\u0027s not best practice: go/go-style/decisions#assert",
       "revId": "c08b9f1770ba3d4f03c4860c441dbc973bfaa097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29440bcb_b0f66ac3",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/asset_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-02T23:41:51Z",
+      "side": 1,
+      "message": "Let\u0027s use So from luci libraries for now. It does give a descriptive diff on failure. We could improve by putting useful text for the failure, However in order to understand the complete context you\u0027d have to read the unit test code anyways.",
+      "parentUuid": "3959429a_22c3ff4e",
+      "revId": "c08b9f1770ba3d4f03c4860c441dbc973bfaa097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
