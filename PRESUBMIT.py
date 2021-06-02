@@ -11,6 +11,8 @@ details on the presubmit API built into gcl.
 import os
 
 
+USE_PYTHON3 = True
+
 DISABLED_TESTS = [
     '.*appengine/chromium_status/tests/main_test.py',
     '.*appengine/chromium_build/app_test.py',
@@ -460,6 +462,7 @@ def CommonChecks(input_api, output_api):  # pragma: no cover
   output.extend(
       input_api.canned_checks.CheckOwnersFormat(input_api, output_api))
 
+  output.append(output_api.PresubmitError("bum!"))
   return output
 
 
@@ -470,6 +473,7 @@ def CheckChangeOnUpload(input_api, output_api):  # pragma: no cover
   output.extend(NoForkCheck(input_api, output_api))
   output.extend(EmptiedFilesCheck(input_api, output_api))
   output.extend(CheckInclusiveLanguage(input_api, output_api))
+  results.append(output_api.PresubmitError("bum!"))
   return output
 
 
