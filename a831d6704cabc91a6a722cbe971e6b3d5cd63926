@@ -51,6 +51,24 @@
       "parentUuid": "7a21a7d3_cfee8a14",
       "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d29561e_2b63e925",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-02T22:52:19Z",
+      "side": 1,
+      "message": "We distinguish errors above as we need to forgive NotFound error because we\u0027ll continue try get SU, but in here we can just return whatever error we get as NotFound is also not expected if we reach this point.",
+      "parentUuid": "d70a3d2c_0be8641f",
+      "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
