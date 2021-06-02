@@ -4,6 +4,9 @@ import DOMPurify from 'dompurify';
 /** @type {Set} Projects that defaults content as Markdown content. */
 export const DEFAULT_MD_PROJECTS = new Set(['monkeyrail']);
 
+/** @type {Set} Projects that include a toggle for displaying Markdown content. */
+export const AVAILABLE_MD_PROJECTS = new Set([ ...DEFAULT_MD_PROJECTS, 'monorail']);
+
 /** @type {Set} Authors whose comments will not be rendered as Markdown. */
 const BLOCKLIST = new Set(['sheriffbot@sheriffbot-1182.iam.gserviceaccount.com',
                           'sheriff-o-matic@appspot.gserviceaccount.com',
@@ -21,13 +24,27 @@ const BLOCKLIST = new Set(['sheriffbot@sheriffbot-1182.iam.gserviceaccount.com',
  * @return {boolean} Whether this content should be rendered as Markdown.
  */
 export const shouldRenderMarkdown = ({
-  project, author, override = false, enabledProjects = DEFAULT_MD_PROJECTS
+  project, author, override = false, enabledProjects = DEFAULT_MD_PROJECTS,
 } = {}) => {
   if (author in BLOCKLIST) {
     return false;
   } else if (override) {
     return true;
   } else if (enabledProjects.has(project)) {
+    return true;
+  }
+  return false;
+};
+
+/**
+ * Determines whether to offer a Markdown opt-in toggle.
+ * @param {string} options.project Project this content belongs to.
+ * @return {boolean} Whether the Markdown toggle should be rendered.
+ */
+export const shouldOfferMarkdown = ({
+  project, availableProjects = AVAILABLE_MD_PROJECTS,
+} = {}) => {
+  if (availableProjects.has(project)) {
     return true;
   }
   return false;

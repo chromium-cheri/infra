@@ -137,7 +137,15 @@ describe('mr-issue-header', () => {
 
     const chopsToggles = element.shadowRoot.querySelectorAll('mr-pref-toggle');
     assert.equal(chopsToggles.length, 2);
+  });
 
+  it('markdown toggle renders on available projects', async () => {
+    element.projectName = 'monorail';
+
+    await element.updateComplete;
+
+    const chopsToggles = element.shadowRoot.querySelectorAll('mr-pref-toggle');
+    assert.equal(chopsToggles.length, 2);
   });
 
   it('markdown toggle does not render on disabled projects', async () => {

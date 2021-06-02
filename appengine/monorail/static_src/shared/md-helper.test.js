@@ -1,5 +1,5 @@
 import {assert} from 'chai';
-import {renderMarkdown, shouldRenderMarkdown} from './md-helper.js';
+import {renderMarkdown, shouldRenderMarkdown, shouldOfferMarkdown} from './md-helper.js';
 
 describe('shouldRenderMarkdown', () => {
   it('defaults to false', () => {
@@ -19,6 +19,23 @@ describe('shouldRenderMarkdown', () => {
 
   it('returns false for disabled projects', () => {
     const actual = shouldRenderMarkdown({project:'hazelnut', enabledProjects: new Set(['astor'])});
+    assert.isFalse(actual);
+  })
+});
+
+describe('shouldOfferMarkdown', () => {
+  it('defaults to false', () => {
+    const actual = shouldRenderMarkdown();
+    assert.isFalse(actual);
+  });
+
+  it('returns true for enabled projects', () => {
+    const actual = shouldOfferMarkdown({project:'astor', availableProjects: new Set(['astor'])});
+    assert.isTrue(actual);
+  })
+
+  it('returns false for disabled projects', () => {
+    const actual = shouldOfferMarkdown({project:'hazelnut', availableProjects: new Set(['astor'])});
     assert.isFalse(actual);
   })
 });
