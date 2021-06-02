@@ -9,13 +9,110 @@ import (
 	"context"
 	"log"
 
+	"go.chromium.org/luci/common/errors"
+
+	action_config "infra/cros/recovery/internal/action/config"
+	"infra/cros/recovery/internal/strategy"
 	"infra/cros/recovery/internal/tlw"
 )
 
+// Recovery holds info for recovery tasks which include DUTs info, input parameters.
+type Recovery struct {
+	inArgs    *InputArgs
+	tlwAccess tlw.Access
+	// Map of the DUTs present in setup.
+	hosts  map[string]*tlw.Dut
+	config *action_config.Config
+}
+
 // NewRecovery init process for Recovery instance.
-// This is a temporary implementation.
+// Process includes:
+//   - Verification of input data.
+//   - Collect DUTs info.
+//   - Load execution plan for required task with verification.
+// 	 - Send DUTs info to inventory.
 func RunRecovery(ctx context.Context, inArgs *InputArgs, tlwAccess tlw.Access) error {
-	log.Printf("Running recovery process")
+	r := &Recovery{
+		inArgs:    inArgs,
+		tlwAccess: tlwAccess,
+		hosts:     make(map[string]*tlw.Dut),
+	}
+	// Steps
+	// Verification of init data.
+	err := r.verifyInitData()
+	if err != nil {
+		return errors.Annotate(err, "Run recovery").Err()
+	}
+	// Get list of resources will involved in the process
+	resourceNames, err := r.tlwAccess.ListResourcesForUnit(ctx, r.inArgs.Unit)
+	if err != nil {
+		return errors.Annotate(err, "Run recovery").Err()
+	}
+	// Load execution configs
+	// TODO (otabek@): Add logic to verify the config and plans.
+	if err := r.readConfigs(); err != nil {
+		return errors.Annotate(err, "Run recovery").Err()
+	}
+	for _, resourceName := range resourceNames {
+		log.Printf("Run recovery %q: started", resourceName)
+		dut, err := r.tlwAccess.GetDut(ctx, resourceName)
+		if err != nil {
+			return errors.Annotate(err, "Run recovery").Err()
+		}
+		r.hosts[resourceName] = dut
+		for _, planName := range r.planToExecute() {
+			plan, err := r.config.Plan(planName)
+			if err != nil {
+				return errors.Annotate(err, "Run recovery").Err()
+			}
+			err = r.runStrategyPlan(ctx, plan, dut)
+			if err != nil {
+				return errors.Annotate(err, "Run recovery").Err()
+			}
+		}
+	}
+	// TODO (otabek@): Add logic to update DUTs info to inventory.
+	return nil
+}
+
+func (r *Recovery) planToExecute() []string {
+	// TODO (otabek@): Generate list of plans based task name and DUT info.
+	return []string{action_config.PlanVerifyDUTWithServo}
+}
+
+// runStrategyPlan creates new Strategy for each plan and execute them.
+func (r *Recovery) runStrategyPlan(ctx context.Context, plan *action_config.Plan, dut *tlw.Dut) error {
+	sd := &strategy.Strategy{
+		Plan:      plan,
+		Dut:       dut,
+		TlwAccess: r.tlwAccess,
+	}
+	err := strategy.RunStrategy(ctx, sd)
+	return errors.Annotate(err, "Run strategy %q", plan.Name).Err()
+}
+
+// Read recovery plan with minimal verifier list from API or config file.
+// Register all Actions to the Strategy.
+// Generate custom Actions by config file if required.
+func (r *Recovery) readConfigs() error {
+	// TODO (otabek@): add implementation to read config from provided path
+	r.config = action_config.Default()
+	return nil
+}
+
+func (r *Recovery) verifyInitData() error {
+	if r.inArgs == nil {
+		return errors.Reason("Input parameters is not provided").Err()
+	}
+	if r.inArgs.Unit == "" {
+		return errors.Reason("Unit is not provide in input parameters").Err()
+	}
+	if r.inArgs.TaskName == "" {
+		return errors.Reason("TaskName is not specified in input parameters").Err()
+	}
+	if r.tlwAccess == nil {
+		return errors.Reason("TlwAccess point is not provided").Err()
+	}
 	return nil
 }
 
