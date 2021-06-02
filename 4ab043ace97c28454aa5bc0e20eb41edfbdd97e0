@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20574693_0168e32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T01:00:04Z",
+      "side": 1,
+      "message": "moved to tlw.",
+      "parentUuid": "8e5e1939_9f3690d8",
+      "revId": "4ab043ace97c28454aa5bc0e20eb41edfbdd97e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79724691_c2660636",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-01T18:29:59Z",
       "side": 1,
       "message": "s//SSHSigner/",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "4ab043ace97c28454aa5bc0e20eb41edfbdd97e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5557a1c7_c1744e5a",
+        "filename": "go/src/infra/cros/recovery/internal/keys/ssh_key.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T01:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79724691_c2660636",
       "range": {
         "startLine": 47,
         "startChar": 4,
