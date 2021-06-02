@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2f5a43_3f064377",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:26:19Z",
+      "side": 1,
+      "message": "lowercase",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "ef6ec9c5e7d7be54602c74935cc319957d8b4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b049ff7_e567ff1e",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:26:19Z",
+      "side": 1,
+      "message": "use strconv instead of fmt",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "ef6ec9c5e7d7be54602c74935cc319957d8b4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a6a806_f7314feb",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/ping.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:26:19Z",
+      "side": 1,
+      "message": "s//Successful/",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "ef6ec9c5e7d7be54602c74935cc319957d8b4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7d202e_fac1e2ed",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-02T23:26:19Z",
+      "side": 1,
+      "message": "why do you need this?",
+      "revId": "ef6ec9c5e7d7be54602c74935cc319957d8b4596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
