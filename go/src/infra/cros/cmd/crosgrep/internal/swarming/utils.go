@@ -6,8 +6,18 @@ package swarming
 
 import (
 	"bytes"
+	"context"
+	"fmt"
+	"strings"
 	"text/template"
+
+	"cloud.google.com/go/bigquery"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 )
+
+// bqRow is an alias for the type of a bigquery row.
+type bqRow = []bigquery.Value
 
 // TmplPreamble contains definitions that will be used in SQL templates such as `
 // A literal ` cannot appear in a raw string.
@@ -27,4 +37,20 @@ func templateToString(tmpl *template.Template, input interface{}) (string, error
 		return "", err
 	}
 	return out.String(), nil
+}
+
+// GetRowIterator returns a row iterator from a sql query.
+func getRowIterator(ctx context.Context, client *bigquery.Client, sql string) (*bigquery.RowIterator, error) {
+	logging.Debugf(ctx, "GetRowIterator %s\n", strings.ReplaceAll(sql, "\n", "\t"))
+	q := client.Query(sql)
+	it, err := q.Read(ctx)
+	return it, errors.Annotate(err, "get iterator").Err()
+}
+
+// toBotName adds a crossk- prefix if one does not already exist.
+func toBotName(s string) string {
+	if strings.HasPrefix(s, "crossk-") {
+		return s
+	}
+	return fmt.Sprintf("crossk-%s", s)
 }
