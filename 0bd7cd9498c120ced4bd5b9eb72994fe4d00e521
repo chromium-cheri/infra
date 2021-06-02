@@ -16,6 +16,24 @@
       "message": "Better to define the functions and then assign them\n\n func pingServoHostAction(...) {...}\n \n func init() {\n  execMap[...] \u003d pingServoHostAction\n }",
       "revId": "0bd7cd9498c120ced4bd5b9eb72994fe4d00e521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ec4fb8_7cba05dc",
+        "filename": "go/src/infra/cros/recovery/internal/action/servo_actions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T00:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83612722_e69ee5de",
+      "revId": "0bd7cd9498c120ced4bd5b9eb72994fe4d00e521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
