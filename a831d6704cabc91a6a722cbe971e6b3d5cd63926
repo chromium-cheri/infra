@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b96b6aa_28eae66b",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-02T22:05:59Z",
+      "side": 1,
+      "message": "It may hide other errors, you might want something like:\n\n```\nif err !\u003d nil \u0026\u0026 status.Code(err) \u003d\u003d codes.NotFound {\n    log.Printf(\"List resources %q: device with name not found. Will try scheduling unit\\n\", name)\n} else if err !\u003d nil {\n    return nil, errors.Annotate(err, \"List resources %q\", name).Err()\n} else if dd.GetLabConfig() \u003d\u003d nil {\n    return nil, errors.Reason(\"List resources %q: device data is empty\", name).Err()\n} else {\n    return []string{dd.GetLabConfig().GetName()}, nil\n}\n```",
+      "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a21a7d3_cfee8a14",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-02T22:05:59Z",
+      "side": 1,
+      "message": "You don\u0027t need a separate logic to handle NotFound here anymore after swap the order.",
+      "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
