@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e725510e_a7a04ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-02T20:10:16Z",
+      "side": 1,
+      "message": "Adds one more verification before deleting the rack for assets. The API to query assets based on property (rack) didn\u0027t exist so this CL includes that and some test cases for it",
+      "revId": "c08b9f1770ba3d4f03c4860c441dbc973bfaa097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
