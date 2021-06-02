@@ -33,6 +33,24 @@
       "message": "You don\u0027t need a separate logic to handle NotFound here anymore after swap the order.",
       "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70a3d2c_0be8641f",
+        "filename": "go/src/infra/cros/recovery/internal/tlw/tlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-02T22:34:36Z",
+      "side": 1,
+      "message": "i think, with previous comment (above) is better to distinguish the errors?",
+      "parentUuid": "7a21a7d3_cfee8a14",
+      "revId": "a831d6704cabc91a6a722cbe971e6b3d5cd63926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
