@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ccf047_d80ae836",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/listtasks.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-02T15:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b682f568_cb7294c8",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "03fdae5bab6375de0be0c33b29ea6526e47111d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3a98b9_2a2df70b",
@@ -65,6 +89,54 @@
         "startChar": 21,
         "endLine": 15,
         "endChar": 2
+      },
+      "revId": "03fdae5bab6375de0be0c33b29ea6526e47111d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136a38aa_bef700a5",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-02T15:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1505d490_3fd8ad0b",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "03fdae5bab6375de0be0c33b29ea6526e47111d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adb2993_8f3da42b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-02T15:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3a98b9_2a2df70b",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 22
       },
       "revId": "03fdae5bab6375de0be0c33b29ea6526e47111d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
