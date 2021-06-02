@@ -90,10 +90,14 @@ func (c *localRepairRun) innerRun(a subcommands.Application, args []string, env 
 		TaskName: recovery.TaskTypeRepair,
 		Unit:     unit,
 	}
-	tlw := customtlw.New(ic, csa)
+	tlw, err := customtlw.New(ic, csa)
+	if err != nil {
+		return errors.Annotate(err, "Local repair").Err()
+	}
+	defer tlw.Close()
 	err = recovery.RunRecovery(ctx, inArgs, tlw)
 	if err != nil {
-		return errors.Annotate(err, "Run recovery instance").Err()
+		return errors.Annotate(err, "Local repair").Err()
 	}
 	fmt.Fprintf(a.GetOut(), "Task: %s on %s has completed successfully\n", inArgs.TaskName, unit)
 	return nil
