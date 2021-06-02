@@ -28,6 +28,7 @@ import {NON_EDITING_KEY_EVENTS} from 'shared/dom-helpers.js';
 import * as issueV0 from 'reducers/issueV0.js';
 import * as permissions from 'reducers/permissions.js';
 import * as projectV0 from 'reducers/projectV0.js';
+import * as userV0 from 'reducers/userV0.js';
 import * as ui from 'reducers/ui.js';
 import '../mr-edit-field/mr-edit-field.js';
 import '../mr-edit-field/mr-edit-status.js';
@@ -37,6 +38,8 @@ import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_SUMMARY_PERMISSION,
 } from 'shared/consts/permissions.js';
 import {fieldDefsWithGroup, fieldDefsWithoutGroup, valuesForField,
   HARDCODED_FIELD_GROUPS} from 'shared/metadata-helpers.js';
+import {renderMarkdown} from 'shared/md-helper.js';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 
 
 const DEBOUNCED_PRESUBMIT_TIME_OUT = 400;
@@ -160,6 +163,16 @@ export class MrEditMetadata extends connectStore(LitElement) {
           margin-top: 4px;
           padding: 2px 4px 2px 8px;
         }
+        .markdown_preview {
+          padding: 0.25em 1em;
+          color: var(--chops-gray-800);
+          background-color: var(--chops-gray-200);
+          border-radius: 10px;
+          margin: 0px 0px 10px;
+          min-height: 5vh;
+          max-height: 15vh;
+          overflow: auto;
+        }
         mr-issue-star {
           margin-right: 4px;
         }
@@ -178,6 +191,10 @@ export class MrEditMetadata extends connectStore(LitElement) {
           @keyup=${this._processChanges}
           aria-label="Comment"
         ></textarea>
+        ${this._renderMarkdown ? html`
+          <div class="markdown_preview">
+            ${unsafeHTML(renderMarkdown(this.getCommentContent()))}
+          </div>`: ''}
         <mr-upload
           ?hidden=${this.disableAttachments}
           @change=${this._processChanges}
@@ -629,6 +646,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
       saving: {type: Boolean},
       isDirty: {type: Boolean},
       _debouncedProcessChanges: {type: Object},
+      prefs: {type: Object},
     };
   }
 
@@ -646,6 +664,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
     this.presubmitDebounceTimeOut = DEBOUNCED_PRESUBMIT_TIME_OUT;
     this.saving = false;
     this.isDirty = false;
+    this.prefs = {};
   }
 
   /** @override */
@@ -656,6 +675,12 @@ export class MrEditMetadata extends connectStore(LitElement) {
   /** @override */
   firstUpdated() {
     this.hasRendered = true;
+  }
+
+  get _renderMarkdown() {
+    const {prefs} = this;
+    if (!prefs) return true;
+    return prefs.get('render_markdown') !== 'false';
   }
 
   get disabled() {
@@ -748,6 +773,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
     // Access boolean value from allStarredIssues
     const starredIssues = issueV0.starredIssues(state);
     this.isStarred = starredIssues.has(issueRefToString(this.issueRef));
+    this.prefs = userV0.prefs(state);
   }
 
   /** @override */
@@ -855,6 +881,9 @@ export class MrEditMetadata extends connectStore(LitElement) {
    * @return {string}
    */
   getCommentContent() {
+    if (this.querySelector('#commentText') == null) {
+      return ''
+    }
     return this.querySelector('#commentText').value;
   }
 
