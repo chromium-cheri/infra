@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9862fe4_e27932e9",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "updated description",
+      "parentUuid": "2be6f06f_1e26fcb6",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "304c348f_0cdd8efd",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
         "patchSetId": 4
@@ -78,6 +102,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Not good to throw away the other arguments.  Better to print an error if too many args",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c3ebd0_10a58bd7",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "304c348f_0cdd8efd",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11c0f53_8c48f618",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done. hide to verbose.",
+      "parentUuid": "7312327e_d5cafa47",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41d60a37_bff6429a",
@@ -153,6 +219,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Merge with next if line",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a61864_6c42b930",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d60a37_bff6429a",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "301ee0fa_3e613ee1",
+        "filename": "go/src/infra/cros/recovery/customtlw/customtlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73947a4d_6aabf28d",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dc0b5d4_b5319553",
@@ -187,6 +289,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Can be private?\n\nIt looks like you\u0027re using this struct to bundle random data together; it doesn\u0027t have good OOP cohesiveness.  Good types should usually abstract away access to private state, but Recovery isn\u0027t doing that.\n\nI recommend getting rid of the Recovery type and making all of the methods into regular functions.",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085d0402_5733d7ab",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc0b5d4_b5319553",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6bfce2_dc208bf5",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1497d53a_f7c16853",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ce725c_fbdb4532",
@@ -227,6 +371,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Merge with if line",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144ed41e_1b6867d8",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ce725c_fbdb4532",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +424,24 @@
       "side": 1,
       "message": "the list of tasks will be extended by deploy/audit",
       "parentUuid": "920b3a46_62df9e3e",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44772e4_5309e5ca",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T04:44:41Z",
+      "side": 1,
+      "message": "Forget to add that set of plans will be different based on task which will do different execution.",
+      "parentUuid": "b43cece8_a8c2fe7e",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
