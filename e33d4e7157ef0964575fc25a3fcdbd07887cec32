@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31eff711_a73e9888",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T20:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cae621_eb4f903c",
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d8048c_f3e2d35b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-03T19:37:35Z",
       "side": 1,
       "message": "please use template `Where happened: what happened`",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ae08d6_30222814",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T20:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d8048c_f3e2d35b",
       "range": {
         "startLine": 57,
         "startChar": 25,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3921ee8e_4c5b288d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T20:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1438d7bd_5fa8930b",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0d79dc_2c7fafc2",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9864a024_0f5629b7",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T20:28:03Z",
+      "side": 1,
+      "message": "The error is returned by an internal function, annotating is not appropriate here.",
+      "parentUuid": "3f0d79dc_2c7fafc2",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffa9fa98_c09417d6",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-06-03T19:37:35Z",
       "side": 1,
       "message": "annotate error?",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e2c884_87755eb2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T20:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa9fa98_c09417d6",
       "range": {
         "startLine": 89,
         "startChar": 15,
