@@ -23,7 +23,6 @@ import (
 	"infra/cros/internal/gerrit"
 	"infra/cros/internal/gs"
 	mu "infra/cros/internal/manifestutil"
-	"infra/cros/internal/repo"
 )
 
 const (
@@ -143,7 +142,7 @@ func (b *projectBuildspec) CreateProjectBuildspec(authedClient *http.Client, gsC
 	}
 
 	// Load the local manifest for the appropriate project/branch.
-	localManifest, err := repo.LoadManifestFromGitiles(ctx, authedClient, chromeInternalHost,
+	localManifest, err := mu.LoadManifestFromGitiles(ctx, authedClient, chromeInternalHost,
 		b.project, releaseBranch, "local_manifest.xml")
 	if err != nil {
 		return errors.Annotate(err, "error loading tip-of-branch manifest").Err()
@@ -164,7 +163,7 @@ func (b *projectBuildspec) CreateProjectBuildspec(authedClient *http.Client, gsC
 	}
 
 	// Load the internal buildspec.
-	buildspecManifest, err := repo.LoadManifestFromGitiles(ctx, authedClient, chromeInternalHost,
+	buildspecManifest, err := mu.LoadManifestFromGitiles(ctx, authedClient, chromeInternalHost,
 		"chromeos/manifest-versions", "HEAD", "buildspecs/"+b.buildspec)
 	if err != nil {
 		return errors.Annotate(err, "error loading buildspec manifest").Err()
