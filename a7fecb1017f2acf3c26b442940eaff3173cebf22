@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adfb9ba_026c47d3",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa6fe0f_54b8444a",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6263c77f_66950caa",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-03T05:06:19Z",
       "side": 1,
       "message": "`find which task broke a given DUT`\n\nbased on query it return task which fail, and DUT still can be alive and healthy",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c5d4b8_990f0ce4",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "True. I changed the text and added a TODO.",
+      "parentUuid": "6263c77f_66950caa",
       "range": {
         "startLine": 24,
         "startChar": 13,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b0b3f3_a98f297a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd4316e_a3cdf6ba",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ddbc53_b3b40745",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-06-03T05:06:19Z",
       "side": 1,
       "message": "miss match with name?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cc66e0_0253a4c3",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "I changed this comment to be a complete sentence. I am writing all comments as complete sentences with capital letters from now on. I think this is stylistically allowed, even for names that are otherwise unexported.",
+      "parentUuid": "93ddbc53_b3b40745",
       "range": {
         "startLine": 39,
         "startChar": 3,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a57769_226d193d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "This is intentional. I\u0027m making all comments complete sentences beginning with capital letters.",
+      "parentUuid": "6e8752d6_023b6686",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc428700_e5727abf",
@@ -117,6 +225,24 @@
       "writtenOn": "2021-06-03T05:06:19Z",
       "side": 1,
       "message": "please add input values verification",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1dd4b9_e8c1cf98",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "swarming.GetBrokenBy validates the input.",
+      "parentUuid": "dc428700_e5727abf",
       "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacd38da_1ff83397",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b8ba0a_3c2e8615",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e328b5e1_f55b1494",
@@ -151,6 +295,30 @@
       "writtenOn": "2021-06-03T05:06:19Z",
       "side": 1,
       "message": "why do we need prefix of 20 chars?",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a73619_d1890dc9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-03T17:11:01Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "e328b5e1_f55b1494",
       "range": {
         "startLine": 44,
         "startChar": 37,
