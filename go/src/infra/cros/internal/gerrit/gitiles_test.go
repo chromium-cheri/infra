@@ -122,7 +122,7 @@ func TestBranches(t *testing.T) {
 
 	request := &gitilespb.RefsRequest{
 		Project:  "my-project",
-		RefsPath: "refs/heads",
+		RefsPath: "refs/heads/",
 	}
 	response := make(map[string]string)
 	response["refs/heads/foo"] = "deadbeef"
@@ -139,7 +139,7 @@ func TestBranches(t *testing.T) {
 	project := "my-project"
 
 	MockGitiles = gitilesMock
-	m, err := Branches(context.Background(), http.DefaultClient, host, project)
+	m, err := Branches(context.Background(), http.DefaultClient, host, project, "")
 
 	assert.NilError(t, err)
 	assert.StringsEqual(t, m["refs/heads/foo"], "deadbeef")

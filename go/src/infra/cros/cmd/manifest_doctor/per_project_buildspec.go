@@ -25,12 +25,6 @@ import (
 	"infra/cros/internal/manifestutil"
 )
 
-const (
-	chromeExternalHost      = "chromium.googlesource.com"
-	chromeInternalHost      = "chrome-internal.googlesource.com"
-	manifestInternalProject = "chromeos/manifest-internal"
-)
-
 type projectBuildspec struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
@@ -125,7 +119,7 @@ func (b *projectBuildspec) CreateProjectBuildspec(authedClient *http.Client, gsC
 		return err
 	}
 	ctx := context.Background()
-	branches, err := gerrit.Branches(ctx, authedClient, chromeInternalHost, manifestInternalProject)
+	branches, err := gerrit.Branches(ctx, authedClient, chromeInternalHost, manifestInternalProject, "")
 	if err != nil {
 		return err
 	}
