@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3e74b2_a4c15e69",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-03T11:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a72b080_631ef394",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183328df_52fd94bf",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-03T08:15:10Z",
       "side": 1,
       "message": "I think I understand what this is trying to say, but maybe this could be clearer. Maybe something like:\n\n```\nWe use this field to catch any properties that we don\u0027t explicitly list below from Anomaly entities.\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31b7359_a9f20562",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-03T11:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183328df_52fd94bf",
       "range": {
         "startLine": 45,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61811229_899607fb",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-03T11:48:03Z",
+      "side": 1,
+      "message": "No :). Renamed.",
+      "parentUuid": "c881a1ec_4c03743d",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30df487f_7149ea5c",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-03T08:15:10Z",
       "side": 1,
       "message": "Now that you have the property map, do you need all these fields in the Anomaly at all?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 71
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18be196f_a2cc6037",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-03T11:48:03Z",
+      "side": 1,
+      "message": "I though about it. I guess not. I just thought we would need them eventually anyway. But I guess it can really be added later. Done",
+      "parentUuid": "30df487f_7149ea5c",
       "range": {
         "startLine": 50,
         "startChar": 1,
