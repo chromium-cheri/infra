@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5e848c_33ae7514",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-03T18:05:31Z",
+      "side": 1,
+      "message": "return nil here to make govet stfu? :)",
+      "revId": "8a12a52411386a820a09bc69227b7a910c579fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
