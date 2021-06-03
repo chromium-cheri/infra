@@ -51,6 +51,24 @@
       "parentUuid": "3959429a_22c3ff4e",
       "revId": "c08b9f1770ba3d4f03c4860c441dbc973bfaa097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1754f5_0967a182",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/asset_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-03T08:48:34Z",
+      "side": 1,
+      "message": "Ack. Will talk to team to discuss further.",
+      "parentUuid": "29440bcb_b0f66ac3",
+      "revId": "c08b9f1770ba3d4f03c4860c441dbc973bfaa097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
