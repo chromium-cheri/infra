@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd96fd71_06c94995",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-06-03T18:23:23Z",
+      "side": 1,
+      "message": "This CL is not exactly a straight copy, but the only real changes are creating inner functions to reuse code between different LoadManifestFrom... calls (and some additional new tests). Given that all tests still pass, I don\u0027t think this change requires a thorough line-by-line review of the full +~700.",
+      "revId": "18936b7fa4f88bfcb1fde41c60304882cd58f120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
