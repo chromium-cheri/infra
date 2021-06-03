@@ -217,6 +217,8 @@ type ServoHost struct {
 	Servo *Servo
 	// Port user on the host to run servod daemon. Expected value between 9900 and 9999.
 	ServodPort int
+	// Smart USB-hub is present on setup.
+	SmartUsbhubPresent bool
 }
 
 // ServoState describes the state of setup/communication issue related to servo functionality provided by servo.

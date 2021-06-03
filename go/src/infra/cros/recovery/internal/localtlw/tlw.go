@@ -17,6 +17,7 @@ import (
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/cros/recovery/internal/localtlw/dutinfo"
 	"infra/cros/recovery/tlw"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
@@ -168,35 +169,11 @@ func (c *tlwClient) GetDut(ctx context.Context, name string) (*tlw.Dut, error) {
 	} else if dd.GetLabConfig() == nil {
 		return nil, errors.Reason("Get DUT %q: received empty data", name).Err()
 	}
-	if dd.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
-		return adaptUfsDutToTlwDutSpec(dd)
-	} else if dd.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
-		return adaptUfsLabstationToTlwDutSpec(dd)
-	}
-	return nil, nil
+	d, err := dutinfo.ConvertDut(dd)
+	return d, errors.Annotate(err, "Get DUT %q", name).Err()
 }
 
 // Update DUT info into inventory.
 func (c *tlwClient) UpdateDut(ctx context.Context, dut *tlw.Dut) error {
 	return status.Errorf(codes.Unimplemented, "Not implemented")
-}
-
-func adaptUfsDutToTlwDutSpec(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
-	dut := data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut()
-	p := dut.GetPeripherals()
-	d := &tlw.Dut{
-		Name: data.GetLabConfig().GetName(),
-		ServoHost: &tlw.ServoHost{
-			Name:       p.GetServo().GetServoHostname(),
-			ServodPort: int(p.GetServo().GetServoPort()),
-		},
-	}
-	return d, nil
-}
-
-func adaptUfsLabstationToTlwDutSpec(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
-	d := &tlw.Dut{
-		Name: data.GetLabConfig().GetName(),
-	}
-	return d, nil
 }
