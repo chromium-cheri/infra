@@ -7,11 +7,12 @@ import (
 	"context"
 	gerrs "errors"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"infra/cros/internal/branch"
+	"infra/cros/internal/gerrit"
 	"infra/cros/internal/git"
 	"infra/cros/internal/manifestutil"
 	"infra/cros/internal/osutils"
@@ -63,7 +64,7 @@ func cmdLocalManifestBrancher(authOpts auth.Options) *subcommands.Command {
 				"Minimum milestone of branches to consider. Used directly "+
 					"in selecting release branches and indirectly for others.")
 			b.Flags.Var(luciflag.CommaList(&b.projects), "projects",
-				"Comma-separated list of project paths to consider. "+
+				"Comma-separated list of project names to consider. "+
 					"At least one project is required.")
 			b.Flags.BoolVar(&b.push, "push", false,
 				"Whether or not to push changes to the remote.")
@@ -113,14 +114,25 @@ func (b *localManifestBrancher) Run(a subcommands.Application, args []string, en
 		LogErr(err.Error())
 		return 2
 	}
-	client, err := firestore.NewClient(ctx, firestoreProject, option.WithTokenSource(authToken))
+	fsClient, err := firestore.NewClient(ctx, firestoreProject, option.WithTokenSource(authToken))
 	if err != nil {
 		LogErr(err.Error())
 		return 3
 	}
-	defer client.Close()
+	defer fsClient.Close()
 
-	if err := BranchLocalManifests(ctx, client, b.chromeosCheckoutPath, b.projects, b.minMilestone, !b.push); err != nil {
+	authOpts, err := b.authFlags.Options()
+	if err != nil {
+		LogErr(err.Error())
+		return 4
+	}
+	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		LogErr(err.Error())
+		return 5
+	}
+
+	if err := BranchLocalManifests(ctx, authedClient, fsClient, b.chromeosCheckoutPath, b.projects, b.minMilestone, !b.push); err != nil {
 		LogErr(err.Error())
 		return 4
 	}
@@ -128,19 +140,26 @@ func (b *localManifestBrancher) Run(a subcommands.Application, args []string, en
 	return 0
 }
 
+type projectInfo struct {
+	name string
+	path string
+}
+
 // pinLocalManifest returns whether or not local_manifest.xml in the specified
 // the project/branch is up to date (false if the file does not exist), and
 // a potential error.
-func pinLocalManifest(ctx context.Context, checkout, path, branch string, referenceManifest *repo.Manifest, dryRun bool) (bool, error) {
+func pinLocalManifest(ctx context.Context, authedClient *http.Client, checkout, branch string, project projectInfo, referenceManifest *repo.Manifest, dryRun bool) (bool, error) {
 	// Checkout appropriate branch of project.
+	path := project.path
 	projectPath := filepath.Join(checkout, path)
 	if !osutils.PathExists(projectPath) {
 		return false, fmt.Errorf("project path %s does not exist", projectPath)
 	}
 
-	if hasBranch, err := git.RemoteHasBranch(projectPath, "cros-internal", branch); err != nil {
-		return false, errors.Annotate(err, "failed to ls-remote branch %s from remote for project %s", branch, path).Err()
-	} else if !hasBranch {
+	exists, err := gerrit.Branches(ctx, authedClient, chromeInternalHost, project.name, branch)
+	if err != nil {
+		return false, errors.Annotate(err, "failed to check existence of branch %s from remote for project %s", branch, path).Err()
+	} else if len(exists) == 0 {
 		LogOut("branch %s does not exist for project %s, skipping...", branch, path)
 		return false, nil
 	}
@@ -219,40 +238,44 @@ type localManifestBranchMetadata struct {
 }
 
 // BranchLocalManifests is responsible for doing the actual work of local manifest branching.
-func BranchLocalManifests(ctx context.Context, dsClient *firestore.Client, checkout string, projects []string, minMilestone int, dryRun bool) error {
+func BranchLocalManifests(ctx context.Context, authedClient *http.Client, dsClient *firestore.Client, checkout string, projects []string, minMilestone int, dryRun bool) error {
 	branches, err := branch.BranchesFromMilestone(checkout, minMilestone)
 	if err != nil {
 		return errors.Annotate(err, "BranchesFromMilestone failure").Err()
 	}
 
-	manifestInternalPath := filepath.Join(checkout, manifestInternalProjectPath)
-	if !osutils.PathExists(manifestInternalPath) {
-		return fmt.Errorf("manifest-internal checkout not found at %s", manifestInternalPath)
+	manifestInternalBranches, err := gerrit.Branches(ctx, authedClient, chromeInternalHost, manifestInternalProject, "")
+	if err != nil {
+		return errors.Annotate(err, "failed to get branch information for %s", manifestInternalProject).Err()
 	}
 
 	errs := []error{}
 	for _, branch := range branches {
-		// Checkout appropriate branch in sentinel project.
-		if err := git.Checkout(manifestInternalPath, branch); err != nil {
-			errs = append(errs, errors.Annotate(err, "failed to checkout branch %s in %s", branch, manifestInternalProjectPath).Err())
+		// Read reference manifest from sentinel project.
+		referenceManifest, err := manifestutil.LoadManifestFromGitilesWithIncludes(ctx, authedClient, chromeInternalHost, manifestInternalProject, branch, "default.xml")
+		if err != nil {
+			errs = append(errs, errors.Annotate(err, "failed to get reference manifest for branch %s", branch).Err())
 			continue
 		}
-
-		// Read reference manifest.
-		referencePath := filepath.Join(manifestInternalPath, "default.xml")
-		referenceManifest, err := manifestutil.LoadManifestFromFileWithIncludes(referencePath)
-		if err != nil {
-			errs = append(errs, errors.Annotate(err, "failed to load reference manifest for branch %s", branch).Err())
-			continue
+		// Construct project information from the reference manifest.
+		projectInfos := []projectInfo{}
+		for _, name := range projects {
+			project, err := referenceManifest.GetProjectByName(name)
+			if err != nil {
+				errs = append(errs, errors.Annotate(err, "failed to get project info for %s for branch %s", name, branch).Err())
+				continue
+			}
+			projectInfos = append(projectInfos, projectInfo{
+				name: project.Name,
+				path: project.Path,
+			})
 		}
 
 		// Get SHA of reference manifest.
-		output, err := git.RunGit(manifestInternalPath, []string{"rev-parse", "HEAD"})
-		if err != nil {
-			errs = append(errs, errors.Annotate(err, "failed to rev-parse branch %s in %s", branch, manifestInternalProjectPath).Err())
-			continue
+		currentSHA, ok := manifestInternalBranches[branch]
+		if !ok {
+			errs = append(errs, errors.Annotate(err, "failed to get current SHA for branch %s in %s", branch, manifestInternalProject).Err())
 		}
-		currentSHA := strings.TrimSpace(output.Stdout)
 
 		// Load optimization data from Firestore.
 		bm := localManifestBranchMetadata{
@@ -275,23 +298,23 @@ func BranchLocalManifests(ctx context.Context, dsClient *firestore.Client, check
 			}
 		}
 
-		for _, path := range projects {
+		for _, project := range projectInfos {
 			// If the SHA for the reference manifest hasn't changed since the last update, no need to reprocess this
 			// particular project/branch combo.
-			previousSHA, ok := bm.PathToPrevSHA[path]
+			previousSHA, ok := bm.PathToPrevSHA[project.name]
 			if !ok {
-				LogErr("no history for project %s, branch %s, not skipping", path, branch)
+				LogErr("no history for project %s, branch %s, not skipping", project.name, branch)
 			} else if previousSHA == currentSHA {
-				LogOut("no change in reference manifest since last pin for project %s, branch %s, skipping...", path, branch)
+				LogOut("no change in reference manifest since last pin for project %s, branch %s, skipping...", project.name, branch)
 				continue
 			}
 
-			if didWork, err := pinLocalManifest(ctx, checkout, path, branch, referenceManifest, dryRun); err != nil {
+			if didWork, err := pinLocalManifest(ctx, authedClient, checkout, branch, project, referenceManifest, dryRun); err != nil {
 				errs = append(errs, err)
 				continue
 			} else if !dryRun && didWork {
 				// Update optimization data.
-				bm.PathToPrevSHA[path] = currentSHA
+				bm.PathToPrevSHA[project.name] = currentSHA
 			}
 		}
 

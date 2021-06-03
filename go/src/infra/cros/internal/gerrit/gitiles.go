@@ -197,14 +197,14 @@ func extractGitilesArchive(ctx context.Context, data []byte, paths []string) (*m
 }
 
 // Branches returns a map of branches (to revisions) for a given repo.
-func Branches(ctx context.Context, authedClient *http.Client, host, project string) (map[string]string, error) {
+func Branches(ctx context.Context, authedClient *http.Client, host, project, pattern string) (map[string]string, error) {
 	gc, err := getGitilesClient(authedClient, host, true)
 	if err != nil {
 		return nil, err
 	}
 	req := &gitilespb.RefsRequest{
 		Project:  project,
-		RefsPath: "refs/heads",
+		RefsPath: "refs/heads/" + pattern,
 	}
 	refs, err := gc.Refs(ctx, req)
 	if err != nil {
