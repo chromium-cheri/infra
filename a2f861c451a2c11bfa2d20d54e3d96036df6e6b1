@@ -16,6 +16,98 @@
       "message": "Here is how I see the DAO interface and it\u0027s Datastore implementation. WDYT?\n\nCL is still a bit unfinished. I need to:\n- Add more tests (and probably separate them into multiple files)\n- Create a base CL to submit unrelated pinpoint/workflows changes separately",
       "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a72b080_631ef394",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "Same comment here about the comment.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183328df_52fd94bf",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "I think I understand what this is trying to say, but maybe this could be clearer. Maybe something like:\n\n```\nWe use this field to catch any properties that we don\u0027t explicitly list below from Anomaly entities.\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c881a1ec_4c03743d",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "Does it have to be called `Expando`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 8
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30df487f_7149ea5c",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "Now that you have the property map, do you need all these fields in the Anomaly at all?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 71
+      },
+      "revId": "a2f861c451a2c11bfa2d20d54e3d96036df6e6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

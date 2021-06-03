@@ -16,6 +16,52 @@
       "message": "This is the final version",
       "revId": "c2c9f2a4c984f45c7a212720aea33a19eb136563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f299ccf1_611d0960",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/key.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "Maybe just `toModelKeys()`, the types make this clear that you\u0027re operating on slices?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "c2c9f2a4c984f45c7a212720aea33a19eb136563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9515fe0f_489207eb",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/key.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T08:15:10Z",
+      "side": 1,
+      "message": "Maybe just `toDatastoreKeys()`, similar to above?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "c2c9f2a4c984f45c7a212720aea33a19eb136563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
