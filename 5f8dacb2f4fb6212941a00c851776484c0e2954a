@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6b114e_a7d2e5f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Posting initial comments now",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e6c5a6_1690978a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "What is recovery_unit?  If it\u0027s an argument, it should show up in the\n\n UsageLine: \"local-repair RECOVERY_UNIT\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304c348f_0cdd8efd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Not good to throw away the other arguments.  Better to print an error if too many args",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c55860_0b08977c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Why do you need this?  If it\u0027s just for convenience, you can use shell variables\n\n $ x\u003dsome_unit\n $ mallet local-repair $x",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7312327e_d5cafa47",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "print logs to stderr rather than stdout",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d60a37_bff6429a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Merge with next if line",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73947a4d_6aabf28d",
+        "filename": "go/src/infra/cros/recovery/customtlw/customtlw.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "This package is just because the tlw package is private right?  The current visibility is wrong (the interface types should be public for mallet) and the name customtlw is not very good.\n\nRecommend making recovery/tlw package which contains the interface and related request types, all public.  Keep the implementation in recovery/internal/localtlw, and you can keep the NewLocalTLW function here in reocvery/tlw that imports recovery/internal/localtlw.",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc0b5d4_b5319553",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Can be private?\n\nIt looks like you\u0027re using this struct to bundle random data together; it doesn\u0027t have good OOP cohesiveness.  Good types should usually abstract away access to private state, but Recovery isn\u0027t doing that.\n\nI recommend getting rid of the Recovery type and making all of the methods into regular functions.",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1497d53a_f7c16853",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "RunRecovery is a little redundant if you consider the package name\n\n recovery.RunRecovery()\n \nrecovery.Run() reads better",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ce725c_fbdb4532",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Merge with if line",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920b3a46_62df9e3e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-03T01:08:28Z",
+      "side": 1,
+      "message": "Having this kind of binary switch is a smell and also bad API choice, it\u0027s better to make two separate methods.\n\n func Repair(...)\n func Verify(...)\n\ncompared to\n\n func DoRepairOrVerify(doRepair bool, ...)",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
