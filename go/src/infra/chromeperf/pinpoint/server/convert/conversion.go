@@ -162,6 +162,12 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 			}
 			v.Set("base_patch", basePatchURL)
 		}
+		if jk.Experiment.AlphaValue != 0 {
+			v.Set("alpha_value", strconv.FormatFloat(jk.Experiment.AlphaValue, 'f', -1, 64))
+		}
+		if jk.Experiment.HistogramFilter != "" {
+			v.Set("histogram_filter", jk.Experiment.HistogramFilter)
+		}
 	}
 
 	// Process the benchmark arguments.
@@ -431,6 +437,16 @@ func addExperimentDetails(l *jsonJob, j *proto.Job) errors.MultiError {
 			Change:   p.cl,
 			Patchset: p.patchSet,
 		}
+	}
+	if alphaStr, found := l.Arguments["alpha_value"]; found {
+		if alpha, err := strconv.ParseFloat(alphaStr, 64); err != nil {
+			errs = append(errs, err)
+		} else {
+			experiment.AlphaValue = alpha
+		}
+	}
+	if filter, found := l.Arguments["histogram_filter"]; found {
+		experiment.HistogramFilter = filter
 	}
 
 	// Now we go through the state objects, and convert those one by one to the

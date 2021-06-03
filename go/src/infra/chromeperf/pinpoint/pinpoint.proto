@@ -207,6 +207,12 @@ message Experiment {
   // instead.
   GitilesCommit experiment_commit = 3;
   GerritChange experiment_patch = 4 [(google.api.field_behavior) = REQUIRED];
+
+  // The alpha_value and histogram_filter are used for deciding whether the
+  // experiment passed. We check the alpah_value on filtered histograms
+  // to generate a pass/fail signal.
+  double alpha_value = 5;
+  string histogram_filter = 6;
 }
 
 message MonorailIssue {
