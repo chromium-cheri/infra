@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47f797d_9b483b96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-03T17:01:03Z",
+      "side": 1,
+      "message": "Thinking about this high level, I think what we want to have happen is: \n\n- Projects either opt-in to having Markdown available or not. If a project hasn\u0027t opted into Markdown, the user never sees Markdown in that project regardless of their pref. \n- A project that opted into Markdown can control whether Markdown defaults to true or false for users in that project. Basically, what the default value is if users never pressed the toggle. \n\nWe could make the Markdown toggle always default to false unless a project has opted into making it true by default. ",
+      "revId": "b7134039add3e625222aaf139bf47a2f58cb1e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
