@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2be6f06f_1e26fcb6",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T01:48:18Z",
+      "side": 1,
+      "message": "You can set local env to unit which you wan to use like:\n`export RECOVERY_UNIT\u003dchromeos1-row4-rack1-host4` \nthen you can just do `mallet local-repair` the unit will taken from env",
+      "parentUuid": "a3e6c5a6_1690978a",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "304c348f_0cdd8efd",
         "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
         "patchSetId": 4
@@ -71,6 +95,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Why do you need this?  If it\u0027s just for convenience, you can use shell variables\n\n $ x\u003dsome_unit\n $ mallet local-repair $x",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff720d4_f67dbabd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T01:48:18Z",
+      "side": 1,
+      "message": "explain above",
+      "parentUuid": "91c55860_0b08977c",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +244,24 @@
       "writtenOn": "2021-06-03T01:08:28Z",
       "side": 1,
       "message": "Having this kind of binary switch is a smell and also bad API choice, it\u0027s better to make two separate methods.\n\n func Repair(...)\n func Verify(...)\n\ncompared to\n\n func DoRepairOrVerify(doRepair bool, ...)",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43cece8_a8c2fe7e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T01:48:18Z",
+      "side": 1,
+      "message": "the list of tasks will be extended by deploy/audit",
+      "parentUuid": "920b3a46_62df9e3e",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
