@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b9b31c_56756bc7",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-06-03T02:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ee5e1c_6fcc6a9e",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "b1b875b1c3c9b1d00b3b21ab3bfaf7db4c2bd811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39225e83_2c478fb7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-03T01:15:59Z",
       "side": 1,
       "message": "Call this \"measurement_regex\" to make it more explicit?",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 25
+      },
+      "revId": "b1b875b1c3c9b1d00b3b21ab3bfaf7db4c2bd811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49463a9d_8b60dbcc",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-06-03T02:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39225e83_2c478fb7",
       "range": {
         "startLine": 215,
         "startChar": 9,
