@@ -96,7 +96,7 @@ func TestCreateProjectBuildspec(t *testing.T) {
 	// Mock manifest-internal branches request.
 	request := &gitilespb.RefsRequest{
 		Project:  "chromeos/manifest-internal",
-		RefsPath: "refs/heads",
+		RefsPath: "refs/heads/",
 	}
 	response := make(map[string]string)
 	response["refs/heads/main"] = "deadcafe"
