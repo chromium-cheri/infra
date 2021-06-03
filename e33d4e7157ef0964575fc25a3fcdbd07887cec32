@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cae621_eb4f903c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T19:37:35Z",
+      "side": 1,
+      "message": "public decription?",
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d8048c_f3e2d35b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T19:37:35Z",
+      "side": 1,
+      "message": "please use template `Where happened: what happened`",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1438d7bd_5fa8930b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T19:37:35Z",
+      "side": 1,
+      "message": "is it 10 days?\n\nplease extract as constants with explanation why.",
+      "range": {
+        "startLine": 61,
+        "startChar": 35,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0d79dc_2c7fafc2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T19:37:35Z",
+      "side": 1,
+      "message": "annotate?",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa9fa98_c09417d6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T19:37:35Z",
+      "side": 1,
+      "message": "annotate error?",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "e33d4e7157ef0964575fc25a3fcdbd07887cec32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
