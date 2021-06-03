@@ -13,9 +13,9 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 
 	"infra/cros/cmd/crosgrep/internal/swarming"
+	"infra/cros/cmd/crosgrep/internal/swarming/logging"
 )
 
 // BrokenBy is a command that identifies the last successful task to run
@@ -29,8 +29,7 @@ var BrokenBy = &subcommands.Command{
 	CommandRun: func() subcommands.CommandRun {
 		c := &brokenByCmd{}
 		c.Flags.StringVar(&c.bqProject, "bq-project", "", "BigQuery Project for use in queries, falls back to CROSGREP_BQ_PROJECT envvar")
-		c.logLevel = logging.Info
-		c.Flags.Var(&c.logLevel, "log-level", text.Doc(`
+		c.Flags.StringVar(&c.logLevel, "log-level", "", text.Doc(`
 		Log level, valid options are "debug", "info", "warning", "error". Default is "info".
 		`))
 		c.Flags.StringVar(&c.botID, "bot-id", "", "The bot ID to search for.")
@@ -41,7 +40,7 @@ var BrokenBy = &subcommands.Command{
 // BrokenByCmd is the command that searches for the last successful task to run on a device.
 type brokenByCmd struct {
 	subcommands.CommandRunBase
-	logLevel  logging.Level
+	logLevel  string
 	bqProject string
 	botID     string
 }
@@ -67,7 +66,7 @@ func (c *brokenByCmd) Run(a subcommands.Application, args []string, env subcomma
 // InnerRun is the main implementation of the broken-by command.
 func (c *brokenByCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
-	logging.SetLevel(ctx, c.logLevel)
+	logging.SetLevel(c.logLevel)
 	client, err := bigquery.NewClient(ctx, c.getBqProject())
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
