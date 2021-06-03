@@ -16,8 +16,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-// bqRow is an alias for the type of a bigquery row.
-type bqRow = []bigquery.Value
+// BqRow is an alias for the type of a bigquery row.
+// We use a map for a bqRow instead of a []bigquery.Value so that
+// individual records with a result set retain the name of the column.
+type bqRow = map[string]bigquery.Value
 
 // TmplPreamble contains definitions that will be used in SQL templates such as `
 // A literal ` cannot appear in a raw string.
@@ -47,7 +49,7 @@ func getRowIterator(ctx context.Context, client *bigquery.Client, sql string) (*
 	return it, errors.Annotate(err, "get iterator").Err()
 }
 
-// toBotName adds a crossk- prefix if one does not already exist.
+// ToBotName adds a crossk- prefix if one does not already exist.
 func toBotName(s string) string {
 	if strings.HasPrefix(s, "crossk-") {
 		return s
