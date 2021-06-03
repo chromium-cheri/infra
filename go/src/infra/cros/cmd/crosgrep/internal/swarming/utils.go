@@ -16,10 +16,10 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/proto"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/cmd/crosgrep/internal/swarming/logging"
 )
 
 // BqRow is an alias for the type of a bigquery row.
@@ -49,7 +49,7 @@ func templateToString(tmpl *template.Template, input interface{}) (string, error
 
 // GetRowIterator returns a row iterator from a sql query.
 func getRowIterator(ctx context.Context, client *bigquery.Client, sql string) (*bigquery.RowIterator, error) {
-	logging.Debugf(ctx, "GetRowIterator %s\n", strings.ReplaceAll(sql, "\n", "\t"))
+	logging.Debugf("GetRowIterator %s\n", strings.ReplaceAll(sql, "\n", "\t"))
 	q := client.Query(sql)
 	it, err := q.Read(ctx)
 	return it, errors.Annotate(err, "get iterator").Err()
