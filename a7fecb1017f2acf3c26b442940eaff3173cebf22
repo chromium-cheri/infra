@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa6fe0f_54b8444a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "please soft imports\n\ngo packages\nexternal packages\ninfra packages",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6263c77f_66950caa",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "`find which task broke a given DUT`\n\nbased on query it return task which fail, and DUT still can be alive and healthy",
+      "range": {
+        "startLine": 24,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd4316e_a3cdf6ba",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "remove empty line",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ddbc53_b3b40745",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "miss match with name?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8752d6_023b6686",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "miss match with method name",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc428700_e5727abf",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "please add input values verification",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b8ba0a_3c2e8615",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenby.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "based on rangequery.go the file name has to be brokenbyquery.go?",
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e328b5e1_f55b1494",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-03T05:06:19Z",
+      "side": 1,
+      "message": "why do we need prefix of 20 chars?",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "a7fecb1017f2acf3c26b442940eaff3173cebf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
