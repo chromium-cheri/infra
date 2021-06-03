@@ -10,8 +10,9 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"google.golang.org/api/iterator"
+
+	"infra/cros/cmd/crosgrep/internal/swarming/logging"
 )
 
 // SwarmingTasksLimit is the limit on the number of swarming tasks that can be retrieved by a single query.
@@ -56,11 +57,12 @@ func MakeSwarmingTasksInRangeQuery(limit int, rangeStart int64, rangeStop int64,
 
 // GetSwarmingTasks gets a list of swarming tasks in an arbitrary manner.
 func getSwarmingTasks(ctx context.Context, client *bigquery.Client, model string) (*bigquery.RowIterator, error) {
-	logging.Debugf(ctx, "GetSwarmingTasks\n")
+	logging.Debugf("GetSwarmingTasks\n")
 	if client == nil {
 		panic("client cannot be nil")
 	}
 	sql, err := MakeSwarmingTasksInRangeQuery(0, 0, 0, model)
+	logging.Debugf("%s\n", sql)
 	if err != nil {
 		return nil, errors.Annotate(err, "make query").Err()
 	}
@@ -80,7 +82,7 @@ func ExtractValues(ctx context.Context, client *bigquery.Client, model string) (
 	}
 	// TODO(gregorynisbet): Consider adding a bound here if possible.
 	for {
-		logging.Debugf(ctx, "Reading one item\n")
+		logging.Debugf("Reading one item\n")
 		var item bqRow
 		err := it.Next(&item)
 		if err == iterator.Done {
