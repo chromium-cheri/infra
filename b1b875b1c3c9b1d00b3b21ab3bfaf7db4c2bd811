@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bdadb1_53bfdc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T01:15:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b1b875b1c3c9b1d00b3b21ab3bfaf7db4c2bd811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ee5e1c_6fcc6a9e",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T01:15:59Z",
+      "side": 1,
+      "message": "Consider \"statistical significance\" or just \"alpha\" and refer to documentation on what it means: https://en.wikipedia.org/wiki/Statistical_significance",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 20
+      },
+      "revId": "b1b875b1c3c9b1d00b3b21ab3bfaf7db4c2bd811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39225e83_2c478fb7",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1327821
+      },
+      "writtenOn": "2021-06-03T01:15:59Z",
+      "side": 1,
+      "message": "Call this \"measurement_regex\" to make it more explicit?",
+      "range": {
+        "startLine": 215,
+        "startChar": 9,
+        "endLine": 215,
+        "endChar": 25
+      },
+      "revId": "b1b875b1c3c9b1d00b3b21ab3bfaf7db4c2bd811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
