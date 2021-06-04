@@ -13,9 +13,11 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/iterator"
 
-	"infra/cros/cmd/crosgrep/internal/swarming"
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
+	"infra/cros/cmd/crosgrep/internal/swarming/queries"
+	"infra/cros/cmd/crosgrep/internal/swarming/utils"
 )
 
 // environment variable to use for bigquer project
@@ -71,12 +73,28 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
-	vals, err := swarming.ExtractValues(ctx, client, c.model)
+	query := queries.MakeTasksQuery(client)
+	query.Bind(ctx, &queries.TasksQueryParams{
+		Model:                   c.model,
+		StartTime:               0,
+		EndTime:                 0,
+		Limit:                   0,
+		BuildBucketSafetyMargin: 0,
+	})
+	it, err := query.Iterator(ctx)
 	if err != nil {
 		return errors.Annotate(err, "extracting values from query").Err()
 	}
-	for _, row := range vals {
-		fmt.Fprintf(a.GetOut(), "%#v\n", row)
+	for {
+		var item utils.BQRow
+		err := it.Next(&item)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(a.GetOut(), "%#v\n", item)
 	}
 	return nil
 }
