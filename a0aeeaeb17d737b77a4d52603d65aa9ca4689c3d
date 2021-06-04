@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd26aaf_a29d0d8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Not done yet.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4748315d_0a010870",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Assume this is the flag to tell if repair action has already been tried for a verifier? Rename it to something move clear, e.g. recoverActionAttempted",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b5a201_8a3bf1b2",
+        "filename": "go/src/infra/cros/recovery/internal/action/base_actions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Replace dummy with sample per inclusive language, applies also to below.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe088dd_0210dba9",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Assuming verifiers can be all or a subset of actions in Actions here? It may become hard to ensure that Verifiers match with what in Actions once the plan size grow up, what do you think just adding a field isCritical in Action struct to indicate if the action should be count when we determine a plan is pass or not.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dec7eb_99ec744d",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/default.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Any reason servo_host_ping is not in the verifiers list but dut_ping is? I can see if servo_host_ssh pass we also knows servo_host_ping is good since it\u0027s dependency of servo_host_ssh, but why don\u0027t we do the same on dut_ping?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f6a5d9_475b3666",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "I think the method is changed in a later CL, consider merge 2937546 in this CL as well?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b31f05_7b32a04b",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Might be good to consider split ensureDependencies as a separated method, where runAction will just do:\n1. ensureDependencies.\n2. Run the action.\n3. Cache the result.\n4. Return result.\n\nAnd in ensureDependencies:\n1. Calls runAction for the dependency actions if not cached.\n2. Return error if any dependency failed, or pass if all passes.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8c0c44_ad935fbc",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-04T04:54:23Z",
+      "side": 1,
+      "message": "Do we only cache an action result when it\u0027s dependency of other actions?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
