@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc192ee6_f175a3d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "LGTM to the idea and overall impl is simple, have some cleanup comments.",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516e9977_96faedf5",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "All commands should be under go/src/infra/cros/cmd",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1eed1c_50bf893d",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 26,
+        "startChar": 91,
+        "endLine": 26,
+        "endChar": 99
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352ec930_d7383134",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "s//BigQuery/ be consistent",
+      "range": {
+        "startLine": 27,
+        "startChar": 83,
+        "endLine": 27,
+        "endChar": 91
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24534b60_6e2afbd0",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "s//BigQuery/",
+      "range": {
+        "startLine": 28,
+        "startChar": 56,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5373cdb7_7f0902af",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "s//pods/ no reason to capitalize",
+      "range": {
+        "startLine": 30,
+        "startChar": 75,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261fc724_bace51ff",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "Suggest Group instead of Bucket, since bucket means GS bucket",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ad524e_2c9d570c",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "Suggest using a better name? e.g. reportMetricsLoop",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 16
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2fe250_d379cb20",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "you don\u0027t have to break URL on separate line, doesn\u0027t help readability.  URLs are exceptions for line length",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bae36e_5b38dc5c",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "suggest getPodMetrics.  Note that the Golang style on getter names is for methods not functions.",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c788168_52510b1b",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "Don\u0027t use TODO context in new code, it\u0027s intended for existing code where doing a full refactor to add context is difficult to do all at once.",
+      "range": {
+        "startLine": 120,
+        "startChar": 29,
+        "endLine": 120,
+        "endChar": 33
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d25adb5_d295911a",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T01:09:49Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this conditional, the following code should work properly anyway, so it\u0027s better to eliminate special case code.",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
