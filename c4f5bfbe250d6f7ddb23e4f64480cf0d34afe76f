@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe920e2_391c8b31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-04T20:42:39Z",
+      "side": 1,
+      "message": "Changed. Lucifer isn\u0027t LUCI?",
+      "parentUuid": "f184d71d_cefe68b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba22ecb7_b95803ec",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-01T17:57:09Z",
       "side": 1,
       "message": "Are you sure this is due to the path length?  man says that bind returns ENAMETOOLONG (Filename too long) for that, not EINVAL (Invalid argument)",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a1228a_5a72f60b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-04T20:42:39Z",
+      "side": 1,
+      "message": "I\u0027m sure.\n\n```\npackage main\n\nimport (\n        \"fmt\"\n        \"net\"\n        \"strings\"\n)\n\nfunc main() {\n        path :\u003d strings.Repeat(\"a\", 200)\n        _, err :\u003d net.Listen(\"unixgram\", path)\n        fmt.Printf(\"%s\\n\", err)\n}\n```\n\nWhen run, this command produces:\n\n```\nlisten unixgram aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: bind: invalid argument\n```\n\nI added this little demo to the commit message.",
+      "parentUuid": "ba22ecb7_b95803ec",
       "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +158,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9527341d_98eb6a67",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-04T20:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd6397f_3832af0f",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c37ea5_a9e0fc87",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-04T20:42:39Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "bfc144d8_0a36f2eb",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b4ef79f_9e4ec03d",
@@ -129,6 +213,24 @@
       "writtenOn": "2021-06-01T18:00:49Z",
       "side": 1,
       "message": "Add comments with some context",
+      "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18499a45_419a9f19",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-04T20:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4ef79f_9e4ec03d",
       "revId": "c4f5bfbe250d6f7ddb23e4f64480cf0d34afe76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
