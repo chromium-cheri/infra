@@ -13,9 +13,10 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/iterator"
 
-	"infra/cros/cmd/crosgrep/internal/swarming"
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
+	"infra/cros/cmd/crosgrep/internal/swarming/queries"
 )
 
 // BrokenBy is a command that identifies the last successful task to run
@@ -71,12 +72,26 @@ func (c *brokenByCmd) innerRun(a subcommands.Application, args []string, env sub
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
-	vals, err := swarming.GetBrokenBy(ctx, client, c.botID, 0, 0)
+	query := queries.MakeBrokenBy(client)
+	query.Bind(ctx, &queries.BrokenByParams{
+		BotID:     c.botID,
+		StartTime: 0,
+		EndTime:   0,
+	})
+	it, err := query.Iterator(ctx)
 	if err != nil {
 		return errors.Annotate(err, "extracting values from query").Err()
 	}
-	for _, row := range vals {
-		fmt.Fprintf(a.GetOut(), "%#v\n", row)
+	for {
+		var item map[string]bigquery.Value
+		err := it.Next(&item)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(a.GetOut(), "%#v\n", item)
 	}
 	return nil
 }
