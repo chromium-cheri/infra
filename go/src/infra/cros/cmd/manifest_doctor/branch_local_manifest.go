@@ -145,6 +145,43 @@ type projectInfo struct {
 	path string
 }
 
+var readFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string) (localManifestBranchMetadata, bool) {
+	bm := localManifestBranchMetadata{
+		ProjectToPrevSHA: make(map[string]string),
+	}
+	docExists := true
+	if dsClient != nil {
+		bmDoc := dsClient.Doc(fmt.Sprintf("%s/%s", firestoreCollection, branch))
+		if docsnap, err := bmDoc.Get(ctx); err != nil {
+			errorCode, ok := status.FromError(err)
+			if ok && errorCode.Code() == codes.NotFound {
+				docExists = false
+				LogErr("no history for branch %s, not skipping", branch)
+			} else {
+				LogErr(errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
+			}
+		} else {
+			docsnap.DataTo(&bm)
+		}
+	}
+	return bm, docExists
+}
+
+var writeFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string, docExists bool, bm localManifestBranchMetadata) {
+	if dsClient != nil {
+		bmDoc := dsClient.Doc(fmt.Sprintf("%s/%s", firestoreCollection, branch))
+		if docExists {
+			if _, err := bmDoc.Set(ctx, bm); err != nil {
+				LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			}
+		} else {
+			if _, err := bmDoc.Create(ctx, bm); err != nil {
+				LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			}
+		}
+	}
+}
+
 // pinLocalManifest returns whether or not local_manifest.xml in the specified
 // the project/branch is up to date (false if the file does not exist), and
 // a potential error.
@@ -276,26 +313,8 @@ func BranchLocalManifests(ctx context.Context, authedClient *http.Client, dsClie
 			errs = append(errs, errors.Annotate(err, "failed to get current SHA for branch %s in %s", branch, manifestInternalProject).Err())
 		}
 
-		// Load optimization data from Firestore.
-		bm := localManifestBranchMetadata{
-			ProjectToPrevSHA: make(map[string]string),
-		}
-		var bmDoc *firestore.DocumentRef
-		docExists := true
-		if dsClient != nil {
-			bmDoc = dsClient.Doc(fmt.Sprintf("%s/%s", firestoreCollection, branch))
-			if docsnap, err := bmDoc.Get(ctx); err != nil {
-				errorCode, ok := status.FromError(err)
-				if ok && errorCode.Code() == codes.NotFound {
-					docExists = false
-					LogErr("no history for branch %s, not skipping", branch)
-				} else {
-					LogErr(errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
-				}
-			} else {
-				docsnap.DataTo(&bm)
-			}
-		}
+		// Read optimization data from Firestore.
+		bm, docExists := readFirestoreData(ctx, dsClient, branch)
 
 		for _, project := range projectInfos {
 			// If the SHA for the reference manifest hasn't changed since the last update, no need to reprocess this
@@ -318,16 +337,8 @@ func BranchLocalManifests(ctx context.Context, authedClient *http.Client, dsClie
 		}
 
 		// Write optimization data.
-		if !dryRun && dsClient != nil {
-			if docExists {
-				if _, err := bmDoc.Set(ctx, bm); err != nil {
-					LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
-				}
-			} else {
-				if _, err := bmDoc.Create(ctx, bm); err != nil {
-					LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
-				}
-			}
+		if !dryRun {
+			writeFirestoreData(ctx, dsClient, branch, docExists, bm)
 		}
 	}
 	fmt.Printf("%v\n", errs)

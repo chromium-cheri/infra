@@ -8,6 +8,8 @@ package main
 import (
 	"context"
 	"fmt"
+	"reflect"
+	"strconv"
 	"testing"
 
 	"infra/cros/internal/assert"
@@ -16,6 +18,7 @@ import (
 	"infra/cros/internal/repo"
 	rh "infra/cros/internal/repoharness"
 
+	"cloud.google.com/go/firestore"
 	"github.com/golang/mock/gomock"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
 	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
@@ -45,7 +48,8 @@ const (
 )
 
 var (
-	branches = []string{
+	ignoreBranch = "stabilize-13852.B"
+	branches     = []string{
 		"main",
 		"release-R89-13729.B",
 		"release-R90-13816.B",
@@ -53,7 +57,7 @@ var (
 		"stabilize-13851.B",
 		// Extra branch that we will NOT create a local_manifest.xml for, to
 		// ensure that the tool ignores such branches gracefully.
-		"stabilize-13852.B",
+		ignoreBranch,
 	}
 )
 
@@ -98,13 +102,13 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 		Project:  "chromeos/manifest-internal",
 		RefsPath: "refs/heads/",
 	}
-	response := make(map[string]string)
-	for _, branch := range branches {
-		response[git.NormalizeRef(branch)] = "123"
+	branchSHAs := make(map[string]string)
+	for i, branch := range branches {
+		branchSHAs[git.NormalizeRef(branch)] = strconv.Itoa(i)
 	}
 	gitilesMock.EXPECT().Refs(gomock.Any(), gerrit.RefsRequestEq(manifestInternalRequest)).Return(
 		&gitilespb.RefsResponse{
-			Revisions: response,
+			Revisions: branchSHAs,
 		},
 		nil,
 	)
@@ -114,7 +118,7 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			RefsPath: "refs/heads/" + branch,
 		}
 		response := map[string]string{
-			branch: "123",
+			git.NormalizeRef(branch): "123",
 		}
 		gitilesMock.EXPECT().Refs(gomock.Any(), gerrit.RefsRequestEq(req)).Return(
 			&gitilespb.RefsResponse{
@@ -122,6 +126,29 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			},
 			nil,
 		)
+	}
+
+	// Mock readFirestoreData and writeFirestoreData
+	readFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string) (localManifestBranchMetadata, bool) {
+		// Set SHA to something out of bounds for our mocked gitiles call to force updates.
+		bm := localManifestBranchMetadata{
+			ProjectToPrevSHA: map[string]string{
+				fooProject.Name: "-1",
+			},
+		}
+		return bm, true
+	}
+	writeFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string, docExists bool, bm localManifestBranchMetadata) {
+		expectedSHA := "-1"
+		if branch != ignoreBranch {
+			expectedSHA = branchSHAs[git.NormalizeRef(branch)]
+		}
+		expected := localManifestBranchMetadata{
+			ProjectToPrevSHA: map[string]string{
+				fooProject.Name: expectedSHA,
+			},
+		}
+		assert.Assert(t, reflect.DeepEqual(expected, bm))
 	}
 
 	for _, branch := range branches {
@@ -157,7 +184,7 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			assert.NilError(t, harness.CreateRemoteRef(remoteFooProject, branch, ""))
 		}
 		// Create local_manifest.xml files in appropriate branches.
-		if branch != "stabilize-13852.B" {
+		if branch != ignoreBranch {
 			_, err = harness.AddFile(remoteFooProject, branch, localManifestFile)
 			assert.NilError(t, err)
 		}
