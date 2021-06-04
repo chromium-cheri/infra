@@ -86,6 +86,7 @@ type getJob struct {
 	waitForJobMixin
 	downloadResultsMixin
 	downloadArtifactsMixin
+	analyzeExperimentMixin
 	name string
 }
 
@@ -107,6 +108,7 @@ func (gj *getJob) RegisterFlags(p Param) {
 	uc := gj.baseCommandRun.RegisterFlags(p)
 	gj.downloadResultsMixin.RegisterFlags(&gj.Flags, uc)
 	gj.downloadArtifactsMixin.RegisterFlags(&gj.Flags, uc)
+	gj.analyzeExperimentMixin.RegisterFlags(&gj.Flags, uc)
 
 	gj.Flags.StringVar(&gj.name, "name", "", text.Doc(`
 		Required; the name of the job to get information about.
@@ -147,6 +149,9 @@ func (gj *getJob) Run(ctx context.Context, a subcommands.Application, args []str
 	if err := gj.doDownloadArtifacts(ctx, os.Stdout, httpClient, gj.workDir, resp); err != nil {
 		return err
 	}
+	if err := gj.doAnalyzeExperiment(ctx, os.Stdout, gj.workDir, resp); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -154,6 +159,7 @@ type waitJob struct {
 	baseCommandRun
 	downloadResultsMixin
 	downloadArtifactsMixin
+	analyzeExperimentMixin
 	quiet bool
 	name  string
 }
@@ -179,6 +185,7 @@ func (wj *waitJob) RegisterFlags(p Param) {
 	uc := wj.baseCommandRun.RegisterFlags(p)
 	wj.downloadResultsMixin.RegisterFlags(&wj.Flags, uc)
 	wj.downloadArtifactsMixin.RegisterFlags(&wj.Flags, uc)
+	wj.analyzeExperimentMixin.RegisterFlags(&wj.Flags, uc)
 	wj.Flags.StringVar(&wj.name, "name", "", text.Doc(`
 		Required; the name of the job to poll.
 		Example: "-name=XXXXXXXXXXXXXX"
@@ -222,6 +229,9 @@ func (wj *waitJob) Run(ctx context.Context, a subcommands.Application, args []st
 		return err
 	}
 	if err := wj.doDownloadArtifacts(ctx, os.Stdout, httpClient, wj.workDir, job); err != nil {
+		return err
+	}
+	if err := wj.doAnalyzeExperiment(ctx, os.Stdout, wj.workDir, job); err != nil {
 		return err
 	}
 	return nil
