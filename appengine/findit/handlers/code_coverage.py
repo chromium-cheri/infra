@@ -1546,6 +1546,20 @@ class ServeCodeCoverageData(BaseHandler):
             builder=builder)
 
     def _GetLineToData(report, path, metadata):
+      """Returns a sorted list of tuples, sorted by line number, where the first
+      element of tuple represents the line number and the second element is a 
+      dict with following structure
+      
+      {
+        'line': (String) Contains the whole text of the line.
+        'count': (Int) Execution count of the line.
+        'regions': (List) Present only if a line is partially covered. This is 
+                the output of _SplitLineIntoRegions().
+        'is_partially_covered': (Boolean) True if a line can be split into
+                regions of covered/uncovered blocks. False otherwise.            
+      }
+
+      """
       line_to_data = collections.defaultdict(dict)
       if metadata.get('revision', ''):
         gs_path = _ComposeSourceFileGsPath(report, path, metadata['revision'])
