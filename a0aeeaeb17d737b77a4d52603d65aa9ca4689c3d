@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94741bb0_f1f8b6ed",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "The UsageLine should include the regular arguments, example\n\n local-repair UNIT_NAME",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4748315d_0a010870",
         "filename": "go/src/infra/cros/recovery/internal/action/action.go",
         "patchSetId": 6
@@ -88,6 +111,276 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c0bb47f_275d4cf7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Use strconv not fmt",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a81dc4_2f04ce64",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "s//reply/",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b64f342_cd2240cd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "This is not an SSH client.  Lying is bad.\n\nIt looks like what you want is a CreateDUTSSHPool() function that returns the pool and make Run() a function that takes a pool",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f8f292_492d86e8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Don\u0027t need the cast",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a356deab_7be62d32",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "This is overkill since all you need is the string, so just use the string?  instead of doing a bunch of stuff just to get the exact same string back",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbb51b4_330f17b1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Don\u0027t need \\n",
+      "range": {
+        "startLine": 74,
+        "startChar": 72,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1272de11_be8bfd5e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Avoid output arguments.  It doesn\u0027t even look necessary in this case, you can make the result entirely inside this function and return it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 52,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec77d48d_9e4be913",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Conventional way to make buffers is\n\n var x bytes.Buffer\n \nSee example https://pkg.go.dev/bytes#Buffer",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed686c9_5e6cb076",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "This is unnecessary?  Just do stdOut.String()",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c773cde0_62d56f80",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "What is this for?  ping will already check hostname lookup",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6902cc_843390c0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "This makes ping ALWAYS take at least 8 seconds to run.  Ping does not exit if the first one succeeds, it will do the entire count.  Strongly recommend against.",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fdafd9_d1303f85",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Doc comments should all start with the name, e.g. Run, CallServod\n\nespecially for public/exported names",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24f6a5d9_475b3666",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
         "patchSetId": 6
@@ -133,6 +426,57 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Do we only cache an action result when it\u0027s dependency of other actions?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39da5af2_b3c90db8",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "merge with if line",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454e5eb4_39b348df",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "don\u0027t capitalize error messages because they will get composed into other strings later, like log messages or wrapped errors.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e1f549_beabde6a",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "better to just add `Close() error` here.  Semantically, it\u0027s not the same as closing an io stream.",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

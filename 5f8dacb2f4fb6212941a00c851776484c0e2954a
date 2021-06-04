@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc7a7de_8b6e4970",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9862fe4_e27932e9",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304c348f_0cdd8efd",
@@ -155,6 +179,24 @@
       "side": 1,
       "message": "explain above",
       "parentUuid": "91c55860_0b08977c",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e3958b_eb8c2016",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "I recommend against using envvars to replace arguments  As I said, for convenience you should use shell variables instead of envvars\n\nThis is better \n\n $ x\u003dchromeos1-row4-rack1-host4\n $ mallet local-repair $x\n\nthan\n\n export RECOVERY_UNIT\u003dchromeos1-row4-rack1-host4\n mallet local-repair",
+      "parentUuid": "0ff720d4_f67dbabd",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -442,6 +484,24 @@
       "side": 1,
       "message": "Forget to add that set of plans will be different based on task which will do different execution.",
       "parentUuid": "b43cece8_a8c2fe7e",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d103417_3a44ea96",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-04T22:58:26Z",
+      "side": 1,
+      "message": "If you\u0027re going to deploy and audit too, maybe recovery is a bad name for the package",
+      "parentUuid": "d44772e4_5309e5ca",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
