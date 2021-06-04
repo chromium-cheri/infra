@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053190f0_4e1d5f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-04T21:29:26Z",
+      "side": 1,
+      "message": "Thanks for adding documentation! Some comments on style.",
+      "revId": "5f02e56571b0c3826e57599bac653bd1832314d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e625d124_228019ca",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-04T21:29:26Z",
+      "side": 1,
+      "message": "Per styleguide: go/pystyle#docstrings\n\n\"A docstring should be organized as a summary line (one physical line not exceeding 80 characters) terminated by a period, question mark, or exclamation point. When *writing more (encouraged)*, this must be followed by a blank line, followed by the rest of the docstring starting at the same cursor position as the first quote of the first line. There are more formatting guidelines for docstrings below.\"\n\nCan you separate the sentence to one summary line and following texts?",
+      "range": {
+        "startLine": 1549,
+        "startChar": 9,
+        "endLine": 1551,
+        "endChar": 35
+      },
+      "revId": "5f02e56571b0c3826e57599bac653bd1832314d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f391ab4e_2ccf5a63",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-04T21:29:26Z",
+      "side": 1,
+      "message": "nit: Suggest use standard python type literals, such as str, int, list, bool, etc.",
+      "range": {
+        "startLine": 1554,
+        "startChar": 17,
+        "endLine": 1554,
+        "endChar": 23
+      },
+      "revId": "5f02e56571b0c3826e57599bac653bd1832314d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
