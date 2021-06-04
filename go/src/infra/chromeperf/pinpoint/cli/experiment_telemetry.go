@@ -263,6 +263,9 @@ func waitAndDownloadJob(e *experimentTelemetryRun,
 	if err := e.doDownloadArtifacts(ctx, os.Stdout, httpClient, e.workDir, j); err != nil {
 		return err
 	}
+	if err := e.doAnalyzeExperiment(ctx, os.Stdout, e.workDir, j); err != nil {
+		return err
+	}
 	return nil
 }
 
