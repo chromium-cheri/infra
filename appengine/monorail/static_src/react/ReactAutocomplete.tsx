@@ -51,7 +51,6 @@ export function ReactAutocomplete<T>(
   return <Autocomplete
     id={label}
     autoHighlight
-    autoSelect
     filterOptions={_filterOptions(getOptionDescription)}
     filterSelectedOptions
     freeSolo
