@@ -33,6 +33,24 @@
       "message": "does \"base|exp\" mean \"base or exp\" or does it mean e.g. Sprintf(\"%s|%s\", base, exp)?",
       "revId": "8bdc03d74e86f586412ccb8f2e047085a51c56e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192161ae_491347ea",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-04T21:57:09Z",
+      "side": 1,
+      "message": "Updated (base or exp)\n\nThe typing stuff also makes this more clear",
+      "parentUuid": "2b22559c_fa1b6299",
+      "revId": "8bdc03d74e86f586412ccb8f2e047085a51c56e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
