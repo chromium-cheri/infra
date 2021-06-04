@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ed2861_a9c87550",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db1eed1c_50bf893d",
+      "range": {
+        "startLine": 26,
+        "startChar": 91,
+        "endLine": 26,
+        "endChar": 99
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352ec930_d7383134",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-04T01:09:49Z",
       "side": 1,
       "message": "s//BigQuery/ be consistent",
+      "range": {
+        "startLine": 27,
+        "startChar": 83,
+        "endLine": 27,
+        "endChar": 91
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04a2d2a_79ca13e3",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352ec930_d7383134",
       "range": {
         "startLine": 27,
         "startChar": 83,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "374d9589_57edacbe",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24534b60_6e2afbd0",
+      "range": {
+        "startLine": 28,
+        "startChar": 56,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5373cdb7_7f0902af",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-06-04T01:09:49Z",
       "side": 1,
       "message": "s//pods/ no reason to capitalize",
+      "range": {
+        "startLine": 30,
+        "startChar": 75,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80c0f21_8e5dd1ee",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5373cdb7_7f0902af",
       "range": {
         "startLine": 30,
         "startChar": 75,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c64ee5_061fd4da",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261fc724_bace51ff",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ad524e_2c9d570c",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-06-04T01:09:49Z",
       "side": 1,
       "message": "Suggest using a better name? e.g. reportMetricsLoop",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 16
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "186734cf_7312f322",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ad524e_2c9d570c",
       "range": {
         "startLine": 92,
         "startChar": 1,
@@ -190,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a142d430_603f33fe",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a2fe250_d379cb20",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27bae36e_5b38dc5c",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-06-04T01:09:49Z",
       "side": 1,
       "message": "suggest getPodMetrics.  Note that the Golang style on getter names is for methods not functions.",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95db87e_5e655c18",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27bae36e_5b38dc5c",
       "range": {
         "startLine": 118,
         "startChar": 5,
@@ -236,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ffbe5d_9d7b2780",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c788168_52510b1b",
+      "range": {
+        "startLine": 120,
+        "startChar": 29,
+        "endLine": 120,
+        "endChar": 33
+      },
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d25adb5_d295911a",
@@ -249,6 +459,24 @@
       "writtenOn": "2021-06-04T01:09:49Z",
       "side": 1,
       "message": "I don\u0027t think you need this conditional, the following code should work properly anyway, so it\u0027s better to eliminate special case code.",
+      "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f3d83c_36664adb",
+        "filename": "go/src/infra/cros/fleet/k8s-management/metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-04T01:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d25adb5_d295911a",
       "revId": "bedacf5427cdd276bbcd1c7a72852397400cbcca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
