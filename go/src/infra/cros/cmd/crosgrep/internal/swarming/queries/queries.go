@@ -8,7 +8,6 @@ import (
 	"context"
 	"time"
 
-	"infra/cros/cmd/crosgrep/internal/swarming"
 	"infra/cros/cmd/crosgrep/internal/swarming/query"
 
 	"cloud.google.com/go/bigquery"
@@ -114,10 +113,10 @@ func RunTaskQuery(ctx context.Context, client *bigquery.Client, params *TaskQuer
 		params.EndTime = time.Now().Unix() + 1
 	}
 	if params.Limit == 0 {
-		params.Limit = swarming.SwarmingTasksLimit
+		params.Limit = 10000
 	}
 	if params.BuildBucketSafetyMargin == 0 {
-		params.BuildBucketSafetyMargin = swarming.BuildBucketSafetyMarginSeconds
+		params.BuildBucketSafetyMargin = 15000
 	}
 	sql, err := query.InstantiateSQLQuery(ctx, brokenByTemplate, params)
 	if err != nil {
