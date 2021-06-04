@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3043ed24_2f7eb090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:32:49Z",
+      "side": 1,
+      "message": "Maybe extract output.properties from query?",
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60c8d34_29ea5101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:32:49Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa773968_7bf837cb",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:32:49Z",
+      "side": 1,
+      "message": "empty line",
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84a7b90_795a3d17",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:32:49Z",
+      "side": 1,
+      "message": "move to CL which used it",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
