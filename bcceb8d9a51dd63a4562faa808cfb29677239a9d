@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbff10f6_01f214c2",
+        "filename": "infra/config/subprojects/tarballs.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2021-06-04T08:57:57Z",
+      "side": 1,
+      "message": "I think this condition cannot be satisfied by the single 8-core 18.04 machine in the pool. Thus the bot has been purple for a while. (Instead of red, which is a separate issue.)",
+      "revId": "bcceb8d9a51dd63a4562faa808cfb29677239a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
