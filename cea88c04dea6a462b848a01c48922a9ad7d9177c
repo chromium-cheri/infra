@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055913da_d7de40ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-06-04T22:04:44Z",
+      "side": 1,
+      "message": "hi! this CL, probably, caused 2 tree closures due to flake. Can you revert it?",
+      "revId": "cea88c04dea6a462b848a01c48922a9ad7d9177c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
