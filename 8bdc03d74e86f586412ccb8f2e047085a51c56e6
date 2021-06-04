@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487e899c_97b6f12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-04T18:08:53Z",
+      "side": 1,
+      "message": "If you want to be even more safe with these map keys, you can alias the built-in string type in Go:\n\nhttps://play.golang.org/p/FAf_Md0m0OB\n\nThat way the compiler prevents you from accidentally using the wrong kind of key (even though they\u0027re all strings under the hood).  It\u0027s a little more paper work to fill out compared to just using string, but something to consider especially if you decide to export any of these maps for other packages to access.\n\n",
+      "revId": "8bdc03d74e86f586412ccb8f2e047085a51c56e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b22559c_fa1b6299",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-04T18:08:53Z",
+      "side": 1,
+      "message": "does \"base|exp\" mean \"base or exp\" or does it mean e.g. Sprintf(\"%s|%s\", base, exp)?",
+      "revId": "8bdc03d74e86f586412ccb8f2e047085a51c56e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
