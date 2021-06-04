@@ -33,7 +33,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 )
 
-const MaxConcurrency = 5
+const MaxConcurrency = 2
 
 type experimentTelemetryRun struct {
 	experimentBaseRun
