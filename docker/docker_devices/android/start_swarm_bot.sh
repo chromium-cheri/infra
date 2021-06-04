@@ -42,9 +42,9 @@ su -c "/usr/bin/curl -sSLOJ $SWARM_URL" chrome-bot
 echo "Starting $SWARM_ZIP"
 # Run the swarming bot in the background, and immediately wait for it. This
 # allows the signal trapping to actually work.
-# Test out python3 on a single host on dev.
+# Test out python3 on device{1, 2, 3}.
 # TODO(crbug.com/1012230): Move all bots to python3.
-if [[ "$(hostname -s)" = "build1-h9"* ]]; then
+if [[ "$(hostname -s)" =~ "--device"[1-3] ]]; then
   py_bin="/usr/bin/python3"
 else
   py_bin="/usr/bin/python"

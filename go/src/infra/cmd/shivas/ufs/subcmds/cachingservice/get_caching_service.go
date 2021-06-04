@@ -49,7 +49,7 @@ Gets the CachingService and prints the output in the user-specified format.`,
 		c.Flags.BoolVar(&c.keysOnly, "keys", false, cmdhelp.KeysOnlyText)
 
 		c.Flags.Var(flag.StringSlice(&c.states), "state", "Name(s) of a state to filter by. Can be specified multiple times."+cmdhelp.StateFilterHelpText)
-		c.Flags.Var(flag.StringSlice(&c.subnets), "subnet", "Name(s) of a subnet to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.subnets), "subnets", "Name(s) of a subnet to filter by. Can be specified multiple times.")
 		return c
 	},
 }
@@ -111,7 +111,7 @@ func (c *getCachingService) innerRun(a subcommands.Application, args []string, e
 func (c *getCachingService) formatFilters() []string {
 	filters := make([]string, 0)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.StateFilterName, c.states)...)
-	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SubnetFilterName, c.subnets)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.SubnetsFilterName, c.subnets)...)
 	return filters
 }
 
