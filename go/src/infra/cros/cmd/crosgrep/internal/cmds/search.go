@@ -13,16 +13,16 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/iterator"
 
-	"infra/cros/cmd/crosgrep/internal/swarming"
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
+	"infra/cros/cmd/crosgrep/internal/swarming/queries"
 )
 
-// environment variable to use for bigquer project
-const crosgrepBqProjectEnvvar = "CROSGREP_BQ_PROJECT"
+// CrosgrepBQProjectEnvvar is the nvironment variable to use for bigquery project.
+const crosgrepBQProjectEnvvar = "CROSGREP_BQ_PROJECT"
 
-// ListAllTasks is a command that lists some swarming tasks in an
-// arbitrary way.
+// ListAllTasks is a command that lists some swarming tasks in a given time range.
 var ListAllTasks = &subcommands.Command{
 	UsageLine: `list-all-tasks`,
 	ShortDesc: "List all the swarming tasks.",
@@ -38,6 +38,7 @@ var ListAllTasks = &subcommands.Command{
 	},
 }
 
+// ListAllTasksCmd is a command object that contains the values of command line arguments.
 type listAllTasksCmd struct {
 	subcommands.CommandRunBase
 	logLevel  string
@@ -45,15 +46,16 @@ type listAllTasksCmd struct {
 	model     string
 }
 
-// getBqProject returns the cloud project for bigquery explicitly specified on the command line
+// GetBqProject returns the cloud project for bigquery explicitly specified on the command line
 // or taken from the CROSGREP_BQ_PROJECT environment variable if no flag is provided.
 func (c *listAllTasksCmd) getBqProject() string {
 	if c.bqProject == "" {
-		return os.Getenv(crosgrepBqProjectEnvvar)
+		return os.Getenv(crosgrepBQProjectEnvvar)
 	}
 	return c.bqProject
 }
 
+// Run is the main entrypoint for the list all tasks command. It returns an exit status.
 func (c listAllTasksCmd) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err)
@@ -62,6 +64,7 @@ func (c listAllTasksCmd) Run(a subcommands.Application, args []string, env subco
 	return 0
 }
 
+// InnerRun has the main logic for the list all tasks command. It returns a go-level error.
 func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
 	if err := logging.SetLevel(c.logLevel); err != nil {
@@ -71,12 +74,28 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
-	vals, err := swarming.ExtractValues(ctx, client, c.model)
+	query := queries.MakeTasksQuery(client)
+	query.Bind(ctx, &queries.TasksQueryParams{
+		Model:                   c.model,
+		StartTime:               0,
+		EndTime:                 0,
+		Limit:                   0,
+		BuildBucketSafetyMargin: 0,
+	})
+	it, err := query.Iterator(ctx)
 	if err != nil {
 		return errors.Annotate(err, "extracting values from query").Err()
 	}
-	for _, row := range vals {
-		fmt.Fprintf(a.GetOut(), "%#v\n", row)
+	for {
+		var item map[string]bigquery.Value
+		err := it.Next(&item)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(a.GetOut(), "%#v\n", item)
 	}
 	return nil
 }
