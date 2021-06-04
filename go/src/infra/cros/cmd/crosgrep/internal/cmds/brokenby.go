@@ -51,7 +51,7 @@ type brokenByCmd struct {
 // or taken from the CROSGREP_BQ_PROJECT environment variable if no flag is provided.
 func (c *brokenByCmd) getBqProject() string {
 	if c.bqProject == "" {
-		return os.Getenv(crosgrepBqProjectEnvvar)
+		return os.Getenv(crosgrepBQProjectEnvvar)
 	}
 	return c.bqProject
 }
