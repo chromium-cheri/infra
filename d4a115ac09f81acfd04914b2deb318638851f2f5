@@ -16,6 +16,24 @@
       "message": "What specific errors are you seeing?\n\nIf you\u0027re getting ratelimited by the API you\u0027re calling, this fix is probably appropriate.\n\nIf you\u0027re getting some kind of error from within the cli code itself, there may be a concurrency bug and this fix wouldn\u0027t be reliable.",
       "revId": "d4a115ac09f81acfd04914b2deb318638851f2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d79183c_232e2117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-04T20:49:15Z",
+      "side": 1,
+      "message": "I\u0027m getting a 504, so it\u0027s probably the API.",
+      "parentUuid": "e1462281_b6eddad2",
+      "revId": "d4a115ac09f81acfd04914b2deb318638851f2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
