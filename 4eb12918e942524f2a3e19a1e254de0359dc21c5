@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a273a04c_2a54b810",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-04T09:58:45Z",
+      "side": 1,
+      "message": "unfortunately, we do need to read such entities. For now this service only allows to merge alert groups that was created by the main dashboard. AFAIK there are plans to migrate whole alert_groups/anomaly logic here and then migrate to the spanner.",
+      "parentUuid": "60780744_5dcf4cb3",
+      "revId": "4eb12918e942524f2a3e19a1e254de0359dc21c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af549784_0299ec77",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-03T20:12:39Z",
       "side": 1,
       "message": "[here, and the Anomaly DAO too]\n\nThis contradicts advice from gophers: https://blog.golang.org/context-and-structs\n\nIs it necessary to keep a reference to a Context in this struct, or you can you plumb it through the call stack instead?",
+      "revId": "4eb12918e942524f2a3e19a1e254de0359dc21c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b7863_5e9c0d6f",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group_dao.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-04T09:58:45Z",
+      "side": 1,
+      "message": "Thanks for pointing to it! I didn\u0027t know. Done",
+      "parentUuid": "af549784_0299ec77",
       "revId": "4eb12918e942524f2a3e19a1e254de0359dc21c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
