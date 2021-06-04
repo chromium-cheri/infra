@@ -2,9 +2,72 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package swarming
+package queries
 
-// buildBucketSafetyMarginSeconds is the number of seconds to back off.
+import (
+	"errors"
+	"time"
+
+	"infra/cros/cmd/crosgrep/internal/swarming/query"
+	"infra/cros/cmd/crosgrep/internal/swarming/utils"
+)
+
+// DefaultOffsetFromPresent is the amount of time that we look into the past
+// for a possible task by default.
+// We set it to ten days in seconds.
+const defaultOffsetFromPresent = -10 * 24 * 3600
+
+// BrokenByParams are all the parameters necessary to determine which task broke a DUT when
+type BrokenByParams struct {
+	BotID     string
+	StartTime int64
+	EndTime   int64
+}
+
+// Normalize takes the parameters for BrokenBy, validates them, and provides default values.
+func (p *BrokenByParams) Normalize() error {
+	if p.BotID == "" {
+		return errors.New("Normalize: BrokenBy requires non-empty BotID")
+	}
+	p.BotID = utils.ToBotName(p.BotID)
+	if p.StartTime == 0 {
+		p.StartTime = time.Now().Unix() - 3600
+	}
+	if p.EndTime == 0 {
+		p.EndTime = time.Now().Unix() + 1
+	}
+	return nil
+}
+
+// MakeBrokenBy is a fixed query that finds the last successful task to execute on a given host.
+var MakeBrokenBy = query.NewQueryMaker(
+	"brokenBy",
+	`
+SELECT
+  TRS.bot.bot_id,
+  BUILDS.id AS bbid,
+  TRS.task_id,
+  UNIX_SECONDS(TRS.end_time),
+  (SELECT ARRAY_TO_STRING(values, ",") FROM TRS.bot.dimensions WHERE key = "label-model" LIMIT 1)
+    AS model,
+FROM {{$tick}}chromeos-swarming.swarming.task_results_summary{{$tick}} AS TRS
+  LEFT OUTER JOIN
+    {{$tick}}cr-buildbucket.chromeos.builds{{$tick}} AS BUILDS
+    ON TRS.task_id = BUILDS.infra.swarming.task_id
+WHERE
+  REGEXP_CONTAINS(TRS.bot.bot_id, r'^(?i)crossk[-]')
+  AND TRS.exit_code = 0
+  AND {{.BotID | printf "%q"}} = TRS.bot.bot_id
+  AND {{.StartTime | printf "%d"}} <= UNIX_SECONDS(TRS.end_time)
+  AND {{.EndTime | printf "%d"}}  > UNIX_SECONDS(TRS.end_time)
+  AND {{.StartTime | printf "%d"}} <= UNIX_SECONDS(BUILDS.end_time) + 15000
+  AND {{.EndTime | printf "%d"}}  > UNIX_SECONDS(BUILDS.end_time) - 15000
+ORDER BY TRS.end_time DESC
+LIMIT 1
+`,
+)
+
+// BuildBucketSafetyMarginSeconds is the number of seconds to back off.
 // In our queries, the time range applies to the end_time of the swarming task and
 // not the buildbucket task. Therefore, in order to make sure that we don't miss
 // any entries for buildbucket associated with swarming records, we use a fixed
@@ -31,12 +94,30 @@ type TasksQueryParams struct {
 	BuildBucketSafetyMargin int64
 }
 
-// TmplTasksQuery is a SQL template that extracts information about swarming tasks
+// Normalize takes a TasksQueryParams and supplies default values.
+func (p *TasksQueryParams) Normalize() error {
+	// P.Model may be empty or non-empty. A non-empty model means that all
+	// models are permitted.
+	if p.StartTime == 0 {
+		p.StartTime = time.Now().Unix() - 3600
+	}
+	if p.EndTime == 0 {
+		p.EndTime = time.Now().Unix() + 1
+	}
+	if p.Limit == 0 {
+		p.Limit = 10000
+	}
+	if p.BuildBucketSafetyMargin == 0 {
+		p.BuildBucketSafetyMargin = 15000
+	}
+	return nil
+}
+
+// MakeTasksQuery is a query factory based on a SQL template that extracts information about swarming tasks
 // and their corresponding buildbucket tasks.
-var tmplTasksQuery = templateOrPanic(
+var MakeTasksQuery = query.NewQueryMaker(
 	"tasksQuery",
-	tmplPreamble+
-		`
+	`
 SELECT
   TRS.bot.bot_id,
   BUILDS.id AS bbid,
