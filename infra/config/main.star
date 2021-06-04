@@ -96,7 +96,7 @@ luci.project(
 # Per-service tweaks.
 luci.logdog(
     gs_bucket = "chromium-luci-logdog",
-    cloud_logging_project = "luci-logdog",
+    cloud_logging_project = "chrome-infra-logs",
     use_global_logdog_account = True,
 )
 luci.milo(
