@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3517fb53_c8632601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-06-04T17:24:07Z",
+      "side": 1,
+      "message": "Two nits, but LGTM",
+      "revId": "061489db5861bad99cde366a2d3a68fd6e0605f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2e6ef1_7ab87329",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-06-04T17:24:07Z",
+      "side": 1,
+      "message": "Here you decide to use \u0027mu\u0027 alias and not elsewhere. I don\u0027t really mind either way but prefer it to be consistent.",
+      "revId": "061489db5861bad99cde366a2d3a68fd6e0605f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c706d77_4cc4cd1a",
+        "filename": "go/src/infra/cros/internal/manifestutil/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-06-04T17:24:07Z",
+      "side": 1,
+      "message": "Prefer the new load tests in a stacked change...",
+      "revId": "061489db5861bad99cde366a2d3a68fd6e0605f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
