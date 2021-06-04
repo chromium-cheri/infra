@@ -16,6 +16,24 @@
       "message": "I think this condition cannot be satisfied by the single 8-core 18.04 machine in the pool. Thus the bot has been purple for a while. (Instead of red, which is a separate issue.)",
       "revId": "bcceb8d9a51dd63a4562faa808cfb29677239a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467dae4d_bc0d1b98",
+        "filename": "infra/config/subprojects/tarballs.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-06-04T09:24:33Z",
+      "side": 1,
+      "message": "true. Fix https://chrome-internal-review.googlesource.com/c/infradata/config/+/3888483",
+      "parentUuid": "cbff10f6_01f214c2",
+      "revId": "bcceb8d9a51dd63a4562faa808cfb29677239a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
