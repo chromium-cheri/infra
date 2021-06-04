@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b771bf9_1312434b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:39:51Z",
+      "side": 1,
+      "message": "please group and made new type to better track as param\n+descriptions",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "54eb47f4c16aaca566667f13560887339185a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6dbadb_709d25b9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:39:51Z",
+      "side": 1,
+      "message": "description?",
+      "revId": "54eb47f4c16aaca566667f13560887339185a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d2d4d7_c67d5fdf",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:39:51Z",
+      "side": 1,
+      "message": "description?",
+      "revId": "54eb47f4c16aaca566667f13560887339185a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539ce239_d540cadc",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-04T18:39:51Z",
+      "side": 1,
+      "message": "description?",
+      "revId": "54eb47f4c16aaca566667f13560887339185a931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
