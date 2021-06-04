@@ -71,7 +71,7 @@ export class MrReactAutocomplete extends connectStore(LitElement) {
   updated(changedProperties: Map<string | number | symbol, unknown>): void {
     super.updated(changedProperties);
 
-    const options = this._options();
+    const options = this._options().slice(0, 100);
 
     const theme = createMuiTheme({
       palette: {

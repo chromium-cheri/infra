@@ -53,7 +53,7 @@ export function ReactAutocomplete<T>(
     autoHighlight
     autoSelect
     filterOptions={_filterOptions(getOptionDescription)}
-    filterSelectedOptions
+    filterSelectedOptions={multiple}
     freeSolo
     getOptionLabel={getOptionLabel}
     multiple={multiple}
@@ -78,6 +78,9 @@ function _filterOptions<T>(getOptionDescription: (option: T) => string) {
     options: T[],
     {inputValue, getOptionLabel}: FilterOptionsState<T>
   ): T[] => {
+    if (!inputValue.length) {
+      return [];
+    }
     const regex = _matchRegex(inputValue);
     const predicate = (option: T) => {
       return getOptionLabel(option).match(regex) ||
