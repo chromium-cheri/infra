@@ -45,7 +45,7 @@ func downloadResultsToDir(ctx context.Context, gcs *storage.Client, dstDir strin
 		return "", errors.Annotate(err, "failed getting absolute file path from %q %q", dstFile, filename).Err()
 	}
 
-	if err := promptRemove(os.Stdout, dstFile); err != nil {
+	if err := removeExisting(os.Stdout, dstFile); err != nil {
 		return "", errors.Annotate(err, "cannot download result file").Err()
 	}
 

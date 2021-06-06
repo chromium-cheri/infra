@@ -234,6 +234,7 @@ func (s *pinpointServer) ListJobs(ctx context.Context, r *proto.ListJobsRequest)
 	}.Encode()
 	u := fmt.Sprintf("%s/api/jobs?%s", s.legacyPinpointService, query)
 	grpclog.Infof("GET %s", u)
+	fmt.Println("Do get!")
 	res, err := s.LegacyClient.Get(u)
 	if err != nil {
 		grpclog.Errorf("HTTP Request Error: %s", err)
@@ -244,7 +245,7 @@ func (s *pinpointServer) ListJobs(ctx context.Context, r *proto.ListJobsRequest)
 	if res.StatusCode != http.StatusOK {
 		return nil, status.Errorf(codes.Internal, "failed request to legacy service: %s", res.Status)
 	}
-
+	fmt.Println("Do get done!")
 	jobs, err := convert.JobListToProto(res.Body)
 	if err != nil {
 		grpclog.Errorf("failed to convert results for ListJobs: %s", err)
