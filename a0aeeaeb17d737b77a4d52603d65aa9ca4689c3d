@@ -111,6 +111,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71a3fc99_363b788f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-06T02:14:05Z",
+      "side": 1,
+      "message": "Maybe this comment a bit picky, but just a nit: consider use count instead of times as arg name, as \"-c\" is short for -count.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c0bb47f_275d4cf7",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
         "patchSetId": 6
@@ -151,6 +168,23 @@
         "endLine": 29,
         "endChar": 50
       },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd79561_a183b877",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-06T02:14:05Z",
+      "side": 1,
+      "message": "Could you annotate the error here?",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
