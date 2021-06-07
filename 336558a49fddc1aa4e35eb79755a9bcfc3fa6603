@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "befeb477_d7f07bfe",
+        "filename": "3pp/cpython_common/ssl_suffix.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T23:14:42Z",
+      "side": 1,
+      "message": "Ah ha... maybe add a comment somewhere near the function parameter? I didn\u0027t realize that\u0027s what you were doing (but now that you\u0027ve said so, it makes total sense)",
+      "parentUuid": "faf834c2_9eb91206",
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2cd09b_5435ef8a",
@@ -113,6 +131,30 @@
       "side": 1,
       "message": "Nice suggestion, done. If only this didn\u0027t need to work with py2, it could just be a regular variable used with \"nonlocal\".",
       "parentUuid": "fc2cd09b_5435ef8a",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 37
+      },
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4251912b_5acb8769",
+        "filename": "3pp/cpython_common/ssl_suffix.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T23:14:42Z",
+      "side": 1,
+      "message": "\u003e If only this didn\u0027t need to work with py2, it could just be a regular variable used with \"nonlocal\".\n\nIndeed... if you want to, you could fork it for py3 (but probably not worth it :p)",
+      "parentUuid": "bb0df879_0817b9db",
       "range": {
         "startLine": 203,
         "startChar": 11,
