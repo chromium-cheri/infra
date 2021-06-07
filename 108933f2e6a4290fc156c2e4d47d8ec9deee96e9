@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bc68b8_35e6dfff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T20:12:43Z",
+      "side": 1,
+      "message": "This seems OK, but I don\u0027t understand the motivation for all the boilerplate around separate datastore models + generating/parsing datastore Keys. This feels unnecessary?",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ec5d20_581b9b9c",
+        "filename": "go/deps.lock",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T20:12:43Z",
+      "side": 1,
+      "message": "this should be updated in a separate CL",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26344856_44170f54",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T20:12:43Z",
+      "side": 1,
+      "message": "I would call this field Key instead.\n\nNote that using Key directly (as opposed to ID + Parent) is usually the most awkward way to do things.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
