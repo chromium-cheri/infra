@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87661b3_9c186477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-06-07T20:18:51Z",
+      "side": 1,
+      "message": "+vadimsh@, the auth error now shows a different error. I\u0027m reverting this to disable the CL export until a fix is made",
+      "revId": "f276a79cd74877394b45534140b3108148c39ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
