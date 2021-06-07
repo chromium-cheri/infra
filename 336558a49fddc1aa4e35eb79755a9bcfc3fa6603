@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d14526_19e4c402",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T16:39:00Z",
+      "side": 1,
+      "message": "boo :(\n\nI didn\u0027t know this :(",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbb9e8e_f9d8b649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T16:39:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e5bff8_5e69bac3",
+        "filename": "3pp/cpython_common/ssl_suffix.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T16:39:00Z",
+      "side": 1,
+      "message": "why the switch? I was trying to make sure that ssl_suffix had minimal assumptions about what\u0027s in ssl.py (though this is _probably_ safe)\n\nI think you\u0027ll want to remove the os import if you keep this?",
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2cd09b_5435ef8a",
+        "filename": "3pp/cpython_common/ssl_suffix.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-07T16:39:00Z",
+      "side": 1,
+      "message": "I\u0027ve found a single-element list to be good for this sort of thing:\n\n  kwargs_slot \u003d [None]  # reference to cached value of init_func()\n  with init_lock:\n    kwargs \u003d kwargs_slot[0]\n    if kwargs is None:\n      kwargs \u003d init_func()\n      kwargs_slot[0] \u003d kwargs\n  if not kwargs:  # handles `{}` case\n    ...\n    \nThis removes the extra \u0027called\u0027 state",
+      "range": {
+        "startLine": 203,
+        "startChar": 11,
+        "endLine": 203,
+        "endChar": 37
+      },
+      "revId": "336558a49fddc1aa4e35eb79755a9bcfc3fa6603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
