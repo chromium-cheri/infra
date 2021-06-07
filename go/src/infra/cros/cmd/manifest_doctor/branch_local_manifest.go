@@ -166,7 +166,12 @@ func pinLocalManifest(ctx context.Context, checkout, path, branch string, refere
 	}
 
 	if err := manifestutil.PinManifestFromManifest(localManifest, referenceManifest); err != nil {
-		return false, errors.Annotate(err, "failed to pin local_manifest.xml from reference manifest for project %s, branch %s", path, branch).Err()
+		var missingProjectsError *manifestutil.MissingProjectsError
+		if gerrs.As(err, missingProjectsError) {
+			LogErr(errors.Annotate(err, "%s: failed to pin local_manifest.xml from reference manifest", logPrefix).Err().Error())
+			return false, nil
+		}
+		return false, err
 	}
 	hasChanges, err := manifestutil.UpdateManifestElementsInFile(localManifestPath, localManifest)
 	if err != nil {
