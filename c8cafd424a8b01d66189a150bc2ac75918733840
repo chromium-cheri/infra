@@ -16,6 +16,23 @@
       "message": "Period at end of sentence.",
       "revId": "c8cafd424a8b01d66189a150bc2ac75918733840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47eff6bb_d1d5422c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-07T23:29:04Z",
+      "side": 1,
+      "message": "Replace \"tests to make sure that\" with \"makes sure that\".",
+      "revId": "c8cafd424a8b01d66189a150bc2ac75918733840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
