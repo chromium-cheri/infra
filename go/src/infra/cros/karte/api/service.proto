@@ -52,8 +52,10 @@ service Karte {
 }
 
 // CreateActionRequest creates a single action.
-// TODO(gregorynisbet): Make the action request non-empty.
-message CreateActionRequest {}
+message CreateActionRequest {
+  // An action is the action record being created.
+  Action action = 1;
+}
 
 // CreateObservationRequest creates a single action.
 // TODO(gregorynisbet): Make the observation request non-empty.
