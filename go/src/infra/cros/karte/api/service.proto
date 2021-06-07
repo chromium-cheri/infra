@@ -15,6 +15,16 @@ option go_package = "infra/cros/karte/api;kartepb";
 // The Karte service is responsible for storing events and observations
 // related to DUTs and querying them.
 service Karte {
+  // CreateObservation creates an observation and returns the observation
+  // that was just created.
+  // This API is based on https://google.aip.dev/133.
+  rpc CreateObservation(CreateObservationRequest) returns (Observation) {
+    option (google.api.http) = {
+      post: "/v1/observations"
+      body: "observation"
+    };
+  }
+
   // ListActions lists all the actions that Karte knows about.
   // The order in which the actions are returned is undefined.
   rpc ListActions(ListActionsRequest) returns (ListActionsResponse) {
@@ -32,6 +42,10 @@ service Karte {
     };
   }
 }
+
+// CreateObservationRequest creates a single action.
+// TODO(gregorynisbet): Make the observation request non-empty.
+message CreateObservationRequest {}
 
 // ListActionsRequest takes a page size and a token indicating where to start.
 message ListActionsRequest {
