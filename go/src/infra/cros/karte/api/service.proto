@@ -43,8 +43,11 @@ service Karte {
 }
 
 // CreateActionRequest creates a single action.
-// TODO(gregorynisbet): Make the action request non-empty.
-message CreateActionRequest {}
+message CreateActionRequest {
+  // An action_type is the coarse-grained type of an action, such as
+  // ssh-attempt.
+  string action_type = 1;
+}
 
 // ListActionsRequest takes a page size and a token indicating where to start.
 message ListActionsRequest {
