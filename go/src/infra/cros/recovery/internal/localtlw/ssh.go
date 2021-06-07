@@ -8,8 +8,6 @@ import (
 	"bytes"
 	"io"
 	"log"
-	"net"
-	"strconv"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -60,16 +58,15 @@ func (c *sshClient) Run(addr string, cmd string) *tlw.RunResult {
 		result.Stderr = errors.Reason("run SSH %q: cmd is empty", addr).Err().Error()
 		return result
 	}
-	host := net.JoinHostPort(addr, strconv.Itoa(22))
-	sc, err := c.pool.Get(host)
+	sc, err := c.pool.Get(addr)
 	if err != nil {
-		result.Stderr = errors.Annotate(err, "run SSH %q", host).Err().Error()
+		result.Stderr = errors.Annotate(err, "run SSH %q", addr).Err().Error()
 		return result
 	}
-	defer c.pool.Put(host, sc)
+	defer c.pool.Put(addr, sc)
 	err = internalSSHRun(cmd, sc, result)
 	if err != nil {
-		result.Stderr = errors.Annotate(err, "run SSH %q", host).Err().Error()
+		result.Stderr = errors.Annotate(err, "run SSH %q", addr).Err().Error()
 	}
 	log.Printf("Run SSH %q: Cmd: %q; ExitCode: %d; Stdout: %q;  Stderr: %q\n", addr, result.Command, result.ExitCode, result.Stdout, result.Stderr)
 	return result

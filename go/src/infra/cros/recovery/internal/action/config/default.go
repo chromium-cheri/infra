@@ -33,6 +33,12 @@ func planVerifyDutWithServo() *Plan {
 			},
 		},
 		{
+			Name: "servod_echo",
+			Dependencies: []string{
+				"servo_host_ssh",
+			},
+		},
+		{
 			Name: "dut_ping",
 		},
 		{
@@ -46,6 +52,7 @@ func planVerifyDutWithServo() *Plan {
 		Name: PlanVerifyDUTWithServo,
 		Verifiers: []string{
 			"servo_host_ssh",
+			"servod_echo",
 			"dut_ping",
 			"dut_ssh",
 		},

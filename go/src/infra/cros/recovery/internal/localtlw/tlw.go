@@ -8,6 +8,8 @@ package localtlw
 import (
 	"context"
 	"log"
+	"net"
+	"strconv"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
@@ -75,20 +77,48 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string) error {
 
 // Execute command on the device related to resource name.
 func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *tlw.RunResult {
-	return c.ssh.Run(resourceName, command)
+	host := net.JoinHostPort(resourceName, strconv.Itoa(22))
+	return c.ssh.Run(host, command)
 }
 
 // Execute command on servo related to resource name.
 // Commands will be run against servod on servo-host.
 func (c *tlwClient) CallServod(ctx context.Context, resourceName, command string) *tls.CallServoResponse {
-	return &tls.CallServoResponse{
-		Value: &xmlrpc.Value{
-			ScalarOneof: &xmlrpc.Value_String_{
-				String_: "Not Implemented",
+	log.Printf("Started servod")
+	d, err := c.GetDut(ctx, resourceName)
+	if err != nil {
+		return &tls.CallServoResponse{
+			Value: &xmlrpc.Value{
+				ScalarOneof: &xmlrpc.Value_String_{
+					String_: errors.Annotate(err, "Call servod").Err().Error(),
+				},
 			},
-		},
-		Fault: true,
+			Fault: true,
+		}
 	}
+	log.Printf("We have servod host")
+	if err = c.ssh.restartServod(ctx, d); err != nil {
+		return &tls.CallServoResponse{
+			Value: &xmlrpc.Value{
+				ScalarOneof: &xmlrpc.Value_String_{
+					String_: err.Error(),
+				},
+			},
+			Fault: true,
+		}
+	}
+	res, err := c.ssh.tunnel(ctx)
+	if err != nil {
+		return &tls.CallServoResponse{
+			Value: &xmlrpc.Value{
+				ScalarOneof: &xmlrpc.Value_String_{
+					String_: err.Error() + "===" + "Not Implemented",
+				},
+			},
+			Fault: true,
+		}
+	}
+	return res
 }
 
 // Copy file to destination device from local.
