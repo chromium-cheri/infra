@@ -13,11 +13,6 @@ import (
 	"google.golang.org/api/iterator"
 )
 
-// DefaultOffsetFromPresent is the amount of time that we look into the past
-// for a possible task by default.
-// We set it to ten days in seconds.
-const defaultOffsetFromPresent = -10 * 24 * 3600
-
 // BrokenByParams are all the parameters necessary to determine which task broke a DUT when
 type BrokenByParams struct {
 	BotID     string
@@ -65,7 +60,7 @@ func GetBrokenBy(ctx context.Context, client *bigquery.Client, botID string, ran
 	}
 	botID = toBotName(botID)
 	if rangeStart == 0 {
-		rangeStart = time.Now().Unix() + defaultOffsetFromPresent
+		rangeStart = time.Now().Unix() - 10*24*3600
 	}
 	if rangeStop == 0 {
 		rangeStop = time.Now().Unix() + 1

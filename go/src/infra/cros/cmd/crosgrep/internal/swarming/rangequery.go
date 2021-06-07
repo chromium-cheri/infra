@@ -20,7 +20,7 @@ package swarming
 // This is necessary because the filter time applies to the swarming task time alone,
 // so we need to make sure that we look at a big enough range of buildbucket tasks to
 // ensure that we always find the buildbucket task associated with a swarming task.
-const buildBucketSafetyMarginSeconds = 15000
+const BuildBucketSafetyMarginSeconds = 15000
 
 // TasksQueryParams are all the params necessary to construct a task query
 type TasksQueryParams struct {
