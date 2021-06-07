@@ -8,8 +8,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/grpc/prpc"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
 
 	kartepb "infra/cros/karte/api"
 )
@@ -24,9 +22,12 @@ func NewKarteFrontend() kartepb.KarteServer {
 }
 
 // CreateAction creates an action and then returns the just-created action.
-// TODO(gregorynisbet): Replace CreateAction with a real implementation.
+// TODO(gregorynisbet): Change CreateAction so it stores things in datastore.
 func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateActionRequest) (*kartepb.Action, error) {
-	return nil, status.Error(codes.Unimplemented, "not implemented")
+	return &kartepb.Action{
+		Name:       "",
+		ActionType: req.GetActionType(),
+	}, nil
 }
 
 // ListActions lists the actions that Karte knows about.
