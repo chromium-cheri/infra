@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a2e392_969f53c4",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-07T18:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa773968_7bf837cb",
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84a7b90_795a3d17",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-06-04T18:32:49Z",
       "side": 1,
       "message": "move to CL which used it",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 1
+      },
+      "revId": "72c8073883165f53d2012c2731544e004838b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ecc6563_b4cff682",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-07T18:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84a7b90_795a3d17",
       "range": {
         "startLine": 65,
         "startChar": 0,
