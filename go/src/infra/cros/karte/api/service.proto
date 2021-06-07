@@ -52,8 +52,11 @@ service Karte {
 }
 
 // CreateActionRequest creates a single action.
-// TODO(gregorynisbet): Make the action request non-empty.
-message CreateActionRequest {}
+message CreateActionRequest {
+  // An action_kind is the coarse-grained type of an action, such as
+  // ssh-attempt.
+  string action_kind = 1;
+}
 
 // CreateObservationRequest creates a single action.
 // TODO(gregorynisbet): Make the observation request non-empty.
