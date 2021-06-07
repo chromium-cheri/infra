@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "871b4204_4d1f10c9",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-07T23:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d688d45f_631b4219",
+      "revId": "c8cafd424a8b01d66189a150bc2ac75918733840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47eff6bb_d1d5422c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-07T23:29:04Z",
       "side": 1,
       "message": "Replace \"tests to make sure that\" with \"makes sure that\".",
+      "revId": "c8cafd424a8b01d66189a150bc2ac75918733840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35dc78f4_e918613a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-07T23:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47eff6bb_d1d5422c",
       "revId": "c8cafd424a8b01d66189a150bc2ac75918733840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
