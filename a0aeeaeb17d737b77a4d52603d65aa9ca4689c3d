@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f094136_d4584d41",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94741bb0_f1f8b6ed",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6fc4fc3_fa32d825",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-08T00:55:07Z",
       "side": 1,
       "message": "Missing package comment.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0132f1d_28514884",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fc4fc3_fa32d825",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c786367b_019f7685",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7632277c_068deaa9",
+      "range": {
+        "startLine": 14,
+        "startChar": 48,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6740733_37ea2de2",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-06-08T00:55:07Z",
       "side": 1,
       "message": "Recommend passing these directly to the Exec func rather than using a struct for only two fields.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d87295_86d1abc4",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "let me keep it like that as if we will add something additionally then we will need update all exec functions.",
+      "parentUuid": "b6740733_37ea2de2",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e365e03a_b62a39a0",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Chat offline. Removed it for now as this CL focused only verification only.",
+      "parentUuid": "4748315d_0a010870",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ec3061_68d6153d",
@@ -150,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a70ef04_d203286f",
+        "filename": "go/src/infra/cros/recovery/internal/action/base_actions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ec3061_68d6153d",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42b5a201_8a3bf1b2",
@@ -163,6 +283,24 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Replace dummy with sample per inclusive language, applies also to below.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7658c3d2_3dd8bd56",
+        "filename": "go/src/infra/cros/recovery/internal/action/base_actions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b5a201_8a3bf1b2",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -186,6 +324,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb4ce74f_8120db9d",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Split packages to \nconfig: keep default config and later will hold all logic about verify and load configs from files. keeping for simplicity as it not effect of anything for now. can drop if required.\nplan: contains plan and runner\naction: action and logic how to run it (passing to execs)\naction/execs: is all exec function and execution of it.\n\nWill keep in mind your recommendation in future CLs and implementation. and move them if will see the affect.",
+      "parentUuid": "837a7e59_326ad367",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "252fc068_85ab54da",
         "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
         "patchSetId": 6
@@ -197,6 +353,24 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Comment is not useful.\n\nAction represents a recovery action, which can be either a verification action or a repair action",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1cd201_3a418b97",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252fc068_85ab54da",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +388,24 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Add \"Names must be unique within a plan\"",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420061c9_c322bb64",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1273ad6_af4f8e8b",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +457,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb3374a_ee4db44a",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7737f46_be7d0c13",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfe088dd_0210dba9",
@@ -282,6 +498,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b02346_61e0f587",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Chat offline. not critical verifier will be handled later and for now if we do not fail any action then we need to handle action to be not fallen.",
+      "parentUuid": "dfe088dd_0210dba9",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2bf676_4388cbcd",
@@ -295,6 +529,24 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Why not make this a map[string]*Action?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b0778d_6ec74388",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2bf676_4388cbcd",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -322,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3e2844_39613f7b",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6575254b_d8b3382d",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd0055b_c015df15",
@@ -339,6 +615,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49de579_614e4dbf",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fd0055b_c015df15",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a05e07_60adec66",
@@ -352,6 +646,30 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Don\u0027t capitalize error strings (unless it\u0027s the exact name of a method or other identifier like Action())",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3703cce_3547c862",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1a05e07_60adec66",
       "range": {
         "startLine": 40,
         "startChar": 29,
@@ -385,6 +703,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5566c7_dedc7280",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0aff0a_37e78464",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c02ff544_6b160883",
@@ -398,6 +740,30 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Recommend name FindPlan",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 21
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989e95f2_a87ead6c",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02ff544_6b160883",
       "range": {
         "startLine": 57,
         "startChar": 17,
@@ -425,6 +791,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ca156e_baa69fa0",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/default.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "chat offline. that is just fake plan for local testing only till lib is in developing.",
+      "parentUuid": "52dec7eb_99ec744d",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a3fc99_363b788f",
@@ -442,6 +826,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e950bdf_a845a2d1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71a3fc99_363b788f",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0bb47f_275d4cf7",
@@ -455,6 +857,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "Use strconv not fmt",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19cb2e_285fd971",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c0bb47f_275d4cf7",
       "range": {
         "startLine": 25,
         "startChar": 2,
@@ -488,6 +914,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a718426_ab4937d8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a81dc4_2f04ce64",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd79561_a183b877",
@@ -505,6 +955,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a34bb4_64b69d78",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ping.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd79561_a183b877",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b64f342_cd2240cd",
@@ -518,6 +986,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "This is not an SSH client.  Lying is bad.\n\nIt looks like what you want is a CreateDUTSSHPool() function that returns the pool and make Run() a function that takes a pool",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a3192c_4b0d7812",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b64f342_cd2240cd",
       "range": {
         "startLine": 24,
         "startChar": 5,
@@ -551,6 +1043,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e67bf2_86645045",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f8f292_492d86e8",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a356deab_7be62d32",
@@ -564,6 +1080,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "This is overkill since all you need is the string, so just use the string?  instead of doing a bunch of stuff just to get the exact same string back",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29122006_3089d4f6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a356deab_7be62d32",
       "range": {
         "startLine": 57,
         "startChar": 18,
@@ -597,6 +1137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cec16c_fe1f04d8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbb51b4_330f17b1",
+      "range": {
+        "startLine": 74,
+        "startChar": 72,
+        "endLine": 74,
+        "endChar": 73
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1272de11_be8bfd5e",
@@ -610,6 +1174,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "Avoid output arguments.  It doesn\u0027t even look necessary in this case, you can make the result entirely inside this function and return it.",
+      "range": {
+        "startLine": 78,
+        "startChar": 52,
+        "endLine": 78,
+        "endChar": 58
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de47e1e3_057b0d63",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1272de11_be8bfd5e",
       "range": {
         "startLine": 78,
         "startChar": 52,
@@ -637,6 +1225,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e589256_41dc4984",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec77d48d_9e4be913",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed686c9_5e6cb076",
@@ -650,6 +1256,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "This is unnecessary?  Just do stdOut.String()",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860510fe_ce58de81",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed686c9_5e6cb076",
       "range": {
         "startLine": 91,
         "startChar": 17,
@@ -683,6 +1313,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5357dab_d932602f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a3ad003_3045b11d",
+      "range": {
+        "startLine": 45,
+        "startChar": 16,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c773cde0_62d56f80",
@@ -696,6 +1350,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "What is this for?  ping will already check hostname lookup",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0556e63d_d555c381",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c773cde0_62d56f80",
       "range": {
         "startLine": 67,
         "startChar": 11,
@@ -729,6 +1407,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddb5430_1548e334",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "optimized ping function and reduced to 2, now takes about/less 1 second.",
+      "parentUuid": "0e6902cc_843390c0",
+      "range": {
+        "startLine": 72,
+        "startChar": 27,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0fdafd9_d1303f85",
@@ -742,6 +1444,30 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "Doc comments should all start with the name, e.g. Run, CallServod\n\nespecially for public/exported names",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc32067_e490b795",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0fdafd9_d1303f85",
       "range": {
         "startLine": 75,
         "startChar": 3,
@@ -769,6 +1495,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b88ee1_b35132fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "I prefer to keep it here in simple implementation as it allow us to run simple check.\n\nremoved all extra logic to make scope small",
+      "parentUuid": "24f6a5d9_475b3666",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df42753e_2bb9c814",
@@ -782,6 +1526,30 @@
       "writtenOn": "2021-06-07T23:58:39Z",
       "side": 1,
       "message": "Delete \": not found\"",
+      "range": {
+        "startLine": 167,
+        "startChar": 46,
+        "endLine": 167,
+        "endChar": 57
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764267cd_82e4f8c3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df42753e_2bb9c814",
       "range": {
         "startLine": 167,
         "startChar": 46,
@@ -815,6 +1583,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c12d51a_03b3e6be",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "simplified the CL. will apply for next CL",
+      "parentUuid": "b61c570f_85733878",
+      "range": {
+        "startLine": 171,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 60
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a768b79_2314139c",
@@ -828,6 +1620,30 @@
       "writtenOn": "2021-06-07T23:58:39Z",
       "side": 1,
       "message": "These function names are very long and hard to read.  Since they\u0027re private, we can be less verbose, e.g. adaptDUT, adaptLabstation\n\nYou can put the more detailed description in a doc comment.\n\n// adaptDUT takes a UFS DUT proto and turns it into a TLW DUT spec.",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 28
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1228bad9_594a7479",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "removed form CL. will apply in the next CL",
+      "parentUuid": "5a768b79_2314139c",
       "range": {
         "startLine": 184,
         "startChar": 5,
@@ -861,6 +1677,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d06f0f_b2c1fbf9",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902101a1_5ee42cfd",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c1f226_b3f3bde9",
@@ -874,6 +1714,30 @@
       "writtenOn": "2021-06-08T00:27:52Z",
       "side": 1,
       "message": "DUT, initialisms should be capitalized\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms\n\ntlw.Dut is generated from a proto so it\u0027s an exception",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af45cfaa_1186600d",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8c1f226_b3f3bde9",
       "range": {
         "startLine": 21,
         "startChar": 1,
@@ -907,6 +1771,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca72eaa1_8705eede",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "i removed prefix and just calling access.",
+      "parentUuid": "3a326ec6_0496a3c1",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdf0db4_5cfde2d9",
@@ -920,6 +1808,30 @@
       "writtenOn": "2021-06-08T00:27:52Z",
       "side": 1,
       "message": "Be consistent with capitalization and punctuation in comments",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882dee3e_34a97598",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8cdf0db4_5cfde2d9",
       "range": {
         "startLine": 51,
         "startChar": 6,
@@ -970,6 +1882,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b031ee_662e3c7b",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "removed this logic. logic how will work recovery will be applied later in further CLs",
+      "parentUuid": "0ee5d91d_109fb265",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f905ab_85eec833",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5efa0fb7_aa27cd4a",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b31f05_7b32a04b",
@@ -983,6 +1937,24 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Might be good to consider split ensureDependencies as a separated method, where runAction will just do:\n1. ensureDependencies.\n2. Run the action.\n3. Cache the result.\n4. Return result.\n\nAnd in ensureDependencies:\n1. Calls runAction for the dependency actions if not cached.\n2. Return error if any dependency failed, or pass if all passes.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a86007_c6496c99",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b31f05_7b32a04b",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1004,6 +1976,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa91271b_85beb832",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "good catch. Done.",
+      "parentUuid": "6d8c0c44_ad935fbc",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0099fa8a_b3c6a9ff",
@@ -1017,6 +2007,24 @@
       "writtenOn": "2021-06-08T00:27:52Z",
       "side": 1,
       "message": "This is expensive, you can clear without allocating new objects\n\n for k :\u003d range c {\n  delete(c, k)\n }",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ca6f3f_4d8dd22b",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "I think that is the same here and set new one is more clean way for now.",
+      "parentUuid": "0099fa8a_b3c6a9ff",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1038,6 +2046,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a25c138_b765f6ac",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39da5af2_b3c90db8",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "454e5eb4_39b348df",
@@ -1055,6 +2081,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123a6638_e6dd06b4",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "454e5eb4_39b348df",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e1f549_beabde6a",
@@ -1068,6 +2112,24 @@
       "writtenOn": "2021-06-04T22:58:26Z",
       "side": 1,
       "message": "better to just add `Close() error` here.  Semantically, it\u0027s not the same as closing an io stream.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7dbbe3_75caa996",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2e1f549_beabde6a",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

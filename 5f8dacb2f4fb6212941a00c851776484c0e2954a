@@ -201,6 +201,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25a56e7_c8367e55",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_repair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e3958b_eb8c2016",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7312327e_d5cafa47",
@@ -502,6 +520,24 @@
       "side": 1,
       "message": "If you\u0027re going to deploy and audit too, maybe recovery is a bad name for the package",
       "parentUuid": "d44772e4_5309e5ca",
+      "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b95c014_c5a10e63",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T17:53:58Z",
+      "side": 1,
+      "message": "Dropped the task names for this CL.\n\nRegarding the name: Audit and Deploy are just verifications. I think both of them will fall under recovery, are they?\n\nI am open for other names. That is not my strong side.",
+      "parentUuid": "5d103417_3a44ea96",
       "revId": "5f8dacb2f4fb6212941a00c851776484c0e2954a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
