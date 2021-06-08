@@ -16,6 +16,24 @@
       "message": "Can we also trigger on changes to infra/recipes/recipes/build_wheels.py ?",
       "revId": "822fa8129c08bfa886b2c6e35dca93a0581e85ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd688941_7e6b9f2d",
+        "filename": "infra/config/subprojects/3pp.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-08T01:57:06Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "f6ec1fb2_f2c73e35",
+      "revId": "822fa8129c08bfa886b2c6e35dca93a0581e85ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
