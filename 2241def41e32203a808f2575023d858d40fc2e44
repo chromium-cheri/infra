@@ -16,6 +16,24 @@
       "message": "Can merge with big CL if okay with you",
       "revId": "2241def41e32203a808f2575023d858d40fc2e44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd077ac1_a6beb39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-08T18:12:36Z",
+      "side": 1,
+      "message": "i merge partially and the rest i prefer left here to min the CL size. The scope is separate.",
+      "parentUuid": "af888d78_deb32ce4",
+      "revId": "2241def41e32203a808f2575023d858d40fc2e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
