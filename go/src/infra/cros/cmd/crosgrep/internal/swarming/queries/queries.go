@@ -96,10 +96,14 @@ const swarmingTasksLimit = 10000
 
 // TaskQueryParams are all the params necessary to construct a task query
 type TaskQueryParams struct {
-	Model                   string
-	StartTime               int64
-	EndTime                 int64
-	Limit                   int
+	Model     string
+	StartTime int64
+	EndTime   int64
+	Limit     int
+	// BuildBucketSafetyMargin is the number of seconds to look before and after
+	// the given time range in order to be sure to include all buildbucket records.
+	// For more details, see the documentation for buildBucketSafetyMarginSeconds at the top
+	// of this file.
 	BuildBucketSafetyMargin int64
 }
 
@@ -165,3 +169,54 @@ WHERE
 LIMIT {{.Limit | printf "%d"}}
 `,
 )
+
+var randTaskTemplate = query.MustMakeTemplate(
+	"randTas",
+	`
+SELECT
+  TRS.task_id AS task_id,
+  TRS.request.name AS name,
+  TRS.exit_code AS exit_code,
+FROM {{$tick}}chromeos-swarming.swarming.task_results_summary{{$tick}} AS TRS
+  WHERE {{.StartTime | printf "%d"}} <= UNIX_SECONDS(TRS.end_time)
+  AND {{.EndTime | printf "%d"}}  > UNIX_SECONDS(TRS.end_time)
+ORDER BY RAND()
+LIMIT 1
+`,
+)
+
+// RandTaskParams are all the params necessary to fetch a random task.
+type RandTaskParams struct {
+	Model                   string
+	StartTime               int64
+	EndTime                 int64
+	Limit                   int
+	BuildBucketSafetyMargin int64
+}
+
+// RunRandTaskQuery takes a bigquery client and parameters and returns a result set.
+func RunRandTaskQuery(ctx context.Context, client *bigquery.Client, params *RandTaskParams) (*bigquery.RowIterator, error) {
+	// Params.Model may be empty or non-empty. A non-empty model means that all
+	// models are permitted.
+	if params.StartTime == 0 {
+		params.StartTime = time.Now().Unix() - 3600
+	}
+	if params.EndTime == 0 {
+		params.EndTime = time.Now().Unix() + 1
+	}
+	if params.Limit == 0 {
+		params.Limit = swarmingTasksLimit
+	}
+	if params.BuildBucketSafetyMargin == 0 {
+		params.BuildBucketSafetyMargin = buildBucketSafetyMarginSeconds
+	}
+	sql, err := query.InstantiateSQLQuery(ctx, brokenByTemplate, params)
+	if err != nil {
+		return nil, err
+	}
+	it, err := query.RunSQL(ctx, client, sql)
+	if err != nil {
+		return nil, errors.Annotate(err, "run tasks query").Err()
+	}
+	return it, nil
+}
