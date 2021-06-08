@@ -89,6 +89,27 @@ message GitDependency {
   SyncStatus sync_status = 5;
 }
 
+// Hook stores information about hooks run as part of gclient.
+message Hook {
+  // The command that was executed.
+  string action = 1;
+
+  // The name of the hook.
+  string name = 2;
+
+  // The directory where to execute the hook.
+  string cwd = 3;
+
+  // Conditional string. The hook is run if it evaluates to true.
+  string condition = 4;
+
+  // Time it took to execute the hook.
+  double execution_time = 5;
+
+  // The exit code of the hook.
+  int64 exit_code = 6;
+}
+
 // BotMetrics stores information about the bot environment from which the
 // command was executed.
 message BotMetrics {
