@@ -25,8 +25,9 @@ func newApplication() *cli.Application {
 		Name:  "crosgrep",
 		Title: "The crosgrep client application",
 		Commands: []*subcommands.Command{
-			cmds.ListAllTasks,
 			cmds.BrokenBy,
+			cmds.ListAllTasks,
+			cmds.RandTask,
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
