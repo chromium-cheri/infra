@@ -43,6 +43,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6fc4fc3_fa32d825",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "Missing package comment.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7632277c_068deaa9",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "s//perform/",
+      "range": {
+        "startLine": 14,
+        "startChar": 48,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6740733_37ea2de2",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "Recommend passing these directly to the Exec func rather than using a struct for only two fields.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4748315d_0a010870",
         "filename": "go/src/infra/cros/recovery/internal/action/action.go",
         "patchSetId": 6
@@ -60,6 +117,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd716aaa_2669b495",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "+1, maybe ActionAttempted?",
+      "parentUuid": "4748315d_0a010870",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ec3061_68d6153d",
+        "filename": "go/src/infra/cros/recovery/internal/action/base_actions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "suggest rename to dummy_actions.go (or dummy_execs.go from my package rename comment)",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42b5a201_8a3bf1b2",
         "filename": "go/src/infra/cros/recovery/internal/action/base_actions.go",
         "patchSetId": 6
@@ -71,6 +163,23 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Replace dummy with sample per inclusive language, applies also to below.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837a7e59_326ad367",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "The package organization for action and config is confusing for a new reader.  Especially, why does config have an Action type and action does not have an Action type?\n\nRecommend these changes:\n\n1. Rename recovery/internal/action/config package to recovery/internal/plan.\n2. Get rid of Config type.  When we add config file parsing, then we can make a new recovery/internal/config package.  For now, Config is just a slice (or map) of plans, so the user can just make a slice or map.  The Plan+Action are the important parts to keep.\n3. Rename recovery/internal/action to recovery/internal/plan/execs since it contains execs for plans/actions",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +231,30 @@
       "writtenOn": "2021-06-08T00:43:16Z",
       "side": 1,
       "message": "Example values?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7737f46_be7d0c13",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:55:07Z",
+      "side": 1,
+      "message": "Do these have to be predefined execs from the action package (which I recommend renaming to execs package)?",
+      "parentUuid": "a4bdfea8_d20c2cf8",
       "range": {
         "startLine": 19,
         "startChar": 1,
