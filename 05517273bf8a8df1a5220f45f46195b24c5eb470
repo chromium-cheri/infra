@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848fb749_6abf50eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-08T04:23:33Z",
+      "side": 1,
+      "message": "Hi adam,\n\nThis patch contains the changes required to run the PS scripts from recipe. I had to move the scripts to the resources directory as this has the advantage of also packaging them with the module during cipd bundle and neat API to access their path. This is the current result when run on the builder https://chrome-swarming.appspot.com/task?id\u003d5402ac8c6c08ad10",
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
