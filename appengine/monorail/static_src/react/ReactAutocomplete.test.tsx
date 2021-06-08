@@ -6,9 +6,10 @@ import React from 'react';
 import sinon from 'sinon';
 import {fireEvent, render} from '@testing-library/react';
 
-import {ReactAutocomplete} from './ReactAutocomplete.tsx';
+import {ReactAutocomplete, MAX_AUTOCOMPLETE_OPTIONS}
+  from './ReactAutocomplete.tsx';
 
-describe.only('ReactAutocomplete', () => {
+describe('ReactAutocomplete', () => {
   it('renders', async () => {
     const {container} = render(<ReactAutocomplete label="cool" options={[]} />);
 
@@ -26,6 +27,46 @@ describe.only('ReactAutocomplete', () => {
     if (!input) return;
 
     assert.strictEqual(input?.placeholder, 'penguins');
+  });
+
+  it('filterOptions empty input value', async () => {
+    const {container} = render(<ReactAutocomplete
+      label="cool"
+      options={['option 1 label']}
+    />);
+
+    const input = container.querySelector('input');
+    assert.isNotNull(input);
+    if (!input) return;
+
+    assert.strictEqual(input?.value, '');
+
+    fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
+    assert.strictEqual(input?.value, '');
+  });
+
+  it('filterOptions truncates values', async () => {
+    const options = [];
+
+    // a0@test.com, a1@test.com, a2@test.com, ...
+    for (let i = 0; i <= MAX_AUTOCOMPLETE_OPTIONS; i++) {
+      options.push(`a${i}@test.com`);
+    }
+
+    const {container} = render(<ReactAutocomplete
+      label="cool"
+      options={options}
+    />);
+
+    const input = container.querySelector('input');
+    assert.isNotNull(input);
+    if (!input) return;
+
+    fireEvent.change(input, {target: {value: 'a'}});
+
+    const results = document.querySelectorAll('.autocomplete-option');
+
+    assert.equal(results.length, MAX_AUTOCOMPLETE_OPTIONS);
   });
 
   it('filterOptions label matching', async () => {
@@ -108,7 +149,7 @@ describe.only('ReactAutocomplete', () => {
     sinon.assert.calledOnce(onChangeStub);
   });
 
-  it('onChange preserves fixed values', async () => {
+  it('onChange excludes fixed values', async () => {
     const onChangeStub = sinon.stub();
 
     const {container} = render(<ReactAutocomplete
@@ -126,8 +167,7 @@ describe.only('ReactAutocomplete', () => {
     fireEvent.keyDown(input, {key: 'Backspace', code: 'Backspace'});
     fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
 
-    sinon.assert.calledWith(onChangeStub, sinon.match.any,
-        ['immortal penguin']);
+    sinon.assert.calledWith(onChangeStub, sinon.match.any, []);
   });
 
   it('_renderOption highlights matching text', async () => {
