@@ -22,6 +22,30 @@
       },
       "revId": "cc2e1269ab33323a680da81c4abbcac08f5778ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210a8db6_27e7be70",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-08T00:36:46Z",
+      "side": 1,
+      "message": "Comment accepted as it more standardized to me. Also update other place in SSW for consistency. Thanks for the review and comment!",
+      "parentUuid": "3ff7967e_0d1b24b1",
+      "range": {
+        "startLine": 154,
+        "startChar": 19,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "cc2e1269ab33323a680da81c4abbcac08f5778ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
