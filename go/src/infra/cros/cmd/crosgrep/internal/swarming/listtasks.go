@@ -39,7 +39,7 @@ func MakeSwarmingTasksInRangeQuery(limit int, rangeStart int64, rangeStop int64,
 	if rangeStop == 0 {
 		rangeStop = time.Now().Unix() + 1
 	}
-	sql, err := templateToString(
+	sql, err := TemplateToString(
 		tmplTasksQuery,
 		&TasksQueryParams{
 			Model:     model,
