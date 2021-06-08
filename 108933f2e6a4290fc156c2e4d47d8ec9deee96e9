@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ba5ebdb_5ca2f2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-08T19:21:02Z",
+      "side": 1,
+      "message": "Hm... well I don\u0027t really know the particulars of this app. If there\u0027s a concrete plan (i.e. timeline) to transition to spanner, then adding the extra abstraction here seems ok.\n\nI would note, however, that you can have the struct tags without impacting the structs\u0027 eventual use for spanner though. So I think I\u0027d maybe keep the interface abstraction, but then also use a single set of structs with gae tags in them (and then your abstraction implementation becomes trivially simple `datastore.Get`, `datastore.Put`, etc.).\n\nIt looks like you\u0027re going to have some trickiness during the transition because it seems like some of these models actually have *datastore.Key stored in them _in the datastore_, which will be annoying when moving to spanner, I think. You should consider transitioning first from `Things []*Key` to `ThingIDs []int` (or string, whatever) as an initial migration step. (see my other comment)",
+      "parentUuid": "1114d694_cd3d735b",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ec5d20_581b9b9c",
         "filename": "go/deps.lock",
         "patchSetId": 16
@@ -72,6 +90,23 @@
         "endLine": 27,
         "endChar": 31
       },
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7f7e36_c1672d17",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-08T19:21:02Z",
+      "side": 1,
+      "message": "this sort of thing is very unfortunate; I would strongly recommend a separate datastore migration to just turn this into `AnomalyIDs []int`. There\u0027s no benefit to storing *datastore.Key inside the datastore (and many downsides; size, coupling, etc.). The way datastore works, reading these objects will still require extra Get calls anyway (whether they\u0027re Key or int).\n\nThe only benefit of storing *Key in the datastore is that you can store a list of multiple kinds in a single list, or you can store pointers to very deeply-nested objects (i.e. `Kind,10/Deeper,1/Deepest,name`); i.e. if you had dozens of datastore model types, you could keep a list of pointers to many different types. However this is a very unusual use case, and it\u0027s STILL better served by:\n\n   ThingAs []int\n   ThingBs []int\n   ...\n   ThingZs []int\n   \nSince those repeated fields take no space in the datastore when empty. If you REALLY REALLY had to preserve ordering amongst many different-kinded objects, you could potentially do\n\n   Things []struct{Kind string; ID int}\n   \n(probably with a type definition).\n\nIIUC, none of those apply here and a simple list of numbers (or strings, if using string model ids) would suffice. I\u0027d recommend just planning this as a migration while still in datastore only mode, rather than attempting to abstract over this and fixing it during a datastore-\u003espanner migration.",
       "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
