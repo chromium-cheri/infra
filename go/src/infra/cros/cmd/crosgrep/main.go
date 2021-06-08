@@ -21,7 +21,7 @@ import (
 	"infra/cros/karte/site"
 )
 
-// newApplication returns an application object for the crosgrep command line client.
+// NewApplication returns an application object for the crosgrep command line client.
 func newApplication() *cli.Application {
 	return &cli.Application{
 		Name:  "crosgrep",
@@ -31,6 +31,7 @@ func newApplication() *cli.Application {
 		},
 		Commands: []*subcommands.Command{
 			cmds.ListAllTasks,
+			cmds.BrokenBy,
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
@@ -38,7 +39,7 @@ func newApplication() *cli.Application {
 	}
 }
 
-// main is the main entrypoint to the application.
+// Main is the main entrypoint to the application.
 func main() {
 	mathrand.SeedRandomly()
 	os.Exit(subcommands.Run(newApplication(), nil))

@@ -20,6 +20,7 @@ import (
 	"infra/chromeperf/pinpoint/cli/render"
 	"io"
 	"os"
+	"path"
 	"sync"
 
 	"infra/chromeperf/pinpoint/proto"
@@ -32,8 +33,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 )
-
-const MaxConcurrency = 5
 
 type experimentTelemetryRun struct {
 	experimentBaseRun
@@ -244,28 +243,6 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 	return j, nil
 }
 
-func waitAndDownloadJob(e *experimentTelemetryRun,
-	ctx context.Context,
-	o io.Writer,
-	c proto.PinpointClient,
-	j *proto.Job) error {
-	j, err := e.waitForJob(ctx, c, j, o)
-	if err != nil {
-		return err
-	}
-	if err := e.doDownloadResults(ctx, j); err != nil {
-		return err
-	}
-	httpClient, err := e.httpClient(ctx)
-	if err != nil {
-		return err
-	}
-	if err := e.doDownloadArtifacts(ctx, os.Stdout, httpClient, e.workDir, j); err != nil {
-		return err
-	}
-	return nil
-}
-
 func runBatchJob(e *experimentTelemetryRun,
 	ctx context.Context,
 	o io.Writer,
@@ -274,10 +251,16 @@ func runBatchJob(e *experimentTelemetryRun,
 	batch_experiments []telemetryBatchExperiment,
 	experiment *proto.Experiment) ([]*proto.Job, error) {
 
+	outfile, err := os.Create(path.Join(e.baseCommandRun.workDir, batch_id+".txt"))
+	if err != nil {
+		return nil, err
+	}
+	defer outfile.Close()
+
 	var jobsMu sync.Mutex
 	jobs := []*proto.Job{}
 
-	err := parallel.WorkPool(MaxConcurrency, func(workC chan<- func() error) {
+	err = parallel.WorkPool(MaxConcurrency, func(workC chan<- func() error) {
 		for _, config := range batch_experiments {
 			config := config
 			for _, bot_config := range config.Configs {
@@ -322,22 +305,12 @@ func runBatchJob(e *experimentTelemetryRun,
 		if err == nil {
 			fmt.Fprintf(o, "%s\n", jobURL)
 		}
+		jobID, err := render.JobID(j)
+		if err == nil {
+			outfile.WriteString(jobID + "\n")
+		}
 	}
 	return jobs, err
-}
-
-func waitAndDownloadBatchJob(e *experimentTelemetryRun,
-	ctx context.Context,
-	o io.Writer,
-	c proto.PinpointClient,
-	jobs []*proto.Job) error {
-	err := parallel.WorkPool(MaxConcurrency, func(workC chan<- func() error) {
-		for _, job := range jobs {
-			job := job
-			workC <- func() error { return waitAndDownloadJob(e, ctx, o, c, job) }
-		}
-	})
-	return err
 }
 
 func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Application, args []string) error {
@@ -349,6 +322,9 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 	p, err := e.getPreset(ctx)
 	if err != nil {
 		return errors.Annotate(err, "unable to load preset").Err()
+	}
+	if p.TelemetryExperiment == nil && p.TelemetryBatchExperiment == nil {
+		return fmt.Errorf("Preset must be a telemetry_batch_experiment or telemetry_experiment")
 	}
 
 	batch_experiments, err := getTelemetryBatchExperiment(e, ctx, p)
@@ -365,7 +341,10 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 	if err != nil {
 		return errors.Annotate(err, "Failed to start all jobs: ").Err()
 	}
-	err = waitAndDownloadBatchJob(e, ctx, a.GetOut(), c, jobs)
+
+	err = waitAndDownloadJobList(&e.baseCommandRun,
+		e.waitForJobMixin, e.downloadResultsMixin,
+		e.downloadArtifactsMixin, ctx, a.GetOut(), c, jobs)
 	if err != nil {
 		return errors.Annotate(err, "Failed to wait and download jobs: ").Err()
 	}

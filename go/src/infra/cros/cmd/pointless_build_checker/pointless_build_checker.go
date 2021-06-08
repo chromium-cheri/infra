@@ -13,8 +13,8 @@ import (
 	"os"
 
 	igerrit "infra/cros/internal/gerrit"
+	"infra/cros/internal/manifestutil"
 	"infra/cros/internal/pointless"
-	"infra/cros/internal/repo"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
@@ -102,7 +102,7 @@ func (c *checkBuild) Run(a subcommands.Application, args []string, env subcomman
 		}
 	} else {
 		log.Printf("Reading local manifest from %s", c.manifestFile)
-		repoToSrcRootMap, err := repo.GetRepoToRemoteBranchToSourceRootFromManifestFile(c.manifestFile)
+		repoToSrcRootMap, err := manifestutil.GetRepoToRemoteBranchToSourceRootFromFile(c.manifestFile)
 		if err != nil {
 			log.Print(err)
 			return 9
@@ -170,17 +170,17 @@ func (c *checkBuild) fetchConfigFromGitiles() (*testplans_pb.BuildIrrelevanceCfg
 	if err != nil {
 		return nil, err
 	}
-	m, err := igerrit.FetchFilesFromGitiles(ctx, authedClient,
+	configData, err := igerrit.DownloadFileFromGitiles(ctx, authedClient,
 		"chrome-internal.googlesource.com",
 		"chromeos/infra/config",
 		"main",
-		[]string{buildIrrelevanceConfigPath})
+		buildIrrelevanceConfigPath)
 	if err != nil {
 		return nil, err
 	}
 	buildIrrelevanceConfig := &testplans_pb.BuildIrrelevanceCfg{}
-	if err := proto.Unmarshal([]byte((*m)[buildIrrelevanceConfigPath]), buildIrrelevanceConfig); err != nil {
-		return nil, fmt.Errorf("Couldn't decode %s as a BuildIrrelevanceCfg\n%v", (*m)[buildIrrelevanceConfigPath], err)
+	if err := proto.Unmarshal([]byte(configData), buildIrrelevanceConfig); err != nil {
+		return nil, fmt.Errorf("Couldn't decode %s as a BuildIrrelevanceCfg\n%v", configData, err)
 	}
 	log.Printf("Fetched config from Gitiles:\n%s\n", proto.MarshalTextString(buildIrrelevanceConfig))
 	return buildIrrelevanceConfig, nil
@@ -245,7 +245,7 @@ func (c *checkBuild) getRepoToSourceRoot(gc *bbproto.GitilesCommit) (*map[string
 		log.Print("No manifest commit provided. Using 'snapshot' instead.")
 		gc.Id = "snapshot"
 	}
-	repoToRemoteBranchToSrcRoot, err := repo.GetRepoToRemoteBranchToSourceRootFromManifests(ctx, authedClient, gc)
+	repoToRemoteBranchToSrcRoot, err := manifestutil.GetRepoToRemoteBranchToSourceRootFromGitiles(ctx, authedClient, gc)
 	if err != nil {
 		return nil, fmt.Errorf("Error with repo tool call\n%v", err)
 	}
