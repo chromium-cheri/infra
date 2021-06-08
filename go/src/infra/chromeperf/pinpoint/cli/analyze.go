@@ -240,6 +240,8 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 	// we can detect a difference between the base and experiment. For more
 	// explanations on why we're using this instead of the Fisher's method, see
 	// https://en.wikipedia.org/wiki/Harmonic_mean_p-value.
-	r.OverallPValue = stat.HarmonicMean(pvs, nil)
+	if len(pvs) > 0 {
+		r.OverallPValue = stat.HarmonicMean(pvs, nil)
+	}
 	return r, nil
 }
