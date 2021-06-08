@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ac4fd98_e6fc41b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-08T20:17:18Z",
+      "side": 1,
+      "message": "Well, this spanner migration is not something planned. It is just the place where the team would eventually want to get (at least that was the Dean\u0027s vision). It may not happen this year (or maybe ever, if the team vision changes, there is some uncertainty around the global plans).\n\nI agree with your comment about the keys. The thing is that, as I told, we want to be able to reuse data from the main dashboard[1] here and it uses Keys. I\u0027m also not part of the team, I\u0027m just helping with the part of the system that my team needs. So I can\u0027t commit into this migration.\n\nAfter the discussion I think this extra abstraction layer will be rather a burden. It is over-engineered.\n\nSo I will indeed keep the interface abstraction, but then also use a single set of structs. Thanks. But I will not be able to get rid of the datastore keys.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/dashboard/dashboard/models/anomaly.py;l\u003d219",
+      "parentUuid": "8ba5ebdb_5ca2f2ca",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ec5d20_581b9b9c",
         "filename": "go/deps.lock",
         "patchSetId": 16
