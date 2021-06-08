@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08014cc_821fe45a",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-06-08T16:39:21Z",
+      "side": 1,
+      "message": "I think the idiomatic Go code would be to define an interface containing the `firestore` fns. that manifest_doctor needs, then pass a real `firestore.Client` and a fake impl of the interface in tests.\n\nSome related links:\n- https://g3doc.corp.google.com/company/teams/go-community/gotip/episodes/42.md?cl\u003dhead\n- https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#interfaces\n\nIn this case, a decent amount of code beyond the core firestore read / write calls is mocked.\n\nThis might require a lot of re-writing though.\n\n+jaquesc@chromium.org, as we just spent a while researching / discussing different options.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 21
+      },
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
