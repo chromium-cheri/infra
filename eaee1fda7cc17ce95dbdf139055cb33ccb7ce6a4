@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7d8b91_2c176d66",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-08T01:22:42Z",
+      "side": 1,
+      "message": "Remove this comment.",
+      "revId": "eaee1fda7cc17ce95dbdf139055cb33ccb7ce6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d2963c_b5f226be",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-08T01:22:42Z",
+      "side": 1,
+      "message": "Replace with dedicated grpc not implemented.",
+      "revId": "eaee1fda7cc17ce95dbdf139055cb33ccb7ce6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
