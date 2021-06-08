@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b5ed25_a0380597",
+        "filename": "infra/config/subprojects/3pp.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-06-08T02:27:49Z",
+      "side": 1,
+      "message": "this is already watched in `infra` subproject. Add it to existing CQ config,\notherwise CQ is getting confused because two different configs ask to watch the same repo/ref.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "c562d7ba55f5a67ef870101bdc4767b7751657a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
