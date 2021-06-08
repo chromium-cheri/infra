@@ -15,7 +15,9 @@
 package cli
 
 import (
+	"fmt"
 	"infra/chromeperf/histograms"
+	"infra/chromeperf/results"
 	"math"
 	"os"
 	"path/filepath"
@@ -64,15 +66,48 @@ type statTestSummary struct {
 }
 
 type measurementReport struct {
-	StatTestSummary map[expNameKey]statTestSummary    `yaml:"stat-test-summary"` // map[base or exp]
+	StatTestSummary map[expNameKey]statTestSummary    `yaml:"stat-test-summary"` // map[base|exp]
 	PValue          float64                           `yaml:"p-value"`
-	Measurements    map[expNameKey]measurementSummary `yaml:"measurements"` // map[base or exp]
+	Measurements    map[expNameKey]measurementSummary `yaml:"measurements"` // map[base|exp]
 }
 
 type experimentReport struct {
 	OverallPValue float64                             `yaml:"overall-p-value"`
 	Alpha         float64                             `yaml:"alpha"`
 	Reports       map[metricNameKey]measurementReport `yaml:"reports"` // map[metric_name]
+}
+
+func loadResults(config *changeConfig, rootDir string) (*results.Results, error) {
+	var r *results.Results = nil
+	for _, a := range config.Artifacts {
+		if a.Selector != "test" {
+			continue
+		}
+		for _, f := range a.Files {
+			dir := filepath.Join(rootDir, f.Path)
+			if err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+				if d.IsDir() {
+					return nil
+				}
+				if d.Name() == "output.json" {
+					jf, err := os.Open(path)
+					if err != nil {
+						return errors.Annotate(err, "failed loading file: %q", path).Err()
+					}
+					defer jf.Close()
+					r, err = results.NewFromJSON(jf)
+					return nil
+				}
+				return nil
+			}); err != nil {
+				return nil, err
+			}
+		}
+	}
+	if r == nil {
+		return nil, fmt.Errorf("Could not find an output.json")
+	}
+	return r, nil
 }
 
 func loadAndMergeHistograms(config *changeConfig, rootDir string) ([]*histograms.Histogram, error) {
@@ -240,6 +275,8 @@ func analyzeExperiment(manifest *telemetryExperimentArtifactsManifest, rootDir s
 	// we can detect a difference between the base and experiment. For more
 	// explanations on why we're using this instead of the Fisher's method, see
 	// https://en.wikipedia.org/wiki/Harmonic_mean_p-value.
-	r.OverallPValue = stat.HarmonicMean(pvs, nil)
+	if len(pvs) > 0 {
+		r.OverallPValue = stat.HarmonicMean(pvs, nil)
+	}
 	return r, nil
 }

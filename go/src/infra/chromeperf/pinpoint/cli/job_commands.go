@@ -113,6 +113,7 @@ func (lj *listJobs) Run(ctx context.Context, a subcommands.Application, args []s
 	}
 
 	req := &proto.ListJobsRequest{Filter: lj.filter}
+	fmt.Println("List jobs!")
 	resp, err := c.ListJobs(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "failed during ListJobs").Err()
