@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1114d694_cd3d735b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-08T13:43:05Z",
+      "side": 1,
+      "message": "The idea was to separate storage from business logic. E.g. to migrate to spanner in the future. I don\u0027t really like how it ended, but I don\u0027t really see another way. We either operate with datastore structures in the business logic or create a copy like this.\n\nBut maybe this whole separation idea was a mistake and is an overkill. WDYT?",
+      "parentUuid": "41bc68b8_35e6dfff",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ec5d20_581b9b9c",
         "filename": "go/deps.lock",
         "patchSetId": 16
