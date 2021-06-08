@@ -18,30 +18,32 @@ import (
 // 	Hostname: lab1-row1-rack1-device1, lab1-row1-rack1-ap1
 // 	Resource Name: TestDevice256, CustomApV3.0
 type Access interface {
-	// Ping the device related to resource name.
+	// Ping performs ping by resource name.
 	Ping(ctx context.Context, resourceName string) error
-	// Execute command on the device related to resource name.
+	// Run executes command on device by SSH related to resource name.
 	Run(ctx context.Context, resourceName, command string) *RunResult
-	// Execute command on servo related to resource name.
+	// CallServod executes a command on servod related to resource name.
 	// Commands will be run against servod on servo-host.
 	CallServod(ctx context.Context, resourceName, command string) *tls.CallServoResponse
-	// Copy file to destination device from local.
+	// CopyFileTo copies file to destination device from local.
 	CopyFileTo(ctx context.Context, req *CopyRequest) error
-	// Copy file from destination device to local.
+	// CopyFileFrom copies file from destination device to local.
 	CopyFileFrom(ctx context.Context, req *CopyRequest) error
-	// Copy directory to destination device from local, recursively.
+	// CopyDirectoryTo copies directory to destination device from local, recursively.
 	CopyDirectoryTo(ctx context.Context, req *CopyRequest) error
-	// Copy directory from destination device to local, recursively.
+	// CopyDirectoryFrom copies directory from destination device to local, recursively.
 	CopyDirectoryFrom(ctx context.Context, req *CopyRequest) error
-	// Manage power supply for requested.
+	// SetPowerSupply manages power supply for requested.
 	SetPowerSupply(ctx context.Context, req *SetPowerSupplyRequest) *SetPowerSupplyResponse
-	// Provide list of resources names related to target unit.
+	// ListResourcesForUnit provides list of resources names related to target unit.
 	// All test and task scheduling against the target unit which can link to 1 or more resources.
 	ListResourcesForUnit(ctx context.Context, unitName string) ([]string, error)
-	// Get DUT info per requested resource name from inventory.
+	// GetDut provides DUT info per requested resource name from inventory.
 	GetDut(ctx context.Context, resourceName string) (*Dut, error)
-	// Update DUT info into inventory.
+	// UpdateDut updates DUT info into inventory.
 	UpdateDut(ctx context.Context, dut *Dut) error
+	// Close closes all used resources.
+	Close() error
 }
 
 // RunResult represents result of executed command.
