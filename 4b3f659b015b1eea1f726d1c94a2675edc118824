@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0238808b_04499b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T23:42:42Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4b3f659b015b1eea1f726d1c94a2675edc118824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be4b757_56d441c2",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T23:42:42Z",
+      "side": 1,
+      "message": "bikeshedding, type is a heavily overloaded term, and you need to call it redundantly action_type since type is often a keyword/special.  Consider category or kind?",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "4b3f659b015b1eea1f726d1c94a2675edc118824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
