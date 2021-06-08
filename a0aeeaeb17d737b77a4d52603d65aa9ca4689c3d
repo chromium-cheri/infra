@@ -524,6 +524,138 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "902101a1_5ee42cfd",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "I don\u0027t think Strategy is a good name, I\u0027m constantly wondering what it is when reading the code.  Strategy is a bunch of things groups together (plan, input argument (DUT), dependencies (TLW), and state (result cache)).\n\nI recommend getting rid of the strategy name entirely and replace it with the concept of running or executing a plan.\n\n func RunPlan(ctx context.Context, plan *config.Plan, dut *tlw.Dut, tlw tlw.Access)\n \n type planRunner struct {} // contains actionCache, private\n \nLike this, RunPlan has many arguments, so it can be modified slightly like\n\n type PlanRunner struct {} // contains plan, tlw\n \n func NewPlanRunner(plan, tlw) *PlanRunner\n \n func (r *PlanRunner) Run(ctx, dut) error {\n   s :\u003d runnerState{dut: dut, cache: newCache()}\n   r.innerRun(s)\n   ...\n }\n \n type runnerState struct {} // contains actionCache for one run, since planRunner can be used for multiple runs.\n \n(This is just example code, the important part is picking better names for strategy and avoiding too many arguments)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c1f226_b3f3bde9",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "DUT, initialisms should be capitalized\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms\n\ntlw.Dut is generated from a proto so it\u0027s an exception",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a326ec6_0496a3c1",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "TLW capitalized\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdf0db4_5cfde2d9",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "Be consistent with capitalization and punctuation in comments",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efa0fb7_aa27cd4a",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "Space after //",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee5d91d_109fb265",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "You can use continue/break/return instead of startOver, I think it\u0027s more straightforward.  You can use labels to continue the outer loop\n\n resetCache:\n for {\n   ...\n   for verifier {\n     ...\n     if ... {\n      continue resetCache\n     }\n    }\n  }",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07b31f05_7b32a04b",
         "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
         "patchSetId": 6
@@ -552,6 +684,23 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Do we only cache an action result when it\u0027s dependency of other actions?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0099fa8a_b3c6a9ff",
+        "filename": "go/src/infra/cros/recovery/internal/strategy/strategy.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:27:52Z",
+      "side": 1,
+      "message": "This is expensive, you can clear without allocating new objects\n\n for k :\u003d range c {\n  delete(c, k)\n }",
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
