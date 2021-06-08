@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71913076_13cf6a39",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-08T01:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d99e2369_b1d88363",
+      "revId": "5b0ffd61ef7cce51a03ffeb4a320d19095a3dda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35056fa6_4f4b8706",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-08T01:11:45Z",
       "side": 1,
       "message": "nit: grpc has its own not implemented code",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "5b0ffd61ef7cce51a03ffeb4a320d19095a3dda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43f07a3_86ca2bbd",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-08T01:36:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35056fa6_4f4b8706",
       "range": {
         "startLine": 28,
         "startChar": 20,
