@@ -16,6 +16,121 @@
       "message": "Hi adam,\n\nThis patch contains the changes required to run the PS scripts from recipe. I had to move the scripts to the resources directory as this has the advantage of also packaging them with the module during cipd bundle and neat API to access their path. This is the current result when run on the builder https://chrome-swarming.appspot.com/task?id\u003d5402ac8c6c08ad10",
       "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326aa7ec_a918b0c3",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-08T22:34:41Z",
+      "side": 1,
+      "message": "Parameter",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f423347_a98b3942",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-08T22:34:41Z",
+      "side": 1,
+      "message": "Parameter",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac43f33f_58b25c14",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-08T22:34:41Z",
+      "side": 1,
+      "message": "Parameter",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c870527_e278058d",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-08T22:34:41Z",
+      "side": 1,
+      "message": "Replace this line with the following two lines and you will not need to import the module at call time anymore.\n\n$windows_image_management \u003d \"$PSScriptRoot\\..\\Modules\\WindowsImageManagement\"\n\nImport-Module -Name $windows_image_management -ErrorAction Stop | Out-Null",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1c78c5_25bdf6ee",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Copy-PE.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-08T22:34:41Z",
+      "side": 1,
+      "message": "Replace this line with the following two lines and you will not need to import the module at call time anymore.\n\n$windows_image_management \u003d \"$PSScriptRoot\\..\\Modules\\WindowsImageManagement\"\n\nImport-Module -Name $windows_image_management -ErrorAction Stop | Out-Null",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 73
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
