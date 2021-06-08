@@ -40,6 +40,10 @@ func TestLoadPresets(t *testing.T) {
 				_, err := pd.GetPreset("complex")
 				So(err, ShouldBeNil)
 			})
+			Convey("And we can find the \"summary_report\" preset", func() {
+				_, err := pd.GetPreset("summary_report")
+				So(err, ShouldBeNil)
+			})
 
 			Convey("And the \"basic\" and \"complex\" presets only differ with extra args", func() {
 				b, err := pd.GetPreset("basic")
