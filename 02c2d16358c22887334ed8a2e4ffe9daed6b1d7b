@@ -50,6 +50,24 @@
       "message": "Nit: Use \u003d\u003d\u003d instead of \u003d\u003d per Google JS style guide: https://google.github.io/styleguide/jsguide.html#features-equality-checks",
       "revId": "02c2d16358c22887334ed8a2e4ffe9daed6b1d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb0285a_cffcc764",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-alert-item/som-alert-item.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-06-08T18:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45679d25_616f4622",
+      "revId": "02c2d16358c22887334ed8a2e4ffe9daed6b1d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
