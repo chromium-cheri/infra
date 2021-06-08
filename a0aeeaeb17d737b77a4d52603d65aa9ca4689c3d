@@ -77,6 +77,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "252fc068_85ab54da",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Comment is not useful.\n\nAction represents a recovery action, which can be either a verification action or a repair action",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1273ad6_af4f8e8b",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Add \"Names must be unique within a plan\"",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bdfea8_d20c2cf8",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Example values?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfe088dd_0210dba9",
         "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
         "patchSetId": 6
@@ -88,6 +145,132 @@
       "writtenOn": "2021-06-04T04:54:23Z",
       "side": 1,
       "message": "Assuming verifiers can be all or a subset of actions in Actions here? It may become hard to ensure that Verifiers match with what in Actions once the plan size grow up, what do you think just adding a field isCritical in Action struct to indicate if the action should be count when we determine a plan is pass or not.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2bf676_4388cbcd",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Why not make this a map[string]*Action?",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6575254b_d8b3382d",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Recommend name FindAction.  Action() is conventionally for a field getter like\n\n type Blah struct {\n  action string\n }\n \n func (b Blah) Action() string {\n  if b.action !\u003d \"\" { return b.action }\n  return \"default value\"\n }",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd0055b_c015df15",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Usually you don\u0027t have to handle nil pointers since they will just panic.",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a05e07_60adec66",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Don\u0027t capitalize error strings (unless it\u0027s the exact name of a method or other identifier like Action())",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0aff0a_37e78464",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Why not a map?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02ff544_6b160883",
+        "filename": "go/src/infra/cros/recovery/internal/action/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T00:43:16Z",
+      "side": 1,
+      "message": "Recommend name FindPlan",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 21
+      },
       "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
