@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50f7135f_bb571dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-08T21:08:26Z",
+      "side": 1,
+      "message": "\u003e So I will indeed keep the interface abstraction, but then also use a single set of structs. Thanks. But I will not be able to get rid of the datastore keys.\n\nThis sounds like a good compromise for now, to me :).\nI would maybe leave a TODO (maybe w/ bug?) somewhere near the *Key usage to leave a note for whoever (maybe) does this later.",
+      "parentUuid": "6ac4fd98_e6fc41b8",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6ec5d20_581b9b9c",
         "filename": "go/deps.lock",
         "patchSetId": 16
