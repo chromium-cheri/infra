@@ -70,7 +70,7 @@ func GetBrokenBy(ctx context.Context, client *bigquery.Client, botID string, ran
 	if rangeStop == 0 {
 		rangeStop = time.Now().Unix() + 1
 	}
-	sql, err := templateToString(
+	sql, err := TemplateToString(
 		tmplBrokenBy,
 		&BrokenByParams{
 			BotID:     botID,

@@ -39,7 +39,7 @@ func templateOrPanic(name string, body string) *template.Template {
 
 // TemplateToString converts a template and its arguments to a string or fails
 // if it cannot.
-func templateToString(tmpl *template.Template, input interface{}) (string, error) {
+func TemplateToString(tmpl *template.Template, input interface{}) (string, error) {
 	out := &bytes.Buffer{}
 	if err := tmpl.Execute(out, input); err != nil {
 		return "", err
