@@ -1,6 +1,7 @@
 # Copyright 2017 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+# DO NOT SUBMIT
 """Manages the generation and uploading of Python wheel CIPD packages.
 
 == A Note on Universality ==
