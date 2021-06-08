@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aabf823f_16f39bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-08T23:52:29Z",
+      "side": 1,
+      "message": "Interesting idea.  My current position is that the files should still be treated as text, but I\u0027m willing to trial this and see how all of the tooling handles it, and apply this to the infra repo as a whole if the trial works well.  If there is no consensus to adopt this in the infra repo, then please revert this change later.\n\nLGTM under the above conditions.",
+      "revId": "b584b707e0d41d8e5879d7df9a611c3a2545585f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
