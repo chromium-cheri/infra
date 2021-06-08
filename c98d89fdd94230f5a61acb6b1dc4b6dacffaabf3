@@ -22,6 +22,40 @@
       },
       "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f890051_a7593822",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-06-08T17:12:55Z",
+      "side": 1,
+      "message": "nit: There is quite a bit of if nesting here - it might be better to create some helper methods to make it easier to understand (I understand it\u0027s copied code, but still, could be nice to simplify it :) ).",
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037e8b14_0e18671b",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-06-08T17:12:55Z",
+      "side": 1,
+      "message": "nit: I would ad some parens here to prevent future errors (e.g.: ok \u0026\u0026 (errorCode.Code() \u003d\u003d codes.NotFound)",
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
