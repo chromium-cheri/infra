@@ -57,6 +57,30 @@
       },
       "revId": "3791038477b0568d9b30efcd17297d3888694860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18937db_e5fb0c17",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T21:07:41Z",
+      "side": 1,
+      "message": "Nope. Will remove",
+      "parentUuid": "b77e46aa_76c32ece",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "3791038477b0568d9b30efcd17297d3888694860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
