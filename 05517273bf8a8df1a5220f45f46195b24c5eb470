@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c696086_a7e802d3",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326aa7ec_a918b0c3",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f423347_a98b3942",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-08T22:34:41Z",
       "side": 1,
       "message": "Parameter",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec34f4a3_e407ca85",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f423347_a98b3942",
       "range": {
         "startLine": 34,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc626b41_15b0e301",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac43f33f_58b25c14",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c870527_e278058d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f217ac_dc6cb5ef",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Add-FileToDiskImage.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c870527_e278058d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1c78c5_25bdf6ee",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-08T22:34:41Z",
       "side": 1,
       "message": "Replace this line with the following two lines and you will not need to import the module at call time anymore.\n\n$windows_image_management \u003d \"$PSScriptRoot\\..\\Modules\\WindowsImageManagement\"\n\nImport-Module -Name $windows_image_management -ErrorAction Stop | Out-Null",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 73
+      },
+      "revId": "05517273bf8a8df1a5220f45f46195b24c5eb470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b368a9c_8ddc0f23",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/resources/WindowsPowerShell/Scripts/Copy-PE.ps1",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T19:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd1c78c5_25bdf6ee",
       "range": {
         "startLine": 28,
         "startChar": 0,
