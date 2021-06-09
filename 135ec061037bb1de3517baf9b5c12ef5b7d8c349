@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17816b15_9557378d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-09T19:02:06Z",
+      "side": 0,
+      "message": "Note: The original \"override\" design from the Markdown doc didn\u0027t end up making a lot of sense during implementation because we wanted an override that opted the user out of Markdown for an enabled project, not into. Removing this old code since we changed things around a bit.",
+      "revId": "135ec061037bb1de3517baf9b5c12ef5b7d8c349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
