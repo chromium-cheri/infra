@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85b257c_b5886708",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T18:50:12Z",
+      "side": 1,
+      "message": "Remove the concept of a normalizer.",
+      "revId": "272203b470d798d2f553c095f7e40d41a971843e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
