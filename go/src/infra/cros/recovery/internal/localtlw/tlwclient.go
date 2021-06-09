@@ -8,12 +8,11 @@ package localtlw
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net"
 	"strconv"
 
-	"go.chromium.org/chromiumos/config/go/api/test/tls"
-	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -21,6 +20,7 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cros/recovery/internal/localtlw/dutinfo"
+	"infra/cros/recovery/internal/xmlrpc"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -43,6 +43,7 @@ type tlwClient struct {
 	csaClient CSAClient
 	ufsClient UFSClient
 	sshPool   *sshpool.Pool
+	proxyPool *ProxyPool
 }
 
 // New build new local TLW Access instance.
@@ -51,16 +52,18 @@ func New(ufs UFSClient, csa CSAClient) (tlw.Access, error) {
 		ufsClient: ufs,
 		csaClient: csa,
 		sshPool:   sshpool.New(getSSHConfig()),
+		proxyPool: NewProxyPool(),
 	}
 	return c, nil
 }
 
 // Close closes all used resources.
 func (c *tlwClient) Close() error {
-	if c != nil {
-		return c.sshPool.Close()
+	err := c.sshPool.Close()
+	if err != nil {
+		return err
 	}
-	return nil
+	return c.proxyPool.Close()
 }
 
 // Ping performs ping by resource name.
@@ -81,13 +84,37 @@ func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *tlw.
 
 // CallServod executes a command on servod related to resource name.
 // Commands will be run against servod on servo-host.
-func (c *tlwClient) CallServod(ctx context.Context, resourceName, command string) *tls.CallServoResponse {
-	return &tls.CallServoResponse{
-		Value: &xmlrpc.Value{
-			ScalarOneof: &xmlrpc.Value_String_{
-				String_: "not implemented",
-			},
-		},
+func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServoRequest) *tlw.CallServoResponse {
+	dd, err := c.getDevice(ctx, req.Resource)
+	if err != nil {
+		return getFailCallServod(req.Resource, err)
+	}
+	servoHostAddr, servodPort, err := dutinfo.GetServoAddrAndServodPort(dd)
+	if err != nil {
+		return getFailCallServod(req.Resource, err)
+	}
+	host := net.JoinHostPort(servoHostAddr, strconv.Itoa(22))
+	sm := NewServodManager(host, servodPort, func() (string, error) {
+		return dutinfo.GetServodCommand(dd, req.Options)
+	})
+	if err = sm.prepare(c.sshPool); err != nil {
+		return getFailCallServod(req.Resource, err)
+	}
+	p, err := c.proxyPool.GetProxy(c.sshPool, host, servodPort)
+	if err != nil {
+		return getFailCallServod(req.Resource, err)
+	}
+	res, err := callServod(ctx, p, req)
+	if err != nil {
+		return getFailCallServod(req.Resource, err)
+	}
+	return res
+}
+
+func getFailCallServod(resource string, err error) *tlw.CallServoResponse {
+	v, err := xmlrpc.PackToXMLRPCValues(fmt.Sprintf("Call servod %q: %s", resource, err))
+	return &tlw.CallServoResponse{
+		Value: v[0],
 		Fault: true,
 	}
 }
@@ -160,19 +187,28 @@ func (c *tlwClient) ListResourcesForUnit(ctx context.Context, name string) ([]st
 
 // GetDut provides DUT info per requested resource name from inventory.
 func (c *tlwClient) GetDut(ctx context.Context, name string) (*tlw.Dut, error) {
+	dd, err := c.getDevice(ctx, name)
+	if err != nil {
+		return nil, errors.Annotate(err, "get DUT %q", name).Err()
+	}
+	dut, err := dutinfo.ConvertDut(dd)
+	printAsJson("DUT", dut)
+	return dut, errors.Annotate(err, "get DUT %q", name).Err()
+}
+
+// getDevice received device from inventory.
+func (c *tlwClient) getDevice(ctx context.Context, name string) (*ufspb.ChromeOSDeviceData, error) {
 	req := &ufsAPI.GetChromeOSDeviceDataRequest{Hostname: name}
 	dd, err := c.ufsClient.GetChromeOSDeviceData(ctx, req)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
-			return nil, errors.Reason("get DUT %q: record not found", name).Err()
+			return nil, errors.Reason("get device %q: record not found", name).Err()
 		}
-		return nil, errors.Annotate(err, "get DUT %q", name).Err()
+		return nil, errors.Annotate(err, "get device %q", name).Err()
 	} else if dd.GetLabConfig() == nil {
-		return nil, errors.Reason("get DUT %q: received empty data", name).Err()
+		return nil, errors.Reason("get device %q: received empty data", name).Err()
 	}
-	d, err := dutinfo.ConvertDut(dd)
-	printAsJson("DUT", d)
-	return d, errors.Annotate(err, "get DUT %q", name).Err()
+	return dd, nil
 }
 
 // UpdateDut updates DUT info into inventory.

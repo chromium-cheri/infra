@@ -7,6 +7,7 @@ package dutinfo
 
 import (
 	"fmt"
+	"log"
 	"runtime/debug"
 	"strings"
 
@@ -31,6 +32,78 @@ func ConvertDut(data *ufspb.ChromeOSDeviceData) (dut *tlw.Dut, err error) {
 		return convertLabstation(data)
 	}
 	panic("Unexpected case!")
+}
+
+func GetServoAddrAndServodPort(data *ufspb.ChromeOSDeviceData) (servoHost string, servodPort int, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = errors.Reason("get servo addr and port: %v\n%s", r, debug.Stack()).Err()
+		}
+	}()
+	lc := data.GetLabConfig()
+	name := lc.GetName()
+	dut := lc.GetChromeosMachineLse().GetDeviceLse().GetDut()
+	if dut == nil {
+		return "", -1, errors.Reason("get servo addr and port: %q: device is not DUT", name).Err()
+	}
+	servo := dut.GetPeripherals().GetServo()
+	if servo == nil {
+		return "", -1, errors.Reason("get servo addr and port: %q: servo not found", name).Err()
+	}
+	return servo.GetServoHostname(), int(servo.GetServoPort()), nil
+}
+
+// GetServodCommand generates servod command based on device info.
+func GetServodCommand(data *ufspb.ChromeOSDeviceData, o *tlw.ServodOptions) (cmd string, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = errors.Reason("convert DUT: %v\n%s", r, debug.Stack()).Err()
+		}
+	}()
+	lc := data.GetLabConfig()
+	name := lc.GetName()
+	dut := lc.GetChromeosMachineLse().GetDeviceLse().GetDut()
+	if dut == nil {
+		return "", errors.Reason("servod command %q: device is not DUT", name).Err()
+	}
+	parts := []string{
+		"start",
+		"servod",
+	}
+	machine := data.GetMachine()
+	if board := machine.GetChromeosMachine().GetBuildTarget(); board != "" {
+		parts = append(parts, fmt.Sprintf("BOARD=%s", board))
+		if model := machine.GetChromeosMachine().GetModel(); model != "" {
+			parts = append(parts, fmt.Sprintf("MODEL=%s", model))
+		}
+	} else {
+		log.Printf("Board for DUT is unknown; starting servod assuming a pre-configured board.!")
+	}
+	servo := dut.GetPeripherals().GetServo()
+	if servo == nil {
+		return "", errors.Reason("servod command %q: servo not found", name).Err()
+	}
+	parts = append(parts, fmt.Sprintf("PORT=%d", servo.GetServoPort()))
+
+	if serial := servo.GetServoSerial(); serial != "" {
+		parts = append(parts, fmt.Sprintf("SERIAL=%s", servo.GetServoSerial()))
+	}
+	if setup := servo.GetServoSetup(); setup == ufslab.ServoSetupType_SERVO_SETUP_DUAL_V4 {
+		parts = append(parts, "DUAL_V4=1")
+	}
+	if pools := dut.GetPools(); len(pools) > 0 {
+		var hasCR50Pool bool
+		for _, p := range pools {
+			hasCR50Pool = hasCR50Pool || strings.Contains(p, "faft-cr50")
+		}
+		if hasCR50Pool {
+			parts = append(parts, "CONFIG=cr50.xml")
+		}
+	}
+	if o != nil && o.RecoveryMode {
+		parts = append(parts, "REC_MODE=1")
+	}
+	return strings.Join(parts, " "), nil
 }
 
 func convertDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {

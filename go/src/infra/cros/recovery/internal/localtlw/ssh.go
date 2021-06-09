@@ -50,7 +50,7 @@ func runSSH(pool *sshpool.Pool, addr string, cmd string) (result *tlw.RunResult)
 	}
 	defer pool.Put(addr, sc)
 	result = internalSSHRun(cmd, sc)
-	log.Printf("Run SSH %q: Cmd: %q; ExitCode: %d; Stdout: %q;  Stderr: %q", addr, result.Command, result.ExitCode, result.Stdout, result.Stderr)
+	log.Printf("Run %q: Cmd: %q; ExitCode: %d; Stdout: %q;  Stderr: %q", addr, result.Command, result.ExitCode, result.Stdout, result.Stderr)
 	return
 }
 
