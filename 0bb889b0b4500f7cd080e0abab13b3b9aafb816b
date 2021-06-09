@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7504ed76_4e584e88",
+        "filename": "recipes/README.recipes.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-09T22:34:44Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "dff4d9bd_3d2dd24e",
+      "range": {
+        "startLine": 917,
+        "startChar": 31,
+        "endLine": 917,
+        "endChar": 32
+      },
+      "revId": "0bb889b0b4500f7cd080e0abab13b3b9aafb816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
