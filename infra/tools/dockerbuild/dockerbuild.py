@@ -388,6 +388,8 @@ def add_argparse_options(parser):
 
 
 def run(args):
+  x = 1 / 0
+  x = x
   system = runtime.System.initialize(
       args.root,
       leak=args.leak,
