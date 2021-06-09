@@ -71,7 +71,7 @@ describe('mr-comment-content', () => {
   });
 
   it('does not render markdown when prefs are set to false', async () => {
-    element.prefs = new Map([['render_markdown', 'false']]);
+    element.prefs = new Map([['render_markdown', false]]);
     element.overrideMarkdown = true;
     element.content = '### this is a header';
 
