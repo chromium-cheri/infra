@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-// bqRow is an alias for the type of a bigquery row.
+// BQRow is an alias for the type of a bigquery row.
 type bqRow = []bigquery.Value
 
 // GetRowIterator returns a row iterator from a sql query.
@@ -47,7 +47,7 @@ func templateToString(tmpl *template.Template, input interface{}) (string, error
 	return out.String(), nil
 }
 
-// toBotName adds a crossk- prefix if one does not already exist.
+// ToBotName adds a crossk- prefix if one does not already exist.
 func toBotName(s string) string {
 	if strings.HasPrefix(s, "crossk-") {
 		return s
