@@ -44,8 +44,6 @@ pid        /var/run/nginx.pid;
 error_log  /var/log/nginx/error.log error;
 
 events {
-  accept_mutex on;
-  accept_mutex_delay 500ms;
   worker_connections 1024;
 }
 
@@ -72,6 +70,8 @@ http {
     {{ end }}
   }
   server {
+    # sudo sysctl -w net.core.somaxconn=4096
+    # listen *:8082 backlog=4096;  ????
     listen *:8082;
     # TODO(guocb) Remove this after removing provision branch using gs_cache.
     listen *:8888;
@@ -81,6 +81,13 @@ http {
     index  index.html index.htm index.php;
     access_log            /var/log/nginx/gs-cache.access.log main;
     error_log             /var/log/nginx/gs-cache.error.log;
+
+    # Optimize the cache I/O.
+    sendfile on;
+    sendfile_max_chunk 1m;
+    aio threads;
+    directio 8m;
+
     location / {
       proxy_cache_lock on;
       proxy_cache_lock_timeout 900s;
