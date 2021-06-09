@@ -1,0 +1,23 @@
+[
+  {
+    "cmd": [],
+    "name": "execute config test"
+  },
+  {
+    "cmd": [],
+    "name": "execute config test.offline winpe customization wpe test",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config test.offline winpe customization wpe test.performing action add,delete,rename",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
