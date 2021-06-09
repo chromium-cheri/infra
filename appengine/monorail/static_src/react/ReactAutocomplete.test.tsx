@@ -9,7 +9,7 @@ import {fireEvent, render} from '@testing-library/react';
 import {ReactAutocomplete, MAX_AUTOCOMPLETE_OPTIONS}
   from './ReactAutocomplete.tsx';
 
-describe.only('ReactAutocomplete', () => {
+describe('ReactAutocomplete', () => {
   it('renders', async () => {
     const {container} = render(<ReactAutocomplete label="cool" options={[]} />);
 
@@ -153,7 +153,7 @@ describe.only('ReactAutocomplete', () => {
     sinon.assert.calledOnce(onChangeStub);
   });
 
-  it('onChange preserves fixed values', async () => {
+  it('onChange excludes fixed values', async () => {
     const onChangeStub = sinon.stub();
 
     const {container} = render(<ReactAutocomplete
@@ -171,8 +171,7 @@ describe.only('ReactAutocomplete', () => {
     fireEvent.keyDown(input, {key: 'Backspace', code: 'Backspace'});
     fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
 
-    sinon.assert.calledWith(onChangeStub, sinon.match.any,
-        ['immortal penguin']);
+    sinon.assert.calledWith(onChangeStub, sinon.match.any, []);
   });
 
   it('_renderOption highlights matching text', async () => {
