@@ -8,7 +8,7 @@ package tlw
 import (
 	"context"
 
-	"go.chromium.org/chromiumos/config/go/api/test/tls"
+	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 )
 
 // Access represent TLW level to access to the devices and inventory.
@@ -24,7 +24,7 @@ type Access interface {
 	Run(ctx context.Context, resourceName, command string) *RunResult
 	// CallServod executes a command on servod related to resource name.
 	// Commands will be run against servod on servo-host.
-	CallServod(ctx context.Context, resourceName, command string) *tls.CallServoResponse
+	CallServod(ctx context.Context, req *CallServoRequest) *CallServoResponse
 	// CopyFileTo copies file to destination device from local.
 	CopyFileTo(ctx context.Context, req *CopyRequest) error
 	// CopyFileFrom copies file from destination device to local.
@@ -67,6 +67,34 @@ type RunResult struct {
 	Stdout string
 	// Standard error output
 	Stderr string
+}
+
+// ServodMethod represents methods supported by servod.
+type ServodMethod string
+
+const (
+	ServodMethodGet ServodMethod = "get"
+	ServodMethodSet ServodMethod = "set"
+)
+
+// ServodOption represents options to start servod.
+type ServodOptions struct {
+	// Use recovery mode when start servod
+	RecoveryMode bool
+}
+
+// CallServoRequest represents data to run command on servod.
+type CallServoRequest struct {
+	Resource string
+	Method   ServodMethod
+	Args     []*xmlrpc.Value
+	Options  *ServodOptions
+}
+
+// CallServoResponse represents result data from running command on servod.
+type CallServoResponse struct {
+	Value *xmlrpc.Value
+	Fault bool
 }
 
 // CopyRequest represents data to perform copy data from/to resource.
@@ -114,7 +142,7 @@ const (
 	PowerSupplyResponseStatusError
 )
 
-// SetPowerSupplyResponse represents data to perform state change for power supplier.
+// SetPowerSupplyResponse represents data result from performing state change for power supplier.
 type SetPowerSupplyResponse struct {
 	// New state.
 	Status PowerSupplyResponseStatus
