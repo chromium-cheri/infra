@@ -1,0 +1,956 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce5d858_daad7ca0",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12427788_18f5568b",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f803b6_7fec89b1",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc160a7_e83d64bc",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why does this function not return `(*Result, err)`?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2498dd_1f432d18",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41650423_3d493816",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why does this function not return (*Result, error)?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c16c6bc_2ea0868f",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "What does gr mean?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5466d9b_9db76028",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1f1198_935d5ca5",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Can we move all these strings into constants somewhere? This might be out of scope for this CL but it is worth considering.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5a79f4_ec18dca7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115da96b_ca7a97f7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "This masks errors. If GetServoAddrAndServodPort encounters an error and then tries to recover and encounters another error, then the first error is lost.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48604a74_3b666bce",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Use zero as default int.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0bdd87_b2a64ccc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Use zero as default int.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61711994_4c828ba1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Don\u0027t return a string. Return a []string. Later you can join it in a way that understands shell quoting.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bf9b00_7a36ad0a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "This masks errors. If GetServodCommand encounters an error and recovers and encounters another error, the first error is lost.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a08513_dcb65385",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please remove this comment.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3736d2a_8c227639",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please remove this comment.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48143f44_0d1916ad",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this type.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d635fb5_221e5def",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75337347_9b159395",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba74ae1_44d424b6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8623941c_c3e33071",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please check if the host is empty or the port is negative and fail if there\u0027s a problem (or return an empty string).",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122c18ca_879246d2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3de09c7_3796c6da",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Consider renaming to `remoteAddrFmt`.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac76083_45e81488",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301e40e8_3b7defb1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please add a period.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567d5139_1a72a177",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please add a period.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035a1042_dfac79a1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "I like this comment.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b13c68b_b130df31",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why are we running the for loop itself in a goroutine?\n\nWhy don\u0027t we run the for loop directly?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4622c241_5aa5e823",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Should we check if the proxy is closed in each of these goroutines?\n\nWhat happens if you create a proxy and then close it immediately?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1abc4d_e88e2e7e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Consider capitalizing handleConn.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b6c2b7_f3e4d038",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad04286_7bda80ad",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284873e9_1f2fefc3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this type.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f8b30d_5f7af826",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this type.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b61c739_d8743058",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50632dcc_fc257f86",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa768f6c_2e3949b9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please put 3 in a constant.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b8c63b_b2991545",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why three? Please put this 3 is a constant too.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7051158d_8e318ec1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8123a41_a493ce64",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please generate a shell command in a safe way.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239f1b0a_1d3de734",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Should we check case insensitively?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb88fe8_3cb400e7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Should we check case insensitively?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60dc321_0920896d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Should we check case insensitively?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b41197e_2c1f9132",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d3107_d9c09761",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please add a period.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd17ea8_b9aa6e01",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please move this into a constant.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03d78cd_9f2bc4fb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398844e6_9c59a071",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why is fault a boolean and not a string or a list of strings or an int or something?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb43ae6_43506b90",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Why remove SSH?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cacb7f5_dca262b5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d10976_0e92c8c9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please check if `v` is empty.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dacbfe2_d6afc200",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/value.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc760e55_0ad3a043",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/value.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce4aa60_6c8397d0",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please document this constant.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b3c6d9_12962f83",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T22:21:47Z",
+      "side": 1,
+      "message": "Please add a period. Consider capitalizing this sentence.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
