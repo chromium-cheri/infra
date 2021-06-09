@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086ae3c9_e636fa3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T17:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f7135f_bb571dee",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6ec5d20_581b9b9c",
@@ -103,6 +121,24 @@
       "writtenOn": "2021-06-07T20:12:43Z",
       "side": 1,
       "message": "this should be updated in a separate CL",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c6af42_dfd4a975",
+        "filename": "go/deps.lock",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T17:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6ec5d20_581b9b9c",
       "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccf39f8_f6181ed8",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T17:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26344856_44170f54",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7f7e36_c1672d17",
@@ -143,6 +203,24 @@
       "writtenOn": "2021-06-08T19:21:02Z",
       "side": 1,
       "message": "this sort of thing is very unfortunate; I would strongly recommend a separate datastore migration to just turn this into `AnomalyIDs []int`. There\u0027s no benefit to storing *datastore.Key inside the datastore (and many downsides; size, coupling, etc.). The way datastore works, reading these objects will still require extra Get calls anyway (whether they\u0027re Key or int).\n\nThe only benefit of storing *Key in the datastore is that you can store a list of multiple kinds in a single list, or you can store pointers to very deeply-nested objects (i.e. `Kind,10/Deeper,1/Deepest,name`); i.e. if you had dozens of datastore model types, you could keep a list of pointers to many different types. However this is a very unusual use case, and it\u0027s STILL better served by:\n\n   ThingAs []int\n   ThingBs []int\n   ...\n   ThingZs []int\n   \nSince those repeated fields take no space in the datastore when empty. If you REALLY REALLY had to preserve ordering amongst many different-kinded objects, you could potentially do\n\n   Things []struct{Kind string; ID int}\n   \n(probably with a type definition).\n\nIIUC, none of those apply here and a simple list of numbers (or strings, if using string model ids) would suffice. I\u0027d recommend just planning this as a migration while still in datastore only mode, rather than attempting to abstract over this and fixing it during a datastore-\u003espanner migration.",
+      "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9483829e_21dfd67b",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T17:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7f7e36_c1672d17",
       "revId": "108933f2e6a4290fc156c2e4d47d8ec9deee96e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
