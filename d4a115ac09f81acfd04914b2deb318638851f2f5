@@ -34,6 +34,24 @@
       "parentUuid": "e1462281_b6eddad2",
       "revId": "d4a115ac09f81acfd04914b2deb318638851f2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0985c02_ab239aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-09T19:05:16Z",
+      "side": 1,
+      "message": "As discussed in chat, I don\u0027t want to approve this CL if we\u0027re not sure it fixes the problem.  Without knowing the underlying cause of the 504, this change could just as easily reduce performance without making it more reliable.",
+      "parentUuid": "1d79183c_232e2117",
+      "revId": "d4a115ac09f81acfd04914b2deb318638851f2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
