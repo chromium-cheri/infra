@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "332c0392_9b128ba9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-09T00:07:52Z",
+      "side": 1,
+      "message": "open",
+      "parentUuid": "b5ccfc17_c0d04ebd",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a08547e8_742c826e",
         "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
         "patchSetId": 9
