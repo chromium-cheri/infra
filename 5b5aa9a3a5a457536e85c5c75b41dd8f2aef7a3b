@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28758d15_63de11e5",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "Be consistent with capitalization\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/changes/45/2947845/2/go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go#28\nhttps://chromium.googlesource.com/infra/infra/+/refs/changes/45/2947845/2/go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go#27\n\nI suspect you\u0027ll want the shortDesc to be uncapitalized to match the default help and other commands",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3262cfe_8ca9a750",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "Seems this flag+envvar should be abstracted out somehow since it\u0027s used across all commands.",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5715150_cedc4b18",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "This seems very unnecessary.  It\u0027s fine to incur runtime cost to make code easier to maintain, but this is... unnecessary for lack of a better word.",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07802874_ba92f210",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "The logging package already contains a way to register flags?",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8121bb4f_bcc92828",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "You\u0027re mixing logging approaches.  If you\u0027re going to use luci logging, should use that for everything (except if you need logging before you bootstrap the preferred logging framework).\n\nAlso echoing previous discussion topic of lightly wrapping the logging API used.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143a8ced_58f712e1",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "s//now/",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09f15af_c24d6c37",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "Rather than exposing the template directly, the package should define a proper API for users.\n\nMore concretely, the swarming package semantically should provide structured access to Swarming\u0027s BigQuery tables.",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf4621b_62b36872",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T00:20:24Z",
+      "side": 1,
+      "message": "https://www.youtube.com/watch?v\u003dPAAkCSZUG1c\u0026t\u003d9m28s\n\nThis functionality shouldn\u0027t be exported from a swarming package, and it\u0027s not large enough to justify the overhead cost vs dedupe benefit.",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
