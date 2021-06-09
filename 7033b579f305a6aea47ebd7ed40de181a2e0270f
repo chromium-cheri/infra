@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3a1bd7_74f92385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-09T18:59:44Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45691319_5e689582",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/alert_group.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-09T18:59:44Z",
+      "side": 1,
+      "message": "I\u0027d comment what the form of \"ID\" is, if it\u0027s not obvious. Is this related to Name somehow?",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2badab2_c67483f2",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group_dao.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-09T18:59:44Z",
+      "side": 1,
+      "message": "out of curiosity; what\u0027s the value of wrapping the error here? It doesn\u0027t look like this adds any context to the error (e.g. it doesn\u0027t include the id of the entity or something like that)",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95faf857_cecc1abc",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly_dao_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-09T18:59:44Z",
+      "side": 1,
+      "message": "fyi; I recommend putting this ctx creation within the top-level Convey; The reason for this is that \u0027memory.Use\u0027 creates an effectively empty datastore. Putting it here means that you\u0027re accreting datastore contents across all of your individual test cases. Moving it inside the top level Convey means that each test case will start with an empty datastore.\n\nThe way that goconvey works is that, for every nested Convey, it does a full run \u0027from the top\u0027 down to that nested convey function. It JUST SO HAPPENS that all of your test cases here are singly nested, so you won\u0027t see ill effects of this...\n\nHowever if you (or someone else) adds more test cases, you could end up with something like:\n\n  ctx :\u003d memory.Use(context.Background())\n  Convey(`some setup`, t, func() {\n    m :\u003d \u0026Model{ID: \"yes\"}\n    So(datastore.Get(ctx, m), ShouldEqual, datastore.ErrNoSuchEntity)\n  \n    Convey(`with model`, func() {\n      So(datastore.Put(ctx, m), ShouldBeNil)\n      ...\n    })\n  \n    Convey(`without model`, func() {\n      ...\n    })\n  })\n  \nThe first run will do:\n\n  some setup\n    with model\n    \nAnd the second run will do:\n\n  some setup  \u003c- fails here because `ctx` wasn\u0027t reset\n    without model\n    \nIf you put the `memory.Use` statement at the top level convey you avoid this because each run will start with exactly the same state (meaning no spooky coupling between test cases)\n\nNote that \u0027memory.Use\u0027 is extremely fast (it\u0027s less than 1KB of object allocations), in case you\u0027re worried that it may slow down tests.",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
