@@ -38,7 +38,7 @@ import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_SUMMARY_PERMISSION,
 } from 'shared/consts/permissions.js';
 import {fieldDefsWithGroup, fieldDefsWithoutGroup, valuesForField,
   HARDCODED_FIELD_GROUPS} from 'shared/metadata-helpers.js';
-import {renderMarkdown, DEFAULT_MD_PROJECTS} from 'shared/md-helper.js';
+import {renderMarkdown, ENABLED_MD_PROJECTS} from 'shared/md-helper.js';
 import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {MD_PREVIEW_STYLES} from 'shared/shared-styles.js';
 
@@ -183,7 +183,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
           @keyup=${this._processChanges}
           aria-label="Comment"
         ></textarea>
-        ${(this._renderMarkdown & DEFAULT_MD_PROJECTS.has(this.projectName))
+        ${(this._renderMarkdown & ENABLED_MD_PROJECTS.has(this.projectName))
            ? html`
           <div class="markdown-preview preview-height-comment">
             ${unsafeHTML(renderMarkdown(this.getCommentContent()))}
@@ -673,7 +673,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
   get _renderMarkdown() {
     const {prefs} = this;
     if (!prefs) return true;
-    return prefs.get('render_markdown') !== 'false';
+    return prefs.get('render_markdown');
   }
 
   get disabled() {
