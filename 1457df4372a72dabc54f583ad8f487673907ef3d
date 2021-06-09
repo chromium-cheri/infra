@@ -112,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c81b2d_dd6cb185",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T17:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08547e8_742c826e",
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d3645ec_f4d43964",
@@ -125,6 +143,30 @@
       "writtenOn": "2021-06-09T00:07:32Z",
       "side": 1,
       "message": "make then internal as you do not use them outside.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8beaff_f967dc85",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-09T17:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3645ec_f4d43964",
       "range": {
         "startLine": 21,
         "startChar": 0,
