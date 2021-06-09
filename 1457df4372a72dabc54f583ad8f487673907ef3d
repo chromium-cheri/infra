@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe58865_9b915ae6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-09T00:07:32Z",
+      "side": 1,
+      "message": "nit: Just put in one line.",
+      "range": {
+        "startLine": 32,
+        "startChar": 59,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ccfc17_c0d04ebd",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-09T00:07:32Z",
+      "side": 1,
+      "message": "Use verbose instead set the level as used do not need extra complexity.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08547e8_742c826e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-09T00:07:32Z",
+      "side": 1,
+      "message": "please do not keep it in global scope. you can put it in side the context.\n\nlook to example https://chromium.googlesource.com/infra/luci/luci-go/+/ebfa9f5d3b5d/common/logging/logging.go or keep and pass everywhere",
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3645ec_f4d43964",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-09T00:07:32Z",
+      "side": 1,
+      "message": "make then internal as you do not use them outside.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
