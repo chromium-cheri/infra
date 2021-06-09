@@ -184,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2881d066_fd02e6e4",
+        "filename": "go/src/infra/cros/recovery/internal/action/action.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-09T01:07:10Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be too hard to update all of them.  Also, related to another comment I left, it\u0027s inconsistent how the arguments are group.\n\nRunExec takes dut and tlw, execs.Run takes an input containing dut and tlw, and run recovery takes tlw and an input containing dut.  It\u0027s quite confusing.",
+      "parentUuid": "86d87295_86d1abc4",
+      "revId": "a0aeeaeb17d737b77a4d52603d65aa9ca4689c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4748315d_0a010870",
         "filename": "go/src/infra/cros/recovery/internal/action/action.go",
         "patchSetId": 6
