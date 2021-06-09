@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3fa6f6_d0f86c38",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/alert_group.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T19:57:23Z",
+      "side": 1,
+      "message": "It is related to the Name in the proto service definition, but unrelated to the model property. Added comments.\n\n\"Name\" is used in the proto to follow aip.dev guidelines: https://crrev.com/c/2875427/6..9/go/src/infra/chromeperf/alert_groups/alert_groups.proto#b39",
+      "parentUuid": "45691319_5e689582",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2badab2_c67483f2",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d5d0f5_7a77f932",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/alert_group_dao.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T19:57:23Z",
+      "side": 1,
+      "message": "Good point. No real reason :). Updated to actually add some info.",
+      "parentUuid": "f2badab2_c67483f2",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95faf857_cecc1abc",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-09T18:59:44Z",
       "side": 1,
       "message": "fyi; I recommend putting this ctx creation within the top-level Convey; The reason for this is that \u0027memory.Use\u0027 creates an effectively empty datastore. Putting it here means that you\u0027re accreting datastore contents across all of your individual test cases. Moving it inside the top level Convey means that each test case will start with an empty datastore.\n\nThe way that goconvey works is that, for every nested Convey, it does a full run \u0027from the top\u0027 down to that nested convey function. It JUST SO HAPPENS that all of your test cases here are singly nested, so you won\u0027t see ill effects of this...\n\nHowever if you (or someone else) adds more test cases, you could end up with something like:\n\n  ctx :\u003d memory.Use(context.Background())\n  Convey(`some setup`, t, func() {\n    m :\u003d \u0026Model{ID: \"yes\"}\n    So(datastore.Get(ctx, m), ShouldEqual, datastore.ErrNoSuchEntity)\n  \n    Convey(`with model`, func() {\n      So(datastore.Put(ctx, m), ShouldBeNil)\n      ...\n    })\n  \n    Convey(`without model`, func() {\n      ...\n    })\n  })\n  \nThe first run will do:\n\n  some setup\n    with model\n    \nAnd the second run will do:\n\n  some setup  \u003c- fails here because `ctx` wasn\u0027t reset\n    without model\n    \nIf you put the `memory.Use` statement at the top level convey you avoid this because each run will start with exactly the same state (meaning no spooky coupling between test cases)\n\nNote that \u0027memory.Use\u0027 is extremely fast (it\u0027s less than 1KB of object allocations), in case you\u0027re worried that it may slow down tests.",
+      "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9407b8_35a5145b",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly_dao_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-09T19:57:23Z",
+      "side": 1,
+      "message": "Thank you! Done.",
+      "parentUuid": "95faf857_cecc1abc",
       "revId": "7033b579f305a6aea47ebd7ed40de181a2e0270f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
