@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92122d5a_d28ae4cb",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-06-09T19:18:05Z",
+      "side": 1,
+      "message": "Ack, initially I was going to use an interface that wrapped the desired firestore functionality, but the .Doc(...).Get(..).OtherFn(...) syntax meant that there was a lot of overhead to creating the full fakes.\n\nI agree that I could create an interface containing my functions readFirestoreData and writeFirestoreData, but that seems fairly similar to what I\u0027m already doing (the \"prod\" interface would have to be set somewhere).\n\nLeaving for now.",
+      "parentUuid": "f08014cc_821fe45a",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 21
+      },
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f890051_a7593822",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7912ee_809b8848",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-06-09T19:18:05Z",
+      "side": 1,
+      "message": "Removed nil dsClient check (unneeded) and added some comments to clear things up.",
+      "parentUuid": "6f890051_a7593822",
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037e8b14_0e18671b",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-06-08T17:12:55Z",
       "side": 1,
       "message": "nit: I would ad some parens here to prevent future errors (e.g.: ok \u0026\u0026 (errorCode.Code() \u003d\u003d codes.NotFound)",
+      "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ac8ece_85e5f3d9",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-06-09T19:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037e8b14_0e18671b",
       "revId": "c98d89fdd94230f5a61acb6b1dc4b6dacffaabf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
