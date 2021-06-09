@@ -34,6 +34,29 @@
       "parentUuid": "e8572cc8_9e2273d1",
       "revId": "3791038477b0568d9b30efcd17297d3888694860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77e46aa_76c32ece",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-06-09T20:32:23Z",
+      "side": 1,
+      "message": "are these being used? I dont see any references to them.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "3791038477b0568d9b30efcd17297d3888694860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
