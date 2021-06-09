@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6315a663_013d3c2d",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-09T19:46:09Z",
+      "side": 1,
+      "message": "Done (looks like the statement was redundant)",
+      "parentUuid": "0ef0caff_67ae5b62",
+      "range": {
+        "startLine": 99,
+        "startChar": 69,
+        "endLine": 99,
+        "endChar": 70
+      },
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed7c1312_e76aedb7",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c97a31e_53c935a4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-09T19:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7c1312_e76aedb7",
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0534c7b4_81172b44",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-06-09T17:01:30Z",
       "side": 1,
       "message": "add tests for cases that run afoul of the validation logic added in this CL?",
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9882697a_41c757d7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-09T19:46:09Z",
+      "side": 1,
+      "message": "The experiment-start logic is already tested by the logic below here; the summary preset has no invalid form (unless the YAML doesn\u0027t conform to the structs, which I added a test for)",
+      "parentUuid": "0534c7b4_81172b44",
       "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
