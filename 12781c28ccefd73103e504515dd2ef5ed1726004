@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f2721b_5091e7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-09T17:35:36Z",
+      "side": 1,
+      "message": "PTAL, not the cleanest solution, but feels slightly better to me that doing a bunch of null checks that should theoretically never happen. ",
+      "revId": "12781c28ccefd73103e504515dd2ef5ed1726004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
