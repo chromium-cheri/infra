@@ -14,7 +14,7 @@ import 'elements/chops/chops-checkbox/chops-checkbox.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES, MD_PREVIEW_STYLES} from 'shared/shared-styles.js';
 import {commentListToDescriptionList} from 'shared/convertersV0.js';
-import {DEFAULT_MD_PROJECTS} from 'shared/md-helper.js';
+import {ENABLED_MD_PROJECTS} from 'shared/md-helper.js';
 import {renderMarkdown} from 'shared/md-helper.js';
 import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 
@@ -68,7 +68,7 @@ export class MrEditDescription extends connectStore(LitElement) {
 
   /** @override */
   render() {
-    const markdownEnabled = DEFAULT_MD_PROJECTS.has(this.projectName);
+    const markdownEnabled = ENABLED_MD_PROJECTS.has(this.projectName);
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">

@@ -1,8 +1,12 @@
 import marked from 'marked';
 import DOMPurify from 'dompurify';
 
-/** @type {Set} Projects that defaults content as Markdown content. */
+/** @type {Set} Projects that default Markdown rendering to true. */
 export const DEFAULT_MD_PROJECTS = new Set(['monkeyrail']);
+
+/** @type {Set} Projects that allow users to opt into Markdown rendering. */
+export const ENABLED_MD_PROJECTS = new Set([...DEFAULT_MD_PROJECTS,
+  'monorail']);
 
 /** @type {Set} Authors whose comments will not be rendered as Markdown. */
 const BLOCKLIST = new Set(['sheriffbot@sheriffbot-1182.iam.gserviceaccount.com',
@@ -21,7 +25,7 @@ const BLOCKLIST = new Set(['sheriffbot@sheriffbot-1182.iam.gserviceaccount.com',
  * @return {boolean} Whether this content should be rendered as Markdown.
  */
 export const shouldRenderMarkdown = ({
-  project, author, override = false, enabledProjects = DEFAULT_MD_PROJECTS
+  project, author, override = false, enabledProjects = ENABLED_MD_PROJECTS
 } = {}) => {
   if (author in BLOCKLIST) {
     return false;
