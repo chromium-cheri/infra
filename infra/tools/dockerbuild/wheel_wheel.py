@@ -6,7 +6,8 @@ from . import build_platform
 from . import source
 from . import util
 
-from .builder import Builder, BuildPackageFromPyPiWheel, BuildPackageFromSource
+from .builder import (Builder, BuildPackageFromPyPiWheel,
+                      BuildPackageFromSource, PlatformNotSupported)
 
 from .build_types import Spec
 
@@ -225,3 +226,24 @@ class UniversalSource(Builder):
       return []
 
     return ['\n* custom patches: %s' % (', '.join(self._pypi_src.patches),)]
+
+
+class Disabled(Builder):
+
+  def __init__(self,
+               name,
+               pypi_version,
+               pyversions=None,
+               universal=False,
+               **kwargs):
+    super(Disabled, self).__init__(
+        Spec(
+            name,
+            pypi_version,
+            universal=universal,
+            pyversions=pyversions,
+            default=False,
+            patch_version=None), **kwargs)
+
+  def build_fn(self, system, wheel):
+    raise PlatformNotSupported("Wheel %s is disabled" % wheel.spec.name)

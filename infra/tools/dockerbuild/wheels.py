@@ -1115,6 +1115,28 @@ SPECS.update({
 })
 # yapf: enable
 
+# Disabled packages.
+#
+# These were built at some point in the past, but no longer build. We don't
+# particularly care to build them as they're usually quite old versions of the
+# package in question, and if problems arose with the old version we'd rather
+# people just move to a newer version. We do want to keep them in wheels.md
+# though, so we move them here.
+
+from .wheel_wheel import Disabled
+SPECS.update({
+    s.spec.tag: s for s in assert_sorted(
+        'Disabled',
+        Disabled(
+            'cryptography',
+            '2.0.3',
+            skip_plat=['mac-arm64'],
+            pyversions=['py2'],
+        ),
+        Disabled('opencv_python', '2.4.13.2', only_plat=['manylinux-x64']),
+    )
+})
+
 # Special packages.
 #
 # The following packages all require specialized compilation, and so have their
@@ -1124,11 +1146,9 @@ from .wheel_opencv import OpenCV
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'OpenCV',
-        OpenCV(
-            'opencv_python',
-            '2.4.13.2',
-            '1.11.3',
-            only_plat=['manylinux-x64']),
+        # TODO: 'packaged' and 'only_plat' are identical for this wheel,
+        # rendering the custom stuff in the OpenCV class dead. We should
+        # consider deleting it.
         OpenCV(
             'opencv_python',
             '3.2.0.7',
@@ -1146,21 +1166,9 @@ SPECS.update({
 })
 
 from .wheel_cryptography import CryptographyPyPI
-_OLD_CRYPTOGRAPHY_PACKAGED_PLATFORMS = [
-    'manylinux-x64',
-    'mac-x64',
-    'windows-x86',
-    'windows-x64',
-]
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'CryptographyPyPI',
-        CryptographyPyPI(
-            'cryptography',
-            '2.0.3',
-            openssl='1.1.0f',
-            packaged=_OLD_CRYPTOGRAPHY_PACKAGED_PLATFORMS,
-            skip_plat=['mac-arm64']),
         CryptographyPyPI(
             'cryptography',
             '2.6.1',
@@ -1170,7 +1178,8 @@ SPECS.update({
                 'mac-arm64', 'mac-x64-cp38', 'mac-arm64-cp38',
                 'linux-arm64-py3', 'windows-x86-py3', 'windows-x64-py3'
             ],
-            packaged=_OLD_CRYPTOGRAPHY_PACKAGED_PLATFORMS),
+            packaged=['manylinux-x64', 'mac-x64', 'windows-x86', 'windows-x64'],
+        ),
         CryptographyPyPI(
             'cryptography',
             '2.9.2',
