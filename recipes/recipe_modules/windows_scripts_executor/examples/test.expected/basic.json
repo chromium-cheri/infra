@@ -1,0 +1,76 @@
+[
+  {
+    "cmd": [],
+    "name": "execute config win10_2013_x64"
+  },
+  {
+    "cmd": [],
+    "name": "execute config win10_2013_x64.offline winpe customization offline_winpe_2013_x64",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config win10_2013_x64.offline winpe customization offline_winpe_2013_x64.generate windows image folder for amd64 in [CACHE]/WinPEImage",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "powershell",
+      "-Command",
+      "RECIPE_MODULE[infra::windows_scripts_executor]/resources/WindowsPowerShell\\Scripts/Invoke-PowerShell.ps1 -Command 'RECIPE_MODULE[infra::windows_scripts_executor]/resources/WindowsPowerShell\\Scripts/Copy-PE.ps1 -WinPeArch amd64 -Destination [CACHE]/WinPEImage'"
+    ],
+    "name": "execute config win10_2013_x64.offline winpe customization offline_winpe_2013_x64.generate windows image folder for amd64 in [CACHE]/WinPEImage.Exec powershell",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"Command\": \"pshell\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"ErrorInfo\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Message\": \"Failed step\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"Success\": false@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@command@pshell@@@",
+      "@@@STEP_LOG_END@command@@@",
+      "@@@STEP_LOG_LINE@ErrorInfo@Failed step@@@",
+      "@@@STEP_LOG_END@ErrorInfo@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "execute config win10_2013_x64.offline winpe customization offline_winpe_2013_x64.performing action network_setup",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@2@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "powershell",
+      "-Command",
+      "RECIPE_MODULE[infra::windows_scripts_executor]/resources/WindowsPowerShell\\Scripts/Invoke-PowerShell.ps1 -Command 'RECIPE_MODULE[infra::windows_scripts_executor]/resources/WindowsPowerShell\\Scripts/Add-FileToDiskImage.ps1 -DiskImage [CACHE]/WinPEImage -SourceFile cipd_startnet_path> -ImageDestinationPath C:\\Windows\\System32\\startnet.cmd'"
+    ],
+    "name": "execute config win10_2013_x64.offline winpe customization offline_winpe_2013_x64.performing action network_setup.Exec powershell",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@3@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"Command\": \"pshell\", @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"ErrorInfo\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"Message\": \"Failed step\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"Success\": false@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LOG_LINE@command@pshell@@@",
+      "@@@STEP_LOG_END@command@@@",
+      "@@@STEP_LOG_LINE@ErrorInfo@Failed step@@@",
+      "@@@STEP_LOG_END@ErrorInfo@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
