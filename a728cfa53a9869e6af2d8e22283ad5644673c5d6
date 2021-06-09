@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef0caff_67ae5b62",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-09T17:01:30Z",
+      "side": 1,
+      "message": "...story or story_tags\"?",
+      "range": {
+        "startLine": 99,
+        "startChar": 69,
+        "endLine": 99,
+        "endChar": 70
+      },
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7c1312_e76aedb7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-09T17:01:30Z",
+      "side": 1,
+      "message": "Nit: Does this need to be encapsulated in a function? It\u0027s not exported, so whoever\u0027s able to call this now could just as easily check pm.presetName !\u003d \"\".",
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0534c7b4_81172b44",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-09T17:01:30Z",
+      "side": 1,
+      "message": "add tests for cases that run afoul of the validation logic added in this CL?",
+      "revId": "a728cfa53a9869e6af2d8e22283ad5644673c5d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
