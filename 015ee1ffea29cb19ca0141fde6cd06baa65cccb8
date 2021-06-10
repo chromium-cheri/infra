@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011621377",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2950368?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b61bf3e6_eee4e3d7",
+        "filename": "appengine/monorail/package-lock.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 12424,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-06-10T00:01:39Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 12424,
+        "startChar": 77,
+        "endLine": 12424,
+        "endChar": 80
+      },
+      "revId": "015ee1ffea29cb19ca0141fde6cd06baa65cccb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
