@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82d2866_08c72f9a",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ce5d858_daad7ca0",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12427788_18f5568b",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa6f53a_54429b0d",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "result contains state: fail",
+      "parentUuid": "dcc160a7_e83d64bc",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2498dd_1f432d18",
@@ -99,6 +135,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Why does this function not return (*Result, error)?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c58ac58_430c4e23",
+        "filename": "go/src/infra/cros/recovery/internal/action/execs/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "result contains state: fail",
+      "parentUuid": "41650423_3d493816",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +204,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Can we move all these strings into constants somewhere? This might be out of scope for this CL but it is worth considering.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1749805d_411c2bb5",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "Will look to this on further CLs. Ack",
+      "parentUuid": "7b1f1198_935d5ca5",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -477,6 +549,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db645850_f9c14dc9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "035a1042_dfac79a1",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b13c68b_b130df31",
@@ -490,6 +580,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Why are we running the for loop itself in a goroutine?\n\nWhy don\u0027t we run the for loop directly?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef664db3_b164d954",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "direct loop will hold the process. goroutine allow proceed with main thread and continue in parallel thread",
+      "parentUuid": "8b13c68b_b130df31",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -513,6 +621,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63cea08d_ebd6e17d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "local testing is doing action so fast that it leave about a second before it will close and it working fine. do you mean close as sion you open it?",
+      "parentUuid": "4622c241_5aa5e823",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e1abc4d_e88e2e7e",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
         "patchSetId": 4
@@ -524,6 +650,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Consider capitalizing handleConn.",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6a3309_f69a8c45",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "I try to keep comment equal to the name of function.",
+      "parentUuid": "0e1abc4d_e88e2e7e",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -664,6 +808,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d35340b_36104dcf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "I think that is even too match but that what we have in labpack for now. later we will question it.",
+      "parentUuid": "21b8c63b_b2991545",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7051158d_8e318ec1",
@@ -715,6 +877,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22daa9e8_f30d9df1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "that is output we use in labpack as well for long time, i think we safe. I think that is linux messages",
+      "parentUuid": "239f1b0a_1d3de734",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbb88fe8_3cb400e7",
@@ -732,6 +912,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2438ce_d7e2d428",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "that is output we use in labpack as well for long time, i think we safe. I think that is linux messages",
+      "parentUuid": "cbb88fe8_3cb400e7",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c60dc321_0920896d",
@@ -745,6 +943,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Should we check case insensitively?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ef3a1e_fa3dd992",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "that is output we use in labpack as well for long time, i think we safe. I think that is linux messages",
+      "parentUuid": "c60dc321_0920896d",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -834,6 +1050,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dc8fae_41a53691",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "I try to copy previous predefined API https://source.corp.google.com/chromeos_public/src/config/go/api/test/tls/wiring.pb.go;l\u003d666",
+      "parentUuid": "398844e6_9c59a071",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb43ae6_43506b90",
@@ -847,6 +1081,24 @@
       "writtenOn": "2021-06-09T22:21:47Z",
       "side": 1,
       "message": "Why remove SSH?",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23ebe92_9e211a6f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T16:41:13Z",
+      "side": 1,
+      "message": "Did not get the question.",
+      "parentUuid": "cfb43ae6_43506b90",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
