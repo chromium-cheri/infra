@@ -33,6 +33,23 @@
       "message": "-dberris, +fancl since dberris appears to be out for quite a while.",
       "revId": "28a8c2621f60254086eef64f9e816cfb6cd50d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba4811c_05f470b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2021-06-10T21:59:49Z",
+      "side": 1,
+      "message": "Looks like fancl is also OOO for a bit, so +abennetts",
+      "revId": "28a8c2621f60254086eef64f9e816cfb6cd50d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
