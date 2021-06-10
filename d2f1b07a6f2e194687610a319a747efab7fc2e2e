@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "547cc72b_e2dbbfda",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b932243_00a1aa2d",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eca5675_81871506",
@@ -99,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf1ea98_33755430",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70df0618_0e2cc995",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a6ce0a0_697f5830",
@@ -122,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e53fb18_dc4ee5b9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6ce0a0_697f5830",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf155135_1e0bb30d",
@@ -135,6 +195,24 @@
       "writtenOn": "2021-06-10T20:59:34Z",
       "side": 1,
       "message": "why it has \"Must\" and not just \"ExpandTick\"?\n\nplease add docs",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e545dd0c_ef3b6479",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Added docs. I use `Must` because this function panics.",
+      "parentUuid": "bf155135_1e0bb30d",
       "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

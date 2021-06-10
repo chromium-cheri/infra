@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03021c94_8eeff8f2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d8da71_0b3802d3",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d2bb08_044827dd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-10T21:11:58Z",
       "side": 1,
       "message": "left from debug?\n\ncan we pass limit as part of params?",
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d8d646_35f2c0b5",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Broken by always returns a single task, the one that finished last.",
+      "parentUuid": "06d2bb08_044827dd",
       "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9928894_334e706b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b47ed6f_1fc26fc2",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 15
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606cc0ba_d4e202bf",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-10T21:06:15Z",
       "side": 1,
       "message": "use value as if constant will change it will change the expectations and use some random value to distinguish from default values. like you set 1 and 2",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f87f9d2_0520fe5e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T21:59:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606cc0ba_d4e202bf",
       "range": {
         "startLine": 97,
         "startChar": 28,
