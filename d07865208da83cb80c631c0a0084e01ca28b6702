@@ -604,6 +604,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7af4b124_8918360f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T16:53:12Z",
+      "side": 1,
+      "message": "Does establishing a connection take a long time? What is the performance penalty of a direct loop?",
+      "parentUuid": "ef664db3_b164d954",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4622c241_5aa5e823",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
         "patchSetId": 4
@@ -633,6 +651,24 @@
       "side": 1,
       "message": "local testing is doing action so fast that it leave about a second before it will close and it working fine. do you mean close as sion you open it?",
       "parentUuid": "4622c241_5aa5e823",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fca4ba0_5958c364",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T16:53:12Z",
+      "side": 1,
+      "message": "Yes. I mean closing it as soon as you open it. I think there might be a race condition.",
+      "parentUuid": "63cea08d_ebd6e17d",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1099,6 +1135,24 @@
       "side": 1,
       "message": "Did not get the question.",
       "parentUuid": "cfb43ae6_43506b90",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c3035e_3d717f36",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T16:53:12Z",
+      "side": 1,
+      "message": "Why are we removing the substring \"SSH\" from the message the string?",
+      "parentUuid": "d23ebe92_9e211a6f",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
