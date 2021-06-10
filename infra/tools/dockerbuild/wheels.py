@@ -1128,7 +1128,13 @@ SPECS.update({
             'opencv_python',
             '2.4.13.2',
             '1.11.3',
-            only_plat=['manylinux-x64']),
+            only_plat=['manylinux-x64'],
+            # This wheel currently doesn't build at HEAD, but it's not
+            # considered important to get it working again.
+            default=False),
+        # TODO: 'packaged' and 'only_plat' are identical for this wheel,
+        # rendering the custom stuff in the OpenCV class dead. We should
+        # consider deleting it.
         OpenCV(
             'opencv_python',
             '3.2.0.7',
@@ -1160,7 +1166,10 @@ SPECS.update({
             '2.0.3',
             openssl='1.1.0f',
             packaged=_OLD_CRYPTOGRAPHY_PACKAGED_PLATFORMS,
-            skip_plat=['mac-arm64']),
+            skip_plat=['mac-arm64'],
+            # This wheel currently doesn't build at HEAD, but it's not
+            # considered important to get it working again.
+            default=False),
         CryptographyPyPI(
             'cryptography',
             '2.6.1',
@@ -1401,6 +1410,9 @@ SPECS.update({
                 ]
             ]),
             only_plat=['mac-x64'],
+            # This wheel currently doesn't build at HEAD, but it's not
+            # considered important to get it working again.
+            default=False,
         ),
         # List cultivated from "pyobjc-6.2.2"'s "setup.py" as a superset of
         # available packages.
