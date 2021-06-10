@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d8da71_0b3802d3",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T21:06:15Z",
+      "side": 1,
+      "message": "you can just return as\n\nreturn it, errors.Annotate(err, \"run query broken by\").Err()",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b47ed6f_1fc26fc2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T21:06:15Z",
+      "side": 1,
+      "message": "you can just return here too with annotate",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 15
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606cc0ba_d4e202bf",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T21:06:15Z",
+      "side": 1,
+      "message": "use value as if constant will change it will change the expectations and use some random value to distinguish from default values. like you set 1 and 2",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 58
+      },
+      "revId": "80e662188f2be7867b6eadd8d150b6a24b3e2966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
