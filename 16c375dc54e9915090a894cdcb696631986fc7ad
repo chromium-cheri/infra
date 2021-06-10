@@ -16,6 +16,23 @@
       "message": "Howdy, Tiffany-- Are you a good reviewer for this change? I\u0027ve never done anything with this Wizard before, so I\u0027m not sure whether I\u0027m working in the right repo, and/or whether landing this change here will actually take effect on the live site.",
       "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7185f9d8_49788798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-10T17:42:53Z",
+      "side": 1,
+      "message": "Yup, I\u0027m a good reviewer for this change. Thanks for updating the old issue wizard! This is the right code location - we\u0027ll need to deploy this change. \n\nWere you able to manually test your change locally to make sure other issue filing use cases were unaffected? The issue wizard unfortunately has no test coverage, so we lean on manual testing to make sure things don\u0027t break. ",
+      "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
