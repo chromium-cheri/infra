@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fe3f2d_961617b0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T18:34:05Z",
+      "side": 1,
+      "message": "I\u0027d like to defer doing this until I know exactly which things are going to be shared between all commands. Added TODO.",
+      "parentUuid": "10592c53_455f0908",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "5a6feb4f4e86179221836d325ce017ff6a9e1ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "066b4e88_de58175b",
