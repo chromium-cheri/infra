@@ -51,6 +51,24 @@
       "parentUuid": "7185f9d8_49788798",
       "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2659a58e_408db25b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-10T18:09:53Z",
+      "side": 1,
+      "message": "Thanks! We\u0027ll want to update our docs to be more helpful. :) To test locally, I *think* these should be the steps:\n\n1. Install Google Cloud SDK: https://developers.google.com/appengine/downloads#Google_App_Engine_SDK_for_Python \n2. Run `make serve` - This should spin up a local devserver for the wizard at localhost:8080 \n\nIf you can\u0027t get it working quickly, no worries. I\u0027m happy to manually test also, but may be a bit delayed.",
+      "parentUuid": "84d46fbc_e3d61c03",
+      "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
