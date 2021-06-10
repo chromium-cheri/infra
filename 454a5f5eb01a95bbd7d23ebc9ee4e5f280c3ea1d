@@ -188,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5e6c9a_c218dc2a",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T20:14:23Z",
+      "side": 1,
+      "message": "Ah, I missed the point. Ended up hoisting the unhappy check.",
+      "parentUuid": "3dd2d095_e6b848fa",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae360cfa_c4e49968",
