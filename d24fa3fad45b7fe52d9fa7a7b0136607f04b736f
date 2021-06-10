@@ -16,6 +16,23 @@
       "message": "lgtm from me assuming the test works",
       "revId": "d24fa3fad45b7fe52d9fa7a7b0136607f04b736f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e955578a_2b4bced8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-10T19:32:50Z",
+      "side": 1,
+      "message": "Just did a test run of the issue filing wizard locally (it still posts to Monorail, so here\u0027s the issue: https://crbug.com/1218539 )\n\nLGTM, so I\u0027m happy to +1 this. ",
+      "revId": "d24fa3fad45b7fe52d9fa7a7b0136607f04b736f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
