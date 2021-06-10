@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2185da_fa44067f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/analyze.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "That could happen if there aren\u0027t any metrics we could calculate a p-value for (se how this array is populated a little further up). Which could happen if the user doesn\u0027t specify any metrics, or the test itself didn\u0027t report any values for that metric.",
+      "parentUuid": "e51ccb45_ae860cb5",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3ec743_bd5470ad",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-09T19:00:41Z",
       "side": 1,
       "message": "style nit: camelCase, here and below? snake_case is ok in generated proto code, but this isn\u0027t that.",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d46d5f_1cc5aea5",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3ec743_bd5470ad",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcab0ed_a59b9003",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "1c2cb015_f6aec499",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2361f16c_21b86d2b",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-06-09T19:00:41Z",
       "side": 1,
       "message": "Can you return early here instead? e.g.\n```\n} else if e.batch_file \u003d\u003d \"\" {\n  return jobs, fmt.Errorf(\"--batch-id or --batch-file must be specified!\")\n}\n\n// then un-indent the rest of the code below\n```",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dbb6a9_72d9ff64",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "To me, that seems more confusing (having it in the block implies we\u0027re going to take action on it)",
+      "parentUuid": "2361f16c_21b86d2b",
       "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd69a10_ca3e97d6",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae360cfa_c4e49968",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77824316_802368d6",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-06-09T19:00:41Z",
       "side": 1,
       "message": "can r be anything besides nil here?",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef12346c_8ad9068e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "It\u0027ll have the output.Output (the returns above are for the function passed to WalkDir)",
+      "parentUuid": "77824316_802368d6",
       "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dacbb99_2f60afe2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Given we\u0027re running 100s of tests, we are guaranteed to see some failing tests. In a followup, I\u0027ll add rows to the spreadsheet.",
+      "parentUuid": "81931bb1_2675d4c1",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbf45f3_4c6f4907",
@@ -156,6 +288,24 @@
       "writtenOn": "2021-06-09T19:00:41Z",
       "side": 1,
       "message": "Would https://golang.org/pkg/encoding/csv/ work here (and below)? \n\nThis might not have been an issue yet, but if you\u0027re writing values supplied from elsewhere into this CSV file, they could easily break the encoding (putting a comma in story, builder name or some other url parameter etc. rando newlines, quotes or other things that can break your parsing code if not escaped properly).\n\nPlus it\u0027s easier to centralize output formatting options if you use an actual encoder rather than fmt.",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d14773e_5c433ae2",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbf45f3_4c6f4907",
       "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b468af_e9b78edc",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/presets.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Yeah, should be resolved now.",
+      "parentUuid": "4d6607cf_790ca039",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9088ae97_062ecf61",
@@ -190,6 +358,24 @@
       "writtenOn": "2021-06-09T19:00:41Z",
       "side": 1,
       "message": "is this for debugging purposes?",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605b9baf_8caf0232",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/render/job_format.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-10T17:22:30Z",
+      "side": 1,
+      "message": "Done (removed)",
+      "parentUuid": "9088ae97_062ecf61",
       "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
