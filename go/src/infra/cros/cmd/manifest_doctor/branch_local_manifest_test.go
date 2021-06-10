@@ -8,11 +8,17 @@ package main
 import (
 	"context"
 	"fmt"
+	"reflect"
 	"testing"
 
 	"infra/cros/internal/assert"
+	"infra/cros/internal/gerrit"
 	"infra/cros/internal/repo"
 	rh "infra/cros/internal/repoharness"
+
+	"cloud.google.com/go/firestore"
+	"github.com/golang/mock/gomock"
+	"go.chromium.org/luci/common/proto/gitiles/mock_gitiles"
 )
 
 const (
@@ -24,6 +30,7 @@ const (
   <project name="manifest-internal" path="manifest-internal/" revision="%[1]s" />
   <project name="foo" path="foo/" revision="%[1]s" />
   <project name="bar" path="bar/" revision="%[1]s" />
+  <project name="bar" path="baz/" revision="%[1]s" />
 </manifest>
 `
 
@@ -33,13 +40,15 @@ const (
   <default remote="cros-internal" revision="123"/>
   <remote name="cros-internal" />
 
-  <project name="foo" path="foo/" revision="%s" />
+  <project name="foo" path="foo/" revision="%[1]s" />
+  <project name="bar" path="bar/" revision="%[1]s" />
 </manifest>
 `
 )
 
 var (
-	branches = []string{
+	ignoreBranch = "stabilize-13852.B"
+	branches     = []string{
 		"main",
 		"release-R89-13729.B",
 		"release-R90-13816.B",
@@ -47,7 +56,7 @@ var (
 		"stabilize-13851.B",
 		// Extra branch that we will NOT create a local_manifest.xml for, to
 		// ensure that the tool ignores such branches gracefully.
-		"stabilize-13852.B",
+		ignoreBranch,
 	}
 )
 
@@ -64,6 +73,7 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 				{Path: "manifest-internal/", Name: "manifest-internal"},
 				{Path: "foo/", Name: "foo"},
 				{Path: "bar/", Name: "bar"},
+				{Path: "baz/", Name: "baz"},
 			},
 		},
 	}
@@ -72,8 +82,11 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 	assert.NilError(t, err)
 
 	remoteManifestProject := rh.GetRemoteProject(config.Manifest.Projects[0])
-	fooProject := config.Manifest.Projects[1]
-	remoteFooProject := rh.GetRemoteProject(fooProject)
+	// foo and bar
+	projects := []repo.Project{
+		config.Manifest.Projects[1],
+		config.Manifest.Projects[2],
+	}
 
 	fetchLocation := harness.Manifest().Remotes[0].Fetch
 
@@ -82,6 +95,12 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 		Contents: []byte(fmt.Sprintf(localManifestXML, "main")),
 	}
 
+	// Mock Gitiles controller
+	ctl := gomock.NewController(t)
+	gitilesMock := mock_gitiles.NewMockGitilesClient(ctl)
+	gerrit.MockGitiles = gitilesMock
+
+	branchSHAs := make(map[string]string)
 	for _, branch := range branches {
 		// Create appropriate branches and files in our sentinel repository,
 		// manifest-internal.
@@ -92,18 +111,46 @@ func setUp(t *testing.T) (*rh.RepoHarness, rh.RemoteProject) {
 			Name:     "default.xml",
 			Contents: []byte(fmt.Sprintf(referenceManifestXML, branch, fetchLocation)),
 		}
-		_, err := harness.AddFile(remoteManifestProject, branch, referenceManifest)
+		branchSHAs[branch], err = harness.AddFile(remoteManifestProject, branch, referenceManifest)
 		assert.NilError(t, err)
 
-		// Create corresponding branches in project directories.
-		if branch != "main" {
-			assert.NilError(t, harness.CreateRemoteRef(remoteFooProject, branch, ""))
+		for _, project := range projects {
+			remoteProject := rh.GetRemoteProject(project)
+			// Create corresponding branches in project directories.
+			if branch != "main" {
+				assert.NilError(t, harness.CreateRemoteRef(remoteProject, branch, ""))
+			}
+			// Create local_manifest.xml files in appropriate branches.
+			if branch != ignoreBranch {
+				_, err = harness.AddFile(remoteProject, branch, localManifestFile)
+				assert.NilError(t, err)
+			}
 		}
-		// Create local_manifest.xml files in appropriate branches.
-		if branch != "stabilize-13852.B" {
-			_, err = harness.AddFile(remoteFooProject, branch, localManifestFile)
-			assert.NilError(t, err)
+	}
+
+	// Mock readFirestoreData and writeFirestoreData
+	readFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string) (localManifestBranchMetadata, bool) {
+		// Set SHA to something out of bounds for our mocked gitiles call to force updates.
+		bm := localManifestBranchMetadata{
+			PathToPrevSHA: map[string]string{
+				projects[0].Path: "-1",
+				projects[1].Path: "-1",
+			},
 		}
+		return bm, true
+	}
+	writeFirestoreData = func(ctx context.Context, dsClient *firestore.Client, branch string, docExists bool, bm localManifestBranchMetadata) {
+		expectedSHA := "-1"
+		if branch != ignoreBranch {
+			expectedSHA = branchSHAs[branch]
+		}
+		expected := localManifestBranchMetadata{
+			PathToPrevSHA: map[string]string{
+				projects[0].Path: expectedSHA,
+				projects[1].Path: expectedSHA,
+			},
+		}
+		assert.Assert(t, reflect.DeepEqual(expected, bm))
 	}
 
 	return harness, remoteManifestProject
@@ -117,7 +164,14 @@ func TestBranchLocalManifests(t *testing.T) {
 	assert.NilError(t, err)
 
 	ctx := context.Background()
-	assert.NilError(t, BranchLocalManifests(ctx, nil, checkout, []string{"foo/"}, 90, false))
+	b := localManifestBrancher{
+		chromeosCheckoutPath: checkout,
+		projects:             []string{"foo/", "bar/"},
+		minMilestone:         90,
+		push:                 true,
+		workerCount:          2,
+	}
+	assert.NilError(t, b.BranchLocalManifests(ctx, nil))
 	assert.NilError(t, harness.ProcessSubmitRefs())
 
 	checkBranches := map[string]bool{
@@ -157,6 +211,13 @@ func TestBranchLocalManifestsDryRun(t *testing.T) {
 	assert.NilError(t, err)
 
 	ctx := context.Background()
-	assert.NilError(t, BranchLocalManifests(ctx, nil, checkout, []string{"foo/"}, 90, true))
+	b := localManifestBrancher{
+		chromeosCheckoutPath: checkout,
+		projects:             []string{"foo/"},
+		minMilestone:         90,
+		push:                 false,
+		workerCount:          1,
+	}
+	assert.NilError(t, b.BranchLocalManifests(ctx, nil))
 	assert.NilError(t, r.AssertNoRemoteDiff())
 }
