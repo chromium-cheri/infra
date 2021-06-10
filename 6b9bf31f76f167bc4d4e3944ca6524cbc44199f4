@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7805b95_0eb12989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-10T00:39:27Z",
+      "side": 1,
+      "message": "The webpack update doesn\u0027t work because karma-webpack must have the same major version as webpack. But they\u0027re both blocked on istanbul, which is no longer maintained.",
+      "revId": "6b9bf31f76f167bc4d4e3944ca6524cbc44199f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
