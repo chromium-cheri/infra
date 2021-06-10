@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154b6c42_40fc55bd",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/branch_local_manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-06-10T13:21:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed?",
+      "range": {
+        "startLine": 337,
+        "startChar": 11,
+        "endLine": 337,
+        "endChar": 19
+      },
+      "revId": "f79f98ffa765fd3e7c21f4dca22df6bfa814198b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
