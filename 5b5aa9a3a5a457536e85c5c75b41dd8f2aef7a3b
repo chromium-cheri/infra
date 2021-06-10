@@ -165,6 +165,24 @@
       "message": "https://www.youtube.com/watch?v\u003dPAAkCSZUG1c\u0026t\u003d9m28s\n\nThis functionality shouldn\u0027t be exported from a swarming package, and it\u0027s not large enough to justify the overhead cost vs dedupe benefit.",
       "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17f8dd0_ac324708",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T19:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf4621b_62b36872",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
