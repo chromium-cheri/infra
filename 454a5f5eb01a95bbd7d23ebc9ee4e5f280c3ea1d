@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd2d095_e6b848fa",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-10T19:45:41Z",
+      "side": 1,
+      "message": "Having what (specifically) in the block makes the suggestion confusing?  The return statement?\n\nhttps://golang.org/doc/effective_go#if Returning early, as soon as you can detect an error, is idiomatic in go. Rather than chaining or nesting if/else statements and relegating error handling to the bottom of the function like an afterthought, treat error conditions just like regular control flow.  Coming from Java where try/catch makes it too easy to sweep errors under the rug, I had to work to break this habit myself.\n\nSo, in Go it\u0027s good practice to check your error conditions as early as possible, and only then proceed with the happy path.\n\nAnd on second reading, I think this could just be a plain `if` (no `else`) block and do it first thing in this func since it doesn\u0027t need any info that isn\u0027t already in e.\n```\nfunc (e *generateBatchSummary) getJobs \u003c...\u003e {\n  if e.batchFile \u003d\u003d \"\" {\n    return nil, fmt.Errorf(\"--batch-id or --batch-file must be specified!\")\n  }\n  \n  // Now proceed with the rest of the logic\n  var jobs []*proto.Job\n  ...\n}\n```",
+      "parentUuid": "06dbb6a9_72d9ff64",
+      "revId": "454a5f5eb01a95bbd7d23ebc9ee4e5f280c3ea1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae360cfa_c4e49968",
