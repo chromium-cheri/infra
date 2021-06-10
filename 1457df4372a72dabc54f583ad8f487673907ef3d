@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5c1bee_b8e34cfb",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T17:49:02Z",
+      "side": 1,
+      "message": "that still in global scope.",
+      "parentUuid": "37c81b2d_dd6cb185",
+      "revId": "1457df4372a72dabc54f583ad8f487673907ef3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3645ec_f4d43964",
         "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
         "patchSetId": 9
