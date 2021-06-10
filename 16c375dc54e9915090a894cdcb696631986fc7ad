@@ -33,6 +33,24 @@
       "message": "Yup, I\u0027m a good reviewer for this change. Thanks for updating the old issue wizard! This is the right code location - we\u0027ll need to deploy this change. \n\nWere you able to manually test your change locally to make sure other issue filing use cases were unaffected? The issue wizard unfortunately has no test coverage, so we lean on manual testing to make sure things don\u0027t break. ",
       "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d46fbc_e3d61c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323655
+      },
+      "writtenOn": "2021-06-10T18:00:52Z",
+      "side": 1,
+      "message": "Great, thanks! \n\nUnfortunately, no, I don\u0027t know how to manually test the change locally-- I took a quick peek at the README.md for the parent AppEngine folder but didn\u0027t find instructions on how I might do local testing. I would /assume/ that I\u0027d need some sort of Google AppEngine account to test in unless there\u0027s some form of offline emulator (and I, alas, don\u0027t have a Linux box handy if such an emulator only exists for that platform).\n\nI did search the codebase for all references to the functions and tokens I removed, and I confirmed that I removed everything that refers to any of them, so I\u0027m *hoping* that this was a clean removal.",
+      "parentUuid": "7185f9d8_49788798",
+      "revId": "16c375dc54e9915090a894cdcb696631986fc7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
