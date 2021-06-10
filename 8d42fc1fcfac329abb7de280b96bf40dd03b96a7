@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda2acd2_0903ec4b",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T18:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d35d20_49e96b2d",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "8d42fc1fcfac329abb7de280b96bf40dd03b96a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d49a07_d89845b0",
@@ -90,6 +114,30 @@
       "writtenOn": "2021-06-10T13:10:34Z",
       "side": 1,
       "message": "Nit: I think a bit more detail would be useful, e.g. \"path %q is longer than Linux socket path limit (%d \u003e %d)\".",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "8d42fc1fcfac329abb7de280b96bf40dd03b96a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e74f7e_ab78c351",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-10T18:49:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d49a07_d89845b0",
       "range": {
         "startLine": 25,
         "startChar": 26,
