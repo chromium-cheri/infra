@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ad2e5b_2fbd180f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "not finished yet",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b932243_00a1aa2d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "please give some name to describe purpose. or specify that is 10 days back in history",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eca5675_81871506",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "that is not current time. That time when you start tool/using package",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70df0618_0e2cc995",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "any conttans for that? and why 10000 maybe 1000 is good for that and then user can set the required value?",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6ce0a0_697f5830",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "did you want to use buildBucketSafetyMarginSeconds?",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf155135_1e0bb30d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-10T20:59:34Z",
+      "side": 1,
+      "message": "why it has \"Must\" and not just \"ExpandTick\"?\n\nplease add docs",
+      "revId": "d2f1b07a6f2e194687610a319a747efab7fc2e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
