@@ -203,7 +203,6 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       'params': {
           'host': host,
           'project': project,
-          'ref': ref,
       },
       'options': [],
   }
@@ -222,6 +221,8 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
             value,
         'ui_name':
             _GetPostsubmitPlatformInfoMap(luci_project)[platform]['ui_name'],
+        'ref':
+            report.gitiles_commit.ref,
         'selected':
             platform == current_platform,
     })
