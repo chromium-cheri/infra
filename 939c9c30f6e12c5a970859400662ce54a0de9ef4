@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6297d8d8_18397b18",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf3f5fa_190b17a2",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 91
+      },
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c98d8f4_913cada2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-11T21:11:20Z",
       "side": 1,
       "message": "please extract to contant or add description why this value",
+      "range": {
+        "startLine": 63,
+        "startChar": 33,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a5b1f6_ae5336e3",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/brokenbyquery.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c98d8f4_913cada2",
       "range": {
         "startLine": 63,
         "startChar": 33,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9843b5a9_b9a557b6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa49561_24a83202",
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "659d4506_9b80f7ef",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995baa9a_175a540f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659d4506_9b80f7ef",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eacf6ae3_1d770f53",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-06-11T21:11:20Z",
       "side": 1,
       "message": "please use local constant",
+      "range": {
+        "startLine": 120,
+        "startChar": 35,
+        "endLine": 120,
+        "endChar": 74
+      },
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba69157d_9a889709",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacf6ae3_1d770f53",
       "range": {
         "startLine": 120,
         "startChar": 35,
