@@ -66,7 +66,7 @@ describe('ReactAutocomplete', () => {
 
     const results = document.querySelectorAll('.autocomplete-option');
 
-    assert.equal(results.length, MAX_AUTOCOMPLETE_OPTIONS);
+    assert.equal(results.length, MAX_AUTOCOMPLETE_OPTIONS + 1);
 
     // Clean up autocomplete dropdown from the DOM for the next test.
     fireEvent.change(input, {target: {value: ''}});
@@ -172,6 +172,46 @@ describe('ReactAutocomplete', () => {
     fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
 
     sinon.assert.calledWith(onChangeStub, sinon.match.any, []);
+  });
+
+  it('_renderOption shows user input', async () => {
+    const {container} = render(<ReactAutocomplete
+      label="cool"
+      options={['cute@owl.com']}
+    />);
+
+    const input = container.querySelector('input');
+    assert.isNotNull(input);
+    if (!input) return;
+
+    fireEvent.change(input, {target: {value: 'ow'}});
+
+    const options = document.querySelectorAll('.autocomplete-option');
+
+    // Options: cute@owl.com, ow
+    assert.equal(options.length, 2);
+
+    assert.equal(options[1].textContent, 'ow');
+  });
+
+  it('_renderOption hides duplicate user input', async () => {
+    const {container} = render(<ReactAutocomplete
+      label="cool"
+      options={['cute@owl.com']}
+    />);
+
+    const input = container.querySelector('input');
+    assert.isNotNull(input);
+    if (!input) return;
+
+    fireEvent.change(input, {target: {value: 'cute@owl.com'}});
+
+    const options = document.querySelectorAll('.autocomplete-option');
+
+    // Options: cute@owl.com
+    assert.equal(options.length, 1);
+
+    assert.equal(options[0].textContent, 'cute@owl.com');
   });
 
   it('_renderOption highlights matching text', async () => {
