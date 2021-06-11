@@ -16,6 +16,24 @@
       "message": "For some reason I thought we had settled on having both autoHighlight and autoSelect. I don\u0027t remember why we turned off autoSelect lol\n\nShould we keep autoHighlight on?",
       "revId": "62347f0bbce334035a57bb6e7d833d895e3e4177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3e4d06_343867bd",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T21:37:47Z",
+      "side": 1,
+      "message": "We turned off autoSelect to avoid cycling between options when clicking on an input. I can\u0027t reproduce this anymore because 1) clicking on an input no longer opens the dropdown for me at all and 2) we now include the original value in options. \n\nFeel free to play around with https://41628-3b8c4e9-tainted-zhangtiff-autocomplete-dot-monorail-dev.appspot.com/p/chromium/issues/detail?id\u003d908973 and see if you can reproduce that problem from before. \n\nPros/cons of keeping autoHighlight on (with autoSelect enabled): \n* Pro: One less down arrow to type for selecting the first option. Without autoHighlight, there\u0027s a risk that users will forget to press \"Down\" then accidentally complete \"dt\" instead of \"dtu@google.com\". Somewhat mitigated by email validation telling you that \"dt\" is an invalid email, but definitely inconvenient. \n* Con: if someone types \"e\" then clicks out, it might select something like \"example@exmaple.com\" - With autoHighlight off but autoSelect on, in that case \"e\" is entered instead. Seems like a high chance for accidentally CCing people from abandoned partially typed emails. \n\nIMO, helping users avoid accidentally CCing the wrong people is more important than aggressively encouraging completions, but that\u0027s open to debate. \n\nI think we\u0027d ideally want to autohighlight when someone presses Enter/Tab but not when someone clicks out, so maybe the answer is to try to find some way to make that work.",
+      "parentUuid": "011bd58e_3688828b",
+      "revId": "62347f0bbce334035a57bb6e7d833d895e3e4177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
