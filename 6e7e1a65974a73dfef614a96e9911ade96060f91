@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854ccb88_dbaf6530",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-11T21:13:34Z",
+      "side": 1,
+      "message": "please use format `modul: message` - \u003e ``broken-by: create bigquery client`",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "6e7e1a65974a73dfef614a96e9911ade96060f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465d6daf_de2a5649",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-11T21:13:34Z",
+      "side": 1,
+      "message": "please do not init them as by default they will set to the 0 by default. that extra confusion.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 14
+      },
+      "revId": "6e7e1a65974a73dfef614a96e9911ade96060f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c581d7_55d86f0f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-11T21:13:34Z",
+      "side": 1,
+      "message": "here too",
+      "revId": "6e7e1a65974a73dfef614a96e9911ade96060f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
