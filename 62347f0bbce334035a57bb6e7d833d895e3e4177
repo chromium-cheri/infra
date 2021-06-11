@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011bd58e_3688828b",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-11T21:25:42Z",
+      "side": 1,
+      "message": "For some reason I thought we had settled on having both autoHighlight and autoSelect. I don\u0027t remember why we turned off autoSelect lol\n\nShould we keep autoHighlight on?",
+      "revId": "62347f0bbce334035a57bb6e7d833d895e3e4177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
