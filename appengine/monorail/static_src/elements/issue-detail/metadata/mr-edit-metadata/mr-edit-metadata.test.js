@@ -938,7 +938,7 @@ describe('mr-edit-metadata', () => {
   });
 
   it('does not show preview when markdown is disabled', async () => {
-    element.prefs = new Map([['render_markdown', 'false']]);
+    element.prefs = new Map([['render_markdown', false]]);
     element.projectName = 'monkeyrail';
     sinon.stub(element, 'getCommentContent').returns('# h1');
 
