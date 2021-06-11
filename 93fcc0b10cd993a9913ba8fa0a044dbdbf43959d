@@ -39,6 +39,24 @@
       "message": "cross-CL comment: This field should be Kind not ActionKind.  ActionKind is redundant.",
       "revId": "93fcc0b10cd993a9913ba8fa0a044dbdbf43959d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d5bf90_53cc9e1b",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T03:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ca206a0_cb5d7d47",
+      "revId": "93fcc0b10cd993a9913ba8fa0a044dbdbf43959d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
