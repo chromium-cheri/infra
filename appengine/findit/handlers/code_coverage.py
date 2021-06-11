@@ -203,7 +203,6 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       'params': {
           'host': host,
           'project': project,
-          'ref': ref,
       },
       'options': [],
   }
@@ -216,7 +215,7 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       # If the same revision is available in the target platform, append it to
       # the platform name s.t. the form can populate this revision field before
       # submission.
-      value = '%s#%s' % (platform, revision)
+      value = '%s#%s#%s' % (platform, revision, ref)
     result['options'].append({
         'value':
             value,
@@ -1423,7 +1422,7 @@ class ServeCodeCoverageData(BaseHandler):
       entities = query.fetch(limit=1)
       report = entities[0]
       revision = report.gitiles_commit.revision
-
+      ref = report.gitiles_commit.ref
     else:
       report = PostsubmitReport.Get(
           server_host=host,
