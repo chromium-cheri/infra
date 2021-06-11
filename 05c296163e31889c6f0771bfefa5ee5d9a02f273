@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ddaafc_f800aa93",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T22:39:51Z",
+      "side": 1,
+      "message": "This was deleted.",
+      "parentUuid": "e03d20fe_ccff0ba6",
+      "revId": "05c296163e31889c6f0771bfefa5ee5d9a02f273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec4d874_1273c781",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-11T20:53:29Z",
       "side": 1,
       "message": "you do not need it? as used private",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "05c296163e31889c6f0771bfefa5ee5d9a02f273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3d343c_42173348",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T22:39:51Z",
+      "side": 1,
+      "message": "This was deleted.",
+      "parentUuid": "fec4d874_1273c781",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -82,6 +124,54 @@
         "startChar": 45,
         "endLine": 78,
         "endChar": 55
+      },
+      "revId": "05c296163e31889c6f0771bfefa5ee5d9a02f273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ea86c7_d2b5147e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T22:39:51Z",
+      "side": 1,
+      "message": "This was deleted.",
+      "parentUuid": "9e74540c_3aca398b",
+      "range": {
+        "startLine": 78,
+        "startChar": 45,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "05c296163e31889c6f0771bfefa5ee5d9a02f273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5622ec_831b9ceb",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T22:39:51Z",
+      "side": 1,
+      "message": "This was deleted.",
+      "parentUuid": "c221c818_5b0779b2",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 18
       },
       "revId": "05c296163e31889c6f0771bfefa5ee5d9a02f273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
