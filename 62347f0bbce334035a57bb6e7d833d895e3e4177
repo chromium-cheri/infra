@@ -34,6 +34,24 @@
       "parentUuid": "011bd58e_3688828b",
       "revId": "62347f0bbce334035a57bb6e7d833d895e3e4177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24b9ef9_73ea6237",
+        "filename": "appengine/monorail/static_src/react/ReactAutocomplete.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T22:24:37Z",
+      "side": 1,
+      "message": "Ahh, it was because we added `filterSelectedOptions\u003d{multiple}` that we no longer have the option cycling problem from before that caused us to disable autoSelect. But introducing autoSelect still does introduce the aforementioned problem with interaction with autoHighlight.",
+      "parentUuid": "fb3e4d06_343867bd",
+      "revId": "62347f0bbce334035a57bb6e7d833d895e3e4177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
