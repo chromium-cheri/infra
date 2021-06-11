@@ -1,0 +1,278 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0576f0_b5e2c30f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Some of my other comments touch on this, but I think the high level structure of the program can be improved, e.g.\n\n\n ctx \u003d newContext()\n cancelContextOnSignal(ctx, unix.SIGTERM, unix.SIGINT, unix.SIGABRT, unix.SIGHUP, ...)\n uploader \u003d newGSUploader()\n defer uploader.Close()\n go closeWhenCanceled(ctx, uploader)\n follower \u003d followFile(logFile)\n defer follower.Close()\n go closeWhenCanceled(ctx, follower)\n for line in follower {\n  results \u003d parseLine(line)\n  uploader.QueueResults(results)\n }",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf5229f_fd337ea8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "I think you can\u0027t exclude the entire file, because that will cause tests/compiles to outright fail on windows as the package is missing a main function.\n\nIn general, you should add build restrictions to the smallest set of code necessary.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fa202f_d5d6d87b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "syscall is deprecated",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d32ed5_8433eae5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Don\u0027t link non-public URLs",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f4393b_2446edac",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Recommend inlining this since it\u0027s used in only one place.  If you\u0027re going to document it, it\u0027s better to add a comment to the expectedSize field saying what -1 means.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba376367_906f6c78",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Put this next to the logLinePattern, not with the flags.  Related things should be kept together.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5fd9c7_6048072f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Be consistent with periods in log messages.",
+      "range": {
+        "startLine": 84,
+        "startChar": 37,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9705d5_e56ce215",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "You aren\u0027t terminating readProc?  if this process gets SIGTERM the tail keeps running\n\nRecommend wrapping this in an abstraction (e.g., type follower struct {}) to make it easier to reason about the cleanup and cancellation semantics.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f3bb7c_eba60440",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "You don\u0027t need a goroutine to read lines?  Looks like the logic is equivalent if you inline the line parsing.  Canceling should be handled by killing the tail process.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a12e409_1e86c44f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Should be defer closed earlier",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5700301c_dc8841db",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "All of the functions here need doc comments, only trivial private functions can omit doc comments (like one line, add two numbers or something)",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d14f94_a929aeaf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Reporting to bigquery should have its own goroutine, there\u0027s no need to block the log parsing on the network IO.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a8a8dc_89ee08bd",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "You aren\u0027t tracking errors?  Seems like a good thing to track",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76774f4_a29e1873",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:16:39Z",
+      "side": 1,
+      "message": "Make a helper, e.g. isIgnoredPath",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
