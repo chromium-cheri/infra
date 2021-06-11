@@ -256,6 +256,24 @@
       "message": "please rollback this change from the CL",
       "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764eb0ca_f3e1aa9e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/rangequery.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T23:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d547df_a68af031",
+      "revId": "939c9c30f6e12c5a970859400662ce54a0de9ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
