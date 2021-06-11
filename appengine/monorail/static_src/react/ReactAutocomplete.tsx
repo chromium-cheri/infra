@@ -56,6 +56,7 @@ export function ReactAutocomplete<T>(
     filterOptions={_filterOptions(getOptionDescription)}
     filterSelectedOptions={multiple}
     freeSolo
+    autoSelect
     getOptionLabel={getOptionLabel}
     multiple={multiple}
     onChange={_onChange(fixedValues, multiple, onChange)}
@@ -87,7 +88,12 @@ function _filterOptions<T>(getOptionDescription: (option: T) => string) {
       return getOptionLabel(option).match(regex) ||
         getOptionDescription(option).match(regex);
     }
-    return options.filter(predicate).slice(0, MAX_AUTOCOMPLETE_OPTIONS);
+    options = options.filter(predicate).slice(0, MAX_AUTOCOMPLETE_OPTIONS);
+    if (!options.includes(inputValue)) {
+      // Include the option the user typed as a value, so they can select it.
+      options.push(inputValue);
+    }
+    return options;
   }
 }
 
