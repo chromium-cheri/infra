@@ -7,6 +7,7 @@ package recovery
 
 import (
 	"context"
+	"log"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -18,15 +19,40 @@ import (
 //   - Verification of input data.
 //   - Collect DUTs info.
 //   - Load execution plan for required task with verification.
-// 	 - Send DUTs info to inventory.
+//   - Send DUTs info to inventory.
 func Run(ctx context.Context, in *Input) error {
 	if err := verify(in); err != nil {
 		return errors.Annotate(err, "run recovery").Err()
 	}
+	// Get list of resources will involved in the process
+	resources, err := in.Access.ListResourcesForUnit(ctx, in.Unit)
+	if err != nil {
+		return errors.Annotate(err, "run recovery").Err()
+	}
+	// TODO(otabek@): Add implementation to load config
+	for _, resource := range resources {
+		log.Printf("Run recovery %q: started", resource)
+		dut, err := in.Access.GetDut(ctx, resource)
+		if err != nil {
+			return errors.Annotate(err, "run recovery %q", resource).Err()
+		}
+		log.Printf("Run recovery %q: received DUT %q info", resource, dut.Name)
+		// Local testing changes per CL
+		// TODO(otabek@): Delete in next CLs
+		if err := in.Access.Ping(ctx, dut.Name, 1); err != nil {
+			return errors.Annotate(err, "run recovery %q", resource).Err()
+		}
+		if r := in.Access.Run(ctx, dut.Name, "cat /etc/lsb-release"); r.ExitCode != 0 {
+			return errors.Reason("run recovery %q: fail run SSH command", resource).Err()
+		}
+
+		// TODO(otabek@): Generate list of plans based task name and DUT info.
+	}
+	// TODO(otabek@): Add logic to update DUTs info to inventory.
 	return errors.Reason("not implemented").Err()
 }
 
-// Input provides input arguments for recovery process.
+// Input provide input arguments for recovery process.
 type Input struct {
 	Access tlw.Access
 	// Unit represents some device setup against which running some tests or task in the system.
