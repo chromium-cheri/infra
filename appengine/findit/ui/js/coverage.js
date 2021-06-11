@@ -16,12 +16,18 @@ function switchPlatform() { // eslint-disable-line no-unused-vars
   if (option.value.indexOf('#') > -1) {
     const platform = option.value.split('#')[0];
     const revision = option.value.split('#')[1];
+    const ref = option.value.split('#')[2];
     option.value = platform;
     const revisionField = document.createElement('input');
     revisionField.setAttribute('type', 'hidden');
     revisionField.setAttribute('name', 'revision');
     revisionField.setAttribute('value', revision);
     form.appendChild(revisionField);
+    const refField = document.createElement('input');
+    refField.setAttribute('type', 'hidden');
+    refField.setAttribute('name', 'ref');
+    refField.setAttribute('value', ref);
+    form.appendChild(refField);
   }
   form.submit();
 }
