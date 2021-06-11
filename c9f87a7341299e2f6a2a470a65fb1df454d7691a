@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40743e39_fe7e352d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T21:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b9ef291_cf92f969",
+      "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91490627_014dc6fe",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-11T20:44:21Z",
       "side": 1,
       "message": "nit: I  think you can use log from go to avoid requrement to add \\n(new line) fro each log.",
+      "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72e2c43_3cbad83b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T21:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91490627_014dc6fe",
       "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ed4ef5_d9464413",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T21:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53977da_6b03158c",
+      "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42b762ca_d25f32d5",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92799eca_05194847",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T21:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b762ca_d25f32d5",
+      "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a64753ff_0c347fce",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-06-11T20:44:21Z",
       "side": 1,
       "message": "please make it private",
+      "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605e53c7_6de9a164",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-11T21:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64753ff_0c347fce",
       "revId": "c9f87a7341299e2f6a2a470a65fb1df454d7691a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
