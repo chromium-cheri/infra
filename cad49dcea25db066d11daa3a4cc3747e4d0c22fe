@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ebd93f_6359b1f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-06-11T18:58:32Z",
+      "side": 1,
+      "message": "Thank you for putting this together, Tiffany.",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd909b0_819e5937",
+        "filename": "appengine/monorail/static_src/reducers/userV0.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-06-11T18:58:32Z",
+      "side": 1,
+      "message": "s/hte/the/",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f25132_502d43fb",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-06-11T18:58:32Z",
+      "side": 1,
+      "message": "I originally was thinking \"AVAILABLE_MD_PROJECTS\" here since it is available for the user to enable. Enable feels a bit more ambiguous to me.",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d814d7f6_26650939",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-06-11T18:58:32Z",
+      "side": 1,
+      "message": "Missing @param for enabledProjects",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa405eeb_166dd64b",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1377977
+      },
+      "writtenOn": "2021-06-11T18:58:32Z",
+      "side": 1,
+      "message": "I may be misinterpreting the intent of ENABLED_MD_PROJECTS; is it meant to offer the toggle, but not to enable MD rendering by default?",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
