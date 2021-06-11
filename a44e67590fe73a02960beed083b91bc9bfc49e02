@@ -16,6 +16,57 @@
       "message": "Ayatane, please recheck.",
       "revId": "a44e67590fe73a02960beed083b91bc9bfc49e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5567b5_12100c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:25:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "a44e67590fe73a02960beed083b91bc9bfc49e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6385c429_08d49971",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:25:38Z",
+      "side": 1,
+      "message": "Add some context on why we\u0027re doing this rather than letting the ListenPacket fail naturally.",
+      "revId": "a44e67590fe73a02960beed083b91bc9bfc49e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee067ae_5057dd19",
+        "filename": "go/src/infra/cros/cmd/lucifer/internal/abortsock/abortsock_unix.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-11T00:25:38Z",
+      "side": 1,
+      "message": "comment: you could probably inspect the error and add more details rather than hard coding a potentially wrong path limit (the affected kernel could have a smaller or larger socket path limit).  I expect this is an os.PathError",
+      "revId": "a44e67590fe73a02960beed083b91bc9bfc49e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
