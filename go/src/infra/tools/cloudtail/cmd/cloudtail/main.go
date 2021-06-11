@@ -36,8 +36,9 @@ import (
 
 // Where to look for service account JSON creds if not provided via CLI.
 const (
-	defaultServiceAccountPosix = "/creds/service_accounts/service-account-cloudtail.json"
-	defaultServiceAccountWin   = "C:\\creds\\service_accounts\\service-account-cloudtail.json"
+	defaultServiceAccountNewMac = "/opt/creds/service_accounts/service-account-cloudtail.json"
+	defaultServiceAccountPosix  = "/creds/service_accounts/service-account-cloudtail.json"
+	defaultServiceAccountWin    = "C:\\creds\\service_accounts\\service-account-cloudtail.json"
 )
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -186,6 +187,12 @@ func defaultServiceAccountJSONPath() string {
 	path := ""
 	if runtime.GOOS == "windows" {
 		path = defaultServiceAccountWin
+	} else if runtime.GOOS == "darwin" {
+		if _, err := os.Stat(defaultServiceAccountNewMac); err == nil {
+			path = defaultServiceAccountNewMac
+		} else {
+			path = defaultServiceAccountPosix
+		}
 	} else {
 		path = defaultServiceAccountPosix
 	}
