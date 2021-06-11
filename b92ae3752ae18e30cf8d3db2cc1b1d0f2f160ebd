@@ -33,6 +33,24 @@
       "message": "Maybe worth commenting here about the behavior: \"if there is no user pref defined and the project is opted in, Markdown will render.\"",
       "revId": "b92ae3752ae18e30cf8d3db2cc1b1d0f2f160ebd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cfaf80_72a42a6d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T19:02:52Z",
+      "side": 1,
+      "message": "Leaving this out for now since this behavior changes in the next CL.",
+      "parentUuid": "770c3fef_67e28133",
+      "revId": "b92ae3752ae18e30cf8d3db2cc1b1d0f2f160ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
