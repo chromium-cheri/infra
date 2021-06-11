@@ -36,8 +36,9 @@ import (
 
 // Where to look for service account JSON creds if not provided via CLI.
 const (
-	defaultServiceAccountPosix = "/creds/service_accounts/service-account-cloudtail.json"
-	defaultServiceAccountWin   = "C:\\creds\\service_accounts\\service-account-cloudtail.json"
+	defaultServiceAccountNewMac = "/opt/creds/service_accounts/service-account-cloudtail.json"
+	defaultServiceAccountPosix  = "/creds/service_accounts/service-account-cloudtail.json"
+	defaultServiceAccountWin    = "C:\\creds\\service_accounts\\service-account-cloudtail.json"
 )
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -184,9 +185,16 @@ func (opts *commonOptions) processFlags(ctx context.Context) (context.Context, s
 // credentials file if it exists.
 func defaultServiceAccountJSONPath() string {
 	path := ""
-	if runtime.GOOS == "windows" {
+	switch runtime.GOOS {
+	case "windows":
 		path = defaultServiceAccountWin
-	} else {
+	case "darwin":
+		if _, err := os.Stat(defaultServiceAccountNewMac); err == nil {
+			path = defaultServiceAccountNewMac
+		} else {
+			path = defaultServiceAccountPosix
+		}
+	default:
 		path = defaultServiceAccountPosix
 	}
 	// Ensure its readable by opening it.
