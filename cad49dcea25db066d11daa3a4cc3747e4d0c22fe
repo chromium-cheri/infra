@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "718f2ed8_e7a9f97c",
+        "filename": "appengine/monorail/static_src/reducers/userV0.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T20:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd909b0_819e5937",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f25132_502d43fb",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-11T18:58:32Z",
       "side": 1,
       "message": "I originally was thinking \"AVAILABLE_MD_PROJECTS\" here since it is available for the user to enable. Enable feels a bit more ambiguous to me.",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672b3fb7_d575aa00",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T20:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f25132_502d43fb",
       "range": {
         "startLine": 8,
         "startChar": 13,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c84aed_da61a6e9",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T20:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d814d7f6_26650939",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa405eeb_166dd64b",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-06-11T18:58:32Z",
       "side": 1,
       "message": "I may be misinterpreting the intent of ENABLED_MD_PROJECTS; is it meant to offer the toggle, but not to enable MD rendering by default?",
+      "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6275d53_6d5c1fc3",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-11T20:15:55Z",
+      "side": 1,
+      "message": "Yes. \n\nJudgement call was to handle switching the pref at the selector level, not shouldRenderMarkdown, because otherwise, we\u0027re forcing all components checking the Markdown pref to evaluate the difference between \"true\", \"false\", and \"undefined\". This way is simpler overall IMO. \n\nMy mental model is that DEFAULT_MD_PROJECTS is used to decide what a user\u0027s default for a given project is. This tracks well to behaviors like the fact that a user\u0027s pref toggle will change default states based on what a project\u0027s default Markdown setting is. For this reason, I don\u0027t think it makes sense for this logic to be done in shouldRenderMarkdown().",
+      "parentUuid": "fa405eeb_166dd64b",
       "revId": "cad49dcea25db066d11daa3a4cc3747e4d0c22fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
