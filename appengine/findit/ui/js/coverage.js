@@ -23,5 +23,10 @@ function switchPlatform() { // eslint-disable-line no-unused-vars
     revisionField.setAttribute('value', revision);
     form.appendChild(revisionField);
   }
+  const refField = document.createElement('input');
+  refField.setAttribute('type', 'hidden');
+  refField.setAttribute('name', 'ref');
+  refField.setAttribute('value', option.ref);
+  form.appendChild(refField);
   form.submit();
 }
