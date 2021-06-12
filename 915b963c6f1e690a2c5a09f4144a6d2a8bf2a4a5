@@ -22,6 +22,30 @@
       },
       "revId": "915b963c6f1e690a2c5a09f4144a6d2a8bf2a4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7989ca_de850017",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/search.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-12T00:00:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c59ea94_67736f12",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "915b963c6f1e690a2c5a09f4144a6d2a8bf2a4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
