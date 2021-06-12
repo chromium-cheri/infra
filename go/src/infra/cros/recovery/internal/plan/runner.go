@@ -1,0 +1,95 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package plan
+
+import (
+	"context"
+	"log"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/plan/execs"
+)
+
+// status represents result state of runned action.
+type status string
+
+const (
+	pass status = "pass"
+	fail status = "fail"
+)
+
+// actionCache link type represent cache for actions.
+type actionCache = map[string]status
+
+// run executes plan actions.
+func run(ctx context.Context, plan *Plan, in *execs.Input) error {
+	c := make(actionCache)
+	log.Printf("Run plan %q: started", plan.Name)
+	// TODO(otabek@): Add loop to re run verifiers if any recovery action was used and passed.
+	for _, actionName := range plan.Verifiers {
+		a, err := plan.FindAction(actionName)
+		if err != nil {
+			return errors.Annotate(err, "run plan %q", plan.Name).Err()
+		}
+		if err := runAction(ctx, a, c, plan, in); err != nil {
+			if a.CanFail {
+				log.Printf("Run plan %q: action %q fail but marked as not critical. Continue execution.", plan.Name, a.Name)
+			} else {
+				// if action fails and the recovery actions did not help then we can stop as we cannot pass checks.
+				return errors.Reason("run plan %q: action %q fail", plan.Name, a.Name).Err()
+			}
+		}
+		// TODO(otabek@): Add logic to reset cache if recovery actions used during running.
+	}
+	log.Printf("Run plan %q: finished successful", plan.Name)
+	return nil
+}
+
+// runAction provides recursive executable function to run single and dependend actions.
+// Steps:
+// 1) Check cached result.
+// 2) Ensure dependencies.
+// 3) Run action and cache the result.
+func runAction(ctx context.Context, a *Action, c actionCache, p *Plan, in *execs.Input) error {
+	// Check cache for previous result.
+	if s, ok := c[a.Name]; ok {
+		if s == pass {
+			log.Printf("Run action %q: passed based on cache", a.Name)
+			return nil
+		}
+		return errors.Reason("run action %q: previously failed", a.Name).Err()
+	}
+	if err := runDependencies(ctx, a, c, p, in); err != nil {
+		return err
+	}
+	log.Printf("Run action %q: started", a.Name)
+	// TODO(otabek@): Add logic to cache result based on action settings.
+	if err := a.RunExec(ctx, in); err != nil {
+		c[a.Name] = fail
+		return errors.Annotate(err, "run action %q", a.Name).Err()
+	}
+	log.Printf("Run action %q: passed", a.Name)
+	c[a.Name] = pass
+	return nil
+}
+
+// runActionDependencies run action dependencies.
+func runDependencies(ctx context.Context, a *Action, c actionCache, p *Plan, in *execs.Input) error {
+	if len(a.Dependencies) > 0 {
+		log.Printf("Run dependencies %q: started", a.Name)
+		for _, depName := range a.Dependencies {
+			dep, err := p.FindAction(depName)
+			if err != nil {
+				return errors.Annotate(err, "run dependency %q", depName).Err()
+			}
+			if err := runAction(ctx, dep, c, p, in); err != nil {
+				return errors.Annotate(err, "run dependency %q", depName).Err()
+			}
+		}
+		log.Printf("Run dependencies %q: passed", a.Name)
+	}
+	return nil
+}
