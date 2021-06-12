@@ -13,6 +13,13 @@ import (
 
 // TODO(otabek@): Implement logic to load config from file.
 
+// List of predefined plans.
+const (
+	RepairDUT        = "repair_dut"
+	RepairServo      = "repair_servo"
+	RepairLabstation = "repair_labstation"
+)
+
 // Config holds information of settings for the process and details how to perform plans and actions.
 type Config struct {
 	// Plans providing per configuration.

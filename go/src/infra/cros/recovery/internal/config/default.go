@@ -15,7 +15,20 @@ import (
 func Default() *Config {
 	c := &Config{plans: make(map[string]*plan.Plan)}
 	plans := []*plan.Plan{
-		planVerifyDutWithServo(),
+		createPlan(RepairDUT, false, []string{
+			"dut_rpm_info",
+			"dut_ping",
+			"dut_ssh",
+		}),
+		createPlan(RepairServo, true, []string{
+			"servo_host_ping",
+			"servo_host_ssh",
+		}),
+		createPlan(RepairLabstation, false, []string{
+			"dut_rpm_info",
+			"dut_ping",
+			"dut_ssh",
+		}),
 	}
 	for _, p := range plans {
 		c.plans[p.Name] = p
@@ -23,21 +36,24 @@ func Default() *Config {
 	return c
 }
 
-func planVerifyDutWithServo() *plan.Plan {
+func createPlan(name string, canFail bool, verifiers []string) *plan.Plan {
+	// TODO(otabek@): Create separate actions collectionper plan.
 	actions := []*plan.Action{
 		{
+			Name:    "dut_rpm_info",
+			CanFail: true,
+		}, {
+			Name: "servo_host_info",
+		}, {
 			Name: "servo_host_ping",
-		},
-		{
+		}, {
 			Name: "servo_host_ssh",
 			Dependencies: []string{
 				"servo_host_ping",
 			},
-		},
-		{
+		}, {
 			Name: "dut_ping",
-		},
-		{
+		}, {
 			Name: "dut_ssh",
 			Dependencies: []string{
 				"dut_ping",
@@ -45,12 +61,10 @@ func planVerifyDutWithServo() *plan.Plan {
 		},
 	}
 	p := &plan.Plan{
-		Name: "plan_verify_dut_with_servo",
-		Verifiers: []string{
-			"dut_ping",
-			"dut_ssh",
-		},
-		Actions: make(map[string]*plan.Action),
+		Name:      name,
+		Verifiers: verifiers,
+		Actions:   make(map[string]*plan.Action),
+		CanFail:   canFail,
 	}
 	for _, a := range actions {
 		p.Actions[a.Name] = a
