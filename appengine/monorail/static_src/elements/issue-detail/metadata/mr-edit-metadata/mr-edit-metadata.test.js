@@ -4,6 +4,8 @@
 
 import {assert} from 'chai';
 import sinon from 'sinon';
+import {fireEvent} from '@testing-library/react';
+
 import {MrEditMetadata} from './mr-edit-metadata.js';
 import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_SUMMARY_PERMISSION,
   ISSUE_EDIT_STATUS_PERMISSION, ISSUE_EDIT_OWNER_PERMISSION,
@@ -36,6 +38,13 @@ describe('mr-edit-metadata', () => {
 
   it('initializes', () => {
     assert.instanceOf(element, MrEditMetadata);
+  });
+
+  it('updated sets initial values', async () => {
+    element.ownerName = 'goose@bird.org';
+    await element.updateComplete;
+
+    assert.deepEqual(element._values, {owner: 'goose@bird.org'});
   });
 
   describe('saves edit form', () => {
@@ -248,7 +257,8 @@ describe('mr-edit-metadata', () => {
     assert.isFalse(element.disabled);
   });
 
-  it('delta empty when no changes', () => {
+  it('delta empty when no changes', async () => {
+    await element.updateComplete;
     assert.deepEqual(element.delta, {});
   });
 
@@ -279,7 +289,7 @@ describe('mr-edit-metadata', () => {
     assert.equal(element.sendEmail, true);
   });
 
-  it('changing status produces delta change', async () => {
+  it('changing status produces delta change (lit-element)', async () => {
     element.statuses = [
       {'status': 'New'},
       {'status': 'Old'},
@@ -297,6 +307,39 @@ describe('mr-edit-metadata', () => {
     assert.deepEqual(element.delta, {
       status: 'Old',
     });
+  });
+
+  it('changing owner produces delta change (React)', async () => {
+    element.ownerName = 'initial-owner@bird.org';
+    await element.updateComplete;
+
+    const input = element.querySelector('#ownerInput');
+    fireEvent.change(input, {target: {value: 'new-owner@bird.org'}});
+    fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
+    await element.updateComplete;
+
+    const expected = {ownerRef: {displayName: 'new-owner@bird.org'}};
+    assert.deepEqual(element.delta, expected);
+  });
+
+  it('adding CC produces delta change (React)', async () => {
+    element.cc = [
+      {displayName: 'initial-cc@bird.org', userId: '1234'},
+    ];
+
+    await element.updateComplete;
+
+    const input = element.querySelector('#ccInput');
+    fireEvent.change(input, {target: {value: 'another@bird.org'}});
+    fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
+
+    await element.updateComplete;
+
+    const expected = {
+      ccRefsAdd: [{displayName: 'another@bird.org'}],
+      ccRefsRemove: [{displayName: 'initial-cc@bird.org'}],
+    };
+    assert.deepEqual(element.delta, expected);
   });
 
   it('invalid status throws', async () => {
@@ -386,13 +429,19 @@ describe('mr-edit-metadata', () => {
   it('cannot set invalid emails', async () => {
     await element.updateComplete;
 
-    element.querySelector('#ccInput').setValue(['invalid!email']);
+    const ccInput = element.querySelector('#ccInput');
+    fireEvent.change(ccInput, {target: {value: 'invalid!email'}});
+    fireEvent.keyDown(ccInput, {key: 'Enter', code: 'Enter'});
+
     assert.deepEqual(element.delta, {});
     assert.equal(
         element.error,
         `Invalid email address: invalid!email`);
 
-    element.querySelector('#ownerInput').setValue('invalid!email2');
+    const input = element.querySelector('#ownerInput');
+    fireEvent.change(input, {target: {value: 'invalid!email2'}});
+    fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
+
     assert.deepEqual(element.delta, {});
     assert.equal(
         element.error,
@@ -720,6 +769,8 @@ describe('mr-edit-metadata', () => {
 
     await element.updateComplete;
 
+    console.log(element.delta);
+
     assert.deepEqual(element.delta, {
       fieldValsAdd: [
         {
@@ -826,6 +877,18 @@ describe('mr-edit-metadata', () => {
     assert.lengthOf(uploader.files, 0);
   });
 
+  it('reset results in empty delta', async () => {
+    element.ownerName = 'goose@bird.org';
+    await element.updateComplete;
+
+    element._values.owner = 'penguin@bird.org';
+    const expected = {ownerRef: {displayName: 'penguin@bird.org'}};
+    assert.deepEqual(element.delta, expected);
+
+    await element.reset();
+    assert.deepEqual(element.delta, {});
+  });
+
   it('edit issue permissions', async () => {
     const allFields = ['summary', 'status', 'owner', 'cc'];
     const testCases = [
@@ -916,8 +979,7 @@ describe('mr-edit-metadata', () => {
 
     await element.updateComplete;
 
-    const actualValues = element.querySelector('#ccInput').values;
-    assert.deepEqual(actualValues, [
+    assert.deepEqual(element._values.cc, [
       'test@example.com',
       'someone@example.com',
     ]);
