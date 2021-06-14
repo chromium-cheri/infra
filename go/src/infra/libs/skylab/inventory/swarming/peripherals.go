@@ -5,6 +5,8 @@
 package swarming
 
 import (
+	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"strings"
@@ -111,6 +113,20 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 	if light := p.GetCameraboxLight(); light != inventory.Peripherals_CAMERABOX_LIGHT_UNKNOWN {
 		dims["label-camerabox_light"] = []string{light.String()}
 	}
+
+	if servoTopology := p.GetServoTopology(); servoTopology != nil {
+		topologyJSONBytes, err := json.Marshal(servoTopology)
+		if err == nil {
+			topology := base64.StdEncoding.EncodeToString(topologyJSONBytes)
+			appendDim(dims, "label-servo_topology", topology)
+		}
+	}
+
+	if servoUSBState := p.GetServoUsbState(); servoUSBState != inventory.HardwareState_HARDWARE_UNKNOWN {
+		if usbState, ok := lab.HardwareState_name[int32(p.GetServoUsbState())]; ok {
+			appendDim(dims, "label-servo_usb_state", usbState[len("HARDWARE_"):])
+		}
+	}
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -157,6 +173,26 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 			p.CameraboxLight = &light
 		}
 		delete(d, "label-camerabox_light")
+	}
+
+	if servoTopology, ok := getLastStringValue(d, "label-servo_topology"); ok {
+		var topology *inventory.ServoTopology
+		if servoTopology != "" {
+			jsonBytes, err := base64.StdEncoding.DecodeString(servoTopology)
+			if err == nil {
+				topology = &inventory.ServoTopology{}
+				json.Unmarshal(jsonBytes, topology)
+			}
+		}
+		p.ServoTopology = topology
+	}
+
+	if servoUSBState, ok := getLastStringValue(d, "label-servo_usb_state"); ok {
+		if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(servoUSBState)]; ok {
+			state := inventory.HardwareState(labSStateVal)
+			p.ServoUsbState = &state
+		}
+		delete(d, "label-servo_usb_state")
 	}
 
 	return d

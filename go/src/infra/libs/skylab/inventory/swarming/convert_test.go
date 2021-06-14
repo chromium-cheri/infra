@@ -47,7 +47,22 @@ peripherals: {
   stylus: true
   servo: true
   servo_state: 1
-  servo_type: ""
+  servo_topology: {
+	main: {
+		usb_hub_port: "6.4.1"
+		serial: "C1903145591"
+		type: "servo_v4"
+		sysfs_product: "Servo V4"
+	}
+	children: {
+		usb_hub_port: "6.4.2"
+		serial: "0681D03A-92DCCD64"
+		type: "ccd_cr50"
+		sysfs_product: "Cr50"
+	}
+  }
+	servo_type: ""
+	servo_usb_state: 3
   smart_usbhub: false
   mimo: true
   huddly: true
@@ -169,6 +184,8 @@ var fullDimensions = Dimensions{
 	"label-touchscreen":      {"True"},
 	"label-servo":            {"True"},
 	"label-servo_state":      {"WORKING"},
+	"label-servo_topology":   {"eyJtYWluIjp7InR5cGUiOiJzZXJ2b192NCIsInN5c2ZzX3Byb2R1Y3QiOiJTZXJ2byBWNCIsInNlcmlhbCI6IkMxOTAzMTQ1NTkxIiwidXNiX2h1Yl9wb3J0IjoiNi40LjEifSwiY2hpbGRyZW4iOlt7InR5cGUiOiJjY2RfY3I1MCIsInN5c2ZzX3Byb2R1Y3QiOiJDcjUwIiwic2VyaWFsIjoiMDY4MUQwM0EtOTJEQ0NENjQiLCJ1c2JfaHViX3BvcnQiOiI2LjQuMiJ9XX0="},
+	"label-servo_usb_state":  {"NEED_REPLACEMENT"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
 	"label-router_802_11ax":  {"True"},
