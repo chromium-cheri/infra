@@ -158,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f64f47_cd1696e9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-14T17:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8121bb4f_bcc92828",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143a8ced_58f712e1",
@@ -218,6 +242,24 @@
       "writtenOn": "2021-06-09T00:20:24Z",
       "side": 1,
       "message": "Rather than exposing the template directly, the package should define a proper API for users.\n\nMore concretely, the swarming package semantically should provide structured access to Swarming\u0027s BigQuery tables.",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d63d8e_601a3179",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-14T17:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c09f15af_c24d6c37",
       "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
