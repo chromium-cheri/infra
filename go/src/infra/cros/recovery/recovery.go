@@ -7,6 +7,7 @@ package recovery
 
 import (
 	"context"
+	"log"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -23,26 +24,50 @@ func Run(ctx context.Context, in *Input) error {
 	if err := verify(in); err != nil {
 		return errors.Annotate(err, "run recovery").Err()
 	}
+	// Get list of resources will involved in the process
+	resources, err := in.Access.ListResourcesForUnit(ctx, in.UnitName)
+	if err != nil {
+		return errors.Annotate(err, "run recovery").Err()
+	}
+	// TODO(otabek@): Add implementation to load config
+	for _, resource := range resources {
+		log.Printf("Run recovery %q: started", resource)
+		dut, err := in.Access.GetDut(ctx, resource)
+		if err != nil {
+			return errors.Annotate(err, "run recovery %q", resource).Err()
+		}
+		log.Printf("Run recovery %q: received DUT %q info", resource, dut.Name)
+		// Local testing changes per CL
+		// TODO(otabek@): Delete in next CLs
+		if err := in.Access.Ping(ctx, dut.Name, 1); err != nil {
+			return errors.Annotate(err, "run recovery %q: ping fail", resource).Err()
+		}
+		if r := in.Access.Run(ctx, dut.Name, "cat /etc/lsb-release"); r.ExitCode != 0 {
+			return errors.Reason("run recovery %q: SSH check failed", resource).Err()
+		}
+		// TODO(otabek@): Generate list of plans based task name and DUT info.
+	}
+	// TODO(otabek@): Add logic to update DUTs info to inventory.
 	return errors.Reason("not implemented").Err()
 }
 
-// Input provides input arguments for recovery process.
+// Input provide input arguments for recovery process.
 type Input struct {
 	Access tlw.Access
-	// Unit represents some device setup against which running some tests or task in the system.
+	// UnitName represents some device setup against which running some tests or task in the system.
 	// The unit can be represented as a single DUT or group of the DUTs registered in inventory as single unit.
-	Unit string
+	UnitName string
 }
 
 func verify(in *Input) error {
 	if in == nil {
 		return errors.Reason("verify: input parameters is not provided").Err()
 	}
-	if in.Unit == "" {
-		return errors.Reason("verify: unit is not provide in input parameters").Err()
+	if in.UnitName == "" {
+		return errors.Reason("verify: unit name is not provide in input parameters").Err()
 	}
 	if in.Access == nil {
-		return errors.Reason("verify: tlw access point is not provided").Err()
+		return errors.Reason("verify: access point is not provided").Err()
 	}
 	return nil
 }

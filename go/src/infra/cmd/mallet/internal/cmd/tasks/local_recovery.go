@@ -94,8 +94,8 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.Annotate(err, "local recovery").Err()
 	}
 	in := &recovery.Input{
-		Unit:   unit,
-		Access: access,
+		UnitName: unit,
+		Access:   access,
 	}
 	defer access.Close()
 	if err = recovery.Run(ctx, in); err != nil {
