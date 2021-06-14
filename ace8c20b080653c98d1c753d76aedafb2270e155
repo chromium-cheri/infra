@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7ad6ce_3d80834b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-14T18:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc75079f_457db17f",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dab70245_fc069f30",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790d367c_ef790acf",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-14T18:11:06Z",
+      "side": 1,
+      "message": "Good to know. It\u0027s OK for now - this takes ~0 time to run.",
+      "parentUuid": "dab70245_fc069f30",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30604097_830c20e7",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-14T17:04:16Z",
       "side": 1,
       "message": "declare\n`var nan \u003d fmt.Sprintf(\"%f\", math.NaN())`\noutside this func, and use that here?\n\nI suppose it depends on who consumes this and what they expect.  Is `???` already a convention used elsewhere?",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47aa6b1d_0b2197ef",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-14T18:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30604097_830c20e7",
       "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
