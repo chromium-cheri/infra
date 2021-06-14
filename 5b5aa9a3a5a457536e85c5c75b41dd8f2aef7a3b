@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "059f5fd8_56f2448a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-14T18:22:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3262cfe_8ca9a750",
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5715150_cedc4b18",
@@ -130,6 +148,30 @@
         "startChar": 40,
         "endLine": 30,
         "endChar": 48
+      },
+      "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c83882_9ee0e6ee",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/randtask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-14T18:22:52Z",
+      "side": 1,
+      "message": "This comment is indirectly resolved by the previous CL.",
+      "parentUuid": "07802874_ba92f210",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 25
       },
       "revId": "5b5aa9a3a5a457536e85c5c75b41dd8f2aef7a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
