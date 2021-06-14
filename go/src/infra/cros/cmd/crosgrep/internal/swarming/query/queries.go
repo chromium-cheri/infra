@@ -163,3 +163,27 @@ WHERE
 LIMIT {{.Limit | printf "%d"}}
 `,
 )
+
+// GetStatusLogParams are all the params necessary to construct a query to get the status
+// logs for a single swarming task.
+type GetStatusLogParams struct {
+	SwarmingTaskID string
+}
+
+// GetStatusLogQuery is a query that gets the buildbucket ID and result proto for a single
+// swarming task.
+// We do not need to join the task_results_summary table because the table of buildbucket builds
+// already contains the swarming ID.
+var GetStatusLogQuery = MustMakeTemplate(
+	"getStatusLog",
+	`
+SELECT
+  BUILDS.infra.swarming.task_id AS swarming_id,
+  BUILDS.id AS bbid,
+  JSON_EXTRACT_SCALAR(BUILDS.output.properties, r"$.compressed_result") AS bb_output_properties,
+FROM
+  {{$tick}}cr-buildbucket.chromeos.builds{{$tick}} AS BUILDS
+WHERE
+  BUILDS.infra.swarming.task_id = {{.swarmingTaskID | printf "%q"}}
+`,
+)
