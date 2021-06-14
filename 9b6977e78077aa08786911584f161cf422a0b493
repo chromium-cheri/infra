@@ -16,6 +16,24 @@
       "message": "change itself lgtm even though I think, generally, each word segment in a camalcase word is a valid word.\n\nHowever, what I don\u0027t understand is that how this will fully solve https://crbug.com/1187655 as there\u0027s no guarantee that in base64 encoding that after ~2 or 3 lowercase letter, there will be an uppercase letter.\n\nWDYT of checking if a word is \u003e40 characters long and can be base64 decoded? If so, just skip this word in tricium. The assumption here is that there\u0027s not a lot of words that are over 40 characters long in English and base64 encoded string tends to be long.",
       "revId": "9b6977e78077aa08786911584f161cf422a0b493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f057fdf8_6c8ebdd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-06-14T23:44:19Z",
+      "side": 1,
+      "message": "That is a good point.\n\nIn general my goal with the spellchecker has been to:\n\n 1. increase signal-to-noise ratio (decrease false positives)\n 2. keep it simple, avoid complicated logic for edge cases.\n\nSkipping 2- and 3-letter words is one special case that I added because I got a bunch of bug reports where a short word was a false positive.\n\nHex and base64 (Hash digests and encodings) are common enough that it might be worth adding another special case to avoid checking these, so I filed crbug.com/1219783 for this.\n\nMeanwhile, I\u0027d like to go ahead with skipping short words in camelcase words anyway, because that\u0027s what I originally intended to do when I first added that :-)",
+      "parentUuid": "2f8ef3eb_9ffd4667",
+      "revId": "9b6977e78077aa08786911584f161cf422a0b493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
