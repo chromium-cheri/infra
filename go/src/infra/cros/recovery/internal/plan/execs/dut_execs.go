@@ -6,22 +6,30 @@ package execs
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/retry"
 )
 
 // NOTE: That is just fake execs for local testing during developing.
 // TODO(otabek@): Replace with real execs.
 
 func pingDUTActionExec(ctx context.Context, in *Input) error {
-	return in.Access.Ping(ctx, in.DUT.Name, 3)
+	return retry.LimitTime(2*time.Second, 1*time.Minute, func() error {
+		err := in.Access.Ping(ctx, in.DUT.Name, 2)
+		return errors.Annotate(err, "ping dut").Err()
+	})
 }
 
 func sshDUTActionExec(ctx context.Context, in *Input) error {
-	if r := in.Access.Run(ctx, in.DUT.Name, "true"); r.ExitCode != 0 {
-		return errors.Reason("fail check ssh access").Err()
-	}
-	return nil
+	return retry.LimitTime(2*time.Second, 2*time.Minute, func() error {
+		if r := in.Access.Run(ctx, in.DUT.Name, "true"); r.ExitCode != 0 {
+			return errors.Reason("check ssh access").Err()
+		}
+		return nil
+	})
 }
 
 func init() {

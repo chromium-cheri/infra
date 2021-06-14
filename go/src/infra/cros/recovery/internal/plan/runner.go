@@ -40,7 +40,7 @@ func run(ctx context.Context, plan *Plan, in *execs.Input) error {
 				log.Printf("Run plan %q: action %q fail but marked as not critical. Continue execution.", plan.Name, a.Name)
 			} else {
 				// if action fails and the recovery actions did not help then we can stop as we cannot pass checks.
-				return errors.Reason("run plan %q: action %q fail", plan.Name, a.Name).Err()
+				return errors.Annotate(err, "run plan %q: action %q fail", plan.Name, a.Name).Err()
 			}
 		}
 		// TODO(otabek@): Add logic to reset cache if recovery actions used during running.

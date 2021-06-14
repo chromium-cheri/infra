@@ -15,9 +15,9 @@ import (
 
 // List of predefined plans.
 const (
-	RepairDUT        = "repair_dut"
-	RepairServo      = "repair_servo"
-	RepairLabstation = "repair_labstation"
+	PlanRepairDUT        = "repair_dut"
+	PlanRepairServo      = "repair_servo"
+	PlanRepairLabstation = "repair_labstation"
 )
 
 // Config holds information of settings for the process and details how to perform plans and actions.

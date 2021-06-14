@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package localtlw
+package ssh
 
 import (
 	"bytes"
@@ -18,8 +18,8 @@ import (
 
 const defaultSSHUser = "root"
 
-// getSSHConfig provides default config for SSH.
-func getSSHConfig() *ssh.ClientConfig {
+// SSHConfig provides default config for SSH.
+func SSHConfig() *ssh.ClientConfig {
 	return &ssh.ClientConfig{
 		User:            defaultSSHUser,
 		HostKeyCallback: ssh.InsecureIgnoreHostKey(),
@@ -28,8 +28,8 @@ func getSSHConfig() *ssh.ClientConfig {
 	}
 }
 
-// runSSH executes command on the target address.
-func runSSH(pool *sshpool.Pool, addr string, cmd string) (result *tlw.RunResult) {
+// Run executes command on the target address by SSH.
+func Run(pool *sshpool.Pool, addr string, cmd string) (result *tlw.RunResult) {
 	result = &tlw.RunResult{
 		Command:  cmd,
 		ExitCode: -1,
