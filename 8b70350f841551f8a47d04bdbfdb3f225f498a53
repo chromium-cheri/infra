@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64eb8ce1_f0807c4d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-14T17:32:42Z",
+      "side": 1,
+      "message": "dropping the check as both field return default t enum at any time",
+      "parentUuid": "dcbecc5f_b28d1ce2",
+      "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947be1ce_bdddd772",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-14T05:14:35Z",
       "side": 1,
       "message": "remove result here for consistency.",
+      "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6f3930_b889c676",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/ssh.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-14T17:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "947be1ce_bdddd772",
       "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf8c6f8_b089c37a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-14T17:32:42Z",
+      "side": 1,
+      "message": "Agree, Dropping",
+      "parentUuid": "e21d1005_a736f87c",
+      "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193971ba_200f9f0a",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-14T05:14:35Z",
       "side": 1,
       "message": "nit: Use unitName instead of Unit here, My impression of the first peek on Unit is it\u0027s a struct represent a hardware resource until I see it\u0027s a string.",
+      "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ea10e1_d0d58d34",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-14T17:32:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193971ba_200f9f0a",
       "revId": "8b70350f841551f8a47d04bdbfdb3f225f498a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
