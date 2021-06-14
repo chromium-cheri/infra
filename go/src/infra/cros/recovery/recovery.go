@@ -40,8 +40,7 @@ func Run(ctx context.Context, in *Input) error {
 			return errors.Annotate(err, "run recovery %q", resource).Err()
 		}
 		log.Printf("Run recovery %q: received DUT %q info", resource, dut.Name)
-		// TODO(otabek@): Generate list of plans based task name and DUT info.
-		for _, planName := range []string{"plan_verify_dut_with_servo"} {
+		for _, planName := range dutPlans(dut, in) {
 			p, err := c.FindPlan(planName)
 			if err != nil {
 				return errors.Annotate(err, "run recovery").Err()
@@ -77,4 +76,18 @@ func (in *Input) verify() error {
 		return errors.Reason("access point is not provided").Err()
 	}
 	return nil
+}
+
+// dutPlans provided list of plans per DUT and input data.
+func dutPlans(dut *tlw.Dut, in *Input) []string {
+	// TODO(otabek@): Add logic to understand tasks and other input params
+	if dut.SetupType == tlw.DUTSetupTypeLabstation {
+		return []string{
+			config.PlanRepairLabstation,
+		}
+	}
+	return []string{
+		config.PlanRepairServo,
+		config.PlanRepairDUT,
+	}
 }
