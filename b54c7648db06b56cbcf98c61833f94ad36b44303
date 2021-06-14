@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19c82bd_2f5143e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-14T20:53:53Z",
+      "side": 1,
+      "message": "PTAL, debounced logic for \u003cmr-edit-metadata\u003e was being applied at the wrong level and debouncing much more stuff than it was supposed to be.",
+      "revId": "b54c7648db06b56cbcf98c61833f94ad36b44303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
