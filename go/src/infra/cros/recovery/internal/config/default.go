@@ -19,10 +19,12 @@ func Default() *Config {
 			"dut_rpm_info",
 			"dut_ping",
 			"dut_ssh",
+			"servo_host_servod_stop",
 		}),
 		createPlan(PlanRepairServo, true, []string{
 			"servo_host_ping",
 			"servo_host_ssh",
+			"servod_lidopen",
 		}),
 		createPlan(PlanRepairLabstation, false, []string{
 			"dut_rpm_info",
@@ -51,6 +53,26 @@ func createPlan(name string, canFail bool, verifiers []string) *plan.Plan {
 			Dependencies: []string{
 				"servo_host_ping",
 			},
+		}, {
+			Name: "servo_host_servod_init",
+			Dependencies: []string{
+				"servo_host_ssh",
+			},
+		}, {
+			Name: "servod_echo",
+			Dependencies: []string{
+				"servo_host_servod_init",
+				"servo_host_ssh",
+			},
+		}, {
+			Name: "servod_lidopen",
+			Dependencies: []string{
+				"servo_host_ssh",
+				"servod_echo",
+			},
+		}, {
+			Name:    "servo_host_servod_stop",
+			CanFail: true,
 		}, {
 			Name: "dut_ping",
 		}, {
