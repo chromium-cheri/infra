@@ -129,8 +129,11 @@ func (e *generateBatchSummary) waitAndDownloadJobArtifacts(ctx context.Context, 
 		downloadArtifacts: true,
 		selectArtifacts:   "test",
 	}
+	ae := analyzeExperimentMixin{
+		analyzeExperiment: false,
+	}
 	return waitAndDownloadJobList(&e.baseCommandRun,
-		w, dr, da, ctx, o, c, jobs)
+		w, dr, da, ae, ctx, o, c, jobs)
 }
 
 // Returns baseChangeConfig, expChangeConfig, error
