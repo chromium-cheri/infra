@@ -18,7 +18,7 @@ import (
 
 const defaultSSHUser = "root"
 
-// getSSHConfig provides default config for SSH.
+// SSHConfig provides default config for SSH.
 func SSHConfig() *ssh.ClientConfig {
 	return &ssh.ClientConfig{
 		User:            defaultSSHUser,
