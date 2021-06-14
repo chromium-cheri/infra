@@ -23,19 +23,19 @@ var dutPlansCases = []struct {
 		&tlw.Dut{
 			SetupType: tlw.DUTSetupTypeDefault,
 		},
-		[]string{config.RepairServo, config.RepairDUT},
+		[]string{config.PlanRepairServo, config.PlanRepairDUT},
 	}, {
 		"labstation",
 		&tlw.Dut{
 			SetupType: tlw.DUTSetupTypeLabstation,
 		},
-		[]string{config.RepairLabstation},
+		[]string{config.PlanRepairLabstation},
 	}, {
 		"jetstream",
 		&tlw.Dut{
 			SetupType: tlw.DUTSetupTypeJetstream,
 		},
-		[]string{config.RepairServo, config.RepairDUT},
+		[]string{config.PlanRepairServo, config.PlanRepairDUT},
 	},
 }
 

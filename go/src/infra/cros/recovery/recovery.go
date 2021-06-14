@@ -85,11 +85,11 @@ func dutPlans(dut *tlw.Dut, in *Input) []string {
 	// TODO(otabek@): Add logic to understand tasks and other input params
 	if dut.SetupType == tlw.DUTSetupTypeLabstation {
 		return []string{
-			config.RepairLabstation,
+			config.PlanRepairLabstation,
 		}
 	}
 	return []string{
-		config.RepairServo,
-		config.RepairDUT,
+		config.PlanRepairServo,
+		config.PlanRepairDUT,
 	}
 }

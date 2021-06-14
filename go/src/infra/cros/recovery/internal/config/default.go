@@ -15,16 +15,18 @@ import (
 func Default() *Config {
 	c := &Config{plans: make(map[string]*plan.Plan)}
 	plans := []*plan.Plan{
-		createPlan(RepairDUT, false, []string{
+		createPlan(PlanRepairDUT, false, []string{
 			"dut_rpm_info",
 			"dut_ping",
 			"dut_ssh",
+			"servod_stop",
 		}),
-		createPlan(RepairServo, true, []string{
+		createPlan(PlanRepairServo, true, []string{
 			"servo_host_ping",
 			"servo_host_ssh",
+			"servod_lidopen",
 		}),
-		createPlan(RepairLabstation, false, []string{
+		createPlan(PlanRepairLabstation, false, []string{
 			"dut_rpm_info",
 			"dut_ping",
 			"dut_ssh",
@@ -51,6 +53,26 @@ func createPlan(name string, canFail bool, verifiers []string) *plan.Plan {
 			Dependencies: []string{
 				"servo_host_ping",
 			},
+		}, {
+			Name: "servod_init",
+			Dependencies: []string{
+				"servo_host_ssh",
+			},
+		}, {
+			Name: "servod_echo",
+			Dependencies: []string{
+				"servod_init",
+				"servo_host_ssh",
+			},
+		}, {
+			Name: "servod_lidopen",
+			Dependencies: []string{
+				"servo_host_ssh",
+				"servod_echo",
+			},
+		}, {
+			Name:    "servod_stop",
+			CanFail: true,
 		}, {
 			Name: "dut_ping",
 		}, {
