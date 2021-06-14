@@ -1,0 +1,36 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package plan
+
+import (
+	"context"
+
+	"infra/cros/recovery/internal/plan/execs"
+)
+
+// Action represents a recovery action, which can perform either a verification action or a repair action
+type Action struct {
+	// Unique human readable short name of the action.
+	// Please use names in lowercase and only alphanumeric symbols with underscore.
+	// Names must be unique within a plan.
+	// Example: dut_ping, dut_ssh, rpm_cycle, servod_echo.
+	Name string
+	// Code of the execution block. The name of action will be used if not provided.
+	ExecName string
+	// List of action names which have to pass to start execution of this action.
+	Dependencies []string
+	// If true then the action is allowed to fail without affecting the flow.
+	CanFail bool
+}
+
+// RunExec executes exec by name provide in action.
+func (a *Action) RunExec(ctx context.Context, in *execs.Input) error {
+	// If ExecName is not specified the will be used Name of action.
+	n := a.Name
+	if a.ExecName != "" {
+		n = a.ExecName
+	}
+	return execs.Run(ctx, n, in)
+}
