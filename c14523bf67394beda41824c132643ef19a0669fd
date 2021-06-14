@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e266d15_a727d5f1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "I rewrite the implementation. Please review it again.",
+      "parentUuid": "ac0576f0_b5e2c30f",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbf5229f_fd337ea8",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c796ea7_a919e77f",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "I am not sure if this is true as the try job on Windows works.\n\nhttps://ci.chromium.org/ui/p/infra/builders/try/infra-try-win/b8844763841452665360/overview",
+      "parentUuid": "bbf5229f_fd337ea8",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27fa202f_d5d6d87b",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
         "patchSetId": 2
@@ -48,6 +84,30 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "syscall is deprecated",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa092ed_a7549dc5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "I know it\u0027s deprecated, but I cannot find any other packages define SIGTERM.",
+      "parentUuid": "27fa202f_d5d6d87b",
       "range": {
         "startLine": 24,
         "startChar": 2,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cb513a_5f5e0558",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d32ed5_8433eae5",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f4393b_2446edac",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "Recommend inlining this since it\u0027s used in only one place.  If you\u0027re going to document it, it\u0027s better to add a comment to the expectedSize field saying what -1 means.",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88722ae0_bf44bbff",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f4393b_2446edac",
       "range": {
         "startLine": 52,
         "startChar": 6,
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b25488_695efb43",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba376367_906f6c78",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d5fd9c7_6048072f",
@@ -134,6 +260,30 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "Be consistent with periods in log messages.",
+      "range": {
+        "startLine": 84,
+        "startChar": 37,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53bc67e_e57a43a5",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d5fd9c7_6048072f",
       "range": {
         "startLine": 84,
         "startChar": 37,
@@ -254,6 +404,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7418e50_c4e82867",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "The comment is a little bit misleading. I meant to ignore 1) 4xx errors 2) non-cache related requests.",
+      "parentUuid": "02a8a8dc_89ee08bd",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e76774f4_a29e1873",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
         "patchSetId": 2
@@ -265,6 +433,30 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "Make a helper, e.g. isIgnoredPath",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 21
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3befd6_d0adea54",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-14T06:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76774f4_a29e1873",
       "range": {
         "startLine": 190,
         "startChar": 4,
