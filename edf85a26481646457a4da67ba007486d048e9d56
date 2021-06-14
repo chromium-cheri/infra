@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24061527_dea67bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-14T23:59:04Z",
+      "side": 1,
+      "message": "A quick stab at exposing the labels. I know we mentioned servo_component is needed, but I figured exposing the servo_topology would give you both main and children information if needed. Also, the labels are already exposed in Autotest, so that is unchanged.",
+      "revId": "edf85a26481646457a4da67ba007486d048e9d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
