@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc75079f_457db17f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-14T17:04:16Z",
+      "side": 1,
+      "message": "\u003cbenchmark name\u003e.csv?",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab70245_fc069f30",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-14T17:04:16Z",
+      "side": 1,
+      "message": "Just FYI: If this inner loop is taking a long time, consider using https://golang.org/pkg/strconv/#example_FormatFloat instead. If you know you\u0027re only going to format a single primitive value, it\u0027s got less work to do than Sprintf does here. The tradeoff is an extra package import and slightly less readability.",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30604097_830c20e7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-14T17:04:16Z",
+      "side": 1,
+      "message": "declare\n`var nan \u003d fmt.Sprintf(\"%f\", math.NaN())`\noutside this func, and use that here?\n\nI suppose it depends on who consumes this and what they expect.  Is `???` already a convention used elsewhere?",
+      "revId": "ace8c20b080653c98d1c753d76aedafb2270e155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
