@@ -16,6 +16,24 @@
       "message": "WDYT?",
       "revId": "a01766a48137998b499d8f28caf0886bac5cf6cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107c958d_32cc5148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-15T05:49:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "a08372ed_3f815c02",
+      "revId": "a01766a48137998b499d8f28caf0886bac5cf6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
