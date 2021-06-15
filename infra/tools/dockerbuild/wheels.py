@@ -777,6 +777,7 @@ SPECS.update({
         UniversalSource('PyYAML', '5.3.1', pyversions=['py3']),
         UniversalSource('Pympler', '0.8'),
         UniversalSource('absl-py', '0.7.1'),
+        UniversalSource('absl-py', '0.13.0'),
         UniversalSource('apache-beam', '2.0.0'),
         UniversalSource('backport_ipaddress', '0.1', pyversions=['py2']),
         UniversalSource('backports.ssl_match_hostname', '3.5.0.1'),
