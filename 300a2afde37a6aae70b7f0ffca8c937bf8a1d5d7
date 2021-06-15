@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3608388c_76e77c36",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T20:32:18Z",
+      "side": 1,
+      "message": "Originally I was only using the table task_results_summary, which is owned by chromeos swarming. This is mostly true now, except we also use buildbucket for some information. I\u0027m going to rename this package, but at this exact moment renaming it is not high pri.",
+      "parentUuid": "3a15e081_0bc073d8",
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c849b9_71955126",
