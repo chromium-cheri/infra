@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08732b48_9ca54001",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T20:30:47Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/2964990",
+      "parentUuid": "83c849b9_71955126",
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ff51a3_9ff42c4d",
