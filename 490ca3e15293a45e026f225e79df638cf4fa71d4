@@ -16,6 +16,24 @@
       "message": "Dropped this line?",
       "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333d23ce_f80d3c86",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T20:55:13Z",
+      "side": 0,
+      "message": "I think this is resolved. We bind the context in Run and pass it in through the args of innerRun.",
+      "parentUuid": "f3bdd369_44eaa554",
+      "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
