@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743025c5_59ba8771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-15T19:43:59Z",
+      "side": 1,
+      "message": "Might this have introduced an unsafe map write? infra/cros/cmd/manifest_doctor failed on an infra CQ try job, but the CL \u003chttps://chromium-review.googlesource.com/c/infra/infra/+/2965392\u003e shouldn\u0027t have affected it AFAICT:\n\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket.appspot.com/8844332069157931584/+/u/go_tests/stdout\n\n",
+      "revId": "5d3e9fd885d2905b75bcd2906a2ba8a878f78e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
