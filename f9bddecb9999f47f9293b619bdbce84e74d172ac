@@ -33,6 +33,115 @@
       "message": "SGTM from general logic and recover specific stuff, Please hold until Allen review from golang perspective as I\u0027m new to go.",
       "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45893c13_1d46fbbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T20:05:15Z",
+      "side": 1,
+      "message": "LGTM % comments, less thorough review on tlw parts since we\u0027ll replace with real tlw in the future.",
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23454514_c6bc4b89",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T20:05:15Z",
+      "side": 1,
+      "message": "Can you find a better name for convertDut vs ConvertDut?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d99537_930bd0ce",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T20:05:15Z",
+      "side": 1,
+      "message": "s/Json/JSON",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d61b9c3_9656427e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T20:05:15Z",
+      "side": 1,
+      "message": "s//Get resources involved/",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4780747_5acb51cf",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T20:05:15Z",
+      "side": 1,
+      "message": "nit: small naming improvement, RunArgs.  Better to do separate CL since it\u0027d be a very targeted change.",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
