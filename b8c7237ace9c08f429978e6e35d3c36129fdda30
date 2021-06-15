@@ -16,6 +16,23 @@
       "message": "The build still fails but we can now see that it is an issue in the install step and not with the action commands. We need to land this CL and start looking at the ADK module.\n\nTest build: https://ci.chromium.org/raw/build/logs.chromium.org/infra-internal/led/actodd_google.com/04f8e7512ffe37ab43901f3d51d9df20add3f43599276d02db24d87c8eec57f2/+/build.proto?server\u003dchrome-swarming.appspot.com",
       "revId": "b8c7237ace9c08f429978e6e35d3c36129fdda30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4125ff_d1cd0a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416232
+      },
+      "writtenOn": "2021-06-15T21:07:45Z",
+      "side": 1,
+      "message": "The powershell looks good to me. ",
+      "revId": "b8c7237ace9c08f429978e6e35d3c36129fdda30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
