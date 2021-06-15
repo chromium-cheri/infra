@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243ed386_1992d085",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "This is not necessary?  This file/package is not unix specific",
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfa23a3_e351eed4",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "naming is redundant given the package name, e.g. bquploader.BqTickUploader\n\ncould be bquploader.Uploader\n\nBetter to explain the tick in the comment, current comment is less useful.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b34a11a_ec7d89b2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "What is this context intended to be used for?\n\nBased on the code, it\u0027s only used for stopping the goroutine.  If that\u0027s intended, there\u0027s no need to pass it in as an argument.  You can make the contex internally and cancel it in the Close() method.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa92f131_0c6484f1",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "Suggest pulling these three args into a struct like UploadTarget, Table, TargetTable, etc, since this func has many args, and all of these args logically belong together.",
+      "range": {
+        "startLine": 31,
+        "startChar": 44,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f264208c_3d63e8c7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "log messages should include the package name (bquploader) to make it easier for someone unfamiliar to track down where the messages come from.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6717772_15e27058",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "You need to lock before reading.",
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c993fa2_112200ea",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "Move these down next to parseLine, easier to read without having to scroll/jump up/down to check the groups",
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c67b438_cdad34ce",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "Recommend wrapping this in a type, and exposing a closer, rather than tying it to a context like this.  If the context isn\u0027t properly canceled, then we will leak the tail process.  From an API standpoint, ctx doesn\u0027t need to be canceled (e.g., context.Background()).\n\n func newFileTailer() (*tailer, error)\n func (*tailer) nextLine() string, error\n func (*tailer) Close() error",
+      "range": {
+        "startLine": 114,
+        "startChar": 80,
+        "endLine": 114,
+        "endChar": 87
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ba8c7b_ea9305bb",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "nit: this type isn\u0027t adding much value, can remove.  It\u0027s contained in this single function, so there\u0027s low risk of misuse of regular string type.",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ad2b80_e3e07489",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T01:06:43Z",
+      "side": 1,
+      "message": "suggest using switch case for readability, really hard to read",
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
