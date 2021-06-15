@@ -16,6 +16,227 @@
       "message": "friendly ping",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750ab9cc_9b7b87c5",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, based on my understanding config will define plans per platform(e.g. stable lab, moblab, local run) given it includes multiple plans and we may only run some of plans based on DUT info. So if my understanding correct could you document the that as well?",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de65baa_229d3bc8",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "Can simplify to:\n \nif a.ExecName \u003d\u003d \"\" {\n    a.ExecName \u003d a.Name\n}\nreturn execs.Run(ctx, a.ExecName, in)",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2329283f_e684ef9a",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "successfully",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994382b2_3674cda0",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "Check if there is cached result from previous run.",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb490b32_cc0531b1",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "nit: cached result is pass",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5dfab3b_1d42ae5f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "nit: cached result is fail",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a0ad41_454a6c4e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "\"Run dependencies for action %q: started\", otherwise the log will look like \"Run dependencies ssh_dut\" which can make people think the dependency is ssh_dut.",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3de794f_9d9dc1a2",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "Same as above, \"Run dependencies for action %q: passed\"",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7a7817_96e47afc",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "nit: use interval instead of sleep",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2a135b_b29343ff",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "typo attempt",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c595aa_a4357383",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "nit: use interval instead of sleep",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc27c034_bc946a93",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "log.Printf(\"Attempts %d of %d, error: %s\", attempts, count, err)",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7ac455_f08174e6",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-15T13:42:26Z",
+      "side": 1,
+      "message": "There is unnecessary sleep after the final attempt, we should only sleep if there is still attempts left.",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
