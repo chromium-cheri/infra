@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147b2d76_dfc7709f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T22:15:47Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "aee43baee8a907c38de440409a5916ac083442d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdd71ed_f1a28e9c",
+        "filename": "go/src/infra/cros/lab_inventory/deviceconfig/deviceconfig.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T22:15:47Z",
+      "side": 1,
+      "message": "Should be\n\n return errors.Annotate(err, \"UpdateDatastore\").Err()\n\nYou should annotate errors with the context of the current function:\n\n func Foo(arg1 string) error {\n  arg2 :\u003d doStuff(arg1)\n  if err:\u003d Bar(arg2); err !\u003d nil {\n    return fmt.Errorf(\"Foo %q: %s\", arg1, err)\n  }\n }\n \nDo not do:\n\n func Foo(arg1 string) error {\n  arg2 :\u003d doStuff(arg1)\n  if err:\u003d Bar(arg2); err !\u003d nil {\n    return fmt.Errorf(\"Bar %q: %s\", arg2, err)\n  }\n }\n\nSee https://github.com/golang/go/issues/32437#issuecomment-503297387 for an explanation.",
+      "revId": "aee43baee8a907c38de440409a5916ac083442d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
