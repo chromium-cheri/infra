@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd9e77f8_5eba9eb9",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Config is responsive only to load and provide plans which given to it. Choosing the plan based on type of DUT will be part of planner. That is next CL in short implementation.",
+      "parentUuid": "750ab9cc_9b7b87c5",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0de65baa_229d3bc8",
         "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "Can simplify to:\n \nif a.ExecName \u003d\u003d \"\" {\n    a.ExecName \u003d a.Name\n}\nreturn execs.Run(ctx, a.ExecName, in)",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90f7368_11c86904",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "I like it. Done.",
+      "parentUuid": "0de65baa_229d3bc8",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd922904_4df59860",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2329283f_e684ef9a",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "994382b2_3674cda0",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "Check if there is cached result from previous run.",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc909e2_480596f3",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "994382b2_3674cda0",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff1552b_2d5fe525",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb490b32_cc0531b1",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5dfab3b_1d42ae5f",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "nit: cached result is fail",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d86649c_c76a735f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5dfab3b_1d42ae5f",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee0af8d_d740ce0f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50a0ad41_454a6c4e",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3de794f_9d9dc1a2",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "Same as above, \"Run dependencies for action %q: passed\"",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72079f88_660791d3",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b3de794f_9d9dc1a2",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38acf4b_fc95f5f9",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b7a7817_96e47afc",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2a135b_b29343ff",
@@ -184,6 +346,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "typo attempt",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60ee827_9f088aae",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2a135b_b29343ff",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +385,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d056d1_ecd50add",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c595aa_a4357383",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc27c034_bc946a93",
@@ -222,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba80c8e_1447eccf",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc27c034_bc946a93",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b7ac455_f08174e6",
@@ -235,6 +451,24 @@
       "writtenOn": "2021-06-15T13:42:26Z",
       "side": 1,
       "message": "There is unnecessary sleep after the final attempt, we should only sleep if there is still attempts left.",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14483750_a97c30ea",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:27:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b7ac455_f08174e6",
       "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
