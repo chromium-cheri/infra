@@ -16,6 +16,40 @@
       "message": "friendly ping",
       "revId": "7cc65f41d3603b8682aef416815c01881fe4bc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9940bb8d_17e03e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:51:13Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "7cc65f41d3603b8682aef416815c01881fe4bc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f0c51c_5d266868",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:51:13Z",
+      "side": 1,
+      "message": "This is fine, but is this proto used anywhere yet?  (as in, either there are copies of the previous version persisted or processed by a live/prod service) If not there\u0027s no need to discard field numbers since there\u0027s a minor cost.\n\nAlso strictly speaking you also need to reserve the field name.",
+      "revId": "7cc65f41d3603b8682aef416815c01881fe4bc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
