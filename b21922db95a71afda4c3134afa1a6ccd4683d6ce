@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6f6c02_c1302fc0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/base/base.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T21:22:50Z",
+      "side": 1,
+      "message": "I think we should keep it as an environment variable. Not everyone has permission to use every bigquery project for billing. It depends on what team you\u0027re on.",
+      "parentUuid": "50f39c35_28badbb2",
+      "revId": "b21922db95a71afda4c3134afa1a6ccd4683d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6d6f268_a788bbec",
