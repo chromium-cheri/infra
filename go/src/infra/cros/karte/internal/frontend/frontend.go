@@ -42,7 +42,7 @@ func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListAction
 	if err != nil {
 		return nil, err
 	}
-	var actions []*kartepb.Action
+	actions := []*kartepb.Action{}
 	for _, e := range es {
 		actions = append(actions, e.ConvertToAction())
 	}

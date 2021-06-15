@@ -11,6 +11,9 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
+// DefaultBatchSize is the default size of a batch for a datastore query.
+const defaultBatchSize = 1000
+
 // ActionKind is the kind of an action
 const ActionKind = "ActionKind"
 
@@ -51,6 +54,11 @@ type ActionEntitiesQuery struct {
 
 // Next takes a batch size and returns the next batch of action entities from a query.
 func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*ActionEntity, error) {
+	// TODO(gregorynisbet): Consider rejecting defaulted batch sizes instead of
+	// applying a default.
+	if batchSize == 0 {
+		batchSize = defaultBatchSize
+	}
 	var nextToken string
 	// A rootedQuery is rooted at the position implied by the pagination token.
 	rootedQuery := q.Query
@@ -62,7 +70,7 @@ func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*Act
 		rootedQuery = q.Query.Start(cursor)
 	}
 	rootedQuery = rootedQuery.Limit(batchSize)
-	var entities []*ActionEntity
+	entities := []*ActionEntity{}
 	err := datastore.Run(ctx, rootedQuery, func(ent *ActionEntity, cb datastore.CursorCB) error {
 		entities = append(entities, ent)
 		// This inequality is weak because this block must run on the last iteration
@@ -104,6 +112,11 @@ type ObservationEntitiesQuery struct {
 
 // Next takes a batch size and returns the next batch of observation entities from a query.
 func (q *ObservationEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*ObservationEntity, error) {
+	// TODO(gregorynisbet): Consider rejecting defaulted batch sizes instead of
+	// applying a default.
+	if batchSize == 0 {
+		batchSize = defaultBatchSize
+	}
 	var nextToken string
 	// A rootedQuery is rooted at the position implied by the pagination token.
 	rootedQuery := q.Query
@@ -115,7 +128,7 @@ func (q *ObservationEntitiesQuery) Next(ctx context.Context, batchSize int32) ([
 		rootedQuery = q.Query.Start(cursor)
 	}
 	rootedQuery = rootedQuery.Limit(batchSize)
-	var entities []*ObservationEntity
+	entities := []*ObservationEntity{}
 	err := datastore.Run(ctx, rootedQuery, func(ent *ObservationEntity, cb datastore.CursorCB) error {
 		entities = append(entities, ent)
 		// This inequality is weak because this block must run on the last iteration
