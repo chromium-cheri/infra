@@ -11,6 +11,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/tlw"
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -32,7 +33,27 @@ func sshServoHostActionExec(ctx context.Context, in *Input) error {
 	})
 }
 
+func servodInitActionExec(ctx context.Context, in *Input) error {
+	req := &tlw.InitServodRequest{
+		Resource: in.DUT.Name,
+		Options:  defaultServodOptions,
+	}
+	if err := in.Access.InitServod(ctx, req); err != nil {
+		return errors.Annotate(err, "init servod").Err()
+	}
+	return nil
+}
+
+func servodStopActionExec(ctx context.Context, in *Input) error {
+	if err := in.Access.StopServod(ctx, in.DUT.Name); err != nil {
+		return errors.Annotate(err, "stop servod").Err()
+	}
+	return nil
+}
+
 func init() {
 	execMap["servo_host_ping"] = pingServoHostActionExec
 	execMap["servo_host_ssh"] = sshServoHostActionExec
+	execMap["servo_host_servod_init"] = servodInitActionExec
+	execMap["servo_host_servod_stop"] = servodStopActionExec
 }
