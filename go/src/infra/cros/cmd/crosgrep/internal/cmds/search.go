@@ -15,7 +15,7 @@ import (
 	"google.golang.org/api/iterator"
 
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
-	"infra/cros/cmd/crosgrep/internal/swarming/queries"
+	"infra/cros/cmd/crosgrep/internal/swarming/query"
 )
 
 // CrosgrepBQProjectEnvvar is the environment variable to use for bigquery project.
@@ -70,10 +70,10 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 	if err != nil {
 		return errors.Annotate(err, "getting bigquery client").Err()
 	}
-	it, err := queries.RunTaskQuery(
+	it, err := query.RunTaskQuery(
 		ctx,
 		client,
-		&queries.TaskQueryParams{
+		&query.TaskQueryParams{
 			Model: c.model,
 		},
 	)
