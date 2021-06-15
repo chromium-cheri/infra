@@ -50,6 +50,24 @@
       "message": "This is fine, but is this proto used anywhere yet?  (as in, either there are copies of the previous version persisted or processed by a live/prod service) If not there\u0027s no need to discard field numbers since there\u0027s a minor cost.\n\nAlso strictly speaking you also need to reserve the field name.",
       "revId": "7cc65f41d3603b8682aef416815c01881fe4bc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7164ae9_9be08fc5",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T20:04:15Z",
+      "side": 1,
+      "message": "Thanks. I\u0027m retiring the field name too. I\u0027m applying the rule of \"if it\u0027s landed, I will assume that it is deployed\".",
+      "parentUuid": "e4f0c51c_5d266868",
+      "revId": "7cc65f41d3603b8682aef416815c01881fe4bc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
