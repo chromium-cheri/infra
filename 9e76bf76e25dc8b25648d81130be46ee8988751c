@@ -51,6 +51,24 @@
       "parentUuid": "41bc294d_aed1e27e",
       "revId": "9e76bf76e25dc8b25648d81130be46ee8988751c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0013d6_358aeaad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-15T00:57:36Z",
+      "side": 1,
+      "message": "Ok, this turned out to be something in my local environment. In case anyone else runs into it, I fixed it as follows:\n- rm -rf ENV\n- made sure PATH contains the CIPD python and python3 packages, as well as vpython (ahead of depot_tools)\n- gclient runhooks to re-create ENV",
+      "parentUuid": "d9f827f3_6cdef872",
+      "revId": "9e76bf76e25dc8b25648d81130be46ee8988751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
