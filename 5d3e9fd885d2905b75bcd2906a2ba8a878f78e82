@@ -34,6 +34,24 @@
       "parentUuid": "743025c5_59ba8771",
       "revId": "5d3e9fd885d2905b75bcd2906a2ba8a878f78e82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78781650_32098ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-06-15T20:53:28Z",
+      "side": 1,
+      "message": "Go has a built-in race detector, might be useful: https://golang.org/doc/articles/race_detector. Didn\u0027t look that carefully at this case, but might be generally useful as a presubmit warning or something.",
+      "parentUuid": "4e419e25_9de4230d",
+      "revId": "5d3e9fd885d2905b75bcd2906a2ba8a878f78e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
