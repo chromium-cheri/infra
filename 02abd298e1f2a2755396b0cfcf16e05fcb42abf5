@@ -16,6 +16,24 @@
       "message": "LGTM the ufs, -0 on cros.  cros dir contains a lot, does it makes sense to add both of you for everything there (including karte, recovery, tls, etc).  If you need OWNERS in a specific subdir, better to just add that.",
       "revId": "02abd298e1f2a2755396b0cfcf16e05fcb42abf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eddfa065_52e2c35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T22:27:11Z",
+      "side": 1,
+      "message": "Gotcha. I\u0027ll just add it to the Inventory lib and appengine dirs.",
+      "parentUuid": "ef212381_a0941cd5",
+      "revId": "02abd298e1f2a2755396b0cfcf16e05fcb42abf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
