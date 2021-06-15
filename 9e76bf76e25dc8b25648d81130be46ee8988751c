@@ -33,6 +33,24 @@
       "message": "I think this broke at least some usage of run.py. I\u0027ve tried various combinations of using depot_tools python or CIPD python directly, and depot_tools vpython or CIPD vpython directly. In all cases, I get this error:\n\n$ ./run.py infra.tools.dockerbuild wheel-dump\nTraceback (most recent call last):\n  File \"/usr/lib/python2.7/site.py\", line 554, in \u003cmodule\u003e\n    main()\n  File \"/usr/lib/python2.7/site.py\", line 536, in main\n    known_paths \u003d addusersitepackages(known_paths)\n  File \"/usr/lib/python2.7/site.py\", line 272, in addusersitepackages\n    user_site \u003d getusersitepackages()\n  File \"/usr/lib/python2.7/site.py\", line 247, in getusersitepackages\n    user_base \u003d getuserbase() # this will also set USER_BASE\n  File \"/usr/lib/python2.7/site.py\", line 237, in getuserbase\n    USER_BASE \u003d get_config_var(\u0027userbase\u0027)\n  File \"/usr/lib/python2.7/sysconfig.py\", line 587, in get_config_var\n    return get_config_vars().get(name)\n  File \"/usr/lib/python2.7/sysconfig.py\", line 533, in get_config_vars\n    _init_posix(_CONFIG_VARS)\n  File \"/usr/lib/python2.7/sysconfig.py\", line 417, in _init_posix\n    from _sysconfigdata import build_time_vars\n  File \"/usr/lib/python2.7/_sysconfigdata.py\", line 6, in \u003cmodule\u003e\n    from _sysconfigdata_nd import *\nImportError: No module named _sysconfigdata_nd\n\nThe fact that it\u0027s looking at my python install in /usr/lib at all seems like a bug.\n\nWill it break things horribly if we revert this until the problem is understood?\n",
       "revId": "9e76bf76e25dc8b25648d81130be46ee8988751c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f827f3_6cdef872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-15T00:21:58Z",
+      "side": 1,
+      "message": "Hm, I didn\u0027t realize how long ago this landed. The problem must be something more recent.",
+      "parentUuid": "41bc294d_aed1e27e",
+      "revId": "9e76bf76e25dc8b25648d81130be46ee8988751c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
