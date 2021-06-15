@@ -16,6 +16,23 @@
       "message": "+jaquesc@ this may be useful for the vpython generator\n",
       "revId": "6380ed1cf4d21fb0a56d90dd979cb7a457ff3afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7e6051_65345409",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-15T06:17:57Z",
+      "side": 1,
+      "message": "I\u0027m confused here, what effect does it have to set plat\u003dNone at this point?",
+      "revId": "6380ed1cf4d21fb0a56d90dd979cb7a457ff3afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
