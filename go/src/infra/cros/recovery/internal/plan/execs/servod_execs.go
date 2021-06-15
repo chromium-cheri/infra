@@ -7,14 +7,17 @@ package execs
 import (
 	"context"
 	"log"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
+	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/internal/xmlrpc"
 	"infra/cros/recovery/tlw"
 )
 
 var defaultServodOptions = &tlw.ServodOptions{RecoveryMode: true}
 
+// TODO(otabek@): Extract all commands to contants.
 // NOTE: That is just fake execs for local testing during developing phase. The correct/final execs will be introduced later.
 
 func callServod(ctx context.Context, in *Input, method tlw.ServodMethod, command string, vals ...interface{}) (*tlw.CallServodResponse, error) {
@@ -75,7 +78,21 @@ func servodLidopenActionExec(ctx context.Context, in *Input) error {
 	return nil
 }
 
+func servodEcResetActionExec(ctx context.Context, in *Input) error {
+	_, err := callServod(ctx, in, tlw.ServodMethodSet, "power_state", "reset")
+	if err != nil {
+		return errors.Annotate(err, "servod ec reset").Err()
+	}
+	// Reboot takes more then 30 seconds. Wait 30 before start check.
+	time.Sleep(30 * time.Second)
+	return retry.LimitTime(1*time.Second, 2*time.Minute, func() error {
+		err := in.Access.Ping(ctx, in.DUT.Name, 1)
+		return errors.Annotate(err, "servod ec reset: dut ping").Err()
+	})
+}
+
 func init() {
 	execMap["servod_echo"] = servodEchoActionExec
 	execMap["servod_lidopen"] = servodLidopenActionExec
+	execMap["servod_ec_reset"] = servodEcResetActionExec
 }

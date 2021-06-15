@@ -41,6 +41,7 @@ func Run(ctx context.Context, in *Input) error {
 		}
 		log.Printf("Run recovery %q: received DUT %q info", resource, dut.Name)
 		for _, planName := range dutPlans(dut, in) {
+			log.Printf("Run recovery %q: plan %q.", dut.Name, planName)
 			p, err := c.FindPlan(planName)
 			if err != nil {
 				return errors.Annotate(err, "run recovery").Err()

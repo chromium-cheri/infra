@@ -6,6 +6,7 @@ package plan
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"go.chromium.org/luci/common/errors"
@@ -17,23 +18,37 @@ import (
 func run(ctx context.Context, plan *Plan, in *execs.Input) error {
 	c := make(actionCache)
 	defer c.clean()
+	rc := make(recoveryActionCache)
+	defer rc.clean()
 	log.Printf("Run plan %q: started", plan.Name)
-	// TODO(otabek@): Add loop to re run verifiers if any recovery action was used and passed.
-	for _, actionName := range plan.Verifiers {
-		a, err := plan.FindAction(actionName)
-		if err != nil {
-			return errors.Annotate(err, "run plan %q", plan.Name).Err()
-		}
-		if err := runAction(ctx, a, c, plan, in); err != nil {
-			if a.CanFail {
-				log.Printf("Run plan %q: action %q: fail. %s", plan.Name, a.Name, err)
-				log.Printf("Skip as action %q is allowed to fail", a.Name)
-			} else {
+	var startOver bool
+	for {
+		for _, actionName := range plan.Verifiers {
+			a, err := plan.FindAction(actionName)
+			if err != nil {
+				c[actionName] = fail
+				return errors.Annotate(err, "run plan %q", plan.Name).Err()
+			}
+			if err := runAction(ctx, a, c, rc, plan, in, 1); err != nil {
+				if _, ok := err.(*startOverError); ok {
+					// Set request to start-over.
+					startOver = true
+					break
+				}
+				if a.CanFail {
+					log.Printf("Run plan %q: %s", plan.Name, err)
+					log.Printf("Skip as action %q is allowed to fail", a.Name)
+					continue
+				}
 				// if action fails and the recovery actions did not help then we can stop as we cannot pass checks.
 				return errors.Annotate(err, "run plan %q", plan.Name).Err()
 			}
 		}
-		// TODO(otabek@): Add logic to reset cache if recovery actions used during running.
+		if startOver {
+			startOver = false
+		} else {
+			break
+		}
 	}
 	log.Printf("Run plan %q: finished successfully", plan.Name)
 	return nil
@@ -42,9 +57,10 @@ func run(ctx context.Context, plan *Plan, in *execs.Input) error {
 // runAction provides recursive executable function to run single and dependend actions.
 // Steps:
 // 1) Check cached result.
-// 2) Ensure dependencies.
-// 3) Run action and cache the result.
-func runAction(ctx context.Context, a *Action, c actionCache, p *Plan, in *execs.Input) error {
+// 2) Run action and cache the result.
+// 3) Ensure dependencies.
+// 4) Run recoveries. If pass then star-over.
+func runAction(ctx context.Context, a *Action, c actionCache, rc recoveryActionCache, p *Plan, in *execs.Input, al int) error {
 	// Check if there is cached result from previous run.
 	if s, ok := c[a.Name]; ok {
 		if s == pass {
@@ -53,36 +69,92 @@ func runAction(ctx context.Context, a *Action, c actionCache, p *Plan, in *execs
 		}
 		return errors.Reason("run action %q: cached result is fail", a.Name).Err()
 	}
-	if err := runDependencies(ctx, a, c, p, in); err != nil {
+	if err := runDependencies(ctx, a, c, rc, p, in, al); err != nil {
 		return err
 	}
 	log.Printf("Run action %q: started", a.Name)
-	// TODO(otabek@): Add logic to cache result based on action settings.
 	if err := a.RunExec(ctx, in); err != nil {
-		c[a.Name] = fail
-		return errors.Annotate(err, "run action %q", a.Name).Err()
+		if a.allowCache() {
+			c[a.Name] = fail
+		}
+		// Only run recovery for the first level actions.
+		if al == 1 && len(a.Recoveries) > 0 {
+			log.Printf("run action %q: %s", a.Name, err)
+			if err := runRecovery(ctx, a, c, rc, p, in, al); err != nil {
+				if _, ok := err.(*startOverError); ok {
+					// Passing up without changes.
+					return err
+				}
+				return errors.Annotate(err, "run action %q", a.Name).Err()
+			}
+		} else {
+			return errors.Annotate(err, "run action %q", a.Name).Err()
+		}
+	}
+	if a.allowCache() {
+		c[a.Name] = pass
 	}
 	log.Printf("Run action %q: passed", a.Name)
-	c[a.Name] = pass
 	return nil
 }
 
 // runActionDependencies run action dependencies.
-func runDependencies(ctx context.Context, a *Action, c actionCache, p *Plan, in *execs.Input) error {
+func runDependencies(ctx context.Context, a *Action, c actionCache, rc recoveryActionCache, p *Plan, in *execs.Input, al int) error {
 	if len(a.Dependencies) > 0 {
 		log.Printf("Run dependencies for action %q: started", a.Name)
 		for _, depName := range a.Dependencies {
 			dep, err := p.FindAction(depName)
 			if err != nil {
+				c[depName] = fail
 				return errors.Annotate(err, "run dependency %q", depName).Err()
 			}
-			if err := runAction(ctx, dep, c, p, in); err != nil {
+			if err := runAction(ctx, dep, c, rc, p, in, al+1); err != nil {
 				return errors.Annotate(err, "run dependency %q", depName).Err()
 			}
 		}
 		log.Printf("Run dependencies for action %q: passed", a.Name)
 	}
 	return nil
+}
+
+func runRecovery(ctx context.Context, a *Action, c actionCache, rc recoveryActionCache, p *Plan, in *execs.Input, al int) error {
+	if len(a.Recoveries) > 0 {
+		log.Printf("run recoveries for action %q: started", a.Name)
+	}
+	for _, recovery := range a.Recoveries {
+		ac, ok := rc[a.Name]
+		if !ok {
+			ac = make(actionCache)
+			rc[a.Name] = ac
+		}
+		if _, ok := ac[recovery]; ok {
+			log.Printf("run recovery %q: already used", recovery)
+			continue
+		}
+		ra, err := p.FindAction(recovery)
+		if err != nil {
+			c[recovery] = fail
+			ac[recovery] = fail
+			log.Printf("run recovery %q: not found", recovery)
+			continue
+		}
+		if err := runAction(ctx, ra, c, rc, p, in, al+1); err != nil {
+			c[recovery] = fail
+			ac[recovery] = fail
+			log.Printf("run recovery %q: %s", recovery, err)
+			continue
+		}
+		// Recovery action finished with success.
+		c[recovery] = pass
+		ac[recovery] = pass
+		// Reset cache fro action and dependency before request start-over.
+		c.resetActionCache(a, p)
+		// Return process to start-over.
+		err = &startOverError{actionName: a.Name, recoveryName: recovery}
+		log.Printf("run plan %q: %s", p.Name, err)
+		return err
+	}
+	return errors.Reason("run recoveries for action %q: not recovery actions to run", a.Name).Err()
 }
 
 // status represents result state of runned action.
@@ -96,10 +168,44 @@ const (
 // actionCache link type represent cache for actions.
 type actionCache map[string]status
 
+// resetActionCache resets cache for action and dependencies.
+func (c actionCache) resetActionCache(a *Action, p *Plan) {
+	log.Printf("Reset cache for %q", a.Name)
+	delete(c, a.Name)
+	for _, depName := range a.Dependencies {
+		dep, err := p.FindAction(depName)
+		if err == nil {
+			c.resetActionCache(dep, p)
+		}
+	}
+}
+
 // clean cleans the cache in effective way.
 // Please read https://github.com/golang/go/issues/20138 for more details.
 func (c actionCache) clean() {
 	for k := range c {
 		delete(c, k)
 	}
+}
+
+type recoveryActionCache map[string]actionCache
+
+// clean cleans the cache in effective way.
+// Please read https://github.com/golang/go/issues/20138 for more details.
+func (c recoveryActionCache) clean() {
+	for k, v := range c {
+		v.clean()
+		delete(c, k)
+	}
+}
+
+// startOverError holds data to request start-over verification of the plan.
+type startOverError struct {
+	actionName   string
+	recoveryName string
+}
+
+// Error provides implementation for error interface.
+func (e *startOverError) Error() string {
+	return fmt.Sprintf("recovery action %q:%q requested start-over verification", e.actionName, e.recoveryName)
 }
