@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0560f469_7caced65",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-06-15T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e625d124_228019ca",
+      "range": {
+        "startLine": 1549,
+        "startChar": 9,
+        "endLine": 1551,
+        "endChar": 35
+      },
+      "revId": "5f02e56571b0c3826e57599bac653bd1832314d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f391ab4e_2ccf5a63",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-04T21:29:26Z",
       "side": 1,
       "message": "nit: Suggest use standard python type literals, such as str, int, list, bool, etc.",
+      "range": {
+        "startLine": 1554,
+        "startChar": 17,
+        "endLine": 1554,
+        "endChar": 23
+      },
+      "revId": "5f02e56571b0c3826e57599bac653bd1832314d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb659683_a10fa2a9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1554,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-06-15T18:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f391ab4e_2ccf5a63",
       "range": {
         "startLine": 1554,
         "startChar": 17,
