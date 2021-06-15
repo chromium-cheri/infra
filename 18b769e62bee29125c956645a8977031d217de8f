@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de5c9523_d0755e2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T03:42:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2dedf90_496647d4",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04cbf4fc_d80b2950",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77ebfb96_b85dceef",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T03:42:43Z",
+      "side": 1,
+      "message": "This is based on the proto. The type is inside servo_topology. For the structure of the test, I think it should stay servo_topology.",
+      "parentUuid": "ab3e1020_f47d8ac3",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c14e9f6b_6dada887",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-15T01:36:49Z",
       "side": 1,
       "message": "servo_component is only read-only label. you do not need it.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f23a65_bb9bddb4",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T03:42:43Z",
+      "side": 1,
+      "message": "What do you mean read-only? Any risk of keeping it? I\u0027d like to keep it to satisfy the pattern and tests. Otherwise, I\u0027d have to make some tedious changes to the tests I believe. This will be replaced by Boxster eventually as well so I\u0027d like to limit the changes for now if it\u0027s risk-free.",
+      "parentUuid": "c14e9f6b_6dada887",
       "range": {
         "startLine": 177,
         "startChar": 0,
