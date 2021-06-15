@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e6fd25_6d04a02d",
+        "filename": "go/src/infra/tools/cloudtail/cmd/cloudtail/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2021-06-15T17:41:10Z",
+      "side": 1,
+      "message": "```\npath :\u003d defaultServiceAccountPosix\nswitch runtime.GOOS {\ncase \"windows\":\n\tpath \u003d defaultServiceAccountWin\ncase \"darwin\":\n\tif _, err :\u003d os.Stat(defaultServiceAccountNewMac); err \u003d\u003d nil {\n\t\tpath \u003d defaultServiceAccountNewMac\n\t}\n}\n```\n\nAnd remove the default block.",
+      "revId": "4088982ce6ef85a4dc790fa91c78c299b496e572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
