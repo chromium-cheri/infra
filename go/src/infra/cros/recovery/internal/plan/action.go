@@ -10,6 +10,16 @@ import (
 	"infra/cros/recovery/internal/plan/execs"
 )
 
+// CacheStrategy specified strategy to keep result in cache.
+type CacheStrategy string
+
+const (
+	// The result is always cached.
+	CacheStrategyAlways = "ALWAYS"
+	// The result never cached.
+	CacheStrategyNever = "NEVER"
+)
+
 // Action represents a recovery action, which can perform either a verification action or a repair action
 type Action struct {
 	// Unique human readable short name of the action.
@@ -21,8 +31,13 @@ type Action struct {
 	ExecName string
 	// List of action names which have to pass to start execution of this action.
 	Dependencies []string
+	// List of action names used to try recover fail of this action.
+	Recoveries []string
 	// If true then the action is allowed to fail without affecting the flow.
 	CanFail bool
+	// Strategy how keep result in the cache.
+	// If result is not keeping in the cache it will re-run evrytime when action meet.
+	CacheStrategy CacheStrategy
 }
 
 // RunExec executes exec by name provide in action.
@@ -33,4 +48,12 @@ func (a *Action) RunExec(ctx context.Context, in *execs.Input) error {
 		n = a.ExecName
 	}
 	return execs.Run(ctx, n, in)
+}
+
+// allowCache provides answer is cache strategy set to always.
+func (a *Action) allowCache() bool {
+	if a != nil && a.CacheStrategy == CacheStrategyNever {
+		return false
+	}
+	return true
 }

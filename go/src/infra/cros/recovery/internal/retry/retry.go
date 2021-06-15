@@ -23,7 +23,12 @@ func LimitTime(sleep, duration time.Duration, f func() error) (err error) {
 			log.Printf("Succeeded after %d attempts", attempts)
 			return
 		}
-		log.Printf("Retry with time limit %0.2f seconds (attemp %d); %s", duration.Seconds(), attempts, err)
+		log.Printf(
+			"Retry with time limit %0.2f seconds (attemp %d, spend %.2f seconds); %s",
+			duration.Seconds(),
+			attempts,
+			time.Now().Sub(startTime).Seconds(),
+			err)
 		time.Sleep(sleep)
 		if time.Now().After(maxTime) {
 			break

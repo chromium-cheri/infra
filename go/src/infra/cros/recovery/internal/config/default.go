@@ -71,14 +71,42 @@ func createPlan(name string, canFail bool, verifiers []string) *plan.Plan {
 				"servod_echo",
 			},
 		}, {
+			Name:     "fake_recovery_fail",
+			ExecName: "sample_fail",
+			Dependencies: []string{
+				"fake_dependency_pass",
+			},
+		}, {
+			Name:     "fake_recovery_pass",
+			ExecName: "sample_pass",
+			Dependencies: []string{
+				"fake_dependency_pass",
+			},
+		}, {
+			Name:     "fake_dependency_pass",
+			ExecName: "sample_pass",
+		}, {
+			Name: "servod_ec_reset",
+			Dependencies: []string{
+				"fake_dependency_pass",
+			},
+		}, {
 			Name:    "servo_host_servod_stop",
 			CanFail: true,
 		}, {
 			Name: "dut_ping",
+			Recoveries: []string{
+				"fake_recovery_pass",
+				"fake_recovery_fail",
+				"servod_ec_reset",
+			},
 		}, {
 			Name: "dut_ssh",
 			Dependencies: []string{
 				"dut_ping",
+			},
+			Recoveries: []string{
+				"servod_ec_reset",
 			},
 		},
 	}
