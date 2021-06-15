@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6282f9ae_5594ef21",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T04:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c52d93_26e8faee",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14e9f6b_6dada887",
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "read-only: you generate the data from some data but you cannot feet it back.\n\nin this case `servo_component` based on `servo_topology`. to change you need pass another topology but not receive `servo_component`.\n\nthe risk is damage the data we have in topology. let keep single logic to set topology.\n\nregarding boxter: topology is setup specific and not sure if we will get it from boxter.",
       "parentUuid": "58f23a65_bb9bddb4",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2248a09a_ab2f4f49",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-15T04:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed46daed_c737bec7",
       "range": {
         "startLine": 177,
         "startChar": 0,
