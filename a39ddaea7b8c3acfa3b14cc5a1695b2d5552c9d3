@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1b4eaf_88776876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-15T05:56:50Z",
+      "side": 1,
+      "message": "I also updated the older version of pathos, thanks to the error thrown by the trybot. PTAL.",
+      "revId": "a39ddaea7b8c3acfa3b14cc5a1695b2d5552c9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
