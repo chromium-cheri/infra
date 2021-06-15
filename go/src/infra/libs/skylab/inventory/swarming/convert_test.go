@@ -47,7 +47,16 @@ peripherals: {
   stylus: true
   servo: true
   servo_state: 1
-  servo_type: ""
+  servo_topology: {
+	main: {
+		type: "servo_v4"
+	}
+	children: {
+		type: "ccd_cr50"
+	}
+  }
+	servo_type: ""
+	servo_usb_state: 3
   smart_usbhub: false
   mimo: true
   huddly: true
@@ -169,6 +178,8 @@ var fullDimensions = Dimensions{
 	"label-touchscreen":      {"True"},
 	"label-servo":            {"True"},
 	"label-servo_state":      {"WORKING"},
+	"label-servo_component":  {"servo_v4", "ccd_cr50"},
+	"label-servo_usb_state":  {"NEED_REPLACEMENT"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
 	"label-router_802_11ax":  {"True"},
