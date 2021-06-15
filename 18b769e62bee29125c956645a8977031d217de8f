@@ -112,6 +112,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9461607f_457d29ad",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T03:57:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77ebfb96_b85dceef",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c52d93_26e8faee",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T03:57:00Z",
+      "side": 1,
+      "message": "please fix the formatting",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14e9f6b_6dada887",
@@ -149,6 +196,30 @@
       "side": 1,
       "message": "What do you mean read-only? Any risk of keeping it? I\u0027d like to keep it to satisfy the pattern and tests. Otherwise, I\u0027d have to make some tedious changes to the tests I believe. This will be replaced by Boxster eventually as well so I\u0027d like to limit the changes for now if it\u0027s risk-free.",
       "parentUuid": "c14e9f6b_6dada887",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 35
+      },
+      "revId": "18b769e62bee29125c956645a8977031d217de8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed46daed_c737bec7",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T03:57:00Z",
+      "side": 1,
+      "message": "read-only: you generate the data from some data but you cannot feet it back.\n\nin this case `servo_component` based on `servo_topology`. to change you need pass another topology but not receive `servo_component`.\n\nthe risk is damage the data we have in topology. let keep single logic to set topology.\n\nregarding boxter: topology is setup specific and not sure if we will get it from boxter.",
+      "parentUuid": "58f23a65_bb9bddb4",
       "range": {
         "startLine": 177,
         "startChar": 0,
