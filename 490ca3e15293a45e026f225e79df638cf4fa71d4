@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d218518_aa1c1922",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/basecommand/basecommand.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T20:50:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba8f023_ebdba445",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5efe9d9a_df2f288e",
