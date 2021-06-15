@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4962935_28db8d6c",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T16:30:45Z",
+      "side": 1,
+      "message": "One more note as satlab/moblab wants to enable or just disable some functionality here is idea to how i want to try it. http://doc/1wPyDhGsZYCZK0fIZOQjCmZpqI4Hm2nJSogVlO5wM8V8#bookmark\u003did.eijy7xpe137z",
+      "parentUuid": "cd9e77f8_5eba9eb9",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0de65baa_229d3bc8",
         "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
         "patchSetId": 7
