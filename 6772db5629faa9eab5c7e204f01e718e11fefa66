@@ -63,6 +63,24 @@
       "message": "i think you lost `ctx \u003d logging.SetContextVerbosity(ctx, c.GetVerbose())`?",
       "revId": "6772db5629faa9eab5c7e204f01e718e11fefa66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24d445b_b56bd532",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-15T21:57:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d44ee1a_5dc43179",
+      "revId": "6772db5629faa9eab5c7e204f01e718e11fefa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
