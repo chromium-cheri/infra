@@ -16,6 +16,69 @@
       "message": "friendly ping",
       "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba8f023_ebdba445",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/basecommand/basecommand.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T20:29:45Z",
+      "side": 1,
+      "message": "maybe another names like common or common.command?\n\nthe package is basecommand maybe we can do base.command?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efe9d9a_df2f288e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/basecommand/basecommand.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T20:29:45Z",
+      "side": 1,
+      "message": "please make it private and create get method to read it. for easy extend and manage in future and prevent from changing out of init.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fe0862_4401bc7c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/basecommand/basecommand.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T20:29:45Z",
+      "side": 1,
+      "message": "please add description",
+      "revId": "490ca3e15293a45e026f225e79df638cf4fa71d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
