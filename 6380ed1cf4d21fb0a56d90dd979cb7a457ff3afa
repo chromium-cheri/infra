@@ -33,6 +33,24 @@
       "message": "I\u0027m confused here, what effect does it have to set plat\u003dNone at this point?",
       "revId": "6380ed1cf4d21fb0a56d90dd979cb7a457ff3afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aade56b_a6f49c35",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-15T06:25:22Z",
+      "side": 1,
+      "message": "Oh good point, this was a remnant of cribbing from _main_wheel_dump above. Removed.",
+      "parentUuid": "5f7e6051_65345409",
+      "revId": "6380ed1cf4d21fb0a56d90dd979cb7a457ff3afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
