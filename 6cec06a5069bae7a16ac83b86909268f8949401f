@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a84658_0efaf722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-06-15T19:44:57Z",
+      "side": 1,
+      "message": "PTAL. There was one unrelated tryjob flake (see my comments on https://chromium-review.googlesource.com/c/infra/infra/+/2951663 )",
+      "revId": "6cec06a5069bae7a16ac83b86909268f8949401f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
