@@ -3,6 +3,218 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a15e081_0bc073d8",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/logging/logging.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "tangential comment: Why is this package swarming/logging?  It appears to have zero relevance to swarming.",
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c849b9_71955126",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "Tangential comment: -1 to having both query and queries packages.  There\u0027s no way to tell what those two packages do.  Recommend merging them and keeping queries name (or renaming to swarming as there doesn\u0027t appear to be a need to build such a deep taxonomy).",
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ff51a3_9ff42c4d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "unused?  wrong template used below?",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d2d3bb_96815000",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "suggest taking a time.Time and doing conversions internally.",
+      "range": {
+        "startLine": 187,
+        "startChar": 25,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bafec9_3de54cf6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "What\u0027s this? needs comment",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b25a3d_4ce33a81",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "needs better comment",
+      "range": {
+        "startLine": 193,
+        "startChar": 48,
+        "endLine": 193,
+        "endChar": 83
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f360f45_a9e3fc45",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "s//BigQuery/",
+      "range": {
+        "startLine": 193,
+        "startChar": 28,
+        "endLine": 193,
+        "endChar": 36
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3858f203_03faca9f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "This comment should be next to the field in the params, so a reader using it will see it.",
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f0d9d5_9970ea3e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "s/non-empty/empty/\n\n?",
+      "range": {
+        "startLine": 195,
+        "startChar": 46,
+        "endLine": 195,
+        "endChar": 55
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e4ee81_9a81977c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/queries/queries.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-15T19:47:08Z",
+      "side": 1,
+      "message": "Why - 3600?",
+      "range": {
+        "startLine": 198,
+        "startChar": 41,
+        "endLine": 198,
+        "endChar": 45
+      },
+      "revId": "300a2afde37a6aae70b7f0ffca8c937bf8a1d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbdb8bc5_5c8f91ea",
         "filename": "go/src/infra/cros/cmd/crosgrep/main.go",
         "patchSetId": 6
