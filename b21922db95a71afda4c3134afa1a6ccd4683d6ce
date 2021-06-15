@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f39c35_28badbb2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/base/base.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T21:17:57Z",
+      "side": 1,
+      "message": "nit: last review Allen recommend me not to use env as just ask user to provide it or has default value.\n\nThat is good to think",
+      "revId": "b21922db95a71afda4c3134afa1a6ccd4683d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d6f268_a788bbec",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/base/base.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T21:17:57Z",
+      "side": 1,
+      "message": "please move it as first method in the list. move to line 20.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "b21922db95a71afda4c3134afa1a6ccd4683d6ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

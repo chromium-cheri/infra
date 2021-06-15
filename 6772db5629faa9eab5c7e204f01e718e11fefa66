@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4528a5f9_9aeb09d6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/base/base.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T21:17:57Z",
+      "side": 1,
+      "message": "I think in go you just have `Verbose()` and `SetVerbose()`. so no concept of `get` https://stackoverflow.com/questions/11810218/how-to-set-and-get-fields-in-structs-method",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "6772db5629faa9eab5c7e204f01e718e11fefa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d44ee1a_5dc43179",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/brokenby.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-15T21:17:57Z",
+      "side": 1,
+      "message": "i think you lost `ctx \u003d logging.SetContextVerbosity(ctx, c.GetVerbose())`?",
+      "revId": "6772db5629faa9eab5c7e204f01e718e11fefa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
