@@ -1,0 +1,60 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package config
+
+import (
+	"infra/cros/recovery/internal/plan"
+)
+
+// NOTE: That is just fake plan for local testing during developing local TLW with actions lib. The correct/final plans will be introduced later.
+// TODO(otabek@): Replace with real plans configuration
+
+// Default creates default config.
+func Default() *Config {
+	c := &Config{plans: make(map[string]*plan.Plan)}
+	plans := []*plan.Plan{
+		planVerifyDutWithServo(),
+	}
+	for _, p := range plans {
+		c.plans[p.Name] = p
+	}
+	return c
+}
+
+func planVerifyDutWithServo() *plan.Plan {
+	actions := []*plan.Action{
+		{
+			Name: "servo_host_ping",
+		},
+		{
+			Name: "servo_host_ssh",
+			Dependencies: []string{
+				"servo_host_ping",
+			},
+		},
+		{
+			Name: "dut_ping",
+		},
+		{
+			Name: "dut_ssh",
+			Dependencies: []string{
+				"dut_ping",
+			},
+		},
+	}
+	p := &plan.Plan{
+		Name: "plan_verify_dut_with_servo",
+		Verifiers: []string{
+			"dut_ping",
+			"dut_ssh",
+		},
+		Actions:   make(map[string]*plan.Action),
+		AllowFail: false,
+	}
+	for _, a := range actions {
+		p.Actions[a.Name] = a
+	}
+	return p
+}
