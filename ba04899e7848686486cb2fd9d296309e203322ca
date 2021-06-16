@@ -16,6 +16,23 @@
       "message": "PTAL, this fixes a bug where the malformed link CSS wasn\u0027t working for Markdown previews. ",
       "revId": "ba04899e7848686486cb2fd9d296309e203322ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606b51cc_96d33c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-06-16T17:09:39Z",
+      "side": 1,
+      "message": "Looks good! Thanks for the fix :) ",
+      "revId": "ba04899e7848686486cb2fd9d296309e203322ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
