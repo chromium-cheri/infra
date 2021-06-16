@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc1c15a_b4032798",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-16T01:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf78c48d_c7b07982",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27fa202f_d5d6d87b",
@@ -518,6 +536,24 @@
       "side": 1,
       "message": "StatusInternalServerError isn\u0027t restricted to non-cache requests?  If a cache request has an internal error, we don\u0027t track it?\n\nAlso, I think we want to track 404 still.  We could use it to detect certain kinds of CTP bugs.  Even if not directly useful to us, this information could be useful for the rest of infra.",
       "parentUuid": "e7418e50_c4e82867",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09dc5c20_f0276262",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-16T01:13:31Z",
+      "side": 1,
+      "message": "\"non-cache related requests\" meant requests like \u0027check_health\u0027, downloading quick provision script, random paths requested by some google security scanner, etc.\n\nI reworded the comments to try to make it clear.",
+      "parentUuid": "9ad2648e_1007d300",
       "revId": "c14523bf67394beda41824c132643ef19a0669fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
