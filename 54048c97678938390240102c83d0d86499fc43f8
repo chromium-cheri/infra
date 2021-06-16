@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ea1735_e15ce36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:12:04Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "54048c97678938390240102c83d0d86499fc43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527c1f15_b0d2ce7d",
+        "filename": "go/src/infra/cros/lab_inventory/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:12:04Z",
+      "side": 1,
+      "message": "keep alphabetized",
+      "revId": "54048c97678938390240102c83d0d86499fc43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
