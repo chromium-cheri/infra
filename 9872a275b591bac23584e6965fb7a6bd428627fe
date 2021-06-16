@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf16ffe_136cebbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-16T17:54:52Z",
+      "side": 1,
+      "message": "I used led to run the infra-try-presubmit builder against Win10 and Win7 and they both succeeded, so it seems symlinks are good on modern Windows.\n\nWin10: https://chromium-swarm.appspot.com/task?id\u003d542ec08a3f478310\nWin7: https://chromium-swarm.appspot.com/task?id\u003d542ec0e11d883110",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
