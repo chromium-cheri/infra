@@ -33,6 +33,24 @@
       "message": "This will do the right thing (i.e. succeed) if a newly-added or changed wheel does not support one of the given platforms, right?",
       "revId": "af0ba4d6926eb8e1851d9db9c8c05bb4049103ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99a68cc_702e9537",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-16T06:57:43Z",
+      "side": 1,
+      "message": "Yes I believe so. If the platform isn\u0027t supported dockerbuild will simply exit without building it.",
+      "parentUuid": "552a89c5_b9fffb1d",
+      "revId": "af0ba4d6926eb8e1851d9db9c8c05bb4049103ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
