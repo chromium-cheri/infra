@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "db62e6f8_3498aaeb",
+        "filename": "recipes/recipe_proto/infra/chromium/bootstrap.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-16T21:27:20Z",
+      "side": 1,
+      "message": "(that would also remove the need to duplicate OWNERS)",
+      "parentUuid": "db1d0bda_581a6848",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8352f129_a8673237",
