@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb879b9d_973b3d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-16T06:17:37Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "af0ba4d6926eb8e1851d9db9c8c05bb4049103ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552a89c5_b9fffb1d",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-16T06:17:37Z",
+      "side": 1,
+      "message": "This will do the right thing (i.e. succeed) if a newly-added or changed wheel does not support one of the given platforms, right?",
+      "revId": "af0ba4d6926eb8e1851d9db9c8c05bb4049103ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
