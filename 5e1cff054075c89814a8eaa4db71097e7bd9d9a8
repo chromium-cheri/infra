@@ -22,6 +22,30 @@
       },
       "revId": "5e1cff054075c89814a8eaa4db71097e7bd9d9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7b72bd_ce438923",
+        "filename": "appengine/monorail/requirements.dev.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-16T18:12:05Z",
+      "side": 0,
+      "message": "They\u0027re already listed in requirements.py2.txt",
+      "parentUuid": "ec890a6f_07851c4a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 93
+      },
+      "revId": "5e1cff054075c89814a8eaa4db71097e7bd9d9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
