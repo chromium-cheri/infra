@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d7885f_fd11226d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-16T03:08:48Z",
+      "side": 1,
+      "message": "SGTM % comment",
+      "revId": "ccf0c943252b0e837d1cde9f63f8e16c1fa02f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf5ad91_de74210c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-16T03:08:48Z",
+      "side": 1,
+      "message": "Add logging when default batchSize applied.\n\nApplies to below as well.",
+      "revId": "ccf0c943252b0e837d1cde9f63f8e16c1fa02f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
