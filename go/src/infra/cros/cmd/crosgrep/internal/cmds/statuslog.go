@@ -6,15 +6,17 @@ package cmds
 
 import (
 	"fmt"
-	"infra/cros/cmd/crosgrep/internal/base"
-	"infra/cros/cmd/crosgrep/internal/swarming/logging"
-	"infra/cros/cmd/crosgrep/internal/swarming/query"
 
 	"cloud.google.com/go/bigquery"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/iterator"
+
+	"infra/cros/cmd/crosgrep/internal/base"
+	"infra/cros/cmd/crosgrep/internal/swarming/logging"
+	"infra/cros/cmd/crosgrep/internal/swarming/query"
+	"infra/cros/cmd/crosgrep/internal/transform"
 )
 
 // StatusLog gets the status.log associated with a specific swarming task if a
@@ -75,6 +77,11 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		if err != nil {
 			return errors.Annotate(err, "status-log: extracting item from result set").Err()
 		}
+		parsed, err := transform.UnmarshalBBRecord(item["bb_output_properties"])
+		if err != nil {
+			return err
+		}
+		item["bb_output_properties"] = parsed
 		fmt.Fprintf(a.GetOut(), "%#v\n", item)
 	}
 	return nil
