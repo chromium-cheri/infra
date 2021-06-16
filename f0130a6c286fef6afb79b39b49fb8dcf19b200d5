@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039548d9_bb37273f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d1ae53a_86831fe7",
+      "range": {
+        "startLine": 13,
+        "startChar": 104,
+        "endLine": 13,
+        "endChar": 105
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90a955c_d23e99b1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "IIUC,\n\nName of the Exec to use. The name of action will be used if not provided.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 81
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60084f8_f460e11f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e90a955c_d23e99b1",
       "range": {
         "startLine": 20,
         "startChar": 4,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03888c5e_ac9408f4",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/base_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377a721d_1f9094ae",
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c3c42c1_6e3f0cea",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "same as other comment about rename to RunArgs",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1949d666_b7274019",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3c42c1_6e3f0cea",
       "range": {
         "startLine": 25,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69db6f79_f07f0a95",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "247a5af2_c802af3d",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a41d5c_624bff99",
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c528be4_0eb06199",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81a41d5c_624bff99",
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00e103ec_31bde55f",
@@ -140,6 +272,30 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "What is this needed for?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7854f826_bdcc3649",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "rename to AllowFail and added detail to description.",
+      "parentUuid": "00e103ec_31bde55f",
       "range": {
         "startLine": 28,
         "startChar": 1,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a44462_9d6bf6bd",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1985bae5_b9e99225",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2efc73_fd386610",
@@ -186,6 +366,24 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "Have you considered https://pkg.go.dev/go.chromium.org/luci/common/retry",
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64eb393f_5280af97",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Yes, logging of the retry is not good to track how many time|attempts it takes to success. I will prefer to keep this wrapper and later we re-use this retry is need it",
+      "parentUuid": "9e2efc73_fd386610",
       "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e350d3_46165e0c",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6124ac7_01c7479c",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c177f68_3f60329c",
@@ -226,6 +448,30 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "s/\u003d/:\u003d/",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03cc03e6_b4a6a228",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "The error is used to return at the end if retry fails.",
+      "parentUuid": "6c177f68_3f60329c",
       "range": {
         "startLine": 22,
         "startChar": 9,
@@ -284,6 +530,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7de0d7c8_aeac2d25",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "add opName to retry and to the logs. thank you for pointing.",
+      "parentUuid": "6d731374_c095ecea",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d9fc95_3426546e",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f103f3b7_e7a7d6da",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7fb1308_cbb18bae",
         "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
         "patchSetId": 9
@@ -295,6 +589,24 @@
       "writtenOn": "2021-06-15T22:10:00Z",
       "side": 1,
       "message": "Check before the sleep so we don\u0027t waste time?",
+      "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8845435_5572e979",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T19:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fb1308_cbb18bae",
       "revId": "f0130a6c286fef6afb79b39b49fb8dcf19b200d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
