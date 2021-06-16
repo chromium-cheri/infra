@@ -149,6 +149,14 @@ func (s *Server) ProvisionLacros(ctx context.Context, req *tls.ProvisionLacrosRe
 	return op, status.Error(codes.OK, "ProvisionLacros started")
 }
 
+// ProvisionAsh implements TLS provision API for Ash.
+func (s *Server) ProvisionAsh(ctx context.Context, req *tls.ProvisionAshRequest) (*longrunning.Operation, error) {
+	op := s.lroMgr.NewOperation()
+	go s.provisionAsh(req, op.Name)
+
+	return op, status.Error(codes.OK, "ProvisionAsh started")
+}
+
 // ExecDutCommand implements TLS ExecDutCommand API.
 func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Common_ExecDutCommandServer) error {
 	// Batch size of stdout, stderr.
