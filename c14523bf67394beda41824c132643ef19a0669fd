@@ -419,6 +419,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc8246d_9b930987",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9705d5_e56ce215",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f3bb7c_eba60440",
@@ -432,6 +456,24 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "You don\u0027t need a goroutine to read lines?  Looks like the logic is equivalent if you inline the line parsing.  Canceling should be handled by killing the tail process.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc330244_ea54c8ae",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f3bb7c_eba60440",
       "revId": "c14523bf67394beda41824c132643ef19a0669fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -453,6 +495,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3992dae_84e31d71",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a12e409_1e86c44f",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5700301c_dc8841db",
@@ -470,6 +530,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a714243_96784526",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5700301c_dc8841db",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d14f94_a929aeaf",
@@ -483,6 +561,24 @@
       "writtenOn": "2021-06-11T00:16:39Z",
       "side": 1,
       "message": "Reporting to bigquery should have its own goroutine, there\u0027s no need to block the log parsing on the network IO.",
+      "revId": "c14523bf67394beda41824c132643ef19a0669fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e51779_c5697725",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-16T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52d14f94_a929aeaf",
       "revId": "c14523bf67394beda41824c132643ef19a0669fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
