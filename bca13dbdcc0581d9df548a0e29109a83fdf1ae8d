@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2df1e0_56162d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-16T03:22:05Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "bca13dbdcc0581d9df548a0e29109a83fdf1ae8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4219f505_90c61f7d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-16T03:22:05Z",
+      "side": 1,
+      "message": "nit: mention we store the created action to datastore as well.",
+      "revId": "bca13dbdcc0581d9df548a0e29109a83fdf1ae8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
