@@ -33,6 +33,24 @@
       "message": "nit: mention we store the created action to datastore as well.",
       "revId": "bca13dbdcc0581d9df548a0e29109a83fdf1ae8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe997035_51d3e11b",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-16T17:44:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4219f505_90c61f7d",
+      "revId": "bca13dbdcc0581d9df548a0e29109a83fdf1ae8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
