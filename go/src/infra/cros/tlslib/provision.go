@@ -234,6 +234,66 @@ func (s *Server) provisionLacros(req *tls.ProvisionLacrosRequest, opName string)
 	}
 }
 
+func (s *Server) provisionAsh(req *tls.ProvisionAshRequest, opName string) {
+	log.Printf("provisionAsh: started %v", opName)
+	defer log.Printf("provisionAsh: finished %v", opName)
+
+	// Set a timeout for provisioning Lacros.
+	// TODO(kimjae): Tie the context with timeout to op by passing to lroMgr.
+	ctx, cancel := context.WithTimeout(s.ctx, time.Hour)
+	defer cancel()
+
+	setError := func(opErr *status.Status) {
+		if err := s.lroMgr.SetError(opName, opErr); err != nil {
+			log.Printf("provision: failed to set Operation error, %s", err)
+		}
+	}
+
+	p, err := newProvisionAshState(s, req)
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionAsh: failed to create provisionAshState, %s", err),
+			tls.ProvisionAshResponse_REASON_INVALID_REQUEST.String()))
+		return
+	}
+
+	// Verify that the DUT is reachable.
+	addr, err := s.getSSHAddr(ctx, req.GetName())
+	if err != nil {
+		setError(newOperationError(
+			codes.InvalidArgument,
+			fmt.Sprintf("provisionAsh: DUT SSH address unattainable prior to provisioning Ash, %s", err),
+			tls.ProvisionAshResponse_REASON_INVALID_REQUEST.String()))
+		return
+	}
+
+	// Connect to the DUT.
+	disconnect, err := p.connect(ctx, addr)
+	if err != nil {
+		setError(newOperationError(
+			codes.FailedPrecondition,
+			fmt.Sprintf("provisionAsh: DUT unreachable prior to provisioning Ash (SSH client), %s", err),
+			tls.ProvisionAshResponse_REASON_DUT_UNREACHABLE_PRE_PROVISION.String()))
+		return
+	}
+	defer disconnect()
+
+	// Provision Ash onto the DUT.
+	if err := p.provisionAsh(ctx); err != nil {
+		setError(newOperationError(
+			codes.Aborted,
+			fmt.Sprintf("provisionAsh: failed to provision Ash onto the DUT, %s", err),
+			tls.ProvisionAshResponse_REASON_PROVISIONING_FAILED.String()))
+		return
+	}
+
+	// Ash provisioning was successful!
+	if err := s.lroMgr.SetResult(opName, &tls.ProvisionAshResponse{}); err != nil {
+		log.Printf("provisionAsh: failed to set Opertion result for %v, %s", opName, err)
+	}
+}
+
 // runCmd interprets the given string command in a shell and returns the error if any.
 func runCmd(c *ssh.Client, cmd string) error {
 	s, err := c.NewSession()
