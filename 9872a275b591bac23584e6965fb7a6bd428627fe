@@ -16,6 +16,57 @@
       "message": "I used led to run the infra-try-presubmit builder against Win10 and Win7 and they both succeeded, so it seems symlinks are good on modern Windows.\n\nWin10: https://chromium-swarm.appspot.com/task?id\u003d542ec08a3f478310\nWin7: https://chromium-swarm.appspot.com/task?id\u003d542ec0e11d883110",
       "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece58d3c_c2c8ca91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-16T21:26:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1d0bda_581a6848",
+        "filename": "recipes/recipe_proto/infra/chromium/bootstrap.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-16T21:26:48Z",
+      "side": 1,
+      "message": "imo I would symlink the whole \u0027bootstrap\u0027 folder instead of just the one file (so if you add more .proto files you don\u0027t have some head scratching when the recipe can\u0027t see the new symbols)",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8352f129_a8673237",
+        "filename": "recipes/recipes/chromium_bootstrap/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-16T21:26:48Z",
+      "side": 1,
+      "message": "\"cool\" hack",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
