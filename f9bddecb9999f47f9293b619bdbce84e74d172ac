@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7878eb77_5e044038",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T03:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23454514_c6bc4b89",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d99537_930bd0ce",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-06-15T20:05:15Z",
       "side": 1,
       "message": "s/Json/JSON",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a824271f_554aab88",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T03:23:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57d99537_930bd0ce",
       "range": {
         "startLine": 179,
         "startChar": 12,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f0ceb0_dd105019",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T03:23:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d61b9c3_9656427e",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4780747_5acb51cf",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-06-15T20:05:15Z",
       "side": 1,
       "message": "nit: small naming improvement, RunArgs.  Better to do separate CL since it\u0027d be a very targeted change.",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "f9bddecb9999f47f9293b619bdbce84e74d172ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d580d1e2_583af194",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-16T03:23:30Z",
+      "side": 1,
+      "message": "Will do.Ack.",
+      "parentUuid": "b4780747_5acb51cf",
       "range": {
         "startLine": 55,
         "startChar": 5,
