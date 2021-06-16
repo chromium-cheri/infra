@@ -22,6 +22,30 @@
       },
       "revId": "c148c37d509c5523c9677a7403913245dba591c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e0d72c_85e09786",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-16T01:04:08Z",
+      "side": 1,
+      "message": "Ack. Addressed in later CL.",
+      "parentUuid": "4eb8bd86_9cdd4617",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "c148c37d509c5523c9677a7403913245dba591c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
