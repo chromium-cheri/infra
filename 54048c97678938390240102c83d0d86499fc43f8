@@ -33,6 +33,24 @@
       "message": "keep alphabetized",
       "revId": "54048c97678938390240102c83d0d86499fc43f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b746643_c3bd0632",
+        "filename": "go/src/infra/cros/lab_inventory/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-16T22:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527c1f15_b0d2ce7d",
+      "revId": "54048c97678938390240102c83d0d86499fc43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
