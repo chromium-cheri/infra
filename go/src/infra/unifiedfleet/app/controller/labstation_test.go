@@ -649,6 +649,99 @@ func TestRenameLabstation(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, codes.PermissionDenied.String())
 		})
+		Convey("renameLabstation - Filter ranged query for correct labstation", func() {
+			// Added as a result of b/191213837. As the query to get duts connected to labstation is a ranged query it is possible
+			// for unintended DUTs to be affected. Here as `labstation-6` is queried as >= labstation-69000 && <= labstation-69999
+			// it should not include `labstation-69` connected DUTs
+			ctx := auth.WithState(ctx, &authtest.FakeState{
+				Identity: "user:user@example.com",
+				FakeDB: authtest.NewFakeDB(
+					authtest.MockMembership("user:user@example.com", "user"),
+					authtest.MockPermission("user:user@example.com", util.AtlLabAdminRealm, util.InventoriesCreate),
+					authtest.MockPermission("user:user@example.com", util.AtlLabAdminRealm, util.InventoriesUpdate),
+					authtest.MockPermission("user:user@example.com", util.AtlLabAdminRealm, util.InventoriesDelete),
+				),
+			})
+			machine1 := &ufspb.Machine{
+				Name:  "machine-5l",
+				Realm: util.AtlLabAdminRealm,
+				Location: &ufspb.Location{
+					Zone: ufspb.Zone_ZONE_CHROMEOS6,
+				},
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			machine2 := &ufspb.Machine{
+				Name:  "machine-5d",
+				Realm: util.AtlLabAdminRealm,
+				Location: &ufspb.Location{
+					Zone: ufspb.Zone_ZONE_CHROMEOS6,
+				},
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			machine3 := &ufspb.Machine{
+				Name:  "machine-5s",
+				Realm: util.AtlLabAdminRealm,
+				Location: &ufspb.Location{
+					Zone: ufspb.Zone_ZONE_CHROMEOS6,
+				},
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			machine4 := &ufspb.Machine{
+				Name:  "machine-5f",
+				Realm: util.AtlLabAdminRealm,
+				Location: &ufspb.Location{
+					Zone: ufspb.Zone_ZONE_CHROMEOS6,
+				},
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						BuildTarget: "test",
+						Model:       "test",
+					},
+				},
+			}
+			_, err := registration.CreateMachine(ctx, machine1)
+			So(err, ShouldBeNil)
+			_, err = registration.CreateMachine(ctx, machine2)
+			So(err, ShouldBeNil)
+			_, err = registration.CreateMachine(ctx, machine3)
+			So(err, ShouldBeNil)
+			_, err = registration.CreateMachine(ctx, machine4)
+			So(err, ShouldBeNil)
+			labstation2 := mockLabstation("labstation-6", "machine-5l")
+			_, err = CreateLabstation(ctx, labstation2)
+			labstation3 := mockLabstation("labstation-69", "machine-5s")
+			_, err = CreateLabstation(ctx, labstation3)
+			So(err, ShouldBeNil)
+			dut2 := mockDUT("dut-5", "machine-5d", "labstation-6", "serial-5", "power-5", ".A5", int32(9999), []string{"DUT_POOL_QUOTA"})
+			_, err = CreateDUT(ctx, dut2)
+			So(err, ShouldBeNil)
+			dut3 := mockDUT("dut-59", "machine-5f", "labstation-69", "serial-59", "power-59", ".A59", int32(9999), []string{"DUT_POOL_QUOTA"})
+			_, err = CreateDUT(ctx, dut3)
+			So(err, ShouldBeNil)
+			_, err = RenameMachineLSE(ctx, "labstation-6", "labstation-65")
+			So(err, ShouldBeNil)
+			d1, err := GetMachineLSE(ctx, "dut-5")
+			So(err, ShouldBeNil)
+			So(d1.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoHostname(), ShouldEqual, "labstation-65")
+			d2, err := GetMachineLSE(ctx, "dut-59")
+			So(err, ShouldBeNil)
+			So(d2.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoHostname(), ShouldEqual, "labstation-69")
+		})
 		Convey("renameLabstation - Happy path", func() {
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:user@example.com",
