@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1055acd_7369c0d1",
+        "filename": "recipes/recipe_proto/infra/chromium/bootstrap.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-17T13:33:52Z",
+      "side": 1,
+      "message": "I think that directory symlinks might not be handled correctly by the recipe_engine PB code, because when I tried making recipe_proto/infra/chromium/bootstrap a symlink, the test fails with ImportError(\u0027No module named infra.chromium.bootstrap\u0027,). I confirmed that I could see the contents of the go directory via the symlink.",
+      "parentUuid": "db62e6f8_3498aaeb",
+      "revId": "9872a275b591bac23584e6965fb7a6bd428627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8352f129_a8673237",
