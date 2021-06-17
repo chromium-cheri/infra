@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7467e28_748990f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-06-17T04:20:00Z",
+      "side": 1,
+      "message": "PTAL, this bug turned out to not be completely fixed by my last fix, so this is a followup CL to fix this bug more fully. \n\nNote: I *think* an even more complete fix would be to make inputValue controlled to prevent it from being reset. However, when I tried this naively, this didn\u0027t work. I think there might be a possible bug in \u003cAutocomplete /\u003e here, but I would need to trace through the code more to be sure. ",
+      "revId": "4eddda68ab5f3ea1cd34363a830280ea7c271f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
