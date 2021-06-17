@@ -33,6 +33,24 @@
       "message": "LGTM. Please test on dev instance once merged",
       "revId": "69122a0d8457713b3e311aa4955cbc8f6963046c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba95079d_1ac72acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1212794
+      },
+      "writtenOn": "2021-06-17T23:03:48Z",
+      "side": 1,
+      "message": "Thanks! Can you help me with how to test on dev instance? This is my first time touching infra code.",
+      "parentUuid": "3f2810ed_25900037",
+      "revId": "69122a0d8457713b3e311aa4955cbc8f6963046c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
