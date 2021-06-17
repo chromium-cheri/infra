@@ -5,6 +5,7 @@
 import {LitElement, property, internalProperty} from 'lit-element';
 import React from 'react';
 import ReactDOM from 'react-dom';
+import deepEqual from 'deep-equal';
 
 import {AutocompleteChangeDetails, AutocompleteChangeReason}
   from '@material-ui/core/Autocomplete';
