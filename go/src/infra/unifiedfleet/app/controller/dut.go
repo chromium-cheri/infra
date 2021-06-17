@@ -218,33 +218,35 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 		if servoUpdated && oldServo != nil && oldServo.GetServoHostname() != "" && !util.ServoV3HostnameRegex.MatchString(oldServo.GetServoHostname()) {
 			// Remove the servo from the labstation
 			oldLabstationMachinelse, err := inventory.GetMachineLSE(ctx, oldServo.GetServoHostname())
-			if err != nil {
+			if err != nil && !util.IsNotFoundError(err) {
+				// Avoid returning error if we don't find the labstation
 				return err
 			}
+			if err == nil {
+				// Copy for logging history
+				oldLabstationMachineLseCopy := proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE)
+				hcOldLabstation := getHostHistoryClient(oldLabstationMachinelse)
 
-			// Copy for logging history
-			oldLabstationMachineLseCopy := proto.Clone(oldLabstationMachinelse).(*ufspb.MachineLSE)
-			hcOldLabstation := getHostHistoryClient(oldLabstationMachinelse)
-
-			// Remove servo from labstation
-			if err := removeServoEntryFromLabstation(ctx, oldServo, oldLabstationMachineLseCopy); err != nil {
-				return err
-			}
-
-			// Log servo removal
-			hcOldLabstation.LogMachineLSEChanges(oldLabstationMachinelse, oldLabstationMachineLseCopy)
-
-			// Updating on the same labstation. Don't save the lse yet
-			if newServo != nil && newServo.GetServoHostname() == oldServo.GetServoHostname() {
-				// If we are updating on the same labstation, avoid updating yet
-				newLabstationMachinelse = oldLabstationMachineLseCopy
-				hcNewLabstation = hcOldLabstation
-			} else {
-				// Record labstation changes
-				if err := hcOldLabstation.SaveChangeEvents(ctx); err != nil {
+				// Remove servo from labstation
+				if err := removeServoEntryFromLabstation(ctx, oldServo, oldLabstationMachineLseCopy); err != nil {
 					return err
 				}
-				machinelses = append(machinelses, oldLabstationMachineLseCopy)
+
+				// Log servo removal
+				hcOldLabstation.LogMachineLSEChanges(oldLabstationMachinelse, oldLabstationMachineLseCopy)
+
+				// Updating on the same labstation. Don't save the lse yet
+				if newServo != nil && newServo.GetServoHostname() == oldServo.GetServoHostname() {
+					// If we are updating on the same labstation, avoid updating yet
+					newLabstationMachinelse = oldLabstationMachineLseCopy
+					hcNewLabstation = hcOldLabstation
+				} else {
+					// Record labstation changes
+					if err := hcOldLabstation.SaveChangeEvents(ctx); err != nil {
+						return err
+					}
+					machinelses = append(machinelses, oldLabstationMachineLseCopy)
+				}
 			}
 		}
 

@@ -1113,7 +1113,7 @@ func TestUpdateDUT(t *testing.T) {
 			// Maskless update.
 			_, err = UpdateDUT(ctx, dut2, nil)
 			So(err, ShouldNotBeNil)
-			So(err.Error(), ShouldContainSubstring, "Servo serial serial-1 already exists on labstation-6")
+			So(err.Error(), ShouldContainSubstring, "Servo serial serial-1 exists")
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-9")
 			So(err, ShouldBeNil)
 			So(changes, ShouldHaveLength, 1)
