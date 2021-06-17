@@ -51,6 +51,24 @@
       "parentUuid": "35123c33_04b483ed",
       "revId": "dadfedfe536277431bc8f232c47d04e652ade7c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09672ffe_4b369d7d",
+        "filename": "go/src/infra/chromeperf/alert_groups/model/datastore/anomaly_dao.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1428512
+      },
+      "writtenOn": "2021-06-17T10:54:41Z",
+      "side": 1,
+      "message": "Done. Since we already use Luci for the datastore, I will use it here as well.",
+      "parentUuid": "3d541ddc_a48555b0",
+      "revId": "dadfedfe536277431bc8f232c47d04e652ade7c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
