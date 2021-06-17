@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6687b062_5c4bcc9f",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2021-06-17T10:40:53Z",
+      "side": 1,
+      "message": "this is all very cros-platform specific ... which is a primary reason around moving this logic to be built/tested with the cros-platorm code and not infra",
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
