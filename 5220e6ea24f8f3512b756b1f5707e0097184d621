@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f77f9f0_f1c21171",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503bd6c4_c3aceae8",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "5220e6ea24f8f3512b756b1f5707e0097184d621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b34a11a_ec7d89b2",

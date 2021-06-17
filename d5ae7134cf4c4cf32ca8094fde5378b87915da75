@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92508b9f_9282bbcc",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6709640_0a471ea3",
+      "range": {
+        "startLine": 19,
+        "startChar": 44,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb8c78e_8609e983",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-16T20:59:31Z",
       "side": 1,
       "message": "s/full qulified/fully qualified",
+      "range": {
+        "startLine": 29,
+        "startChar": 28,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50090363_0d689ada",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb8c78e_8609e983",
       "range": {
         "startLine": 29,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8707fc8f_20800964",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d21a3f8_70e62fd7",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cdcdb4d_c753ea11",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-06-16T20:59:31Z",
       "side": 1,
       "message": "need to stop timer",
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8edfcdb_b0440633",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cdcdb4d_c753ea11",
       "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +202,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "877490db_51248b0a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351ca159_983213fb",
+      "range": {
+        "startLine": 18,
+        "startChar": 41,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ec5f8bf_8076cf66",
         "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
         "patchSetId": 6
@@ -123,6 +237,24 @@
       "writtenOn": "2021-06-16T20:59:31Z",
       "side": 1,
       "message": "comment: there\u0027s a tiny race here if the log file is being rotated when this check happens",
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfb97d2_ca6b687a",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Yes, you are right. I think that\u0027s the reason why \u0027tail -F\u0027 doesn\u0027t check the existence. Maybe we shouldn\u0027t either? and ask caller to ensure the file path is correct.",
+      "parentUuid": "9ec5f8bf_8076cf66",
       "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a314af5_9a1c5d06",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1265b95_d1a5a955",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e23db762_b4d66e5e",
@@ -167,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45215acc_01cfed1c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23db762_b4d66e5e",
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "157fb02d_be37e8eb",
@@ -180,6 +354,24 @@
       "writtenOn": "2021-06-16T20:59:31Z",
       "side": 1,
       "message": "You can merge these switch blocks\n\n case path \u003d\u003d \"/static/quick-provision\":\n \nIt\u0027s just an easier to read if/else if chain",
+      "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab28881c_9def561d",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-17T08:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157fb02d_be37e8eb",
       "revId": "d5ae7134cf4c4cf32ca8094fde5378b87915da75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
