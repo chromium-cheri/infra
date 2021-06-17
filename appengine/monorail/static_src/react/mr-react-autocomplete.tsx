@@ -69,6 +69,9 @@ export class MrReactAutocomplete extends connectStore(LitElement) {
 
   /** @override */
   updated(changedProperties: Map<string | number | symbol, unknown>): void {
+    console.log(`mr-react-autocomplete updated - changedProperties:`);
+    console.log(changedProperties);
+
     super.updated(changedProperties);
 
     const theme = createMuiTheme({
