@@ -144,6 +144,7 @@ export class MrEditIssue extends connectStore(LitElement) {
 
   /** @override */
   stateChanged(state) {
+    console.log('stateChanged');
     this.issue = issueV0.viewedIssue(state);
     this.issueRef = issueV0.viewedIssueRef(state);
     this.comments = issueV0.comments(state);
@@ -296,7 +297,9 @@ export class MrEditIssue extends connectStore(LitElement) {
     if (Object.keys(issueDelta).length || commentContent) {
       // TODO(crbug.com/monorail/8638): Make filter rules actually process
       // the text for comments on the backend.
-      store.dispatch(issueV0.presubmit(this.issueRef, issueDelta));
+      window.setTimeout(() => {
+        store.dispatch(issueV0.presubmit(this.issueRef, issueDelta));
+      }, 200);
     }
   }
 
@@ -305,6 +308,7 @@ export class MrEditIssue extends connectStore(LitElement) {
    * @param {CustomEvent} evt
    */
   _onChange(evt) {
+    console.log('_onChange');
     const {delta, commentContent} = evt.detail;
 
     if (!this._debouncedPresubmit) {

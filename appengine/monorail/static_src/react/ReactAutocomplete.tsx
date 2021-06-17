@@ -49,6 +49,9 @@ export function ReactAutocomplete<T>(
     getOptionLabel = (o) => String(o)
   }: AutocompleteProps<T>
 ): React.ReactNode {
+  if (label === 'ccInput') {
+    console.log(`ReactAutocomplete render: ${value}`);
+  }
   value = value || (multiple ? [] : '');
 
   return <Autocomplete
