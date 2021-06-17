@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c5b9830_c0f68f49",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-17T04:36:13Z",
+      "side": 1,
+      "message": "So how do we determine which plan to load in LoadPlans? Right now it looks like it just pass the name to newly created plan?",
+      "parentUuid": "e4962935_28db8d6c",
+      "revId": "4548ff419afcafa2dfdb0923fcf72fd14f7830dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0de65baa_229d3bc8",
         "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
         "patchSetId": 7
