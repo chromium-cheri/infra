@@ -16,6 +16,23 @@
       "message": "Moved here from https://chromium-review.googlesource.com/c/infra/infra/+/2965783",
       "revId": "69122a0d8457713b3e311aa4955cbc8f6963046c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2810ed_25900037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-17T22:44:32Z",
+      "side": 1,
+      "message": "LGTM. Please test on dev instance once merged",
+      "revId": "69122a0d8457713b3e311aa4955cbc8f6963046c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
