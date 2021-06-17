@@ -11,6 +11,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/config"
+	"infra/cros/recovery/internal/plan/execs"
 	"infra/cros/recovery/tlw"
 )
 
@@ -29,7 +31,6 @@ func Run(ctx context.Context, in *Input) error {
 	if err != nil {
 		return errors.Annotate(err, "run recovery").Err()
 	}
-	// TODO(otabek@): Add implementation to load config
 	for _, resource := range resources {
 		log.Printf("Run recovery %q: started", resource)
 		dut, err := in.Access.GetDut(ctx, resource)
@@ -37,18 +38,29 @@ func Run(ctx context.Context, in *Input) error {
 			return errors.Annotate(err, "run recovery %q", resource).Err()
 		}
 		log.Printf("Run recovery %q: received DUT %q info", resource, dut.Name)
-		// Local testing changes per CL
-		// TODO(otabek@): Delete in next CLs
-		if err := in.Access.Ping(ctx, dut.Name, 1); err != nil {
-			return errors.Annotate(err, "run recovery %q: ping fail", resource).Err()
-		}
-		if r := in.Access.Run(ctx, dut.Name, "cat /etc/lsb-release"); r.ExitCode != 0 {
-			return errors.Reason("run recovery %q: SSH check failed", resource).Err()
-		}
 		// TODO(otabek@): Generate list of plans based task name and DUT info.
+		plans, err := config.LoadPlans([]string{"simple_plan"})
+		if err != nil {
+			return errors.Annotate(err, "run recovery %q", dut.Name).Err()
+		}
+		for _, p := range plans {
+			// Creating one run argument for each plan.
+			ea := &execs.RunArgs{
+				DUT:    dut,
+				Access: in.Access,
+			}
+			if err = p.Run(ctx, ea); err != nil {
+				if p.AllowFail {
+					log.Printf("Run recovery %q: plan %q fail. %s", dut.Name, p.Name, err)
+					log.Printf("Continue as plan %q marked as allow-fail.", p.Name)
+				} else {
+					return errors.Annotate(err, "run recovery %q", dut.Name).Err()
+				}
+			}
+		}
 	}
-	// TODO(otabek@): Add logic to update DUTs info to inventory.
-	return errors.Reason("not implemented").Err()
+	// TODO(otabek@): Add logic to update DUTf s info to inventory.
+	return nil
 }
 
 // Input provides input arguments for recovery process.

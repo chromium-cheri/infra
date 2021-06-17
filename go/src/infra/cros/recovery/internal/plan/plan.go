@@ -1,0 +1,43 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package plan provides struts and functionality to use plans and actions.
+package plan
+
+import (
+	"context"
+	"log"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/plan/execs"
+)
+
+// Plan describes a recovery plan, including the verification actions used to determine success.
+type Plan struct {
+	// Unique name.
+	// Can be used only predefined names of plans.
+	// Example: PlanVerifyDUT, PlanVerifyDUTWithServo
+	Name string
+	// List of verifiers determine success.
+	Verifiers []*Action
+	// If set true then the plan is allowed to fail without affecting the final result.
+	AllowFail bool
+}
+
+// Run executes the plan.
+func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
+	log.Printf("Run plan %q: started", p.Name)
+	c := newRunCache()
+	defer c.close()
+	// TODO(otabek@): Add loop to re run verifiers if any recovery action was used and passed.
+	for _, a := range p.Verifiers {
+		if err := a.run(ctx, c, args); err != nil {
+			return errors.Annotate(err, "run plan %q", p.Name).Err()
+		}
+		// TODO(otabek@): Add logic to reset cache if recovery actions used during running.
+	}
+	log.Printf("Run plan %q: finished successfully", p.Name)
+	return nil
+}
