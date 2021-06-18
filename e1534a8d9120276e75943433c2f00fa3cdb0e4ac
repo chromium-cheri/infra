@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e583888_4884ba43",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-18T01:52:49Z",
+      "side": 1,
+      "message": "What is this struct for? Assuming it\u0027s actions loaded from config file but plan.Action doesn\u0027t have Recoveries.",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00e3e34_1b2d479e",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-18T01:52:49Z",
+      "side": 1,
+      "message": "Don\u0027t quite understand the logic here, I assume you actually want \"ExecName: as.ExecName\" in the first block and a.ExecName \u003d as.Name if it\u0027s still empty?",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fd711d_2e46de36",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-18T01:52:49Z",
+      "side": 1,
+      "message": "Merge this into constructor?",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e2fa97_fb08ec7c",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-18T01:52:49Z",
+      "side": 1,
+      "message": "Assuming it\u0027s hardcoded now for testing, add a comment here?",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb259f43_877064f1",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-18T01:52:49Z",
+      "side": 1,
+      "message": "Have you consider cache result direct in the Action struct?\n\nAlso what do we expect to cache in recoveries here, given it\u0027s a map of map it not very obvious to reader what we will put in here.",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
