@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a268ea84_72b740eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T20:21:27Z",
+      "side": 1,
+      "message": "If we do this as a separate binary, would we deploy it as a CIPD package like (and perhaps along with, in the same package as) rdb CLI?",
+      "parentUuid": "453efaa7_15d06f63",
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97e71953_befa0cb0",
         "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
         "patchSetId": 1
@@ -149,6 +167,30 @@
       "side": 1,
       "message": "Yes, but it\u0027s still not actionable? Maybe just remove this paragraph?",
       "parentUuid": "7b488b67_f9c4a37e",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 84
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17081d8_a2c09bd4",
+        "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T20:21:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbea480_03c63767",
       "range": {
         "startLine": 27,
         "startChar": 3,
