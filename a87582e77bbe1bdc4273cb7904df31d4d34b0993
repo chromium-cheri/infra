@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adbea480_03c63767",
+        "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T19:29:36Z",
+      "side": 1,
+      "message": "Yes, but it\u0027s still not actionable? Maybe just remove this paragraph?",
+      "parentUuid": "7b488b67_f9c4a37e",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 84
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99942c2d_091f1749",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "Actually there\u0027s multiple events per Record, and the status is given in only one of them. So events that have \"Action\":\"output\" do not have a status, a later event will, separately.\n\nThe only thing we rely on the parent for is the output.\n\nThe parent\u0027s status is only used in the rare cases where a test does not have a status. (I have seen it a few times when test2json fails to parse the output of one test because it\u0027s embedded in another, but very rarely).\n\nShort of always serializing tests, I am not sure what else we can do. Though I think if we serialized the tests we could more correctly split the output by tests.\n\nMy theory is that we could run several packages in parallel, but each package will run its tests in sequence, and so would goconvey, but I haven\u0027t experimented with that yet. (Perhaps later?)",
       "parentUuid": "f23728db_6393ba96",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 15
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f30ede_2444631f",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T19:29:36Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "38a555df_80aea161",
       "range": {
         "startLine": 227,
         "startChar": 1,
