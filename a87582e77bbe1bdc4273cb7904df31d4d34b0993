@@ -16,6 +16,46 @@
       "message": "output from a local test: https://paste.googleplex.com/4545178896433152\nUI: https://ci.chromium.org/ui/inv/u-robertocn-2021-06-17-23-51-00-1247d14b69ae5c7e/test-results",
       "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164bdcc9_aca77d70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-18T00:14:05Z",
+      "side": 1,
+      "message": "neat 😊\n\ntbh I\u0027d prefer if this was a separate binary, as I feel like the super-swiss-army result_adapter binary is going to bite us... but that should be another change later, probably.\n\ne.g. this could be `gordb go/pkg/path` or something more streamlined in such a case.",
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99942c2d_091f1749",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-18T00:14:05Z",
+      "side": 1,
+      "message": "IIUC this means that we\u0027d only get one \u0027test result\u0027 per top-level test function for now?",
+      "range": {
+        "startLine": 26,
+        "startChar": 54,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
