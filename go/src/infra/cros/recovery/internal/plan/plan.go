@@ -7,6 +7,7 @@ package plan
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"go.chromium.org/luci/common/errors"
@@ -40,4 +41,17 @@ func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
 	}
 	log.Printf("Run plan %q: finished successfully", p.Name)
 	return nil
+}
+
+// Print prints the Plan with Verifiers and their dependencies.
+func (p *Plan) Print() string {
+	r := fmt.Sprintf("Plan %q, AllowFail: %v ", p.Name, p.AllowFail)
+	if len(p.Verifiers) > 0 {
+		prefix := "\n "
+		r += fmt.Sprintf("%sVerifiers:", prefix)
+		for i, a := range p.Verifiers {
+			r += fmt.Sprintf("%s %d: %s", prefix, i, a.print(prefix+"  "))
+		}
+	}
+	return r
 }
