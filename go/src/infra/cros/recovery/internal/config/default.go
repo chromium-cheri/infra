@@ -12,7 +12,8 @@ const defaultPlans = `
       "verifiers": [
         "dut_rpm_info",
         "dut_ping",
-        "dut_ssh"
+        "dut_ssh",
+        "servo_host_servod_stop"
       ],
       "actions": {
         "dut_rpm_info": {
@@ -22,6 +23,9 @@ const defaultPlans = `
           "dependencies": [
             "dut_ping"
           ]
+        },
+        "servo_host_servod_stop": {
+          "allow_fail": true
         }
       }
     },
@@ -29,7 +33,7 @@ const defaultPlans = `
       "verifiers": [
         "servo_host_ping",
         "servo_host_ssh",
-        "servo_host_fail"
+        "servod_lidopen"
       ],
       "actions": {
         "servo_host_ssh": {
@@ -37,15 +41,31 @@ const defaultPlans = `
             "servo_host_ping"
           ]
         },
-        "servo_host_fail": {
+        "servod_lidopen": {
           "exec_name":"sample_fail",
           "dependencies": [
-            "servo_host_ping"
+            "servod_echo"
           ],
           "recoveries": [
+            "servod_lidopen_recover",
             "sample_pass"
           ],
           "allow_fail": true
+        },
+        "servod_lidopen_recover":{
+          "dependencies": [
+            "servod_echo"
+          ]
+        },
+        "servo_host_servod_init": {
+          "dependencies":[
+            "servo_host_ssh"
+          ]
+        },
+        "servod_echo": {
+          "dependencies":[
+            "servo_host_servod_init"
+          ]
         }
       },
       "allow_fail": true
