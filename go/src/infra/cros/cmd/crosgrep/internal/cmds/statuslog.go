@@ -8,6 +8,7 @@ import (
 	"fmt"
 
 	"cloud.google.com/go/bigquery"
+	"cloud.google.com/go/storage"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -54,13 +55,17 @@ func (c *statusLogCmd) Run(a subcommands.Application, args []string, env subcomm
 func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
 	ctx = logging.SetContextVerbosity(ctx, c.Verbose())
-	client, err := bigquery.NewClient(ctx, c.GetBQProject())
+	bqClient, err := bigquery.NewClient(ctx, c.GetBQProject())
 	if err != nil {
-		return errors.Annotate(err, "status-log: getting bigquery client").Err()
+		return errors.Annotate(err, "status-log: getting BigQuery client").Err()
+	}
+	/*gsClient*/ _, err = storage.NewClient(ctx)
+	if err != nil {
+		return errors.Annotate(err, "status-log: getting Google Storage client").Err()
 	}
 	it, err := query.RunStatusLogQuery(
 		ctx,
-		client,
+		bqClient,
 		&query.GetStatusLogParams{
 			SwarmingTaskID: c.taskID,
 		},
@@ -81,8 +86,12 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		if err != nil {
 			return err
 		}
-		item["bb_output_properties"] = parsed
-		fmt.Fprintf(a.GetOut(), "%#v\n", item)
+		jsonEncoded, err := transform.JSONEncodeBBRecord(parsed)
+		if err != nil {
+			return err
+		}
+		item["bb_output_properties"] = jsonEncoded
+		fmt.Fprintf(a.GetOut(), "%s\n", jsonEncoded)
 	}
 	return nil
 }
