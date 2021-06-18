@@ -73,6 +73,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e71953_befa0cb0",
+        "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. How could the user do that?",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 84
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99942c2d_091f1749",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
@@ -113,6 +136,121 @@
         "startChar": 54,
         "endLine": 26,
         "endChar": 69
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d748cacf_7392c8d8",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "Nit: can we name the variable something else?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3802f9_6f40e454",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "So all the test results in the same package would share the same output?",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 15
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9c8133_d3402c8f",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "embed this artifact in summary_html? See go/result-sink#upload-artifacts",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc49375_6621fd57",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "where was this set?",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23728db_6393ba96",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-06-18T01:46:20Z",
+      "side": 1,
+      "message": "so in this case tr.Result would be \"\"? And in testRecordsToTestProtos we\u0027ll have to rely on the parent\u0027s Result to determine tr.Result?",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 15
       },
       "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
