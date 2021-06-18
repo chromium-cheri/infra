@@ -6,6 +6,7 @@ package plan
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"go.chromium.org/luci/common/errors"
@@ -25,6 +26,8 @@ type Action struct {
 	ExecName string
 	// List of actions has to pass to allow start execution of this action.
 	Dependencies []*Action
+	// List of actions used to recover this action if it is fail.
+	Recoveries []*Action
 	// If set true then the action is allowed to fail without affecting the plan result.
 	// If the action has recovery actions they will be tried and if action still fail it will be skipped.
 	AllowFail bool
@@ -75,4 +78,22 @@ func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.R
 		log.Printf("Run dependencies for action %q: passed", a.Name)
 	}
 	return nil
+}
+
+// print prints the action structure recursively.
+func (a *Action) print(prefix string) string {
+	ap := fmt.Sprintf("Action %q, Exec: %s, AllowFail: %v,", a.Name, a.ExecName, a.AllowFail)
+	if len(a.Dependencies) > 0 {
+		ap += fmt.Sprintf("%sDependencies:", prefix)
+		for i, d := range a.Dependencies {
+			ap += fmt.Sprintf("%s%d: %s", prefix, i, d.print(prefix+"  "))
+		}
+	}
+	if len(a.Recoveries) > 0 {
+		ap += fmt.Sprintf("%sRecoveries:", prefix)
+		for i, r := range a.Recoveries {
+			ap += fmt.Sprintf("%s%d: %s", prefix, i, r.print(prefix+"  "))
+		}
+	}
+	return ap
 }
