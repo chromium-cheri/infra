@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c19a797a_74530715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-06-18T00:43:19Z",
+      "side": 1,
+      "message": "I have the same concern.\nCurrently, result_adapter is deployed via the chromium DEPS, because it\u0027s intended to be used in Chromium repo only.\n\nIf this enables result_adapter to be used in not only Chromium repo, but also in others, like infra and cros, etc, then we need to separate this out to a separate binary.\n\n(or, deploy result_adapter to all swarming and bb)",
+      "parentUuid": "164bdcc9_aca77d70",
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99942c2d_091f1749",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
