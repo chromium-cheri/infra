@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6614210_1ea7a74c",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "I think. check port and path is extra here. both will be validated on the run.",
+      "parentUuid": "620153a8_0009a5dd",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2abd209c_5725e5ce",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-18T17:56:01Z",
       "side": 1,
       "message": "Please include an example for what kind of format an array or something else would stringify into.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281cb7e6_cb1f1819",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2abd209c_5725e5ce",
       "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb21645_ce48a014",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Let keep it like that for now.\nAs error is return to outside. is good to have them open to have option to build condition based on error.",
+      "parentUuid": "4fb6a0ca_1f10bc64",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7998c6d9_f1236041",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-18T17:56:01Z",
       "side": 1,
       "message": "Can you change this to detect that i is in range rather than checking\nwhether it is outside the range?\n\ne.g.\n\n```\nif inRange :\u003d math.MinInt32 \u003c\u003d i \u0026\u0026 i \u003c\u003d math.MaxInt32; !inRange {\n   // error\n}\n// format the integer\n```",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2eaddd_6a39db7d",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "For me they looks the same. \nI try to keep it with less diff from platform code in case we will upgrade",
+      "parentUuid": "7998c6d9_f1236041",
       "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580bf8ea_376871d9",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "the name explain which type convert to which:\nxml representation of double from xmlrpc service to float64. I guess the original design was based on create diff between just parse and convert.",
+      "parentUuid": "a0756588_e09e0f86",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f16cce1_85387868",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-06-18T17:56:01Z",
       "side": 1,
       "message": "nit: Consider\n\n```\nif kind :\u003d reflect.TypeOf(in).Kind(); kind \u003d\u003d reflect.Slice || kind \u003d\u003d reflect.Array {\n// ...\n}\n```",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f6a01e_906b6a43",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "I prefer to keep it as it-is as that is copy.",
+      "parentUuid": "2f16cce1_85387868",
       "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75237a07_d6ce0ef9",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5350b8_a57db9cf",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "036f9eac_84899ab0",
@@ -133,6 +259,24 @@
       "writtenOn": "2021-06-18T17:56:01Z",
       "side": 1,
       "message": "Please use the struct field names.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b62d08a_69b2e70e",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036f9eac_84899ab0",
       "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ababb688_39042e7e",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3dc7b1c_bb93773b",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0964702_49bf83b7",
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "902ec952_1e0126ea",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0964702_49bf83b7",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28dba920_bd766963",
@@ -184,6 +364,24 @@
       "writtenOn": "2021-06-18T17:56:01Z",
       "side": 1,
       "message": "I have sort of a broad question.\n\nRight now, unpackValue, unpack, and run take an output parameter and then inspect its type.\n\nThere does not seem to be any overlap, though, in the string representations of the different types.\n\nIt might simplify the API to change this to\n\n```\nfunc unpackValue(val) (interface{}, error) {\n  ...\n}\n```\n\nThat way you just unpack the value and check at the call site if it has the type you were expecting.\n\nWhat do you think?",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d94ad65_3c558d51",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T21:01:03Z",
+      "side": 1,
+      "message": "The ref based param created to avoid generating result always and user can specify what is expecting from call. Returns expecting that it always has to be made and in predefined type.\n\nI am not redesign to lib as it possible it will be fully replaced with new TLW.",
+      "parentUuid": "28dba920_bd766963",
       "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
