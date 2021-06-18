@@ -71,6 +71,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f615282_06bdd3ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T18:03:42Z",
+      "side": 1,
+      "message": "I am working on the changes requested, in the meantime I reply to some of the comments.",
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e71953_befa0cb0",
@@ -84,6 +101,30 @@
       "writtenOn": "2021-06-18T01:46:20Z",
       "side": 1,
       "message": "I\u0027m not sure about this. How could the user do that?",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 84
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b488b67_f9c4a37e",
+        "filename": "go/src/infra/tools/result_adapter/cmd_go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T18:03:42Z",
+      "side": 1,
+      "message": "I think I meant talk to resultdb.recorder directly. Does that make more sense?",
+      "parentUuid": "97e71953_befa0cb0",
       "range": {
         "startLine": 27,
         "startChar": 3,
@@ -189,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bea5bd70_06cb70ab",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T18:03:42Z",
+      "side": 1,
+      "message": "Yes. In a previous version I tried to split the output by test, but since every test running simultaneously competed for access to stdout, very often the output of one test would end up in the output of another.",
+      "parentUuid": "ff3802f9_6f40e454",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 15
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a9c8133_d3402c8f",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
@@ -235,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2773f307_67cfb1ec",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T18:03:42Z",
+      "side": 1,
+      "message": "I forgot to remove this. Previously I tried to detect when a test was interrupted based on the output containing \"signal: interrupt\" but I found that this was not reliable due to the mixing-up of the tests\u0027 outputs. Will remove in next patchset.",
+      "parentUuid": "1dc49375_6621fd57",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f23728db_6393ba96",
         "filename": "go/src/infra/tools/result_adapter/go.go",
         "patchSetId": 1
@@ -246,6 +335,30 @@
       "writtenOn": "2021-06-18T01:46:20Z",
       "side": 1,
       "message": "so in this case tr.Result would be \"\"? And in testRecordsToTestProtos we\u0027ll have to rely on the parent\u0027s Result to determine tr.Result?",
+      "range": {
+        "startLine": 227,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 15
+      },
+      "revId": "a87582e77bbe1bdc4273cb7904df31d4d34b0993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a555df_80aea161",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-06-18T18:03:42Z",
+      "side": 1,
+      "message": "Actually there\u0027s multiple events per Record, and the status is given in only one of them. So events that have \"Action\":\"output\" do not have a status, a later event will, separately.\n\nThe only thing we rely on the parent for is the output.\n\nThe parent\u0027s status is only used in the rare cases where a test does not have a status. (I have seen it a few times when test2json fails to parse the output of one test because it\u0027s embedded in another, but very rarely).\n\nShort of always serializing tests, I am not sure what else we can do. Though I think if we serialized the tests we could more correctly split the output by tests.\n\nMy theory is that we could run several packages in parallel, but each package will run its tests in sequence, and so would goconvey, but I haven\u0027t experimented with that yet. (Perhaps later?)",
+      "parentUuid": "f23728db_6393ba96",
       "range": {
         "startLine": 227,
         "startChar": 1,
