@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a98b9b_506977bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d8dec1_947310aa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/bquploader/uploader.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "nit: you\u0027re creating records with 1000 size, but not when uploader is first created.  I don\u0027t think it matters too much either way, but better to be consistent.",
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b8de33_b6429f97",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "s//It is the caller\u0027s",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a71d4a9_c123dbe7",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "Add:\n\nbecause we have to tolerate log file rotation.",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f1ec91_810892d9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/internal/filetailer/filetailer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "s/form/from",
+      "range": {
+        "startLine": 55,
+        "startChar": 55,
+        "endLine": 55,
+        "endChar": 59
+      },
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a862fe7f_b1d06075",
+        "filename": "go/src/infra/cros/cmd/caching-backend/nginx-access-log-metrics/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:56:07Z",
+      "side": 1,
+      "message": "needs a doc comment, what kind of path (URL), ignored for what (metrics)?",
+      "revId": "4c09abfc58d6e221a01c683c33e5f3bfa8ffe41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
