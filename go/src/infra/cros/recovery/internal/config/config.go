@@ -6,108 +6,219 @@
 package config
 
 import (
+	"context"
+	"encoding/json"
+	"io"
+	"log"
+	"strings"
+
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/plan"
 )
 
-// TODO(otabek@): Implement logic to load config from file.
-// TODO(otabek@): Implement default plans.
-// TODO(otabek@): Implement verification of actions loop.
-
 // LoadPlans loads plans from the config.
-func LoadPlans(planNames []string) (map[string]*plan.Plan, error) {
-	pm := make(map[string]*plan.Plan)
-	for _, name := range planNames {
-		p, err := createPlan(name)
+// Steps:
+// 1) Read default or custom configuration.
+// 2) Parse plan's data one-by-one.
+// 3) Collect and convert plan's actions.
+// 4) Create plan and check verifies.
+func LoadPlans(ctx context.Context, planNames []string, cr io.Reader) (plans []*plan.Plan, err error) {
+	var data []byte
+	if cr != nil {
+		log.Printf("Load plans: use custom configuration.")
+		data, err = io.ReadAll(cr)
 		if err != nil {
-			return nil, errors.Annotate(err, "load plans").Err()
+			return plans, errors.Annotate(err, "load plans").Err()
 		}
-		pm[p.Name] = p
+	} else {
+		log.Printf("Load plans: use default configuration.")
+		data = []byte(defaultPlans)
 	}
-	return pm, nil
+	var config map[string]interface{}
+	if err := json.Unmarshal(data, &config); err != nil {
+		return plans, errors.Annotate(err, "load plans").Err()
+	}
+	for _, planName := range planNames {
+		log.Printf("Load plan %q: started.", planName)
+		j, ok := config[planName]
+		if !ok {
+			return plans, errors.Reason("load plans: plan %q not found", planName).Err()
+		}
+		var p *plan.Plan
+		if p, err = parsePlan(planName, j.(map[string]interface{})); err != nil {
+			return plans, errors.Annotate(err, "load plans").Err()
+		}
+		plans = append(plans, p)
+		log.Printf("Load plan %q: finished.", planName)
+	}
+	return plans, nil
 }
 
-func createPlan(name string) (*plan.Plan, error) {
-	// TODO(otabek@): Extract struct as proto based on design and load them like from file.
-	actions := []struct {
-		Name         string
-		ExecName     string
-		Dependencies []string
-		Recoveries   []string
-		AllowFail    bool
-	}{
-		{
-			Name: "servo_host_ping",
-		},
-		{
-			Name: "servo_host_ssh",
-			Dependencies: []string{
-				"servo_host_ping",
-			},
-		},
-		{
-			Name:     "always_pass",
-			ExecName: "sample_pass",
-		},
-		{
-			Name:      "always_fail",
-			ExecName:  "sample_fail",
-			AllowFail: true,
-			Recoveries: []string{
-				"always_pass",
-			},
-		},
-		{
-			Name: "dut_ping",
-		},
-		{
-			Name: "dut_ssh",
-			Dependencies: []string{
-				"dut_ping",
-			},
-		},
-	}
-	am := make(map[string]*plan.Action)
-	for _, as := range actions {
-		if _, ok := am[as.Name]; ok {
-			return nil, errors.Reason("create plan %q: duplicate action %q", name, as.Name).Err()
-		}
-		a := &plan.Action{
-			Name:      as.Name,
-			ExecName:  as.Name,
-			AllowFail: false,
-		}
-		if as.ExecName != "" {
-			a.ExecName = as.ExecName
-		}
-		if as.AllowFail {
-			a.AllowFail = true
-		}
-		for _, d := range as.Dependencies {
-			da, ok := am[d]
-			if !ok {
-				return nil, errors.Reason("create plan %q: dependency %q need to be described in actions before usage", name, d).Err()
+// parsePlan parses and converts data expected plan.
+func parsePlan(name string, j map[string]interface{}) (p *plan.Plan, err error) {
+	var verifiers []string
+	var allowFail bool
+	actions := make(map[string]*plan.Action)
+	for k, v := range j {
+		switch k {
+		case "actions":
+			actions, err = parseActions(v.(map[string]interface{}))
+			if err != nil {
+				return nil, errors.Annotate(err, "parse plan %q", name).Err()
 			}
-			a.Dependencies = append(a.Dependencies, da)
+		case "verifiers":
+			verifiers = readStringSlice(v.([]interface{}))
+		case "allow_fail":
+			allowFail = readBool(v)
 		}
-		am[a.Name] = a
 	}
-	p := &plan.Plan{
+	p = &plan.Plan{
 		Name:      name,
-		AllowFail: false,
+		AllowFail: allowFail,
 	}
-	planVerifiers := []string{
-		"always_fail",
-		"dut_ping",
-		"dut_ssh",
-	}
-	for _, v := range planVerifiers {
-		a, ok := am[v]
+	for _, v := range verifiers {
+		if v == "" {
+			// Skip verifier with empty name as it can be just mistake.
+			continue
+		}
+		a, ok := actions[v]
 		if !ok {
-			return nil, errors.Reason("create plan %q: verifier %q is not described in actions", name, v).Err()
+			a = createEmptyAction(v)
+			actions[v] = a
+		} else {
+			// TODO(otabek@): Implement verification of actions loop.
 		}
 		p.Verifiers = append(p.Verifiers, a)
 	}
 	return p, nil
+}
+
+// action holds json representation of the action from config file.
+type action struct {
+	name         string
+	execName     string
+	dependencies []string
+	recoveries   []string
+	allowFail    bool
+}
+
+// parseActions parses and converts data to map of actions available in the plan.
+func parseActions(j map[string]interface{}) (map[string]*plan.Action, error) {
+	am := make(map[string]*action)
+	for k, v := range j {
+		if k == "" {
+			// Skip action with empty name.
+			continue
+		}
+		a := parseAction(k, v.(map[string]interface{}))
+		if _, ok := am[a.name]; ok {
+			return nil, errors.Reason("parse actions: duplicate action %q", a.name).Err()
+		}
+		am[a.name] = a
+	}
+	actions := make(map[string]*plan.Action)
+	if len(am) == 0 {
+		// No actions to convert.
+		// Always return initialize map as it still can be used later.
+		return actions, nil
+	}
+	for _, as := range am {
+		a := &plan.Action{
+			Name:      as.name,
+			ExecName:  as.execName,
+			AllowFail: as.allowFail,
+		}
+		if a.ExecName == "" {
+			a.ExecName = a.Name
+		}
+		actions[a.Name] = a
+	}
+	for _, a := range actions {
+		as, ok := am[a.Name]
+		if !ok {
+			// We do not have json representation of action if it added during checking dependencies of recoveries actions.
+			// Added actions are empty and without dependencies and recovery actions.
+			continue
+		}
+		for _, d := range as.dependencies {
+			if d == a.Name {
+				return nil, errors.Reason("convert actions: found self-looped dependency %q", d).Err()
+			}
+			da, ok := actions[d]
+			if !ok {
+				da = createEmptyAction(d)
+				actions[d] = da
+			}
+			a.Dependencies = append(a.Dependencies, da)
+		}
+		for _, r := range as.recoveries {
+			if r == a.Name {
+				return nil, errors.Reason("convert actions: found self-looped recovery action %q", r).Err()
+			}
+			ra, ok := actions[r]
+			if !ok {
+				ra = createEmptyAction(r)
+				actions[r] = ra
+			}
+			a.Recoveries = append(a.Recoveries, ra)
+		}
+	}
+	return actions, nil
+}
+
+// parseAction parses action data for local representation.
+func parseAction(name string, j map[string]interface{}) *action {
+	// TODO(otabek@): Add support fo custom configured action.
+	a := &action{
+		name: name,
+	}
+	for k, v := range j {
+		switch k {
+		case "dependencies":
+			a.dependencies = readStringSlice(v.([]interface{}))
+		case "recoveries":
+			a.recoveries = readStringSlice(v.([]interface{}))
+		case "exec_name":
+			switch v.(type) {
+			case string:
+				a.execName = v.(string)
+			}
+		case "allow_fail":
+			a.allowFail = readBool(v)
+		}
+	}
+	return a
+}
+
+// createEmptyAction creates empty action without dependencies and recoveries.
+// The empty action can be created if the name of action was used in dependencies/recoveries/verifiers but was not described in actions.
+func createEmptyAction(name string) *plan.Action {
+	return &plan.Action{
+		Name:      name,
+		ExecName:  name,
+		AllowFail: false,
+	}
+}
+
+func readStringSlice(s []interface{}) (r []string) {
+	for _, v := range s {
+		switch v.(type) {
+		case string:
+			r = append(r, v.(string))
+		}
+	}
+	return
+}
+
+func readBool(v interface{}) bool {
+	switch v.(type) {
+	case bool:
+		return v.(bool)
+	case string:
+		return strings.ToLower(v.(string)) == "true"
+	case int:
+		return v.(int) == 1
+	}
+	return false
 }
