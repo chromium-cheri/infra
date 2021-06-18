@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620153a8_0009a5dd",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please validate the inputs.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abd209c_5725e5ce",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please include an example for what kind of format an array or something else would stringify into.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb6a0ca_1f10bc64",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Do code and reason need to be publicly exported?",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7998c6d9_f1236041",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Can you change this to detect that i is in range rather than checking\nwhether it is outside the range?\n\ne.g.\n\n```\nif inRange :\u003d math.MinInt32 \u003c\u003d i \u0026\u0026 i \u003c\u003d math.MaxInt32; !inRange {\n   // error\n}\n// format the integer\n```",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0756588_e09e0f86",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "This name is confusing. Why is this function not called `parseFloat` or similar?",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f16cce1_85387868",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "nit: Consider\n\n```\nif kind :\u003d reflect.TypeOf(in).Kind(); kind \u003d\u003d reflect.Slice || kind \u003d\u003d reflect.Array {\n// ...\n}\n```",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5350b8_a57db9cf",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please use the struct field names.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036f9eac_84899ab0",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please use the struct field names.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dc7b1c_bb93773b",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please remove this comment or explain why it is commented out.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0964702_49bf83b7",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "Please remove this comment or explain why it is commented out.",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dba920_bd766963",
+        "filename": "go/src/infra/cros/recovery/internal/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T17:56:01Z",
+      "side": 1,
+      "message": "I have sort of a broad question.\n\nRight now, unpackValue, unpack, and run take an output parameter and then inspect its type.\n\nThere does not seem to be any overlap, though, in the string representations of the different types.\n\nIt might simplify the API to change this to\n\n```\nfunc unpackValue(val) (interface{}, error) {\n  ...\n}\n```\n\nThat way you just unpack the value and check at the call site if it has the type you were expecting.\n\nWhat do you think?",
+      "revId": "7c6ab679703f6b13ec8d21f55ad02cbb1dfd2aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
