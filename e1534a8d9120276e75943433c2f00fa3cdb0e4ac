@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10a8c01_9e4a421f",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "Please ignore changes in this file as next CL fully re-write this file.\n\nThe changes here just to support local testing.",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e583888_4884ba43",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-06-18T01:52:49Z",
       "side": 1,
       "message": "What is this struct for? Assuming it\u0027s actions loaded from config file but plan.Action doesn\u0027t have Recoveries.",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df504a00_3d4f13c9",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "Fixed in the next CL. Please ignore this file in this CL.",
+      "parentUuid": "8e583888_4884ba43",
       "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -41,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbc71c5_0fb7f7f1",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "Fixed in the next CL. Please ignore this file in this CL.",
+      "parentUuid": "b00e3e34_1b2d479e",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18fd711d_2e46de36",
@@ -54,6 +113,24 @@
       "writtenOn": "2021-06-18T01:52:49Z",
       "side": 1,
       "message": "Merge this into constructor?",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fc31b2_4f7d5abb",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "Fixed in the next CL. Please ignore this file in this CL.",
+      "parentUuid": "18fd711d_2e46de36",
       "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37589f02_616f015c",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "Fixed in the next CL. Please ignore this file in this CL.",
+      "parentUuid": "17e2fa97_fb08ec7c",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb259f43_877064f1",
@@ -88,6 +183,24 @@
       "writtenOn": "2021-06-18T01:52:49Z",
       "side": 1,
       "message": "Have you consider cache result direct in the Action struct?\n\nAlso what do we expect to cache in recoveries here, given it\u0027s a map of map it not very obvious to reader what we will put in here.",
+      "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3ca61d_a16fa83a",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:28:12Z",
+      "side": 1,
+      "message": "1) As the same plan can be used for more than one DUT it is not good to keep it i action.\n2) Caching is only running related ability as action has always run if anybody asking to do so.\n\ndropping second cache. it will be added later. Forgot to delete when checked structure.",
+      "parentUuid": "eb259f43_877064f1",
       "revId": "e1534a8d9120276e75943433c2f00fa3cdb0e4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
