@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "290ae3d1_0f97d0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:07:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "29531ab2_58e59324",
+      "revId": "c8f1bb3cac599b41091e028bdaf2c29f5b9de942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3f36fc_8bce91f6",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-15T22:40:23Z",
       "side": 1,
       "message": "Don\u0027t do this",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "c8f1bb3cac599b41091e028bdaf2c29f5b9de942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd0a333_fe7ba5f0",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:07:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc3f36fc_8bce91f6",
       "range": {
         "startLine": 45,
         "startChar": 2,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda96c42_0466f102",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:07:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "065a7e03_98dbbe4b",
+      "revId": "c8f1bb3cac599b41091e028bdaf2c29f5b9de942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f25ab9ba_6f0fcb4d",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-06-15T22:40:23Z",
       "side": 1,
       "message": "recommend shadowing the same variable so there\u0027s no risk of using the wrong one.\n\n c :\u003d c",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "c8f1bb3cac599b41091e028bdaf2c29f5b9de942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c829fd28_eecb33ac",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-18T04:07:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f25ab9ba_6f0fcb4d",
       "range": {
         "startLine": 44,
         "startChar": 2,
