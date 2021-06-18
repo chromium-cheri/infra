@@ -13,6 +13,7 @@ import (
 	"reflect"
 
 	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
@@ -58,4 +59,31 @@ func marshalBBRecord(res *skylab_test_runner.Result) (string, error) {
 	writer.Close()
 	encodedString := base64.StdEncoding.EncodeToString(compressed.Bytes())
 	return encodedString, nil
+}
+
+var bbRecordMarshaler = &jsonpb.Marshaler{
+	Indent: "    ",
+}
+
+// JSONEncodeBBRecord takes a Skylab test runner result and encodes it as JSON.
+func JSONEncodeBBRecord(res *skylab_test_runner.Result) (string, error) {
+	msg, err := bbRecordMarshaler.MarshalToString(res)
+	if err != nil {
+		return "", err
+	}
+	return msg, nil
+}
+
+func ExtractGSURL(res *skylab_test_runner.Result) (string, error) {
+	if res == nil {
+		return "", errors.New("ExtractGSUrl: res cannot be nil")
+	}
+	return res.GetLogData().GetGsUrl(), nil
+}
+
+func ExtractStainlessURL(res *skylab_test_runner.Result) (string, error) {
+	if res == nil {
+		return "", errors.New("ExtractGSUrl: res cannot be nil")
+	}
+	return res.GetLogData().GetStainlessUrl(), nil
 }
