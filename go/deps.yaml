@@ -82,7 +82,6 @@ import:
   subpackages:
   - encoding/json5
 - package: golang.org/x/net
-  # The next version uses errors.Is(...) and no longer works on GAE go113.
   version: 7fd8e65b642006927f6cec5cb4241df7f98a2210
   repo: https://go.googlesource.com/net.git
 - package: golang.org/x/text
@@ -129,6 +128,7 @@ import:
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
+  - bigquery
   - compute/metadata
   - pubsub
   - storage
@@ -552,9 +552,8 @@ import:
   version: ~2.5.1
   repo: https://chromium.googlesource.com/external/github.com/square/go-jose.git
 - package: github.com/bmatcuk/doublestar
-  repo: https://chromium.googlesource.com/external/github.com/bmatcuk/doublestar.git
-  # The next revision uses io/fs which breaks our OSX builds running on go1.15.
   version: 1e1bcf73ccd3edeb5de9fb61925a0d79fcc5d9df
+  repo: https://chromium.googlesource.com/external/github.com/bmatcuk/doublestar.git
 - package: github.com/dgraph-io/badger/v3
   version: master
   repo: https://chromium.googlesource.com/external/github.com/dgraph-io/badger.git
@@ -575,12 +574,13 @@ import:
 - package: github.com/google/flatbuffers
   repo: https://chromium.googlesource.com/external/github.com/google/flatbuffers.git
 - package: github.com/otiai10/copy
-  repo: https://chromium.googlesource.com/external/github.com/otiai10/copy.git
   version: upstream/main
-- package: github.com/google/tink/go
+  repo: https://chromium.googlesource.com/external/github.com/otiai10/copy.git
+- package: github.com/google/tink
   version: upstream/master
   repo: https://chromium.googlesource.com/external/github.com/google/tink.git
   subpackages:
+  - go
   - go
 - package: gonum.org/v1/gonum
   version: upstream/v0.9.1
@@ -592,3 +592,48 @@ import:
   repo: https://chromium.googlesource.com/external/github.com/aclements/go-moremath.git
   subpackages:
   - stats
+- package: k8s.io/client-go
+  version: upstream/v0.18.0
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes/client-go.git
+- package: k8s.io/api
+  version: upstream/v0.18.0
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes/api.git
+- package: k8s.io/apimachinery
+  version: upstream/v0.18.0
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes/apimachinery.git
+- package: github.com/google/gofuzz
+  version: upstream/v1.1.0
+  repo: https://chromium.googlesource.com/external/github.com/google/gofuzz.git
+- package: github.com/googleapis/gnostic
+  version: upstream/v0.1.0
+  repo: https://chromium.googlesource.com/external/github.com/google/gnostic.git
+  subpackages:
+  - OpenAPIv2
+- package: github.com/json-iterator/go
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/json-iterator/go.git
+- package: github.com/modern-go/concurrent
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/modern-go/concurrent.git
+- package: github.com/modern-go/reflect2
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/modern-go/reflect2.git
+- package: gopkg.in/inf.v0
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/go-inf/inf.git
+- package: k8s.io/klog
+  version: upstream/v1.0.0
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes/klog.git
+- package: k8s.io/utils
+  version: upstream/master
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes/utils.git
+  subpackages:
+  - integer
+- package: sigs.k8s.io/structured-merge-diff
+  version: upstream/v3.0.0
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes-sigs/structured-merge-diff.git
+  subpackages:
+  - v3/value
+- package: sigs.k8s.io/yaml
+  repo: https://chromium.googlesource.com/external/github.com/kubernetes-sigs/yaml.git
+  version: upstream/master
