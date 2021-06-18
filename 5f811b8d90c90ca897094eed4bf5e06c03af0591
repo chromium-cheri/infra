@@ -16,6 +16,132 @@
       "message": "friendly ping.",
       "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ed3de6_bb2eed5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf55ab93_16b57b65",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "not at top of file\n\n\"see the documentation for buildBucketSafetyMarginSeconds.\" is sufficient with basic text search",
+      "range": {
+        "startLine": 107,
+        "startChar": 79,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3786c5_25204b1d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "s/request.name/request name/\n\n?",
+      "range": {
+        "startLine": 197,
+        "startChar": 85,
+        "endLine": 197,
+        "endChar": 97
+      },
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597f3516_3eeb48b6",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "s/bigquery/BigQuery/",
+      "range": {
+        "startLine": 197,
+        "startChar": 28,
+        "endLine": 197,
+        "endChar": 36
+      },
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db01ad54_46efe62f",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "returns a random task matching the query parameters?",
+      "range": {
+        "startLine": 197,
+        "startChar": 68,
+        "endLine": 197,
+        "endChar": 79
+      },
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f31683_e44f3179",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-18T20:01:18Z",
+      "side": 1,
+      "message": "copy 3600 comment here?",
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
