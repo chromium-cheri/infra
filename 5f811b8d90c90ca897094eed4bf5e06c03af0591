@@ -238,6 +238,24 @@
       "message": "copy 3600 comment here?",
       "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a0e5db_c042ea94",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/queries.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-18T21:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f31683_e44f3179",
+      "revId": "5f811b8d90c90ca897094eed4bf5e06c03af0591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
