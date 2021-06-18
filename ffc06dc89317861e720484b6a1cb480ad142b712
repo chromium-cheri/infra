@@ -33,6 +33,24 @@
       "message": "Will this run into indexing error ever?",
       "revId": "ffc06dc89317861e720484b6a1cb480ad142b712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef8a86a_695a6f64",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-18T21:06:13Z",
+      "side": 1,
+      "message": "It should not https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/unifiedfleet/app/model/registration/asset.go;l\u003d182?q\u003dBatchUpdateAssets\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "418c967a_ff869cc9",
+      "revId": "ffc06dc89317861e720484b6a1cb480ad142b712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
