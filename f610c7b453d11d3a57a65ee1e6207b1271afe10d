@@ -46,6 +46,30 @@
       },
       "revId": "f610c7b453d11d3a57a65ee1e6207b1271afe10d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6136de87_e0740db9",
+        "filename": "go/src/infra/cros/internal/repo/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-06-18T16:31:04Z",
+      "side": 0,
+      "message": "Looks like the manifests are copied around a lot (at least in tests), and fixing all the \"copy lock by value\" vets will be annoying.",
+      "parentUuid": "75764db7_e034ae87",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "f610c7b453d11d3a57a65ee1e6207b1271afe10d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
