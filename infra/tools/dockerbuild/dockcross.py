@@ -267,6 +267,16 @@ class Builder(object):
         st = os.stat(dx.bin)
         os.chmod(dx.bin, st.st_mode | stat.S_IEXEC)
 
+        # HACK HACK HACK: strip some undesirable stuff from the script.
+        with open(dx.bin, 'r') as f:
+          script_contents = f.readlines()
+        script_contents = [
+            l if '${USER_IDS[@]}' not in l else '    -u $(id -u):$(id -g) \\'
+            for l in script_contents
+        ]
+        with open(dx.bin, 'w') as f:
+          f.writelines(script_contents)
+
     return dx
 
   def _pull_image(self, identifier):
