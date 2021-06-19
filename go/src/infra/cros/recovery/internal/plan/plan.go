@@ -1,0 +1,61 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package plan provides struts and functionality to use plans and actions.
+package plan
+
+import (
+	"context"
+	"log"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/plan/execs"
+)
+
+// Plan describes a recovery plan, including the verification actions used to determine success.
+type Plan struct {
+	// Unique name.
+	// Can be used only predefined names of plans.
+	// Example: PlanVerifyDUT, PlanVerifyDUTWithServo
+	Name string
+	// List of verifiers used to determine success.
+	Verifiers []*Action
+	// If set true then the plan is allowed to fail without affecting the final result.
+	AllowFail bool
+}
+
+// Run runs the recovery plan.
+func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
+	log.Printf("Run plan %q: started.", p.Name)
+	c := newRunCache()
+	defer c.close()
+	// TODO(otabek@): Add start-over loop if any recovery action was used and passed.
+	for _, v := range p.Verifiers {
+		if r, ok := c.getActionError(v); ok {
+			if r == nil {
+				log.Printf("Verifier %q: pass (cached).", v.Name)
+				continue
+			} else if v.AllowFail {
+				log.Printf("Verifier %q: fail (cached). Error: %s", v.Name, r)
+				log.Printf("Continue to next verifier as %q is allowed to fail.", v.Name)
+				continue
+			}
+			return errors.Annotate(r, "run plan %q: fail (cached)", v.Name).Err()
+		}
+		if err := v.run(ctx, c, args); err != nil {
+			if v.AllowFail {
+				log.Printf("Verifier %q: fail. Error: %s", v.Name, err)
+				log.Printf("Continue to next verifier as %q is allowed to fail.", v.Name)
+			} else {
+				return errors.Annotate(err, "run plan %q", p.Name).Err()
+			}
+		} else {
+			log.Printf("Verifier %q: finished successfully.", v.Name)
+		}
+		// TODO(otabek@): Add logic to reset cache if recovery actions used during running.
+	}
+	log.Printf("Plan %q: finished successfully.", p.Name)
+	return nil
+}

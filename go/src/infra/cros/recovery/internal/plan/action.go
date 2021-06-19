@@ -1,0 +1,98 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package plan
+
+import (
+	"context"
+	"log"
+
+	"go.chromium.org/luci/common/errors"
+
+	"infra/cros/recovery/internal/plan/execs"
+)
+
+// Action represents a recovery action, which can perform either a verification action or a repair action.
+type Action struct {
+	// Unique human readable short name of the action.
+	// Please use names in lowercase and only alphanumeric symbols with underscore.
+	// Names must be unique within a plan.
+	// Example: dut_ping, dut_ssh, rpm_cycle, servod_echo.
+	Name string
+	// Name of the Exec function to use.
+	// The name of action will be used if not provided.
+	ExecName string
+	// List of actions has to pass to allow start execution of this action.
+	Dependencies []*Action
+	// List of actions used to recover this action if it is fail.
+	Recoveries []*Action
+	// If set true then the action is allowed to fail without affecting the plan result.
+	// If the action has recovery actions they will be tried and if action still fail it will be skipped.
+	AllowFail bool
+	// Strategy describes when keep result of action in the cache.
+	// If set to never then action will run every time.
+	CacheStrategy CacheStrategy
+}
+
+// CacheStrategy specifies when keep result.
+type CacheStrategy string
+
+const (
+	// The result is always cached.
+	CacheStrategyAlways CacheStrategy = "ALWAYS"
+	// The result is never cached.
+	CacheStrategyNever CacheStrategy = "NEVER"
+)
+
+// runAction represents recursive executable function to run single action with dependencies and recoveries.
+func (a *Action) run(ctx context.Context, c *runCache, args *execs.RunArgs) error {
+	log.Printf("Run action %q: started.", a.Name)
+	if err := a.runDependencies(ctx, c, args); err != nil {
+		c.actionFail(a, err)
+		return errors.Annotate(err, "run action %q", a.Name).Err()
+	}
+	if err := execs.Run(ctx, a.ExecName, args); err != nil {
+		// TODO(otabek@): Add logic to try to recover the failure.
+		c.actionFail(a, err)
+		return errors.Annotate(err, "run action %q", a.Name).Err()
+	}
+	c.actionPass(a)
+	return nil
+}
+
+// runActionDependencies runs dependencies of the action.
+func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.RunArgs) error {
+	if len(a.Dependencies) > 0 {
+		for _, dep := range a.Dependencies {
+			log.Printf("Run dependency %q: started.", dep.Name)
+			if r, ok := c.getActionError(dep); ok {
+				if r == nil {
+					log.Printf("Dependency %q: pass (cached).", dep.Name)
+					continue
+				} else if dep.AllowFail {
+					log.Printf("Dependency %q: fail (cached). Error: %s", dep.Name, r)
+					log.Printf("Continue to next dependency as %q is allowed to fail.", dep.Name)
+					continue
+				}
+				return errors.Annotate(r, "run dependency %q: fail (cached)", dep.Name).Err()
+			}
+			if err := dep.run(ctx, c, args); err != nil {
+				if dep.AllowFail {
+					log.Printf("Dependency %q: fail. Error: %s", dep.Name, err)
+					log.Printf("Continue to next dependency as %q is allowed to fail.", dep.Name)
+				} else {
+					return errors.Annotate(err, "run dependency %q", dep.Name).Err()
+				}
+			} else {
+				log.Printf("Dependency %q: finished successfully.", dep.Name)
+			}
+		}
+	}
+	return nil
+}
+
+// allowCache returns whether the caching strategy is set to "Always".
+func (a *Action) allowCache() bool {
+	return a.CacheStrategy == CacheStrategyAlways
+}
