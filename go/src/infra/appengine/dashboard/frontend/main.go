@@ -8,78 +8,77 @@ import (
 	"context"
 	"html/template"
 	"net/http"
-	"strconv"
 	"time"
 
-	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/gae/service/info"
-	"go.chromium.org/luci/grpc/discovery"
 	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/encryptedcookies"
+	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/secrets"
 	"go.chromium.org/luci/server/templates"
-	"google.golang.org/appengine"
+
+	// Using datastore for user sessions.
+	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 
 	dashpb "infra/appengine/dashboard/api/dashboard"
 )
 
 const authGroup = "chopsdash-access"
 
-var templateBundle = &templates.Bundle{
-	Loader:    templates.FileSystemLoader("templates"),
-	DebugMode: info.IsDevAppServer,
-	FuncMap: template.FuncMap{
-		"fmtDate": func(date time.Time) string {
-			return date.Format("1-2-2006")
-		},
-	},
-}
-
-func newRPCServer() *prpc.Server {
-	return &prpc.Server{
-		AccessControl: func(c context.Context, origin string) bool {
-			return true
-		},
-		Authenticator: &auth.Authenticator{
-			Methods: []auth.Method{server.CookieAuth},
+// prepareTemplates configures templates.Bundle used by all UI handlers.
+func prepareTemplates(opts *server.Options) *templates.Bundle {
+	return &templates.Bundle{
+		Loader:    templates.FileSystemLoader("templates"),
+		DebugMode: func(context.Context) bool { return !opts.Prod },
+		FuncMap: template.FuncMap{
+			"fmtDate": func(date time.Time) string {
+				return date.Format("1-2-2006")
+			},
 		},
 	}
+
 }
 
-func pageBase() router.MiddlewareChain {
+func pageBase(srv *server.Server) router.MiddlewareChain {
 	a := auth.Authenticator{
 		Methods: []auth.Method{
-			&server.OAuth2Method{Scopes: []string{server.EmailScope}},
-			&server.InboundAppIDAuthMethod{},
-			server.CookieAuth,
+			&auth.GoogleOAuth2Method{Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"}},
+			srv.CookieAuth,
 		},
 	}
 	return standard.Base().Extend(a.GetMiddleware()).Extend(
-		templates.WithTemplates(templateBundle),
+		templates.WithTemplates(prepareTemplates(&srv.Options)),
 	)
 }
 
 func main() {
-	r := router.New()
-	standard.InstallHandlers(r)
-	r.GET("/", pageBase(), dashboard)
-	http.DefaultServeMux.Handle("/", r)
 
-	r.GET("/old", pageBase(), oldDashboard)
-	http.DefaultServeMux.Handle("/old", r)
+	modules := []module.Module{
+		encryptedcookies.NewModuleFromFlags(),
+		secrets.NewModuleFromFlags(),
+	}
 
-	api := newRPCServer()
-	dashpb.RegisterChopsServiceStatusServer(api, &dashboardService{})
-	dashpb.RegisterChopsAnnouncementsServer(api, &dashpb.DecoratedChopsAnnouncements{
-		Service: &announcementsServiceImpl{},
-		Prelude: announcementsPrelude,
+	server.Main(nil, modules, func(srv *server.Server) error {
+		// When running locally, serve static files ourself.
+		if !srv.Options.Prod {
+			srv.Routes.Static("/static", router.MiddlewareChain{}, http.Dir("./static"))
+		}
+
+		dashpb.RegisterChopsServiceStatusServer(srv.PRPC, &dashboardService{})
+		dashpb.RegisterChopsAnnouncementsServer(srv.PRPC, &dashpb.DecoratedChopsAnnouncements{
+			Service: &announcementsServiceImpl{},
+			Prelude: announcementsPrelude,
+		})
+		srv.PRPC.AccessControl = prpc.AllowOriginAll
+		srv.Routes.GET("/", pageBase(srv), dashboard)
+
+		return nil
 	})
-	discovery.Enable(api)
-	api.InstallHandlers(r, standard.Base())
-	appengine.Main()
 }
 
 func dashboard(ctx *router.Context) {
@@ -130,51 +129,5 @@ func dashboard(ctx *router.Context) {
 		"IsTrooper":  isTrooper,
 		"LoginURL":   loginURL,
 		"LogoutURL":  logoutURL,
-	})
-}
-
-func oldDashboard(ctx *router.Context) {
-	c, w, r := ctx.Context, ctx.Writer, ctx.Request
-	if err := r.ParseForm(); err != nil {
-		http.Error(w, "Failed to parse form",
-			http.StatusInternalServerError)
-		return
-	}
-	upto := r.Form.Get("upto")
-	lastDate := time.Now()
-	if upto != "" {
-		unixInt, err := strconv.ParseInt(upto, 10, 64)
-		if err != nil {
-			logging.Infof(c, "%v, %v", err, lastDate)
-			http.Error(w, "failed to parse \"upto\" date paramater",
-				http.StatusBadRequest)
-			return
-		}
-		dateFromParams := time.Unix(unixInt, 0)
-		lastDate = dateFromParams
-	}
-
-	dates := []time.Time{}
-	for i := 6; i >= 0; i-- {
-		dates = append(dates, lastDate.AddDate(0, 0, -i))
-	}
-
-	// Lower limit of date span is pushed back for timezones that are behind
-	// UTC and may have a current time that is still one calendar day behind the UTC
-	// day. Incidents from the query that are too far back are filtered out
-	// in the front end when all Dates are local.
-	firstDateCushion := dates[0].AddDate(0, 0, -1)
-	sla, nonSLA, err := createServicesPageData(c, firstDateCushion, lastDate)
-	if err != nil {
-		http.Error(w, "failed to create Services page data, see logs",
-			http.StatusInternalServerError)
-		return
-	}
-
-	templates.MustRender(c, w, "pages/dash.tmpl", templates.Args{
-		"ChopsServices":  sla,
-		"NonSLAServices": nonSLA,
-		"Dates":          dates,
-		"LastDate":       dates[6],
 	})
 }

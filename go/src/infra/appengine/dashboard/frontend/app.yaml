@@ -1,5 +1,13 @@
-application: chopsdash
-runtime: go111
+service: default
+runtime: go115
+
+luci_gae_vars:
+  chopsdash:
+    OAUTH_CLIENT_ID: 675659380192-5ppotpdoss3shoncsdud2c0c1mvol8bs.apps.googleusercontent.com
+    OAUTH_CLIENT_SECRET: sm://oauth-client-secret
+    OAUTH_REDIRECT_URL: https://chopsdash.appspot.com/auth/openid/callback
+    TINK_AEAD_KEY: sm://tink-aead-primary
+
 
 handlers:
 - url: /static
@@ -24,3 +32,11 @@ handlers:
 - url: /.*
   script: auto
   secure: always
+
+
+entrypoint: >
+  main
+  -encrypted-cookies-tink-aead-key sm://tink-aead-primary
+  -encrypted-cookies-client-id ${OAUTH_CLIENT_ID}
+  -encrypted-cookies-client-secret sm://oauth-client-secret
+  -encrypted-cookies-redirect-url ${OAUTH_REDIRECT_URL}

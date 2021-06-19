@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/router"
@@ -46,7 +47,7 @@ func TestDashboard(t *testing.T) {
 				Identity: "user:user@example.com",
 			}
 			c = auth.WithState(c, authState)
-			c = templates.Use(c, templateBundle, nil)
+			c = templates.Use(c, prepareTemplates(&server.Options{}), nil)
 
 			Convey("not-googler", func() {
 				dashboard(&router.Context{
