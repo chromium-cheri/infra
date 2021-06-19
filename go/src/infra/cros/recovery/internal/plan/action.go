@@ -6,6 +6,7 @@ package plan
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"go.chromium.org/luci/common/errors"
@@ -90,6 +91,24 @@ func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.R
 		}
 	}
 	return nil
+}
+
+// print prints the action structure recursively.
+func (a *Action) print(prefix string) string {
+	ap := fmt.Sprintf("Action %q, Exec: %s, AllowFail: %v,", a.Name, a.ExecName, a.AllowFail)
+	if len(a.Dependencies) > 0 {
+		ap += fmt.Sprintf("%sDependencies:", prefix)
+		for i, d := range a.Dependencies {
+			ap += fmt.Sprintf("%s%d: %s", prefix, i, d.print(prefix+"  "))
+		}
+	}
+	if len(a.Recoveries) > 0 {
+		ap += fmt.Sprintf("%sRecoveries:", prefix)
+		for i, r := range a.Recoveries {
+			ap += fmt.Sprintf("%s%d: %s", prefix, i, r.print(prefix+"  "))
+		}
+	}
+	return ap
 }
 
 // allowCache returns whether the caching strategy is set to "Always".
