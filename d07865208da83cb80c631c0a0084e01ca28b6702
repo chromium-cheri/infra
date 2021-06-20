@@ -1034,6 +1034,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0972661a_c1d498e2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-20T09:58:30Z",
+      "side": 1,
+      "message": "idk, followed the recommendations.",
+      "parentUuid": "7af4b124_8918360f",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4622c241_5aa5e823",
@@ -1083,6 +1101,24 @@
       "side": 1,
       "message": "Yes. I mean closing it as soon as you open it. I think there might be a race condition.",
       "parentUuid": "63cea08d_ebd6e17d",
+      "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe38672_6910623f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/proxy.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-20T09:58:30Z",
+      "side": 1,
+      "message": "right. done.",
+      "parentUuid": "7fca4ba0_5958c364",
       "revId": "d07865208da83cb80c631c0a0084e01ca28b6702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

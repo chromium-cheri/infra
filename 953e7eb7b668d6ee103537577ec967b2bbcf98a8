@@ -16,6 +16,24 @@
       "message": "Can\u0027t get to this now, but I notice you\u0027ve written a lot of code in a short span of time.  I would normally expect more time spent given the lines of code.  Have you double/triple checked the code yourself?  That saves both of us time from doing multiple review passes back and forth to fix obvious problems.  At a quick glance, I see some typos and commented out debug code?",
       "revId": "953e7eb7b668d6ee103537577ec967b2bbcf98a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f576005_2adfb55e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-20T09:58:30Z",
+      "side": 1,
+      "message": "the code is partially copy from platform with local wrapping. please give a shot.",
+      "parentUuid": "85739e36_52a76f8c",
+      "revId": "953e7eb7b668d6ee103537577ec967b2bbcf98a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
