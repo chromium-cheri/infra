@@ -16,6 +16,74 @@
       "message": "Allen and Garry, the CL is ready for review.",
       "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b71288f_22dba079",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-20T21:08:37Z",
+      "side": 1,
+      "message": "Consider make it a bool with name like \"AllowCache\"?",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff7f041_816f47ad",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-20T21:08:37Z",
+      "side": 1,
+      "message": "actionFail make the purpose of the method a bit ambiguous here, consider use cacheActionFail.\n\nOr alternatively, combine actionFail and actionPass to a single function cacheAction which take an action and an error(where will be nil in the pass case), and just defer cacheAction(a, err).",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e387e9_a2e69d3a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-20T21:08:37Z",
+      "side": 1,
+      "message": "Why only last error, we can use a slice to record errors from different resource, and at the end you can do:\n\nif len(errs) \u003e 0:\n    return errors.Annotate(errors.MultiError(errs), \"Recovery workflow\").Err()\nelse:\n    return nil",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a420115c_ef96b22c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-20T21:08:37Z",
+      "side": 1,
+      "message": "Think about when the fail happens on the last resource of in a multi-resources case, it will still say \"Continue to the next resource.\" while there is no more resource to go.\n\nI\u0027d suggest to just have a log message at end of each resource(outside of the plan for loop) says the recovery run for %s is complete.",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
