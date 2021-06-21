@@ -70,6 +70,24 @@
       "parentUuid": "915448a6_c2f21e7f",
       "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86a898c_953255f7",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-21T06:05:01Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "9115d80e_55514876",
+      "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

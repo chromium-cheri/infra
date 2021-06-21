@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21f794d_a8525d02",
+        "filename": "infra/tools/dockerbuild/resources/Dockerfile.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-21T06:05:01Z",
+      "side": 1,
+      "message": "This might be a candidate for future cleanup, but I won\u0027t insist on it here.",
+      "revId": "23aafb7b678ef4d68046f159faee3527ad3bf036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
