@@ -33,6 +33,24 @@
       "message": "dupe?",
       "revId": "069fd33e38eee16d56acc1fbfb8b82a771ab999a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab602029_f21c6bd4",
+        "filename": "go/deps.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-21T18:59:32Z",
+      "side": 1,
+      "message": "Should be added by the tool.",
+      "parentUuid": "7e18e6d9_60b5be0d",
+      "revId": "069fd33e38eee16d56acc1fbfb8b82a771ab999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
