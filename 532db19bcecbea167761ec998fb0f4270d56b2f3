@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e22a319_b65955c8",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-21T23:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b71288f_22dba079",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff7f041_816f47ad",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-20T21:08:37Z",
       "side": 1,
       "message": "actionFail make the purpose of the method a bit ambiguous here, consider use cacheActionFail.\n\nOr alternatively, combine actionFail and actionPass to a single function cacheAction which take an action and an error(where will be nil in the pass case), and just defer cacheAction(a, err).",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087406dc_136831aa",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-21T23:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff7f041_816f47ad",
       "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e834e9c4_dcb4c686",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-21T23:44:40Z",
+      "side": 1,
+      "message": "it not giving clear error message but tells that there is errors. Applied.",
+      "parentUuid": "f7e387e9_a2e69d3a",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a420115c_ef96b22c",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-06-20T21:08:37Z",
       "side": 1,
       "message": "Think about when the fail happens on the last resource of in a multi-resources case, it will still say \"Continue to the next resource.\" while there is no more resource to go.\n\nI\u0027d suggest to just have a log message at end of each resource(outside of the plan for loop) says the recovery run for %s is complete.",
+      "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866052b1_8c58614b",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-21T23:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a420115c_ef96b22c",
       "revId": "532db19bcecbea167761ec998fb0f4270d56b2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
