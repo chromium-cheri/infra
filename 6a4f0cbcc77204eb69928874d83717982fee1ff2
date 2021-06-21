@@ -52,6 +52,24 @@
       "parentUuid": "6372bbde_a5d5d955",
       "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9115d80e_55514876",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-21T05:41:14Z",
+      "side": 1,
+      "message": "Okay, cool. I realise I also forgot cffi, that\u0027s no longer referenced so I\u0027ve deleted it too.",
+      "parentUuid": "915448a6_c2f21e7f",
+      "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
