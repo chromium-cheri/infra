@@ -46,13 +46,13 @@ func Run(ctx context.Context, args *RunArgs) error {
 		if err != nil {
 			return errors.Annotate(err, "run recovery %q", dut.Name).Err()
 		}
+		ea := &execs.RunArgs{
+			DUT:    dut,
+			Access: args.Access,
+		}
 		for _, p := range plans {
 			// Creating one run argument for each plan.
 			log.Printf("Run recovery %q: started\n%s", dut.Name, p.Print())
-			ea := &execs.RunArgs{
-				DUT:    dut,
-				Access: args.Access,
-			}
 			if err := p.Run(ctx, ea); err != nil {
 				log.Printf("Plan %q: fail. Error: %s", p.Name, err)
 				if p.AllowFail {

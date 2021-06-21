@@ -31,7 +31,21 @@ func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
 	log.Printf("Run plan %q: started.", p.Name)
 	c := newRunCache()
 	defer c.close()
-	// TODO(otabek@): Add start-over loop if any recovery action was used and passed.
+	for {
+		if err := p.runVerifiers(ctx, c, args); err != nil {
+			if _, ok := err.(*startOverError); ok {
+				// Restart the loop to start over.
+				continue
+			}
+			return errors.Annotate(err, "run plan %q", p.Name).Err()
+		}
+		break
+	}
+	log.Printf("Plan %q: finished successfully.", p.Name)
+	return nil
+}
+
+func (p *Plan) runVerifiers(ctx context.Context, c *runCache, args *execs.RunArgs) error {
 	for _, v := range p.Verifiers {
 		if r, ok := c.getActionError(v); ok {
 			if r == nil {
@@ -42,21 +56,24 @@ func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
 				log.Printf("Continue to next verifier as %q is allowed to fail.", v.Name)
 				continue
 			}
-			return errors.Annotate(r, "run plan %q: fail (cached)", v.Name).Err()
+			return errors.Annotate(r, "run verifier %q: fail (cached)", v.Name).Err()
 		}
 		if err := v.run(ctx, c, args); err != nil {
+			if _, ok := err.(*startOverError); ok {
+				// Pass over.
+				return err
+			}
 			if v.AllowFail {
 				log.Printf("Verifier %q: fail. Error: %s", v.Name, err)
 				log.Printf("Continue to next verifier as %q is allowed to fail.", v.Name)
 			} else {
-				return errors.Annotate(err, "run plan %q", p.Name).Err()
+				return errors.Annotate(err, "run verifier %q", p.Name).Err()
 			}
 		} else {
 			// TODO(otabek@): Add logic to reset cache if recovery actions used during running.
 			log.Printf("Verifier %q: finished successfully.", v.Name)
 		}
 	}
-	log.Printf("Plan %q: finished successfully.", p.Name)
 	return nil
 }
 

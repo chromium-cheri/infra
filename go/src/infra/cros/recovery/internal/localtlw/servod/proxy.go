@@ -94,7 +94,7 @@ func (p *proxy) Close() error {
 // handleConn establishes a new connection to the destination port using connFunc
 // and copies data between it and src. It closes src before returning.
 func (p *proxy) handleConn(src net.Conn) error {
-	if proxy.closed {
+	if p.closed {
 		return errors.Reason("handle connection: proxy closed").Err()
 	}
 	defer src.Close()

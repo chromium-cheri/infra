@@ -24,9 +24,18 @@ const defaultPlans = `
           "allow_fail": true
         },
         "dut_ping":{
+          "recoveries": [
+            "sample_pass",
+            "servod_dut_cold_reset"
+          ],
           "cache_strategy":"never"
         },
         "dut_ssh": {
+          "recoveries": [
+            "sample_pass",
+            "servod_dut_cold_reset",
+            "sample_pass"
+          ],
           "dependencies": [
             "dut_ping"
           ]
@@ -38,51 +47,21 @@ const defaultPlans = `
     },
     "repair_servo": {
       "verifiers": [
-        "deep_dependencies_action",
-        "servo_host_ping",
         "servo_host_ssh",
         "servod_lidopen"
       ],
       "actions": {
-        "always_good":{
-          "exec_name":"sample_pass",
-          "dependencies": [
-            "always_good2",
-            "servo_host_fail",
-            "sample_pass",
-            "always_good2",
-            "sample_pass",
-            "always_good2",
-            "sample_pass",
-            "always_good2",
-            "sample_pass",
-            "always_good2",
-            "sample_pass",
-            "always_good2",
-            "sample_pass"
-          ]
-        },
-        "always_good2":{
-          "exec_name":"sample_pass",
-          "cache_strategy":"NEVER"
-        },
-        "deep_dependencies_action":{
-          "dependencies": [
-            "always_good",
-            "always_good2"
-          ]
-        },
         "servo_host_ssh": {
           "dependencies": [
             "servo_host_ping"
           ]
         },
         "servod_lidopen": {
-          "exec_name":"sample_fail",
           "dependencies": [
             "servod_echo"
           ],
           "recoveries": [
+            "servo_host_servod_stop",
             "servod_lidopen_recover",
             "sample_pass"
           ],
