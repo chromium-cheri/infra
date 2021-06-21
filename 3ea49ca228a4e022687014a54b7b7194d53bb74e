@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "666e8ff9_6125cfbe",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T21:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ccf87d_b62f95a8",
+      "revId": "3ea49ca228a4e022687014a54b7b7194d53bb74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99a535f8_2965acce",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-21T21:47:55Z",
       "side": 1,
       "message": "Need doc.",
+      "revId": "3ea49ca228a4e022687014a54b7b7194d53bb74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf2cd6b_3a93a7a0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T21:49:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99a535f8_2965acce",
       "revId": "3ea49ca228a4e022687014a54b7b7194d53bb74e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
