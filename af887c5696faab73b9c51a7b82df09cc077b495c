@@ -16,6 +16,24 @@
       "message": "comment.",
       "revId": "af887c5696faab73b9c51a7b82df09cc077b495c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bd24dc_f6923519",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T20:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efcfe66_fd4640fc",
+      "revId": "af887c5696faab73b9c51a7b82df09cc077b495c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
