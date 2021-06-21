@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd96d70a_0ca19228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-21T20:05:33Z",
+      "side": 1,
+      "message": "Some initial thoughts. Wanted to get some high-level questions out of the way first.",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418d3920_5fb9e571",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-21T20:05:33Z",
+      "side": 1,
+      "message": "I\u0027m a big surprised that the fake isn\u0027t being auto-generated. Can\u0027t we use a mock generator to create the fake?",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e789c75_457be91a",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-21T20:05:33Z",
+      "side": 1,
+      "message": "Is this a common pattern in other parts of our Go code? An alternative is just to make the factory method public and someone can provide an alternative implementation if needed. For example, see BaseContext or ConnContext on http.Server (https://golang.org/pkg/net/http/#Server)\n\nI\u0027m not sure if Go conventions in LUCI differ from what\u0027s used in the Go standard library though.",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0838335_6c13590f",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-21T20:05:33Z",
+      "side": 1,
+      "message": "There should be no chance of getting an empty array here right? I don\u0027t think there is because hey, it\u0027ll just return an error if there\u0027s nothing there?",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
