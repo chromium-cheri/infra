@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af451d9c_16132829",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "Should add Cq-Depend?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285fbb7d_65198e32",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "nit: Maybe your ldap or bug link ;)",
+      "range": {
+        "startLine": 242,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 16
+      },
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957cb30f_4a8c93d9",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "nit: sorted order",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 5
+      },
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6687b062_5c4bcc9f",
         "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
         "patchSetId": 3
@@ -14,6 +83,75 @@
       "writtenOn": "2021-06-17T10:40:53Z",
       "side": 1,
       "message": "this is all very cros-platform specific ... which is a primary reason around moving this logic to be built/tested with the cros-platorm code and not infra",
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2505859c_d2ab073b",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "Single line?\nCreating directories will probably be successful.",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 2
+      },
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00698d27_e0f9e4e0",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "nit: Log prefixes should be consistent or the method name",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 27
+      },
+      "revId": "5a1031604c88900644475354eddf8d1129912173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50d565f_03e03ca9",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-06-21T18:29:55Z",
+      "side": 1,
+      "message": "Can be last part of `for` loop.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 29
+      },
       "revId": "5a1031604c88900644475354eddf8d1129912173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
