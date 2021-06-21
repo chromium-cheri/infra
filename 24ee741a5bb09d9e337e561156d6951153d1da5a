@@ -1,0 +1,408 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869bb49e_0f850e2d",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please add a test for this file to make sure that defaultPlans passes as JSON.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad3ec15_882baed8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please document that GenerateServodParams will call recovery if it encounters a \"runtime error\" and will panic if it encounters bad parameters.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a050993_a80a83de",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Consider splitting this function into smaller functions. One can validate parameters, the other can be internal, take only validated parameters, and call recovery in the event of an error.\n\nThat is an alternative to the panic approach.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4b9173_e886da73",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please include an example of output for this function in the documentation. It doesn\u0027t return an entire command; it returns a fragment with arguments in it. Having an example would help readers.",
+      "range": {
+        "startLine": 37,
+        "startChar": 99,
+        "endLine": 37,
+        "endChar": 107
+      },
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b475c0b_c14e30c0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Is `r` the error returned by the recover funcion? Can we this variable to `recoveryError`?",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7954791a_6e362fea",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "In my opinion, using `panic` to skip the recovery flow is acceptable if you document that that\u0027s why you are doing it and document that that is why the function behaves this way.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10198f3_af0a34df",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please document why you are panicking.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b94b8a_54bc8153",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/pool.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please validate the arguments unconditionally at the top of the function.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f265a9d8_005616c0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please fix spelling: remove -\u003e remote.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd5f520_c68766d6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please document that this function is partially asynchronous and that you are not guaranteed to get back a proxy object that is ready for use.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b23122_a78b868d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "I think this is a typo. Should it be \"serves as\"?",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e0d04f_945b4bee",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please document why it is okay to launch this thread in the background and not wait for it inside this function.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45227354_cf8311f7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please remove this import.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b742252_21d9e8ff",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Typo. fro -\u003e from.",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f6044a_521b1164",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "There are many places in this chain where we can get a nil.\n\nWould it be possible to create a helper function to extract the servo given a device that unwraps each layer independently and surfaces an informative error message?",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08e56d2_c44988e0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please remove this space.",
+      "range": {
+        "startLine": 91,
+        "startChar": 49,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0581295_c93ff29f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please distinguish these errors in the error message.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 67
+      },
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97be041_d10a2964",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please distinguish the errors in the error message.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea644c1b_5a1a4b04",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "See above comment. Please make the error more informative when the device does not have an associated servo.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b0502f_23b4f557",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Please document that this function translates an error to a failed response.",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2670457_403216b8",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "If servod takes two arguments, can you change the signature to the following?\n\n```\nServodCallSet(ctx context.Context, in *Runargs, key interface{}, value interface{}) ...\n```",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511f354e_fb7152bd",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-21T18:05:03Z",
+      "side": 1,
+      "message": "Can you change the signature to take a single argument?",
+      "revId": "24ee741a5bb09d9e337e561156d6951153d1da5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
