@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080be6e9_5163f1bd",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-21T22:00:21Z",
+      "side": 1,
+      "message": "I don\u0027t have enough experience with go and what\u0027s out there to know what might be a good option here.\n\nIn general, I would push hard against using mocks rather than fakes. http://go/choose-test-double",
+      "parentUuid": "418d3920_5fb9e571",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e789c75_457be91a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeefdcdf_4693c702",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-21T22:00:21Z",
+      "side": 1,
+      "message": "It\u0027s not an uncommon pattern in the go code here. The problem with making it part of a struct is that it would be required to be plumbed through at every level in order to use a fake within a test.",
+      "parentUuid": "4e789c75_457be91a",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0838335_6c13590f",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-21T20:05:33Z",
       "side": 1,
       "message": "There should be no chance of getting an empty array here right? I don\u0027t think there is because hey, it\u0027ll just return an error if there\u0027s nothing there?",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5e4fb9_799a2b32",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-21T22:00:21Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t think so. If it\u0027s a valid ref, then getting the log at the ref should produce at least one log entry, if it\u0027s not a valid ref it should produce an error.",
+      "parentUuid": "f0838335_6c13590f",
       "revId": "d63e8a104de67000dc62e870f3305033793b29db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
