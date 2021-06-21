@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3a0b53_7cedfa0c",
+        "filename": "go/src/infra/cros/internal/testplan/output_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-06-21T12:54:04Z",
+      "side": 1,
+      "message": "nit: ignorer this, but I prefer to use Skip if \u0027f\u0027 is not necessary.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 8
+      },
+      "revId": "5437a4de961d49e47ef7d8ce7dbb8372593f9bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
