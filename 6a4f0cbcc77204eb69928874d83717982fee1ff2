@@ -16,6 +16,24 @@
       "message": "I suspect this may not be needed any more either. We explicitly do not use the system libffi when building python. It looks like you removed a comment about it but did not finish removing references to it?",
       "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6372bbde_a5d5d955",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-21T04:54:47Z",
+      "side": 1,
+      "message": "The comment removal was part of resolving differences between the two dockerfile templates. https://crrev.com/c/2881627 removed the comment, but only in the py3 template, I probably just missed it.\n\nI\u0027m not sure about the libffi stuff. The stuff that\u0027s left in there now was there already, then you added more in https://crrev.com/c/2237829, which I deleted in https://crrev.com/c/2881627. Is the earlier stuff unnecessary now too?",
+      "parentUuid": "0ae7740c_fe8a501e",
+      "revId": "6a4f0cbcc77204eb69928874d83717982fee1ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
