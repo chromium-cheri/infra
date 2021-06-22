@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b645c76e_c2987dbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-22T23:43:41Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "716034a132b33a1f4a85006351501d98686c7012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f1e0ab_377aa093",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-22T23:43:41Z",
+      "side": 1,
+      "message": "nit: Could add a log line to tell if the file exists for easier debugging.",
+      "range": {
+        "startLine": 923,
+        "startChar": 8,
+        "endLine": 923,
+        "endChar": 10
+      },
+      "revId": "716034a132b33a1f4a85006351501d98686c7012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
