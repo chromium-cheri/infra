@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adc87df_ae8f1f00",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-22T03:44:48Z",
+      "side": 1,
+      "message": "Nit: these are things we return, not parameters. Consider \"expected output\".",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77027e7e_a8fc840f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/pool.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-22T03:44:48Z",
+      "side": 1,
+      "message": "Consider \"init creates new servod instance and places it in the cache\".",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e621ef_6a168f9b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-22T03:44:48Z",
+      "side": 1,
+      "message": "Is this supposed to be an alternative or does `start/running` appear literally inside the string?",
+      "range": {
+        "startLine": 81,
+        "startChar": 50,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e3bbcf_1bcf20ca",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-22T03:44:48Z",
+      "side": 1,
+      "message": "Which of these are still fake? Some of these look like real implementations.",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
