@@ -22,6 +22,30 @@
       },
       "revId": "53c51d35dbb6b9dbab6455512b373d6119c1c998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6bd9da_90c98028",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/listalltasks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-22T16:33:53Z",
+      "side": 1,
+      "message": "The new name is listalltasks.go. The old name is search.go.",
+      "parentUuid": "ee8ba13b_4605b5a4",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "53c51d35dbb6b9dbab6455512b373d6119c1c998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
