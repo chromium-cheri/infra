@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "152b5904_2236f1af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T00:46:41Z",
+      "side": 1,
+      "message": "Mostly LGTM. Few small comments.",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58e1345_0ed24a9e",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T00:46:41Z",
+      "side": 1,
+      "message": "Sure you want to export this? Also, I\u0027ve seen this function so many times I\u0027m surprised there isn\u0027t already an exported version of this.\n\nContents is a strange name for it.  I usually see it as strPtr or stringPtr.\n\nI\u0027ve also seen this function copied into a lot of testing code as a one-liner, for example https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy_test.go;l\u003d1055?q\u003d%22return%20%26s%22\u0026ss\u003dchromium%2Finfra%2Finfra\u0026start\u003d131",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "418d3920_5fb9e571",
@@ -84,6 +118,40 @@
       "side": 1,
       "message": "It\u0027s not an uncommon pattern in the go code here. The problem with making it part of a struct is that it would be required to be plumbed through at every level in order to use a fake within a test.",
       "parentUuid": "4e789c75_457be91a",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e63c9d_cdab8bc0",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T00:46:41Z",
+      "side": 1,
+      "message": "nit: else not needed, and usually not included because of the return above.",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c50adea_2d1ffd7f",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T00:46:41Z",
+      "side": 1,
+      "message": "Not sure if we follow Google\u0027s go conventions, but I got this feedback in a g3 review and passing it on.\n\nFrom go/go-style/decisions#getters:\n\"Function and method names should not use a Get or get prefix\"\n\nIn this case, maybe just LatestRevision here, and DownloadFile below.",
       "revId": "d63e8a104de67000dc62e870f3305033793b29db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
