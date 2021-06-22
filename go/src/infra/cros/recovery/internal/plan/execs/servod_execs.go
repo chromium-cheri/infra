@@ -14,6 +14,7 @@ import (
 	"infra/cros/recovery/internal/retry"
 )
 
+// TODO(otabek@): Extract all commands to contants.
 // NOTE: That is just fake execs for local testing during developing phase. The correct/final execs will be introduced later.
 
 func servodEchoActionExec(ctx context.Context, args *RunArgs) error {
@@ -30,6 +31,8 @@ func servodLidopenActionExec(ctx context.Context, args *RunArgs) error {
 	res, err := ServodCallGet(ctx, args, "lid_open")
 	if err != nil {
 		return errors.Annotate(err, "servod lid_open").Err()
+	} else if res.Value.GetString_() == "not_applicable" {
+		log.Printf("Device is not support this action. Skipping...")
 	} else if res.Value.GetString_() != "yes" {
 		return errors.Reason("servod lid_open: expected to received 'yes'").Err()
 	}

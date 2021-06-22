@@ -31,9 +31,15 @@ func (p *Plan) Run(ctx context.Context, args *execs.RunArgs) error {
 	log.Printf("Plan %q: started.\n%s", p.Name, p.Print())
 	c := newRunCache()
 	defer c.close()
-	// TODO(otabek@): Add start-over loop if any recovery action was used and passed.
-	if err := p.runVerifiers(ctx, c, args); err != nil {
-		return errors.Annotate(err, "run plan %q", p.Name).Err()
+	for {
+		if err := p.runVerifiers(ctx, c, args); err != nil {
+			if _, ok := err.(*startOverError); ok {
+				// Restart the loop to start over.
+				continue
+			}
+			return errors.Annotate(err, "run plan %q", p.Name).Err()
+		}
+		break
 	}
 	log.Printf("Plan %q: finished successfully.", p.Name)
 	return nil
@@ -57,6 +63,10 @@ func (p *Plan) runVerifiers(ctx context.Context, c *runCache, args *execs.RunArg
 			return errors.Annotate(r, "run verifier %q: fail (cached)", v.Name).Err()
 		}
 		if err := v.run(ctx, c, args); err != nil {
+			if _, ok := err.(*startOverError); ok {
+				// Pass over.
+				return err
+			}
 			if v.AllowFail {
 				log.Printf("Verifier %q: fail. Error: %s", v.Name, err)
 				if i == len(p.Verifiers)-1 {

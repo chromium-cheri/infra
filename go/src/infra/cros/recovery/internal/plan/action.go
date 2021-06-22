@@ -43,7 +43,16 @@ func (a *Action) run(ctx context.Context, c *runCache, args *execs.RunArgs) erro
 		return errors.Annotate(err, "run action %q", a.Name).Err()
 	}
 	if err := execs.Run(ctx, a.ExecName, args); err != nil {
-		// TODO(otabek@): Add logic to try to recover the failure.
+		if rErr := a.runRecoveries(ctx, c, args); rErr != nil {
+			if _, ok := rErr.(*startOverError); ok {
+				// Print action error to keep the track of errors.
+				log.Printf("Action %q: fail. Error: %s", a.Name, err)
+				// Pass over.
+				return rErr
+			}
+			return errors.Annotate(rErr, "run action %q", a.Name).Err()
+		}
+		// Cache action error only after recoveries.
 		c.cacheAction(a, err)
 		return errors.Annotate(err, "run action %q", a.Name).Err()
 	}
@@ -51,7 +60,7 @@ func (a *Action) run(ctx context.Context, c *runCache, args *execs.RunArgs) erro
 	return nil
 }
 
-// runActionDependencies runs dependencies of the action.
+// runDependencies runs dependencies of the action.
 func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.RunArgs) error {
 	if len(a.Dependencies) > 0 {
 		for i, dep := range a.Dependencies {
@@ -90,6 +99,33 @@ func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.R
 	return nil
 }
 
+// runRecoveries runs recoveries of the action.
+func (a *Action) runRecoveries(ctx context.Context, c *runCache, args *execs.RunArgs) error {
+	if len(a.Recoveries) > 0 {
+		log.Printf("Run action %q: started recoveries.", a.Name)
+	}
+	for _, recovery := range a.Recoveries {
+		log.Printf("Run recovery %q: started.", recovery.Name)
+		if _, ok := c.getRecoveryError(a, recovery); ok {
+			log.Printf("Recovery %q: used (cached).", recovery.Name)
+			continue
+		}
+		if err := recovery.run(ctx, c, args); err != nil {
+			c.recoveryFail(a, recovery, err)
+			log.Printf("Recovery %q: fail. Error: %s ", recovery.Name, err)
+			continue
+		}
+		c.recoveryPass(a, recovery)
+		c.resetForAction(a)
+		// Request to start verifiers over.
+		return &startOverError{action: recovery}
+	}
+	if len(a.Recoveries) > 0 {
+		log.Printf("Run action %q: No recoveries left to try.", a.Name)
+	}
+	return nil
+}
+
 // print prints the action structure recursively.
 func (a *Action) print(prefix string) string {
 	ap := fmt.Sprintf("Action %q, Exec: %s, AllowFail: %v, AllowCache: %v", a.Name, a.ExecName, a.AllowFail, a.AllowCache)
@@ -106,4 +142,15 @@ func (a *Action) print(prefix string) string {
 		}
 	}
 	return ap
+}
+
+// startOverError holds data to request start-over verification of the plan.
+type startOverError struct {
+	// Action requested to start verification over
+	action *Action
+}
+
+// Error implements error interface for startOverError.
+func (e *startOverError) Error() string {
+	return fmt.Sprintf("action %q requested to start verifications over", e.action.Name)
 }
