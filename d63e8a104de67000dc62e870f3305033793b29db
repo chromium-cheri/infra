@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c5b6db_893bb284",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-22T16:00:12Z",
+      "side": 1,
+      "message": "Removed it and added a strPtr function in the test file.",
+      "parentUuid": "e58e1345_0ed24a9e",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "418d3920_5fb9e571",
@@ -139,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6893bcf7_4428d6ba",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-22T16:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e63c9d_cdab8bc0",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c50adea_2d1ffd7f",
@@ -152,6 +188,24 @@
       "writtenOn": "2021-06-22T00:46:41Z",
       "side": 1,
       "message": "Not sure if we follow Google\u0027s go conventions, but I got this feedback in a g3 review and passing it on.\n\nFrom go/go-style/decisions#getters:\n\"Function and method names should not use a Get or get prefix\"\n\nIn this case, maybe just LatestRevision here, and DownloadFile below.",
+      "revId": "d63e8a104de67000dc62e870f3305033793b29db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e95fba3_1ee762a0",
+        "filename": "go/src/infra/chromium/bootstrapper/gitiles/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-22T16:00:12Z",
+      "side": 1,
+      "message": "This isn\u0027t a getter, so it should have a verb in the name. Looking through the LUCI/infra code, it doesn\u0027t seem like they follow this convention but I changed it to FetchLatestRevision and DownloadFile.",
+      "parentUuid": "9c50adea_2d1ffd7f",
       "revId": "d63e8a104de67000dc62e870f3305033793b29db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
