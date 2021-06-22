@@ -17,21 +17,39 @@ import (
 
 // PackageInstance is the fake data for an instance of a package.
 type PackageInstance struct {
+	// Contents maps file paths to the contents.
 	Contents map[string]string
 }
 
 // Package is the fake data for a package including its refs and all its
 // instances.
 type Package struct {
-	Refs      map[string]string
+	// Refs maps refs to their instance IDs.
+	//
+	// Missing keys will have a default instance ID computed. An empty
+	// string value indicates that the ref does not exist.
+	Refs map[string]string
+
+	// Instances maps instance IDs to the instances.
+	//
+	// Missing keys will have a default instance. A nil value indicates that
+	// the instance does not exist.
 	Instances map[string]*PackageInstance
 }
 
+// Client is the client that will serve fake data for a given host.
 type Client struct {
 	cipdRoot string
 	packages map[string]*Package
 }
 
+// Factory creates a factory that returns CIPD clients that use fake data to
+// respond to requests.
+//
+// The fake data is taken from the packages argument, which is a map from
+// package names to the Package instances containing the fake data for the
+// package. Missing keys will have a default Package. A nil value indicates that
+// the given package is not the name of a package.
 func Factory(packages map[string]*Package) recipe.CipdClientFactory {
 	return func(ctx context.Context, cipdRoot string) (recipe.CipdClient, error) {
 		return &Client{cipdRoot: cipdRoot, packages: packages}, nil

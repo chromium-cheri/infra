@@ -88,10 +88,9 @@ func (c *Client) SetupRecipe(ctx context.Context, name, version string) (string,
 	}
 	var recipesPath string
 	if recipesPathField, ok := recipesCfg.Fields["recipes_path"]; ok {
-		switch value := recipesPathField.Kind.(type) {
-		case *structpb.Value_StringValue:
+		if value, ok := recipesPathField.Kind.(*structpb.Value_StringValue); ok {
 			recipesPath = value.StringValue
-		default:
+		} else {
 			return "", errors.Reason(`unexpected type for "recipes_path" in infra/config/recipes.cfg: %T`, value).Err()
 		}
 	}
