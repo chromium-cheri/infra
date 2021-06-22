@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9adee1f9_becd0c29",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-22T19:09:31Z",
+      "side": 1,
+      "message": "Documented the structs and their fields like I did for the gitiles fakes.",
+      "parentUuid": "2e2ae6ac_31e11c35",
+      "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c221e344_84ca3d89",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-22T17:18:56Z",
       "side": 1,
       "message": "Same here around comments.",
+      "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243ae460_96f35ce0",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-22T19:09:31Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "c221e344_84ca3d89",
       "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
