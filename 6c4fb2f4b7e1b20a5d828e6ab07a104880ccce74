@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddda724_52fa13f3",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-22T00:53:26Z",
+      "side": 1,
+      "message": "nit: could use %q.",
+      "range": {
+        "startLine": 133,
+        "startChar": 51,
+        "endLine": 133,
+        "endChar": 52
+      },
+      "revId": "6c4fb2f4b7e1b20a5d828e6ab07a104880ccce74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
