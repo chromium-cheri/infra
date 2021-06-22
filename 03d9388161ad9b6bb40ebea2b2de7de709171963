@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6915a2_73df43b5",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/license.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-22T19:20:55Z",
+      "side": 0,
+      "message": "Try to use this latest version.\n\nOr ignore this changes from CLs",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "03d9388161ad9b6bb40ebea2b2de7de709171963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
