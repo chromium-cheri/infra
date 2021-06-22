@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000012012119",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2976715?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "45b6d2ce_e95f8727",
+        "filename": "infra/inclusion.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-06-22T01:34:15Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 1,
+        "startChar": 60,
+        "endLine": 1,
+        "endChar": 69
+      },
+      "revId": "d23ad4698cde28d96ce4ed90e7c3ae38594fd58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000012012119",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2976715?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb72073f_23cbb292",
+        "filename": "infra/inclusion.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-06-22T01:34:15Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 1,
+        "startChar": 53,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "d23ad4698cde28d96ce4ed90e7c3ae38594fd58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000012012119",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2976715?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a43622e6_2466e589",
+        "filename": "infra/services/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-06-22T01:34:15Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 5,
+        "startChar": 2,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "d23ad4698cde28d96ce4ed90e7c3ae38594fd58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000012012119",
+      "url": "https://android-build.googleplex.com/builds/treetop/chromium-review/2976715?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "feb376a9_97e3d72d",
+        "filename": "infra/services/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1493702
+      },
+      "writtenOn": "2021-06-22T01:34:15Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "d23ad4698cde28d96ce4ed90e7c3ae38594fd58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
