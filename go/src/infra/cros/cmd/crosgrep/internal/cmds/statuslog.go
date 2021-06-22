@@ -76,6 +76,11 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		if err != nil {
 			return errors.Annotate(err, "status-log: extracting item from result set").Err()
 		}
+		val, err := query.UnmarshalBBRecord(item["bb_output_properties"].(string))
+		if err != nil {
+			return err
+		}
+		item["bb_output_properties"] = val
 		fmt.Fprintf(a.GetOut(), "%#v\n", item)
 	}
 	return nil
