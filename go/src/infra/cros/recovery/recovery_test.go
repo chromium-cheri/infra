@@ -53,7 +53,7 @@ func TestDUTPlans(t *testing.T) {
 		cs := c
 		t.Run(cs.name, func(t *testing.T) {
 			t.Parallel()
-			got := dutPlans(cs.dut, nil)
+			got := dutPlans(cs.dut)
 			if !cmp.Equal(got, cs.exp) {
 				t.Errorf("got: %v\nwant: %v", got, cs.exp)
 			}
