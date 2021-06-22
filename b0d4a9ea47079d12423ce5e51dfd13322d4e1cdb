@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2bc45f_772cd0b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-06-22T19:17:29Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for change to dut_state.proto as the part of exporting the labels to UFS. I am continuing to create separate CLs for other related changes regarding this. ",
+      "revId": "b0d4a9ea47079d12423ce5e51dfd13322d4e1cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
