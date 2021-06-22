@@ -39,11 +39,23 @@ type Action struct {
 // runAction represents recursive executable function to run single action with dependencies and recoveries.
 func (a *Action) run(ctx context.Context, c *runCache, args *execs.RunArgs) error {
 	if err := a.runDependencies(ctx, c, args); err != nil {
+		if err == startOver {
+			return err
+		}
 		c.cacheAction(a, err)
 		return errors.Annotate(err, "run action %q", a.Name).Err()
 	}
 	if err := execs.Run(ctx, a.ExecName, args); err != nil {
-		// TODO(otabek@): Add logic to try to recover the failure.
+		if len(a.Recoveries) > 0 {
+			if rErr := a.runRecoveries(ctx, c, args); rErr != nil {
+				if rErr == startOver {
+					return rErr
+				}
+				return errors.Annotate(rErr, "run action %q", a.Name).Err()
+			}
+			log.Printf("Run action %q: No recoveries left to try.", a.Name)
+		}
+		// Cache action error only after recoveries.
 		c.cacheAction(a, err)
 		return errors.Annotate(err, "run action %q", a.Name).Err()
 	}
@@ -51,7 +63,7 @@ func (a *Action) run(ctx context.Context, c *runCache, args *execs.RunArgs) erro
 	return nil
 }
 
-// runActionDependencies runs dependencies of the action.
+// runDependencies runs dependencies of the action.
 func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.RunArgs) error {
 	if len(a.Dependencies) > 0 {
 		for i, dep := range a.Dependencies {
@@ -72,6 +84,9 @@ func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.R
 				return errors.Annotate(r, "run dependency %q: fail (cached)", dep.Name).Err()
 			}
 			if err := dep.run(ctx, c, args); err != nil {
+				if err == startOver {
+					return err
+				}
 				if dep.AllowFail {
 					log.Printf("Dependency %q: fail. Error: %s", dep.Name, err)
 					if i == len(a.Dependencies)-1 {
@@ -86,6 +101,27 @@ func (a *Action) runDependencies(ctx context.Context, c *runCache, args *execs.R
 				log.Printf("Dependency %q: finished successfully.", dep.Name)
 			}
 		}
+	}
+	return nil
+}
+
+// runRecoveries runs recoveries of the action.
+func (a *Action) runRecoveries(ctx context.Context, c *runCache, args *execs.RunArgs) error {
+	for _, recovery := range a.Recoveries {
+		log.Printf("Run recovery %q: started.", recovery.Name)
+		if c.isRecoveryUsed(a, recovery) {
+			log.Printf("Recovery %q: used (cached).", recovery.Name)
+			continue
+		}
+		if err := recovery.run(ctx, c, args); err != nil {
+			c.cacheRecovery(a, recovery, err)
+			log.Printf("Recovery %q: fail. Error: %s ", recovery.Name, err)
+			continue
+		}
+		c.cacheRecovery(a, recovery, nil)
+		c.resetForAction(a)
+		log.Printf("Recovery %q: request to start-over.", recovery.Name)
+		return startOver
 	}
 	return nil
 }

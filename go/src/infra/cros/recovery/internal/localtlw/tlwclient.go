@@ -23,6 +23,7 @@ import (
 	"infra/cros/recovery/internal/localtlw/dutinfo"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
+	// "infra/cros/recovery/internal/xmlrpc"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
 	ufspb "infra/unifiedfleet/api/v1/models"
