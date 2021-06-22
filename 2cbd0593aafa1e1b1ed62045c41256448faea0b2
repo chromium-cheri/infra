@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d286300_c6959573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T19:54:48Z",
+      "side": 1,
+      "message": "Some thoughts...\n\nMight be good to get a review from Robbie as well?",
+      "revId": "2cbd0593aafa1e1b1ed62045c41256448faea0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c41d788f_9dc09663",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T19:54:48Z",
+      "side": 1,
+      "message": "I feel like this would be a little cleaner and easier to understand if it was:\nif matchGitilesCommit(b.commit, topLevel.Repo) {\n  configCommit \u003d b.commit\n} else {\n  configCommit \u003d ...\n}",
+      "revId": "2cbd0593aafa1e1b1ed62045c41256448faea0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
