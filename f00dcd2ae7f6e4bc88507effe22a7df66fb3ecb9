@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5119ba_df9a4b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T17:18:56Z",
+      "side": 1,
+      "message": "LGTM, some small comments.",
+      "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2ae6ac_31e11c35",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T17:18:56Z",
+      "side": 1,
+      "message": "Should add comments around how the fake ResolveVersion works.",
+      "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c221e344_84ca3d89",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-22T17:18:56Z",
+      "side": 1,
+      "message": "Same here around comments.",
+      "revId": "f00dcd2ae7f6e4bc88507effe22a7df66fb3ecb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
