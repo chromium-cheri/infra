@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b84c6ca_d6e39aff",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done, in another CL",
+      "parentUuid": "77bbad9e_577b8622",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c30e4d_4e699104",
@@ -118,6 +136,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Can we give the parameter `al` a more descriptive name?",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46283bf_7b8fe1ae",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "dropped.",
+      "parentUuid": "34c30e4d_4e699104",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b989a197_45bf7025",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "move inside cache logic. Done",
+      "parentUuid": "2069009a_aa7395e4",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71865a4b_2b8940c3",
@@ -152,6 +206,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Why do we only run recovery for first level actions?",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ece350b_1fa057b7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "dropped now for almost all cases done",
+      "parentUuid": "71865a4b_2b8940c3",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b94e7ff_e01c9ad5",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b25668fa_7727defa",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72efe04e_9a8d7062",
@@ -186,6 +276,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Please change this annotation to indicate that an error occurred during recovery.",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36597d4_64098159",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72efe04e_9a8d7062",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f628f2aa_dfe6bd7e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e190868_5c0b912d",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62ac5e9_a7a8672f",
@@ -224,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "536d8c3b_9c200bde",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62ac5e9_a7a8672f",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "347bf782_25e43fe1",
@@ -237,6 +381,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Please add a comment indicating what situation we are in when we do not enter the `if` block starting on line 76.",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b782a2_8faab6e7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T20:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347bf782_25e43fe1",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
