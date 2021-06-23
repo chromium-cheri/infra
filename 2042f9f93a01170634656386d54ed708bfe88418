@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db86a227_c9484b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ad0665_ed38e18d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "I think we should have a function \"IsStartOverError\" or an error type for starting over rather than a single instance of the error type that we compare individual errors to.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502a5b6c_763a7adb",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "In the original comment, it is not clear that the line below should also be run if there are zero recoveries.\n\nPlease change this comment to:\n\n// Cache the action error only after running recoveries.\n// If no recoveries were run, we still cache the action.",
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986c44a1_04f2231d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "Please include a comment \"// Recovery was successful.\" or similar after this line.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5aae12_907190c9",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "I have used `map[string]map[string]error` before inside the stable version checker and it became unmanageable after a while.\n\nIs there a type we can use besides nested maps?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c13b51f_f0e30fd4",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "it\u0027s -\u003e its",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 24
+      },
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61b04d8_b415b1d7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T20:51:51Z",
+      "side": 1,
+      "message": "is -\u003e does",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "2042f9f93a01170634656386d54ed708bfe88418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
