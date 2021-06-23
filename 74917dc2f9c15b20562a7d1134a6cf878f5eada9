@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32eac66d_5ae06adc",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/gs/gs_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T22:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa62618_30208638",
+      "revId": "74917dc2f9c15b20562a7d1134a6cf878f5eada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d374223d_4968982e",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-23T21:59:30Z",
       "side": 1,
       "message": "`expected to get default value for contentPrefixLength`? or something like that. unexpected is not clear",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "74917dc2f9c15b20562a7d1134a6cf878f5eada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d6831d_1d8e6253",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/gs/gs_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-23T22:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d374223d_4968982e",
       "range": {
         "startLine": 29,
         "startChar": 12,
