@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435be4d9_1a9492f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T21:59:30Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "74917dc2f9c15b20562a7d1134a6cf878f5eada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa62618_30208638",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/gs/gs_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T21:59:30Z",
+      "side": 1,
+      "message": "as you testing default value just add one more to check that you value will be applied if you provide it.",
+      "revId": "74917dc2f9c15b20562a7d1134a6cf878f5eada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d374223d_4968982e",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/gs/gs_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T21:59:30Z",
+      "side": 1,
+      "message": "`expected to get default value for contentPrefixLength`? or something like that. unexpected is not clear",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "74917dc2f9c15b20562a7d1134a6cf878f5eada9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
