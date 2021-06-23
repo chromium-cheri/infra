@@ -34,7 +34,7 @@ func TestGetReaderDefaultValue(t *testing.T) {
 // TestGetReaderNonDefaultValue tests that a non-default value is honored.
 func TestGetReaderNonDefaultValue(t *testing.T) {
 	t.Parallel()
-	length := 1
+	var length int64 = 1
 	f := &fakeGSClient{
 		content: "b",
 	}
