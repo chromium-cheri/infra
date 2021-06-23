@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7ed409_c4292eb7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T05:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82f605c_0c2534ac",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "440f6db7_adec1d05",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Please consider:\n\n```\n// allowCache returns whether the caching strategy is set to \"Always\".\n```",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcca2ee_a8c9eed3",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T05:55:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440f6db7_adec1d05",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +254,24 @@
       "writtenOn": "2021-06-15T18:22:06Z",
       "side": 1,
       "message": "Please make the parameter name al more informative.",
+      "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3a2515_b08b178e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T05:55:34Z",
+      "side": 1,
+      "message": "dropped it.",
+      "parentUuid": "e335aa89_c3c24429",
       "revId": "c4e88817ef4d80fde0af87cc22c6e6699157c9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
