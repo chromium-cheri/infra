@@ -1,0 +1,353 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96c5f55_623e06a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "sorry for many comments",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff82247_7d2854f5",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "nit: value|val|v|rec|r?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 8
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc53b357_b24a3b57",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "Package level description to understand what for the package and follow recommendation of coding",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa72f489_af7fd783",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "Is it only for bb engoding then i recommend re-think about the name of package for example:\n`encode` if you planing to wrap all encoding for all kind of types or `bb` if this will include only logic related to work with bb-records (like you have swarming).",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2958698a_b2bc34ef",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "remove empty line",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15fd660_53aa03a2",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "sorry for long comment.\n1) input arg name i think is value or something like that as `mgs` is what you getting after cast to string?\n2) probably is good to use type switch to tell witch type you got and tell it in the message that it not supported",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69279aa_8bd4cea8",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "error message please use tamplate `where it happened: what happened` when you trigger initial error\n\nfor example `unmarshal bb record: unexpected type %q, supported type \u0027string\u0027`",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f839832c_a1f69a57",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please check error and annotate it",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ebd8b7_71b4cd47",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "i think this way will be cleaner\n```\nencoded, err :\u003d io.ReadAll(reader)\nif err !\u003d nil {\n...\n}\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086664dc_01579015",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please annotate error",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfdc715_925bb07d",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "res mostly associated with response, please use another name to explain that it incoming data.",
+      "range": {
+        "startLine": 47,
+        "startChar": 21,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbb60aa_ac053672",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please keep error in lower cases and split to human readable way.",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfd3306_bfe1e1db",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please annotate error",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3d2f38_c2d77b73",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please get error as it can happend here.",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80174b1_fa02157c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "the same here.",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9be3e4_12e77219",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please return directly without creating extra variables",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136d0ceb_f2c6109c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T22:26:33Z",
+      "side": 1,
+      "message": "please add the test case with test data.",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
