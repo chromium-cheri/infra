@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41a1192_32238662",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7adc87df_ae8f1f00",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77027e7e_a8fc840f",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-22T03:44:48Z",
       "side": 1,
       "message": "Consider \"init creates new servod instance and places it in the cache\".",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295b92c0_27ccd804",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/pool.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77027e7e_a8fc840f",
       "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82631b08_e35baf5e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:44:33Z",
+      "side": 1,
+      "message": "Yes they are part of return message",
+      "parentUuid": "91e621ef_6a168f9b",
+      "range": {
+        "startLine": 81,
+        "startChar": 50,
+        "endLine": 81,
+        "endChar": 65
+      },
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63e3bbcf_1bcf20ca",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-06-22T03:44:48Z",
       "side": 1,
       "message": "Which of these are still fake? Some of these look like real implementations.",
+      "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09bbc1f_6e76f06d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:44:33Z",
+      "side": 1,
+      "message": "I m doing close to reality. But they will be re-verifier when i will start migration of the actions.",
+      "parentUuid": "63e3bbcf_1bcf20ca",
       "revId": "e81578caf398136989c1e9e0d23f36cfa81b8763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
