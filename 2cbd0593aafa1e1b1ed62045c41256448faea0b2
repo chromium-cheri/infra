@@ -33,6 +33,24 @@
       "message": "I feel like this would be a little cleaner and easier to understand if it was:\nif matchGitilesCommit(b.commit, topLevel.Repo) {\n  configCommit \u003d b.commit\n} else {\n  configCommit \u003d ...\n}",
       "revId": "2cbd0593aafa1e1b1ed62045c41256448faea0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9e09c4_632c323d",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41d788f_9dc09663",
+      "revId": "2cbd0593aafa1e1b1ed62045c41256448faea0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

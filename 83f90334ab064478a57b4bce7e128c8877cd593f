@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97734892_5823a8a5",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "Changed to ComputeBootstrappedProperties",
+      "parentUuid": "8d765a34_95a099d9",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9f34182_ec4d1e9a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-22T19:54:48Z",
       "side": 1,
       "message": "type assertion?",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bb49a7_f8cb1ab2",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "I\u0027m going to add new types to the oneof, so I want this to be a switch.",
+      "parentUuid": "a9f34182_ec4d1e9a",
       "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c57919a_5945dedc",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "At this point, the protobuf has already been validated, it should never actually get to this point, so this represents an error in the program, not a recoverable error, so panic seems appropriate to me.",
+      "parentUuid": "69a34fb8_0e3173e7",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c2be243_547c7e79",
         "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-22T19:54:48Z",
       "side": 1,
       "message": "Maybe call this populateCommitId or updateCommitId. Wasn\u0027t clear from the function name that this mutated configCommit",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1dec8c7_1a420091",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2be243_547c7e79",
       "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12790410_6de88c9f",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why that would be cleaner.\n\nWhen the use of the clients is segregated like this, it seems natural to me to take them as arguments to the operations and then it\u0027s more clear that there\u0027s no thread-safety issues.",
+      "parentUuid": "edf703f6_880b1386",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc638d87_7c2ba6d0",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 5
@@ -99,6 +189,24 @@
       "writtenOn": "2021-06-22T19:54:48Z",
       "side": 1,
       "message": "Same here as above. Create the bootstrapper with the clients?",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e7be74_fb6f6080",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-23T01:08:24Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "bc638d87_7c2ba6d0",
       "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
