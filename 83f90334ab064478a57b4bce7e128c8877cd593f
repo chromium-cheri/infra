@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08caabec_dc328530",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/bootstrap.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-23T21:37:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c57919a_5945dedc",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2be243_547c7e79",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "It\u0027s not clear to me why that would be cleaner.\n\nWhen the use of the clients is segregated like this, it seems natural to me to take them as arguments to the operations and then it\u0027s more clear that there\u0027s no thread-safety issues.",
       "parentUuid": "edf703f6_880b1386",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43c3dc0_b45aa580",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-06-23T21:37:19Z",
+      "side": 1,
+      "message": "I guess I think of it from an encapsulation perspective, but it applies more to the ComputeBootstrappedProperties function below. Functions should take in arguments, but dependencies should be created on initialization and hidden from the function caller.\n\nI looked at the code a bit more closely and in this case, I could see the recipeClient being a argument, as it wraps cipdRoot.\n\nBelow, for the ComputeBootstrappedProperties, it seems like the gitiles client should just be passed to the bootstrapper on initialization, and not be something that the function caller is passing in.",
+      "parentUuid": "12790410_6de88c9f",
       "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
