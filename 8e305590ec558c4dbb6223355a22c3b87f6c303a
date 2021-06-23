@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8d135e_f81de1b1",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:38:19Z",
+      "side": 1,
+      "message": "dropped it as loop can handle it.",
+      "parentUuid": "0970eec8_6d52031b",
+      "revId": "8e305590ec558c4dbb6223355a22c3b87f6c303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9972246_ac7ac5bf",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89caaa01_779e5b97",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9972246_ac7ac5bf",
+      "revId": "8e305590ec558c4dbb6223355a22c3b87f6c303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0568bb0_8628acd4",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-22T01:44:23Z",
       "side": 1,
       "message": "Same as other comment. Consider extract this block to a helper as it repeats in below and we can save one layer of indentation.",
+      "revId": "8e305590ec558c4dbb6223355a22c3b87f6c303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f773294_0911248e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-23T03:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0568bb0_8628acd4",
       "revId": "8e305590ec558c4dbb6223355a22c3b87f6c303a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
