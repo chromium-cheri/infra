@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200adee7_a6fa8213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T22:27:24Z",
+      "side": 1,
+      "message": "defer to Anu",
+      "revId": "2ff451b66d01a1033c098c4eebabcf6ebf33577f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0400c800_7b97b74e",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T22:27:24Z",
+      "side": 1,
+      "message": "please use different state to be sure that value was set to the right one",
+      "range": {
+        "startLine": 164,
+        "startChar": 25,
+        "endLine": 165,
+        "endChar": 68
+      },
+      "revId": "2ff451b66d01a1033c098c4eebabcf6ebf33577f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
