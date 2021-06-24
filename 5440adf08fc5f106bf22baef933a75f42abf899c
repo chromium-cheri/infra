@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a9067c_e483f032",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-24T04:40:15Z",
+      "side": 1,
+      "message": "Stray comment",
+      "revId": "5440adf08fc5f106bf22baef933a75f42abf899c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321021d1_9bb4e37f",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-24T04:40:15Z",
+      "side": 1,
+      "message": "Let\u0027s leave this one. It\u0027s the last version of cryptography that doesn\u0027t have the obnoxious python 2.7 deprecation warning, and is used in at least 6 vpython specs. I\u0027d like to make sure we can rebuild it if needed.\n\nNote that we could get a pretty decent performance win for building cryptography by switching it to use the 3pp openssl packages rather than rebuilding openssl each time.",
+      "revId": "5440adf08fc5f106bf22baef933a75f42abf899c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
