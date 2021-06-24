@@ -50,6 +50,23 @@
       "message": "Ping on this",
       "revId": "75edfe8d81d94b28622bb0e517dce5d3c1ecf19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1db3f18_012ff482",
+        "filename": "3pp/protoc-gen-bq-schema/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-24T23:59:04Z",
+      "side": 1,
+      "message": "You can just put this all into one Create message.",
+      "revId": "75edfe8d81d94b28622bb0e517dce5d3c1ecf19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
