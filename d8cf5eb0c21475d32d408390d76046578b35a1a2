@@ -16,6 +16,24 @@
       "message": "I recall I tried something similar when working for http://crbug/1218218 . But it seemed frontend could only access \"value\" field in \"options\" but not \"revision\". Have you verified this will work? (I might be wrong since I\u0027m not familiar with frontend)",
       "revId": "d8cf5eb0c21475d32d408390d76046578b35a1a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d194dffd_82160b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-06-24T20:12:58Z",
+      "side": 1,
+      "message": "I\u0027ve verified it works on staging",
+      "parentUuid": "086dce80_8ca56b71",
+      "revId": "d8cf5eb0c21475d32d408390d76046578b35a1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
