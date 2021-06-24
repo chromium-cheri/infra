@@ -112,7 +112,7 @@ def _main_wheel_build(args, system):
         continue
       package = w.cipd_package(git_revision)
       if package in seen:
-        continue
+        util.LOGGER.warning('XXXX Saw package %r twice!', package)
       seen.add(package)
 
       # Figure out the unique version id for this wheel build.
