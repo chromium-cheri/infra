@@ -289,6 +289,7 @@ def _main_run(args, system):
 
 
 def add_argparse_options(parser):
+  # xxx
   cwd = os.getcwd()
 
   parser.add_argument('--root',

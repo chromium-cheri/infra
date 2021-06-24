@@ -396,6 +396,8 @@ SPECS.update({
             skip_plat=['mac-x64-cp38', 'windows-x86-py3', 'windows-x64-py3'],
             packaged=[],
             pyversions=['py3'],
+            # Disabled on full wheel rebuilds, as it's quite slow.
+            default=False,
         ),
         SourceOrPrebuilt(
             'numpy',
@@ -1223,6 +1225,8 @@ SPECS.update({
                 'windows-x86', 'windows-x86-py3', 'windows-x64',
                 'windows-x64-py3'
             ],
+            # Disabled on full wheel rebuilds, as it's quite slow.
+            default=False,
         ),
         CryptographyPyPI(
             'cryptography',
@@ -1287,6 +1291,8 @@ SPECS.update({
                 'mac-arm64',
                 'mac-arm64-cp38',
             ],
+            # Disabled on full wheel rebuilds, as it's quite slow.
+            default=False,
         ),
         MultiWheel(
             'pathos',
@@ -1326,6 +1332,8 @@ SPECS.update({
                 'mac-arm64',
                 'mac-arm64-cp38',
             ],
+            # Disabled on full wheel rebuilds, as it's quite slow.
+            default=False,
         ),
         MultiWheel(
             'pathos',
