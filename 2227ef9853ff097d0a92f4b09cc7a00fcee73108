@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f834ed5_f795466d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-24T03:52:54Z",
+      "side": 0,
+      "message": "With React, we can no longer get the \"values\" of the input directly. This test is mostly covered by \"reset sets controlled values to default\" and \"changing blockedon produces delta change (React)\".",
+      "revId": "2227ef9853ff097d0a92f4b09cc7a00fcee73108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
