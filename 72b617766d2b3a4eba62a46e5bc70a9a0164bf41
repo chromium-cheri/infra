@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "538d13c5_a074fef8",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T03:06:32Z",
+      "side": 1,
+      "message": "If there is only a few function then keep them close to usage instead extract to saparate package",
+      "parentUuid": "3cfcacf8_5feb23f5",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2958698a_b2bc34ef",
         "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
         "patchSetId": 16
