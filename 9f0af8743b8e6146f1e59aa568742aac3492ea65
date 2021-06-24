@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf36837_3539b10e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T02:30:03Z",
+      "side": 1,
+      "message": "\u003e \"perfrom\" is a possible misspelling of \"perform\".\n\nPlease fix.",
+      "parentUuid": "55d2086f_33fbae97",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "9f0af8743b8e6146f1e59aa568742aac3492ea65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a49ae05_b8dd9cb2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/proxy.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T02:30:03Z",
+      "side": 1,
+      "message": "\u003e \"deamon\" is a possible misspelling of \"daemon\".\n\nPlease fix.",
+      "parentUuid": "ca84d38e_1a9f4d8e",
+      "range": {
+        "startLine": 18,
+        "startChar": 58,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "9f0af8743b8e6146f1e59aa568742aac3492ea65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b789ed89_f48fd041",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-24T02:30:03Z",
+      "side": 1,
+      "message": "\u003e \"stoping\" is a possible misspelling of \"stopping\".\n\nPlease fix.",
+      "parentUuid": "3169035f_5f92caee",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "9f0af8743b8e6146f1e59aa568742aac3492ea65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
