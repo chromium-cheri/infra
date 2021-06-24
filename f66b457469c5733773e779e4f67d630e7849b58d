@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b557e04_50aad7e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-24T05:10:17Z",
+      "side": 1,
+      "message": "Dev: https://41909-2227ef9-tainted-dtu-blocking-blockedon-dot-monorail-dev.appspot.com/p/monkeyrail/issues/detail?id\u003d72\n\nI\u0027m tempted to remove the logic that shows the user\u0027s text as an autocomplete option. It\u0027s awkward for blocking/blockedOn where there\u0027s no autocomplete. We could create an edge case for when there are no options, but I never really liked it in the first place. We have it in case the user needs to custom type something that\u0027s a substring of one of the autocomplete options, but that\u0027s a very uncommon case and there\u0027s a workaround by pressing Esc to close the autocomplete dropdown.",
+      "revId": "f66b457469c5733773e779e4f67d630e7849b58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
