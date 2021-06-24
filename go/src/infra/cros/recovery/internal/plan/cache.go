@@ -4,16 +4,25 @@
 
 package plan
 
+import (
+	"fmt"
+	"log"
+)
+
 // runCache holds run results per actions.
 // The structure will holds caches for actions.
 type runCache struct {
 	actions map[string]error
+	// Tracking usage of recoveries under each action.
+	// Key represents two names "action_name|recovery_name".
+	recoveries map[string]error
 }
 
 // newRunCache creates new runCache.
 func newRunCache() *runCache {
 	return &runCache{
-		actions: make(map[string]error),
+		actions:    make(map[string]error),
+		recoveries: make(map[string]error),
 	}
 }
 
@@ -22,6 +31,9 @@ func newRunCache() *runCache {
 func (c *runCache) close() {
 	for k := range c.actions {
 		delete(c.actions, k)
+	}
+	for k := range c.recoveries {
+		delete(c.recoveries, k)
 	}
 }
 
@@ -38,4 +50,39 @@ func (c *runCache) cacheAction(a *Action, e error) {
 func (c *runCache) getActionError(a *Action) (err error, ok bool) {
 	err, ok = c.actions[a.Name]
 	return
+}
+
+// Reset action and its dependencies results from cache.
+func (c *runCache) resetForAction(a *Action) {
+	log.Printf("Reset cache for action %q", a.Name)
+	delete(c.actions, a.Name)
+	for _, dep := range a.Dependencies {
+		c.resetForAction(dep)
+	}
+}
+
+// Cache result when recovery action used.
+// The cache value will set an error as failure reason.
+func (c *runCache) cacheRecovery(a *Action, r *Action, e error) {
+	c.recoveries[c.createRecoveryKey(a, r)] = e
+	// Caching in case recovery used for another action.
+	c.cacheAction(r, e)
+}
+
+// Check if recovery action was used for the action.
+func (c *runCache) isRecoveryUsed(a *Action, r *Action) bool {
+	// If used at all.
+	if _, ok := c.getActionError(r); ok {
+		return ok
+	}
+	// If recovery is not cashable check if used for this action.
+	_, ok := c.recoveries[c.createRecoveryKey(a, r)]
+	return ok
+}
+
+// createRecoveryKey creates key for recoveries map.
+// The key contains two actions names.
+// Example: 'action1|action2'.
+func (c *runCache) createRecoveryKey(a *Action, r *Action) string {
+	return fmt.Sprintf("%s|%s", a.Name, r.Name)
 }
