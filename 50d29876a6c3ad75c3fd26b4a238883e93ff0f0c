@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916e2ad0_4a3bfa15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-06-24T03:20:00Z",
+      "side": 1,
+      "message": "The failed trybot builds were due to an oversight in a change I made yesterday, should be fixed as of https://crrev.com/c/2984448 which will be picked up if you rebase.",
+      "revId": "50d29876a6c3ad75c3fd26b4a238883e93ff0f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
