@@ -16,6 +16,24 @@
       "message": "delete",
       "revId": "9ff2f17962b03c477a5b8029d63366fc8d3cd79a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a0224f_bf9e6fba",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-24T16:57:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3829ca10_0b15b471",
+      "revId": "9ff2f17962b03c477a5b8029d63366fc8d3cd79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
