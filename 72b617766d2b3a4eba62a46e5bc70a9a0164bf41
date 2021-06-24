@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6861f952_97f17315",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-24T00:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc53b357_b24a3b57",
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2958698a_b2bc34ef",
@@ -315,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0580ad1_fe71059c",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-24T00:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086664dc_01579015",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cfdc715_925bb07d",
@@ -374,6 +416,30 @@
       "writtenOn": "2021-06-23T22:26:33Z",
       "side": 1,
       "message": "please annotate error",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2694cb_cbcedbd1",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-24T00:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfd3306_bfe1e1db",
       "range": {
         "startLine": 53,
         "startChar": 2,
