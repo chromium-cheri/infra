@@ -16,7 +16,6 @@ import (
 	"infra/cros/cmd/crosgrep/internal/base"
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
 	"infra/cros/cmd/crosgrep/internal/swarming/query"
-	"infra/cros/cmd/crosgrep/internal/transform"
 )
 
 // StatusLog gets the status.log associated with a specific swarming task if a
@@ -77,7 +76,7 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		if err != nil {
 			return errors.Annotate(err, "status-log: extracting item from result set").Err()
 		}
-		val, err := transform.UnmarshalBBRecord(item["bb_output_properties"].(string))
+		val, err := query.UnmarshalBBRecord(item["bb_output_properties"].(string))
 		if err != nil {
 			return err
 		}

@@ -2,15 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package transform
-
-// The transform package contains transformations to and from encoded data
-// that CrosGrep encounters. For example, the Skylab Test Output proto is
-// compressed and stored in as a string in a BigQuery table and therefore
-// requires some work to extract.
-//
-// This package only contains data transformations that are side-effect
-// free and can be done without consulting any external data sources.
+package query
 
 import (
 	"bytes"
