@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705b39ce_dfae5667",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/transform/transform.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-24T05:09:07Z",
+      "side": 1,
+      "message": "Done as separate CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/2984018/1",
+      "parentUuid": "538d13c5_a074fef8",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 17
+      },
+      "revId": "72b617766d2b3a4eba62a46e5bc70a9a0164bf41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2958698a_b2bc34ef",
