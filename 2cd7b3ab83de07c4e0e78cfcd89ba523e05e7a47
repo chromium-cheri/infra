@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dc3303_13fa0370",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-24T04:43:56Z",
+      "side": 0,
+      "message": "Just a thought, to avoid any surprises here -- can we first add a log warning if a package is already in \u0027seen\u0027, and verify on the builders that it never happens?",
+      "revId": "2cd7b3ab83de07c4e0e78cfcd89ba523e05e7a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
