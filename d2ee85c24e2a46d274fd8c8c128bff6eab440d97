@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43f97bb_7f141719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-06-25T21:15:36Z",
+      "side": 1,
+      "message": "PTAL\n\nNeeded to be able to roll images into other destinations, not just infradata/k8s.",
+      "revId": "d2ee85c24e2a46d274fd8c8c128bff6eab440d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159eedf1_63f89c6a",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-06-25T21:15:36Z",
+      "side": 1,
+      "message": "it was a bug, remoteBuild(...) didn\u0027t populate Name",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "d2ee85c24e2a46d274fd8c8c128bff6eab440d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
