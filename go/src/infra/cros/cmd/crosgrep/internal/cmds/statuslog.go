@@ -76,7 +76,15 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		if err != nil {
 			return errors.Annotate(err, "status-log: extracting item from result set").Err()
 		}
-		val, err := query.UnmarshalBBRecord(item["bb_output_properties"].(string))
+		record, ok := item["bb_output_properties"]
+		if !ok {
+			return errors.New("status-log: bb_output_properties field not present")
+		}
+		encodedRecord, ok := record.(string)
+		if !ok {
+			return errors.New("status-log: bb_output_properties field is not string")
+		}
+		val, err := query.UnmarshalBBRecord(encodedRecord)
 		if err != nil {
 			return err
 		}
