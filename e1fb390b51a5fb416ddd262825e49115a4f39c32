@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6c059c_b791cdf9",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-25T18:58:25Z",
+      "side": 1,
+      "message": "that is not safe, can we create simple method to read string from interface{} to be safe?\nor make UnmarshalBBRecord accept it and check inside. i think we can print there log if method got unexpected type",
+      "range": {
+        "startLine": 79,
+        "startChar": 38,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "e1fb390b51a5fb416ddd262825e49115a4f39c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71470baa_e8434e5a",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-25T18:58:25Z",
+      "side": 1,
+      "message": "please annotate",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "e1fb390b51a5fb416ddd262825e49115a4f39c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1615a60c_3816d365",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/transform.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-25T18:58:25Z",
+      "side": 1,
+      "message": "nit: you can merge these two lines",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "e1fb390b51a5fb416ddd262825e49115a4f39c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739efa7f_e645301b",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/transform.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-25T18:58:25Z",
+      "side": 1,
+      "message": "please move to the tests if will be used only for tests",
+      "revId": "e1fb390b51a5fb416ddd262825e49115a4f39c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
