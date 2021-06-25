@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d041476_09191166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-25T16:25:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "27f5fd702118464796f1590f4179cd960b30f1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ddf143_0b6dfeb6",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "it isn\u0027t required. coverage.js is only required if you are trying to modify the form e.g. adding revision",
       "parentUuid": "c3ddf143_0b6dfeb6",
+      "range": {
+        "startLine": 132,
+        "startChar": 83,
+        "endLine": 132,
+        "endChar": 97
+      },
+      "revId": "27f5fd702118464796f1590f4179cd960b30f1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf393cf_ba39c34b",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-06-25T16:25:27Z",
+      "side": 1,
+      "message": "Thanks for explaining! Just realized this is also part of \"platform_select_form\".",
+      "parentUuid": "d71f0451_165d74ee",
       "range": {
         "startLine": 132,
         "startChar": 83,
