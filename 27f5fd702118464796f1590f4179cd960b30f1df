@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71f0451_165d74ee",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-06-25T01:27:53Z",
+      "side": 1,
+      "message": "it isn\u0027t required. coverage.js is only required if you are trying to modify the form e.g. adding revision",
+      "parentUuid": "c3ddf143_0b6dfeb6",
+      "range": {
+        "startLine": 132,
+        "startChar": 83,
+        "endLine": 132,
+        "endChar": 97
+      },
+      "revId": "27f5fd702118464796f1590f4179cd960b30f1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3703643_c4343ba0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-25T00:11:03Z",
       "side": 1,
       "message": "Is it intended to change \"View\" to \"Split\"?",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 15
+      },
+      "revId": "27f5fd702118464796f1590f4179cd960b30f1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a78ddfd_818a3cc1",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-06-25T01:27:53Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "d3703643_c4343ba0",
       "range": {
         "startLine": 141,
         "startChar": 10,
