@@ -33,6 +33,24 @@
       "message": "I feel it is better to modify http request in transport.\ne.g. use https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth/transport.go;l\u003d34;drc\u003da6b2dd30843b7ab64250cb44a736f8dbe721fb2b\n\nAlso I feel having UserAgent in proto seems strange?",
       "revId": "e7b9d35979b6049f4079c2ca7167e163040f9500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db29f0f9_cc7e1066",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-06-25T05:49:05Z",
+      "side": 1,
+      "message": "Turns out this was the wrong modification entirely - removed.",
+      "parentUuid": "4f81b5d2_dc9c5ae7",
+      "revId": "e7b9d35979b6049f4079c2ca7167e163040f9500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
