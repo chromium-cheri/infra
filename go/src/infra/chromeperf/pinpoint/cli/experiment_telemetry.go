@@ -17,6 +17,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"infra/chromeperf/pinpoint/cli/identify"
 	"infra/chromeperf/pinpoint/cli/render"
 	"io"
 	"os"
@@ -223,6 +224,7 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 			TelemetryBenchmark: newTelemetryBenchmark(
 				benchmark, measurement, story, storyTags, extraArgs),
 		},
+		UserAgent: identify.UserAgent,
 	}
 
 	if e.issue.issueID != 0 {
