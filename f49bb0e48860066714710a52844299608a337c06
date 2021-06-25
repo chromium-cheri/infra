@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71c34a4_bcb8b4a3",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-25T23:51:25Z",
+      "side": 1,
+      "message": "It seems a bit odd to me to have a go file only contains json format config strings, also say if you want to make some change in plans and test you\u0027ll have to rebuild the binary. Consider make this a standalone config file where the tool can ready from if no customized config provided.",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f98a26f_312ac129",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-25T23:51:25Z",
+      "side": 1,
+      "message": "Same here, it doesn\u0027t actually print anything, recommend rename to Describe.",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc23cddb_e95d475e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-25T23:51:25Z",
+      "side": 1,
+      "message": "It doesn\u0027t actually print anything, recommend rename to Describe.",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
