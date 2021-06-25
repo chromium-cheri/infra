@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec4e6e0_a553693a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-06-25T00:56:02Z",
+      "side": 1,
+      "message": "Depends on 100% of ScheduleBuild traffic being served by Go (currently 75%).",
+      "revId": "7f5c8811455000e9f7a5b4c511d2830c81dc8f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
