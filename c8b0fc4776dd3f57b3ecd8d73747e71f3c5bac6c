@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "993942b8_279ddab1",
+        "filename": "3pp/protoc-gen-bq-schema/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-06-25T18:27:41Z",
+      "side": 1,
+      "message": "I don\u0027t have to but I did because that url works as well so I figured better safe than sorry \u003dD",
+      "parentUuid": "8972034c_139cd61a",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "c8b0fc4776dd3f57b3ecd8d73747e71f3c5bac6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "204043f2_ae2ed383",
@@ -88,6 +112,24 @@
       "writtenOn": "2021-06-25T18:25:16Z",
       "side": 1,
       "message": "maybe worth making the recipe reject bad pkg_prefix on parse of the 3pp.pb file?",
+      "revId": "c8b0fc4776dd3f57b3ecd8d73747e71f3c5bac6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6867e4c8_bbccd444",
+        "filename": "3pp/protoc-gen-bq-schema/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-06-25T18:27:41Z",
+      "side": 1,
+      "message": "I would say yes but leave up to Brian.",
+      "parentUuid": "204043f2_ae2ed383",
       "revId": "c8b0fc4776dd3f57b3ecd8d73747e71f3c5bac6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
