@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a379e9d0_f3760f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "lgtm % a few nits and a major comment on handling in task cancellation scenario.\n\n+Robbie for thought",
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb8be2f_0d34f09f",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "nit: data is binary encoded according to the luciexe protocol, so it might not be readable in the log. I think you can drop it because the input build is accessible in the swarming command: https://screenshot.googleplex.com/7eeGifEBMQXTFi4 and we have a tiny program to dump the input build: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/buildbucket/cmd/bbagent/util/dump_bbagent_arg/main.go",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dc8f8a_58527fe6",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "is this intentional?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5902e9b2_098d45b3",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "nit: you might not want to put this after the positional argument although in reality there\u0027s no such case yet. maybe insert after cmd[0] for future proof?",
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fe3aa5_8e16164c",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "nit: not necessary",
+      "range": {
+        "startLine": 84,
+        "startChar": 89,
+        "endLine": 84,
+        "endChar": 98
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1f7754_b8e53843",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-26T00:17:20Z",
+      "side": 1,
+      "message": "major: so I think this is where the deadline protocol[1] might possibly break. When the build is killed or timeout, bbagent will send a SIGTERM(*nix)/CTRL_BREAK_EVENT(windows) to this bootstrap program. If we don\u0027t catch the signal and relay it to the recipe process, the recipe process won\u0027t have any idea that it should stop, so we might have a potentially leaked recipe process.\n\nNow, speaking of relaying the signal, I think you might face difficulties on windows because Go will translate CTRL_BREAK_EVENT to SIGINT, and according to [2], sending SIGINT to process is not implemented on windows. I think basically you will need to implement similar workaround as in bbagent[3]. Maybe we should make this a library s.t. every program using this lib to create and run child process will obey the deadline protocol.\n\n+Robbie, WDYT?\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucictx/sections.proto;l\u003d101;drc\u003db5888c457a4863424e49c1f1907dc6dbb42aba45\n[2]: https://golang.org/pkg/os/#Process.Signal\n[3]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/invoke/terminate_windows.go;l\u003d28-39",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
