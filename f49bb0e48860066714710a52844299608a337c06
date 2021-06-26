@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a35613db_9cfc5c27",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-26T02:20:18Z",
+      "side": 1,
+      "message": "keeping external file is complicated as it will cause issue to care on the file with knowing where file has to be.\n\nKeeping setting internal is ok as when you update it you will run cl and you can do it from source which will do build for you by default.\n\nRecovery is the lib so provide it use, having separate file or read from next file can be handling by any wrapped.\n\nOn example of mallet we can expect to read file which stay net to execution cli. I am ok to have it and the same for all other service. if file is not exist then we can just use default.",
+      "parentUuid": "c71c34a4_bcb8b4a3",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f98a26f_312ac129",
         "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
         "patchSetId": 16
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-25T23:51:25Z",
       "side": 1,
       "message": "Same here, it doesn\u0027t actually print anything, recommend rename to Describe.",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "434e5e34_de98432b",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-26T02:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f98a26f_312ac129",
       "revId": "f49bb0e48860066714710a52844299608a337c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-25T23:51:25Z",
       "side": 1,
       "message": "It doesn\u0027t actually print anything, recommend rename to Describe.",
+      "revId": "f49bb0e48860066714710a52844299608a337c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbddc91_4866afef",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-26T02:20:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc23cddb_e95d475e",
       "revId": "f49bb0e48860066714710a52844299608a337c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
