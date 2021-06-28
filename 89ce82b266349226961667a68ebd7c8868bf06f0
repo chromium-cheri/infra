@@ -33,6 +33,412 @@
       "message": "Chat offline with Allen, Allen is cc and Garry, Gregory are main reviews.",
       "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147992f1_fc1fc1a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "I have only requests for more documentation and a few questions. otherwise lgtm.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd2570f_35c9ab50",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Typo: correc -\u003e correct",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0881561d_5dc4660c",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please include an explanation of the cache in the method description.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1385b55e_059d8860",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Why is the action dep called \"r\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069f00cc_d05f0bdd",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please include some more detail on how count is used and an example.",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e54d85_4b2bd727",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Should this be `i \u003e\u003d count -1`?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c936b13_046f2e1d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Consider something like \n\n```\nrunCache associates action names to errors.\nAn action that failed is associated with a non-nil error.\nAn action that succeeded is associated with nil.\nAn action that did not run or did not run yet does not appear\nin the cache at all.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 47
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e13b133_000fbbb7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "clear -\u003e close",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ecda54_939c959b",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Should this be an alias?\n\n```\ntype exec \u003d func(ctx context.Context, args *RunArgs) error\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51608f9_77a1da3d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3465dfd5_58f181a1",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10596c05_de8092c3",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Consider adding error location.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b283c9ca_9cca4be7",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Consider adding error location.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af58279f_cce2eeb2",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please include more detail on what the arguments to this function mean.\nPlease include an example call to this function in the comments.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304d1006_54a9c382",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please include more information on what the different parameters mean.\n\nPlease include an example call to this function in the comments.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6f558f_c861263f",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b024d8_9eb1d27a",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this function.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7681c967_3f1cac34",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08c37e8_256d7d3f",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fce4f2_ac6b175f",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:22:15Z",
+      "side": 1,
+      "message": "If zero plans are provided, does that produce an error?\n\nAlso, when do we want more than one plan?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
