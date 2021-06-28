@@ -126,6 +126,18 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 			appendDim(dims, "label-servo_usb_state", usbState[len("HARDWARE_"):])
 		}
 	}
+
+	if wifiState := p.GetWifiState(); wifiState != inventory.HardwareState_HARDWARE_UNKNOWN {
+		if usbState, ok := lab.HardwareState_name[int32(p.GetWifiState())]; ok {
+			appendDim(dims, "label-wifi_state", usbState[len("HARDWARE_"):])
+		}
+	}
+	if bluetoothState := p.GetBluetoothState(); bluetoothState != inventory.HardwareState_HARDWARE_UNKNOWN {
+		if usbState, ok := lab.HardwareState_name[int32(p.GetBluetoothState())]; ok {
+			appendDim(dims, "label-bluetooth_state", usbState[len("HARDWARE_"):])
+		}
+	}
+
 }
 
 func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dimensions {
@@ -184,6 +196,21 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 			p.ServoUsbState = &state
 		}
 		delete(d, "label-servo_usb_state")
+	}
+
+	if wifiState, ok := getLastStringValue(d, "label-wifi_state"); ok {
+		if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(wifiState)]; ok {
+			state := inventory.HardwareState(labSStateVal)
+			p.WifiState = &state
+		}
+		delete(d, "label-wifi_state")
+	}
+	if bluetoothState, ok := getLastStringValue(d, "label-bluetooth_state"); ok {
+		if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(bluetoothState)]; ok {
+			state := inventory.HardwareState(labSStateVal)
+			p.BluetoothState = &state
+		}
+		delete(d, "label-bluetooth_state")
 	}
 
 	return d
