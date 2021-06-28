@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e077b275_2975d4f8",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T18:10:40Z",
+      "side": 1,
+      "message": "I\u0027m ok with the location, but this seems to be an outlier compared to all other UFS RPCs. What is the plan here for future RPCs? What makes this one an exception?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3561c310_a966d236",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T18:10:40Z",
+      "side": 1,
+      "message": "TriggerCronJobReq to match with RPC name",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e782ac1d_f76dea2a",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T18:10:40Z",
+      "side": 1,
+      "message": "Possible to return any status or error codes? Maybe google.rpc.Status",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c54794d3_74ba4dd1",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/cron_frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T18:10:40Z",
+      "side": 1,
+      "message": "Should be ok but slightly imprecise if we have some other method named TriggerCronJobXXX",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
