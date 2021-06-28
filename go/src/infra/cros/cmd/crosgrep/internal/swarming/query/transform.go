@@ -20,19 +20,19 @@ import (
 func UnmarshalBBRecord(encodedData string) (*skylab_test_runner.Result, error) {
 	compressed, err := base64.StdEncoding.DecodeString(encodedData)
 	if err != nil {
-		return nil, errors.Annotate(err, "UnmarshalBBRecord: decode from base64").Err()
+		return nil, errors.Annotate(err, "query::UnmarshalBBRecord: decode from base64").Err()
 	}
 	reader, err := zlib.NewReader(bytes.NewBuffer(compressed))
 	if err != nil {
-		return nil, errors.Annotate(err, "UnmarshalBBRecord: create zlib reader").Err()
+		return nil, errors.Annotate(err, "query::UnmarshalBBRecord: create zlib reader").Err()
 	}
 	encoded, err := io.ReadAll(reader)
 	if err != nil {
-		return nil, errors.Annotate(err, "UnmarshalBBRecord: reading").Err()
+		return nil, errors.Annotate(err, "query::UnmarshalBBRecord: reading").Err()
 	}
 	var result skylab_test_runner.Result
 	if err := proto.Unmarshal(encoded, &result); err != nil {
-		return nil, errors.Annotate(err, "UnmarshalBBRecord: unmarshal proto").Err()
+		return nil, errors.Annotate(err, "query::UnmarshalBBRecord: unmarshal proto").Err()
 	}
 	return &result, nil
 }

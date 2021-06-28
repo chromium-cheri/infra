@@ -65,7 +65,7 @@ func (c *statusLogCmd) innerRun(a subcommands.Application, args []string, env su
 		},
 	)
 	if err != nil {
-		return errors.Annotate(err, "getting result set").Err()
+		return errors.Annotate(err, "status-log: getting result set").Err()
 	}
 	for {
 		var item map[string]bigquery.Value
