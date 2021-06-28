@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3245c82c_689b0eeb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T20:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec792bdd_94505bb3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3561c310_a966d236",
@@ -142,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec13be39_1084e18b",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T20:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7586aad_8fb033a3",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c54794d3_74ba4dd1",
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "Oh. I should\u0027ve removed this check. We don\u0027t have to check if the method exists. prpc server will return an error if it doesn\u0027t find one.",
       "parentUuid": "c54794d3_74ba4dd1",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832b88c4_33b76a00",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/cron_frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-28T20:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2797b95c_b82b7c57",
       "range": {
         "startLine": 30,
         "startChar": 4,
