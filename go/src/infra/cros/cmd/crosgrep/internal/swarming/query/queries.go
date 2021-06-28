@@ -23,7 +23,7 @@ type BrokenByParams struct {
 func RunBrokenBy(ctx context.Context, client *bigquery.Client, params *BrokenByParams) (*bigquery.RowIterator, error) {
 	now := time.Now().Unix()
 	if params.BotID == "" {
-		return nil, errors.New("BotID cannot be empty")
+		return nil, errors.New("RunBrokenBy: BotID cannot be empty")
 	}
 	if params.StartTime == 0 {
 		// Set the default search range to one hour before the present. This choice
@@ -35,11 +35,11 @@ func RunBrokenBy(ctx context.Context, client *bigquery.Client, params *BrokenByP
 	}
 	sql, err := instantiateSQLQuery(ctx, brokenByTemplate, params)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "RunBrokenBy: making SQL query").Err()
 	}
 	it, err := RunSQL(ctx, client, sql)
 	if err != nil {
-		return nil, errors.Annotate(err, "run broken by").Err()
+		return nil, errors.Annotate(err, "RunBrokenBy: running SQL query").Err()
 	}
 	return it, nil
 }
@@ -126,11 +126,11 @@ func RunTaskQuery(ctx context.Context, client *bigquery.Client, params *TaskQuer
 	}
 	sql, err := instantiateSQLQuery(ctx, taskQueryTemplate, params)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "RunTaskQuery: making SQL query").Err()
 	}
 	it, err := RunSQL(ctx, client, sql)
 	if err != nil {
-		return nil, errors.Annotate(err, "run tasks query").Err()
+		return nil, errors.Annotate(err, "RunTaskQuery: running SQL query").Err()
 	}
 	return it, nil
 }
@@ -216,11 +216,11 @@ func RunRandTaskQuery(ctx context.Context, client *bigquery.Client, params *Rand
 	}
 	sql, err := instantiateSQLQuery(ctx, randTaskTemplate, params)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "RunRandTaskQuery: making SQL query").Err()
 	}
 	it, err := RunSQL(ctx, client, sql)
 	if err != nil {
-		return nil, errors.Annotate(err, "run tasks query").Err()
+		return nil, errors.Annotate(err, "RunRandTaskQuery: running SQL query").Err()
 	}
 	return it, nil
 }
@@ -259,11 +259,11 @@ LIMIT 1
 func RunStatusLogQuery(ctx context.Context, client *bigquery.Client, params *GetStatusLogParams) (*bigquery.RowIterator, error) {
 	sql, err := instantiateSQLQuery(ctx, GetStatusLogQuery, params)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "RunStatusLogQuery: making SQL query").Err()
 	}
 	it, err := RunSQL(ctx, client, sql)
 	if err != nil {
-		return nil, errors.Annotate(err, "run tasks query").Err()
+		return nil, errors.Annotate(err, "RunStatusLogQuery: running SQL query").Err()
 	}
 	return it, nil
 }
