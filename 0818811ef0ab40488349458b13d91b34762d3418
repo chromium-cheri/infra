@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad252d0d_3257f020",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T22:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c030b65_a097cc4e",
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "086b0a8a_8e2d4c21",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fac2a0_2e680384",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T22:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086b0a8a_8e2d4c21",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6a9b5cd_f0ea8a07",
@@ -88,6 +130,24 @@
       "writtenOn": "2021-06-28T22:32:47Z",
       "side": 1,
       "message": "I\u0027d skip all mips stuff",
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a034908a_89ac126b",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T22:40:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a9b5cd_f0ea8a07",
       "revId": "0818811ef0ab40488349458b13d91b34762d3418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
