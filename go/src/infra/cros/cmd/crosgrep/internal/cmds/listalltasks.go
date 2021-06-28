@@ -52,7 +52,7 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 	ctx = logging.SetContextVerbosity(ctx, c.Verbose())
 	client, err := bigquery.NewClient(ctx, c.GetBQProject())
 	if err != nil {
-		return errors.Annotate(err, "getting BigQuery client").Err()
+		return errors.Annotate(err, "list-all-tasks: getting BigQuery client").Err()
 	}
 	it, err := query.RunTaskQuery(
 		ctx,
@@ -62,7 +62,7 @@ func (c *listAllTasksCmd) innerRun(a subcommands.Application, args []string, env
 		},
 	)
 	if err != nil {
-		return errors.Annotate(err, "extracting values from query").Err()
+		return errors.Annotate(err, "list-all-tasks: extracting values from query").Err()
 	}
 	for {
 		var item map[string]bigquery.Value

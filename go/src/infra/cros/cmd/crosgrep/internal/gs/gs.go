@@ -20,7 +20,7 @@ func GetReader(client gsClient, gsPath string, maxSize int64) (io.Reader, error)
 	}
 	reader, err := client.NewReader(gsPath, 0, maxSize)
 	if err != nil {
-		return nil, errors.Annotate(err, "get reader").Err()
+		return nil, errors.Annotate(err, "GetReader: construct new reader").Err()
 	}
 	return reader, err
 }

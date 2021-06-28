@@ -58,7 +58,7 @@ func newContextWithLevel(ctx context.Context, level string) (context.Context, er
 	case "error":
 		return context.WithValue(ctx, loggingLevelKey, errorLevel), nil
 	}
-	return nil, fmt.Errorf("log level %q is not valid", level)
+	return nil, fmt.Errorf("newContextWithLevel: log level %q is not valid", level)
 }
 
 // SetContextVerbosity produces a new context with the given verbosity level.
