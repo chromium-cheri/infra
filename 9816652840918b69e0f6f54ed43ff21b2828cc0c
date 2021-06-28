@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb331473_480de14b",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T17:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb8be2f_0d34f09f",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01dc8f8a_58527fe6",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-26T00:17:20Z",
       "side": 1,
       "message": "is this intentional?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415f1e7d_7f2f7d76",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T17:38:35Z",
+      "side": 1,
+      "message": "I think I had done that so that the new value of ctx would end after the use of the error group. Removed the new scope and created a separate variable for the context returned from errgroup.",
+      "parentUuid": "01dc8f8a_58527fe6",
       "range": {
         "startLine": 53,
         "startChar": 1,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b3f2353_4d9d9d25",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T17:38:35Z",
+      "side": 1,
+      "message": "I\u0027m actually already worried about the assumption I have about cmd[0] being a file in the CIPD package (see SetupExe in bootstrap.go). Couldn\u0027t someone do something like cmd \u003d [\"python\", \u003csome script in the package\u003e]?",
+      "parentUuid": "5902e9b2_098d45b3",
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2fe3aa5_8e16164c",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 10
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-26T00:17:20Z",
       "side": 1,
       "message": "nit: not necessary",
+      "range": {
+        "startLine": 84,
+        "startChar": 89,
+        "endLine": 84,
+        "endChar": 98
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82fa2ed_d969d86b",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T17:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2fe3aa5_8e16164c",
       "range": {
         "startLine": 84,
         "startChar": 89,
