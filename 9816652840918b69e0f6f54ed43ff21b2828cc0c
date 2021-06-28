@@ -281,6 +281,30 @@
       },
       "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ae0dd9_9722679e",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T21:56:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c976bc6a_6a7f0380",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7860a2d_d874915f",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-06-28T21:56:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c43c3dc0_b45aa580",
+      "revId": "83f90334ab064478a57b4bce7e128c8877cd593f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc638d87_7c2ba6d0",
