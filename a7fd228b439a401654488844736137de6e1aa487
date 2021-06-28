@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec792bdd_94505bb3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-28T19:08:27Z",
+      "side": 1,
+      "message": "Since this RPC is not hosted on UFS process but dumper process it\u0027s in a different location. It\u0027s possible to include it in rpc folder and not use it in UFS service. I put it here for better readability",
+      "parentUuid": "e077b275_2975d4f8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3561c310_a966d236",
         "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
         "patchSetId": 1
@@ -72,6 +96,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7586aad_8fb033a3",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-28T19:08:27Z",
+      "side": 1,
+      "message": "All rpcs return error type by default (see cron.pb.go), so we don\u0027t need to define another return status. Besides as triggering a cron job returns after forking a thread and not completion of the said thread, we don\u0027t have much to say here besides success/failure.",
+      "parentUuid": "e782ac1d_f76dea2a",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0defcd34_53787865",
+        "filename": "go/src/infra/unifiedfleet/api/v1/cron/cron.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-28T19:08:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3561c310_a966d236",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c54794d3_74ba4dd1",
         "filename": "go/src/infra/unifiedfleet/app/frontend/cron_frontend.go",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-28T18:10:40Z",
       "side": 1,
       "message": "Should be ok but slightly imprecise if we have some other method named TriggerCronJobXXX",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "a7fd228b439a401654488844736137de6e1aa487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2797b95c_b82b7c57",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/cron_frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-28T19:08:27Z",
+      "side": 1,
+      "message": "Oh. I should\u0027ve removed this check. We don\u0027t have to check if the method exists. prpc server will return an error if it doesn\u0027t find one.",
+      "parentUuid": "c54794d3_74ba4dd1",
       "range": {
         "startLine": 30,
         "startChar": 4,
