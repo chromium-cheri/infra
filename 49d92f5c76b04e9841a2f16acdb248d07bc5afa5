@@ -16,6 +16,24 @@
       "message": "Once this lands, will there be a CIPD package created that includes it or will I need to do something else to make that happen?",
       "revId": "49d92f5c76b04e9841a2f16acdb248d07bc5afa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec49732_1773b87d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-28T19:30:51Z",
+      "side": 1,
+      "message": "You can definitely upload your built program to cipd as an experimental pkg to test it out. If you need an automated solution(i.e. build + upload on new changes), you\u0027ll need to define your package yaml here: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/\n\nExample: kitchen: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/packages/kitchen.yaml",
+      "parentUuid": "34e0e2e0_efbde437",
+      "revId": "49d92f5c76b04e9841a2f16acdb248d07bc5afa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

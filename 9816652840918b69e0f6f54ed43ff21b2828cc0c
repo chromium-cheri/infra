@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bea295_d7b3f699",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-28T19:30:51Z",
+      "side": 1,
+      "message": "make sense.",
+      "parentUuid": "415f1e7d_7f2f7d76",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5902e9b2_098d45b3",
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "I\u0027m actually already worried about the assumption I have about cmd[0] being a file in the CIPD package (see SetupExe in bootstrap.go). Couldn\u0027t someone do something like cmd \u003d [\"python\", \u003csome script in the package\u003e]?",
       "parentUuid": "5902e9b2_098d45b3",
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce05882_62158296",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-28T19:30:51Z",
+      "side": 1,
+      "message": "hmm.. true. nothing really prevents user from doing that. Since the bootstrap program is a specific to chromium so far (i.e. you know what\u0027s gonna be passed to in exe.cmd), I think it\u0027s okay to leave this as is for now.  It can be addressed later when new use case show up in the future.",
+      "parentUuid": "3b3f2353_4d9d9d25",
       "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +249,30 @@
       "writtenOn": "2021-06-26T00:17:20Z",
       "side": 1,
       "message": "major: so I think this is where the deadline protocol[1] might possibly break. When the build is killed or timeout, bbagent will send a SIGTERM(*nix)/CTRL_BREAK_EVENT(windows) to this bootstrap program. If we don\u0027t catch the signal and relay it to the recipe process, the recipe process won\u0027t have any idea that it should stop, so we might have a potentially leaked recipe process.\n\nNow, speaking of relaying the signal, I think you might face difficulties on windows because Go will translate CTRL_BREAK_EVENT to SIGINT, and according to [2], sending SIGINT to process is not implemented on windows. I think basically you will need to implement similar workaround as in bbagent[3]. Maybe we should make this a library s.t. every program using this lib to create and run child process will obey the deadline protocol.\n\n+Robbie, WDYT?\n\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucictx/sections.proto;l\u003d101;drc\u003db5888c457a4863424e49c1f1907dc6dbb42aba45\n[2]: https://golang.org/pkg/os/#Process.Signal\n[3]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/invoke/terminate_windows.go;l\u003d28-39",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "9816652840918b69e0f6f54ed43ff21b2828cc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c976bc6a_6a7f0380",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-28T19:30:51Z",
+      "side": 1,
+      "message": "(This is already a large CL so I\u0027m okay with addressing this in a follow up CL)",
+      "parentUuid": "4d1f7754_b8e53843",
       "range": {
         "startLine": 101,
         "startChar": 0,
