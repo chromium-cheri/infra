@@ -16,6 +16,30 @@
       "message": "Chat offline with Allen, Allen is cc and Garry, Gregory are main reviews.",
       "revId": "a303ec566a5eb78c32f06b488c5ceafd8e5a165a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5044e43b_2db9b951",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-28T18:54:24Z",
+      "side": 1,
+      "message": "\u003e \"Skiping\" is a possible misspelling of \"Skipping\".\n\nPlease fix.",
+      "parentUuid": "1b3445d4_7b979b39",
+      "range": {
+        "startLine": 112,
+        "startChar": 6,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "a303ec566a5eb78c32f06b488c5ceafd8e5a165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
