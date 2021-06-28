@@ -1,0 +1,296 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d59df78_e487fbd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please perform type conversions in such a way that we can panic or return an error explicitly when the type conversion fails.",
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5942446_9b14c8cd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please remove extra space.",
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35809858_653293e6",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "What happens if no config file is provided?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea1dd67_bb47574d",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Possible typo: verifies -\u003e verifiers",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e106dd3_2387cb05",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "This conversion can fail. Please handle it explicitly on its own line. I don\u0027t know whether it is more appropriate to panic or return an error in this case.",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b41bf7_e6f49cb1",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "This conversion can fail. Please handle it on its own line.",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7a61b2_d58467db",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "This conversion can fail. Please handle it on its own line.",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486e1e0d_09be05cb",
+        "filename": "go/src/infra/cros/recovery/internal/config/config_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Consider putting this variable inside `TestLoad`.",
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49928498_12daf2d1",
+        "filename": "go/src/infra/cros/recovery/internal/config/config_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please include t.Parallel.",
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c883d04_151250f5",
+        "filename": "go/src/infra/cros/recovery/internal/config/config_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ae9910_84e6a9fd",
+        "filename": "go/src/infra/cros/recovery/internal/config/config_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd20c4a3_6f71aa50",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Consider validating that this constant is valid JSON inside an init function.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8297478a_b80ac0dd",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Consider moving this inside TestDUTPlans.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66278ad8_8e04264a",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T19:39:38Z",
+      "side": 1,
+      "message": "Please document this test.",
+      "revId": "d746703d284fa9a667bc18556325321db1428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
