@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4304ea9d_cec0a0e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-28T15:40:09Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "274e0c9f5c94daac8c0b3567732ab35d1d14785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7d13e8_c81b0f84",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/transform.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-28T15:40:09Z",
+      "side": 1,
+      "message": "nit: please start errror message from where it generated.",
+      "range": {
+        "startLine": 23,
+        "startChar": 35,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "274e0c9f5c94daac8c0b3567732ab35d1d14785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224ddaff_55c01b66",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/swarming/query/transform.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-28T15:40:09Z",
+      "side": 1,
+      "message": "please annotate",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "274e0c9f5c94daac8c0b3567732ab35d1d14785b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
