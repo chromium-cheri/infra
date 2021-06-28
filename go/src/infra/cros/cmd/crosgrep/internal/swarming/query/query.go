@@ -10,6 +10,7 @@ import (
 	"text/template"
 
 	"cloud.google.com/go/bigquery"
+	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/cmd/crosgrep/internal/swarming/logging"
 )
@@ -25,7 +26,7 @@ func mustMakeTemplate(name string, body string) *template.Template {
 func instantiateSQLQuery(ctx context.Context, template *template.Template, params interface{}) (string, error) {
 	var out bytes.Buffer
 	if err := template.Execute(&out, params); err != nil {
-		return "", err
+		return "", errors.Annotate(err, "instantiateSQLQuery: executing template").Err()
 	}
 	return out.String(), nil
 }
@@ -36,7 +37,7 @@ func RunSQL(ctx context.Context, client *bigquery.Client, sql string) (*bigquery
 	logging.Debugf(ctx, "Running SQL query: %s\n", sql)
 	query := client.Query(sql)
 	it, err := query.Read(ctx)
-	return it, err
+	return it, errors.Annotate(err, "RunSQL: reading query").Err()
 }
 
 // MustExpandTick takes a string containing {{$tick}} instead of ` and replaces occurrences of
