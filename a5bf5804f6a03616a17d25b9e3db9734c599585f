@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88eccfd6_ae6fa5fd",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T18:51:43Z",
+      "side": 1,
+      "message": "Acknowledged. I want to keep this message in for consistency with the rest of the project.",
+      "parentUuid": "f8223948_f4db4bd9",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "a5bf5804f6a03616a17d25b9e3db9734c599585f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e398b3d_a5fea8a3",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-28T15:35:55Z",
       "side": 1,
       "message": "nit: is it just for debug or expected print?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "a5bf5804f6a03616a17d25b9e3db9734c599585f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c13f4be_ba94fda0",
+        "filename": "go/src/infra/cros/cmd/crosgrep/internal/cmds/statuslog.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-06-28T18:51:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e398b3d_a5fea8a3",
       "range": {
         "startLine": 97,
         "startChar": 2,
