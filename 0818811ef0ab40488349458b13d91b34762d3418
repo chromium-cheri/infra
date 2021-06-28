@@ -16,6 +16,80 @@
       "message": "lgtm but I\u0027m not the owner 😄\n\n+owner",
       "revId": "0818811ef0ab40488349458b13d91b34762d3418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ffc0e0f_64536f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-28T22:32:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c030b65_a097cc4e",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-28T22:32:47Z",
+      "side": 1,
+      "message": "skip 32bit linux",
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086b0a8a_8e2d4c21",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-28T22:32:47Z",
+      "side": 1,
+      "message": "skip 32bit arm",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a9b5cd_f0ea8a07",
+        "filename": "build/packages/chromium-bootstrapper.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-06-28T22:32:47Z",
+      "side": 1,
+      "message": "I\u0027d skip all mips stuff",
+      "revId": "0818811ef0ab40488349458b13d91b34762d3418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
