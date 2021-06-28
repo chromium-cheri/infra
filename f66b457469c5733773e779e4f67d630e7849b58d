@@ -39,6 +39,30 @@
       },
       "revId": "f66b457469c5733773e779e4f67d630e7849b58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d4e8dd_76749f67",
+        "filename": "appengine/monorail/static_src/react/mr-react-autocomplete.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-06-28T22:44:26Z",
+      "side": 1,
+      "message": "I\u0027m leaning a bit on the typechecker to validate here, the type is defined as an enum instead of a string.",
+      "parentUuid": "4f91ea5a_2c5f8317",
+      "range": {
+        "startLine": 147,
+        "startChar": 12,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "f66b457469c5733773e779e4f67d630e7849b58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
