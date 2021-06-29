@@ -12,12 +12,7 @@ const defaultPlans = `
 {
   "repair_dut": {
     "verifiers": [
-      "dut_rpm_info",
-      "dut_rpm_info",
-      "dut_ping",
-      "dut_ping",
-      "dut_ssh",
-      "servo_host_servod_stop"
+      "dut_ssh"
     ],
     "actions": {
       "dut_rpm_info": {
@@ -25,6 +20,7 @@ const defaultPlans = `
       },
       "dut_ping":{
         "recoveries": [
+          "sample_pass",
           "sample_pass",
           "servod_dut_cold_reset"
         ],
@@ -64,8 +60,7 @@ const defaultPlans = `
           "servo_host_servod_stop",
           "servod_lidopen_recover",
           "sample_pass"
-        ],
-        "allow_fail": true
+        ]
       },
       "servod_lidopen_recover":{
         "dependencies": [
@@ -87,8 +82,6 @@ const defaultPlans = `
   },
   "repair_labstation": {
     "verifiers": [
-      "dut_rpm_info",
-      "dut_ping",
       "dut_ssh"
     ],
     "actions": {
