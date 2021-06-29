@@ -40,6 +40,30 @@
       },
       "revId": "8e24a1d3f81af4204c430e0e6993077dc8d006cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee127a3_1bb47146",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-29T14:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78087ea9_a697dfb4",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "8e24a1d3f81af4204c430e0e6993077dc8d006cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
