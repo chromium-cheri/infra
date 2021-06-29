@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4470aa_7128cfd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Not done yet.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80caf7c_af09ebab",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "parts \u003d append(parts, fmt.Sprintf(\"SERIAL\u003d%s\", serial)) since you already have the variable, otherwise you can just do:\n\nif servo.GetServoSerial() !\u003d \"\" {\nparts \u003d append(parts, fmt.Sprintf(\"SERIAL\u003d%s\", servo.GetServoSerial()))\n}",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57cb0728_45ae80fe",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Please doc to describe each attribute:\ne.g. \nhost it\u0027s the servohost where we run servod daemon/container.\ngetParame expects a func to generate args to start servod.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4cc2bc_06aa8148",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Why do we need retry here?",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3576647b_cb4ce25c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Need both host and port here to distinguish servod on a same labstation.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acaabb87_1ef67ca5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "It\u0027s a bit overkill and not an appropriate way to use Command to me.\n\nCommand.String() is is intended only for debugging, and the output of String may vary across Go releases.\nSee https://golang.org/src/os/exec/exec.go?s\u003d7157:7186#L192",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4417c6_c103e4d6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Add a logging here.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3f0f4a_88c8942a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Same as above, all you need here is fmt.Sprintf(\"stop servod PORT\u003d%d\", s.port))",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d9ec62_c636f538",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Logging here.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab53544_944210be",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "You can use strconv.Atoi which is more common in go, and then you don\u0027t need to use int() below to convert int64 to int.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4480054_f7175690",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Did we cached the device somewhere? IIUC this means every time a task start/stop/call servod we\u0027ll talk to UFS, which will generate a significant amount of requests to UFS based on our tests/fleet size.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a33b72_c29b40a8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "Just an info, have you take a look at https://godoc.corp.google.com/pkg/google3/third_party/golang/rosgo/xmlrpc/xmlrpc",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05175fa3_724d32b5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-29T06:37:07Z",
+      "side": 1,
+      "message": "What\u0027s the case a servo calls can take that amount of time?",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
