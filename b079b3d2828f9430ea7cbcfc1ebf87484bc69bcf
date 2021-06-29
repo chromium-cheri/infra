@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c37e3d3_b66830fb",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2021-06-29T13:32:00Z",
+      "side": 1,
+      "message": "should be %v for err",
+      "revId": "b079b3d2828f9430ea7cbcfc1ebf87484bc69bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
