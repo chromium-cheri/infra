@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "085cb720_9084b1bf",
+        "filename": "go/src/infra/cros/recovery/internal/config/config.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd2570f_35c9ab50",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0881561d_5dc4660c",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Please include an explanation of the cache in the method description.",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03374e50_c1aa7e6b",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0881561d_5dc4660c",
       "range": {
         "startLine": 53,
         "startChar": 22,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa40499_614cccd1",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "1385b55e_059d8860",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "069f00cc_d05f0bdd",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Please include some more detail on how count is used and an example.",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16c21ee_9e5e2248",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069f00cc_d05f0bdd",
       "range": {
         "startLine": 82,
         "startChar": 3,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a7d1bd_8195f3ce",
+        "filename": "go/src/infra/cros/recovery/internal/plan/action.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "the index cannot be bigger that count-1. if it happened we will have different message.",
+      "parentUuid": "02e54d85_4b2bd727",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c936b13_046f2e1d",
@@ -180,6 +300,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Consider something like \n\n```\nrunCache associates action names to errors.\nAn action that failed is associated with a non-nil error.\nAn action that succeeded is associated with nil.\nAn action that did not run or did not run yet does not appear\nin the cache at all.\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 47
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a43f198_39097715",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "applied partially for fields as the type will be extended later.",
+      "parentUuid": "6c936b13_046f2e1d",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -213,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b64789_fb4a904b",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e13b133_000fbbb7",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ecda54_939c959b",
@@ -226,6 +394,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Should this be an alias?\n\n```\ntype exec \u003d func(ctx context.Context, args *RunArgs) error\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693ab266_375af0a4",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "i do not see difference, that can work in both cases. leaving as it is for now.",
+      "parentUuid": "38ecda54_939c959b",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -259,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1be0c7_034423eb",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/execs_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "test is self described",
+      "parentUuid": "c51608f9_77a1da3d",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3465dfd5_58f181a1",
@@ -272,6 +488,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Please document this function.",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8312c611_5b3f48d9",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3465dfd5_58f181a1",
       "range": {
         "startLine": 41,
         "startChar": 15,
@@ -299,6 +539,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25f0896_2320c1ed",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "`run verifier %q` is the error location.",
+      "parentUuid": "10596c05_de8092c3",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b283c9ca_9cca4be7",
@@ -312,6 +570,24 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Consider adding error location.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fccadd_da90dd1e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/plan.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "`run verifier %q` is the location.",
+      "parentUuid": "b283c9ca_9cca4be7",
       "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -333,6 +609,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e73441d_497f3696",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "added todo to face it laters CLs.",
+      "parentUuid": "af58279f_cce2eeb2",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304d1006_54a9c382",
@@ -346,6 +640,24 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Please include more information on what the different parameters mean.\n\nPlease include an example call to this function in the comments.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a87364b_c6cb16f6",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "add todo. will address in the separate CLs.",
+      "parentUuid": "304d1006_54a9c382",
       "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -367,6 +679,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4407c2a0_f16e7928",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6f558f_c861263f",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b024d8_9eb1d27a",
@@ -380,6 +710,24 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "Please document this function.",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c0c6b4_1bc7cbd3",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b024d8_9eb1d27a",
       "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -401,6 +749,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ab6de4_fa668ad0",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "the test cases are documentation.",
+      "parentUuid": "7681c967_3f1cac34",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f08c37e8_256d7d3f",
@@ -418,6 +784,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aede1c97_0f06c853",
+        "filename": "go/src/infra/cros/recovery/internal/retry/retry_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "test is self described",
+      "parentUuid": "f08c37e8_256d7d3f",
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90fce4f2_ac6b175f",
@@ -431,6 +815,30 @@
       "writtenOn": "2021-06-28T19:22:15Z",
       "side": 1,
       "message": "If zero plans are provided, does that produce an error?\n\nAlso, when do we want more than one plan?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 57
+      },
+      "revId": "89ce82b266349226961667a68ebd7c8868bf06f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a98fc1_8763548d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T00:21:35Z",
+      "side": 1,
+      "message": "No plans still are good in the case as it just will be successful.\nPlaning each peripheral will have one plan so setup can have many of them in one attempt.",
+      "parentUuid": "90fce4f2_ac6b175f",
       "range": {
         "startLine": 44,
         "startChar": 2,
