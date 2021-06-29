@@ -16,6 +16,24 @@
       "message": "LGTM. Tested with shivas dev build?",
       "revId": "8f8bf881edafd959a17881c4613523da70654e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c270210_f275a78c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-06-29T17:46:27Z",
+      "side": 1,
+      "message": "Yes. Tested with the dev instance",
+      "parentUuid": "352f334d_539aa64b",
+      "revId": "8f8bf881edafd959a17881c4613523da70654e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
