@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "438d42e1_88550e46",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "right. forget to use var after applied if.",
+      "parentUuid": "d80caf7c_af09ebab",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57cb0728_45ae80fe",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "Please doc to describe each attribute:\ne.g. \nhost it\u0027s the servohost where we run servod daemon/container.\ngetParame expects a func to generate args to start servod.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4befc2a_3f1874d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57cb0728_45ae80fe",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8021bf95_f228d3e3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "removed. used in early stage for local testing.",
+      "parentUuid": "bc4cc2bc_06aa8148",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3576647b_cb4ce25c",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "Need both host and port here to distinguish servod on a same labstation.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed39e04_255c04d2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Done. local TLW will be replaced by F20 services later. this implementation to support logic only for local and till F20 launched.",
+      "parentUuid": "3576647b_cb4ce25c",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dda8b95_9dd83313",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acaabb87_1ef67ca5",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af4417c6_c103e4d6",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "Add a logging here.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b24a8a4_aa118311",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af4417c6_c103e4d6",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2364c1f6_d25b64ca",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c3f0f4a_88c8942a",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13d9ec62_c636f538",
@@ -156,6 +288,24 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "Logging here.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5158470_baa677f5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d9ec62_c636f538",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d54628_6823f03a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dab53544_944210be",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4480054_f7175690",
@@ -190,6 +358,24 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "Did we cached the device somewhere? IIUC this means every time a task start/stop/call servod we\u0027ll talk to UFS, which will generate a significant amount of requests to UFS based on our tests/fleet size.",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2666aa2e_0d64e6c2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "Applied cache for local TLW. Not sure how F20 will cache data as states are changes always.",
+      "parentUuid": "e4480054_f7175690",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +399,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8c5ece4_8a65f55f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "thank you for the link. looked and looks like is not fully ready fro all cases.\n\nI have took copy of the client from tast the client and mature and fully tested by tast. After servod-manager will grow and tested i can reuse logic from it as tested version.",
+      "parentUuid": "b5a33b72_c29b40a8",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05175fa3_724d32b5",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
         "patchSetId": 26
@@ -224,6 +428,24 @@
       "writtenOn": "2021-06-29T06:37:07Z",
       "side": 1,
       "message": "What\u0027s the case a servo calls can take that amount of time?",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1273141_0221036c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-06-29T17:11:28Z",
+      "side": 1,
+      "message": "deploy new image to USB-key",
+      "parentUuid": "05175fa3_724d32b5",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
