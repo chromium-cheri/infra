@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e616c4_9c99f408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-29T07:25:26Z",
+      "side": 1,
+      "message": "LGTM %nits",
+      "revId": "8e24a1d3f81af4204c430e0e6993077dc8d006cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78087ea9_a697dfb4",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-06-29T07:25:26Z",
+      "side": 1,
+      "message": "\u003e \"inteval\" is a possible misspelling of \"interval\".\n\nPlease fix.",
+      "parentUuid": "4f740e13_73b4c3e8",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "8e24a1d3f81af4204c430e0e6993077dc8d006cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
