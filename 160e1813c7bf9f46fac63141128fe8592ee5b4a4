@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad224db_88bbfcea",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T23:15:32Z",
+      "side": 1,
+      "message": "Thanks for adding new doc strings.",
+      "parentUuid": "4bfd683e_eedd7261",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c49cad71_2da02864",
