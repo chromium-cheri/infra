@@ -56,7 +56,6 @@ var (
 	EmptyRackName                  string = "Invalid input - Rack name cannot be empty."
 	FilterFormat                   string = "Filter format Egs:\n" + "'machine=mac-1'\n" + "'machine=mac-1,mac-2'\n" + "'machine=mac-1 & nic=nic-1'\n" + "'machine=mac-1 & nic=nic-1 & kvm=kvm-1,kvm-2'"
 	InvalidFilterFormat            string = fmt.Sprintf("%s%s", "Invalid input - ", FilterFormat)
-	IPV4Format                     string = "Invalid input - %s pattern should be an ipv4 address"
 )
 
 var (
