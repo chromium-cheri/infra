@@ -14,9 +14,6 @@ clean_deps:
 	rm -rf bower_components	
 	rm -rf node_modules
 
-serve: clean_deps deps
-	gae.py devserver -- $(DEV_APPSERVER_FLAGS)& $(WEBPACK_PATH) --watch
-
 deploy: clean_deps deps build_js
 	gae.py upload -A chopsdash
 
