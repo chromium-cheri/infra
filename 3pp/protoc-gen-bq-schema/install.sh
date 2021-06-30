@@ -9,6 +9,6 @@ set -o pipefail
 
 PREFIX="$1"
 
-make
-
-cp bin/protoc-gen-bq-schema "${PREFIX}"
+GO111MODULE=off GOBIN='' GOROOT='' GOCACHE='' GOPATH="$(pwd)" \
+           go build github.com/googlecloudplatform/protoc-gen-bq-schema
+cp ./protoc-gen-bq-schema "${PREFIX}"
