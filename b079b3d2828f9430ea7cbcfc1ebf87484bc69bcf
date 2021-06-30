@@ -16,6 +16,24 @@
       "message": "should be %v for err",
       "revId": "b079b3d2828f9430ea7cbcfc1ebf87484bc69bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea01da3_9660f938",
+        "filename": "go/src/infra/cros/tlslib/provision_state_ash.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1366079
+      },
+      "writtenOn": "2021-06-30T12:09:42Z",
+      "side": 1,
+      "message": "IIUC %v and %s should both work, I\u0027d prefer to follow the existing style in the codebase.",
+      "parentUuid": "9c37e3d3_b66830fb",
+      "revId": "b079b3d2828f9430ea7cbcfc1ebf87484bc69bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
