@@ -19,6 +19,7 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	"infra/cros/cmd/fleet-tlw/internal/netutils"
 	ufsmodels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
@@ -127,7 +128,11 @@ func extractBackendInfo(s *ufsmodels.CachingService) (name string, subnets []str
 		return "", nil, fmt.Errorf("extract cache backend info: wrong format service name: %q", s.GetName())
 	}
 	port := strconv.Itoa(int(s.GetPort()))
-	name = fmt.Sprintf("http://%s", net.JoinHostPort(nameParts[1], port))
+	ip, err := netutils.LookupHost(nameParts[1])
+	if err != nil {
+		return "", nil, fmt.Errorf("extract backend info: %s", err)
+	}
+	name = fmt.Sprintf("http://%s", net.JoinHostPort(ip, port))
 	subnets = s.GetServingSubnets()
 	return name, subnets, nil
 }
