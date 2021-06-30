@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee60387_6d49ba73",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-30T20:03:15Z",
+      "side": 1,
+      "message": "Update comments",
+      "revId": "3b370d829747124d46632a433b53d570c7afd58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2721203_43feb30b",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-30T20:03:15Z",
+      "side": 1,
+      "message": "fix typo",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "3b370d829747124d46632a433b53d570c7afd58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622a0049_6e589683",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-30T20:03:15Z",
+      "side": 1,
+      "message": "s/ip/IP/",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "3b370d829747124d46632a433b53d570c7afd58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a33d34_58d3dde8",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-06-30T20:03:15Z",
+      "side": 1,
+      "message": "be consistent with error message format\n\ne.g.\n\nlookup IP of %q: no addresses found",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "3b370d829747124d46632a433b53d570c7afd58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
