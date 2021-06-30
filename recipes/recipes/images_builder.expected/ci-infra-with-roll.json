@@ -221,13 +221,20 @@
     },
     "name": "cloudbuildhelper build target",
     "~followup_annotations": [
-      "@@@STEP_TEXT@<br/>Image: example.com/fake-registry/target:ci-2012.05.14-197293-5e03a58<br/>Digest: sha256:34a04005bcaf206e...<br/>Tag: ci-2012.05.14-197293-5e03a58<br/>Tag: latest@@@",
+      "@@@STEP_TEXT@<br/>Image: example.com/fake-registry/target:ci-2012.05.14-197293-5e03a58<br/>Digest: sha256:abcdef<br/>Tag: ci-2012.05.14-197293-5e03a58<br/>Tag: latest@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"image\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"digest\": \"sha256:34a04005bcaf206e...\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"digest\": \"sha256:abcdef\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"image\": \"example.com/fake-registry/target\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"tag\": \"ci-2012.05.14-197293-5e03a58\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }, @@@",
+      "@@@STEP_LOG_LINE@json.output@  \"notify\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@    {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"kind\": \"git\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"repo\": \"https://roll.example.com/repo\", @@@",
+      "@@@STEP_LOG_LINE@json.output@      \"script\": \"scripts/roll.py\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  ], @@@",
       "@@@STEP_LOG_LINE@json.output@  \"view_build_url\": \"https://example.com/build/target\", @@@",
       "@@@STEP_LOG_LINE@json.output@  \"view_image_url\": \"https://example.com/image/target\"@@@",
       "@@@STEP_LOG_LINE@json.output@}@@@",
@@ -249,9 +256,9 @@
       "-u",
       "RECIPE_MODULE[depot_tools::git]/resources/git_setup.py",
       "--path",
-      "[CACHE]/builder/roll",
+      "[CACHE]/builder/roll/0941bf89",
       "--url",
-      "https://images.repo.example.com"
+      "https://roll.example.com/repo"
     ],
     "name": "upload roll CL.git setup",
     "~followup_annotations": [
@@ -266,7 +273,7 @@
       "master",
       "--progress"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "env": {
       "PATH": "RECIPE_REPO[depot_tools]:<PATH>"
     },
@@ -283,7 +290,7 @@
       "-f",
       "FETCH_HEAD"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git checkout",
     "~followup_annotations": [
@@ -296,7 +303,7 @@
       "rev-parse",
       "HEAD"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.read revision",
     "~followup_annotations": [
@@ -312,7 +319,7 @@
       "-d",
       "-x"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git clean",
     "~followup_annotations": [
@@ -326,7 +333,7 @@
       "-D",
       "roll-attempt"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git branch",
     "~followup_annotations": [
@@ -342,7 +349,7 @@
       "-b",
       "roll-attempt"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git checkout (2)",
     "~followup_annotations": [
@@ -351,11 +358,11 @@
   },
   {
     "cmd": [
-      "[CACHE]/builder/roll/scripts/roll_images.py"
+      "[CACHE]/builder/roll/0941bf89/scripts/roll.py"
     ],
-    "cwd": "[CACHE]/builder/roll",
-    "name": "upload roll CL.roll_images.py",
-    "stdin": "{\"tags\": [{\"image\": \"example.com/fake-registry/target\", \"tag\": {\"digest\": \"sha256:34a04005bcaf206e...\", \"metadata\": {\"date\": \"2012-05-14T12:53:23Z\", \"links\": {\"buildbucket\": \"https://cr-buildbucket.appspot.com/build/0\", \"cloudbuild\": \"https://example.com/build/target\", \"gcr\": \"https://example.com/image/target\"}, \"source\": {\"repo\": \"https://chromium.googlesource.com/infra/infra\", \"revision\": \"5e03a58dc0850e5137a8ebbce29610670c756aed\"}}, \"tag\": \"ci-2012.05.14-197293-5e03a58\"}}]}",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
+    "name": "upload roll CL.scripts/roll.py",
+    "stdin": "{\"tags\": [{\"image\": \"example.com/fake-registry/target\", \"tag\": {\"digest\": \"sha256:abcdef\", \"metadata\": {\"date\": \"2012-05-14T12:53:23Z\", \"links\": {\"buildbucket\": \"https://cr-buildbucket.appspot.com/build/0\", \"cloudbuild\": \"https://example.com/build/target\", \"gcr\": \"https://example.com/image/target\"}, \"source\": {\"repo\": \"https://chromium.googlesource.com/infra/infra\", \"revision\": \"5e03a58dc0850e5137a8ebbce29610670c756aed\"}}, \"tag\": \"ci-2012.05.14-197293-5e03a58\"}}]}",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
       "@@@STEP_LOG_LINE@json.output@{@@@",
@@ -365,10 +372,8 @@
       "@@@STEP_LOG_LINE@json.output@        \"n1@example.com\", @@@",
       "@@@STEP_LOG_LINE@json.output@        \"n2@example.com\"@@@",
       "@@@STEP_LOG_LINE@json.output@      ], @@@",
-      "@@@STEP_LOG_LINE@json.output@      \"channel\": \"staging\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"from\": \"prev-version\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"image\": \"example.com/fake-registry/target\", @@@",
-      "@@@STEP_LOG_LINE@json.output@      \"spec\": \"projects/something/channels.json\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"to\": \"ci-2012.05.14-197293-5e03a58\"@@@",
       "@@@STEP_LOG_LINE@json.output@    }@@@",
       "@@@STEP_LOG_LINE@json.output@  ], @@@",
@@ -376,7 +381,7 @@
       "@@@STEP_LOG_LINE@json.output@    {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"image\": \"example.com/fake-registry/target\", @@@",
       "@@@STEP_LOG_LINE@json.output@      \"tag\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"digest\": \"sha256:34a04005bcaf206e...\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"digest\": \"sha256:abcdef\", @@@",
       "@@@STEP_LOG_LINE@json.output@        \"metadata\": {@@@",
       "@@@STEP_LOG_LINE@json.output@          \"date\": \"2012-05-14T12:53:23Z\", @@@",
       "@@@STEP_LOG_LINE@json.output@          \"links\": {@@@",
@@ -399,22 +404,11 @@
   },
   {
     "cmd": [
-      "[CACHE]/builder/roll/scripts/prune_images.py",
-      "--verbose"
-    ],
-    "cwd": "[CACHE]/builder/roll",
-    "name": "upload roll CL.prune_images.py",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
       "git",
       "add",
       "."
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git add",
     "~followup_annotations": [
@@ -428,7 +422,7 @@
       "--cached",
       "--exit-code"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git diff",
     "~followup_annotations": [
@@ -442,7 +436,7 @@
       "-m",
       "[images] Rolling in images.\n\nProduced by https://cr-buildbucket.appspot.com/build/0\n\nUpdated staging deployments:\n  * example.com/fake-registry/target: prev-version -> ci-2012.05.14-197293-5e03a58\n"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "infra_step": true,
     "name": "upload roll CL.git commit",
     "~followup_annotations": [
@@ -456,14 +450,14 @@
       "RECIPE_REPO[depot_tools]/git_cl.py",
       "upload",
       "--force",
-      "--tbrs=someone@example.com",
+      "--bypass-hooks",
       "--cc=n1@example.com",
       "--cc=n2@example.com",
       "--use-commit-queue",
       "--message-file",
       "[images] Rolling in images.\n\nProduced by https://cr-buildbucket.appspot.com/build/0\n\nUpdated staging deployments:\n  * example.com/fake-registry/target: prev-version -> ci-2012.05.14-197293-5e03a58\n"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "name": "upload roll CL.git cl upload",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@"
@@ -478,7 +472,7 @@
       "--json",
       "/path/to/tmp/json"
     ],
-    "cwd": "[CACHE]/builder/roll",
+    "cwd": "[CACHE]/builder/roll/0941bf89",
     "name": "upload roll CL.git cl issue",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
