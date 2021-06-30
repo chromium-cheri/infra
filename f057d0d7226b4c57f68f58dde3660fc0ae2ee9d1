@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214b2c4b_816fb5ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "SGTM % some logging comments",
+      "revId": "f057d0d7226b4c57f68f58dde3660fc0ae2ee9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf67b12_bd4c59fa",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "Feel we don\u0027t actually need this, but if you trying to find out if lid_open is flaky we need a more clear log message, e.g.:\n\"Servod lid_open return expected value, skip the recovery execution.\"",
+      "revId": "f057d0d7226b4c57f68f58dde3660fc0ae2ee9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6bc05d_21da3f4d",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "Not sure but do we need a wait between set no and yes?",
+      "revId": "f057d0d7226b4c57f68f58dde3660fc0ae2ee9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a73169b_e8dd6578",
+        "filename": "go/src/infra/cros/recovery/internal/plan/execs/servod_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "Make the message more clear as people don\u0027t familiar with recovery may read logs.\n\nE.g. Toggle servod lid_open attempted but still not able to get expected return value \u0027yes\u0027.",
+      "revId": "f057d0d7226b4c57f68f58dde3660fc0ae2ee9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

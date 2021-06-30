@@ -415,6 +415,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db16e9e_4f4484f5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8c5ece4_8a65f55f",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05175fa3_724d32b5",
@@ -446,6 +464,24 @@
       "side": 1,
       "message": "deploy new image to USB-key",
       "parentUuid": "05175fa3_724d32b5",
+      "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518b4a6d_3922f058",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/xmlrpc/xmlrpc.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T00:04:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1273141_0221036c",
       "revId": "9dba76b13f3451489c66ce624c656d8ff47ef40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
