@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32dd79d9_f399e23d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T03:34:07Z",
+      "side": 1,
+      "message": "r/al/all",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a93a87f_4a84a38f",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T03:34:07Z",
+      "side": 1,
+      "message": "assuming you means cacheable. Though I like the word cashable 😊",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522b545e_5e23602e",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T03:34:07Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, actions cache is considered to be global(per plan) and recoveries cache is considered to be local(per action).\n\nNeeds doc to make it\u0027s easier to understand.",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49cad71_2da02864",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T03:34:07Z",
+      "side": 1,
+      "message": "IIUC this is check if recovery action was invoked cross entire plan instead of a particular action?",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59effa05_2c3576d5",
+        "filename": "go/src/infra/cros/recovery/internal/plan/cache.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-06-30T03:34:07Z",
+      "side": 1,
+      "message": "Comments is a bit unclear, recommend something like \"recovery cached may not exist in actionCache due to it\u0027s not cacheable globally, so check action\u0027s local recoveryCache also to see if it used.\"",
+      "revId": "160e1813c7bf9f46fac63141128fe8592ee5b4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
