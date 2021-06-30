@@ -27,6 +27,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"infra/cros/cmd/fleet-tlw/internal/cache"
+	"infra/cros/cmd/fleet-tlw/internal/netutils"
 	"infra/libs/lro"
 	"infra/libs/sshpool"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
@@ -81,7 +82,7 @@ func (s *tlwServer) Close() {
 }
 
 func (s *tlwServer) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*tls.OpenDutPortResponse, error) {
-	addr, err := lookupHost(req.GetName())
+	addr, err := netutils.LookupHost(req.GetName())
 	if err != nil {
 		return nil, status.Errorf(codes.NotFound, err.Error())
 	}
@@ -97,7 +98,7 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "DutName cannot be empty")
 	}
-	addr, err := lookupHost(dutName)
+	addr, err := netutils.LookupHost(dutName)
 	if err != nil {
 		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
 	}
@@ -188,7 +189,7 @@ func (s *tlwServer) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest
 	if dutName == "" {
 		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported DutName %s in request", dutName))
 	}
-	addr, err := lookupHost(dutName)
+	addr, err := netutils.LookupHost(dutName)
 	if err != nil {
 		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("CacheForDut: lookup IP of %q: %s", dutName, err.Error()))
 	}
@@ -219,19 +220,6 @@ func (s *tlwServer) cache(ctx context.Context, parsedURL *url.URL, addr, opName 
 		log.Printf("CacheForDut: failed to set result on %s: %s", opName, err)
 	}
 	log.Printf("CacheForDut: Operation Completed = %v", opName)
-}
-
-// lookupHost is a helper function that looks up the IP address of the provided
-// host by using the local resolver.
-func lookupHost(hostname string) (string, error) {
-	addrs, err := net.LookupHost(hostname)
-	if err != nil {
-		return "", err
-	}
-	if len(addrs) == 0 {
-		return "", fmt.Errorf("No IP addresses found for %s", hostname)
-	}
-	return addrs[0], nil
 }
 
 // getCallerIP gets the peer IP address from the provide context.
