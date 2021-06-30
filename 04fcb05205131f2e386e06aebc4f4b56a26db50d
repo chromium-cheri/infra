@@ -16,6 +16,24 @@
       "message": "No need to create a new package for this, you can just copy lookupHost\n\nhttps://www.youtube.com/watch?v\u003dPAAkCSZUG1c\u0026t\u003d9m28s",
       "revId": "04fcb05205131f2e386e06aebc4f4b56a26db50d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8265bb08_16efc7e3",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/internal/netutils/netutils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-06-30T23:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a3b596_f10ac67d",
+      "revId": "04fcb05205131f2e386e06aebc4f4b56a26db50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
