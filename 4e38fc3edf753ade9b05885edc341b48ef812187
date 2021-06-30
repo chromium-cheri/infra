@@ -16,6 +16,24 @@
       "message": "\u0027lgtm\u0027, but I\u0027m not sure how this could break bootstrap?",
       "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f622115_f24696c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-06-30T23:55:35Z",
+      "side": 1,
+      "message": "I haven\u0027t been able to figure it out yet either, but it was definitely reproducible with the new version and went away on revert.\n\nAs best I can tell, gclient runs bootstrap.py using vpython, which is where this comes in. With the new version of vpython, bootstrap.py would get a \"permission denied\" error trying to create distutils/__init__.py in the new virtualenv. This is especially surprising since bootstrap has its own copy of virtualenv, so it\u0027s not using the one embedded in vpython. Still, there seems to be some interaction.",
+      "parentUuid": "52836e76_6d95b1d5",
+      "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
