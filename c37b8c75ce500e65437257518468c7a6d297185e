@@ -52,6 +52,24 @@
       "parentUuid": "a9623d5c_4b26aa38",
       "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317cc096_a4ef3ece",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-01T02:12:41Z",
+      "side": 1,
+      "message": "just figure out that servod init is so smart that it will check if servo is running and we can do restart then verifier will just verify that is running and do nothing",
+      "parentUuid": "a62894f8_611e639c",
+      "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
