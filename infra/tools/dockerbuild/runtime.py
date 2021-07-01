@@ -10,6 +10,7 @@ import os
 import sys
 import subprocess
 import tempfile
+import threading
 
 from . import cipd
 from . import dockcross
@@ -51,6 +52,8 @@ class System(object):
     self._cipd = cipd.Cipd(self, dirs.cipd_cache)
 
     self._dockcross_images = {}
+
+    self._lock = threading.Lock()
 
   @classmethod
   def initialize(cls, root, native_python=None, leak=False,
@@ -195,7 +198,14 @@ class System(object):
       kwargs['env'].update(env)
 
     stdout_lines = []
+
+    self._lock.acquire()
     proc = subprocess.Popen(args, **kwargs)
+    self._lock.release()
+
+    util.LOGGER.debug('PID of child: %d', proc.pid)
+    # DO NOT SUBMIT: debug stuff
+    subprocess.call(['lsof', '-p', str(proc.pid)])
 
     if kwargs['stdout'] is subprocess.PIPE:
       for stdout_line in iter(proc.stdout.readline, ""):
@@ -210,10 +220,10 @@ class System(object):
     util.LOGGER.debug('Command finished with return code %d.', returncode)
     if retcodes is not None and proc.returncode not in retcodes:
       if not util.LOGGER.isEnabledFor(logging.DEBUG):
-        util.LOGGER.error('Command failed (rc=%d):\n%s', returncode, stdout)
+        util.LOGGER.error('Command failed: %s (env=%s; cwd=%s; rc=%d):\n%s', args, env, cwd, returncode, stdout)
       else:
         # Already dumped STDOUT to debug.
-        util.LOGGER.error('Command failed (rc=%d)', returncode)
+        util.LOGGER.error('Command failed: %s (env=%s; cwd=%s; rc=%d):\n%s', args, env, cwd, returncode, stdout)
       raise self.SubcommandError(returncode, stdout)
     return returncode, stdout
 

@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 
+from . import concurrency
 from . import util
 
 from .build_types import Wheel
@@ -218,6 +219,11 @@ def StageWheelForPackage(system, wheel_dir, wheel):
 def BuildPackageFromPyPiWheel(system, wheel):
   """Builds a wheel by obtaining a matching wheel from PyPi."""
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
+    # TODO: This can copy the Python package unnecessarily: even if the platform
+    # uses docker, we don't run 'pip download' using docker, but
+    # SetupPythonPackages doesn't know this, and infers that we need it for
+    # docker based on the platform, and hence copies it to the temporary
+    # directory.
     interpreter, env = SetupPythonPackages(system, wheel, tdir)
     util.check_run(
         system,
@@ -291,6 +297,7 @@ def HostCipdPlatform():
   raise Exception("No CIPD platform for %s, %s" % (system, machine))
 
 
+CIPD_PYTHON_LOCK = concurrency.KeyedLock()
 def _InstallCipdPythonPackage(system, cipd_platform, wheel, base_dir):
   PY_CIPD_VERSION_MAP = {
       '27': 'version:2@2.7.18.chromium.39',
@@ -301,14 +308,15 @@ def _InstallCipdPythonPackage(system, cipd_platform, wheel, base_dir):
   package_ident = 'py_%s_%s' % (wheel.pyversion, cipd_platform)
   common_dir = os.path.join(system.root, 'cipd_python', package_ident)
 
-  if not os.path.exists(common_dir):
-    os.makedirs(common_dir)
-    system.cipd.init(common_dir)
+  with CIPD_PYTHON_LOCK.get(package_ident):
+    if not os.path.exists(common_dir):
+      os.makedirs(common_dir)
+      system.cipd.init(common_dir)
 
-    cipd_pkg = 'infra/3pp/tools/cpython%s/%s' % (
-        '3' if wheel.pyversion[0] == '3' else '', cipd_platform)
-    version = PY_CIPD_VERSION_MAP[wheel.pyversion]
-    system.cipd.install(cipd_pkg, version, common_dir)
+      cipd_pkg = 'infra/3pp/tools/cpython%s/%s' % (
+          '3' if wheel.pyversion[0] == '3' else '', cipd_platform)
+      version = PY_CIPD_VERSION_MAP[wheel.pyversion]
+      system.cipd.install(cipd_pkg, version, common_dir)
 
   # For docker builds, we need the Python interpreter in the base working dir
   # for this particular build. Ideally we'd just mount the cipd_python directory
@@ -317,7 +325,10 @@ def _InstallCipdPythonPackage(system, cipd_platform, wheel, base_dir):
   if wheel.plat.dockcross_base:
     pkg_dir = os.path.join(
         base_dir, 'cipd_python_%s_%s' % (wheel.pyversion, cipd_platform))
+    util.LOGGER.debug('Copying CIPD python package [%s] from [%s] to [%s]', package_ident, common_dir, pkg_dir)
+    system._lock.acquire()
     shutil.copytree(common_dir, pkg_dir)
+    system._lock.release()
   else:
     pkg_dir = common_dir
 
@@ -430,3 +441,19 @@ def BuildPackageFromSource(system, wheel, src, env=None):
         env=extra_env)
 
     StageWheelForPackage(system, tdir, wheel)
+
+# DO NOT SUBMIT: debug stuff
+def do_lsof(filename):
+  if False:
+    p = subprocess.Popen(['lsof', filename], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    stdout, stderr = p.communicate()
+    util.LOGGER.info('lsof %s:\n%s', filename, stderr)
+
+    for line in stderr.split('\n'):
+      parts = filter(bool, line.split(' '))
+      if len(parts) == 9:
+        pid = parts[1]
+        with open('/prod/%s/cmdline', 'r') as f:
+          util.LOGGER.info('PID %s cmdline: %s', pid, f.read())
+  else:
+    util.LOGGER.info('lsof %s:\n%s', filename, subprocess.call(['lsof', filename]))

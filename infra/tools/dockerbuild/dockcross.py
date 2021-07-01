@@ -12,6 +12,7 @@ import string
 import sys
 import tempfile
 
+from . import concurrency
 from . import source
 from . import util
 
@@ -39,7 +40,7 @@ def _docker_image_exists(system, identifier):
 class Builder(object):
 
   # Tag used for pushed Docker images.
-  DOCKER_IMAGE_TAG = 'v1.4.13'
+  DOCKER_IMAGE_TAG = 'v1.4.13.x4'
 
   # The Docker repository to use.
   DOCKER_REPOSITORY = 'https://gcr.io'
@@ -65,6 +66,7 @@ class Builder(object):
 
   def __init__(self, system):
     self._system = system
+    self.lock = concurrency.KeyedLock()
 
   @staticmethod
   def _gen_dockerfile(template):
@@ -163,45 +165,49 @@ class Builder(object):
         ),
     )
 
-    if not rebuild:
-      # If the image already exists locally, nothing else needs to be done.
-      if dx.exists():
-        return dx, False
+    with self.lock.get(dx.identifier):
+      if not rebuild:
+        # If the image already exists locally, nothing else needs to be done.
+        if dx.exists():
+          return dx, False
 
-      # The image doesn't exist locally, but it might exist remotely. See if we
-      # can pull it.
-      try:
-        self._pull_image(dx.identifier)
-        return dx, True
-      except self._system.SubcommandError:
-        util.LOGGER.debug('Could not pull image from internal mirror: [%s]',
-                          dx.identifier)
+        # The image doesn't exist locally, but it might exist remotely. See if
+        # we can pull it.
+        try:
+          self._pull_image(dx.identifier)
+          return dx, True
+        except self._system.SubcommandError:
+          util.LOGGER.debug('Could not pull image from internal mirror: [%s]',
+                            dx.identifier)
 
-    # Either we're forcing a rebuild, or the image doesn't exist locally.
-    #
-    # First, confirm that our base image exists locally. If not, mirror it.
-    base_image = self._docker_base_image(plat)
-    if not _docker_image_exists(self._system, base_image.internal_id):
-      self.mirror_base_image(plat)
-
-    # In order to build our image, we need to stage a Docker environment with
-    # all of its prerequisites.
-    with self._system.temp_subdir(dx.platform.name) as tdir:
-      # Populate our Dockerfile template and generate our Dockerfile.
+      # Either we're forcing a rebuild, or the image doesn't exist locally.
       #
-      # This will also unpack prerequisites into the Docker root.
-      dt = self._generic_template(dx, tdir)
-      dockerfile = os.path.join(tdir, 'Dockerfile.%s' % (plat.name,))
-      with open(dockerfile, 'w') as fd:
-        fd.write(self._gen_dockerfile(dt))
+      # First, confirm that our base image exists locally. If not, mirror it.
+      base_image = self._docker_base_image(plat)
+      if not _docker_image_exists(self._system, base_image.internal_id):
+        self.mirror_base_image(plat)
 
-      # Build the Docker image.
-      self._system.docker([
-        'build',
-        '-t', dx.identifier,
-        '-f', dockerfile,
-        tdir,
-      ], retcodes=[0])
+      # In order to build our image, we need to stage a Docker environment with
+      # all of its prerequisites.
+      with self._system.temp_subdir(dx.platform.name) as tdir:
+        # Populate our Dockerfile template and generate our Dockerfile.
+        #
+        # This will also unpack prerequisites into the Docker root.
+        dt = self._generic_template(dx, tdir)
+        dockerfile = os.path.join(tdir, 'Dockerfile.%s' % (plat.name,))
+        with open(dockerfile, 'w') as fd:
+          fd.write(self._gen_dockerfile(dt))
+
+        # Build the Docker image.
+        self._system.docker([
+          'build',
+          '-t', dx.identifier,
+          '-f', dockerfile,
+          tdir,
+        ], retcodes=[0])
+
+    # It's on disk now, so other threads will be able to find it. No need to
+    # leave them waiting while we upload.
 
     if upload:
       util.LOGGER.info('Uploading generated image [%s]', dx.identifier)
@@ -311,6 +317,9 @@ class Image(collections.namedtuple('_Image', (
       args += [self.bin]
       if run_args:
         args += ['-a', ' '.join(run_args)]
+
+      # TODO: Override the container name via '-a' to avoid collisions from
+      # insufficiently random name generation in the dockcross script.
 
       args.append('/start.sh')
 
