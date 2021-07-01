@@ -70,6 +70,24 @@
       "parentUuid": "6affad99_e5266cce",
       "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce03fde6_8a3e8179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-01T00:31:06Z",
+      "side": 1,
+      "message": "Is it possible that vpython\u0027s virtualenv (or sub-modules inside it) are taking precedence over virtualenv-ext somehow?",
+      "parentUuid": "fc794d72_7851d35f",
+      "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
