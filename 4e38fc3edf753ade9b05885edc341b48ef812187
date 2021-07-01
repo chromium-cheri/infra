@@ -34,6 +34,24 @@
       "parentUuid": "52836e76_6d95b1d5",
       "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6affad99_e5266cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-01T00:07:16Z",
+      "side": 1,
+      "message": "weird... maybe something\u0027s getting chmod\u0027d now that wasn\u0027t before?",
+      "parentUuid": "3f622115_f24696c6",
+      "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
