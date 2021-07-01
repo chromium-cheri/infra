@@ -52,6 +52,24 @@
       "parentUuid": "3f622115_f24696c6",
       "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc794d72_7851d35f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-01T00:20:29Z",
+      "side": 1,
+      "message": "Error message, for the record:\n\n  Building new environment\nTraceback (most recent call last):\n  File \"./infra/bootstrap/bootstrap.py\", line 308, in \u003cmodule\u003e\n    sys.exit(main(sys.argv[1:]))\n  File \"./infra/bootstrap/bootstrap.py\", line 294, in main\n    activate_env(opts.env_path, manifest, opts.quiet)\n  File \"./infra/bootstrap/bootstrap.py\", line 210, in activate_env\n    env, search_dirs\u003dvirtualenv.file_search_dirs())\n  File \"./infra/bootstrap/virtualenv-ext/virtualenv.py\", line 927, in create_environment\n    install_distutils(home_dir)\n  File \"./infra/bootstrap/virtualenv-ext/virtualenv.py\", line 1489, in install_distutils\n    writefile(os.path.join(distutils_path, \u0027__init__.py\u0027), DISTUTILS_INIT)\n  File \"./infra/bootstrap/virtualenv-ext/virtualenv.py\", line 373, in writefile\n    with open(dest, \u0027wb\u0027) as f:\nIOError: [Errno 13] Permission denied: \u0027/usr/local/google/home/bryner/cr/infra/ENV/lib/python2.7/distutils/__init__.py\u0027",
+      "parentUuid": "6affad99_e5266cce",
+      "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
