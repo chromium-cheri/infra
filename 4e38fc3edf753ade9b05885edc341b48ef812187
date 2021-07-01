@@ -88,6 +88,23 @@
       "parentUuid": "fc794d72_7851d35f",
       "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59169058_02dd9db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515358
+      },
+      "writtenOn": "2021-07-01T01:58:26Z",
+      "side": 1,
+      "message": "Comment removed by: Andrii Shyshkalov; Reason: https://crbug.com/1225512",
+      "revId": "4e38fc3edf753ade9b05885edc341b48ef812187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
