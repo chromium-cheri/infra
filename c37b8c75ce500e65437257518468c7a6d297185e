@@ -34,6 +34,24 @@
       "parentUuid": "fbfb6a34_e915a071",
       "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62894f8_611e639c",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-01T01:50:21Z",
+      "side": 1,
+      "message": "Ack, better to doc here says the servod will be started later by xxx verifier since we\u0027ll reset and rerun verifiers.",
+      "parentUuid": "a9623d5c_4b26aa38",
+      "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
