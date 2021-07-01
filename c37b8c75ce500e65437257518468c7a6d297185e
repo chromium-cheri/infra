@@ -16,6 +16,24 @@
       "message": "Why stop servod is a recovery action here? Do you mean restart servod?",
       "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9623d5c_4b26aa38",
+        "filename": "go/src/infra/cros/recovery/internal/config/default.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-01T01:23:35Z",
+      "side": 1,
+      "message": "Using stop as it will trigger verifiers wheihc will start it again. So as result stop and start by verifier.",
+      "parentUuid": "fbfb6a34_e915a071",
+      "revId": "c37b8c75ce500e65437257518468c7a6d297185e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
