@@ -52,6 +52,24 @@
       "parentUuid": "d15050d6_e4052250",
       "revId": "7317be700e98d13d6fe13afc23180abc69884ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b621fb4f_e6c75483",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-02T05:14:24Z",
+      "side": 1,
+      "message": "This is because of the file layout in our Windows vs Linux CIPD packages. On Linux, the binaries are under bin/, the libraries are under lib/, etc. On Windows, there is only a top-level \"bin\" directory that contains the executables, and has \"Lib\" underneath of it. So just a totally different layout, though in both cases it points to the parent directory of \"Lib\".",
+      "parentUuid": "d15050d6_e4052250",
+      "revId": "7317be700e98d13d6fe13afc23180abc69884ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
