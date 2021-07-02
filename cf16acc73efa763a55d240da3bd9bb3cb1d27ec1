@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4510be_9b4de389",
+        "filename": "go/src/infra/cros/cmd/pointless_build_checker/pointless_build_checker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-02T17:57:34Z",
+      "side": 1,
+      "message": "I had attempted to upload this as a separate CL, but `git cl upload` seems to have lumped it in. /shrug\n\nFWIW I did test this by running with each arg individually, with both args, and with neither arg.",
+      "revId": "cf16acc73efa763a55d240da3bd9bb3cb1d27ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
