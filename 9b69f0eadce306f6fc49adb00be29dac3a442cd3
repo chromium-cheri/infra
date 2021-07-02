@@ -22,6 +22,30 @@
       },
       "revId": "9b69f0eadce306f6fc49adb00be29dac3a442cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002a1790_5b92c4bf",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-07-02T18:39:39Z",
+      "side": 1,
+      "message": "I\u0027ll add a separate line for git repos then since that\u0027s a common ticket we get too. GS and CIPD are correct though?",
+      "parentUuid": "ffa82c54_5af77835",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "9b69f0eadce306f6fc49adb00be29dac3a442cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
