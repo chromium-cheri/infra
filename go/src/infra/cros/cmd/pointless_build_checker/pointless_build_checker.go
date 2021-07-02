@@ -15,6 +15,7 @@ import (
 	igerrit "infra/cros/internal/gerrit"
 	"infra/cros/internal/manifestutil"
 	"infra/cros/internal/pointless"
+	"infra/cros/internal/shared"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
@@ -170,12 +171,16 @@ func (c *checkBuild) fetchConfigFromGitiles() (*testplans_pb.BuildIrrelevanceCfg
 	if err != nil {
 		return nil, err
 	}
-	configData, err := igerrit.DownloadFileFromGitiles(ctx, authedClient,
-		"chrome-internal.googlesource.com",
-		"chromeos/infra/config",
-		"main",
-		buildIrrelevanceConfigPath)
-	if err != nil {
+	var configData string
+	if err = shared.DoWithRetry(ctx, shared.DefaultOpts, func() error {
+		configData, err = igerrit.DownloadFileFromGitiles(ctx, authedClient,
+			"chrome-internal.googlesource.com",
+			"chromeos/infra/config",
+			"main",
+			buildIrrelevanceConfigPath,
+		)
+		return err
+	}); err != nil {
 		return nil, err
 	}
 	buildIrrelevanceConfig := &testplans_pb.BuildIrrelevanceCfg{}
