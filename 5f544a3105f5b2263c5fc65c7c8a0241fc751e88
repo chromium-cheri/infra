@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36f2bfca_377565ef",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-05T03:07:02Z",
+      "side": 1,
+      "message": "I feel this way is simpler. If we were to do it up-front we\u0027d either need to install every python package or figure out which ones are required for the set of packages we\u0027re building. The former seems inefficient, and the latter seems more complicated than doing it lazily with a lock, as is currently implemented.",
+      "parentUuid": "d614e871_46112b47",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5da8d81_14a07e3a",
         "filename": "infra/tools/dockerbuild/concurrency.py",
         "patchSetId": 5
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5a4c7a4_bdae3a64",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-05T03:07:02Z",
+      "side": 1,
+      "message": "Maybe this is a bit paranoid. I just wanted to avoid deadlocking if something weird happens in a child thread and it terminates without setting the event. WDYT?",
+      "parentUuid": "e5da8d81_14a07e3a",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "863993c8_717e3025",
         "filename": "infra/tools/dockerbuild/dockcross.py",
         "patchSetId": 5
@@ -48,6 +84,24 @@
       "writtenOn": "2021-07-05T02:23:40Z",
       "side": 1,
       "message": "I wonder if it would be better to only allow one image build at a time. They can be somewhat intensive (I believe some of them compile things in parallel already). It should be rare in practice anyway.",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7172f3ee_491e82e9",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-05T03:07:02Z",
+      "side": 1,
+      "message": "Are you suggesting to change this to a single lock just for builds? Or for everything? When we\u0027re just pulling the image and generating the dockcross script it shouldn\u0027t be too intensive.",
+      "parentUuid": "863993c8_717e3025",
       "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
