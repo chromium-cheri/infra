@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03192a79_6986535d",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-05T08:35:16Z",
+      "side": 1,
+      "message": "Fair enough. Removed. The timeout was actually masking some logic bugs, so it\u0027s a good thing you brought this up.",
+      "parentUuid": "8d71c8dd_83f2a48e",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863993c8_717e3025",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "Sorry I wasn\u0027t clear. I was thinking specifically of the rebuild case.",
       "parentUuid": "7172f3ee_491e82e9",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad38b2ad_f2df0e8e",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-05T08:35:16Z",
+      "side": 1,
+      "message": "All good, just making sure I understood. Done.",
+      "parentUuid": "4a9e6e4a_d241f9d2",
       "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
