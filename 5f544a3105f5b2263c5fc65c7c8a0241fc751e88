@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae82b52_d822a315",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T04:39:07Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "36f2bfca_377565ef",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5da8d81_14a07e3a",
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d71c8dd_83f2a48e",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T04:39:07Z",
+      "side": 1,
+      "message": "My reading of the doc is that if start() doesn\u0027t throw an exception, run() is guaranteed to be called. So then it\u0027s just a question of whether run() might return without setting the event -- maybe if there is an exception inside the except: ? \"finally\" might be more of a guarantee.\n\nI\u0027m mostly thinking that the 1 second seems kind of mysterious and leads the reader to questions like this.",
+      "parentUuid": "f5a4c7a4_bdae3a64",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "863993c8_717e3025",
         "filename": "infra/tools/dockerbuild/dockcross.py",
         "patchSetId": 5
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Are you suggesting to change this to a single lock just for builds? Or for everything? When we\u0027re just pulling the image and generating the dockcross script it shouldn\u0027t be too intensive.",
       "parentUuid": "863993c8_717e3025",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9e6e4a_d241f9d2",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T04:39:07Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t clear. I was thinking specifically of the rebuild case.",
+      "parentUuid": "7172f3ee_491e82e9",
       "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
