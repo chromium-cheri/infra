@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0717fce3_4705230b",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T23:40:04Z",
+      "side": 1,
+      "message": "I guess this will be true while the thread is queued as well -- but maybe it doesn\u0027t cause a problem?",
+      "revId": "7324bfa6d615e36e9187cace9ebbd7b5a2a922b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
