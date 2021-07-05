@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d614e871_46112b47",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T02:23:40Z",
+      "side": 1,
+      "message": "I think we talked about the option of pre-installing all of the python packages before we send any work to the thread pool, which I think would avoid the extra locking. Any thoughts on this?",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5da8d81_14a07e3a",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T02:23:40Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for setting a timeout at all here? We can\u0027t make any progress until a thread sets the event, right?",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863993c8_717e3025",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T02:23:40Z",
+      "side": 1,
+      "message": "I wonder if it would be better to only allow one image build at a time. They can be somewhat intensive (I believe some of them compile things in parallel already). It should be rare in practice anyway.",
+      "revId": "5f544a3105f5b2263c5fc65c7c8a0241fc751e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

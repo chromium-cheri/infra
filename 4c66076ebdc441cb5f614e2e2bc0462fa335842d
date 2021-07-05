@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4238077f_2404964d",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T02:23:40Z",
+      "side": 1,
+      "message": "Maybe it would be less confusing to use the terminology shared / exclusive lock rather than read / write?",
+      "revId": "4c66076ebdc441cb5f614e2e2bc0462fa335842d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
