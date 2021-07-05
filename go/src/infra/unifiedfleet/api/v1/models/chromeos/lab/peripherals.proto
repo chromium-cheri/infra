@@ -65,9 +65,13 @@ enum CameraType {
   CAMERA_PTZPRO2 = 2;
 }
 
-// Next Tag: 2
+// Next Tag: 4
 message Camera {
   CameraType camera_type = 1;
+  // Indicate if the DUT's back camera supports region of interest
+  bool camera_roi_back = 2;
+  // Indicate if the DUT's front camera supports region of interest
+  bool camera_roi_front = 3;
 }
 
 enum CableType {
