@@ -70,6 +70,24 @@
       "parentUuid": "d15050d6_e4052250",
       "revId": "7317be700e98d13d6fe13afc23180abc69884ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999d7731_f6b295b8",
+        "filename": "bootstrap/bootstrap.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-05T03:33:16Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "b621fb4f_e6c75483",
+      "revId": "7317be700e98d13d6fe13afc23180abc69884ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
