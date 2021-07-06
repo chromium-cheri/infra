@@ -4,6 +4,7 @@
 
 import contextlib
 import datetime
+import errno
 import logging
 import os
 import shutil
@@ -27,8 +28,15 @@ LOGGER = logging.getLogger('dockerbuild')
 
 def ensure_directory(*parts):
   name = os.path.join(*parts)
-  if not os.path.exists(name):
+  try:
     os.makedirs(name)
+  except OSError as e:
+    # NOTE: Python 3 provides the 'exist_ok' keyword argument for os.makedirs,
+    # which we can use instead of catching this exception. Or perhaps
+    # pathlib.Path.mkdir.
+    if e.errno != errno.EEXIST:
+      raise
+
   return name
 
 
