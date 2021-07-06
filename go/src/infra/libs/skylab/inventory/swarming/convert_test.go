@@ -64,6 +64,8 @@ peripherals: {
   chameleon_type: 3
   chameleon_type: 5
   chameleon: true
+  camera_roi_back: true
+  camera_roi_front: true
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
