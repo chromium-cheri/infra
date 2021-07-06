@@ -64,6 +64,8 @@ peripherals: {
   chameleon_type: 3
   chameleon_type: 5
   chameleon: true
+  camera_roi_back: true
+  camera_roi_front: true
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
@@ -169,6 +171,8 @@ peripherals: {
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
+  camera_roi_back: false
+  camera_roi_front: false
   audio_loopback_dongle: true
   audio_cable: true
   audio_box: true
@@ -237,6 +241,8 @@ var fullDimensions = Dimensions{
 	"label-bluetooth":             {"True"},
 	"label-board":                 {"boardval"},
 	"label-camerabox":             {"True"},
+	"label-camera_roi_back":       {"True"},
+	"label-camera_roi_front":      {"True"},
 	"label-camerabox_facing":      {"CAMERABOX_FACING_BACK"},
 	"label-camerabox_light":       {"CAMERABOX_LIGHT_LED"},
 	"label-carrier":               {"CARRIER_TMOBILE"},

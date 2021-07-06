@@ -352,7 +352,7 @@ message HardwareCapabilities {
 //
 // Keep sorted by field names.
 //
-// NEXT TAG: 30
+// NEXT TAG: 32
 message Peripherals {
   optional bool audio_board = 6;
   // The DUT is housed in an audio box to record / replay audio for audio
@@ -425,6 +425,11 @@ message Peripherals {
   optional HardwareState wifi_state = 28;
   optional HardwareState bluetooth_state = 29;
   optional PeripheralState rpm_state = 25;
+
+  // Indicate if the DUT's back camera supports region of interest
+  optional bool camera_roi_back = 30;
+  // Indicate if the DUT's front camera supports region of interest
+  optional bool camera_roi_front = 31;
 }
 
 // Servo Firmware Channel describes the firmware expected to have on servos.
