@@ -11,7 +11,10 @@ import stat
 import string
 import sys
 import tempfile
+import threading
+import uuid
 
+from . import concurrency
 from . import source
 from . import util
 
@@ -65,6 +68,8 @@ class Builder(object):
 
   def __init__(self, system):
     self._system = system
+    self.fetch_lock = concurrency.KeyedLock()
+    self.build_lock = threading.Lock()
 
   @staticmethod
   def _gen_dockerfile(template):
@@ -163,45 +168,60 @@ class Builder(object):
         ),
     )
 
-    if not rebuild:
-      # If the image already exists locally, nothing else needs to be done.
-      if dx.exists():
-        return dx, False
+    # Avoid any races with trying to install/rebuild the same image from
+    # multiple threads at once.
+    util.LOGGER.debug('acquiring dockcross lock for %s', dx.identifier)
+    with self.fetch_lock.get(dx.identifier):
+      util.LOGGER.debug('acquired dockcross lock for %s', dx.identifier)
+      if not rebuild:
+        # If the image already exists locally, nothing else needs to be done.
+        if dx.exists():
+          util.LOGGER.debug('image %s already exists, exiting', dx.identifier)
+          return dx, False
 
-      # The image doesn't exist locally, but it might exist remotely. See if we
-      # can pull it.
-      try:
-        self._pull_image(dx.identifier)
-        return dx, True
-      except self._system.SubcommandError:
-        util.LOGGER.debug('Could not pull image from internal mirror: [%s]',
-                          dx.identifier)
+        # The image doesn't exist locally, but it might exist remotely. See if
+        # we can pull it.
+        try:
+          util.LOGGER.debug('trying to pull image %s', dx.identifier)
+          self._pull_image(dx.identifier)
+          util.LOGGER.debug('successfully pulled image %s', dx.identifier)
+          return dx, True
+        except self._system.SubcommandError:
+          util.LOGGER.debug('Could not pull image from internal mirror: [%s]',
+                            dx.identifier)
 
-    # Either we're forcing a rebuild, or the image doesn't exist locally.
-    #
-    # First, confirm that our base image exists locally. If not, mirror it.
-    base_image = self._docker_base_image(plat)
-    if not _docker_image_exists(self._system, base_image.internal_id):
-      self.mirror_base_image(plat)
+      # Either we're forcing a rebuild, or the image doesn't exist locally.
+      # Building images is expensive enough that we shouldn't build multiple at
+      # the same time, so we acquire a lock around building images.
+      with self.build_lock:
+        # First, confirm that our base image exists locally. If not, mirror it.
+        base_image = self._docker_base_image(plat)
+        if not _docker_image_exists(self._system, base_image.internal_id):
+          self.mirror_base_image(plat)
 
-    # In order to build our image, we need to stage a Docker environment with
-    # all of its prerequisites.
-    with self._system.temp_subdir(dx.platform.name) as tdir:
-      # Populate our Dockerfile template and generate our Dockerfile.
-      #
-      # This will also unpack prerequisites into the Docker root.
-      dt = self._generic_template(dx, tdir)
-      dockerfile = os.path.join(tdir, 'Dockerfile.%s' % (plat.name,))
-      with open(dockerfile, 'w') as fd:
-        fd.write(self._gen_dockerfile(dt))
+        # In order to build our image, we need to stage a Docker environment
+        # with all of its prerequisites.
+        with self._system.temp_subdir(dx.platform.name) as tdir:
+          # Populate our Dockerfile template and generate our Dockerfile.
+          #
+          # This will also unpack prerequisites into the Docker root.
+          dt = self._generic_template(dx, tdir)
+          dockerfile = os.path.join(tdir, 'Dockerfile.%s' % (plat.name,))
+          with open(dockerfile, 'w') as fd:
+            fd.write(self._gen_dockerfile(dt))
 
-      # Build the Docker image.
-      self._system.docker([
-        'build',
-        '-t', dx.identifier,
-        '-f', dockerfile,
-        tdir,
-      ], retcodes=[0])
+          # Build the Docker image.
+          self._system.docker([
+              'build',
+              '-t', dx.identifier,
+              '-f', dockerfile,
+              tdir,
+          ], retcodes=[0])
+
+    util.LOGGER.debug('released dockcross lock for %s', dx.identifier)
+
+    # It's on disk now, so other threads will be able to find it. No need to
+    # leave them waiting while we upload.
 
     if upload:
       util.LOGGER.info('Uploading generated image [%s]', dx.identifier)
@@ -219,6 +239,11 @@ class Builder(object):
     # If the image was regenerated, run it to generate the "dockcross" entry
     # point script.
     if regenerated or not os.path.exists(dx.bin):
+      if not regenerated:
+        util.LOGGER.debug("dockcross script doesn't exist for %s", dx.identifier)
+      else:
+        util.LOGGER.debug("%s regenerated", dx.identifier)
+      util.LOGGER.debug('generating dockcross script for %s', dx.identifier)
       with open(dx.bin, 'w') as fd:
         self._system.docker([
             'run',
@@ -309,8 +334,14 @@ class Image(collections.namedtuple('_Image', (
       cwd = work_dir
 
       args += [self.bin]
-      if run_args:
-        args += ['-a', ' '.join(run_args)]
+
+      # The dockcross script uses bash $RANDOM to generate container names. This
+      # is insufficiently random, and produces collisions fairly often when
+      # running several containers in parallel as we do. Luckily we can override
+      # the earlier argument by specifying '--name' ourself via '-a'.
+      run_args.append('--name=dockcross_%s' % uuid.uuid4())
+
+      args += ['-a', ' '.join(run_args)]
 
       args.append('/start.sh')
 
