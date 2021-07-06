@@ -252,6 +252,8 @@ func getPeripherals(l *inventory.SchedulableLabels) *lab.Peripherals {
 		},
 		Chaos:       testHints.GetChaosDut(),
 		SmartUsbhub: peripherals.GetSmartUsbhub(),
+		CameraRoiBack: peripherals.GetCameraRoiBack(),
+		CameraRoiFront: peripherals.GetCameraRoiFront(),
 	}
 	getCables(&p, testHints)
 	getConnectedCamera(&p, peripherals)

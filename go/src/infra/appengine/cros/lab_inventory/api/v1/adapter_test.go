@@ -127,6 +127,8 @@ var devInV2 = lab.ChromeOSDevice{
 					},
 				},
 				SmartUsbhub: true,
+				CameraRoiBack: false,
+				CameraRoiFront: false,
 			},
 			Licenses: []*lab.License{
 				{
@@ -379,6 +381,8 @@ common {
 			servo_type: "v3"
 			rpm_state: WORKING
 			smart_usbhub: true
+			camera_roi_back: false
+			camera_roi_front: false
 			storage_state: HARDWARE_NORMAL,
 			servo_usb_state: HARDWARE_NEED_REPLACEMENT,
 			battery_state: HARDWARE_NORMAL,
@@ -510,6 +514,8 @@ common {
           audio_board: false
           audio_box: false
           audio_loopback_dongle: false
+	  camera_roi_back: false
+	  camera_roi_front: false
           chameleon: false
           chameleon_type: CHAMELEON_TYPE_INVALID
           conductive: false
