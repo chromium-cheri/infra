@@ -38,6 +38,12 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	if p.GetCamerabox() {
 		dims["label-camerabox"] = []string{"True"}
 	}
+	if p.GetCameraRoiBack() {
+		dims["label-camera_roi_back"] = []string{"True"}
+	}
+	if p.GetCameraRoiFront() {
+		dims["label-camera_roi_front"] = []string{"True"}
+	}
 	if p.GetChameleon() {
 		dims["label-chameleon"] = []string{"True"}
 	}
@@ -70,6 +76,8 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dime
 	d = assignLastBoolValueAndDropKey(d, p.AudioBox, "label-audio_box")
 	d = assignLastBoolValueAndDropKey(d, p.AudioCable, "label-audio_cable")
 	d = assignLastBoolValueAndDropKey(d, p.AudioLoopbackDongle, "label-audio_loopback_dongle")
+	d = assignLastBoolValueAndDropKey(d, p.AudioBox, "label-camera_roi_back")
+	d = assignLastBoolValueAndDropKey(d, p.AudioBox, "label-camera_roi_front")
 	d = assignLastBoolValueAndDropKey(d, p.Camerabox, "label-camerabox")
 	d = assignLastBoolValueAndDropKey(d, p.Chameleon, "label-chameleon")
 	d = assignLastBoolValueAndDropKey(d, p.Conductive, "label-conductive")

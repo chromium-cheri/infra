@@ -118,6 +118,8 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *lab.Peripherals) 
 			}
 		}
 	}
+	p.CameraRoiBack = &(d.CameraRoiBack)
+	p.CameraRoiFront = &(d.CameraRoiFront)
 
 	if audio := d.GetAudio(); audio != nil {
 		p.AudioBox = &(audio.AudioBox)
@@ -549,6 +551,8 @@ func adaptV2LabstationToV1DutSpec(data *ExtendedDeviceData) (*inventory.DeviceUn
 		AudioBoard:          &falseValue,
 		AudioBox:            &falseValue,
 		AudioLoopbackDongle: &falseValue,
+		CameraRoiBack:       &falseValue,
+		CameraRoiFront:      &falseValue,
 		Chameleon:           &falseValue,
 		ChameleonType:       []inventory.Peripherals_ChameleonType{inventory.Peripherals_CHAMELEON_TYPE_INVALID},
 		Conductive:          &falseValue,

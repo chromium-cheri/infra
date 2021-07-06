@@ -42,6 +42,12 @@ func boolPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 	if p.GetCamerabox() {
 		labels = append(labels, "camerabox")
 	}
+	if p.GetCameraRoiBack() {
+		labels = append(labels, "camera_roi_back")
+	}
+	if p.GetCameraRoiFront() {
+		labels = append(labels, "camera_roi_front")
+	}
 	if p.GetChameleon() {
 		labels = append(labels, "chameleon")
 	}
@@ -171,6 +177,10 @@ func boolPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) [
 			*p.AudioCable = true
 		case "audio_loopback_dongle":
 			*p.AudioLoopbackDongle = true
+		case "camera_roi_back":
+			*p.CameraRoiBack = true
+		case "camera_roi_front":
+			*p.CameraRoiFront = true
 		case "camerabox":
 			*p.Camerabox = true
 		case "chameleon":
