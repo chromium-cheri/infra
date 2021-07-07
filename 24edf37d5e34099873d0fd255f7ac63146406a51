@@ -16,6 +16,23 @@
       "message": "I can\u0027t run the test without modify the code under go.chromium.org/ directory.\nI am not sure if I need to change code there because there is no such example CL in the add label document.\nhttps://docs.google.com/document/d/1i8cy5WOU5q2xCkif_X1tGqqHisdaK7Ry_96TWbPzu_g/edit",
       "revId": "24edf37d5e34099873d0fd255f7ac63146406a51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c9bdbc_40da65dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-07T20:05:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "24edf37d5e34099873d0fd255f7ac63146406a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
