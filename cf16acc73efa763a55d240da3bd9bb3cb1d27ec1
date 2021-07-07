@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d63fadf_e126a7e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2021-07-07T21:46:26Z",
+      "side": 1,
+      "message": "Yep, I tested with `go run` as described in the TEST\u003d line. If you meant to ask about testing with `go test cmd/pointless_build_checker/`, it exits successfully as a no-op, because there are no test files in that directory.\n\nIs there anything else holding you back from CR+2?",
+      "parentUuid": "436f003f_0e987695",
+      "revId": "cf16acc73efa763a55d240da3bd9bb3cb1d27ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4510be_9b4de389",
