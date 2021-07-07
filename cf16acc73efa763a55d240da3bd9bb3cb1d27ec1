@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded3abb4_d18071a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-07-07T16:35:24Z",
+      "side": 1,
+      "message": "Once submitted, this code will be packaged and released under the cipd label \u0027staging\u0027. Our staging builders fetch the \u0027staging\u0027 versions of go packages, so we\u0027ll get to see if this breaks anything before pushing the Go code to prod.",
+      "revId": "cf16acc73efa763a55d240da3bd9bb3cb1d27ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4510be_9b4de389",
