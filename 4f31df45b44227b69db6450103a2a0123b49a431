@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1b58da_c8fc201c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-07T23:26:45Z",
+      "side": 1,
+      "message": "This sucks and there\u0027s no easy correct solution. Looks like Go devs gave up maintaining two copies of package loading code (one in the stdlib, another in the go toolchain guts) and started endorsing golang.org/x/tools/go/packages (which is just a wrapper over \"go list ...\" CLI call) as the approved solution. It means, it supports only what \"go list\" does, and go list gives no shit to custom release tags (nor does it report which *.go file triggers a dependency).\n\nIf we hit this for real, we\u0027ll probably need to add some kind of a hack to `cloudbuildhelper` (e.g. list packages to unconditionally include/exclude in the *.yaml manifest, or introduce some special build tag or something).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "4f31df45b44227b69db6450103a2a0123b49a431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1dae98_cb1a6037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-07T23:26:45Z",
+      "side": 1,
+      "message": "PTAL. \n\nOne of the big issues with Go modules support is that GAE deployments totally sucks (\"gcloud app deploy\" uploads the entire module, e.g. if we make luci-go into a single module as I plan, \"gcloud app deploy\" will always upload *all* of luci-go files each time when you deploy *any* GAE app from there). I\u0027m also 60% sure \"gcloud app deploy\" doesn\u0027t understand \"replace\" directives in go.mod which I also plan to use for \"luci-go \u003d\u003e infra\" dependencies.\n\nSo I\u0027m considering to teach `gae.py` to use `cloudbuildhelper stage` to prepare files needed for deployment and *only* them before calling \"gcloud app deploy\". It will also make local deploys similar to ones done by the automation.\n\n(Either way, cloudbuildhelper needs to learn about Go Modules for gae-deploy automation\u0027s sake).",
+      "revId": "4f31df45b44227b69db6450103a2a0123b49a431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
