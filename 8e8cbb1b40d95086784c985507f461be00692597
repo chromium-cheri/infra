@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64264ccc_7e4e3b2e",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-07T01:56:08Z",
+      "side": 1,
+      "message": "I guess we might create a large number of locks and never garbage collect them. Hopefully it\u0027s not a problem.",
+      "revId": "8e8cbb1b40d95086784c985507f461be00692597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d685fa6_11eeaa2a",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-07T01:56:08Z",
+      "side": 1,
+      "message": "Maybe comment here that this is called with Builder.BUILD_LOCK held?",
+      "revId": "8e8cbb1b40d95086784c985507f461be00692597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b86496_01654985",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-07T01:56:08Z",
+      "side": 1,
+      "message": "Accidental deletion",
+      "revId": "8e8cbb1b40d95086784c985507f461be00692597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
