@@ -4,11 +4,16 @@
 
 import contextlib
 import datetime
+import errno
+import functools
+import io
 import logging
 import os
 import shutil
 import stat
+import sys
 import tempfile
+import traceback
 import urllib
 import urlparse
 
@@ -27,8 +32,15 @@ LOGGER = logging.getLogger('dockerbuild')
 
 def ensure_directory(*parts):
   name = os.path.join(*parts)
-  if not os.path.exists(name):
+  try:
     os.makedirs(name)
+  except OSError as e:
+    # NOTE: Python 3 provides the 'exist_ok' keyword argument for os.makedirs,
+    # which we can use instead of catching this exception. Or perhaps
+    # pathlib.Path.mkdir.
+    if e.errno != errno.EEXIST:
+      raise
+
   return name
 
 
@@ -223,3 +235,30 @@ def check_run_script(system, dx, work_root, script, args=None, cwd=None,
   return check_run(system, dx, work_root, cmd, cwd=cwd, env=env)
 
 
+def opener(old_open):
+  @functools.wraps(old_open)
+  def tracking_open(*args, **kw):
+    f = old_open(*args, **kw)
+
+    old_close = f.close
+    @functools.wraps(old_close)
+    def close():
+      old_close()
+      open_files.remove(f)
+
+    f.close = close
+    f.stack = traceback.extract_stack()
+
+    open_files.add(f)
+    return f
+  return tracking_open
+
+def print_open_files():
+  LOGGER.debug('%d open file(s): [%s]', len(open_files), ", ".join(f.name for f in open_files))
+  for f in open_files:
+    LOGGER.debug('Open file %s:\n%s', f.name, "".join(traceback.format_list(f.stack)))
+
+
+open_files = set()
+open = opener(open)
+io.open = opener(io.open)
