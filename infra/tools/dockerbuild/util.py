@@ -2,13 +2,20 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import __builtin__
 import contextlib
 import datetime
+import errno
+import functools
+import io
 import logging
 import os
 import shutil
 import stat
+import sys
 import tempfile
+import threading
+import traceback
 import urllib
 import urlparse
 
@@ -27,8 +34,15 @@ LOGGER = logging.getLogger('dockerbuild')
 
 def ensure_directory(*parts):
   name = os.path.join(*parts)
-  if not os.path.exists(name):
+  try:
     os.makedirs(name)
+  except OSError as e:
+    # NOTE: Python 3 provides the 'exist_ok' keyword argument for os.makedirs,
+    # which we can use instead of catching this exception. Or perhaps
+    # pathlib.Path.mkdir.
+    if e.errno != errno.EEXIST:
+      raise
+
   return name
 
 
@@ -36,10 +50,12 @@ def copy_to(src, dest_dir):
   dst = os.path.join(dest_dir, os.path.basename(src))
 
   LOGGER.debug('Copy %r => %r', src, dst)
-  if os.path.isdir(src):
-    shutil.copytree(src, dst, symlinks=True)
-  else:
-    shutil.copy(src, dst)
+
+  with concurrency.PROCESS_SPAWN_LOCK.shared():
+    if os.path.isdir(src):
+      shutil.copytree(src, dst, symlinks=True)
+    else:
+      shutil.copy(src, dst)
   return dst
 
 
@@ -222,4 +238,57 @@ def check_run_script(system, dx, work_root, script, args=None, cwd=None,
     cmd.extend(args)
   return check_run(system, dx, work_root, cmd, cwd=cwd, env=env)
 
+'''
+import ctypes
+def magic_get_dict(o):
+    # find address of dict whose offset is stored in the type
+    dict_addr = id(o) + type(o).__dictoffset__
 
+    # retrieve the dict object itself
+    dict_ptr = ctypes.cast(dict_addr, ctypes.POINTER(ctypes.py_object))
+    return dict_ptr.contents.value
+
+def magic_flush_mro_cache():
+    ctypes.PyDLL(None).PyType_Modified(ctypes.py_object(object))
+
+# monkey-patch file.close
+dct = magic_get_dict(file)
+orig_close = file.close
+def tracking_close(f):
+  with lock:
+    open_files.pop(f, None)
+  orig_close(f)
+dct['close'] = tracking_close
+
+# flush the method cache for the monkey-patch to take effect
+magic_flush_mro_cache()
+'''
+
+lock = threading.Lock()
+
+def opener(old_open):
+  @functools.wraps(old_open)
+  def tracking_open(*args, **kw):
+    f = old_open(*args, **kw)
+
+    # Oh my goodness what a hack: avoid infinite recursion when reading source
+    # files in order to extract the traceback.
+    if f.name.endswith('.whl'):
+      stack = traceback.extract_stack()
+      with lock:
+        open_files[f] = stack
+
+    return f
+
+  return tracking_open
+
+def print_open_files():
+  with lock:
+    LOGGER.debug('%d open file(s): [%s]', len(open_files), ", ".join(f.name for f in open_files))
+    for f in open_files:
+      LOGGER.debug('Open file %s:\n%s', f.name, "".join(traceback.format_list(open_files[f])))
+
+
+open_files = {}
+__builtin__.open = opener(__builtin__.open)
+io.open = opener(io.open)
