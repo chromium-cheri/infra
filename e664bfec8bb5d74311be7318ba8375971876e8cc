@@ -33,6 +33,24 @@
       "message": "The change itself looks good but I no longer own the service and won\u0027t be pushing it to prod. Adding a couple of people who are owners.\n\nThat said, this service is deprecated in favor of ResultDB. If you need this for flake exoneration or the old flakiness dashboard you can still land this or wait a quarter or so to get the same behavior without any additional work.",
       "revId": "e664bfec8bb5d74311be7318ba8375971876e8cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1080c00e_5dfe67e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329751
+      },
+      "writtenOn": "2021-07-07T15:00:08Z",
+      "side": 1,
+      "message": "Thanks Erik. I\u0027d like to keep ANGLE in sync with where Chromium and WebRTC/etc are at. If that\u0027s alright with the maintainers we can proceed with this CL and upgrade in the next quarter or so along with the other projects.",
+      "parentUuid": "89072e44_fe3de9d1",
+      "revId": "e664bfec8bb5d74311be7318ba8375971876e8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
