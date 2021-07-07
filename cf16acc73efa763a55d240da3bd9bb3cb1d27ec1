@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436f003f_0e987695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-07-07T16:34:14Z",
+      "side": 1,
+      "message": "Thanks, I agree that the lightweight soln makes sense. Did you also test with `go run ./cmd/pointless...` (if not, no worries as the CQ will run it, but saves some time in the development cycle)?",
+      "revId": "cf16acc73efa763a55d240da3bd9bb3cb1d27ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4510be_9b4de389",
