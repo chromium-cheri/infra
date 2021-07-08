@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be2d4cd_527b99bb",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-08T15:50:36Z",
+      "side": 1,
+      "message": "hm, i actually moved these functions, but diff found a smaller explanation 😊",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 519,
+        "endChar": 0
+      },
+      "revId": "a9cbd98fc2c5857180ddffe6a0b68a23cecdec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
