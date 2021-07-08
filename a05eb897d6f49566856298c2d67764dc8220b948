@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d246c990_be291d62",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdstage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T22:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32544c99_3ec03302",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e273a482_5e80521b",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-08T21:15:17Z",
       "side": 1,
       "message": "worth parallelizing?\n\nis it possible for File to be a real file and so then some filesystem-level copy operation would be faster?",
+      "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a576e3f_f981981c",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T22:25:28Z",
+      "side": 1,
+      "message": "Maybe later if it becomes a bottleneck. I feel \"gcloud app deploy\" copying files to GCS will be 1000 slower.",
+      "parentUuid": "e273a482_5e80521b",
       "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
