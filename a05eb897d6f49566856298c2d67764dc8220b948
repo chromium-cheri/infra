@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093dba5f_96d5e77a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-08T21:15:17Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32544c99_3ec03302",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdstage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-08T21:15:17Z",
+      "side": 1,
+      "message": "nit: imo Materialize should be able to create the target dir if missing",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e273a482_5e80521b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-08T21:15:17Z",
+      "side": 1,
+      "message": "worth parallelizing?\n\nis it possible for File to be a real file and so then some filesystem-level copy operation would be faster?",
+      "revId": "a05eb897d6f49566856298c2d67764dc8220b948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
