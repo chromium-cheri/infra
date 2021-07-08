@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebe3ad6_e911becc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-08T21:46:48Z",
+      "side": 1,
+      "message": "LGTM, code looks clean to me. :D Comments are just random thoughts I had while looking at the code~",
+      "revId": "0ec21c73916008d04caf93400de54d7a51c100fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fabc4ef_264ada81",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/components/NavBar.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-08T21:46:48Z",
+      "side": 1,
+      "message": "This is a nice way to avoid zIndex wars :D",
+      "revId": "0ec21c73916008d04caf93400de54d7a51c100fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82e5ad0_39217f8b",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-08T21:46:48Z",
+      "side": 1,
+      "message": "I love that we\u0027re recording web vitals for this - this is an idea for the future but long-term, I wonder if it would make sense to report these metrics to either ts_mon or Google Analytics - from the linked doc it looks like there\u0027s already good support for Google Analytics.",
+      "revId": "0ec21c73916008d04caf93400de54d7a51c100fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59b4838_271fc4a4",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/pages/MetricsPage.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-08T21:46:48Z",
+      "side": 1,
+      "message": "Neat! I hadn\u0027t seen this pattern for redirecting before, but it makes sense given how React router does component-based routing.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "0ec21c73916008d04caf93400de54d7a51c100fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
