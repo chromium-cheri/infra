@@ -119,7 +119,7 @@ func (wpc wrappedPinpointCommand) Run(a subcommands.Application, args []string, 
 	if err == nil {
 		return 0
 	}
-	fmt.Fprintf(a.GetErr(), "ERROR: %s\n", err)
+	fmt.Printf("ERROR: %s\n", err)
 	return 1
 }
 
