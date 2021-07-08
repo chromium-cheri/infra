@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff983c78_abbcdf75",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-08T19:06:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37324f0_7445ad6c",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2824ba94_bf1a97dc",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-08T18:21:38Z",
       "side": 1,
       "message": "Please return whether logging was successful.",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dff9d5_555ad42b",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-08T19:06:42Z",
+      "side": 1,
+      "message": "i do not see the reason for that as if logger fail then we just do not have logs",
+      "parentUuid": "2824ba94_bf1a97dc",
       "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2976c0_fa9d0924",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-08T19:06:42Z",
+      "side": 1,
+      "message": "the same",
+      "parentUuid": "a38f09a0_d7e92182",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "490ef645_e7d3942d",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f632d063_a27f35c5",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-08T19:06:42Z",
+      "side": 1,
+      "message": "the same",
+      "parentUuid": "490ef645_e7d3942d",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d27b1106_42147419",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-07-08T18:21:38Z",
       "side": 1,
       "message": "Please return whether logging was successful",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c804d37_1cfaf9c8",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-08T19:06:42Z",
+      "side": 1,
+      "message": "the same.",
+      "parentUuid": "d27b1106_42147419",
       "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
