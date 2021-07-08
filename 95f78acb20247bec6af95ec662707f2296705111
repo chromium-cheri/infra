@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "109d9a68_b28c64c9",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T19:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35bce84e_3ad400ba",
+      "range": {
+        "startLine": 175,
+        "startChar": 46,
+        "endLine": 175,
+        "endChar": 48
+      },
+      "revId": "95f78acb20247bec6af95ec662707f2296705111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857349d3_85c593ed",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-08T15:28:46Z",
       "side": 1,
       "message": "%q %q",
+      "revId": "95f78acb20247bec6af95ec662707f2296705111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cb747a_938d2954",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T19:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857349d3_85c593ed",
       "revId": "95f78acb20247bec6af95ec662707f2296705111",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a75fe8_4d79a9d4",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T19:49:39Z",
+      "side": 1,
+      "message": "Violation of an assumption that all *.go files of a single package are under the same directory. Who knows.",
+      "parentUuid": "7ea13cbc_bfb09565",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 3
+      },
+      "revId": "95f78acb20247bec6af95ec662707f2296705111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f0cf0c_a04af366",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-07-08T15:28:46Z",
       "side": 1,
       "message": "q",
+      "range": {
+        "startLine": 206,
+        "startChar": 31,
+        "endLine": 206,
+        "endChar": 32
+      },
+      "revId": "95f78acb20247bec6af95ec662707f2296705111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f0f2c6_650fa035",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gogaebundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-08T19:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f0cf0c_a04af366",
       "range": {
         "startLine": 206,
         "startChar": 31,
