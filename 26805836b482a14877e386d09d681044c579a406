@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10c7eb7_f1a37b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T20:05:24Z",
+      "side": 1,
+      "message": "LGTM mod comments.",
+      "revId": "26805836b482a14877e386d09d681044c579a406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530062d0_df03a19c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T20:05:24Z",
+      "side": 1,
+      "message": "Please document this type.",
+      "revId": "26805836b482a14877e386d09d681044c579a406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f23e17_26eb01e1",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T20:05:24Z",
+      "side": 1,
+      "message": "Please document what the call depth is.",
+      "revId": "26805836b482a14877e386d09d681044c579a406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
