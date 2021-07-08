@@ -16,6 +16,24 @@
       "message": "Is there a way to declare CLI flags as required up here, instead of pushing that validation logic deeper into the main app control flow?",
       "revId": "7550f19a10c54f84d04a2930956b9b76851b3807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83d8758_0b8bb9f7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-07-08T19:28:55Z",
+      "side": 1,
+      "message": "Where that gets hairy is these flags are not required if you use a preset. Also, this covers validation of empty presets.",
+      "parentUuid": "155cdc7e_b1d82588",
+      "revId": "7550f19a10c54f84d04a2930956b9b76851b3807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
