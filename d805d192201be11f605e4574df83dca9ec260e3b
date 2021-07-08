@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32edbdf4_68e5cd97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37324f0_7445ad6c",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "Please rename this function to WithLogger. It doesn\u0027t change the context in place.",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2824ba94_bf1a97dc",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "Please return whether logging was successful.",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38f09a0_d7e92182",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "Please return whether logging was successful",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490ef645_e7d3942d",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "Please return whether logging was successful",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27b1106_42147419",
+        "filename": "go/src/infra/cros/recovery/internal/log/log.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-08T18:21:38Z",
+      "side": 1,
+      "message": "Please return whether logging was successful",
+      "revId": "d805d192201be11f605e4574df83dca9ec260e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
