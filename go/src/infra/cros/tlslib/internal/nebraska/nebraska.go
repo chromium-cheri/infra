@@ -41,7 +41,7 @@ type Environment interface {
 	// of payloads from GS to a temporary directory and returns the path of it.
 	// It is the caller's responsibility to remove the temporary directory after
 	// use.
-	DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads []*tls.FakeOmaha_Payload) (string, error)
+	DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads []*tls.FakeOmaha_Payload, dir string) (string, error)
 	StartNebraska([]string) (Process, error)
 }
 
@@ -126,12 +126,16 @@ func (n *Server) start(ctx context.Context, gsPathPrefix string, payloads []*tls
 	if n.proc != nil {
 		panic(fmt.Sprintf("%s already started: %#v", n.proc, n.proc.Args()))
 	}
+	tempRoot := path.Join(os.TempDir(), "fake_omaha")
+	if err := os.MkdirAll(tempRoot, os.ModePerm); err != nil {
+		return fmt.Errorf("start Nebraska: create root temp dir: %s", err)
+	}
 	var err error
-	n.metadataDir, err = n.env.DownloadMetadata(ctx, gsPathPrefix, payloads)
+	n.metadataDir, err = n.env.DownloadMetadata(ctx, gsPathPrefix, payloads, tempRoot)
 	if err != nil {
 		return fmt.Errorf("start Nebraska: %s", err)
 	}
-	n.runtimeRoot, err = ioutil.TempDir("", "nebraska_runtimeroot_")
+	n.runtimeRoot, err = ioutil.TempDir(tempRoot, "nebraska_runtime_")
 	if err != nil {
 		return fmt.Errorf("start Nebraska: create runtime root: %s", err)
 	}
@@ -229,10 +233,10 @@ type env struct {
 	runCmd func(context.Context, string, ...string) *exec.Cmd
 }
 
-func (e env) DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads []*tls.FakeOmaha_Payload) (string, error) {
+func (e env) DownloadMetadata(ctx context.Context, gsPathPrefix string, payloads []*tls.FakeOmaha_Payload, dir string) (string, error) {
 	paths := metadataGSPaths(gsPathPrefix, payloads)
 	log.Printf("New Nebraska: metadata to download: %#v", paths)
-	metadataDir, err := ioutil.TempDir("", "AU_metadata_")
+	metadataDir, err := ioutil.TempDir(dir, "AU_metadata_")
 	if err != nil {
 		return "", fmt.Errorf("download metadata: %s", err)
 	}
