@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583bcfba_2f760e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-08T00:05:24Z",
+      "side": 1,
+      "message": "One failing unit tests, not ready for submit.",
+      "revId": "42ea9dc3937fb3cc6e223058168ade2b5ae99d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df8a043_06f00268",
+        "filename": "appengine/monorail/static_src/reducers/projectV0.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-08T00:05:24Z",
+      "side": 1,
+      "message": "This test is a little janky because it reproduces the logic in labelDefMap, and labelPrefixValueMap below would be even more janky.",
+      "revId": "42ea9dc3937fb3cc6e223058168ade2b5ae99d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
