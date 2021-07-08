@@ -209,6 +209,18 @@ type Dut struct {
 	ServoHost *ServoHost
 	// RPMOutlet of the DUT setup.
 	RPMOutlet *RPMOutlet
+	// GoldenVersion of the DUT.
+	GoldenVersion *GoldenVersion
+}
+
+// GoldenVersion holds info about gold stable versions used for recovery devices.
+type GoldenVersion struct {
+	// ChromeOS gold image. Example: board-release/R90-13816.47.0
+	CrosImage string
+	// ChromeOS firmware version. Example: Google_Board.13434.261.0
+	CrosFirmwareVersion string
+	// ChromeOS firmware image. Example: board-firmware/R87-13434.261.0
+	CrosFirmwareImage string
 }
 
 // HardwareState describes the state of hardware components.
