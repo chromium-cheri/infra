@@ -16,6 +16,24 @@
       "message": "Where does this get cleaned up?",
       "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87aa0a33_a1131895",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-08T21:48:34Z",
+      "side": 1,
+      "message": "Did you mean this \"root\" temp dir? It will not be cleaned since it\u0027s shared with all calls of FakeOmaha.\nIt should be fine since it is just an empty directory (suppose all FakeOmaha are closed properly).",
+      "parentUuid": "a40a4eb5_7fc11db7",
+      "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
