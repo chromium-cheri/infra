@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd64a8ae_4ea24604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-09T17:21:06Z",
+      "side": 1,
+      "message": "Chumped because of dependency cycle with https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3017283 that fixes blackfriday reference (but can\u0027t land until blackfriday is added).",
+      "revId": "094cb6c9acc80f19b13e5718e7c0b3fde4b7adbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
