@@ -477,6 +477,8 @@ SPECS.update({
             'psutil',
             '5.8.0',
             packaged=[],
+            patches=('cpu-affinity',),
+            skip_plat=['linux-mips64', 'linux-mipsel', 'linux-mips'],
             pyversions=['py2', 'py3'],
         ),
         SourceOrPrebuilt(
