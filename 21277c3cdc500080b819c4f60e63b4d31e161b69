@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a8dbd7_3034946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-07-09T01:35:12Z",
+      "side": 1,
+      "message": "The builder currently takes ~8min which presubmit step takes ~6min. Considering we need to run both py2 and py3 simulations tests and more unit tests will be added , 20-min deadline might be a better threshold . ",
+      "revId": "21277c3cdc500080b819c4f60e63b4d31e161b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
