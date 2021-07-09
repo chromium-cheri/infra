@@ -81,6 +81,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3440486_ee6bf3f4",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-09T23:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b250ca9_bf8d7bee",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 13
+      },
+      "revId": "2e201566d4f78f7c842ef3260ef27e2267858f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4f2766_a54d1cce",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-09T23:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a0bd5ad_2328ca2c",
+      "range": {
+        "startLine": 131,
+        "startChar": 50,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "2e201566d4f78f7c842ef3260ef27e2267858f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced04903_f77afe2d",
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa5ab83_1e0e58fe",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-09T23:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced04903_f77afe2d",
+      "range": {
+        "startLine": 132,
+        "startChar": 53,
+        "endLine": 132,
+        "endChar": 62
+      },
+      "revId": "2e201566d4f78f7c842ef3260ef27e2267858f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b1cafc5_1a11a430",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-06-28T16:12:04Z",
       "side": 1,
       "message": "same as above, use bluetoothState variable?",
+      "range": {
+        "startLine": 136,
+        "startChar": 50,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "2e201566d4f78f7c842ef3260ef27e2267858f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262a297d_54dd0843",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-09T23:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b1cafc5_1a11a430",
       "range": {
         "startLine": 136,
         "startChar": 50,
