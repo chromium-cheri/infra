@@ -86,6 +86,30 @@
       },
       "revId": "526455a7b7cfc63cb5389ddc2bf535989e7c79b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80b6938_9893e99e",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-09T17:05:04Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "884bf5c9_9ee689c8",
+      "range": {
+        "startLine": 490,
+        "startChar": 8,
+        "endLine": 490,
+        "endChar": 63
+      },
+      "revId": "526455a7b7cfc63cb5389ddc2bf535989e7c79b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
