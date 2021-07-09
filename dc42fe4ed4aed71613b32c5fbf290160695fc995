@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6678a98_141cc0f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-09T03:29:18Z",
+      "side": 1,
+      "message": "Will land together with a CL that updates luci-go.git code to use the proper import path.",
+      "revId": "dc42fe4ed4aed71613b32c5fbf290160695fc995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
