@@ -86,6 +86,24 @@
       "message": "AFAIK, test-results.appspot.com is not currently maintained by anyone, and its latest development was a long time ago. It is supposed to be turned down when we can get ResultDB in shape.\n\nIf you need it right now, I think we can land this CL and do a deploy. I can help do the deploy if you want (although I\u0027ve never deployed test-results before)",
       "revId": "e664bfec8bb5d74311be7318ba8375971876e8cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e957470_004473d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329751
+      },
+      "writtenOn": "2021-07-09T11:17:34Z",
+      "side": 1,
+      "message": "OK, that sounds good, thanks. Feel free to try the deploy. If it turns out to be problematic let me know, this isn\u0027t high priority.",
+      "parentUuid": "61bf0f45_b24fd14c",
+      "revId": "e664bfec8bb5d74311be7318ba8375971876e8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
