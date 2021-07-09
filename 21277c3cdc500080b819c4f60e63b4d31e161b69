@@ -33,6 +33,24 @@
       "message": "note that the overall timeout for the WHOLE build is 2700s. The `timeout_s` is just for the presubmit step itself.\n\nMaybe let\u0027s start with 600s instead?",
       "revId": "21277c3cdc500080b819c4f60e63b4d31e161b69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fb447f_c55a0148",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2021-07-09T19:43:52Z",
+      "side": 1,
+      "message": "I see. It\u0027s just for the last step. Changed to 600 s.",
+      "parentUuid": "4eb46a67_639892e3",
+      "revId": "21277c3cdc500080b819c4f60e63b4d31e161b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
