@@ -16,6 +16,174 @@
       "message": "Addressed comments :) Apologies for teh delay, I\u0027ve been a bit swamped.",
       "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32001908_226fe8ad",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"incudes\" is a possible misspelling of \"includes\".\n\nDone",
+      "parentUuid": "962dfcfd_52eee4c8",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d763f360_fa4ed9db",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"verison\" is a possible misspelling of \"version\".\n\nDone.",
+      "parentUuid": "b2bc020f_d581f4c1",
+      "range": {
+        "startLine": 98,
+        "startChar": 25,
+        "endLine": 98,
+        "endChar": 32
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6934a4b_d3ce4ba6",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"verison\" is a possible misspelling of \"version\".\n\nDone",
+      "parentUuid": "d7a5a746_c2cf2c39",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 32
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9e44eb_38d286f9",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"verions\" is a possible misspelling of \"versions\".\n\nDone",
+      "parentUuid": "067a3db7_10a5ccb9",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161b7f96_95e66966",
+        "filename": "go/src/infra/tools/vpython/utils/resources/empty_file.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"efectively\" is a possible misspelling of \"effectively\".\n\nDone",
+      "parentUuid": "f032662c_f2a33c5f",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ec3eeb_5dc80571",
+        "filename": "go/src/infra/tools/vpython/utils/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"cannonical\" is a possible misspelling of \"canonical\".\n\nDone",
+      "parentUuid": "6a4a7c46_507ce1b2",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 34
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6acba5_e8f3b68c",
+        "filename": "go/src/infra/tools/vpython/utils/wheels.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:41:17Z",
+      "side": 1,
+      "message": "\u003e \"programatic\" is a possible misspelling of \"programmatic\".\n\nDone.",
+      "parentUuid": "fff91cf0_dc56f45e",
+      "range": {
+        "startLine": 120,
+        "startChar": 51,
+        "endLine": 120,
+        "endChar": 62
+      },
+      "revId": "a52492f740e617aedb31bff2ef6cb0a460c7ccd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
