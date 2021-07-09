@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e82fdf_516c2c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-09T02:23:35Z",
+      "side": 1,
+      "message": "PTAL.\n\nI plan to setup experimental luci-go try and CI builders that build and test luci-go in modules mode.",
+      "revId": "526455a7b7cfc63cb5389ddc2bf535989e7c79b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749efb59_24467fdf",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-09T02:23:35Z",
+      "side": 1,
+      "message": "This is mostly a precaution against leaking internal repo names to the go modules proxy. If we end up using public *.googlesource.com modules we\u0027ll need to figure out a better pattern (note that e.g. go.chromium.org/luci doesn\u0027t match this pattern, even though it is hosted on googlesource.com).",
+      "range": {
+        "startLine": 490,
+        "startChar": 8,
+        "endLine": 490,
+        "endChar": 63
+      },
+      "revId": "526455a7b7cfc63cb5389ddc2bf535989e7c79b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
