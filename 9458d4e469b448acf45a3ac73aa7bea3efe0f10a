@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e969e598_5c202878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:29:08Z",
+      "side": 1,
+      "message": "Ya it does seem like it. Guess I\u0027ll have to wait for that to be resolved 😞",
+      "parentUuid": "d1953d59_c07ca40a",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e1f4080_8ffe221d",
         "filename": "go/src/infra/tools/vpython/utils/gopo.py",
         "patchSetId": 2
@@ -66,6 +84,30 @@
       "writtenOn": "2021-05-31T01:17:47Z",
       "side": 1,
       "message": "typo: ther-\u003ethey",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437201c1_b476c70e",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e1f4080_8ffe221d",
       "range": {
         "startLine": 40,
         "startChar": 32,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdd45a3_f2fa4a97",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:29:08Z",
+      "side": 1,
+      "message": "I originally tried this, but unfortunately the versions don\u0027t always follow this standard which breaks the parser, so I had to write a broader version of it.",
+      "parentUuid": "63fa2593_b660400e",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bff0868_5f1ce430",
@@ -116,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a51809f_d626106b",
+        "filename": "go/src/infra/tools/vpython/utils/libraries.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:29:08Z",
+      "side": 1,
+      "message": "Correct :)",
+      "parentUuid": "9bff0868_5f1ce430",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53a5250_ccbd752c",
@@ -129,6 +213,24 @@
       "writtenOn": "2021-05-31T01:17:47Z",
       "side": 1,
       "message": "Could you include in a comment more of a high-level description of how the dependencies are located?\n\nJust skimming this I\u0027m a bit confused about why we have to scan for imports if we are just looking at the requires from setup.py. Is it so that we have a concrete import to test the spec with?",
+      "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a1f19d_875d1b5a",
+        "filename": "go/src/infra/tools/vpython/utils/python_finder.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-09T16:29:08Z",
+      "side": 1,
+      "message": "Added comments. effectively the python tool to get imports does not always match the correct import if matched, so I had to do it manually.",
+      "parentUuid": "a53a5250_ccbd752c",
       "revId": "9458d4e469b448acf45a3ac73aa7bea3efe0f10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
