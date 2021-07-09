@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c440de1_374d1c77",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-09T17:37:45Z",
+      "side": 1,
+      "message": "convert dut error will be generate inside https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go;l\u003d25\n\nhere the method is get the DUT.",
+      "parentUuid": "0910c8bc_fe2227c6",
+      "range": {
+        "startLine": 258,
+        "startChar": 37,
+        "endLine": 258,
+        "endChar": 47
+      },
+      "revId": "30726b2654777985652167e8cb5e0f5baab3d2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbd93028_df6f6395",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-09T04:00:38Z",
       "side": 1,
       "message": "About the golden version™ name, why are we choosing this name over stable version?",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "30726b2654777985652167e8cb5e0f5baab3d2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd68554c_d775c190",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-09T17:37:45Z",
+      "side": 1,
+      "message": "Many people who ask me about stable version was confuse what is meaning of stable version. Many people used GoldVersion as explanantion. \nthe opeion i though about are:\n1) Golden-version\n2) fallback-version\n3) recovery-version\n4) stable-version\n5) default-version\ni think we can chat about that.",
+      "parentUuid": "bbd93028_df6f6395",
       "range": {
         "startLine": 260,
         "startChar": 14,
