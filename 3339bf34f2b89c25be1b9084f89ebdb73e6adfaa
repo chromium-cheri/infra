@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "119bead2_61361777",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5811b41d_65a56603",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1143f3cc_6760eda5",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-12T22:27:30Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095ce0be_bfa2b44a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1143f3cc_6760eda5",
       "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3279b192_611495d9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9054a1f8_822e9845",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99825996_5c5a0bda",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-12T22:27:30Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc57bfa_1d91ce09",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99825996_5c5a0bda",
       "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24eaf65_1e13887f",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90515a7f_10d7fdc5",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a3cd76_14a40642",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-07-12T22:27:30Z",
       "side": 1,
       "message": "// ChromeOS firmware image in standard GS path format. Example: board-firmware/R87-13434.261.0",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63483e7c_b479d0b7",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T22:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a3cd76_14a40642",
       "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
