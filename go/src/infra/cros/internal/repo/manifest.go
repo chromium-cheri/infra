@@ -397,13 +397,22 @@ func (m *Manifest) ToBytes() ([]byte, error) {
 	return data, nil
 }
 
+// WriteToBytes returns the manifest as a string in its final output format.
+func (m *Manifest) WriteToBytes() ([]byte, error) {
+	data, err := m.ToBytes()
+	if err != nil {
+		return nil, err
+	}
+	return []byte(xml.Header + string(data)), nil
+}
+
 // Write writes the manifest to the given path.
 func (m *Manifest) Write(path string) error {
-	data, err := m.ToBytes()
+	data, err := m.WriteToBytes()
 	if err != nil {
 		return err
 	}
-	err = ioutil.WriteFile(path, []byte(xml.Header+string(data)), 0644)
+	err = ioutil.WriteFile(path, data, 0644)
 	if err != nil {
 		return errors.Annotate(err, "failed to write manifest").Err()
 	}
