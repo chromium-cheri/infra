@@ -16,6 +16,108 @@
       "message": "rename to stable version back.",
       "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5811b41d_65a56603",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "r/golden/stable here? since we decided stick with the original name.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1143f3cc_6760eda5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9054a1f8_822e9845",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99825996_5c5a0bda",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90515a7f_10d7fdc5",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "More specific documentation here as people may confused by two different firmware version here.\nSomething like: \n// ChromeOS firmware version in a format that align with omaha manifest data, and crossystem or chromeos-firmwareupdate output. Example: Google_Board.13434.261.0",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a3cd76_14a40642",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-12T22:27:30Z",
+      "side": 1,
+      "message": "// ChromeOS firmware image in standard GS path format. Example: board-firmware/R87-13434.261.0",
+      "revId": "3339bf34f2b89c25be1b9084f89ebdb73e6adfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
