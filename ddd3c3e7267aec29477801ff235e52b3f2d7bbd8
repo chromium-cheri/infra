@@ -39,6 +39,30 @@
       },
       "revId": "ddd3c3e7267aec29477801ff235e52b3f2d7bbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570a8a51_10d02627",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-12T21:50:16Z",
+      "side": 1,
+      "message": "Great catch! Done",
+      "parentUuid": "c001f9ad_686312cc",
+      "range": {
+        "startLine": 299,
+        "startChar": 25,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "ddd3c3e7267aec29477801ff235e52b3f2d7bbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
