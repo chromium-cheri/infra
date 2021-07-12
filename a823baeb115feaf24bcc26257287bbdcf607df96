@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf57952_b121a0ef",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-12T22:49:10Z",
+      "side": 1,
+      "message": "Directly wrote + used MultiWriter when writing to both buffer and stdout.\nMuch cleaner and give better real time output in weaved order.",
+      "parentUuid": "891dd8a6_abe23446",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa38d6f6_4e3745ff",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-12T22:19:26Z",
       "side": 1,
       "message": "I guess we should wg.Wait() before this line?",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084944be_ba5ab1ca",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-12T22:49:10Z",
+      "side": 1,
+      "message": "Great catch again! Seems like I\u0027ve removed it while moving lines.",
+      "parentUuid": "fa38d6f6_4e3745ff",
       "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
