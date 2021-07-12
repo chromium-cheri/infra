@@ -4426,9 +4426,6 @@ wheel: <
 * *linux-arm64*
 * *linux-arm64-py3*
 * *linux-armv6*
-* *linux-mips*
-* *linux-mips64*
-* *linux-mipsel*
 * *mac-arm64*
 * *mac-arm64-cp38*
 * *mac-x64*
@@ -4437,10 +4434,6 @@ wheel: <
 * *manylinux-x64-py3*
 * *manylinux-x64-py3.9*
 * *manylinux-x64-ucs2*
-* *windows-x64*
-* *windows-x64-py3*
-* *windows-x86*
-* *windows-x86-py3*
 
 ## **py**
 
