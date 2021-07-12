@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891dd8a6_abe23446",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-12T22:19:26Z",
+      "side": 1,
+      "message": "Do you want to try Cmd.Stdout and Cmd.Stderr? \nhttps://cs.opensource.google/go/go/+/refs/tags/go1.16.5:src/os/exec/exec.go;l\u003d115",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa38d6f6_4e3745ff",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-12T22:19:26Z",
+      "side": 1,
+      "message": "I guess we should wg.Wait() before this line?",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
