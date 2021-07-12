@@ -110,6 +110,11 @@ ENV PATH=/usr/local/mysql/bin:$${PATH}
 RUN update-alternatives --install /usr/bin/cc cc $$CC 100 && \
     update-alternatives --install /usr/bin/gcc gcc $$CC 100
 
+# We pass through custom Docker container names to improve randomness.
+# Patch the dockcross script so that it can use our override.
+RUN sed -i -r 's/^CONTAINER_NAME=(.*)/CONTAINER_NAME=${CONTAINER_NAME:-\1}/' \
+    /dockcross/dockcross
+
 ###
 # CLEANUP
 ###
