@@ -134,6 +134,30 @@
       },
       "revId": "30726b2654777985652167e8cb5e0f5baab3d2d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e44b9e7_733fa1d1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-12T21:16:37Z",
+      "side": 1,
+      "message": "change back to StableVersion to resolve the conflict.",
+      "parentUuid": "bd68554c_d775c190",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 260,
+        "endChar": 30
+      },
+      "revId": "30726b2654777985652167e8cb5e0f5baab3d2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
