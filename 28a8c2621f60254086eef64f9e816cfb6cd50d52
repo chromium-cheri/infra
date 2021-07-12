@@ -67,6 +67,24 @@
       "message": "Any idea if this will need fallback logic like we added in https://chromium-review.googlesource.com/c/catapult/+/2951291?",
       "revId": "28a8c2621f60254086eef64f9e816cfb6cd50d52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965784d7_98c89a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2021-07-12T01:50:08Z",
+      "side": 1,
+      "message": "Yes, eventually.  While work on this new execution engine is paused this is probably not a priority (although keeping the new code in sync with the older code as much as possible is definitely nice).  fmmirzaei@ would be the person to consult about the timing here.  But for now I think leaving a TODO here is sufficient.",
+      "parentUuid": "750396dc_a915aa17",
+      "revId": "28a8c2621f60254086eef64f9e816cfb6cd50d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
