@@ -16,6 +16,23 @@
       "message": "friendly ping",
       "revId": "4ab608672192ad91186a0b7b0ffaf69e93df5be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4e3919_d27748b4",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-07-12T16:50:12Z",
+      "side": 1,
+      "message": "Should be p.CameraRoiBack and p.CameraRoiFront, I believe.",
+      "revId": "4ab608672192ad91186a0b7b0ffaf69e93df5be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
