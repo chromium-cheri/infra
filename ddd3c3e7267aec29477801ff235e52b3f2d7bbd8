@@ -16,6 +16,29 @@
       "message": "@guocb for owner approval",
       "revId": "ddd3c3e7267aec29477801ff235e52b3f2d7bbd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c001f9ad_686312cc",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-12T21:42:08Z",
+      "side": 1,
+      "message": "runCmd or runCmdOutput?",
+      "range": {
+        "startLine": 299,
+        "startChar": 25,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "ddd3c3e7267aec29477801ff235e52b3f2d7bbd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
