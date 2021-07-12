@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd5d951b_d38cb264",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-12T23:56:41Z",
+      "side": 1,
+      "message": "Sorry, I actually meant we don\u0027t need this goroutine, e.g.\n\ns, err :\u003d c.NewSession()\n...\nstdout \u003d new(strings.Builder)\nstderr \u003d new(strings.Builder)\ns.Stdout \u003d \u0026stdout\ns.Stderr \u003d \u0026stderr\n\ns.Run(cmd)\nlog.Printf(\"stdout: %s\", stdout.String())\n...",
+      "parentUuid": "fcf57952_b121a0ef",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa38d6f6_4e3745ff",
         "filename": "go/src/infra/cros/tlslib/provision.go",
         "patchSetId": 3
