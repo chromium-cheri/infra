@@ -9,8 +9,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"regexp"
+	"strings"
+	"sync"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -246,14 +249,41 @@ func (s *Server) provisionLacros(req *tls.ProvisionLacrosRequest, opName string)
 func runCmd(c *ssh.Client, cmd string) error {
 	s, err := c.NewSession()
 	if err != nil {
-		return err
+		return fmt.Errorf("runCmd: failed to create session, %v", err)
 	}
 	defer s.Close()
-	b, err := s.CombinedOutput(cmd)
+
+	stdout, err := s.StdoutPipe()
 	if err != nil {
-		err = fmt.Errorf("runCmd: %v, output: %q", err, b)
+		return fmt.Errorf("runCmd: failed to get stdout pipe, %v", err)
 	}
-	return err
+
+	stderr, err := s.StderrPipe()
+	if err != nil {
+		return fmt.Errorf("runCmd: failed to get stderr pipe, %v", err)
+	}
+
+	stdoutBuf := new(strings.Builder)
+	stderrBuf := new(strings.Builder)
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		io.Copy(stdoutBuf, stdout)
+	}()
+	go func() {
+		defer wg.Done()
+		io.Copy(stderrBuf, stderr)
+	}()
+
+	err = s.Run(cmd)
+	log.Printf("\nCmd: %s\nStdout: %s\nStderr: %s\n", cmd, stdoutBuf.String(), stderrBuf.String())
+	if err != nil {
+		return fmt.Errorf("runCmd: failed to run command, %v", err)
+	}
+
+	return nil
 }
 
 // runCmdOutput interprets the given string command in a shell and returns stdout.
@@ -263,8 +293,38 @@ func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 		return "", err
 	}
 	defer s.Close()
-	b, err := s.Output(cmd)
-	return string(b), err
+
+	stdout, err := s.StdoutPipe()
+	if err != nil {
+		return "", fmt.Errorf("runCmd: failed to get stdout pipe, %v", err)
+	}
+
+	stderr, err := s.StderrPipe()
+	if err != nil {
+		return "", fmt.Errorf("runCmd: failed to get stderr pipe, %v", err)
+	}
+
+	stdoutBuf := new(strings.Builder)
+	stderrBuf := new(strings.Builder)
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+	go func() {
+		defer wg.Done()
+		io.Copy(stdoutBuf, stdout)
+	}()
+	go func() {
+		defer wg.Done()
+		io.Copy(stderrBuf, stderr)
+	}()
+
+	err = s.Run(cmd)
+	stdoutStr := stdoutBuf.String()
+	log.Printf("\nCmd: %s\nStdout: %s\nStderr: %s\n", cmd, stdoutStr, stderrBuf.String())
+	if err != nil {
+		return "", fmt.Errorf("runCmd: failed to run command, %v", err)
+	}
+	return stdoutStr, err
 }
 
 // newOperationError is a helper in creating Operation_Error and marshals ErrorInfo.
