@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1aca01_5f81e7fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T17:03:23Z",
+      "side": 1,
+      "message": "LGTM with the caveat that we should make sure to manually test this change. ",
+      "revId": "4b0340249ccfb6b56925214b71eb559a7ae8bc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
