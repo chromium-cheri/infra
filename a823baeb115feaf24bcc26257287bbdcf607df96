@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17e3c2f_a7773ceb",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-13T00:06:51Z",
+      "side": 1,
+      "message": "I see, it\u0027s even better now.\nThanks for this.",
+      "parentUuid": "dd5d951b_d38cb264",
+      "revId": "a823baeb115feaf24bcc26257287bbdcf607df96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa38d6f6_4e3745ff",
