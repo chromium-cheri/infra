@@ -46,6 +46,30 @@
       },
       "revId": "7a4c5dc8fd150c208e8de43b1f6c76617895b891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc8f1d7_a6f7a6a7",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-13T19:38:25Z",
+      "side": 1,
+      "message": "pid + counter? 😄\n\n(I usually try to avoid picking randomly when some constructed identifier is guaranteed not to collide... but yeah I see you\u0027re just moving this code for now)",
+      "parentUuid": "d8356403_df9a7023",
+      "range": {
+        "startLine": 336,
+        "startChar": 53,
+        "endLine": 336,
+        "endChar": 58
+      },
+      "revId": "7a4c5dc8fd150c208e8de43b1f6c76617895b891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
