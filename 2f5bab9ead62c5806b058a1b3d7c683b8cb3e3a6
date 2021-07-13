@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5ff00b_96b20ab2",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-07-13T19:50:39Z",
+      "side": 1,
+      "message": "\"Push changes to remote as well (i.e. not a dryrun).\"",
+      "revId": "2f5bab9ead62c5806b058a1b3d7c683b8cb3e3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6bfacb_5d6eda01",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-07-13T19:50:39Z",
+      "side": 1,
+      "message": "one line?",
+      "revId": "2f5bab9ead62c5806b058a1b3d7c683b8cb3e3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b050276_0ed243cc",
+        "filename": "go/src/infra/cros/internal/repo/manifest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-07-13T19:50:39Z",
+      "side": 1,
+      "message": "Why not string, error?",
+      "revId": "2f5bab9ead62c5806b058a1b3d7c683b8cb3e3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
