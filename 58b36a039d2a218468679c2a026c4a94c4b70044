@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237c6788_7a33a0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-13T17:13:03Z",
+      "side": 1,
+      "message": "In the process of building new images, I discovered https://crbug.com/1228722 , and I think we will need to address that before we can rebuild.\n\nSince this container removal bug is affecting builds right now, I created an alternate approach that edits the dockcross script outside of the container, so we don\u0027t need to rebuild. It seems to work: https://chromium-review.googlesource.com/c/infra/infra/+/3024165",
+      "revId": "58b36a039d2a218468679c2a026c4a94c4b70044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
