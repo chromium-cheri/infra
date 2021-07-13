@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bcf0aaf_7cb849db",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-13T22:11:40Z",
+      "side": 1,
+      "message": "this is version set in https://chromium.googlesource.com/chromiumos/infra/proto/+/main/go/go.mod and I could not figure out how to tell \"go mod\" to omit it. But it should be irrelevant, since we \"replace\" this module with a local version below.",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 72
+      },
+      "revId": "6f42f06face2a0a20f7ecf1c54e2a7a7fac66ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fbfda1_302290fa",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-13T22:11:40Z",
+      "side": 1,
+      "message": "Strictly speaking the proper way to \"pin\" stuff like this is to put v0.6.0 in \"require\" section above. But then next \"go get -u\" will roll it forward again. It appears there\u0027s no simple way to have \"a **really** don\u0027t want this pin to move when updating everything\" directive. Pins in \"require\" are \"I want this pin to be used when building stuff\", and \"go get -u\" overrides them.\n\nNote that all \"replace\" sections are ignored in non-main modules. It means if infra.git was used as a module elsewhere, we\u0027d be getting whatever cel-go version if specified in \"require\" version (unless another version is requested by another module elsewhere).\n\nBut infra.git is not going to be used as an exported module, so whatever.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "6f42f06face2a0a20f7ecf1c54e2a7a7fac66ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2acbafb_76329f8a",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-13T22:11:40Z",
+      "side": 1,
+      "message": "This is an example of deficiencies in go.mod specification. I had to go to https://github.com/kubernetes/kubernetes/blob/master/go.mod and manually look up what version of logr they **really** pin to via \"replace\" directives. Without this, \"go mod\" happily picks up some more recent version and k8s.io/klog/v2 no longer compiles. This shit will have to be manually kept in sync whenever k8s.io version moves (or at least when it breaks after an update).\n\n(One can blame authors of github.com/go-logr/logr for breaking its API without introducing /v2 version, but I blame half-assed Go modules design instead: it is unreasonable to expect everyone to go through the hassle of maintaining copies upon copies of code in /vN suffixies).\n\nI actually have much lower confidence that we build code at \"compatible\" revisions now. Go mod seems to be picking some seemingly random versions (there\u0027s an algorithm, but it is kind of unintuitive). And it doesn\u0027t \"record\" straight anywhere what ends up in the build (this information can be calculated on the fly via \"go list -m all\", and I assume it is deterministically derivable from go.mod files, but I\u0027m not 100% certain).\n\nAnd go.sum file is a total freaking mystery. I theorize we\u0027ll have half of Internet there by the end of 2025.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 65
+      },
+      "revId": "6f42f06face2a0a20f7ecf1c54e2a7a7fac66ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
