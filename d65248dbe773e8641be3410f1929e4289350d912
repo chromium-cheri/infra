@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636b3b73_249f08dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-13T19:55:32Z",
+      "side": 1,
+      "message": "PTAL\n\nRenamed are moving \"testing/...\" \u003d\u003e \"testdata/src/testpkg/...\". This is necessary to make sure \"go mod ...\" ignores test *.go files (\"testdata\" directory is magical).",
+      "revId": "d65248dbe773e8641be3410f1929e4289350d912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
