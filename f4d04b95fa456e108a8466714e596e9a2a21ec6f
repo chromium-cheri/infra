@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f4d04b95fa456e108a8466714e596e9a2a21ec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06241119_31b1ee9f",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/step_gobuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-13T00:56:43Z",
+      "side": 1,
+      "message": "nit-nit: next line would make visually separating args easier",
+      "range": {
+        "startLine": 42,
+        "startChar": 66,
+        "endLine": 42,
+        "endChar": 69
+      },
+      "revId": "f4d04b95fa456e108a8466714e596e9a2a21ec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
