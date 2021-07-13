@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56672c5f_fd4f6d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-07-13T20:56:12Z",
+      "side": 1,
+      "message": "Example run: test/foo.xml:\nhttps://pantheon.corp.google.com/storage/browser/_details/buildspecs-internal/test/foo.xml?project\u003dchromeos-bot\nhttps://pantheon.corp.google.com/storage/browser/_details/buildspecs-external/test/foo.xml?project\u003dchromeos-bot",
+      "revId": "875e98335c0bc0465c1d1eb915f3ef554475a8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
