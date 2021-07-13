@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed44ce0_47c1191d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-07-13T20:55:34Z",
+      "side": 0,
+      "message": "These changes are necessary because of the gs refactor (to make it Manifest-agnostic).",
+      "revId": "8bbddcf152d02d49cbb66adfccde1e1d5cdf861f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
