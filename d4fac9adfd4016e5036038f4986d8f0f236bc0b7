@@ -16,6 +16,460 @@
       "message": "Last one! Finishes out the UI.",
       "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a085b80_d87bfef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Glad to see more CLs for this! I did an initial round of code review for this with mostly nits and a few ideas on how we could potentially improve readability in some places. ",
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed0003c_7afedf2e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.module.css",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: Remove empty style",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dea7ec_277d5d44",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "I think this function could benefit from a docstring - it\u0027s somewhat long and took me a while to read/try to understand.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e53701_31c9c980",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: !\u003d\u003d?",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76597bb0_5e79394e",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: compareSections() perhaps? To be consistent with other function names in the file that end with \"Sections\" and for clarity.",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd2413a_cdfb4ec2",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 130,
+        "startChar": 26,
+        "endLine": 130,
+        "endChar": 54
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b8e114_22aed11b",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 35
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ddaccf_637c7515",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98db1ba8_0663c9c1",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: !\u003d\u003d",
+      "range": {
+        "startLine": 152,
+        "startChar": 15,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d87e30_836014fb",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Optional suggestion: This component (and the related logic in this file) is quite large. \n\nIf we can find a logical way to split this up into multiple components (we could make the new components \"private\" by keeping them in the same file and not exporting them), it would help with readability. \n\nOne idea for a possible split could be to:\n\n- keep the table header/sort logic in Metricsable as is\n- move the TableBody template and the logic to compute sections into its own subcomponent.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 72
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7858cafb_b2729330",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: This hardcoded string appears 4 times in this file - could we create a constant to store it in to help avoid typos/make it easier to change?",
+      "range": {
+        "startLine": 210,
+        "startChar": 40,
+        "endLine": 210,
+        "endChar": 49
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d38fc97_58141a0f",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: !\u003d\u003d",
+      "range": {
+        "startLine": 215,
+        "startChar": 13,
+        "endLine": 215,
+        "endChar": 15
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39880f7_7aa725ca",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: an ES template literal might be more readable here \n\nie: `sec:${section.name} sub:${subSection.name}`",
+      "range": {
+        "startLine": 221,
+        "startChar": 17,
+        "endLine": 221,
+        "endChar": 66
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6469fd6f_3e81138a",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableParams.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: I think `params +\u003d1` works here (and below) instead.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ca1d56_51815a0f",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableParams.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: assign or add bugs to do TODOs. ie: TODO(gatong):",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 9
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fc2dc5_a69653a7",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableSection.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 40,
+        "startChar": 30,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f5e9b7_da0c2b5f",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableSection.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "For readability, I\u0027d usually recommend moving an empty case like this outside of the template to a separate branch. That makes it easier to understand what\u0027s being rendered in the separate states of not empty vs. empty. \n\nie, something like: \n\nif (section.metrics.length \u003d\u003d\u003d 0) {\n  return \u003cTableRow\u003e...\u003c/TableRow\u003e;\n}\n\nreturn \u003c\u003e...\u003c/\u003e;",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7e8105_96e6b214",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableToolbar.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "IIUC, useEffect is run on every render cycle for a component - as my mental model imagines it, I think this is possible: \n\n0ms - a render\n\n- useEffect() runs, causing a 500ms timer to be set \n\n200 ms - another render happens\n\n- clearTimeout() is run on our previous timer, preventing our timer function from being run. \n- useEffect() runs again, creating a new timer waiting 500ms\n\n500 ms - no render happens\n\n- Nothing happens because it\u0027s only been 300ms since our last timer was set\n\n700 ms - timer triggers\n\n- timer set at the 200ms point is now ready, but it happens 700ms from when the user might have expected, instead of 500ms.\n\nI might not be understanding the nuances of how this hook works correctly - does this seem right to you? Is there a possible bug here with timeout timing depending on when renders happen?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 15
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4231ace_bdc08f48",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableToolbar.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: Number.isNaN\n\nNumber namespace variants of functions like isNaN, parseInt, etc are usually recommended as more modern and robust variants of the original functions.",
+      "range": {
+        "startLine": 94,
+        "startChar": 26,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9b3add_cd169f9f",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/pages/MetricsPage.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-13T20:44:02Z",
+      "side": 1,
+      "message": "Nit: Number.parseInt",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
