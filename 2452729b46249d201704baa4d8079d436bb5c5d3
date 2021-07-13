@@ -51,6 +51,24 @@
       "message": "Should add a comment for why we need this\n\nRecommend making a helper function to create/return the tempdir to emphasize that it\u0027s a \"global\"/\"singleton\" directory",
       "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa37c59_f782d676",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-13T01:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29a0d6d_4bb163e1",
+      "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
