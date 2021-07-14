@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0267e260_ec72c499",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Nit: Maybe title this commit something like \n\n\"Monorail: Add issue detail step to wizard\" \n\nWhen I first read the title I was a bit confused because the \"issue detail page\" in Monorail is used to refer to refer the page that issues on Monorail render on. ie: crbug.com/1234",
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9bd13e_e07896d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Great progress! Glad to see CLs start to come in. :D I have a few overall comments, but it looks good to me overall~",
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b74b55c_29feb0e0",
+        "filename": "appengine/monorail/static_src/react/DetailsPage.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Make sure to add a license header at the top of all new files we create. It should look like this: \n\n```\n// Copyright 2021 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n```",
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e715f9b5_25d2e56e",
+        "filename": "appengine/monorail/static_src/react/DetailsPage.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Nit: Could we add a JS Doc for this function? We have ES Lint configured to require JS docs for new code. A JS doc might look something like this: \n\n/**\n * React component for rendering the third step of the issue wizard.\n * @return template for this section.\n */",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ba83af_2dc1c80e",
+        "filename": "appengine/monorail/static_src/react/DetailsPage.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Let\u0027s move this under a \"wizard\" folder - \"DetailsPage\" in the \"react\" directory is a big confusing because, there\u0027s a lot of different \"detail pages\", including the main issue page in Monorail that\u0027s called the \"issue detail page\"",
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2f7f02_9009a307",
+        "filename": "appengine/monorail/static_src/react/DetailsPage.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-14T21:35:58Z",
+      "side": 1,
+      "message": "Let\u0027s go ahead and start test files for these static pages - since they don\u0027t have much logic, there won\u0027t be a lot to test, but that\u0027s okay - we can just create a very simple trivial test that tests if the component renders at all.\n\nHere\u0027s an example of what a simple test to check for rendering would look like: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/IssueWizard.test.tsx \n\nAlthough trivial, simple tests like these can still catch common/important problems. For example if someone accidentally renamed a variable and the component stopped rendering because of that, we would catch it. \n\nPlus, it helps us get into the habit of continuing to write tests for everything!",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 67
+      },
+      "revId": "d47a793c74e4776fc60ea6375871ee5179656d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
