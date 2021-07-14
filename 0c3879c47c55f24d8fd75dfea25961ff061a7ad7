@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fcb0bc5_07a448fb",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-14T22:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c72159_ac7395f7",
+      "revId": "0c3879c47c55f24d8fd75dfea25961ff061a7ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1063647d_cd3f5640",
         "filename": "go/bootstrap.py",
         "patchSetId": 2
@@ -71,6 +89,24 @@
       "writtenOn": "2021-07-14T22:04:10Z",
       "side": 1,
       "message": "IIUC this is just here so that `go mod` doesn\u0027t tidy this dependency away?\n\nShould there be another file like external_pkg.go (with similar +build tag) just to provide the reference, but not put this in $PATH for everything?",
+      "revId": "0c3879c47c55f24d8fd75dfea25961ff061a7ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0429ac26_36afb97e",
+        "filename": "go/src/infra/tools.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-14T22:21:33Z",
+      "side": 1,
+      "message": "\u003e IIUC this is just here so that `go mod` doesn\u0027t tidy this dependency away?\n\nYeah. I actually forgot to check in tools.go in a previous CL that modified build.py.\n\n\u003e Should there be another file like external_pkg.go (with similar +build tag) just to provide the reference, but not put this in $PATH for everything?\n\nAnother file is ugly. Added \"// noinstall\" magic.",
+      "parentUuid": "32805890_9464e08a",
       "revId": "0c3879c47c55f24d8fd75dfea25961ff061a7ad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
