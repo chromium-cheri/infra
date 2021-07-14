@@ -17,14 +17,22 @@ const (
 	retries      = 5
 )
 
+type Client interface {
+	Log(ctx context.Context, in *gitilesProto.LogRequest, opts ...grpc.CallOption) (out *gitilesProto.LogResponse, err error)
+	Refs(ctx context.Context, in *gitilesProto.RefsRequest, opts ...grpc.CallOption) (out *gitilesProto.RefsResponse, err error)
+	Archive(ctx context.Context, in *gitilesProto.ArchiveRequest, opts ...grpc.CallOption) (out *gitilesProto.ArchiveResponse, err error)
+	DownloadFile(ctx context.Context, in *gitilesProto.DownloadFileRequest, opts ...grpc.CallOption) (out *gitilesProto.DownloadFileResponse, err error)
+	Projects(ctx context.Context, in *gitilesProto.ProjectsRequest, opts ...grpc.CallOption) (out *gitilesProto.ProjectsResponse, err error)
+}
+
 type retriableClient struct {
-	client       gitilesProto.GitilesClient
+	client       Client
 	retryFactory retry.Factory
 }
 
 // NewRetriableClient creates Gitiles client that automatically retries with
 // exponential backoff if error was insufficient quota.
-func NewRetriableClient(c gitilesProto.GitilesClient) gitilesProto.GitilesClient {
+func NewRetriableClient(c Client) Client {
 	retryFactory := func() retry.Iterator {
 		return &retry.ExponentialBackoff{
 			Limited: retry.Limited{
