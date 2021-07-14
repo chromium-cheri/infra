@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ba128a_c32a6671",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-14T20:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e952e0_701360a5",
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f373e5db_94c35b70",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-14T19:39:22Z",
       "side": 1,
       "message": "s//shared/",
+      "range": {
+        "startLine": 157,
+        "startChar": 33,
+        "endLine": 157,
+        "endChar": 40
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c388b62_5ef40d34",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-14T20:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f373e5db_94c35b70",
       "range": {
         "startLine": 157,
         "startChar": 33,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b97dd6_110733ae",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-14T20:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48571885_c36554c7",
+      "range": {
+        "startLine": 157,
+        "startChar": 71,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c5cc9f4_92424f75",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-07-14T19:39:22Z",
       "side": 1,
       "message": "s//which causes issues with Swarming",
+      "range": {
+        "startLine": 159,
+        "startChar": 63,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e8546d_c88786ef",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-14T20:57:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5cc9f4_92424f75",
       "range": {
         "startLine": 159,
         "startChar": 63,
