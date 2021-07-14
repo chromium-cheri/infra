@@ -16,6 +16,40 @@
       "message": "now. it is ready for review",
       "revId": "30b9da6dfad5691fa1091bdf21d795cce7f2c0d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e243ac_c9b7f297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T17:25:00Z",
+      "side": 1,
+      "message": "LTGM % nit",
+      "revId": "30b9da6dfad5691fa1091bdf21d795cce7f2c0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88645c7_9772a697",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T17:25:00Z",
+      "side": 1,
+      "message": "I don\u0027t think that declaring this variable is necessary. It will get declared anyway on line 27.",
+      "revId": "30b9da6dfad5691fa1091bdf21d795cce7f2c0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
