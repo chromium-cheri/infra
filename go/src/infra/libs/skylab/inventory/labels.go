@@ -48,6 +48,8 @@ func NewSchedulableLabels() *SchedulableLabels {
 			Camerabox:              new(bool),
 			CameraboxFacing:        new(Peripherals_CameraboxFacing),
 			CameraboxLight:         new(Peripherals_CameraboxLight),
+			CameraRoiBack:          new(bool),
+			CameraRoiFront:         new(bool),
 			Chameleon:              new(bool),
 			Conductive:             new(bool),
 			Huddly:                 new(bool),

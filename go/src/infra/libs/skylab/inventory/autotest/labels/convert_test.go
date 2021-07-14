@@ -70,6 +70,8 @@ peripherals: {
   battery_state: 3
   mimo: true
   huddly: true
+  camera_roi_back: true
+  camera_roi_front: true
   conductive: true
   chameleon_type: 3
   chameleon_type: 5
@@ -146,6 +148,8 @@ var fullLabels = []string{
 	"bluetooth",
 	"board:boardval",
 	"brand-code:HOMH",
+	"camera_roi_back",
+	"camera_roi_front",
 	"camerabox",
 	"camerabox_facing:back",
 	"camerabox_light:led",
@@ -511,6 +515,8 @@ peripherals: {
   chameleon_type: 3
   chameleon_type: 5
   chameleon: true
+  camera_roi_back: false
+  camera_roi_front: false
   camerabox: true
   camerabox_facing: 1
   camerabox_light: 1
