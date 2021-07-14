@@ -16,6 +16,24 @@
       "message": "One general nit: based on recent experience that digging into different unfamiliar repos, it would make it easier for first time repo reader by rename package with a prefix, e.g. config_loader or config_reader",
       "revId": "129d390b662824c231cce154964d507ec61675ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052c59ce_3eddc5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-14T19:45:00Z",
+      "side": 1,
+      "message": "I like idea but I think in go you do not use `_` in package name.\n\nFor readability rename method to LoadConfiguration which will look like `loader.LoadConfiguration()`.",
+      "parentUuid": "500f99db_7db5538e",
+      "revId": "129d390b662824c231cce154964d507ec61675ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
