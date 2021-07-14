@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaf722d_efd15aa3",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-14T22:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9339f4d_35696ef7",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef003a_61cfea44",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-14T19:39:12Z",
       "side": 1,
       "message": "while this is fine, better to declare return as *retriableClient",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9e2283_6f88ab59",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-14T22:03:22Z",
+      "side": 1,
+      "message": "Could you explain this? I\u0027m not very familiar with best practices for go.\n\nI made the change for NewRetriableClient, but I used the Client interface for NewThrottlingClient since it\u0027s not creating an instance of throttlingClient.",
+      "parentUuid": "d0ef003a_61cfea44",
       "range": {
         "startLine": 35,
         "startChar": 34,
