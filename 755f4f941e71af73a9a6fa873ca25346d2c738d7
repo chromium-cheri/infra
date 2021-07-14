@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f9ade_3ba397b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-14T19:51:04Z",
+      "side": 1,
+      "message": "+Anthony",
+      "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9339f4d_35696ef7",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-14T19:51:04Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/cr-rev/backend/gitiles/client.go;l\u003d16 should also use Client.\n\nBasically, in entire cr-rev:\n  s/gitilesProto.GitilesClient/g",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ef003a_61cfea44",
