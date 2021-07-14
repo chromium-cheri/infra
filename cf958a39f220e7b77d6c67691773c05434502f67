@@ -16,6 +16,115 @@
       "message": "Thank you Allen, ready for next round",
       "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d423a76_1c3828cf",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T20:01:25Z",
+      "side": 1,
+      "message": "Recommend not using NEXT TAG comments because people will forget to update them.",
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d345e6_ef4fd638",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T20:01:25Z",
+      "side": 1,
+      "message": "You should wrap comment lines at around 79-80 characters",
+      "range": {
+        "startLine": 32,
+        "startChar": 93,
+        "endLine": 32,
+        "endChar": 98
+      },
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0d180f_8e487d40",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T20:01:25Z",
+      "side": 1,
+      "message": "s//this action\u0027s exec function",
+      "range": {
+        "startLine": 38,
+        "startChar": 53,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823cd6b8_67a00b29",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T20:01:25Z",
+      "side": 1,
+      "message": "s/run/runs",
+      "range": {
+        "startLine": 58,
+        "startChar": 52,
+        "endLine": 58,
+        "endChar": 55
+      },
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d1c424_81bab1ca",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T20:01:25Z",
+      "side": 1,
+      "message": "period at end",
+      "range": {
+        "startLine": 63,
+        "startChar": 30,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
