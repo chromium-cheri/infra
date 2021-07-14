@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34612ba3_2a576acc",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "Consider making config a proto.Configuration instance and passing `\u0026config` to functions that modify the config.",
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2992c1_876dc606",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand this description.\n\nDoes this create an empty placeholder action for the actionNames that don\u0027t have a real action associated with them?",
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e2535c_c6802e9c",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "I think this should be \"missing\".",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab509f7_15fe21c9",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "I think this should be \"missing\".",
+      "range": {
+        "startLine": 67,
+        "startChar": 54,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfd2468_c948b118",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "I don\u0027t understand the name of this function. The action proto below is not empty since it has an exec name.",
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4548c177_5780d9b1",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "Please remove this.",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 9
+      },
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b8168e_b5e47d28",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-14T03:58:18Z",
+      "side": 1,
+      "message": "Why is this test called LoadPlans2?",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 19
+      },
+      "revId": "71e58bc300e8ab9a3e3163bf27f5b12d44f32eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
