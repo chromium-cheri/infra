@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500f99db_7db5538e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-14T19:09:44Z",
+      "side": 1,
+      "message": "One general nit: based on recent experience that digging into different unfamiliar repos, it would make it easier for first time repo reader by rename package with a prefix, e.g. config_loader or config_reader",
+      "revId": "129d390b662824c231cce154964d507ec61675ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
