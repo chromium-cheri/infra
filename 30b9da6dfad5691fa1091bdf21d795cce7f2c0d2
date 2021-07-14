@@ -50,6 +50,24 @@
       "message": "I don\u0027t think that declaring this variable is necessary. It will get declared anyway on line 27.",
       "revId": "30b9da6dfad5691fa1091bdf21d795cce7f2c0d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa4fc6a_076ea01e",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-14T17:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88645c7_9772a697",
+      "revId": "30b9da6dfad5691fa1091bdf21d795cce7f2c0d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
