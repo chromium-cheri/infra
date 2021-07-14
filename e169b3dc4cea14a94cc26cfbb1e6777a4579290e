@@ -16,6 +16,57 @@
       "message": "Thank you again for review.",
       "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca189d1_00ff18e2",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-14T23:39:53Z",
+      "side": 1,
+      "message": "nit: Should we more specific e.g. exec_timeout_seconds?",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3289c9b3_7ec54d86",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-14T23:39:53Z",
+      "side": 1,
+      "message": "nit: If set to true, then the action is treated as pass after exec its recovery actions no matter the outcome.\n\nAs the current description has one gap is recovery action succeed but reverify still fails.",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de509fb6_81171d49",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-14T23:39:53Z",
+      "side": 1,
+      "message": "nit: Control how the action can be rerun throughout the plan?",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
