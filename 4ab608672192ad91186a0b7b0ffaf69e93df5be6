@@ -50,6 +50,24 @@
       "message": "Should be p.CameraRoiBack and p.CameraRoiFront, I believe.",
       "revId": "4ab608672192ad91186a0b7b0ffaf69e93df5be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b5d8bf_0ab0c820",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2021-07-14T02:47:53Z",
+      "side": 1,
+      "message": "Good catch! Thanks!",
+      "parentUuid": "7d4e3919_d27748b4",
+      "revId": "4ab608672192ad91186a0b7b0ffaf69e93df5be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
