@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fb043d4_14653748",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-14T01:29:41Z",
+      "side": 1,
+      "message": "To use Skia\u0027s go.mod we need Skia git repo checkout (which we don\u0027t have because its not in DEPS). We did it via deps.yaml to avoid dragging full Skia checkout everywhere (instead all relevant skia code ended up in go-deps CIPD package with the rest of our 3p deps, which is much cheaper to drag around than a git repo checkout). \n\nConsuming Skia via go.mod should still be cheaper than making full repo checkout, because it will be fetched through Go Modules proxy as a zip file and cached in GOMODCACHE. We roughly replaced one giant CIPD package with deps with a bunch of smaller Go-managed zip packages.",
+      "parentUuid": "55dd15af_2343ded0",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "c1404e28eeffee13ce4a3816d9a10c732ee14bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7f3384db_f61a2904",
         "filename": "build/build.py",
         "patchSetId": 1
