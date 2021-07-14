@@ -69,6 +69,24 @@
       "parentUuid": "c29a0d6d_4bb163e1",
       "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e45c07_8b21b2ad",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87aa0a33_a1131895",
+      "revId": "2452729b46249d201704baa4d8079d436bb5c5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a67c926_77e17fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e952e0_701360a5",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "Should update the comment about what the new dir argument is for.",
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f373e5db_94c35b70",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "s//shared/",
+      "range": {
+        "startLine": 157,
+        "startChar": 33,
+        "endLine": 157,
+        "endChar": 40
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48571885_c36554c7",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "s//, so we don\u0027t need to remove it as cleanup",
+      "range": {
+        "startLine": 157,
+        "startChar": 71,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5cc9f4_92424f75",
+        "filename": "go/src/infra/cros/tlslib/internal/nebraska/nebraska.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-14T19:39:22Z",
+      "side": 1,
+      "message": "s//which causes issues with Swarming",
+      "range": {
+        "startLine": 159,
+        "startChar": 63,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "e39ae27e8e1a9fc80e599f53874527c38d270359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
