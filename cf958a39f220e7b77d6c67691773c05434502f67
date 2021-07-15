@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2fcf8c_fb43487d",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-15T21:04:33Z",
+      "side": 1,
+      "message": "Comments are English language.  Also this is protobuf not Go.",
+      "parentUuid": "576cf3ac_a4c6d307",
+      "range": {
+        "startLine": 32,
+        "startChar": 93,
+        "endLine": 32,
+        "endChar": 98
+      },
+      "revId": "cf958a39f220e7b77d6c67691773c05434502f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0d180f_8e487d40",
