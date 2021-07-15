@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "138a0cd2_1eeb0b89",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-15T21:21:19Z",
+      "side": 1,
+      "message": "Right, so IIUC allow_fail_after_recovery means we\u0027ll trigger recovery if it fails, but will mark it pass after no matter what happens in recovery and reverify.",
+      "parentUuid": "26438c38_8e07b7d6",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de509fb6_81171d49",
         "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
         "patchSetId": 4
