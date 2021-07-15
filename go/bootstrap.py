@@ -29,6 +29,12 @@ import tempfile
 LOGGER = logging.getLogger(__name__)
 
 
+# If this env var is set to '1', bootstrap.py will not "go install ..." tools.
+INFRA_GO_NO_TOOLS_INSTALL = 'INFRA_GO_NO_TOOLS_INSTALL'
+
+# If this env var is set to '1', use Go Modules instead of deps.py.
+INFRA_GO_USE_MODULES = 'INFRA_GO_USE_MODULES'
+
 # /path/to/infra
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -134,7 +140,7 @@ _EMPTY_LAYOUT = Layout(
 LAYOUT = Layout(
     toolset_root=TOOLSET_ROOT,
     workspace=WORKSPACE,
-    use_modules=os.getenv('INFRA_GO_USE_MODULES') == '1',
+    use_modules=os.getenv(INFRA_GO_USE_MODULES) == '1',
     vendor_paths=[WORKSPACE],
     go_paths=[],
     go_deps_paths=[
@@ -659,7 +665,8 @@ def bootstrap(layout, logging_level, args=None):
     toolset_updated = ensure_toolset_installed(
         layout.toolset_root, toolset_version)
     if layout.use_modules:
-      install_go_tools(layout, toolset_updated)
+      if os.environ.get(INFRA_GO_NO_TOOLS_INSTALL) != '1':
+        install_go_tools(layout, toolset_updated)
     else:
       ensure_glide_installed(layout.toolset_root)
       vendor_updated = toolset_updated
