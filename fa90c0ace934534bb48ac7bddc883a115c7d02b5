@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe2c6dd_faf11b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:37:24Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m quite confident that this change will work on all current instances:\nV8, Chromium and WebRTC. There\u0027s also an internal one that doesn\u0027t generate a status file. All use the buckets config.\n\nNote that the old style milo urls redirect for me, but maybe that doesn\u0027t always work.\n\nI\u0027m not an owner though... addiong one using gerrit suggestion.",
+      "revId": "fa90c0ace934534bb48ac7bddc883a115c7d02b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
