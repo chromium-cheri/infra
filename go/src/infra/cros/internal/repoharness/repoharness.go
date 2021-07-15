@@ -125,7 +125,7 @@ func (r *RepoHarness) Initialize(config *Config) error {
 
 	var err error
 	// Set up root directory for harness instance.
-	r.harnessRoot, err = ioutil.TempDir("", "repo_harness")
+	r.harnessRoot, err = ioutil.TempDir("/dev/shm/", "repo_harness")
 	if err != nil {
 		return errors.Annotate(err, "failed to create harness root dir").Err()
 	}
