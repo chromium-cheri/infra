@@ -16,6 +16,24 @@
       "message": "Thanks! I\u0027m quite confident that this change will work on all current instances:\nV8, Chromium and WebRTC. There\u0027s also an internal one that doesn\u0027t generate a status file. All use the buckets config.\n\nNote that the old style milo urls redirect for me, but maybe that doesn\u0027t always work.\n\nI\u0027m not an owner though... addiong one using gerrit suggestion.",
       "revId": "fa90c0ace934534bb48ac7bddc883a115c7d02b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff36c641_b71eaaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-07-15T19:10:16Z",
+      "side": 1,
+      "message": "Re: redirects, I found that they work for the builder links, but not to specific build #\u0027s. Thanks for the quick review \u0026 finding an OWNER for this.",
+      "parentUuid": "1fe2c6dd_faf11b46",
+      "revId": "fa90c0ace934534bb48ac7bddc883a115c7d02b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
