@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b305ef1_91419418",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-15T21:05:19Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t need the pb since it\u0027s for protobuf already, so chromeos.recovery.plan",
+      "parentUuid": "17c46a28_05248d98",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ca189d1_00ff18e2",
         "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
         "patchSetId": 4
