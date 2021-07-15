@@ -127,6 +127,30 @@
       },
       "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b2800_b8fa4d14",
+        "filename": "go/src/infra/appengine/cr-rev/backend/gitiles/retriable_client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T08:23:18Z",
+      "side": 1,
+      "message": "from consumer in a different package PoV, both return types are fine,\nsince such a consumer wants Client (or an interface that implements a smaller subset of it in more general case).\n\nhowever, in the same package, e.g. if retriableClient had a test, *struct{} is strictly better:\n  rc :\u003d NewRetriableClient(...)  // if ret type is *retriableClient\n  // vs\n  rc :\u003d NewRetriableClient(...).(*retriableClient)  // if ret type is Client\n \nand I\u0027m not aware of any downsides 😊\n\n(bonus: during development / code-analysis / auto-completion / debugging / code navigation, you get faster/better/more accurate results)",
+      "parentUuid": "bb9e2283_6f88ab59",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 40
+      },
+      "revId": "755f4f941e71af73a9a6fa873ca25346d2c738d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
