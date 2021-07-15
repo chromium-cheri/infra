@@ -40,6 +40,24 @@
       "message": "I tried to test the CL using `vpython ./run.py infra.tools.dockerbuild wheel-build --wheel psutil-5.8.0-py2.py3 --platform linux-arm64 --rebuild` but failed with calling `Command failed: [\u0027/usr/local/google/home/fancl/Workspace/chrome_infra/infra/.dockerbuild/bin/dockcross-linux-arm64\u0027, \u0027-a\u0027, \u0027-w\u003d/work/psutil-5.8.0 -e PYTHONPATH\u003d -e PYTHONHOME\u003d/work//psutil-5.8.0/cipd_python_27_linux-arm64 -e host_alias\u003daarch64-unknown-linux-gnueabi --name\u003ddockcross_72f5b059-373e-4add-bf5d-be2d341b61e4\u0027, \u0027/start.sh\u0027, \u0027/work/psutil-5.8.0/cipd_python_27_linux-amd64/bin/python\u0027, \u0027-m\u0027, \u0027pip\u0027, \u0027wheel\u0027, \u0027--no-deps\u0027, \u0027--only-binary\u003d:all:\u0027, \u0027--wheel-dir\u0027, \u0027/work/.\u0027, \u0027.\u0027] `. Any idea cipd_python_27_linux-amd64 is called?",
       "revId": "40ac8f9eb933f110bad7c25d730c40b013a619b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072f8a0d_40476f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-15T02:29:42Z",
+      "side": 1,
+      "message": "linux-arm64 is a Python 2 platform, so we use the Python 2.7 package from CIPD to build it. Hard to say what\u0027s causing this failure without seeing more of the error message. A dry run should repro any issues.",
+      "parentUuid": "4f33f502_af5b658f",
+      "revId": "40ac8f9eb933f110bad7c25d730c40b013a619b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
