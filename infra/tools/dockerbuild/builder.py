@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 
+from . import build_platform
 from . import concurrency
 from . import util
 
@@ -275,7 +276,7 @@ def HostCipdPlatform():
   """
 
   ARM64_MACHINES = {'aarch64_be', 'aarch64', 'armv8b', 'armv8l'}
-  system, machine = platform.system(), platform.machine()
+  system, machine = platform.system(), build_platform.NativeMachine()
 
   # Note that we don't need to match all possible values or combinations of
   # 'system' and 'machine', only the ones we actually have Python interpreters
