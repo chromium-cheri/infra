@@ -16,6 +16,24 @@
       "message": "Decided to go through with the cache change after all.\n\nWill anything be necessary to get this deployed after this lands?",
       "revId": "7e7c6a0a119dc468df9f6253e1d5fac0451fed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e1cd90_b4b14991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-07-15T20:28:20Z",
+      "side": 1,
+      "message": "\u003e Decided to go through with the cache change after all.\n\nAny idea how long this is gonna last? I\u0027d hate to see disk utilization cut in half for more than a few weeks. (+haiyang fyi)\n\n\u003e Will anything be necessary to get this deployed after this lands?\n\nYeah: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/infra/services/android_docker/#deploying-the-script\n\nTLDR: it gets auto deployed to dev (takes ~1-2 hours). Once dev has picked it up and the bots still look good, you can update the prod pin in puppet.",
+      "parentUuid": "0463264b_60225f40",
+      "revId": "7e7c6a0a119dc468df9f6253e1d5fac0451fed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
