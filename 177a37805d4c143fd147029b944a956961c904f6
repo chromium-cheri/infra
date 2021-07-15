@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c149310b_8208e86c",
+        "filename": "go/src/infra/cros/internal/repo/manifest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-07-15T18:43:51Z",
+      "side": 1,
+      "message": "Sounds like this returns a string when it returns a byte[].",
+      "revId": "177a37805d4c143fd147029b944a956961c904f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
