@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef9eaff_0ebabf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-15T21:35:31Z",
+      "side": 1,
+      "message": "PTAL. It is a bit convoluted because untidy go.mod actually breaks bootstrap.py because \"go install ...\" commands there may fail. So the presubmit check sets a magical env var to skip running these.",
+      "revId": "4e185e01b2145d79c31f82358fb5f01534c5ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
