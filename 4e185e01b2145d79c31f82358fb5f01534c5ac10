@@ -16,6 +16,52 @@
       "message": "PTAL. It is a bit convoluted because untidy go.mod actually breaks bootstrap.py because \"go install ...\" commands there may fail. So the presubmit check sets a magical env var to skip running these.",
       "revId": "4e185e01b2145d79c31f82358fb5f01534c5ac10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566da430_5ad830c1",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T21:49:46Z",
+      "side": 1,
+      "message": "and it\u0027s there because we want to run it in luci-go,too, right?\n\n(sorry, i might have missed a CL of yours before)",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "4e185e01b2145d79c31f82358fb5f01534c5ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ac2536_519e2383",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-15T21:49:46Z",
+      "side": 1,
+      "message": "nit: can we avoid negative by using \"SKIP\", e.g. \n\nINFRA_GO_SKIP_TOOLS_INSTALL",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "4e185e01b2145d79c31f82358fb5f01534c5ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
