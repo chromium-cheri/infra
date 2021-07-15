@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80af1d94_baf91c6c",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-15T01:42:34Z",
+      "side": 1,
+      "message": "Duration has seconds and nanoseconds",
+      "parentUuid": "3ca189d1_00ff18e2",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3289c9b3_7ec54d86",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-14T23:39:53Z",
       "side": 1,
       "message": "nit: If set to true, then the action is treated as pass after exec its recovery actions no matter the outcome.\n\nAs the current description has one gap is recovery action succeed but reverify still fails.",
+      "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26438c38_8e07b7d6",
+        "filename": "go/src/infra/cros/recovery/internal/planpb/plan.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-15T01:42:34Z",
+      "side": 1,
+      "message": "if recovery succeed and reverify fail, then:\n1) if allow fail will report as passed (logged as fail with details)\n2) otherwise fail.",
+      "parentUuid": "3289c9b3_7ec54d86",
       "revId": "e169b3dc4cea14a94cc26cfbb1e6777a4579290e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
