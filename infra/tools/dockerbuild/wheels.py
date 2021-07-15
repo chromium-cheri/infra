@@ -151,7 +151,9 @@ SPECS.update({
                 'windows-x64',
             ],
             pyversions=['py2', 'py3'],
-            skip_plat=['mac-x64-cp38'],
+            # To build this on mac-arm64, we would need to supply the
+            # arm64 cffi wheel.
+            skip_plat=['mac-x64-cp38', 'mac-arm64', 'mac-arm64-cp38'],
         ),
         SourceOrPrebuilt(
             'cffi',
@@ -253,7 +255,7 @@ SPECS.update({
                 'manylinux-x64-py3.9',
                 'windows-x64-py3',
                 'mac-x64-cp38',
-                'mac-arm64-cp38',
+                # 'mac-arm64-cp38',  Needs cffi to build
             ],
             pyversions=['py3'],
         ),
