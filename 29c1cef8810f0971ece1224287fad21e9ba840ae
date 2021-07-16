@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38639762_8b069212",
+        "filename": "go/src/infra/tools/vpython/utils/gopo.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-16T16:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d29e11_ba35f647",
+      "range": {
+        "startLine": 131,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 51
+      },
+      "revId": "29c1cef8810f0971ece1224287fad21e9ba840ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a472f3e9_b2840420",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-16T16:10:51Z",
       "side": 1,
       "message": "available",
+      "range": {
+        "startLine": 65,
+        "startChar": 35,
+        "endLine": 65,
+        "endChar": 45
+      },
+      "revId": "29c1cef8810f0971ece1224287fad21e9ba840ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3d78bd_8b81d668",
+        "filename": "go/src/infra/tools/vpython/utils/python_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-16T16:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a472f3e9_b2840420",
       "range": {
         "startLine": 65,
         "startChar": 35,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42130b1b_3e754b1e",
+        "filename": "go/src/infra/tools/vpython/utils/python_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-16T16:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3923d7_e7d9f8fa",
+      "revId": "29c1cef8810f0971ece1224287fad21e9ba840ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd9d8c67_5f0563d3",
@@ -77,6 +143,24 @@
       "writtenOn": "2021-07-16T16:10:51Z",
       "side": 1,
       "message": "trailing whitespace",
+      "revId": "29c1cef8810f0971ece1224287fad21e9ba840ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc0ec9f_1c203b16",
+        "filename": "go/src/infra/tools/vpython/utils/python_finder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1418252
+      },
+      "writtenOn": "2021-07-16T16:23:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9d8c67_5f0563d3",
       "revId": "29c1cef8810f0971ece1224287fad21e9ba840ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
