@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd80e0d_5f8c4189",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T00:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f5cbed_d5db090b",
+      "revId": "30a7e2716f368c1fdaefe8a4be3f71221b24f81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60bacd7_767aff49",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-15T20:34:26Z",
       "side": 1,
       "message": "Please give this variable a more informative name like \"actions\".",
+      "range": {
+        "startLine": 77,
+        "startChar": 56,
+        "endLine": 77,
+        "endChar": 69
+      },
+      "revId": "30a7e2716f368c1fdaefe8a4be3f71221b24f81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea117f0_aa206b9f",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T00:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60bacd7_767aff49",
       "range": {
         "startLine": 77,
         "startChar": 56,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1534ff9a_28842138",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T00:17:02Z",
+      "side": 1,
+      "message": "dropping condition to just print when we ignore error of action.",
+      "parentUuid": "0008e2d1_e596cc07",
+      "revId": "30a7e2716f368c1fdaefe8a4be3f71221b24f81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fb4a63_12b1ccd2",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-07-15T20:34:26Z",
       "side": 1,
       "message": "Should we log if we skip an action?",
+      "revId": "30a7e2716f368c1fdaefe8a4be3f71221b24f81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7ae01f_1aafcc4f",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T00:17:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62fb4a63_12b1ccd2",
       "revId": "30a7e2716f368c1fdaefe8a4be3f71221b24f81e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
