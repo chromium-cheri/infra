@@ -436,9 +436,9 @@ export class MrEditMetadata extends connectStore(LitElement) {
    */
   _renderApprovers() {
     return this.hasApproverPrivileges && this.isApproval ? html`
-      <label for="approversInput" @click=${this._clickLabelForCustomInput}>Approvers:</label>
+      <label for="approversInput">Approvers:</label>
       <mr-edit-field
-        id="approversInput"
+        label="approversInput"
         .type=${'USER_TYPE'}
         .initialValues=${filteredUserDisplayNames(this.approvers)}
         .name=${'approver'}
@@ -1123,7 +1123,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
    * @param {string} key Unique name for the form field we're binding this
    *   handler to. For example, 'owner', 'cc', or the name of a custom field.
    * @param {Event} event
-   * @param {string} value The new form value.
+   * @param {string|Array<string>} value The new form value.
    * @param {*} _reason
    */
   _onChange(key, event, value, _reason) {
