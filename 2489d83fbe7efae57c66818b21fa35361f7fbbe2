@@ -37,6 +37,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "346cb480_f13d2dee",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-16T07:27:37Z",
+      "side": 1,
+      "message": "Do you mean \"The\"?",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 5
+      },
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e73868_ee8bc4e7",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-16T07:27:37Z",
+      "side": 1,
+      "message": "if action is applicable based on condition actions.",
+      "range": {
+        "startLine": 136,
+        "startChar": 29,
+        "endLine": 136,
+        "endChar": 91
+      },
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd9d606_7dff4814",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-16T07:27:37Z",
+      "side": 1,
+      "message": "Imagine a scenario, A have condition action B, and B have condition action C. When C fails so the B will be skipped in A\u0027s isActionApplicable run and the run will return error nil, which means A is applicable to run, while it\u0027s actual not.",
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d451a929_ad479d95",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 3
@@ -66,6 +129,29 @@
       "side": 1,
       "message": "recovery cache will have this info.",
       "parentUuid": "d451a929_ad479d95",
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf121e7_fba60a08",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-16T07:27:37Z",
+      "side": 1,
+      "message": "\"with critical actions\" for consistency.",
+      "range": {
+        "startLine": 186,
+        "startChar": 39,
+        "endLine": 186,
+        "endChar": 53
+      },
       "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
