@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "462d6db4_e5a5f52c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-16T22:52:42Z",
+      "side": 1,
+      "message": "It already returns if wpec \u003d None",
+      "parentUuid": "aea6102d_932061b0",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0197579e_6f6fface",
         "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c946bdf5_e242d79f",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-16T22:52:42Z",
+      "side": 1,
+      "message": "It\u0027s because the config doesn\u0027t contain arch currently(unspecified). Making that change will fail all jobs on the current builder. I\u0027ll update the config in a follow up CL to fix this\n\nhttps://source.corp.google.com/chops_infra_internal/data/config/configs/win10-image/images.star",
+      "parentUuid": "0197579e_6f6fface",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a588d65_f146659a",
         "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2021-07-13T19:04:55Z",
       "side": 1,
       "message": "From what I can tell there is no case where save is false currently, but we can run into issues making changes and saving the state of the wim. In the event that the unmount fails to save, you would need to unmount and discard the changes so that you could remove the mount point and clean up safely.\n\nI am not sure if you want to try to handle for that in this CL or later on but I wanted to ask.\n\nAt a minimum we could put this in a try statement and catch into an unmount command thats set to discard.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e88ca70_1a1914cc",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-16T22:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a588d65_f146659a",
       "range": {
         "startLine": 81,
         "startChar": 4,
