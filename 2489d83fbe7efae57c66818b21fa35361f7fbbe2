@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726718b5_396a287c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T17:31:03Z",
+      "side": 1,
+      "message": "will address other comment today",
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346cb480_f13d2dee",
@@ -94,6 +111,24 @@
       "writtenOn": "2021-07-16T07:27:37Z",
       "side": 1,
       "message": "Imagine a scenario, A have condition action B, and B have condition action C. When C fails so the B will be skipped in A\u0027s isActionApplicable run and the run will return error nil, which means A is applicable to run, while it\u0027s actual not.",
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e06c73d_5f36bdcb",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T17:31:03Z",
+      "side": 1,
+      "message": "Explained in https://docs.google.com/document/d/1wPyDhGsZYCZK0fIZOQjCmZpqI4Hm2nJSogVlO5wM8V8/edit#heading\u003dh.e4hcprdgnivr",
+      "parentUuid": "fbd9d606_7dff4814",
       "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
