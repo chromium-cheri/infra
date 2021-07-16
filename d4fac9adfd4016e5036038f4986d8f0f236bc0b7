@@ -434,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c22adb_df76fddc",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-16T20:20:05Z",
+      "side": 1,
+      "message": "LGTM, thanks for splitting!",
+      "parentUuid": "4fd65375_fa7ef39d",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 72
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7858cafb_b2729330",
@@ -800,6 +824,30 @@
       "side": 1,
       "message": "This useEffect call is scoped to only changes to the filter state. See: https://reactjs.org/docs/hooks-effect.html#tip-optimizing-performance-by-skipping-effects\n\nAs a result, it doesn\u0027t fire on every render, but only when the filter value is changed. When the filter value changes, it clears the previous timer and sets a new one.",
       "parentUuid": "6b7e8105_96e6b214",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 15
+      },
+      "revId": "d4fac9adfd4016e5036038f4986d8f0f236bc0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb085dc8_59a922c1",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTableToolbar.tsx",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-16T20:20:05Z",
+      "side": 1,
+      "message": "Awesome, thank you for explaining!",
+      "parentUuid": "4a82440d_8344945d",
       "range": {
         "startLine": 68,
         "startChar": 2,
