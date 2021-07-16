@@ -181,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f47356e_be63439c",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-16T21:34:39Z",
+      "side": 1,
+      "message": "resolved offline",
+      "parentUuid": "5e06c73d_5f36bdcb",
+      "revId": "2489d83fbe7efae57c66818b21fa35361f7fbbe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d451a929_ad479d95",
