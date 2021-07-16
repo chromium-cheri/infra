@@ -10,17 +10,16 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"io/ioutil"
 	"log"
-	"net"
 	"os"
-	"strconv"
+	"strings"
+	"time"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/grpc/metadata"
 
-	models "infra/unifiedfleet/api/v1/models"
+	ufsmodels "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 )
 
@@ -34,6 +33,8 @@ var (
 	gsaServerCount           = flag.Uint("gsa-server-count", 1, "The number of upstream gs_archive_server instances to be added in nginx-conf.")
 	gsaInitialPort           = flag.Uint("gsa-initial-port", 18000, "The port number for the first instance of the gs_archive_server in nginx.conf. Port number will increase by 1 for all subsequent entries.")
 	keepalivedInterface      = flag.String("keepalived-interface", "bond0", "The interface keepalived listens on.")
+	ufsCheckInterval         = flag.Int("ufs-check-interval", 0,
+		"The interval (in seconds) between each check against UFS. Once changes detected, we reload Nginx and keepalived automatically. Specifying 0 means only run once and exit immediately. (default 0)")
 )
 
 var (
@@ -56,87 +57,92 @@ func innerMain() error {
 	if nodeName == "" {
 		return fmt.Errorf("environment variable NODE_NAME missing,")
 	}
-	log.Println("Getting caching service information from UFS...")
-	services, err := getCachingServices()
-	if err != nil {
-		return err
-	}
-	service, ok := findService(services, nodeIP, nodeName)
-	if !ok {
-		log.Println("Could not find caching service for this node in UFS")
-		log.Println("Creating non-operational nginx.conf...")
-		if err := ioutil.WriteFile(*nginxConfigFilePath, []byte(noOpNginxTemplate), 0644); err != nil {
-			return err
-		}
-		log.Println("Creating non-operational keepalived.conf...")
-		if err := ioutil.WriteFile(*keepalivedConfigFilePath, []byte(noOpKeepalivedTemplate), 0644); err != nil {
-			return err
-		}
-		return nil
-	}
-	vip, err := nodeVirtualIP(service)
-	if err != nil {
-		return err
-	}
-	n := nginxConfData{
+	n := &nginxConfData{
+		configFile: configFile{
+			path: *nginxConfigFilePath,
+		},
 		WorkerCount: *nginxWorkerCount,
 		// TODO(sanikak): Define types to make the unit clearer.
 		// E.g.  type gigabyte int.
 		CacheSizeInGB:  int(*cacheSizeInGB),
 		GSAServerCount: int(*gsaServerCount),
 		GSAInitialPort: int(*gsaInitialPort),
-		VirtualIP:      vip,
 	}
-	k := keepalivedConfData{
-		VirtualIP: vip,
+	k := &keepalivedConfData{
+		configFile: configFile{
+			path: *keepalivedConfigFilePath,
+		},
 		Interface: *keepalivedInterface,
 	}
-	switch {
-	case nodeIP == service.GetPrimaryNode() || nodeName == service.GetPrimaryNode():
-		peerIP, err := lookupHost(service.GetSecondaryNode())
-		if err != nil {
+	// Enable config file auto-reload when we run in loop mode.
+	if *ufsCheckInterval != 0 {
+		n.configFile.postWriteHook = reloadNginx
+		k.configFile.postWriteHook = reloadKeepalived
+	}
+
+	for {
+		err := runOnce(n, k)
+		if *ufsCheckInterval == 0 {
 			return err
 		}
-		n.UpstreamHost = net.JoinHostPort(peerIP, strconv.Itoa(int(service.GetPort())))
-		k.UnicastPeer = peerIP
-		// Keepalived configuration uses the following non-inclusive language.
-		k.State = "MASTER"
-		k.Priority = 150
-	case nodeIP == service.GetSecondaryNode() || nodeName == service.GetSecondaryNode():
-		peerIP, err := lookupHost(service.GetPrimaryNode())
 		if err != nil {
-			return err
+			log.Printf("Ran once with error: %s", err)
+		} else {
+			log.Printf("Ran once successfully")
 		}
-		k.UnicastPeer = peerIP
-		k.State = "BACKUP"
-		k.Priority = 100
-	default:
-		return fmt.Errorf("node is neither the primary nor the secondary")
+		time.Sleep(time.Duration(*ufsCheckInterval) * time.Second)
 	}
-	if err := buildAndWriteConfig("nginx", nginxTemplate, n, *nginxConfigFilePath); err != nil {
-		return err
-	}
-	if s := service.GetState(); s != models.State_STATE_SERVING {
-		log.Printf("Didn't config keepalived since the service state in UFS isn't STATE_SERVING (%s instead)", s)
-		return ioutil.WriteFile(*keepalivedConfigFilePath, []byte(noOpKeepalivedTemplate), 0644)
-	}
-	return buildAndWriteConfig("keepalived", keepalivedTemplate, k, *keepalivedConfigFilePath)
 }
 
-func buildAndWriteConfig(name string, templ string, data interface{}, path string) error {
-	log.Printf("Configuring %q and writing to %q ...", name, path)
-	d, err := buildConfig(templ, data)
-	if err != nil {
-		return fmt.Errorf("build and write config of %q: %s", name, err)
+func runOnce(n *nginxConfData, k *keepalivedConfData) error {
+	if err := checkUFSAndConfig(n, k); err != nil {
+		return err
 	}
-	if err := ioutil.WriteFile(path, []byte(d), 0644); err != nil {
-		return fmt.Errorf("build and write config of %q: %s", name, err)
+	if err := n.WriteOnChange(); err != nil {
+		return err
+	}
+	if err := k.WriteOnChange(); err != nil {
+		return err
+	}
+	return nil
+}
+
+// checkUFSAndConfig fetches config data from UFS and generate config for
+// Nginx and keepalived.
+func checkUFSAndConfig(n *nginxConfData, k *keepalivedConfData) error {
+	log.Println("Getting caching service information from UFS...")
+	services, err := getCachingServices()
+	if err != nil {
+		return fmt.Errorf("check UFS and config: %s", err)
+	}
+	service, currentRole, ok := findService(services, nodeIP, nodeName)
+	if !ok {
+		log.Println("creating non-operational config for nginx and keepalived due to no caching service for this node found in UFS")
+		n.contentToCommit = noOpNginxTemplate
+		k.contentToCommit = noOpKeepalivedTemplate
+		return nil
+	}
+	conf, err := processUFSData(service)
+	if err != nil {
+		return fmt.Errorf("check UFS and config: %s", err)
+	}
+	if err := n.BuildConfig(conf, currentRole); err != nil {
+		return fmt.Errorf("check UFS and config: %s", err)
+	}
+
+	if s := service.GetState(); s != ufsmodels.State_STATE_SERVING {
+		log.Printf("Didn't config keepalived since the service state in UFS isn't STATE_SERVING (%s instead)", s)
+		k.confContent = noOpKeepalivedTemplate
+		return nil
+	}
+	if err := k.BuildConfig(conf, currentRole); err != nil {
+		return fmt.Errorf("check UFS and config: %s", err)
 	}
 	return nil
 }
 
 // getCachingServiceFromUFS gets all caching services listed in the UFS.
-func getCachingServices() ([]*models.CachingService, error) {
+func getCachingServices() ([]*ufsmodels.CachingService, error) {
 	ctx := context.Background()
 	md := metadata.Pairs("namespace", "os")
 	ctx = metadata.NewOutgoingContext(ctx, md)
@@ -161,4 +167,41 @@ func getCachingServices() ([]*models.CachingService, error) {
 		return nil, fmt.Errorf("query to UFS failed: %s", err)
 	}
 	return res.GetCachingServices(), nil
+}
+
+// ufsConf has all processed data (e.g. IP instead of hostname) we need to
+// generate config files.
+type ufsConf struct {
+	virutalIP   string
+	primaryIP   string
+	secondaryIP string
+	port        int
+}
+
+// processUFSData process the service data fetched from UFS, e.g. get the
+// virtual IP from the resource name, resolve IPs from hostnames, etc.
+func processUFSData(service *ufsmodels.CachingService) (*ufsConf, error) {
+	// The service name is in the format cachingservice/<hostname>. So do the
+	// required string manipulation to obtain the name.
+	splitName := strings.Split(service.GetName(), "/")
+	name := splitName[len(splitName)-1]
+	var err error
+	virutalIP, err := lookupHost(name)
+	if err != nil {
+		return nil, fmt.Errorf("process virtual IP of %q: %s", name, err)
+	}
+
+	primaryIP, err := lookupHost(service.GetPrimaryNode())
+	if err != nil {
+		return nil, fmt.Errorf("process primary node IP: %s", err)
+	}
+	secondaryIP, err := lookupHost(service.GetSecondaryNode())
+	if err != nil {
+		return nil, fmt.Errorf("process secondary node IP: %s", err)
+	}
+	return &ufsConf{
+		virutalIP:   virutalIP,
+		primaryIP:   primaryIP,
+		secondaryIP: secondaryIP,
+		port:        int(service.GetPort())}, nil
 }
