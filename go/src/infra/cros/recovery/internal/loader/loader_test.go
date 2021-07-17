@@ -138,6 +138,9 @@ var testCases = []struct {
 }
 
 func TestLoadConfiguration(t *testing.T) {
+	execsExist = func(string) bool {
+		return true
+	}
 	t.Parallel()
 	ctx := context.Background()
 	for _, c := range testCases {
