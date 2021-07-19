@@ -119,6 +119,10 @@ func TestCreateProjectChunksMapping(t *testing.T) {
 				BugID:     "bug_5",
 				ProjectID: "project_1",
 			},
+			{
+				BugID:     "bug_6",
+				ProjectID: "b",
+			},
 		}
 
 		result := createProjectChunksMapping(bugs, 100)
