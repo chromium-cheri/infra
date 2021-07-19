@@ -39,6 +39,30 @@
       },
       "revId": "07c8a766da2dc31a7b680e7078fdff72a679868a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1147134c_95f6e00c",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-19T21:44:26Z",
+      "side": 1,
+      "message": "I think that is extra action to create extra union list.",
+      "parentUuid": "7bb475bd_64bdbe44",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "07c8a766da2dc31a7b680e7078fdff72a679868a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
