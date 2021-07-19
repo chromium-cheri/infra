@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf7f1ba_b161cca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:34:26Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "07c8a766da2dc31a7b680e7078fdff72a679868a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb475bd_64bdbe44",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:34:26Z",
+      "side": 1,
+      "message": "Consider adding a method that creates a list corresponding to the union of a.GetConditions(), a.GetDependencies and a.GetRecoveryActions.",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 50
+      },
+      "revId": "07c8a766da2dc31a7b680e7078fdff72a679868a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
