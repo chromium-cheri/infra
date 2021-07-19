@@ -35,7 +35,14 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
       "[START_DIR]\\cipd\\3pp\\adk\\raw_source_0.exe",
+      "--logs",
+      "[CLEANUP]\\logs\\adk",
+      "--",
       "/q",
       "/l",
       "[CLEANUP]\\logs\\adk\\adk.log",
@@ -43,53 +50,12 @@
       "+"
     ],
     "infra_step": true,
-    "name": "ensure windows adk present.Install ADK",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "name": "ensure windows adk present.Read install logs",
+    "name": "ensure windows adk present.PowerShell> Install ADK",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_LOG_LINE@[CLEANUP]\\logs\\adk\\adk.log@i007: Exit code: 0x0@@@",
-      "@@@STEP_LOG_END@[CLEANUP]\\logs\\adk\\adk.log@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "vpython",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "listdir",
-      "[CLEANUP]\\logs\\adk"
-    ],
-    "infra_step": true,
-    "name": "ensure windows adk present.Read install logs.Listing all logs",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_LOG_LINE@listdir@[CLEANUP]\\logs\\adk\\adk.log@@@",
-      "@@@STEP_LOG_END@listdir@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "vpython",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copy",
-      "[CLEANUP]\\logs\\adk\\adk.log",
-      "/path/to/tmp/"
-    ],
-    "infra_step": true,
-    "name": "ensure windows adk present.Read install logs.Reading [CLEANUP]\\logs\\adk\\adk.log",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
     ]
   },
   {
@@ -128,7 +94,14 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
       "[START_DIR]\\cipd\\3pp\\winpe\\raw_source_0.exe",
+      "--logs",
+      "[CLEANUP]\\logs\\winpe",
+      "--",
       "/q",
       "/l",
       "[CLEANUP]\\logs\\winpe\\winpe.log",
@@ -136,53 +109,12 @@
       "+"
     ],
     "infra_step": true,
-    "name": "ensure win-pe add-on present.Install WinPE",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [],
-    "name": "ensure win-pe add-on present.Read install logs",
+    "name": "ensure win-pe add-on present.PowerShell> Install WinPE",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
-      "@@@STEP_LOG_LINE@[CLEANUP]\\logs\\winpe\\winpe.log@i007: Exit code: 0x0@@@",
-      "@@@STEP_LOG_END@[CLEANUP]\\logs\\winpe\\winpe.log@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "vpython",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "listdir",
-      "[CLEANUP]\\logs\\winpe"
-    ],
-    "infra_step": true,
-    "name": "ensure win-pe add-on present.Read install logs.Listing all logs",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@",
-      "@@@STEP_LOG_LINE@listdir@[CLEANUP]\\logs\\winpe\\winpe.log@@@",
-      "@@@STEP_LOG_END@listdir@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "vpython",
-      "-u",
-      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copy",
-      "[CLEANUP]\\logs\\winpe\\winpe.log",
-      "/path/to/tmp/"
-    ],
-    "infra_step": true,
-    "name": "ensure win-pe add-on present.Read install logs.Reading [CLEANUP]\\logs\\winpe\\winpe.log",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@2@@@"
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
     ]
   },
   {
@@ -327,11 +259,18 @@
   },
   {
     "cmd": [
-      "powershell",
-      "-Command",
-      "RECIPE_MODULE[infra::windows_scripts_executor]\\resources\\WindowsPowerShell\\Scripts\\Copy-PE.ps1 -WinPeArch unspecified -Destination [CACHE]\\WinPEImage"
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
+      "RECIPE_MODULE[infra::windows_scripts_executor]\\resources\\WindowsPowerShell\\Scripts\\Copy-PE.ps1",
+      "--",
+      "-WinPeArch",
+      "unspecified",
+      "-Destination",
+      "[CACHE]\\WinPEImage"
     ],
-    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Exec powershell",
+    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.PowerShell> Gen WinPE media for unspecified",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@4@@@",
       "@@@STEP_LOG_END@json.output (invalid)@@@",
@@ -343,9 +282,7 @@
     "cmd": [],
     "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@",
-      "@@@STEP_LOG_LINE@Mount-WindowsImage@dism mount logs@@@",
-      "@@@STEP_LOG_END@Mount-WindowsImage@@@"
+      "@@@STEP_NEST_LEVEL@4@@@"
     ]
   },
   {
@@ -368,61 +305,53 @@
   },
   {
     "cmd": [
-      "powershell",
-      "-Command",
-      "Set-ItemProperty -Path [CLEANUP]\\Mount-WindowsImage -Name Attributes -Value Normal"
-    ],
-    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification.chmod [CLEANUP]\\Mount-WindowsImage",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "powershell",
-      "-Command",
-      "Mount-WindowsImage -ImagePath \"[CACHE]\\WinPEImage\\media\\sources\\boot.wim\" -Index 1 -Path \"[CACHE]\\WinPEImage\\mount\" -LogPath \"[CLEANUP]\\Mount-WindowsImage\\mount.log\" -LogLevel WarningsInfo"
-    ],
-    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification.Mount wim to [CACHE]\\WinPEImage\\mount",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "vpython",
+      "python",
       "-u",
-      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
-      "--json-output",
-      "/path/to/tmp/json",
-      "copy",
-      "[CLEANUP]\\Mount-WindowsImage\\mount.log",
-      "/path/to/tmp/"
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
+      "Set-ItemProperty",
+      "--",
+      "-Path [CLEANUP]\\Mount-WindowsImage",
+      "-Name Attributes",
+      "-Value Normal"
     ],
-    "infra_step": true,
-    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification.Reading [CLEANUP]\\Mount-WindowsImage",
+    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification.PowerShell> chmod [CLEANUP]\\Mount-WindowsImage",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@5@@@"
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
+      "Mount-WindowsImage",
+      "--logs",
+      "[CLEANUP]\\Mount-WindowsImage",
+      "--",
+      "-ImagePath \"[CACHE]\\WinPEImage\\media\\sources\\boot.wim\"",
+      "-Index 1",
+      "-Path \"[CACHE]\\WinPEImage\\mount\"",
+      "-LogPath \"[CLEANUP]\\Mount-WindowsImage\\mount.log\"",
+      "-LogLevel WarningsInfo"
+    ],
+    "name": "performing configuration.execute config .offline winpe customization .generate windows image folder for unspecified in [CACHE]\\WinPEImage.Mount wim for modification.PowerShell> Mount wim to [CACHE]\\WinPEImage\\mount",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@5@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
     ]
   },
   {
     "cmd": [],
     "name": "performing configuration.execute config .offline winpe customization .Unmount wim",
     "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@3@@@",
-      "@@@STEP_LOG_LINE@Dismount-WindowsImage@dism unmount logs@@@",
-      "@@@STEP_LOG_END@Dismount-WindowsImage@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "powershell",
-      "-Command",
-      "Dismount-WindowsImage -Path \"[CACHE]\\WinPEImage\\mount\" -LogPath \"[CLEANUP]\\Mount-WindowsImage\\unmount.log\" -LogLevel WarningsInfo -Save"
-    ],
-    "name": "performing configuration.execute config .offline winpe customization .Unmount wim.Unmount wim at [CACHE]\\WinPEImage\\mount",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@4@@@"
+      "@@@STEP_NEST_LEVEL@3@@@"
     ]
   },
   {
@@ -432,14 +361,58 @@
       "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
       "--json-output",
       "/path/to/tmp/json",
-      "copy",
-      "[CLEANUP]\\Mount-WindowsImage\\unmount.log",
-      "/path/to/tmp/"
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CLEANUP]\\Mount-WindowsImage"
     ],
     "infra_step": true,
-    "name": "performing configuration.execute config .offline winpe customization .Unmount wim.Reading [CLEANUP]\\Mount-WindowsImage",
+    "name": "performing configuration.execute config .offline winpe customization .Unmount wim.Check logs folder",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@4@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
+      "Set-ItemProperty",
+      "--",
+      "-Path [CLEANUP]\\Mount-WindowsImage",
+      "-Name Attributes",
+      "-Value Normal"
+    ],
+    "name": "performing configuration.execute config .offline winpe customization .Unmount wim.PowerShell> chmod [CLEANUP]\\Mount-WindowsImage",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[infra::powershell]\\resources\\psexec.py",
+      "--command",
+      "Dismount-WindowsImage",
+      "--logs",
+      "[CLEANUP]\\Mount-WindowsImage",
+      "--",
+      "-Path \"[CACHE]\\WinPEImage\\mount\"",
+      "-LogPath \"[CLEANUP]\\Mount-WindowsImage\\unmount.log\"",
+      "-LogLevel WarningsInfo",
+      "-Save"
+    ],
+    "name": "performing configuration.execute config .offline winpe customization .Unmount wim.PowerShell> Unmount wim at [CACHE]\\WinPEImage\\mount",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@4@@@",
+      "@@@STEP_LOG_END@json.output (invalid)@@@",
+      "@@@STEP_LOG_LINE@json.output (exception)@No JSON object could be decoded@@@",
+      "@@@STEP_LOG_END@json.output (exception)@@@"
     ]
   },
   {

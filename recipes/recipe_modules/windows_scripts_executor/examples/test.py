@@ -20,36 +20,37 @@ def RunSteps(api, image):
 
 
 def GenTests(api):
-  yield (api.test('Fail win image folder creation') + api.properties(
-      wib.Image(
-          name='win10_2013_x64',
-          offline_winpe_customization=wib.OfflineCustomization(
-              name='offline_winpe_2013_x64',
-              winpe_arch=wib.ARCH_X86,
-              offline_customization=[
-                  wib.OfflineAction(
-                      name='network_setup',
-                      files=[
-                          wib.AddFile(
-                              name='add_startnet_file',
-                              src='cipd_startnet_path>',
-                              dst='C:\\Windows\\System32\\startnet.cmd',
-                          )
-                      ])
-              ]))) + api.step_data('execute config win10_2013_x64') +
-         api.step_data('execute config win10_2013_x64.offline winpe' +
-                       ' customization offline_winpe_2013_x64') + api.step_data(
-                           'execute config win10_2013_x64.offline winpe' +
-                           ' customization offline_winpe_2013_x64.generate' +
-                           ' windows image folder for x86 in ' +
-                           '[CACHE]/WinPEImage.Exec powershell',
-                           stdout=api.json.output({
-                               'Success': False,
-                               'Command': 'powershell',
-                               'ErrorInfo': {
-                                   'Message': 'Failed step'
-                               }
-                           })) + api.post_process(DropExpectation))
+  yield (
+      api.test('Fail win image folder creation') + api.properties(
+          wib.Image(
+              name='win10_2013_x64',
+              offline_winpe_customization=wib.OfflineCustomization(
+                  name='offline_winpe_2013_x64',
+                  winpe_arch=wib.ARCH_X86,
+                  offline_customization=[
+                      wib.OfflineAction(
+                          name='network_setup',
+                          files=[
+                              wib.AddFile(
+                                  name='add_startnet_file',
+                                  src='cipd_startnet_path>',
+                                  dst='C:\\Windows\\System32\\startnet.cmd',
+                              )
+                          ])
+                  ]))) +
+      api.step_data(
+          'execute config win10_2013_x64.offline winpe ' +
+          'customization offline_winpe_2013_x64.generate ' +
+          'windows image folder for x86 in ' +
+          '[CACHE]/WinPEImage.Mount wim for ' +
+          'modification.PowerShell> Mount wim to ' + '[CACHE]/WinPEImage/mount',
+          stdout=api.json.output({
+              'Success': False,
+              'Command': 'powershell',
+              'ErrorInfo': {
+                  'Message': 'Failed step'
+              }
+          })) + api.post_process(DropExpectation))
 
   yield (api.test('Fail add file step') + api.properties(
       wib.Image(
@@ -67,25 +68,30 @@ def GenTests(api):
                               dst='C:\\Windows\\System32\\startnet.cmd',
                           )
                       ])
-              ]))) + api.step_data('execute config win10_2013_x64') +
-         api.step_data('execute config win10_2013_x64.offline winpe' +
-                       ' customization offline_winpe_2013_x64') + api.step_data(
-                           'execute config win10_2020_x64.offline winpe ' +
-                           'customization offline_winpe_2020_x64.performing ' +
-                           'action network_setup.Exec powershell',
-                           stdout=api.json.output({
-                               'Success': False,
-                               'Command': 'powershell',
-                               'ErrorInfo': {
-                                   'Message': 'Failed step'
-                               }
-                           })) + api.step_data(
-                               'execute config win10_2020_x64.offline winpe ' +
-                               'customization offline_winpe_2020_x64.Unmount ' +
-                               'wim.Unmount wim at [CACHE]/WinPEImage/mount',
-                               stdout=api.json.output({
-                                   'Success': True,
-                               })) + api.post_process(DropExpectation))
+              ]))) + api.step_data(
+                  'execute config win10_2020_x64.offline ' +
+                  'winpe customization offline_winpe_2020_x64.PowerShell> ' +
+                  'Add file cipd_startnet_path>',
+                  retcode=1,
+                  stdout=api.json.output({
+                      'stdout_stderr': {
+                          'Success': False,
+                          'Command': 'powershell',
+                          'ErrorInfo': {
+                              'Message': 'Failed step',
+                          },
+                      }
+                  })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe ' +
+             'customization offline_winpe_2020_x64.Unmount wim.PowerShell> ' +
+             'Unmount wim at [CACHE]/WinPEImage/mount',
+             retcode=0,
+             stdout=api.json.output({
+                 'stdout_stderr': {
+                     'Success': True
+                 },
+             })) + api.post_process(DropExpectation))
 
   yield (api.test('Happy path') + api.properties(
       wib.Image(
@@ -103,4 +109,23 @@ def GenTests(api):
                               dst='C:\\Windows\\System32\\startnet.cmd',
                           )
                       ])
-              ]))) + api.post_process(DropExpectation))
+              ]))) + api.step_data(
+                  'execute config win10_2020_x64.offline ' +
+                  'winpe customization offline_winpe_2020_x64.PowerShell> ' +
+                  'Add file cipd_startnet_path>',
+                  retcode=0,
+                  stdout=api.json.output({
+                      'stdout_stderr': {
+                          'Success': True,
+                      },
+                  })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe ' +
+             'customization offline_winpe_2020_x64.Unmount wim.PowerShell> ' +
+             'Unmount wim at [CACHE]/WinPEImage/mount',
+             retcode=0,
+             stdout=api.json.output({
+                 'stdout_stderr': {
+                     'Success': True
+                 },
+             })) + api.post_process(DropExpectation))
