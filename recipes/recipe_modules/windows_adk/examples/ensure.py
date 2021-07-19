@@ -22,10 +22,4 @@ def GenTests(api):
          api.properties(win_adk_refs='canary', win_adk_winpe_refs='canary') +
          api.post_process(StepCommandRE, 'ensure windows adk present', []) +
          api.post_process(StepCommandRE, 'ensure win-pe add-on present', []) +
-         api.post_process(StepCommandRE, 'Uninstall ADK', [
-             '\[START_DIR\]/cipd/3pp/adk/raw_source_0.exe', '/q', '/uninstall',
-             '/l', '\[CLEANUP\]/logs/adk-uninstall/adk.log'
-         ]) + api.post_process(StepCommandRE, 'Uninstall WinPE', [
-             '\[START_DIR\]/cipd/3pp/winpe/raw_source_0.exe', '/q',
-             '/uninstall', '/l', '\[CLEANUP\]/logs/winpe-uninstall/winpe.log'
-         ]) + api.post_process(DropExpectation))
+         api.post_process(DropExpectation))

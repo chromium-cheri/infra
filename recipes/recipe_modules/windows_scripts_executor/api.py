@@ -1,7 +1,3 @@
-# Copyright 2021 The Chromium Authors. All rights reserved.
-# Use of this source code is governed by a BSD-style license that can be
-# found in the LICENSE file.
-
 from recipe_engine import recipe_api
 from recipe_engine.recipe_api import Property
 
@@ -57,28 +53,31 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
               self._workdir)
           try:
             for action in wpec.offline_customization:
-              with self.m.step.nest('performing action ' + action.name):
-                self.perform_winpe_action(action)
-          except Exception as e:
+              self.perform_winpe_action(action)
+          except Exception:
             # Unmount the image and discard changes on failure
             self.deinit_win_pe_image(save=False)
-            raise e
+            raise
           else:
             self.deinit_win_pe_image()
 
   def perform_winpe_action(self, action):
     """Performs the given action"""
     for f in action.files:
-      self.execute_script(self._addfile, '-DiskImage', str(self._workdir),
-                          '-SourceFile', f.src, '-ImageDestinationPath', f.dst)
+      self.execute_script('Add file {}'.format(f.src), self._addfile, None,
+                          '-DiskImage', str(self._workdir), '-SourceFile',
+                          f.src, '-ImageDestinationPath', f.dst)
 
   def init_win_pe_image(self, arch, dest, index=1):
     """Calls Copy-PE to create WinPE media folder for arch"""
     with self.m.step.nest('generate windows image folder for ' + arch + ' in ' +
                           str(dest)):
       # gen a winpe arch dir for the given arch
-      self.execute_script(self._copype, '-WinPeArch', arch, '-Destination',
-                          str(dest))
+      self.m.powershell(
+          'Gen WinPE media for {}'.format(arch),
+          self._copype,
+          args=['-WinPeArch', arch, '-Destination',
+                str(dest)])
       # Mount the boot.wim to mount dir for modification
       self.mount_win_wim(
           dest.join('mount'), dest.join('media', 'sources', 'boot.wim'), index,
@@ -91,32 +90,20 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
         self.m.path['cleanup'].join(MOUNT_CMD),
         save=save)
 
-  def execute_script(self, command, *args):
+  def execute_script(self, name, command, logs=None, *args):
     """Executes the windows powershell script"""
-    res = self.m.step(
-        'Exec powershell',
-        self.gen_ps_script_cmd(command, *args),
-        stdout=self.m.json.output())
-    step_res = res.stdout
+    step_res = self.m.powershell(
+        name, command, logs=logs, args=list(args), stdout=self.m.json.output())
     if step_res:
-      if not step_res['Success']:
-        res.presentation.logs['ErrorInfo'] = step_res['ErrorInfo']['Message']
+      if not step_res['stdout_stderr']['Success']:
         raise self.m.step.InfraFailure('{} run failed: {}'.format(
-            command, step_res['ErrorInfo']['Message']))
-
-  def gen_ps_script_cmd(self, command, *args):
-    """Generate the powershell command."""
-    # Invoke the powershell command
-    cmd = ['powershell', '-Command']
-    # Append script and args.
-    invoker = str(command) + ' ' + ' '.join(args)
-    cmd.append(invoker)
-    return cmd
+            command, step_res['stdout_stderr']['ErrorInfo']['Message']))
+    return step_res
 
   def mount_win_wim(self, mnt_dir, image, index, logs,
                     log_level='WarningsInfo'):
     """Mount the wim to a dir for modification"""
-    with self.m.step.nest('Mount wim for modification') as r:
+    with self.m.step.nest('Mount wim for modification'):
       # Check if the logs directory exists and the permissions for the dir.
       self.m.file.ensure_directory('Check logs folder', logs)
       # Change the permissions for the logs dir. Without this Mount cmd fails
@@ -126,8 +113,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
           SETIP_NAME.format('Attributes'),
           SETIP_VALUE.format('Normal')
       ]
-      self.m.step('chmod {}'.format(logs),
-                  self.gen_ps_script_cmd(SETIP_CMD, *chmod))
+      self.m.powershell('chmod {}'.format(logs), SETIP_CMD, args=chmod)
 
       # Args for the mount cmd
       args = [
@@ -137,19 +123,23 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
           MOUNT_LOG_PATH.format(logs.join('mount.log')),  # include logs
           MOUNT_LOG_LEVEL.format(log_level)
       ]
-      self.m.step('Mount wim to {}'.format(mnt_dir),
-                  self.gen_ps_script_cmd(MOUNT_CMD, *args))
-
-      # Read the logs and update the step with mount cmd logs
-      c = self.m.file.read_raw(
-          'Reading {}'.format(logs),
-          logs.join('mount.log'),
-          test_data='dism mount logs')
-      r.presentation.logs[MOUNT_CMD] = c
+      self.m.powershell(
+          'Mount wim to {}'.format(mnt_dir), MOUNT_CMD, logs=[logs], args=args)
 
   def unmount_win_wim(self, mnt_dir, logs, log_level='WarningsInfo', save=True):
     """Unmount the win pe wim from the given directory"""
-    with self.m.step.nest('Unmount wim') as r:
+    with self.m.step.nest('Unmount wim'):
+      # Check if the logs directory exists and the permissions for the dir.
+      self.m.file.ensure_directory('Check logs folder', logs)
+      # Change the permissions for the logs dir. Without this Mount cmd fails
+      # with COMException
+      chmod = [
+          SETIP_PATH.format(logs),
+          SETIP_NAME.format('Attributes'),
+          SETIP_VALUE.format('Normal')
+      ]
+      self.m.powershell('chmod {}'.format(logs), SETIP_CMD, args=chmod)
+
       # Args for the unmount cmd
       args = [
           UNMOUNT_DIR.format(mnt_dir),
@@ -162,12 +152,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       else:
         # TODO(anushruth): add coverage for this
         args.append(UNMOUNT_DISCARD)  # pragma: no cover
-      self.m.step('Unmount wim at {}'.format(mnt_dir),
-                  self.gen_ps_script_cmd(UNMOUNT_CMD, *args))
-
-      # Read the logs and update the step with mount cmd logs
-      c = self.m.file.read_raw(
-          'Reading {}'.format(logs),
-          logs.join('unmount.log'),
-          test_data='dism unmount logs')
-      r.presentation.logs[UNMOUNT_CMD] = c
+      self.m.powershell(
+          'Unmount wim at {}'.format(mnt_dir),
+          UNMOUNT_CMD,
+          logs=[logs],
+          args=args)
