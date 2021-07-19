@@ -48,11 +48,14 @@ message AddFile {
   // The AddFile action's name, e.g. add_startnet
   string name = 1;
 
-  // Full path on host to File or folder of files, e.g. C:\\win10\Startnet.cmd
-  string src = 2;
-
   // relative to root of mounted image, e.g. Windows\System32\startnet.cmd
   string dst = 3;
+
+  // Full path on host to File or folder of files, e.g. C:\\win10\Startnet.cmd
+  oneof src {
+    string local_src = 2;
+    CIPDSrc cipd_src = 4;
+  }
 }
 
 enum Arch {
@@ -60,4 +63,15 @@ enum Arch {
   ARCH_AMD64 = 1;
   ARCH_X86 = 2;
   ARCH_ARM64 = 3;
+}
+
+message CIPDSrc {
+  // Name/Path of the cipd package
+  string package = 1;
+  // Refs can be a instance or 'latest'
+  string refs = 2;
+  // Platform support for the package
+  string platform = 3;
+  // Path to file/executable in the package
+  string path = 4;
 }

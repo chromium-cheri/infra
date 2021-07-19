@@ -33,7 +33,7 @@ def GenTests(api):
                           files=[
                               wib.AddFile(
                                   name='add_startnet_file',
-                                  src='cipd_startnet_path>',
+                                  local_src='cipd_startnet_path>',
                                   dst='C:\\Windows\\System32\\startnet.cmd',
                               )
                           ])
@@ -64,24 +64,83 @@ def GenTests(api):
                       files=[
                           wib.AddFile(
                               name='add_startnet_file',
-                              src='cipd_startnet_path>',
-                              dst='C:\\Windows\\System32\\startnet.cmd',
-                          )
+                              local_src='c:\\Windows\\System32\\startnet.cmd',
+                              dst='Windows\\System32\\startnet.cmd',
+                          ),
+                          wib.AddFile(
+                              name='add winpe-dot3svc',
+                              cipd_src=wib.CIPDSrc(
+                                  package='infra_internal/labs/drivers/' +
+                                  'microsoft/windows_adk/winpe/' +
+                                  'winpe-dot3svc',
+                                  refs='latest',
+                                  platform='windows-amd64',
+                                  path='WinPE-Dot3Svc.cab',
+                              ),
+                              dst='Windows\\System32\\',
+                          ),
                       ])
-              ]))) + api.step_data(
-                  'execute config win10_2020_x64.offline ' +
-                  'winpe customization offline_winpe_2020_x64.PowerShell> ' +
-                  'Add file cipd_startnet_path>',
-                  retcode=1,
-                  stdout=api.json.output({
-                      'stdout_stderr': {
-                          'Success': False,
-                          'Command': 'powershell',
-                          'ErrorInfo': {
-                              'Message': 'Failed step',
-                          },
-                      }
-                  })) +
+              ]))) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe customization ' +
+             'offline_winpe_2020_x64.generate windows image folder for amd64 ' +
+             'in [CACHE]/WinPEImage.PowerShell> Gen WinPE media for amd64',
+             stdout=api.json.output({
+                 'stdout_stderr': {
+                     'Success': True,
+                 },
+             })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe customization ' +
+             'offline_winpe_2020_x64.generate windows image folder for amd64 ' +
+             'in [CACHE]/WinPEImage.Mount wim for modification.PowerShell> ' +
+             'chmod [CLEANUP]/Mount-WindowsImage',
+             stdout=api.json.output({
+                 'stdout_stderr': {},
+             })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe customization ' +
+             'offline_winpe_2020_x64.generate windows image folder for amd64 ' +
+             'in [CACHE]/WinPEImage.Mount wim for modification.PowerShell> ' +
+             'Mount wim to [CACHE]/WinPEImage/mount',
+             stdout=api.json.output({
+                 'stdout_stderr': {
+                     'Success': True,
+                 },
+             })) + api.step_data(
+                 'execute config win10_2020_x64.offline winpe customization ' +
+                 'offline_winpe_2020_x64.generate windows image folder for ' +
+                 'amd64 in [CACHE]/WinPEImage.Mount wim for ' +
+                 'modification.PowerShell> chmod [CLEANUP]/Mount-WindowsImage',
+                 stdout=api.json.output({
+                     'stdout_stderr': {},
+                 })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe customization ' +
+             'offline_winpe_2020_x64.PowerShell> Add file ' +
+             'c:\\Windows\\System32\\startnet.cmd',
+             stdout=api.json.output({'stdout_stderr': {
+                 'Success': True,
+             }})) + api.step_data(
+                 'execute config win10_2020_x64.offline winpe customization ' +
+                 'offline_winpe_2020_x64.PowerShell> Add file ' +
+                 '[CACHE]/CIPDPkgs/infra_internal/labs/drivers/microsoft/' +
+                 'windows_adk/winpe/winpe-dot3svc/latest/WinPE-Dot3Svc.cab',
+                 stdout=api.json.output({
+                     'stdout_stderr': {
+                         'Success': False,
+                         'ErrorInfo': {
+                             'Message': 'Failed to do stuff',
+                         },
+                     }
+                 })) +
+         api.step_data(
+             'execute config win10_2020_x64.offline winpe customization ' +
+             'offline_winpe_2020_x64.Unmount wim.PowerShell> chmod ' +
+             '[CLEANUP]/Mount-WindowsImage',
+             stdout=api.json.output({
+                 'stdout_stderr': {},
+             })) +
          api.step_data(
              'execute config win10_2020_x64.offline winpe ' +
              'customization offline_winpe_2020_x64.Unmount wim.PowerShell> ' +
@@ -105,7 +164,7 @@ def GenTests(api):
                       files=[
                           wib.AddFile(
                               name='add_startnet_file',
-                              src='cipd_startnet_path>',
+                              local_src='cipd_startnet_path>',
                               dst='C:\\Windows\\System32\\startnet.cmd',
                           )
                       ])
