@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "158753ca_ad41fa46",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-19T20:49:08Z",
+      "side": 1,
+      "message": "So that will work for this patchset. But we will end up going back to this because there is also offline_os_customization at https://source.corp.google.com/chromium_infra/recipes/recipes/windows_image_builder/windows_image_builder.proto;l\u003d20?q\u003dwindows_image_builder.proto",
+      "parentUuid": "ddde9cca_c2964aa2",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0197579e_6f6fface",
         "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
         "patchSetId": 1
