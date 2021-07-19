@@ -16,6 +16,24 @@
       "message": "CQ is broken?",
       "revId": "6aca5eb8a861896b38ae59c74005681a85fc716c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b641ddc4_d15197cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-07-19T03:12:24Z",
+      "side": 1,
+      "message": "made https://github.com/bazelbuild/remote-apis-sdks/pull/371",
+      "parentUuid": "57decc53_f5d6599e",
+      "revId": "6aca5eb8a861896b38ae59c74005681a85fc716c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
