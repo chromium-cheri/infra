@@ -23,7 +23,7 @@ var dutPlansCases = []struct {
 		&tlw.Dut{
 			SetupType: tlw.DUTSetupTypeDefault,
 		},
-		[]string{PlanRepairDUT},
+		[]string{PlanCrOSRepair},
 	},
 	{
 		"default with servo",
@@ -31,21 +31,14 @@ var dutPlansCases = []struct {
 			SetupType: tlw.DUTSetupTypeDefault,
 			ServoHost: &tlw.ServoHost{},
 		},
-		[]string{PlanRepairServo, PlanRepairDUT},
+		[]string{PlanServoRepair, PlanCrOSRepair},
 	},
 	{
 		"labstation",
 		&tlw.Dut{
 			SetupType: tlw.DUTSetupTypeLabstation,
 		},
-		[]string{PlanRepairLabstation},
-	},
-	{
-		"jetstream",
-		&tlw.Dut{
-			SetupType: tlw.DUTSetupTypeJetstream,
-		},
-		[]string{PlanRepairServo, PlanRepairJetstream},
+		[]string{PlanLabstationRepair},
 	},
 }
 
