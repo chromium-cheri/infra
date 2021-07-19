@@ -132,8 +132,11 @@ func TestCreateProjectBuildspec(t *testing.T) {
 		},
 		nil,
 	)
-
-	gerrit.MockGitiles = gitilesMock
+	mockMap := map[string]gitilespb.GitilesClient{
+		chromeInternalHost: gitilesMock,
+		chromeExternalHost: gitilesMock,
+	}
+	gc := gerrit.NewTestClient(mockMap)
 
 	expectedWrites := map[string][]byte{
 		"gs://chromeos-galaxy/buildspecs/" + buildspec:          []byte(pinnedLocalManifestXML),
@@ -149,5 +152,5 @@ func TestCreateProjectBuildspec(t *testing.T) {
 		program:   program,
 		project:   project,
 	}
-	assert.NilError(t, b.CreateProjectBuildspec(nil, f))
+	assert.NilError(t, b.CreateProjectBuildspec(nil, f, gc))
 }
