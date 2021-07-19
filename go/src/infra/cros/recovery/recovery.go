@@ -11,8 +11,9 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cros/recovery/internal/config"
+	"infra/cros/recovery/internal/engine"
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/loader"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/tlw"
@@ -36,7 +37,14 @@ func Run(ctx context.Context, args *RunArgs) error {
 	// Get resources involved.
 	resources, err := args.Access.ListResourcesForUnit(ctx, args.UnitName)
 	if err != nil {
-		return errors.Annotate(err, "run recovery").Err()
+		return errors.Annotate(err, "run recovery %q", args.UnitName).Err()
+	}
+	config, err := loader.LoadConfiguration(ctx, DefaultConfig())
+	if err != nil {
+		return errors.Annotate(err, "run recovery %q", args.UnitName).Err()
+	}
+	if len(config.GetPlans()) == 0 {
+		return errors.Reason("run recovery %q: no plans provided by configuration", args.UnitName).Err()
 	}
 	// Keep track of fail to run resources.
 	var errs []error
@@ -47,28 +55,31 @@ func Run(ctx context.Context, args *RunArgs) error {
 			return errors.Annotate(err, "run recovery %q", resource).Err()
 		}
 		log.Debug(ctx, "Resource %q: received DUT %q info", resource, dut.Name)
-		// TODO(otabek@): Generate list of plans based task name and DUT info.
-		plans, err := config.LoadPlans(ctx, dutPlans(dut), args.ConfigReader)
-		if err != nil {
-			return errors.Annotate(err, "run recovery %q", dut.Name).Err()
+		planNames := dutPlans(dut)
+		log.Info(ctx, "Run recovery %q: will be used %s plans.", dut.Name, planNames)
+		for _, planName := range planNames {
+			if _, ok := config.GetPlans()[planName]; !ok {
+				return errors.Reason("run recovery %q: plan %q not found in configuration", dut.Name, planName).Err()
+			}
 		}
 		// Creating one run argument for each resource.
-		ea := &execs.RunArgs{
+		execArgs := &execs.RunArgs{
 			DUT:    dut,
 			Access: args.Access,
 		}
-		for ip, p := range plans {
-			if err := p.Run(ctx, ea); err != nil {
-				log.Error(ctx, "Plan %q: fail. Error: %s", p.Name, err)
-				if p.AllowFail {
-					if ip == len(plans)-1 {
-						log.Debug(ctx, "Ignore error as plan %q is allowed to fail.", p.Name)
+		for ip, planName := range planNames {
+			plan := config.GetPlans()[planName]
+			if err := engine.Run(ctx, planName, plan, execArgs); err != nil {
+				log.Error(ctx, "Plan %q: fail. Error: %s", planName, err)
+				if plan.GetAllowFail() {
+					if ip == len(planNames)-1 {
+						log.Debug(ctx, "Ignore error as plan %q is allowed to fail.", planName)
 					} else {
-						log.Debug(ctx, "Continue to next plan as %q is allowed to fail.", p.Name)
+						log.Debug(ctx, "Continue to next plan as %q is allowed to fail.", planName)
 					}
 				} else {
 					errs = append(errs, err)
-					log.Debug(ctx, "Resource %q: finished with error: %s.", dut.Name, err)
+					log.Debug(ctx, "Resource %q: finished with error: %s.", planName, err)
 					if ir != len(resources)-1 {
 						log.Debug(ctx, "Continue to the next resource.")
 					}
@@ -97,6 +108,7 @@ type RunArgs struct {
 	Logger logger.Logger
 }
 
+// verify verifies input arguments.
 func (a *RunArgs) verify() error {
 	if a == nil {
 		return errors.Reason("is empty").Err()
@@ -111,10 +123,12 @@ func (a *RunArgs) verify() error {
 // List of predefined plans.
 // TODO(otabek@): Update list of plans and mapping with final version.
 const (
-	PlanRepairDUT        = "repair_dut"
-	PlanRepairServo      = "repair_servo"
-	PlanRepairLabstation = "repair_labstation"
-	PlanRepairJetstream  = "repair_jetstream"
+	PlanCrOSRepair       = "cros_deploy"
+	PlanCrOSDeploy       = "cros_deploy"
+	PlanCrOSAudit        = "cros_audit"
+	PlanLabstationRepair = "labstation_repair"
+	PlanLabstationDeploy = "labstation_repair"
+	PlanServoRepair      = "servo_repair"
 )
 
 // dutPlans creates list of plans for DUT.
@@ -127,14 +141,12 @@ func dutPlans(dut *tlw.Dut) []string {
 	var plans []string
 	switch dut.SetupType {
 	case tlw.DUTSetupTypeLabstation:
-		plans = append(plans, PlanRepairLabstation)
-	case tlw.DUTSetupTypeJetstream:
-		plans = append(plans, PlanRepairServo, PlanRepairJetstream)
+		plans = append(plans, PlanLabstationRepair)
 	default:
 		if dut.ServoHost != nil {
-			plans = append(plans, PlanRepairServo)
+			plans = append(plans, PlanServoRepair)
 		}
-		plans = append(plans, PlanRepairDUT)
+		plans = append(plans, PlanCrOSRepair)
 	}
 	return plans
 }
