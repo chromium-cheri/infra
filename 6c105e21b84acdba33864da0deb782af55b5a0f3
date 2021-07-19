@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59a9936_f727b5cd",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/annotations.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-07-19T00:44:17Z",
+      "side": 1,
+      "message": "We should document the \"filtering\" effect in the comments.\nAnd maybe rename the function to \"createMonorialProjectChunksMapping\" to make it obvious that this function will filter out buganizer bugs.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 96
+      },
+      "revId": "6c105e21b84acdba33864da0deb782af55b5a0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
