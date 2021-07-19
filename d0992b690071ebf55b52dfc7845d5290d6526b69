@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f991fe_53660aff",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:32:06Z",
+      "side": 1,
+      "message": "Please add in a comment that this alias for `execs.Exist` exists so that it can be changed in tests.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "d0992b690071ebf55b52dfc7845d5290d6526b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd73353_e6aa9aee",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:32:06Z",
+      "side": 1,
+      "message": "it -\u003e whether",
+      "range": {
+        "startLine": 51,
+        "startChar": 59,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "d0992b690071ebf55b52dfc7845d5290d6526b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57516c38_63863512",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:32:06Z",
+      "side": 1,
+      "message": "missed -\u003e missing*",
+      "range": {
+        "startLine": 51,
+        "startChar": 38,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "d0992b690071ebf55b52dfc7845d5290d6526b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45c8d4a_526a9835",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:32:06Z",
+      "side": 1,
+      "message": "Please replace this with the following so that other tests are not disturbed.\n\n```\noldExecsExist :\u003d execsExist\nexecsExist \u003d ...\ndefer func() {\n   execsExist \u003d oldExecsExist\n}\n```",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 2
+      },
+      "revId": "d0992b690071ebf55b52dfc7845d5290d6526b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e49a21_777e2af1",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T18:32:06Z",
+      "side": 1,
+      "message": "This test cannot be parallel because it changes `execsExist`.\n\nPlease add a comment like the following\n\n```\n// t.Parallel() -- Test cannot be parallel because it modifies a global variable\n```",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 13
+      },
+      "revId": "d0992b690071ebf55b52dfc7845d5290d6526b69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
