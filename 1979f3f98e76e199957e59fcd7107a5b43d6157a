@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddde9cca_c2964aa2",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-19T17:06:45Z",
+      "side": 1,
+      "message": "Yes, it would be functionally the same but IMO it would be easier to read and maintain. This practice is well articulated here: go/tott/553",
+      "parentUuid": "462d6db4_e5a5f52c",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0197579e_6f6fface",
         "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "It\u0027s because the config doesn\u0027t contain arch currently(unspecified). Making that change will fail all jobs on the current builder. I\u0027ll update the config in a follow up CL to fix this\n\nhttps://source.corp.google.com/chops_infra_internal/data/config/configs/win10-image/images.star",
       "parentUuid": "0197579e_6f6fface",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 55,
+        "endChar": 56
+      },
+      "revId": "1979f3f98e76e199957e59fcd7107a5b43d6157a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a4142f_b557fbf3",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-19T17:06:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c946bdf5_e242d79f",
       "range": {
         "startLine": 54,
         "startChar": 10,
