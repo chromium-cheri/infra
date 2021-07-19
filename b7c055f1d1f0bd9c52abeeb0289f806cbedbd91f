@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "550609a9_1a0b79e2",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-19T23:12:27Z",
+      "side": 1,
+      "message": "No, always at list Dut repair",
+      "parentUuid": "0a06f643_eb7840ae",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49483a0a_e8f292d9",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-19T22:03:11Z",
       "side": 1,
       "message": "Please check whether `planName` exists in `config.GetPlans()`.",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8cf2a8_5e38f0d5",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-19T23:12:27Z",
+      "side": 1,
+      "message": "that is on line 60",
+      "parentUuid": "49483a0a_e8f292d9",
       "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
