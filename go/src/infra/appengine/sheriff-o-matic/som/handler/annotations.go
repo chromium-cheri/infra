@@ -264,6 +264,9 @@ func (ah *AnnotationHandler) RefreshAnnotationsHandler(ctx *router.Context) {
 func createProjectChunksMapping(bugs []model.MonorailBug, chunkSize int) map[string][][]string {
 	projectIDToBugIDMap := make(map[string][]string)
 	for _, bug := range bugs {
+		if bug.ProjectID == "b" { // Do not query buganizer bugs in Monorail
+			continue
+		}
 		if bugList, ok := projectIDToBugIDMap[bug.ProjectID]; ok {
 			projectIDToBugIDMap[bug.ProjectID] = append(bugList, bug.BugID)
 		} else {
