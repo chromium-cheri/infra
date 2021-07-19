@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a06f643_eb7840ae",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T22:03:11Z",
+      "side": 1,
+      "message": "Can planNames have length zero?",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49483a0a_e8f292d9",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T22:03:11Z",
+      "side": 1,
+      "message": "Please check whether `planName` exists in `config.GetPlans()`.",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1f0ce8_73192c25",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-19T22:03:11Z",
+      "side": 1,
+      "message": "Please compute the last index outside the loop.",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
