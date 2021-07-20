@@ -55,7 +55,16 @@ service Karte {
 // CreateActionRequest creates a single action.
 message CreateActionRequest {
   // An action is the action record being created.
+<<<<<<< HEAD
   chromeos.karte.Action action = 1 [
+||||||| parent of bb75fb7679 ([karte] Add Fields to CreateAction API)
+  Action action = 1 [
+=======
+  //
+  // An action, internally, contains a received_time timestamp that is
+  // managed by Karte. This field will be overwritten.
+  Action action = 1 [
+>>>>>>> bb75fb7679 ([karte] Add Fields to CreateAction API)
     (google.api.field_behavior) = REQUIRED
   ];
 }
