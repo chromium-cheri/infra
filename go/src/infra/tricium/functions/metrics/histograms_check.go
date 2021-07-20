@@ -26,38 +26,41 @@ import (
 )
 
 const (
-	category            = "Metrics"
-	dateFormat          = "2006-01-02"
-	dateMilestoneFormat = "2006-01-02T15:04:05"
-	histogramEndTag     = "</histogram>"
-	obsoleteStartTag    = "<obsolete"
-	obsoleteEndTag      = "</obsolete>"
-	ownerStartTag       = "<owner"
-	ownerEndTag         = "</owner"
+	category                = "Metrics"
+	dateFormat              = "2006-01-02"
+	dateMilestoneFormat     = "2006-01-02T15:04:05"
+	histogramEndTag         = "</histogram>"
+	histogramSuffixesEndTag = "</histogram_suffixes>"
+	obsoleteStartTag        = "<obsolete"
+	obsoleteEndTag          = "</obsolete>"
+	ownerStartTag           = "<owner"
+	ownerEndTag             = "</owner"
 
-	oneOwnerError            = `[WARNING] It's preferred to list at least two owners, where the second is often a team mailing list or a src/path/to/OWNERS reference: https://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#Owners.`
-	firstOwnerTeamError      = `[WARNING] Please list an individual as the primary owner for this metric: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
-	oneOwnerTeamError        = `[WARNING] Please list an individual as the primary owner for this metric. Note that it's preferred to list at least two owners, where the second is often a team mailing list or a src/path/to/OWNERS reference: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
-	noExpiryError            = `[ERROR] Please specify an expiry condition for this histogram: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	obsoleteNoExpiryError    = `[WARNING] Please set the expires_after date to be the current milestone`
-	badExpiryError           = `[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	pastExpiryWarning        = `[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?`
-	farExpiryWarning         = `[WARNING] It's a best practice to choose an expiry that is at most one year out: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	neverExpiryInfo          = `[INFO] The expiry should only be set to "never" in rare cases. Please double-check that this use of "never" is appropriate: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	neverExpiryError         = `[ERROR] The expiry should only be set to "never" in rare cases. If you believe this use of "never" is appropriate, you must include an XML comment describing why, such as <!-- expires-never: "heartbeat" metric (internal: go/uma-heartbeats) -->: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
-	milestoneFailure         = `[WARNING] Tricium failed to fetch milestone branch date. Please double-check that this milestone is correct, because the tool is currently not able to check for you.`
-	obsoleteDateError        = `[WARNING] When marking a histogram as <obsolete>, please document when the histogram was removed, either as a date including a 2-digit month and 4-digit year, or a milestone in MXX format.`
-	unitsMicrosecondsWarning = `[WARNING] Histograms with units="microseconds" should document whether the metrics is reported for all users or only users with high-resolution clocks. Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. TimeTicks::IsHighResolution()) may cause the metric to have an abnormal distribution.`
-	removedHistogramError    = `[ERROR] Do not delete metadata from histograms.xml. Instead, mark unused histograms as <obsolete>, and include the date or milestone when they were removed. (It's ok to delete metadata for histograms that were never recorded, e.g., to fix a typo in the name.) https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries. (You don't need to move newly marked obsolete histograms to obsolete_histograms.xml. However, if you *have* moved histograms across files or converted existing histograms to variants of a patterned one, you'll see this message as a false-positive; feel free to ignore it in that case.)`
-	addedNamespaceWarning    = `[WARNING] Are you sure you want to add the namespace %s to histograms.xml? For most new histograms, it's appropriate to re-use one of the existing top-level histogram namespaces. For histogram names, the namespace is defined as everything preceding the first dot '.' in the name.`
-	singleElementEnumWarning = `[WARNING] It looks like this is an enumerated histogram that contains only a single bucket. UMA metrics are difficult to interpret in isolation, so please either add one or more additional buckets that can serve as a baseline for comparison, or document what other metric should be used as a baseline during analysis. https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#enum-histograms.`
+	oneOwnerError              = `[WARNING] It's preferred to list at least two owners, where the second is often a team mailing list or a src/path/to/OWNERS reference: https://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#Owners.`
+	firstOwnerTeamError        = `[WARNING] Please list an individual as the primary owner for this metric: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
+	oneOwnerTeamError          = `[WARNING] Please list an individual as the primary owner for this metric. Note that it's preferred to list at least two owners, where the second is often a team mailing list or a src/path/to/OWNERS reference: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Owners.`
+	noExpiryError              = `[ERROR] Please specify an expiry condition for this histogram: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	obsoleteNoExpiryError      = `[WARNING] Please set the expires_after date to be the current milestone`
+	badExpiryError             = `[ERROR] Could not parse histogram expiry. Please format as YYYY-MM-DD or MXX: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	pastExpiryWarning          = `[WARNING] This expiry date is in the past. Did you mean to set an expiry date in the future?`
+	farExpiryWarning           = `[WARNING] It's a best practice to choose an expiry that is at most one year out: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	neverExpiryInfo            = `[INFO] The expiry should only be set to "never" in rare cases. Please double-check that this use of "never" is appropriate: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	neverExpiryError           = `[ERROR] The expiry should only be set to "never" in rare cases. If you believe this use of "never" is appropriate, you must include an XML comment describing why, such as <!-- expires-never: "heartbeat" metric (internal: go/uma-heartbeats) -->: https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Histogram-Expiry.`
+	milestoneFailure           = `[WARNING] Tricium failed to fetch milestone branch date. Please double-check that this milestone is correct, because the tool is currently not able to check for you.`
+	obsoleteDateError          = `[WARNING] When marking a histogram as <obsolete>, please document when the histogram was removed, either as a date including a 2-digit month and 4-digit year, or a milestone in MXX format.`
+	unitsMicrosecondsWarning   = `[WARNING] Histograms with units="microseconds" should document whether the metrics is reported for all users or only users with high-resolution clocks. Note that reports from clients with low-resolution clocks (i.e. on Windows, ref. TimeTicks::IsHighResolution()) may cause the metric to have an abnormal distribution.`
+	removedHistogramError      = `[ERROR] Do not delete metadata from histograms.xml. Instead, mark unused histograms as <obsolete>, and include the date or milestone when they were removed. (It's ok to delete metadata for histograms that were never recorded, e.g., to fix a typo in the name.) https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#Cleaning-Up-Histogram-Entries. (You don't need to move newly marked obsolete histograms to obsolete_histograms.xml. However, if you *have* moved histograms across files or converted existing histograms to variants of a patterned one, you'll see this message as a false-positive; feel free to ignore it in that case.)`
+	addedNamespaceWarning      = `[WARNING] Are you sure you want to add the namespace %s to histograms.xml? For most new histograms, it's appropriate to re-use one of the existing top-level histogram namespaces. For histogram names, the namespace is defined as everything preceding the first dot '.' in the name.`
+	singleElementEnumWarning   = `[WARNING] It looks like this is an enumerated histogram that contains only a single bucket. UMA metrics are difficult to interpret in isolation, so please either add one or more additional buckets that can serve as a baseline for comparison, or document what other metric should be used as a baseline during analysis. https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#enum-histograms.`
+	SuffixesDeprecationWarning = `[WARNING]: the <histogram_suffixes> syntax is deprecated, %s. See https://chromium.googlesource.com/chromium/src/+/HEAD/tools/metrics/histograms/README.md#patterned-histograms.`
 )
 
 var (
-	// We need a pattern for matching the histogram start tag because
-	// there are other tags that share the "histogram" prefix like "histogram-suffixes"
-	histogramStartPattern     = regexp.MustCompile(`^<histogram($|\s|>)`)
-	neverExpiryCommentPattern = regexp.MustCompile(`^<!--\s?expires-never`)
+	// We need a pattern for matching the histogram and histogram_suffixes start tag because
+	// there are other tags in the file like "variants"
+	histogramStartPattern         = regexp.MustCompile(`^<histogram($|\s|>)`)
+	histogramSuffixesStartPattern = regexp.MustCompile(`^<histogram_suffixes($|\s|>)`)
+	neverExpiryCommentPattern     = regexp.MustCompile(`^<!--\s?expires-never`)
 	// Match date patterns of format YYYY-MM-DD.
 	expiryDatePattern      = regexp.MustCompile(`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$`)
 	expiryMilestonePattern = regexp.MustCompile(`^M([0-9]{2,3})$`)
@@ -160,6 +163,49 @@ func analyzeHistogramFile(f io.Reader, filePath, prevDir string, filesChanged *d
 	// Identify if any histograms were removed.
 	allComments = append(allComments, findRemovedHistograms(filePath, newHistograms, oldHistograms)...)
 	allComments = append(allComments, findAddedNamespaces(filePath, newNamespaces, oldNamespaces, namespaceLineNums)...)
+	return showAllComments(allComments)
+}
+
+func analyzeHistogramSuffixesFile(f io.Reader, filePath string, filesChanged *diffsPerFile) []*tricium.Data_Comment {
+	log.Printf("ANALYZING File: %s", filePath)
+	var allComments []*tricium.Data_Comment
+	// histogramSuffixesStart is the starting line number for the current <histogram_suffixes>.
+	// Using -1 to indicate we're not in a <hisotogram_suffixes> block.
+	histogramSuffixesStart := -1
+	// The number of lines the current <histogram_suffixes> is changed.
+	histogramSuffixesChangedLines := 0
+	linesChanged := filesChanged.addedLines[filePath]
+	scanner := bufio.NewScanner(f)
+	lineNum := 1
+	changedIndex := 0
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		if histogramSuffixesStartPattern.MatchString(line) {
+			histogramSuffixesStart = lineNum
+			histogramSuffixesChangedLines = 0
+		}
+		if changedIndex < len(linesChanged) && lineNum == linesChanged[changedIndex] {
+			histogramSuffixesChangedLines++
+			changedIndex++
+		}
+		if histogramSuffixesStart == -1 {
+			lineNum++
+			continue
+		}
+		if strings.HasPrefix(line, histogramSuffixesEndTag) {
+			if histogramSuffixesChangedLines != 0 {
+				// Whether the user is adding a new histogram_suffixes. If the user is adding a
+				// whole new histogram suffixes, we should strongly recommend them to switch
+				// to use patterned histograms instead.
+				addNew := (lineNum - histogramSuffixesStart + 1) == histogramSuffixesChangedLines
+				allComments = append(allComments, createHistogramSuffixesComment(filePath, histogramSuffixesStart, addNew))
+				log.Printf("ADDING Comment at line %d: %s", histogramSuffixesStart, "[WARNING]: Suffixes syntax is obsolete")
+			}
+			histogramSuffixesStart = -1
+			histogramSuffixesChangedLines = 0
+		}
+		lineNum++
+	}
 	return showAllComments(allComments)
 }
 
@@ -303,6 +349,22 @@ func createOwnerComment(message, path string, meta *metadata) *tricium.Data_Comm
 		Path:      path,
 		StartLine: int32(meta.OwnerStartLineNum),
 		EndLine:   int32(meta.tagMap[ownerEndTag]),
+	}
+}
+
+func createHistogramSuffixesComment(path string, lineNum int, addNew bool) *tricium.Data_Comment {
+	var message string
+	if addNew {
+		message = fmt.Sprintf(SuffixesDeprecationWarning, "please use patterned histograms instead")
+	} else {
+		message = fmt.Sprintf(SuffixesDeprecationWarning, "please consider migrating it to patterned histograms")
+	}
+	return &tricium.Data_Comment{
+		Category:  category + "/Suffixes",
+		Message:   message,
+		Path:      path,
+		StartLine: int32(lineNum),
+		EndLine:   int32(lineNum),
 	}
 }
 
