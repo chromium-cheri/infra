@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad364be_0192c075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-20T09:14:39Z",
+      "side": 1,
+      "message": "thank you for tackling this!",
+      "revId": "7a8edcafdc94a7b78fb5bbfdad9fc3d661d92a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82258138_2af6e351",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-20T09:14:39Z",
+      "side": 1,
+      "message": "nit: you can mark this with \n  // Deprecated: ...\n  \nwhich Go doc system will understand and will likely be showed my people\u0027s $EDITOR, too.\n\nhttps://stackoverflow.com/questions/7849663/how-do-you-mark-code-as-deprecated-in-go/36360323",
+      "revId": "7a8edcafdc94a7b78fb5bbfdad9fc3d661d92a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a799d856_adbc8951",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-20T09:14:39Z",
+      "side": 1,
+      "message": "nit-nit: if you don\u0027t specify the capacity, prefer map[..]...{} instead of make(...)",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "7a8edcafdc94a7b78fb5bbfdad9fc3d661d92a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
