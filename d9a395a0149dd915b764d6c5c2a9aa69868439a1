@@ -16,6 +16,24 @@
       "message": "Sorry a bit late here, I feel we need touch the file here as well since reach this point meaning the system rolled back for some reason.(but marker file already got wiped in previous wipe reboot).",
       "revId": "d9a395a0149dd915b764d6c5c2a9aa69868439a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a330206_caab42fe",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-20T19:27:51Z",
+      "side": 1,
+      "message": "Great catch, we should touch the file during setError ontop of starting provisoning.",
+      "parentUuid": "3fc81ef0_4216f343",
+      "revId": "d9a395a0149dd915b764d6c5c2a9aa69868439a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
