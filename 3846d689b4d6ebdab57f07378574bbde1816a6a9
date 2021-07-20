@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e5166e_4c4465aa",
+        "filename": "go/src/infra/cros/cmd/branch_util/branch_util_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-07-20T00:01:59Z",
+      "side": 1,
+      "message": "\u003e \"neccessary\" is a possible misspelling of \"necessary\".\n\nPlease fix.",
+      "parentUuid": "9efeb280_0660e6e7",
+      "range": {
+        "startLine": 483,
+        "startChar": 27,
+        "endLine": 483,
+        "endChar": 37
+      },
+      "revId": "3846d689b4d6ebdab57f07378574bbde1816a6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
