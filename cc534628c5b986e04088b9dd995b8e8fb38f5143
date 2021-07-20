@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a855ac_b5428028",
+        "filename": "3pp/flex/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-20T21:22:18Z",
+      "side": 1,
+      "message": "Probably this would build fine on Mac as well. But if not, it\u0027s fine to leave it as Linux-only.",
+      "revId": "cc534628c5b986e04088b9dd995b8e8fb38f5143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b61a186_ccea4f22",
+        "filename": "3pp/flex/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-20T21:22:18Z",
+      "side": 1,
+      "message": "Since the project is in github it\u0027s probably better to use a \"git\" source. There are some examples in other 3pp.pb files you can adapt.",
+      "revId": "cc534628c5b986e04088b9dd995b8e8fb38f5143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
