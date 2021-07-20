@@ -16,6 +16,24 @@
       "message": "Please update https://chromium.googlesource.com/infra/infra/+/refs/heads/main/infra/config/main.star#28 and https://chromium.googlesource.com/infra/infra/+/refs/heads/main/infra/config/dev.star#15 as well to require 1.27.0 otherwise someone with older version will reformat files back.",
       "revId": "f7a6a2fa3e7b192647a90f308bd8d915eb305ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a82c42_26bcbb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-07-20T23:59:10Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "df757571_6053fddd",
+      "revId": "f7a6a2fa3e7b192647a90f308bd8d915eb305ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
