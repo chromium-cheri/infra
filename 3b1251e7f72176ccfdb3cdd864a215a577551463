@@ -16,6 +16,23 @@
       "message": "Can we push this to the prod as it block deployment? ",
       "revId": "3b1251e7f72176ccfdb3cdd864a215a577551463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78d4b65_ffe85693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-20T19:00:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3b1251e7f72176ccfdb3cdd864a215a577551463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
