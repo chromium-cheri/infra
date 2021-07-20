@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ba2180_98312396",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-20T17:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8cf2a8_5e38f0d5",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1f0ce8_73192c25",
@@ -84,6 +102,24 @@
       "writtenOn": "2021-07-19T22:03:11Z",
       "side": 1,
       "message": "Please compute the last index outside the loop.",
+      "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462ac744_a1f53eee",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-20T17:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1f0ce8_73192c25",
       "revId": "b7c055f1d1f0bd9c52abeeb0289f806cbedbd91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
