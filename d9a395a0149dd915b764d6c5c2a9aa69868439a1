@@ -34,6 +34,24 @@
       "parentUuid": "3fc81ef0_4216f343",
       "revId": "d9a395a0149dd915b764d6c5c2a9aa69868439a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f60d3cd_e2365a27",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-20T19:29:13Z",
+      "side": 1,
+      "message": "Agree, that\u0027s even better.",
+      "parentUuid": "8a330206_caab42fe",
+      "revId": "d9a395a0149dd915b764d6c5c2a9aa69868439a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
