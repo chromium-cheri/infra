@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3e493c_cb158628",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-20T01:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd3e4ed_5fb21bf0",
+      "range": {
+        "startLine": 84,
+        "startChar": 74,
+        "endLine": 84,
+        "endChar": 80
+      },
+      "revId": "717390cabbefc9bc0fb13a52f602a6a2b554f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d73a6fe_689b7032",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T01:46:53Z",
       "side": 1,
       "message": "nit: format issue.",
+      "range": {
+        "startLine": 85,
+        "startChar": 31,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "717390cabbefc9bc0fb13a52f602a6a2b554f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738145c5_03b98570",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-20T01:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d73a6fe_689b7032",
       "range": {
         "startLine": 85,
         "startChar": 31,
