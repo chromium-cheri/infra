@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e4dd5a_0361e8bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-20T20:58:18Z",
+      "side": 1,
+      "message": "It\u0027s a little more than this -- yes it doesn\u0027t contain protobuf.pc, but the bigger issue is that it does not contain the C++ libraries and headers.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "b3c53a12638a48dc0208979a23edff37ba5a49b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
