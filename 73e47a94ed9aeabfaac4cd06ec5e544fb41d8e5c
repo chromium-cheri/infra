@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7d57ad_3cb74a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-20T18:51:43Z",
+      "side": 1,
+      "message": "IIRC this was added because it ends up being imported indirectly via requests (I think?) and ended up popping some warnings to the console in py2 (saying that cryptography was deprecating py2 support, which we know)",
+      "revId": "73e47a94ed9aeabfaac4cd06ec5e544fb41d8e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
