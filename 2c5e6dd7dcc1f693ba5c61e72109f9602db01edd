@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47723ea2_52815c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "Thanks, Weilun!",
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c71241_e3dc1761",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "nit: \"tags\" (plural)",
+      "range": {
+        "startLine": 59,
+        "startChar": 78,
+        "endLine": 59,
+        "endChar": 81
+      },
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1972ccd6_ea08e924",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "I think we can make this function much simpler: If `filesChanged.addedLines[filePath]` for the suffixes file is non-empty, then we can show a single warning on the top added line. WDYT?",
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf16de70_74c65c17",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "My comment above would make it hard to have the flexibility to output these two different messages, but I think that\u0027s ok. We can just include both in the single comment:\n\n\"If you\u0027re adding a new list of suffixes, please use patterned histograms instead. If you\u0027re modifying an existing list of suffixes, please consider migrating that list to use patterned histograms.\"",
+      "range": {
+        "startLine": 357,
+        "startChar": 1,
+        "endLine": 361,
+        "endChar": 2
+      },
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cfdbeb_a51e80c6",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "I\u0027m pretty confused by this test. The patch file – https://chromium-review.googlesource.com/c/infra/infra/+/3040157/1/go/src/infra/tricium/functions/metrics/prevdata/add_new_suffix_diff.patch#6 – looks like it\u0027s only changing a single line... but this test\u0027s name suggests that this is actually adding a new set of suffixes?\n\nI think this is another advantage of simplifying as I suggested in the implementation file – fewer cases to test, and therefore easier to understand the tests.",
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4b2653_27c19073",
+        "filename": "go/src/infra/tricium/functions/metrics/prevdata/add_new_suffix_diff.patch",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-20T20:32:07Z",
+      "side": 1,
+      "message": "nit: Looks like there\u0027s trailing whitespace both here and below on line 12; please omit (unless this is the expected format for a patch file, to have this trailing whitespace?)",
+      "revId": "2c5e6dd7dcc1f693ba5c61e72109f9602db01edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
