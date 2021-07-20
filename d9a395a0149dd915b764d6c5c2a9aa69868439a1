@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc81ef0_4216f343",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-20T18:48:40Z",
+      "side": 1,
+      "message": "Sorry a bit late here, I feel we need touch the file here as well since reach this point meaning the system rolled back for some reason.(but marker file already got wiped in previous wipe reboot).",
+      "revId": "d9a395a0149dd915b764d6c5c2a9aa69868439a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
