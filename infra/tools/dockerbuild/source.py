@@ -26,13 +26,17 @@ from . import concurrency
 from . import util
 
 
-class Source(collections.namedtuple('Source', (
-  'name', # The name of the source.
-  'version', # The version of the source.
-  'download_type', # Type of download function to use.
-  'download_meta', # Arbitrary metadata to pass to download function.
-  'patches', # Short patch names to apply to the source tree.
-  ))):
+class Source(
+    collections.namedtuple(
+        'Source',
+        (
+            'name',  # The name of the source.
+            'version',  # The version of the source.
+            'download_type',  # Type of download function to use.
+            'download_meta',  # Arbitrary metadata to pass to download function.
+            'patches',  # Short patch names to apply to the source tree.
+            'patch_base',  # Base name of patches, defaults to 'name'.
+        ))):
 
   # A registry of all created Source instances.
   _REGISTRY = {}
@@ -93,9 +97,12 @@ class Source(collections.namedtuple('Source', (
 
   def get_patches(self):
     """Return list of patches (full paths) to be applied."""
-    return [os.path.join(util.PATCHES_DIR,
-                         '%s-%s-%s.patch' % (self.name, self.version, x))
-            for x in self.patches]
+    patch_base = self.patch_base or self.name
+    return [
+        os.path.join(util.PATCHES_DIR,
+                     '%s-%s-%s.patch' % (patch_base, self.version, x))
+        for x in self.patches
+    ]
 
 
 class Repository(object):
