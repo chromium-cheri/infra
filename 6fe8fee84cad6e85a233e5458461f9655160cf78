@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9de7c8_daead4da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-20T19:40:13Z",
+      "side": 1,
+      "message": "LGTM overall, but we\u0027ll want to add tests before submitting - Adding dtu@ as a reviewer also. ",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3befb0_16340805",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-20T19:40:13Z",
+      "side": 1,
+      "message": "Nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad64a2a_e7b04f1d",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-20T19:40:13Z",
+      "side": 1,
+      "message": "Nit: Remove railing whitespaces (here and everywhere else below in pink)\n\nYou can configure your VS Code to automatically do this when filed are saved.",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff4a006_db979564",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-20T19:40:13Z",
+      "side": 1,
+      "message": "Let\u0027s add tests for this component - there are two tests we should write for this component: \n\n1. A basic \"renders\" test like this one: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/IssueWizard.test.tsx;l\u003d12\n2. A test that clicks the \"Next\" button, then checks that the activeStep changed. One way to check activeStep is by querying the DOM and checking if the \"Back\" button is no longer disabled since this is logic we\u0027ve already implemented.",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
