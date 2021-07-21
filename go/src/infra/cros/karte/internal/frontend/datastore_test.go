@@ -7,6 +7,7 @@ package frontend
 import (
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -90,6 +91,57 @@ func TestReadSingleObservationEntityFromDatastore(t *testing.T) {
 	}
 	if len(es) != 1 {
 		t.Errorf("unexpected entities: %v", es)
+	}
+}
+
+func TestWriteAndReadObservationEntitiesFromDatastore(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContext()
+	datastore.GetTestable(ctx).Consistent(true)
+	data := []struct {
+		name     string
+		entities []*ObservationEntity
+	}{
+		{
+			"empty",
+			[]*ObservationEntity{},
+		},
+		{
+			"a few observations",
+			[]*ObservationEntity{
+				&ObservationEntity{
+					ID:              "a",
+					ActionID:        "b",
+					MeasurementType: "c",
+				},
+				&ObservationEntity{
+					ID:              "d",
+					ActionID:        "e",
+					MeasurementType: "f",
+					ValueString:     "g",
+				},
+			},
+		},
+	}
+
+	for _, tt := range data {
+		t.Run(tt.name, func(t *testing.T) {
+			if err := PutObservationEntities(ctx, tt.entities...); err != nil {
+				t.Errorf("test case %s %s", tt.name, err)
+			}
+			q := MakeAllObservationEntitiesQuery("")
+			es, err := q.Next(ctx, 100)
+			if err != nil {
+				t.Errorf("test case %s %s", tt.name, err)
+			}
+			if diff := cmp.Diff(tt.entities, es, cmp.AllowUnexported(ObservationEntity{})); diff != "" {
+				if len(es) == 0 && len(tt.entities) == 0 {
+					// Both are tt.entities and es are empty, forgive this case.
+				} else {
+					t.Errorf("test case %s %s", tt.name, diff)
+				}
+			}
+		})
 	}
 }
 
