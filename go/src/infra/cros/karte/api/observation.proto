@@ -4,7 +4,7 @@
 
 syntax = "proto3";
 
-package karte;
+package infra.cros.karte.api;
 
 import "google/api/resource.proto";
 
