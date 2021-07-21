@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b00b46_ffdaad9c",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T17:51:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7de7afe_da99665f",
+      "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f65866_948346ae",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-07-21T16:04:57Z",
       "side": 1,
       "message": "q: do we have cases?",
+      "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294ba8fd_6233f1b5",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T17:51:56Z",
+      "side": 1,
+      "message": "Cases are deferred from the initial implementation.",
+      "parentUuid": "e7f65866_948346ae",
       "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
