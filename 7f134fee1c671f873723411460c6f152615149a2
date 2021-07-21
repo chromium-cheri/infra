@@ -16,6 +16,24 @@
       "message": "jfyi, +bpastene@, who is making similar changes in the chromium recipes for crbug.com/1163797.",
       "revId": "7f134fee1c671f873723411460c6f152615149a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa82cdf_22b25204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-21T01:15:49Z",
+      "side": 1,
+      "message": "ah, nvm. bpastene@, this is unlikely interesting to you, because this is for infra builders only.",
+      "parentUuid": "8aa90cb3_9c3f2de6",
+      "revId": "7f134fee1c671f873723411460c6f152615149a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
