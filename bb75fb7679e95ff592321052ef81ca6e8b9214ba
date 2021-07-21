@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ca1efa_182d046c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/convert_scalars.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T17:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b730ae4_4b10a00c",
+      "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a1f8591_b27f5647",
