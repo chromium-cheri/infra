@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2b84df_b91fbc39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-21T21:39:37Z",
+      "side": 1,
+      "message": "LGTM % a few small nits – thanks, Weilun!",
+      "revId": "1bf1585b9b3cc05788f52acfc99a54fdff64eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b795e00e_6a377164",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-21T21:39:37Z",
+      "side": 1,
+      "message": "nit: I\u0027d add an additional first sentence similar to what you had before:\n\n[WARNING]: The \u003chistogram_suffixes\u003e syntax is deprecated. If you\u0027re adding a new list ...",
+      "range": {
+        "startLine": 54,
+        "startChar": 42,
+        "endLine": 54,
+        "endChar": 43
+      },
+      "revId": "1bf1585b9b3cc05788f52acfc99a54fdff64eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba4bf5f_dac0061e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-21T21:39:37Z",
+      "side": 1,
+      "message": "Optional nit: I think `comments` would be a fine name for this variable given how brief this function is now.",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 16
+      },
+      "revId": "1bf1585b9b3cc05788f52acfc99a54fdff64eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319e5d5b_6363734b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002410
+      },
+      "writtenOn": "2021-07-21T21:39:37Z",
+      "side": 1,
+      "message": "nit: Is this needed? I think it might not be – I don\u0027t think we use an empty patch for any of the tests for the suffixes file.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "1bf1585b9b3cc05788f52acfc99a54fdff64eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
