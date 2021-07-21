@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "73e47a94ed9aeabfaac4cd06ec5e544fb41d8e5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec83c24_34c5587d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-07-21T01:40:26Z",
+      "side": 1,
+      "message": "I looked into it some more and I don\u0027t entirely understand what\u0027s going on, but I think this is safe.\n\nrequests seems to have some weird usage of cryptography where it works just fine without cryptography installed, but if it is installed it will import it in order to warn if it\u0027s the wrong version (??). So if we put cryptography in the spec, then this pre-import is required. But if not, it isn\u0027t. And furthermore, the bootstrap cryptography package is an ancient version which doesn\u0027t have the deprecation warning, so it\u0027s not necessary as the code stands today.\n\nSo the vpython version of this will work fine without the warning, unless we add cryptography as a dependency for some other infra tool, at which point it will stop working. But I\u0027m not worried about this because (a) there\u0027s not much activity in other tools and (b) I plan to upgrade dockerbuild to Python 3 shortly after migrating to vpython, which will obviate the whole thing.",
+      "parentUuid": "4e7d57ad_3cb74a7e",
+      "revId": "73e47a94ed9aeabfaac4cd06ec5e544fb41d8e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
