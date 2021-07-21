@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fc4b87_0d1703c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-21T23:22:33Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "87d375d98efadfeb8cc199be78aad439d814adb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6003e0_55abea94",
+        "filename": "go/src/infra/cros/karte/api/observation.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-21T23:22:33Z",
+      "side": 1,
+      "message": "should have space before [\n\nDid some lint tool do this formatting?  If not, recommend using the formatting in AIP examples:\n\n\n  // The resource name for the book\u0027s author.\n  string author \u003d 2 [(google.api.resource_reference) \u003d {\n    type: \"library.googleapis.com/Author\"\n  }];",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "87d375d98efadfeb8cc199be78aad439d814adb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04630eff_d43e6358",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-21T23:22:33Z",
+      "side": 1,
+      "message": "be consistent with how you refer to names (whether the full package path is included, e.g. chromeos.karte.Observation).  IMO it\u0027s preferred to not use the path within the same package.\n\nTop priority for this CL is consistency with the existing code, which does use the package path (e.g. chromeos.karte.Action), would recommend to clean up in separate CL to not use the path.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "87d375d98efadfeb8cc199be78aad439d814adb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
