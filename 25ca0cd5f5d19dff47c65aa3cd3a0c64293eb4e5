@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668af8d9_7999c26c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-21T20:48:27Z",
+      "side": 1,
+      "message": "lgtm, but as I (just) mentioned in the bug, this verification set is also incorrect for py3 (it has cp27 as part of the tags here). Maybe worth a followup to replace the default set with just a warning on how to set an explicit set in the vpython file?",
+      "revId": "25ca0cd5f5d19dff47c65aa3cd3a0c64293eb4e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
