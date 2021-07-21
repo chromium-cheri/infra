@@ -16,6 +16,24 @@
       "message": "Ideally install.sh should not be downloading anything, as all sources are meant to be cached in CIPD.\n\nThat said, while we have a way to have multiple download URLs for a package, we don\u0027t have any way to do the equivalent for multiple git repos (to my knowledge).  \n\n+Akash any suggestions on this?",
       "revId": "370209038556f119ac91fe27c2c113c8692558a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dc68bd_cc1ec564",
+        "filename": "3pp/tflint/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-07-21T18:47:14Z",
+      "side": 1,
+      "message": "Yeah I was a little stuck on that, I didn\u0027t want to download it as a whole separate package because it\u0027s pretty useless by itself...",
+      "parentUuid": "21be6324_422bcc52",
+      "revId": "370209038556f119ac91fe27c2c113c8692558a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
