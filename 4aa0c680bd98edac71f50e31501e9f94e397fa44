@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4af402_b406561a",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T04:18:58Z",
+      "side": 1,
+      "message": "run*",
+      "range": {
+        "startLine": 44,
+        "startChar": 95,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6f6763_3d3dd967",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T04:18:58Z",
+      "side": 1,
+      "message": "verifiers*",
+      "range": {
+        "startLine": 44,
+        "startChar": 104,
+        "endLine": 44,
+        "endChar": 117
+      },
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
