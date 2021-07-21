@@ -45,6 +45,23 @@
       },
       "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6975a5d_4dfb804f",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-21T06:10:11Z",
+      "side": 1,
+      "message": "More of a discussion rather than a comment: look through the context here, maybe use the term \"skipRecovery\" or \"verifyOnly\"?",
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
