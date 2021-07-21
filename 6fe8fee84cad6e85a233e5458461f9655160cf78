@@ -90,6 +90,41 @@
       "message": "Let\u0027s add tests for this component - there are two tests we should write for this component: \n\n1. A basic \"renders\" test like this one: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/IssueWizard.test.tsx;l\u003d12\n2. A test that clicks the \"Next\" button, then checks that the activeStep changed. One way to check activeStep is by querying the DOM and checking if the \"Back\" button is no longer disabled since this is logic we\u0027ve already implemented.",
       "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7dafc5_b79ae45d",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-21T20:30:57Z",
+      "side": 1,
+      "message": "May also want to check that the correct buttons are disabled.",
+      "parentUuid": "bff4a006_db979564",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fec06f1_ba38e84b",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-21T20:30:57Z",
+      "side": 1,
+      "message": "I think we should remove rtl support here, since the rest of the app doesn\u0027t support it, and it\u0027d end up being confusing. And we\u0027d have to write unit tests for it.",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
