@@ -25,6 +25,8 @@ var (
 type RunArgs struct {
 	DUT    *tlw.Dut
 	Access tlw.Access
+	// CanUseRecovery tells if recovery can be used when needed.
+	CanUseRecovery bool
 }
 
 // Run runs exec function provided by this package by name.

@@ -55,7 +55,7 @@ func (r *recoveryEngine) close() {
 func (r *recoveryEngine) runPlan(ctx context.Context) error {
 	log.Info(ctx, "Plan %q: started", r.planName)
 	for {
-		if err := r.runActions(ctx, r.plan.GetCriticalActions(), true); err != nil {
+		if err := r.runActions(ctx, r.plan.GetCriticalActions(), r.args.CanUseRecovery); err != nil {
 			if startOverTag.In(err) {
 				log.Info(ctx, "Plan %q: received request to start over.", r.planName)
 				r.resetCacheAfterSuccessfulRecoveryAction()
