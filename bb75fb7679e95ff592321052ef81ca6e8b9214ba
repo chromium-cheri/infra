@@ -102,6 +102,24 @@
       "message": "q: is frontend responsible for datastore communication? I though it has to be another package?",
       "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6372c7b6_c2a0260a",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-21T17:47:51Z",
+      "side": 1,
+      "message": "Currently they are all organized under the same package. I may split them later in a refactoring CL.",
+      "parentUuid": "8a1f8591_b27f5647",
+      "revId": "bb75fb7679e95ff592321052ef81ca6e8b9214ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
