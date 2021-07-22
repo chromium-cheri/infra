@@ -70,6 +70,24 @@
       "parentUuid": "d15ecbfb_ab05fa15",
       "revId": "370209038556f119ac91fe27c2c113c8692558a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc747141_57bd0b42",
+        "filename": "3pp/tflint/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-07-22T15:44:02Z",
+      "side": 1,
+      "message": "OK let me try the script source first, I think I can get what I need as tarballs using that \"latest release\" trick in the script above:\nhttps://github.com/terraform-linters/tflint/archive/refs/tags/v0.30.0.tar.gz",
+      "parentUuid": "57d226b6_eb57e990",
+      "revId": "370209038556f119ac91fe27c2c113c8692558a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
