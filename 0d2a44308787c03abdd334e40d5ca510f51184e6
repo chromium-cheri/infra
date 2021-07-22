@@ -33,6 +33,23 @@
       "message": "Note that you\u0027ll need to deploy rdb first then deploy result_adapter for the changes to take effect.\n\nDeployment reference: https://docs.google.com/document/d/1hQecLdKj1Ar_-6x2Gpk0AnPLvELTXgs_Uy-Y2Krx06Y/edit#heading\u003dh.ucqwnu1qxgou",
       "revId": "0d2a44308787c03abdd334e40d5ca510f51184e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809310d9_db8fd1df",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-07-22T02:28:22Z",
+      "side": 1,
+      "message": "In my clustering experiment I needed to be more careful with trucating the googletest results.\n\nMoving from simple truncation to line based truncation reduced the overall number of clusters by ~20%.\n\nI ended up using: IF(CHAR_LENGTH(summary)\u003e1024,REGEXP_REPLACE(SUBSTR(summary, 0, 1024), \u0027\\n[^\\n]*$\u0027, \u0027\u0027), summary)\n\nie if it is \u003e 1024 and there is more than one line, drop the entirety of the last line.",
+      "revId": "0d2a44308787c03abdd334e40d5ca510f51184e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
