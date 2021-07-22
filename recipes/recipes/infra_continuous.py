@@ -226,10 +226,11 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
           ['bundle'],
           venv=True)
 
-    api.python(
-        'infra go tests',
-        api.path['checkout'].join('go', 'test.py'),
-        venv=True)
+    if not is_packager:
+      api.python(
+          'infra go tests',
+          api.path['checkout'].join('go', 'test.py'),
+          venv=True)
 
     for plat in CIPD_PACKAGE_BUILDERS.get(buildername, []):
       options = plat.split(':')
@@ -242,7 +243,7 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
 
       with api.infra_cipd.context(api.path['checkout'], goos, goarch):
         api.infra_cipd.build_without_env_refresh()
-        if 'test' in options:
+        if 'test' in options and not is_packager:
           api.infra_cipd.test()
         if is_packager:
           if api.runtime.is_experimental:
