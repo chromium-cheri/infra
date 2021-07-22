@@ -52,6 +52,24 @@
       "parentUuid": "40dc68bd_cc1ec564",
       "revId": "370209038556f119ac91fe27c2c113c8692558a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d226b6_eb57e990",
+        "filename": "3pp/tflint/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-22T15:36:08Z",
+      "side": 1,
+      "message": "So a possible workaround would be to use a script source, which can return multiple URLs to download. This works if the releases are available as tarballs.\n\nIf not, I think we may have to leave this as-is with a TODO. I\u0027m also hesitant to add another package purely to have it be repackaged, but adding support for multiple git repo sources may be complicated and I don\u0027t want to block you on that.",
+      "parentUuid": "d15ecbfb_ab05fa15",
+      "revId": "370209038556f119ac91fe27c2c113c8692558a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
