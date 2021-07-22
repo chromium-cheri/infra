@@ -51,6 +51,24 @@
       "parentUuid": "a234c025_a3a9f4bf",
       "revId": "ec3e5b2922bb62e7044b88a34147d991cf205bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc94a2f1_5c79f2df",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T19:52:10Z",
+      "side": 1,
+      "message": "No, some CI builders test go code, but don\u0027t actually build any CIPD packages, so there\u0027s no place for `options`. It is all trivial code either way.",
+      "parentUuid": "a234c025_a3a9f4bf",
+      "revId": "ec3e5b2922bb62e7044b88a34147d991cf205bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
