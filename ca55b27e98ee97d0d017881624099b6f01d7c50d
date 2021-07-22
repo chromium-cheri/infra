@@ -34,6 +34,24 @@
       "parentUuid": "600e82b8_dbb70643",
       "revId": "ca55b27e98ee97d0d017881624099b6f01d7c50d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66c4210_0c8f4c02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-22T07:52:41Z",
+      "side": 1,
+      "message": "Oh, I found the vpython spec is https://source.chromium.org/chromium/infra/infra/+/main:go/.vpython;l\u003d2?q\u003d.vpython\u0026sq\u003d\u0026ss\u003dchromium. And checked cfg.Spec.Wheel to make sure:[name:\"infra/python/wheels/pyyaml/${vpython_platform}\" version:\"version:3.12\"]. Using the .vpython in parent directory is an unintended behaviour. I will try to fix the problem, thanks.",
+      "parentUuid": "a500a18a_4ee6b066",
+      "revId": "ca55b27e98ee97d0d017881624099b6f01d7c50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
