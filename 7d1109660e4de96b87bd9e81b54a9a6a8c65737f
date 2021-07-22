@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ef2d9b_06354440",
+        "filename": "go/src/infra/tools/vpython/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-22T15:38:21Z",
+      "side": 1,
+      "message": "\u003e \"enviroment\" is a possible misspelling of \"environment\".\n\nPlease fix.",
+      "parentUuid": "6c6a73ed_99310e11",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7d1109660e4de96b87bd9e81b54a9a6a8c65737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
