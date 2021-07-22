@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a09e66_653a5759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T01:46:15Z",
+      "side": 1,
+      "message": "LGTM, though I\u0027m not sure it would help. But it shouldn\u0027t hurt either and will simplify further debugging.",
+      "revId": "e7cc3b7f2ab5d3d4332e31d758cde40f888f6ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
