@@ -125,6 +125,98 @@
       },
       "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a8ffe0_ebdb40c6",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T23:44:25Z",
+      "side": 1,
+      "message": "output",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fc31f0_f45327b3",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T23:44:25Z",
+      "side": 1,
+      "message": "i take it your using the powershell api here for its logging features event though you dont actually need a powershell environment to run this exe?",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6ebee8_66490319",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T23:44:25Z",
+      "side": 1,
+      "message": "WinPE (Windows Pre-Execution)",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d42445d_57b19312",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T23:44:25Z",
+      "side": 1,
+      "message": "one word, \"winpe\" or \"WinPE\"",
+      "range": {
+        "startLine": 113,
+        "startChar": 19,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
