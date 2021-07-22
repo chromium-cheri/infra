@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d8143e_59112471",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-07-22T21:54:34Z",
+      "side": 1,
+      "message": "Is there any world where we could actually do some introspection on this in the future? I don\u0027t think it\u0027s worth it now, but do you think we could, one day, conceivably be smart about analyzing a diff and marking some properties as not changing anything, for example.",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd1e11c_37abc381",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-07-22T21:54:34Z",
+      "side": 1,
+      "message": "nit: bootstrapping process.",
+      "range": {
+        "startLine": 14,
+        "startChar": 44,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78044eb1_970aef65",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/chromium_bootstrap.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-07-22T21:54:34Z",
+      "side": 1,
+      "message": "Do you expect there to be more than one reason? The YAGNI part of me thinks this should instead just be a field named \"properties_diff_detected\" or whatever.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc4b208_63990723",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/chromium_bootstrap.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-07-22T21:54:34Z",
+      "side": 1,
+      "message": "How general is this go binary? For our case, talking about analyze makes sense. If this is supposed to be very general, then I could see this field being named something like \"properties_diff_present\", and/or mentioning analyze specifically might be a bit too specific to us. I could imagine other projects using this binary, but not using `gn analyze` like we are.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
