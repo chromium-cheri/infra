@@ -46,6 +46,30 @@
       },
       "revId": "e14f7093807be35be35246bb56dc2468feb7b7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3319d38f_6d8b2e71",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T22:35:40Z",
+      "side": 1,
+      "message": "OH I see, you react to whichever thing arrives first. Got it.",
+      "parentUuid": "7cad99fd_8084fac2",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "e14f7093807be35be35246bb56dc2468feb7b7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
