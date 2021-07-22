@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffad7dfa_c7d4382c",
+        "filename": "3pp/libnl/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-22T18:05:31Z",
+      "side": 1,
+      "message": "Some of the docker images we use already have CFLAGS set, so it\u0027s better to append the new option:\n\nexport CFLAGS+\u003d\" -fPIC\"",
+      "revId": "2d4e0b8582f75d13e23c7ddabbed32f819e3a196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7370fa_ab91de63",
+        "filename": "3pp/libnl/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-22T18:05:31Z",
+      "side": 1,
+      "message": "Consider adding the \"-j $(nproc)\" here too, to speed up the build.",
+      "revId": "2d4e0b8582f75d13e23c7ddabbed32f819e3a196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
