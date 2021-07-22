@@ -50,6 +50,24 @@
       "message": "shouldn\u0027t \u0027test in options\u0027 be a sufficient check?",
       "revId": "c929686539d2ac5c8443e8d506deb1f66d633e16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317c9459_8a4c0b94",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-07-22T19:41:53Z",
+      "side": 1,
+      "message": "Right, I\u0027ll just remove \u0027test\u0027 from production builders. Done.",
+      "parentUuid": "636cddb7_19ab27fc",
+      "revId": "c929686539d2ac5c8443e8d506deb1f66d633e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
