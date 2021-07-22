@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c87ab5c_a7761355",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/public_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-07-22T17:25:19Z",
+      "side": 1,
+      "message": "should probably throw these return statuses into the const block",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "95b476fa25d329abc1c568d465b3429556e168cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
