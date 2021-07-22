@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b31089_01037ecd",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/convert_states.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T21:08:30Z",
+      "side": 1,
+      "message": "it is not always fully match of types as some states are shorter and use just part of service",
+      "parentUuid": "471c38a0_1c69420b",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3370da9a_13480f06",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "we need something and single map is good for both directions.",
       "parentUuid": "3370da9a_13480f06",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3b68c9_ab20d423",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/convert_states.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T21:08:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8d7cd82_c20ad91a",
       "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +126,30 @@
       "side": 1,
       "message": "the max peers for now is 4 devices. i expect this cade will move to the lab-service",
       "parentUuid": "c27ae157_01d3ba0b",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1525475_3e87a494",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T21:08:30Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "7a6b127a_761f6da0",
       "range": {
         "startLine": 115,
         "startChar": 12,
