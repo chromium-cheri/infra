@@ -16,6 +16,46 @@
       "message": "Change reviewer to Yiwei as Quinten seems OOO until Oct 1 ",
       "revId": "d98df2991131d07eaede55e32716f2debf2a8c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d55d9aa_65152656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T03:32:19Z",
+      "side": 1,
+      "message": "lgtm % one nit",
+      "revId": "d98df2991131d07eaede55e32716f2debf2a8c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d84744c_93fe1034",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-22T03:32:19Z",
+      "side": 1,
+      "message": "nit nit: is it possible linesChanged is an empty slice? maybe we can be defensive here i.e. `len(linesChanged) \u003e 0`.",
+      "range": {
+        "startLine": 171,
+        "startChar": 55,
+        "endLine": 171,
+        "endChar": 74
+      },
+      "revId": "d98df2991131d07eaede55e32716f2debf2a8c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
