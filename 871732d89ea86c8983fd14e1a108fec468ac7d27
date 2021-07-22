@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f200cfa5_0e13e3bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "This is adding fields to Action rather than CreateAction",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c19e16_d707d5d8",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "nit: I\u0027m personally against Next Tag comments although I don\u0027t think style guides recommend either way.  They add boilerplate to update and don\u0027t provide any value since you have to check manually and/or with tooling whether or not Next Tag comments are present.",
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa64c094_ca4ebf7d",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "create time?  last updated time? modified time?",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a246b23_2f664c3b",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "https://google.aip.dev/126\n\nEnum naming\n\nSUCCESS\nFAIL\n\nno risk of conflict in this namespace",
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfddf6b_7608dd3d",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "suggest either \"reason\" or \"fail_reason\" (or \"message\")\n\n\u0027error_reason\u0027 suggests that the reason is set only when status \u003d\u003d error, which is not a valid status value.",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1793ca_b41e244c",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T00:59:29Z",
+      "side": 1,
+      "message": "Use annotation for this\n\nhttps://google.aip.dev/203#output-only",
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
