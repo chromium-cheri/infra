@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8823e841_46c00400",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T04:39:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3044805",
+      "parentUuid": "fa64c094_ca4ebf7d",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a246b23_2f664c3b",
@@ -101,6 +125,24 @@
       "writtenOn": "2021-07-22T00:59:29Z",
       "side": 1,
       "message": "https://google.aip.dev/126\n\nEnum naming\n\nSUCCESS\nFAIL\n\nno risk of conflict in this namespace",
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd50afc_8f91c02e",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T04:39:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3044805",
+      "parentUuid": "1a246b23_2f664c3b",
       "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "652c2d12_e26bb377",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T04:39:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3044805",
+      "parentUuid": "7cfddf6b_7608dd3d",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb1793ca_b41e244c",
@@ -141,6 +207,24 @@
       "writtenOn": "2021-07-22T00:59:29Z",
       "side": 1,
       "message": "Use annotation for this\n\nhttps://google.aip.dev/203#output-only",
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26dbc6a_3a1dd3d6",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T04:39:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3044805",
+      "parentUuid": "fb1793ca_b41e244c",
       "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
