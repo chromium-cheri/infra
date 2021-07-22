@@ -16,6 +16,115 @@
       "message": "Though Psexec sounds like a good name for this script. It collides with a well known tool in the Windows Eco system that we use Called Psexec.exe.\n\nhttps://docs.microsoft.com/en-us/sysinternals/downloads/psexec\n\nWe might want to consider renaming it to something else. E.g. invoke-powershell.py",
       "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a03c28_585b6040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T17:26:33Z",
+      "side": 1,
+      "message": "Submitting some comments as I go. More on the way.",
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12c5991_9f0f5364",
+        "filename": "recipes/recipe_modules/powershell/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T17:26:33Z",
+      "side": 1,
+      "message": "nit: please change to results \u003d ). res is not a shorthand I have seen used before.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329be128_2af77eb2",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T17:26:33Z",
+      "side": 1,
+      "message": "This is the default behavior. Do you want to call it out?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2463a94_4f33cdb3",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T17:26:33Z",
+      "side": 1,
+      "message": "nit: We could unnest this function by one level if we did the following.\n\nif not logs:\n  # descriptive comment or print goes here.\n  return\n\nfor log in logs:\n  if not os.path.exists(log) and not is_allowed(log):\n    # If the path doesn\u0027t exist and is not a file. Create the dir\n    os.makedirs(log)",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eba37b_7696c372",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-07-22T17:26:33Z",
+      "side": 1,
+      "message": "should we change these to key work args instead of positional to make it easier to add more arguments in the future without breaking the existing implementation do to positioning changes?",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
