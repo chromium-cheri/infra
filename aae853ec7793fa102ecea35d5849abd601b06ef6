@@ -70,6 +70,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88040418_9a0b1e5b",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/chromium_bootstrap.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-22T22:46:23Z",
+      "side": 1,
+      "message": "I don\u0027t know if there\u0027s going to be more than one reason, but I want to provide a message with the details and it doesn\u0027t cost anything to make it repeated instead of single.",
+      "parentUuid": "78044eb1_970aef65",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc4b208_63990723",
@@ -83,6 +107,30 @@
       "writtenOn": "2021-07-22T21:54:34Z",
       "side": 1,
       "message": "How general is this go binary? For our case, talking about analyze makes sense. If this is supposed to be very general, then I could see this field being named something like \"properties_diff_present\", and/or mentioning analyze specifically might be a bit too specific to us. I could imagine other projects using this binary, but not using `gn analyze` like we are.",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6885bfa9_03345131",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/chromium_bootstrap.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-22T22:46:23Z",
+      "side": 1,
+      "message": "This is pretty specific to us. And if some recipe uses this that doesn\u0027t use analyze, then presumably it\u0027s always doing a full build and it can ignore this field.",
+      "parentUuid": "8bc4b208_63990723",
       "range": {
         "startLine": 32,
         "startChar": 28,
