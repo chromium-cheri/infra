@@ -88,6 +88,24 @@
       "parentUuid": "57d226b6_eb57e990",
       "revId": "370209038556f119ac91fe27c2c113c8692558a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55aeaa6_184f4cdc",
+        "filename": "3pp/tflint/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-07-22T22:08:30Z",
+      "side": 1,
+      "message": "*phew* OK got it working.  I use the script source and report the version as the concatenation of the tflint version and the ruleset.",
+      "parentUuid": "fc747141_57bd0b42",
+      "revId": "370209038556f119ac91fe27c2c113c8692558a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
