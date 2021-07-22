@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d104d67a_70db3365",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-22T20:50:25Z",
+      "side": 1,
+      "message": "\u003e \"avaialble\" is a possible misspelling of \"available\".\n\nPlease fix.",
+      "parentUuid": "4df798ed_6953206f",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "62eef6277e587019e8dc716bccb960853de621ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
