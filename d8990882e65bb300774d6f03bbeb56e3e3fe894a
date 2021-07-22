@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4400fe_2be7efde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-22T00:45:36Z",
+      "side": 1,
+      "message": "lgtm w/ change",
+      "revId": "d8990882e65bb300774d6f03bbeb56e3e3fe894a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2361cbbb_f7b19f77",
+        "filename": "go/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-07-22T00:45:36Z",
+      "side": 1,
+      "message": "please use \n\n   with open(...) as f:\n      ctx \u003d json.load(f)\n      \nOtherwise you\u0027ll leak a file handle 😞",
+      "revId": "d8990882e65bb300774d6f03bbeb56e3e3fe894a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
