@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2022664_479486fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-07-22T22:51:15Z",
+      "side": 1,
+      "message": "Property changes are infrequent now, but they\u0027ll be more frequent when we\u0027ve moved more configuration source side, right? Although, if I\u0027m remembering correctly there are two places config data is located. This is more about buildbucket properties than the properties to chromium_tests, right?",
+      "parentUuid": "21ac74bd_66abeb59",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efd1e11c_37abc381",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
