@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3fdfe9bb_e063ca72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-22T04:25:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f200cfa5_0e13e3bc",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "871732d89ea86c8983fd14e1a108fec468ac7d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a2c19e16_d707d5d8",
         "filename": "go/src/infra/cros/karte/api/action.proto",
         "patchSetId": 5
