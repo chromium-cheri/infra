@@ -34,6 +34,24 @@
       "parentUuid": "21be6324_422bcc52",
       "revId": "370209038556f119ac91fe27c2c113c8692558a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15ecbfb_ab05fa15",
+        "filename": "3pp/tflint/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-07-22T01:10:30Z",
+      "side": 1,
+      "message": "I agree that we should try to avoid downloading anything in the build/install script to make things future proof. We have worked on making 3pp builders fetch + build workflow where we\u0027d like to cut any/all network connections during build phase.\n\nAlthough this isn\u0027t enforced anywhere today but expect this to be the case as we move closer to end of 2022 (for BCID L3 compliance).",
+      "parentUuid": "40dc68bd_cc1ec564",
+      "revId": "370209038556f119ac91fe27c2c113c8692558a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
