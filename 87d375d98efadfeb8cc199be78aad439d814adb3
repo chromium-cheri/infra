@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a9d243_6c577127",
+        "filename": "go/src/infra/cros/karte/api/observation.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-22T01:01:54Z",
+      "side": 1,
+      "message": "ack. \u0027metric\u0027? as in \"thing that is measured\".",
+      "parentUuid": "bb193270_a4608f6f",
+      "revId": "87d375d98efadfeb8cc199be78aad439d814adb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04630eff_d43e6358",
         "filename": "go/src/infra/cros/karte/api/service.proto",
         "patchSetId": 7
