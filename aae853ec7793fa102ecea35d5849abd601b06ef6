@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "907c419a_2c44b1cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-22T23:15:05Z",
+      "side": 1,
+      "message": "chromium_tests configuration will be part of properties, I was considering those.",
+      "parentUuid": "e2022664_479486fd",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "aae853ec7793fa102ecea35d5849abd601b06ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efd1e11c_37abc381",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
