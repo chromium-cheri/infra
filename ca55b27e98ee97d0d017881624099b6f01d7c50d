@@ -16,6 +16,24 @@
       "message": "What vpython spec is used for the benchmark? I could imagine the startup time depending on the number of wheels.",
       "revId": "ca55b27e98ee97d0d017881624099b6f01d7c50d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a500a18a_4ee6b066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-22T06:51:54Z",
+      "side": 1,
+      "message": "If I understand the code correctly it should be the default spec. It\u0027s a bit complex so please correct me if I\u0027m wrong:\n\n1. In the BenchmarkStartupOverhead, `os.Executable()` will return the binary for test, which passed into `testCase` structure.\n2. `testCase.getDelegateCommand` will use the test binary to spawn a sub process and call TestMainFunc.\n3. TestMainFunc will detect if it\u0027s spawned, and run `testMainRunDelegate`, which actually pass the arguments to `mainImpl` in `vpython/main.go`.\n4. mainImpl use a default config and act as a normal vpython.\n\nBecause the vpython-root is in the tmp directory (e.g. -vpython-root /tmp/BenchmarkStartupOverhead4282376312/002/vpython377120974). I guess it should be the defualt one?",
+      "parentUuid": "600e82b8_dbb70643",
+      "revId": "ca55b27e98ee97d0d017881624099b6f01d7c50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
