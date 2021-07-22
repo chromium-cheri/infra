@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ff7709_996b9f4b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T02:37:10Z",
+      "side": 1,
+      "message": "done, shored the sentence",
+      "parentUuid": "da6f6763_3d3dd967",
+      "range": {
+        "startLine": 44,
+        "startChar": 104,
+        "endLine": 44,
+        "endChar": 117
+      },
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfeca63b_59d4df54",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T02:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4af402_b406561a",
+      "range": {
+        "startLine": 44,
+        "startChar": 95,
+        "endLine": 44,
+        "endChar": 98
+      },
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6975a5d_4dfb804f",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-07-21T06:10:11Z",
       "side": 1,
       "message": "More of a discussion rather than a comment: look through the context here, maybe use the term \"skipRecovery\" or \"verifyOnly\"?",
+      "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f1ded8_9008017d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-22T02:37:10Z",
+      "side": 1,
+      "message": "made it EnableRecovery, resolved offline",
+      "parentUuid": "e6975a5d_4dfb804f",
       "revId": "4aa0c680bd98edac71f50e31501e9f94e397fa44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
