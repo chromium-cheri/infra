@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "81020308_b6b95818",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Nit: Consider adding something like \"Monorail:\" in front of the commit message - Monorail changes are in a monorepo with lots of non-Monorail related work as well.",
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0f4b3a23_b057a847",
@@ -14,6 +31,184 @@
       "writtenOn": "2021-07-23T19:21:35Z",
       "side": 1,
       "message": "Here is for reference what the changes would look like \nhttps://screenshot.googleplex.com/8y9yHzqwXt9tW2K",
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecf4423_a732ef12",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "This will affect all table elements in Monorail components using this style, not just Markdown tables. For example, the issue list page also uses a \u003ctable\u003e tag. \n\nMD_STYLES and MD_PREVIEW_STYLES are currently used in a few different components including components that don\u0027t have ShadowDOM enabled, so there\u0027s a strong risk that this code could end up affecting non-Markdown elements. \n\nCould we add a class or a parent class to this so these styles only affect Markdown tables?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9524bd98_018d0ed0",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Nit: It seems to me like it would be better to remove this line - We already use var(--chops-font-family) ( https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static/css/chopsui-normal.css;l\u003d63 ) across Monorail\u0027s UI, and it\u0027s not obvious to me why a Markdown table should use a different font from the rest of Monorail.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425fc6b0_07e11fba",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Where does this font size come from? We have a few standardized font sizes used across Monorail: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static/css/chopsui-normal.css;l\u003d99 \n\nUsually it\u0027s best not to use too many different font types in a single application, to maintain visual consistency.",
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abce9794_58cf4919",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Curious about why we chose to use rems for margins here - we don\u0027t use rems a lot in Monorail\u0027s CSS - was this design optimized for mobile viewing as well?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0996098_3fb31942",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Nit: I usually prefer hsla() over rgba() because the HSL system is more human intuitive - it\u0027s easier to understand how to tweak colors if they\u0027re using HSL.\n\nThere are several articles people have written on this if you\u0027re veer curious to learn more. I first learned this trick from the book \"Refactoring UI\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 37,
+        "endLine": 158,
+        "endChar": 56
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60aaceb0_e8427258",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Same as with the table {} declaration - we don\u0027t want these styles to affect non-Markdown tables, so we need to scope them.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 6
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b37bf6a_e2b20033",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Nit: Indent",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c093014_4cff3a1f",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-23T20:28:45Z",
+      "side": 1,
+      "message": "Same comments as above - Let\u0027s try to keep font sizes and styles standardized.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 19
+      },
       "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
