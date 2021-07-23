@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb551d9_dcaa0ef0",
+        "filename": "go/src/infra/cros/tlslib/fake_omaha.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:14:08Z",
+      "side": 1,
+      "message": "nit: \u0026empty.Empty{} is more conventional",
+      "revId": "f3a0037766eedabb6375cc73b52b19189fdb0e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
