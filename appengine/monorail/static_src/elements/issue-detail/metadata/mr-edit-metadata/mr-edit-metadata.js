@@ -811,8 +811,10 @@ export class MrEditMetadata extends connectStore(LitElement) {
   /**
    * Resets the edit form values to their default values.
    */
-  reset() {
+  async reset() {
     this._values = {...this._initialValues};
+    // TODO(dtu, zhangtiff): Remove once all form fields are controlled.
+    await this.updateComplete;
 
     const form = this.querySelector('#editForm');
     if (!form) return;
@@ -997,7 +999,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
         }
       }
 
-      if (this._values.owner !== this.ownerName) {
+      if (this._values.owner !== this._initialValues.owner) {
         result.ownerRef = displayNameToUserRef(this._values.owner);
       }
 
