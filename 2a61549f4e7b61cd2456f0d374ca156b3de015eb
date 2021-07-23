@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d3caef_17d711e9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "AS we do not have data per peer that is just mimic of the data to avoid creating field for counting and then remove it later.\nAdded comments.",
+      "parentUuid": "775cd6b5_a0f42cf9",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d9e0a8_9a8797d0",
@@ -190,6 +208,24 @@
       "writtenOn": "2021-07-23T05:11:14Z",
       "side": 1,
       "message": "GetSchedulingUnit",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b7414e_7c7f295c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d9e0a8_9a8797d0",
       "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478d1d6b_babc372c",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e23d930_d906e1c1",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d43c40f_f69f4c21",
@@ -224,6 +278,24 @@
       "writtenOn": "2021-07-23T05:11:14Z",
       "side": 1,
       "message": "ServoTopology, no need space",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d650832e_819b3d45",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d43c40f_f69f4c21",
       "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -245,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fae4f66_99cafd57",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc62dff_bf6af3a7",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce71c72_9137dfb1",
@@ -258,6 +348,30 @@
       "writtenOn": "2021-07-23T05:11:14Z",
       "side": 1,
       "message": "Recommend move these lines up before ServoHost definition as they are tied to DUT.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 1
+      },
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a045f14_f28abd09",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce71c72_9137dfb1",
       "range": {
         "startLine": 438,
         "startChar": 0,
