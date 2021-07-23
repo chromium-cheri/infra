@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a02170e_40e4485e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-07-23T01:21:27Z",
+      "side": 1,
+      "message": "Does this seem right?\nI ran a led job: https://chromium-swarm.appspot.com/task?d\u003dtrue\u0026id\u003d54e9ba5dd4780a10\n(note that this only deploys result_adapter, doesn\u0027t use it as the change to test.py has not yet landed)",
+      "revId": "cacb79538fcba9764675ed48866a351317bcccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
