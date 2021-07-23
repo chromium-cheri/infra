@@ -50,6 +50,24 @@
       "message": "In my clustering experiment I needed to be more careful with trucating the googletest results.\n\nMoving from simple truncation to line based truncation reduced the overall number of clusters by ~20%.\n\nI ended up using: IF(CHAR_LENGTH(summary)\u003e1024,REGEXP_REPLACE(SUBSTR(summary, 0, 1024), \u0027\\n[^\\n]*$\u0027, \u0027\u0027), summary)\n\nie if it is \u003e 1024 and there is more than one line, drop the entirety of the last line.",
       "revId": "0d2a44308787c03abdd334e40d5ca510f51184e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ded7d13_44c96749",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-07-23T02:10:06Z",
+      "side": 1,
+      "message": "As discussed, truncation is non-reversible and we may want to experiment further. For now I\u0027ll leave this as is and we can perform further truncation on the clustering end.",
+      "parentUuid": "809310d9_db8fd1df",
+      "revId": "0d2a44308787c03abdd334e40d5ca510f51184e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
