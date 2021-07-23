@@ -22,6 +22,30 @@
       },
       "revId": "f92458d2d15773d7a3a6b1e81d4b7f674be8634d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ee027_2725aca1",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T19:00:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcdca1c0_f5d22653",
+      "range": {
+        "startLine": 399,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 5
+      },
+      "revId": "f92458d2d15773d7a3a6b1e81d4b7f674be8634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -195,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b23a791_9a14f34f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T19:00:36Z",
+      "side": 1,
+      "message": "Ok,so the state won\u0027t affect later recover workflow on the btpeers then?",
+      "parentUuid": "14d3caef_17d711e9",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d9e0a8_9a8797d0",
