@@ -23,6 +23,30 @@
       },
       "revId": "7d1109660e4de96b87bd9e81b54a9a6a8c65737f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3fd19e_e9c9a4db",
+        "filename": "go/src/infra/tools/vpython/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-07-23T00:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ef2d9b_06354440",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "7d1109660e4de96b87bd9e81b54a9a6a8c65737f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
