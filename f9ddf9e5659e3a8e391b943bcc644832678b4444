@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bdb88d6_aa1644fe",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "thread is not clearly defined in go, better to talk about concurrency or goroutines.",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2422abe_3b575c02",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "Suggest WriteIfChanged",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a19eac5_29b5383c",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "What is this for? doesn\u0027t seem used?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b5e1e9_7fec70aa",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/build_configs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "be consistent with capitalization, suggest just using nginx.",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052aa95f_10d230a9",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "The UFS polling interval in seconds.  When a change is found, signal nginx and keepalive to reload updated configs.  A value of 0 means to run once and exit.\n\n\nDon\u0027t need to add default value, flags should already include it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 196
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2674a6_750e59bf",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "I think it\u0027s simpler to only check interval once:\n\n if interval \u003d\u003d 0 {\n   return runOnce()\n }\n \n postWriteHook \u003d ...\n for {\n   err :\u003d runOnce()\n   sleep\n }",
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc9640a_2467dfe2",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "Recommend names fetchUFSData() and returns ufsData\n\nufsConf is not UFS config so it\u0027s confusing",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 19
+      },
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5607f2_edad89ed",
+        "filename": "go/src/infra/cros/cmd/caching-backend/conf-creator/signal_proc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-23T20:53:32Z",
+      "side": 1,
+      "message": "If you\u0027re going to use pgrep, you may as well use pgrep/pkill to send the signal",
+      "revId": "f9ddf9e5659e3a8e391b943bcc644832678b4444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
