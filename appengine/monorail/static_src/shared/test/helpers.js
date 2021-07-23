@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import axe from 'axe-core';
+import {fireEvent} from '@testing-library/react';
 
 // TODO(seanmccullough): Move this into crdx/chopsui-npm if we decide this
 // is worth using in other projects.
@@ -39,3 +40,16 @@ export async function auditA11y(element) {
 
   throw new Error(msgs.join('\n'));
 }
+
+/**
+ * Types text into an input field and presses Enter.
+ * @param {MrEditMetadata} element The component that controls the input field.
+ * @param {HTMLInputElement} input The input field to enter text in.
+ * @param {string} value The text to enter in the input field.
+ */
+export async function enterInput(element, input, value) {
+  fireEvent.change(input, {target: {value}});
+  fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
+  await element.updateComplete;
+}
+

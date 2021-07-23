@@ -13,6 +13,7 @@ import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_SUMMARY_PERMISSION,
 } from 'shared/consts/permissions.js';
 import {FIELD_DEF_VALUE_EDIT} from 'reducers/permissions.js';
 import {store, resetState} from 'reducers/base.js';
+import {enterInput} from 'shared/test/helpers.js';
 
 let element;
 
@@ -377,6 +378,7 @@ describe('mr-edit-metadata', () => {
       await enterInput(element, input, 'proj2:123');
       assert.notDeepEqual(element.delta, {});
       assert.equal(element.error, '');
+
       fireEvent.keyDown(input, {key: 'Backspace', code: 'Backspace'});
       await element.updateComplete;
     }
@@ -1062,14 +1064,3 @@ describe('mr-edit-metadata', () => {
   });
 });
 
-/**
- * Types text into an input field and presses Enter.
- * @param {MrEditMetadata} element The component that controls the input field.
- * @param {HTMLInputElement} input The input field to enter text in.
- * @param {string} value The text to enter in the input field.
- */
-async function enterInput(element, input, value) {
-  fireEvent.change(input, {target: {value}});
-  fireEvent.keyDown(input, {key: 'Enter', code: 'Enter'});
-  await element.updateComplete;
-}

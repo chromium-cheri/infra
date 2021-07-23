@@ -3,19 +3,34 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
+import {fireEvent} from '@testing-library/react';
+
 import {MrEditField} from './mr-edit-field.js';
 import {fieldTypes} from 'shared/issue-fields.js';
 
+import {enterInput} from 'shared/test/helpers.js';
+
 
 let element;
+let input;
 
-describe('mr-edit-field', () => {
-  beforeEach(() => {
+describe.only('mr-edit-field', () => {
+  beforeEach(async () => {
     element = document.createElement('mr-edit-field');
     document.body.appendChild(element);
+
+    element.label = 'testInput';
+    await element.updateComplete;
+
+    input = element.querySelector('#testInput');
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await enterInput(element, input, '');
+
+    fireEvent.keyDown(input, {key: 'Backspace', code: 'Backspace'});
+    await element.updateComplete;
+
     document.body.removeChild(element);
   });
 
@@ -28,7 +43,7 @@ describe('mr-edit-field', () => {
     element.initialValues = [];
     await element.updateComplete;
 
-    element.setValue('jackalope');
+    await enterInput(element, input, 'jackalope');
 
     assert.equal(element.value, 'jackalope');
 
@@ -46,23 +61,30 @@ describe('mr-edit-field', () => {
     assert.equal(element.value, 'hello');
   });
 
-  it('initial value does not change after setValue', async () => {
+  it.only('initial value does not change after value set', async () => {
     element.initialValues = ['hello'];
+    element.label = 'testInput';
     await element.updateComplete;
 
-    element.setValue('world');
+    input = element.querySelector('#testInput');
 
-    await element.updateComplete;
+    console.log(input);
+    console.log('before');
+
+    await enterInput(element, input, 'world');
+
+    console.log('after');
 
     assert.deepEqual(element.initialValues, ['hello']);
     assert.equal(element.value, 'world');
   });
 
-  it('input updates when setValue is called', async () => {
+  it('value updates when input is updated', async () => {
     element.initialValues = ['hello'];
     await element.updateComplete;
 
-    element.setValue('world');
+    await enterInput(element, input, 'world');
+
     await element.updateComplete;
 
     assert.equal(element.value, 'world');
@@ -72,9 +94,7 @@ describe('mr-edit-field', () => {
     element.initialValues = ['hello'];
     await element.updateComplete;
 
-    // Simulate user input.
-    element.setValue('jackalope');
-    await element.updateComplete;
+    await enterInput(element, input, 'jackalope');
 
     assert.deepEqual(element.initialValues, ['hello']);
     assert.equal(element.value, 'jackalope');
@@ -84,9 +104,7 @@ describe('mr-edit-field', () => {
     element.initialValues = ['hello'];
     await element.updateComplete;
 
-    // Simulate user input.
-    element.setValue('jackalope');
-    await element.updateComplete;
+    await enterInput(element, input, 'jackalope');
 
     assert.equal(element.value, 'jackalope');
   });
@@ -95,8 +113,7 @@ describe('mr-edit-field', () => {
     // Simulate user input.
     await element.updateComplete;
 
-    element.setValue('jackalope');
-    await element.updateComplete;
+    await enterInput(element, input, 'jackalope');
 
     assert.deepEqual(element.getValuesAdded(), ['jackalope']);
     assert.deepEqual(element.getValuesRemoved(), []);
@@ -108,9 +125,7 @@ describe('mr-edit-field', () => {
     element.initialValues = ['hello'];
     await element.updateComplete;
 
-    // Simulate user input.
-    element.setValue('');
-    await element.updateComplete;
+    await enterInput(element, input, '');
 
     assert.deepEqual(element.getValuesAdded(), []);
     assert.deepEqual(element.getValuesRemoved(), ['hello']);
@@ -120,9 +135,7 @@ describe('mr-edit-field', () => {
     element.initialValues = ['hello'];
     await element.updateComplete;
 
-    // Simulate user input.
-    element.setValue('world');
-    await element.updateComplete;
+    await enterInput(element, input, 'world');
 
     assert.deepEqual(element.getValuesAdded(), ['world']);
   });
@@ -144,9 +157,7 @@ describe('mr-edit-field', () => {
 
     assert.equal(element.value, 'hello');
 
-    // Simulate user input.
-    element.setValue('jackalope');
-    await element.updateComplete;
+    await enterInput(element, input, 'jackalope');
 
     // User input should not be overridden by the initialValue variable.
     assert.equal(element.value, 'jackalope');
