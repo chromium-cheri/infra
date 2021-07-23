@@ -9,6 +9,7 @@ DEPS = [
     'infra_checkout',
     'infra_system',
     'recipe_engine/buildbucket',
+    'recipe_engine/cipd',
     'recipe_engine/context',
     'recipe_engine/file',
     'recipe_engine/path',
@@ -88,6 +89,19 @@ def RunSteps(api, go_version_variant):
   if not (is_deps_roll or is_build_change or is_go_change):
     api.step('skipping Go and CIPD packaging tests', cmd=None)
     return
+
+  # Deploy a version of result_adapter that supports uploading results of golang
+  # tests to resultdb.
+  # test.py below depends on this.
+  ensure_file = api.cipd.EnsureFile()
+  ensure_file.add_package(
+      'infra/tools/result_adapter/${platform}',
+      'git_revision:ee5b84b5066c69d862081c77450fce0e115b48d3')
+  api.cipd.ensure(
+      api.path['start_dir'],
+      ensure_file,
+      name='ensure result_adapter',
+  )
 
   # Some third_party go packages on OSX rely on cgo and thus a configured
   # clang toolchain.
