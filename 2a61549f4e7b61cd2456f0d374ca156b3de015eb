@@ -158,6 +158,114 @@
       },
       "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775cd6b5_a0f42cf9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "Why do we set working state here? say we have two working btpeer, does that always mean btpeer1 and btpeer2 is good?",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d9e0a8_9a8797d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "GetSchedulingUnit",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e23d930_d906e1c1",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "Peripheral devices?(to match with UFS and fleet concept)",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d43c40f_f69f4c21",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "ServoTopology, no need space",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc62dff_bf6af3a7",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "ServoTopologyItem",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce71c72_9137dfb1",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-23T05:11:14Z",
+      "side": 1,
+      "message": "Recommend move these lines up before ServoHost definition as they are tied to DUT.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 1
+      },
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
