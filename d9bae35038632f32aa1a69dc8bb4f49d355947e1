@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65efa03d_643747ea",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-23T18:45:48Z",
+      "side": 1,
+      "message": "Is it possible to deploy the adapter via the bootstrap script of the infra repo? We added a cipd pin of resultdb_adapter in chromium.src.DEPS, because we wanted to make it available not only in bots but also in devs\u0027 workstations.\ni.e., wherever chromium repo is checked out.\n\nI guess we want result_adapter available wherever infra repo is checked out, unless there is a need to limit the availability to infra.try bots only?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 3
+      },
+      "revId": "d9bae35038632f32aa1a69dc8bb4f49d355947e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
