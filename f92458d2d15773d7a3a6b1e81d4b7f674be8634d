@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdca1c0_f5d22653",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T17:13:16Z",
+      "side": 1,
+      "message": "Renamed to root to match of what we using in labpack.",
+      "range": {
+        "startLine": 399,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 5
+      },
+      "revId": "f92458d2d15773d7a3a6b1e81d4b7f674be8634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
