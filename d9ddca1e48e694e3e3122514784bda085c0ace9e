@@ -123,6 +123,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ccadb3f_c4fb9335",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-23T20:52:38Z",
+      "side": 1,
+      "message": "I don\u0027t have a better answer than \"it\u0027s the same styles used for g3 docs\" so whatever changes bring this more inline with Monorial\u0027s style would be fine by me. I\u0027m not a very frontend adept so thanks for all the feedback \u003d)",
+      "parentUuid": "abce9794_58cf4919",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0996098_3fb31942",
         "filename": "appengine/monorail/static_src/shared/shared-styles.js",
         "patchSetId": 1
