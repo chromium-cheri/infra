@@ -21,6 +21,7 @@ By default runs all tests for infra/*.
 from __future__ import absolute_import
 from __future__ import print_function
 import errno
+import json
 import os
 import subprocess
 import sys
@@ -51,6 +52,20 @@ def clean_go_bin():
     os.remove(os.path.join(gobin, p))
 
 
+def use_resultdb():
+  """Checks the luci context to determine if resultdb is configured."""
+  ctx_filename = os.environ.get("LUCI_CONTEXT")
+  if ctx_filename:
+    try:
+      with open(ctx_filename) as ctx_file:
+        ctx = json.load(ctx_file)
+        rdb = ctx.get('resultdb', {})
+        return rdb.get('hostname') and rdb.get('current_invocation')
+    except (OSError, ValueError):
+      return False
+  return False
+
+
 def run_tests(package_root):
   """Runs 'go test <package_root>/...'.
 
@@ -62,8 +77,13 @@ def run_tests(package_root):
     print('Use ./env.py python test.py')
     return 1
   clean_go_bin()
-  proc = subprocess.Popen(['go', 'test', '%s/...' % package_root])
+  command = ['go', 'test', '%s/...' % package_root]
+  if use_resultdb():
+    command = ['result_adapter', 'go', '--'] + command
+  print('Running command: %s'% ' '.join(command))
+  proc = subprocess.Popen(command, stdout=subprocess.PIPE, close_fds=True)
   proc.wait()
+  print(proc.stdout.read())
   return proc.returncode
 
 
