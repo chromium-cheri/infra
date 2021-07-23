@@ -112,19 +112,31 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 		EnableRecovery: args.EnableRecovery,
 	}
 	// TODO(otabek@): Add closing plan logic.
-	lastPlanIndex := len(planNames) - 1
-	for ip, planName := range planNames {
+	for _, planName := range planNames {
+		var resources []string
+		switch planName {
+		case PlanCrOSRepair, PlanCrOSDeploy, PlanLabstationRepair, PlanLabstationDeploy:
+			resources = append(resources, dut.Name)
+		case PlanServoRepair:
+			resources = append(resources, dut.ServoHost.Name)
+		case PlanBluetoothPeerRepair:
+			for _, bp := range dut.BluetoothPeerHosts {
+				resources = append(resources, bp.Name)
+			}
+		case PlanChameleonRepair:
+			resources = append(resources, dut.ChameleonHost.Name)
+		}
 		plan := config.GetPlans()[planName]
-		if err := engine.Run(ctx, planName, plan, execArgs); err != nil {
-			log.Error(ctx, "Run DUT %q plans: plan %q fail. Error: %s", dut.Name, planName, err)
-			if plan.GetAllowFail() {
-				if ip == lastPlanIndex {
-					log.Debug(ctx, "Ignore error as plan %q is allowed to fail.", planName)
+		for _, resource := range resources {
+			execArgs.ResourceName = resource
+			log.Info(ctx, "Run plan %q for %q: started", planName, resource)
+			if err := engine.Run(ctx, planName, plan, execArgs); err != nil {
+				log.Error(ctx, "Run plan %q for %q: fail. Error: %s", resource, planName, err)
+				if plan.GetAllowFail() {
+					log.Debug(ctx, "Run plan %q for %q: ignore error as allowed to fail.", planName, resource)
 				} else {
-					log.Debug(ctx, "Continue to next plan as %q is allowed to fail.", planName)
+					return errors.Annotate(err, "run plan %q for %q", planName, resource).Err()
 				}
-			} else {
-				return errors.Annotate(err, "run dut %q plans", planName).Err()
 			}
 		}
 	}
