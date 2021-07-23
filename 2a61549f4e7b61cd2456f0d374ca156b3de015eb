@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab58741e_4c2c232e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-23T19:34:40Z",
+      "side": 1,
+      "message": "yes, it should fit in it.",
+      "parentUuid": "8b23a791_9a14f34f",
+      "revId": "2a61549f4e7b61cd2456f0d374ca156b3de015eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d9e0a8_9a8797d0",
