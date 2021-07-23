@@ -148,6 +148,43 @@ export const MD_STYLES = css`
   .material-icons.link_off {
     color: var(--chops-field-error-color);
   }
+  table {
+    -webkit-font-smoothing: antialiased;
+    font-family: 'Roboto',sans-serif,'Arial Unicode MS';
+    font-size: 1.0625rem;
+    box-sizing: inherit;
+    border-collapse: collapse;
+    margin: 1rem 0 2.5rem 0;
+    box-shadow: 0 .0625rem .125rem 0 rgba(60,64,67,.30);
+    border: .0625rem solid #e0e0e0;
+    line-height: 1.4;
+  }
+  th {
+      border-bottom: .0625rem solid #e0e0e0;
+      border-right: .0625rem solid #e0e0e0;
+      padding: .5rem;
+      text-align: left;
+      font-weight: 500;
+      color: rgba(0,0,0,.66);
+      background-color: #f5f5f5;
+  }
+  td {
+      border-bottom: .0625rem solid #e0e0e0;
+      border-right: .0625rem solid #e0e0e0;
+      padding: .5rem;
+  }
+  pre {
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    box-sizing: inherit;
+    background-color: rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,.10);
+    border-radius: 2px;
+    overflow-x: auto;
+    padding: .75rem .5rem;
+    font-family: 'Roboto Mono',monospace;
+    font-size: 90%;
+  }
 `;
 
 export const MD_PREVIEW_STYLES = css`
