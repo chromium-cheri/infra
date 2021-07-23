@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e6972587_92a19446",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-23T22:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81020308_b6b95818",
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f4b3a23_b057a847",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-23T20:28:45Z",
       "side": 1,
       "message": "This will affect all table elements in Monorail components using this style, not just Markdown tables. For example, the issue list page also uses a \u003ctable\u003e tag. \n\nMD_STYLES and MD_PREVIEW_STYLES are currently used in a few different components including components that don\u0027t have ShadowDOM enabled, so there\u0027s a strong risk that this code could end up affecting non-Markdown elements. \n\nCould we add a class or a parent class to this so these styles only affect Markdown tables?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91747175_392bd1b0",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-23T22:14:32Z",
+      "side": 1,
+      "message": "we could, we would just have to do some .replace() and insert the new classes",
+      "parentUuid": "5ecf4423_a732ef12",
       "range": {
         "startLine": 151,
         "startChar": 0,
@@ -204,6 +246,30 @@
       "writtenOn": "2021-07-23T20:28:45Z",
       "side": 1,
       "message": "Nit: Indent",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4b003d_0f7d91d7",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-23T22:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b37bf6a_e2b20033",
       "range": {
         "startLine": 162,
         "startChar": 0,
