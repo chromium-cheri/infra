@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5736224_676a939a",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/dut_attribute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-07-24T00:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e375ba7e_6a67de17",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "7dd7b429eda547b63f29cc4e06c47ceb6b005fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41f2c75_414ddb7b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-23T14:05:08Z",
       "side": 1,
       "message": "same comment as above, feels a lot like try { ... } catch {}",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 4
+      },
+      "revId": "7dd7b429eda547b63f29cc4e06c47ceb6b005fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7772a74_521a2b7f",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/dut_attribute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-07-24T00:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41f2c75_414ddb7b",
       "range": {
         "startLine": 78,
         "startChar": 0,
