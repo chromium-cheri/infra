@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a8dcfd_de075063",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T23:43:04Z",
+      "side": 1,
+      "message": "I pulled this from another file \"static_src/shared/convertersV0.js\"",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 207
+      },
+      "revId": "328f7469468f49619b60b0a1ca773488599ab0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e75f2d_fb07c203",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T23:43:04Z",
+      "side": 1,
+      "message": "This fix is good enough for rolling out markdown, but we might want to delve deeper into the issue since across monorail email address that point to users redirect to their user page when clicked. For the purposes of initial launch this I belive is good enough; doubt many users will notice the inconsistence at first.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "328f7469468f49619b60b0a1ca773488599ab0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
