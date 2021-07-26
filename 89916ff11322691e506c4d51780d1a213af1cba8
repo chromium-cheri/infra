@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031f9181_2624a1cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-26T00:34:36Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "89916ff11322691e506c4d51780d1a213af1cba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962374b5_ad10f65e",
+        "filename": "3pp/nsjail/3pp.pb",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-26T00:34:36Z",
+      "side": 1,
+      "message": "I\u0027d recommend the EQ op in version_restriction if this is actually what you want.",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "89916ff11322691e506c4d51780d1a213af1cba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
