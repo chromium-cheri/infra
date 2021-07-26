@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea63cb0_53992a37",
+        "filename": "recipes/recipe_modules/powershell/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12c5991_9f0f5364",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 7
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329be128_2af77eb2",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-22T17:26:33Z",
       "side": 1,
       "message": "This is the default behavior. Do you want to call it out?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6e40f6_1763a2e1",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "329be128_2af77eb2",
       "range": {
         "startLine": 41,
         "startChar": 6,
@@ -150,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c476720_5c9ee704",
+        "filename": "recipes/recipe_modules/powershell/resources/psexec.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a8ffe0_ebdb40c6",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36fc31f0_f45327b3",
@@ -163,6 +235,30 @@
       "writtenOn": "2021-07-22T23:44:25Z",
       "side": 1,
       "message": "i take it your using the powershell api here for its logging features event though you dont actually need a powershell environment to run this exe?",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b3c3dc_3ad0de23",
+        "filename": "recipes/recipe_modules/windows_adk/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Yes, It allows me to get the logs in a single step and powershell doesn\u0027t complain",
+      "parentUuid": "36fc31f0_f45327b3",
       "range": {
         "startLine": 53,
         "startChar": 17,
@@ -196,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f2789a_1c77f6df",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e6ebee8_66490319",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d42445d_57b19312",
@@ -209,6 +329,30 @@
       "writtenOn": "2021-07-22T23:44:25Z",
       "side": 1,
       "message": "one word, \"winpe\" or \"WinPE\"",
+      "range": {
+        "startLine": 113,
+        "startChar": 19,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "d17cc85e54ba4914220998dbb11b88805b8380b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bec9449_909e001d",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-26T22:24:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d42445d_57b19312",
       "range": {
         "startLine": 113,
         "startChar": 19,
