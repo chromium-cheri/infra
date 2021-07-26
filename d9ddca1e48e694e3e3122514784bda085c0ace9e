@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1adace73_58c19971",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cf8b638_2aa71c13",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9524bd98_018d0ed0",
@@ -171,6 +195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d4f6b1c_0ab4233b",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9524bd98_018d0ed0",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 56
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "425fc6b0_07e11fba",
@@ -184,6 +232,24 @@
       "writtenOn": "2021-07-23T20:28:45Z",
       "side": 1,
       "message": "Where does this font size come from? We have a few standardized font sizes used across Monorail: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static/css/chopsui-normal.css;l\u003d99 \n\nUsually it\u0027s best not to use too many different font types in a single application, to maintain visual consistency.",
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10421c9_439d1b03",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425fc6b0_07e11fba",
       "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -283,6 +349,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "600a9300_64155bc8",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fe024f_d5131237",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0996098_3fb31942",
@@ -306,6 +396,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "858ece31_c76a86ef",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0996098_3fb31942",
+      "range": {
+        "startLine": 158,
+        "startChar": 37,
+        "endLine": 158,
+        "endChar": 56
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60aaceb0_e8427258",
@@ -319,6 +433,30 @@
       "writtenOn": "2021-07-23T20:28:45Z",
       "side": 1,
       "message": "Same as with the table {} declaration - we don\u0027t want these styles to affect non-Markdown tables, so we need to scope them.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 6
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72397b6_33e7b9fa",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60aaceb0_e8427258",
       "range": {
         "startLine": 162,
         "startChar": 0,
@@ -389,6 +527,30 @@
       "writtenOn": "2021-07-23T20:28:45Z",
       "side": 1,
       "message": "Same comments as above - Let\u0027s try to keep font sizes and styles standardized.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 19
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f273a1d_92a829ad",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T21:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c093014_4cff3a1f",
       "range": {
         "startLine": 185,
         "startChar": 0,
