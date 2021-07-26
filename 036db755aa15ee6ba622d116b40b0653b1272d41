@@ -16,6 +16,24 @@
       "message": "manually tidied the deps by applying https://crrev.com/c/3046573 and following its doc, i.e.:\n  go mod tidy",
       "revId": "036db755aa15ee6ba622d116b40b0653b1272d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9064cea_797109be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-26T16:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e6f74ff_dff923d2",
+      "revId": "036db755aa15ee6ba622d116b40b0653b1272d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
