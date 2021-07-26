@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cf8b638_2aa71c13",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T17:09:37Z",
+      "side": 1,
+      "message": "I see, in that case I\u0027ll go with the div with the encompassing class, It\u0027ll give us greater control and maintainability of the css for markdown. Thanks for the explanations !",
+      "parentUuid": "e778bdb1_722bdf0b",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9524bd98_018d0ed0",
         "filename": "appengine/monorail/static_src/shared/shared-styles.js",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Cool - to explain rems usually resize according to screensize - (the \"r\" in rem stands for \"responsive\") \n\nI don\u0027t mind using rems too much as long as we test on smaller screensizes. (In Chrome Devtools, you can toggle mobile mode on by clicking the little phone icon)\n\nOtherwise, to be consistent with the rest of Monorail\u0027s CSS, we usually use pixels for sizes. For spacing, it\u0027s not a hard rule, but we like to stick with powers of 2 to help maintain consistent spacing. ie: 1px, 2px, 4px, 8px, etc - using consistent spacing numbers helps keep things lined up.",
       "parentUuid": "7ccadb3f_c4fb9335",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 28
+      },
+      "revId": "d9ddca1e48e694e3e3122514784bda085c0ace9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fe024f_d5131237",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-26T17:09:37Z",
+      "side": 1,
+      "message": "I see, in that case I\u0027ll opt for maintaining the current standard/keeping it homogenised.",
+      "parentUuid": "c0684060_7f2fc5a7",
       "range": {
         "startLine": 157,
         "startChar": 0,
