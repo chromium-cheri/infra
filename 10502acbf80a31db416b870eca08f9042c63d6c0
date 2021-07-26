@@ -45,6 +45,30 @@
       },
       "revId": "10502acbf80a31db416b870eca08f9042c63d6c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e855d427_cd023962",
+        "filename": "python_pb2/luci-go.revision",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-07-26T03:26:15Z",
+      "side": 1,
+      "message": "fix as a separate CL: https://chromium-review.googlesource.com/c/infra/infra/+/3053351",
+      "parentUuid": "4bd943c9_b0b1cd49",
+      "range": {
+        "startLine": 2,
+        "startChar": 59,
+        "endLine": 2,
+        "endChar": 65
+      },
+      "revId": "10502acbf80a31db416b870eca08f9042c63d6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
