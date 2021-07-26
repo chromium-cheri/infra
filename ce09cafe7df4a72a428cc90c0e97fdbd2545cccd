@@ -46,6 +46,30 @@
       },
       "revId": "ce09cafe7df4a72a428cc90c0e97fdbd2545cccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0526496c_71b2ab8d",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-07-26T18:57:24Z",
+      "side": 0,
+      "message": "sth like https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/caching_service.proto;l\u003d33?q\u003ddeprecate%20language:proto\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2Fapi%2Fv1%2Fmodels%2F",
+      "parentUuid": "75fb20d3_7b55646b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "ce09cafe7df4a72a428cc90c0e97fdbd2545cccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
