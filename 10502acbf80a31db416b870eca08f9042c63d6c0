@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf980e34_098d6d8e",
+        "filename": "python_pb2/luci-go.revision",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-07-26T03:25:20Z",
+      "side": 1,
+      "message": "nit: add a brief explanation to the description?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "10502acbf80a31db416b870eca08f9042c63d6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45651ec_2240d280",
+        "filename": "python_pb2/luci-go.revision",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-07-26T03:25:20Z",
+      "side": 1,
+      "message": "nit: main",
+      "range": {
+        "startLine": 2,
+        "startChar": 59,
+        "endLine": 2,
+        "endChar": 65
+      },
+      "revId": "10502acbf80a31db416b870eca08f9042c63d6c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
