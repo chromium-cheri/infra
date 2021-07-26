@@ -16,6 +16,23 @@
       "message": "PTAL, tests fixed on this CL - encountered a few more edge cases that were fixed since dtu@ and I paired as well. ",
       "revId": "d5412a61b2083f362b78f874567b3827a80e8d2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01805cd2_c5e2a0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-26T20:26:40Z",
+      "side": 1,
+      "message": "lgtm, we paired",
+      "revId": "d5412a61b2083f362b78f874567b3827a80e8d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
