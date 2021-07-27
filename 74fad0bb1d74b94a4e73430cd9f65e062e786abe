@@ -33,6 +33,24 @@
       "message": "Assuming this will require a CTP release?",
       "revId": "74fad0bb1d74b94a4e73430cd9f65e062e786abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042fb503_d2300fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-07-27T21:30:56Z",
+      "side": 1,
+      "message": "Yes, I believe so to be released",
+      "parentUuid": "7de46d42_371f03e8",
+      "revId": "74fad0bb1d74b94a4e73430cd9f65e062e786abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
