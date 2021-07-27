@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33f2793_bb2483cc",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-27T18:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e51d268_ac4263ad",
+      "range": {
+        "startLine": 161,
+        "startChar": 31,
+        "endLine": 161,
+        "endChar": 39
+      },
+      "revId": "c112044fdfcf10dedb1b35a4ba8f2e31769864fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3181e2_e757564b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfe2900_b6280d52",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-27T18:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3181e2_e757564b",
+      "range": {
+        "startLine": 166,
+        "startChar": 18,
+        "endLine": 166,
+        "endChar": 24
+      },
+      "revId": "c112044fdfcf10dedb1b35a4ba8f2e31769864fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1c28789_a7bd67ee",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-07-27T15:20:29Z",
       "side": 1,
       "message": "Would using --chops-gray-50 here be sufficient instead of introducing one more color to our palette? I don\u0027t feel strongly about this but wondered if it would make future maintenance easier.",
+      "range": {
+        "startLine": 167,
+        "startChar": 24,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "c112044fdfcf10dedb1b35a4ba8f2e31769864fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a95c30_0cdaece3",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-07-27T18:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c28789_a7bd67ee",
       "range": {
         "startLine": 167,
         "startChar": 24,
