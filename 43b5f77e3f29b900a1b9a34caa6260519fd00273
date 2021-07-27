@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec4464c_89a811bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-07-27T21:51:05Z",
+      "side": 1,
+      "message": "Paired with Kevin on the test failures. We found that all the renderMarkdown() tests are failing because there\u0027s now a wrapper \u003cdiv\u003e in all the output. I suggested that this implied that putting the styling div inside renderMarkdown() wouldn\u0027t be the right abstraction level, and we should instead wrap the output somehow. So we added a \"markdown\" class to all components that call renderMarkdown().",
+      "revId": "43b5f77e3f29b900a1b9a34caa6260519fd00273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
