@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0b6cd04_c8e0df40",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "I think this is the rpm_client level abstraction, and the rpm.On()/Off()/Cycle() can be implemented in DUT/Labstation level of abstraction?",
+      "parentUuid": "e89d8254_a56eca84",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de929c2d_2de09488",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "please sort by recommendations https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#imports",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79161dd7_5507c69f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Assuming it\u0027s standard lib, infra dependency libs(go.chromium.org) and infra libs.",
+      "parentUuid": "de929c2d_2de09488",
       "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b546a89_e149b5f9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac131a8d_562cb21b",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eba27f20_87fcda0e",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "Please add docs",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1eb331_b6ee9b93",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eba27f20_87fcda0e",
       "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +212,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8c95705_d36102df",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "I feel rpm.State may too close to RPMState we already have to describe the if a rpm is working of not.",
+      "parentUuid": "651028e0_5e7cfcc1",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68316a19_e1025988",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e5c1b3_9fd72957",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c39d0a0c_4295479a",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
         "patchSetId": 1
@@ -145,6 +265,24 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "Please add doc.",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f182a4ed_f462e7b3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39d0a0c_4295479a",
       "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a91b2e_8c372428",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de00caa3_ebba82c0",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b92177_e119831e",
@@ -185,6 +347,30 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "/talk/talks",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d7ae55_fde5f53c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b92177_e119831e",
       "range": {
         "startLine": 46,
         "startChar": 18,
@@ -220,6 +406,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d1a5dca_2c3dc859",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Same as one of above comment, trying to make it clear that this set state is different than RPMState we had for repair/metrics purpose.",
+      "parentUuid": "457ad9d9_bdc8ea56",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f60fdf13_dca2fd48",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
         "patchSetId": 1
@@ -231,6 +441,30 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "please merge in one line like\n\n`if err :\u003d c.Run(ctx, call, result); err !\u003d nil {`",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c39653_b0b2b0da",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Good catch!",
+      "parentUuid": "f60fdf13_dca2fd48",
       "range": {
         "startLine": 55,
         "startChar": 1,
@@ -258,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6d7742_c737ef50",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4aea48_53f85f05",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77a9e62_2046e71d",
@@ -271,6 +523,30 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "you do not need create else block",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7927a38_09c3313c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d77a9e62_2046e71d",
       "range": {
         "startLine": 61,
         "startChar": 3,
@@ -304,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8f23fa_0e141b2c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d29721_412923ab",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68eb8418_746933ce",
@@ -327,6 +627,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd212f72_f177a2a9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eb8418_746933ce",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2498f7c9_e01b9b89",
@@ -340,6 +664,30 @@
       "writtenOn": "2021-07-27T01:12:25Z",
       "side": 1,
       "message": "nit: i think here is better use switch \n```\nswitch req.NewState{\ncase PowerStateOn, PowerStateOff, PowerStateCycle:\n    // We are good.\ndefault:\n     return errors.Reason(\"Invalid RPMPowerRequest: Unkown NewState %s.\", req.NewState).Err()\n}",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31432d3_1a054d40",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-27T23:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2498f7c9_e01b9b89",
       "range": {
         "startLine": 80,
         "startChar": 1,
