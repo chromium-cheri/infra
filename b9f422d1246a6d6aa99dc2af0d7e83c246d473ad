@@ -1,0 +1,353 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a2247e_2521bb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "sorry for many comments",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89d8254_a56eca84",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "maybe just rpm?\n\nthe it will be like rpm.On()/rpm.Off()/rpm.Cycle()?",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de929c2d_2de09488",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "please sort by recommendations https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#imports",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac131a8d_562cb21b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "nit: is mo convenient to have `60* time.Second`\n\nPlease add doc where we use why we use it",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba27f20_87fcda0e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "Please add docs",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e5c1b3_9fd72957",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "please provide doc",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651028e0_5e7cfcc1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "maybe just State as usage will be `rpm.State`",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39d0a0c_4295479a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "Please add doc.",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de00caa3_ebba82c0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "just State as request always case what need to set.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b92177_e119831e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "/talk/talks",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457ad9d9_bdc8ea56",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "maybe just SetState to reduce repeat rpm. then usage will be like \n```\nrpm.SetState(ctx, state, options)\nor \nrpm.SetState(ctx, req)\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60fdf13_dca2fd48",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "please merge in one line like\n\n`if err :\u003d c.Run(ctx, call, result); err !\u003d nil {`",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4aea48_53f85f05",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "please add comments that you expect only boolean answer from the service.",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77a9e62_2046e71d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "you do not need create else block",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d29721_412923ab",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "/validate/validates?",
+      "range": {
+        "startLine": 66,
+        "startChar": 19,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eb8418_746933ce",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "a few notes about golang.\n\nMessage in the log start from upper case when message for error is always in lower case to create sequence or messages.\n\nIt is good to  hold template like `method name: what you do or what happened` when generate error and just `method name` when you annotate error\n\nPlease update messages",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2498f7c9_e01b9b89",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-27T01:12:25Z",
+      "side": 1,
+      "message": "nit: i think here is better use switch \n```\nswitch req.NewState{\ncase PowerStateOn, PowerStateOff, PowerStateCycle:\n    // We are good.\ndefault:\n     return errors.Reason(\"Invalid RPMPowerRequest: Unkown NewState %s.\", req.NewState).Err()\n}",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
