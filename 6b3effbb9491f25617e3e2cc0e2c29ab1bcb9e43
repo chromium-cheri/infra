@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a5c5328_6608a446",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-07-27T15:20:29Z",
+      "side": 1,
+      "message": "Alternatively could make this all one line?\nconst wrapped \u003d `\u003cdiv class\u003d\"markdown\"\u003e${converted}\u003c/div\u003e`;",
+      "parentUuid": "e312a54b_a98ae5ad",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 8
+      },
+      "revId": "6b3effbb9491f25617e3e2cc0e2c29ab1bcb9e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de125f17_90fe8cea",
         "filename": "appengine/monorail/static_src/shared/shared-styles.js",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-26T23:45:09Z",
       "side": 1,
       "message": "Nit: ; (I wish we had a CSS linter!)",
+      "range": {
+        "startLine": 155,
+        "startChar": 23,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "6b3effbb9491f25617e3e2cc0e2c29ab1bcb9e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb35e6a_197acc85",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-07-27T15:20:29Z",
+      "side": 1,
+      "message": "I wonder if we could set something up with stylelint? https://43081j.com/2019/03/using-stylelint-with-lit",
+      "parentUuid": "de125f17_90fe8cea",
       "range": {
         "startLine": 155,
         "startChar": 23,

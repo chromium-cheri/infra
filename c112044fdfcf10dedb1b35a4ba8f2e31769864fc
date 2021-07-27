@@ -62,6 +62,29 @@
       },
       "revId": "c112044fdfcf10dedb1b35a4ba8f2e31769864fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c28789_a7bd67ee",
+        "filename": "appengine/monorail/static_src/shared/shared-styles.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-07-27T15:20:29Z",
+      "side": 1,
+      "message": "Would using --chops-gray-50 here be sufficient instead of introducing one more color to our palette? I don\u0027t feel strongly about this but wondered if it would make future maintenance easier.",
+      "range": {
+        "startLine": 167,
+        "startChar": 24,
+        "endLine": 167,
+        "endChar": 31
+      },
+      "revId": "c112044fdfcf10dedb1b35a4ba8f2e31769864fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
