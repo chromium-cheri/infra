@@ -37,7 +37,7 @@ foreach ($item_to_import in $functions) {
   }
 }
 
-Initialize-WindowsAssessmentAndDeploymentKit
+Initialize-WindowsADK
 
 # *-* should resolve to all public functions
 Export-ModuleMember -function "*-*"
