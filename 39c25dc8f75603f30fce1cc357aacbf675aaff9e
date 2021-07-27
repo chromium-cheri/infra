@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46cae04_272610b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nice progress! Added a first round of review comments. ",
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179abd2a_54eeb5d4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: This should be the name of your component",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27d6fc1_397133b5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "In addition to rendering the drop down menu, we should also add an assertion that the menu renders as expected. \n\nSee: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/react/IssueWizard.test.tsx\n\nHow this works will vary depending on your component - you can use any DOM operations available to you to check that the UI of a component renders what you want One thing we could do here, for example, since we have a \u003cform\u003e wrapper could be an assertion like so: \n\n```\nassert.isNotNull(container.querySelector(\u0027form\u0027);\n```\n\nThis will check that the \u003cform\u003e tag we expect this component to render exists on the page.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fad42a_bd1de0b9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: for the directory path, let\u0027s do just \"issue-wizard\" instead of \"issue-wizard-components\" - We can drop the \"components\" because it\u0027s sort of expected that everything with React UI will be components.",
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9ed214_cf79fa6a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: Remove trailing whitespace. (Highlighted in pink) \n\nYou can configure VS code to automatically remove trailing whitespace when you save a file.",
+      "range": {
+        "startLine": 13,
+        "startChar": 37,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed7f178_fe13f1ed",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: Google JS style guide recommends using CONSTANT_CASE for names for shared constants: https://google.github.io/styleguide/jsguide.html#naming-constant-names \n\nSo in this case, we\u0027d name this constant something like \"CATEGORIES\".",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289fa605_670d0603",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: 2 things - \n\n1. DropDownMenu is kind of an overloaded term in UI - it can refer to selection menus or navigation menus. Could we call this SelectMenu instead or similar? \n2. As written, this component isn\u0027t really a generic menu element but rather a specific selector for a category - to make this component more generic, we should consider removing places where we hardcode references to \"category\" and replace those references with more generic terms. \n - ie: [category, setCategory] -\u003e [option, setOption]",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8e0fef_e0cce20e",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: Trailing whitespace  (here and below)",
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff856193_74dc576f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: This \u003cdiv\u003e wrapper is probably unnecessary given that the \u003cform\u003e field already wraps this component.",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90fd9d6d_c6686e82",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: Use 2 spaces per indent level instead of 4 here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd0f827_241677c0",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: gender? Seems like copied and pasted code that might need to be changed.",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09e03e2_2d1d79d2",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Nit: Missing space",
+      "range": {
+        "startLine": 105,
+        "startChar": 28,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29effcfb_602edb2d",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T01:08:31Z",
+      "side": 1,
+      "message": "Is this line needed now that we have `InputLabelProps\u003d{{shrink: false}}`? \n\nI think we can probably just make this label\u003d\"Category\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
