@@ -138,6 +138,7 @@ export const renderMarkdown = (raw) => {
   // TODO(crbug.com/monorail/9310): Integrate autolink
   const preprocessed = replaceBoldTag(raw);
   const converted = marked(preprocessed);
-  const sanitized = DOMPurify.sanitize(converted, SANITIZE_OPTIONS);
+  const wrapped = `<div class="markdown">${converted}</div>`;
+  const sanitized = DOMPurify.sanitize(wrapped, SANITIZE_OPTIONS);
   return sanitized.toString();
 };
