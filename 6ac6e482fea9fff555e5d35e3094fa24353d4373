@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5235610e_5baf006b",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-07-27T15:42:30Z",
+      "side": 1,
+      "message": "Could we also add a test to cover the cases mentioned in zhangtiff@\u0027s comment?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 55
+      },
+      "revId": "6ac6e482fea9fff555e5d35e3094fa24353d4373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
