@@ -1,4 +1,4 @@
-function Initialize-WindowsAssessmentAndDeploymentKit {
+function Initialize-WindowsADK {
   <#
     .SYNOPSIS
     Initialize your environement to enable the use of commands from the Windows
@@ -30,7 +30,10 @@ function Initialize-WindowsAssessmentAndDeploymentKit {
   )
 
   if ($env:PROCESSOR_ARCHITECTURE -notin $SupportedArchitectures) {
-    throw "Not implemented for PROCESSOR_ARCHITECTURE of $($env:PROCESSOR_ARCHITECTURE)"
+    $message = "Not implemented for PROCESSOR_ARCHITECTURE of " +
+    "$($env:PROCESSOR_ARCHITECTURE)" +
+    "`n Supported Arch are $SupportedArchitectures"
+    throw $message
   }
 
   $get_itempropertyvalue_params = @{
@@ -98,7 +101,7 @@ function Initialize-WindowsAssessmentAndDeploymentKit {
   $new_paths += Join-Path $KitsRoot 'Assessment and Deployment Kit\Imaging and Configuration Designer\x86'
 
 
-  Write-Information 'Now build the Complete path from the various tool root folders...'
+  Write-Information 'Now build the new path from the various tool root folders...'
 
   Write-Information ('Note that each fragment above should have any required trailing',
                     'semi-colon as a delimiter so we do not put any here.' -join ' ')
@@ -126,6 +129,14 @@ function Initialize-WindowsAssessmentAndDeploymentKit {
       Continue
     }
     Write-Information "Attempting to add $mpath to env:PSModulePath"
-    $env:PSModulePath = "$mpath;$env:PSModulePath"
+    $env:PSModulePath = "$env:PSModulePath;$mpath"
   }
+
+  Write-Information "Ensure that we load the DISM module that came with the ADK"
+  $modules = Get-Module
+  if ($modules.name -contains 'DISM') {
+    Remove-Module -Name DISM -Force -ErrorAction 'Stop'
+  }
+
+  Import-Module -Name $mpath -Force -Global
 }
