@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0782b860_af156886",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T00:27:14Z",
+      "side": 1,
+      "message": "Thanks for the context! In the future, in a case like this, we could potentially move this constant into a shared constant in the static_src/shared/consts folder: https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/static_src/shared/consts/\n\nIt would be reasonable to start a regexes.js file or similar there since I could see future regexes needing a place to live.",
+      "parentUuid": "60a8dcfd_de075063",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 207
+      },
+      "revId": "328f7469468f49619b60b0a1ca773488599ab0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4e75f2d_fb07c203",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-26T23:43:04Z",
       "side": 1,
       "message": "This fix is good enough for rolling out markdown, but we might want to delve deeper into the issue since across monorail email address that point to users redirect to their user page when clicked. For the purposes of initial launch this I belive is good enough; doubt many users will notice the inconsistence at first.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "328f7469468f49619b60b0a1ca773488599ab0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18593542_1625f161",
+        "filename": "appengine/monorail/static_src/shared/md-helper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-27T00:27:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this solution fixes the bug for the example linked: https://crbug.com/monorail/9879 \n\nIn this case, the href link is \"mailto:email@address.com\" - this string would fail the isEmail Regex because of the \"mailto:\" prefix. \n\nIn addition, for security reasons, we might want to be careful about allowing links that look like they email a particular user but actually email someone else. For example, imagine a link like so: \n\n\u003ca href\u003d\"mailto:malicious-user@fakegoogle.com\"\u003emyteammate@google.com\u003c/a\u003e \n\nSomeone could theoretically use such a link to trick a user into sending an important email to the wrong person - causing them to leak information.\n\n\nI think there are two cases here: \n\n1. The email address is not registered as a user on Monorail, in which case we create a \"mailto:\" link. For this case, I would recommend stripping the \"mailto:\" prefix from an href that starts with a \"mailto:\", then checking if that href text matches the link text.  \n2. The email address belongs to a Monorail user, in which case Monorail links to the user\u0027s profile. For this case, Monorail generates a link like: bugs.chromium.org/u/user@example.com - We could check the link links to the right profile - if it fails this check, it\u0027s a malformed link.",
+      "parentUuid": "d4e75f2d_fb07c203",
       "range": {
         "startLine": 127,
         "startChar": 4,
