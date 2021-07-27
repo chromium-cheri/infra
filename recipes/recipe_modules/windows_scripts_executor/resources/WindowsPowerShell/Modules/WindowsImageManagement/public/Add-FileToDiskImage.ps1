@@ -12,10 +12,10 @@ function Add-FileToDiskImage {
       the same as if you had specified Copy-Item manually.
 
     .PARAMETER DiskImage
-      The disk image file or folder to add the files to.
+      The disk image file or folder to add the file(s) to.
 
     .PARAMETER ImageIndex
-      The index id of the image to add the files too. The default value is '1'.
+      The index id of the image to add the file too. The default value is '1'.
 
     .PARAMETER DependencyInfoObj
       An Object containing the source and destination information for a
@@ -25,7 +25,7 @@ function Add-FileToDiskImage {
       The full path to the file or folder to be copied into the image.
 
     .PARAMETER ImageDestinationPath
-      The path you want the file to be copied too from the root of the image.
+      The path you want the files to be copied too from the root of the image.
 
     .PARAMETER ImageType
       The type of image to work on, ether install or boot. The default value is
