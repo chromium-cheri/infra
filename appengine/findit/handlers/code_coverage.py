@@ -396,6 +396,7 @@ def _IsFileAvailableInGs(gs_path):  # pragma: no cover.
   Returns:
     True if the object exists, otherwise False.
   """
+  logging.info("gs_path =" + gs_path)
   try:
     _ = cloudstorage.stat(gs_path)
     return True
@@ -537,10 +538,14 @@ class FetchSourceFile(BaseHandler):
 
 
 class ProcessCodeCoverageData(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
+  PERMISSION_LEVEL = Permission.ADMIN
 
   def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
                                  builder, build_id, mimic_builder_name):
+    logging.info('builder=' + builder.bucket)
+    logging.info('build_id = ' + str(build_id))
+    logging.info('mimic_builder_name = ' + mimic_builder_name)
+    logging.info('metadata_dir = ' + full_gs_metadata_dir)
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
@@ -647,7 +652,9 @@ class ProcessCodeCoverageData(BaseHandler):
                 data=group_data)
           entities.append(coverage_data)
           entities, total = FlushEntries(entities, total, last=False)
+          break
         del dataset  # Explicitly release memory.
+        break
       FlushEntries(entities, total, last=True)
 
       if component_summaries:
@@ -910,12 +917,13 @@ class ProcessCodeCoverageData(BaseHandler):
 
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
-        full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
-        all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
-        data = _GetValidatedData(all_json_gs_path)
-        self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
-                                        full_gs_metadata_dir, build.builder,
-                                        build_id, mimic_builder_name)
+        # logging.info('Processing data for builder' + mimic_builder_name)
+        # full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
+        # all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
+        # data = _GetValidatedData(all_json_gs_path)
+        # self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
+        #                                 full_gs_metadata_dir, build.builder,
+        #                                 build_id, mimic_builder_name)
 
         all_referenced_json_gs_path = ('%s/all_referenced.json.gz' %
                                        full_gs_metadata_dir)
@@ -1402,6 +1410,9 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
 
+    logging.info('test_suite_type=%s' % test_suite_type)
+    logging.info('reference_mode=%s' % str(reference_mode))
+
     configs = _GetAllowedGitilesConfigs()
     if ref not in configs.get(host, {}).get(project, []):
       return BaseHandler.CreateError(
@@ -1419,6 +1430,8 @@ class ServeCodeCoverageData(BaseHandler):
     if reference_mode:
       builder += '_referenced'
     warning = platform_info_map[platform].get('warning')
+
+    logging.info('builder = %s' % builder)
 
     if list_reports:
       return self._ServeProjectViewCoverageData(luci_project, host, project,
