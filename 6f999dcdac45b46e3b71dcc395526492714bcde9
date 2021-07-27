@@ -16,6 +16,23 @@
       "message": "Looked everything over and didnt see anything worth commenting on. LGTM",
       "revId": "6f999dcdac45b46e3b71dcc395526492714bcde9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a5af7a_d1d4ceee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-07-27T20:54:17Z",
+      "side": 1,
+      "message": "Will submit with all planned proto changes together to avoid builder crashing until generated configs are fixed.",
+      "revId": "6f999dcdac45b46e3b71dcc395526492714bcde9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
