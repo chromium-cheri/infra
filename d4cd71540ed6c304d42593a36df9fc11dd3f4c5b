@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388ce683_0fb2f92b",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-07-27T04:50:16Z",
+      "side": 1,
+      "message": "nit: bootstrapInput",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "d4cd71540ed6c304d42593a36df9fc11dd3f4c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
