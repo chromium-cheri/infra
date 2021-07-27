@@ -50,12 +50,9 @@ def RunSteps(api, inputs):
           msg_class=wib.Image,
           codec='TEXTPB')
 
-  if config:
-    # Ensure windows adk is installed
-    api.windows_adk.ensure()
-    api.windows_scripts_executor.execute_wib_config(config)
-  else:
-    raise api.step.StepFailure('User config not found')
+  # Ensure windows adk is installed
+  api.windows_adk.ensure()
+  api.windows_scripts_executor.execute_wib_config(config)
 
 
 def GenTests(api):
