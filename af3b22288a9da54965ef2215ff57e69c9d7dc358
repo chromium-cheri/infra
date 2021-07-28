@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d2ebd2_143021e1",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T20:29:38Z",
+      "side": 1,
+      "message": "resolved offline. will keep as it is for now. and come bak later when usage will more.",
+      "parentUuid": "53e41805_81a6c04b",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fe786d1_4fa1acb5",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-28T03:37:26Z",
       "side": 1,
       "message": "Consider having a default value of \" \" or \"\\t\" instead of panicking.",
+      "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb0e5c9_a4f3f8c1",
+        "filename": "go/src/infra/cros/recovery/logger/indenter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T20:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe786d1_4fa1acb5",
       "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
