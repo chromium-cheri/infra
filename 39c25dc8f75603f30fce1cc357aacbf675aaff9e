@@ -81,6 +81,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c945a908_364ea8a7",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fad42a_bd1de0b9",
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9ed214_cf79fa6a",
@@ -94,6 +112,30 @@
       "writtenOn": "2021-07-27T01:08:31Z",
       "side": 1,
       "message": "Nit: Remove trailing whitespace. (Highlighted in pink) \n\nYou can configure VS code to automatically remove trailing whitespace when you save a file.",
+      "range": {
+        "startLine": 13,
+        "startChar": 37,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbabd1f_3596435f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9ed214_cf79fa6a",
       "range": {
         "startLine": 13,
         "startChar": 37,
@@ -127,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762657cd_a614c185",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed7f178_fe13f1ed",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289fa605_670d0603",
@@ -140,6 +206,30 @@
       "writtenOn": "2021-07-27T01:08:31Z",
       "side": 1,
       "message": "Nit: 2 things - \n\n1. DropDownMenu is kind of an overloaded term in UI - it can refer to selection menus or navigation menus. Could we call this SelectMenu instead or similar? \n2. As written, this component isn\u0027t really a generic menu element but rather a specific selector for a category - to make this component more generic, we should consider removing places where we hardcode references to \"category\" and replace those references with more generic terms. \n - ie: [category, setCategory] -\u003e [option, setOption]",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52ccca9_6847e631",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "oooo very good advice!",
+      "parentUuid": "289fa605_670d0603",
       "range": {
         "startLine": 91,
         "startChar": 24,
@@ -167,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfae71c_e319a372",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc8e0fef_e0cce20e",
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff856193_74dc576f",
@@ -180,6 +288,30 @@
       "writtenOn": "2021-07-27T01:08:31Z",
       "side": 1,
       "message": "Nit: This \u003cdiv\u003e wrapper is probably unnecessary given that the \u003cform\u003e field already wraps this component.",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd47cc8c_dc6d3456",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff856193_74dc576f",
       "range": {
         "startLine": 100,
         "startChar": 6,
@@ -213,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea5e8dd_2e63682c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90fd9d6d_c6686e82",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 10
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fd0f827_241677c0",
@@ -226,6 +382,30 @@
       "writtenOn": "2021-07-27T01:08:31Z",
       "side": 1,
       "message": "Nit: gender? Seems like copied and pasted code that might need to be changed.",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617843df_a0e9e8d8",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "OOPS yes I forget to change up the ID from the gender example I was following. Changing that now!",
+      "parentUuid": "6fd0f827_241677c0",
       "range": {
         "startLine": 103,
         "startChar": 33,
@@ -277,6 +457,54 @@
         "startChar": 20,
         "endLine": 105,
         "endChar": 53
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42db1663_c9d488bf",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Good plan",
+      "parentUuid": "29effcfb_602edb2d",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 105,
+        "endChar": 53
+      },
+      "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9546f00_dc38534b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard-components/DropDownMenu.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-28T18:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09e03e2_2d1d79d2",
+      "range": {
+        "startLine": 105,
+        "startChar": 28,
+        "endLine": 105,
+        "endChar": 30
       },
       "revId": "39c25dc8f75603f30fce1cc357aacbf675aaff9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
