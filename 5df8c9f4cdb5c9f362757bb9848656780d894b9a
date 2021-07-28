@@ -16,6 +16,24 @@
       "message": "LGTM. What about state in UFS?",
       "revId": "5df8c9f4cdb5c9f362757bb9848656780d894b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589247e6_8a400773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T18:12:15Z",
+      "side": 1,
+      "message": "not sure if we ready to update just state in the UFS as i see it still take times to update it in swarming",
+      "parentUuid": "8d880127_67a653b7",
+      "revId": "5df8c9f4cdb5c9f362757bb9848656780d894b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
