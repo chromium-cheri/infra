@@ -8,6 +8,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"fmt"
 	"io/ioutil"
 	"os"
 	"os/exec"
@@ -247,7 +248,20 @@ func dirsByRepoRoot(ctx context.Context, dirs []string) (map[string]*repoInfo, e
 	eg, ctx := errgroup.WithContext(ctx)
 	for _, dir := range dirs {
 		dir := dir
+
+		// Check if dir is a symlink.
+		p, err := filepath.EvalSymlinks(dir)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Println("Real Path", p)
+		if p != filepath.Clean(dir) {
+			// dir is a symlink. Use the real path instead.
+			dir = p
+		}
+
 		eg.Go(func() error {
+			fmt.Println("dir for git", dir)
 			cmd := exec.CommandContext(ctx, gitBinary, "-C", dir, "rev-parse", "--show-toplevel")
 			stdout, err := cmd.Output()
 			if err != nil {
