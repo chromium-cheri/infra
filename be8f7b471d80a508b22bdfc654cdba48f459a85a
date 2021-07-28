@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94928200_953e3cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "LGTM with a few minor nits to resolve before submitting. Nice work getting through a bunch of issues for this change!",
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88aeea6_59d155bf",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "Nit: It looks like @testing-library/dom might not be directly used in this code - is it safe to remove it from this CL?",
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18af5117_eed25772",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "Nit: missing semicolon.",
+      "range": {
+        "startLine": 7,
+        "startChar": 50,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a285c32_e6803510",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "Nit: single quotes",
+      "range": {
+        "startLine": 23,
+        "startChar": 42,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd565c0_8e267b80",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.test.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "Nit: missing semicolon - JavaScript is more lenient than other languages about missing semicolons (it still runs without them).\n\nBut most JS style guides recommend still add semicolons at the end of lines because there are some compiler edge cases where missing semicolons can cause code to be interpreted differently than expected.",
+      "range": {
+        "startLine": 23,
+        "startChar": 68,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c576efd5_26320bdd",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/SelectMenu.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-28T21:38:16Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s add a type annotation here. It should look like: \n\n`export default function SelectMenu(): React.ReactElement {`\n\nBecause `ReactElement` is the name of the type that JSX code produces.",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "be8f7b471d80a508b22bdfc654cdba48f459a85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
