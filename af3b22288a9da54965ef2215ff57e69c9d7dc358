@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9ceabb_42284a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-28T03:37:26Z",
+      "side": 1,
+      "message": "The comment about \"panic\" is not a nit. I don\u0027t think we should panic if there\u0027s a logging issue. The other comment is a suggestion.",
+      "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e41805_81a6c04b",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-28T03:37:26Z",
+      "side": 1,
+      "message": "This is pretty verbose. Consider adding a method to the recovery engine itself IndentLogging and DedentLogging.",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe786d1_4fa1acb5",
+        "filename": "go/src/infra/cros/recovery/logger/indenter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-28T03:37:26Z",
+      "side": 1,
+      "message": "Consider having a default value of \" \" or \"\\t\" instead of panicking.",
+      "revId": "af3b22288a9da54965ef2215ff57e69c9d7dc358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
