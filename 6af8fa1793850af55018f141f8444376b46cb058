@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34815ded_5ff2331d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289508
+      },
+      "writtenOn": "2021-07-28T19:10:21Z",
+      "side": 1,
+      "message": "IIUC the issue that the chromeos build had with dirmd was the other way around -- it was already resolving the symlink somewhere, causing it to execute the generate tags script in the original checkout rather than inside the symlinked location inside its work directory. Off the top of my head I\u0027m not 100% sure if making sure everything is resolved would work too, but the portage sandbox may get in the way and cause problems. Adding bpastene@ to see if he has better context.",
+      "revId": "6af8fa1793850af55018f141f8444376b46cb058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
