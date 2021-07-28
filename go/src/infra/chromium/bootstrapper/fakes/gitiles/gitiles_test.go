@@ -7,6 +7,7 @@ package gitiles
 import (
 	"context"
 	"infra/chromium/bootstrapper/gitiles"
+	"regexp"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -281,6 +282,107 @@ func TestDownloadFile(t *testing.T) {
 	})
 }
 
+func downloadDiffRequest(project, revision string) *gitilespb.DownloadDiffRequest {
+	return &gitilespb.DownloadDiffRequest{
+		Project:    project,
+		Committish: revision,
+	}
+}
+
+func TestDownloadDiff(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("gitilesClient.DownloadFile", t, func() {
+
+		Convey("returns an empty diff by default", func() {
+			client, _ := Factory(nil)(ctx, "fake-host")
+
+			response, err := client.DownloadDiff(ctx, downloadDiffRequest("fake/project", "fake-revision"))
+
+			So(err, ShouldBeNil)
+			So(response, ShouldNotBeNil)
+			So(response.Contents, ShouldBeEmpty)
+		})
+
+		Convey("fails for a nil project", func() {
+			client, _ := Factory(map[string]*Host{
+				"fake-host": {
+					Projects: map[string]*Project{
+						"fake/project": nil,
+					},
+				},
+			})(ctx, "fake-host")
+
+			response, err := client.DownloadDiff(ctx, downloadDiffRequest("fake/project", "fake-revision"))
+
+			So(err, ShouldErrLike, `unknown project "fake/project" on host "fake-host"`)
+			So(response, ShouldBeNil)
+		})
+
+		Convey("fails for a nil revision", func() {
+			client, _ := Factory(map[string]*Host{
+				"fake-host": {
+					Projects: map[string]*Project{
+						"fake/project": {
+							Revisions: map[string]*Revision{
+								"fake-revision": nil,
+							},
+						},
+					},
+				},
+			})(ctx, "fake-host")
+
+			response, err := client.DownloadDiff(ctx, downloadDiffRequest("fake/project", "fake-revision"))
+
+			So(err, ShouldErrLike, `unknown revision "fake-revision" of project "fake/project" on host "fake-host"`)
+			So(response, ShouldBeNil)
+		})
+
+		Convey("returns difference between revision and parent", func() {
+			client, _ := Factory(map[string]*Host{
+				"fake-host": {
+					Projects: map[string]*Project{
+						"fake/project": {
+							Revisions: map[string]*Revision{
+								"fake-revision-1": {
+									Files: map[string]*string{
+										"fake/file": strPtr("fake-contents-1\n"),
+									},
+								},
+								"fake-revision-2": {
+									Files: map[string]*string{
+										"fake/file": strPtr("fake-contents-2\n"),
+									},
+									Parent: "fake-revision-1",
+								},
+							},
+						},
+					},
+				},
+			})(ctx, "fake-host")
+
+			response, err := client.DownloadDiff(ctx, downloadDiffRequest("fake/project", "fake-revision-2"))
+
+			So(err, ShouldBeNil)
+			So(response, ShouldNotBeNil)
+			// (?m) - multiline regex mode: ^ matches line start
+			contents := regexp.MustCompile(`(?m)^index [0-9a-f]+\.\.[0-9a-f]+`).ReplaceAllLiteralString(response.Contents, "index A..B")
+			So(contents, ShouldEqual,
+				`diff --git a/fake/file b/fake/file
+index A..B 100644
+--- a/fake/file
++++ b/fake/file
+@@ -1 +1 @@
+-fake-contents-1
++fake-contents-2
+`)
+		})
+	})
+
+}
+
 func TestIntegration(t *testing.T) {
 	t.Parallel()
 
@@ -320,6 +422,36 @@ func TestIntegration(t *testing.T) {
 
 			So(err, ShouldBeNil)
 			So(contents, ShouldEqual, "fake-contents")
+		})
+
+		Convey("succeeds when calling DownloadDiff", func() {
+			ctx := gitiles.UseGitilesClientFactory(ctx, Factory(map[string]*Host{
+				"fake-host": {
+					Projects: map[string]*Project{
+						"fake/project": {
+							Revisions: map[string]*Revision{
+								"fake-revision-1": {
+									Files: map[string]*string{
+										"fake/file": strPtr("fake-contents-1"),
+									},
+								},
+								"fake-revision-2": {
+									Files: map[string]*string{
+										"fake/file": strPtr("fake-contents-2"),
+									},
+									Parent: "fake-revision-1",
+								},
+							},
+						},
+					},
+				},
+			}))
+			client := gitiles.NewClient(ctx)
+
+			contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2")
+
+			So(err, ShouldBeNil)
+			So(contents, ShouldNotBeEmpty)
 		})
 
 	})
