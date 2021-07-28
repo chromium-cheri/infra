@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b96e7e_9c654b52",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-07-28T15:51:11Z",
+      "side": 1,
+      "message": "Return (string, error). Then, for any function that returns an error, check if it !\u003d nil (and return nil, err if it does).\n\nThen, do the same sort of check in the caller.",
+      "range": {
+        "startLine": 118,
+        "startChar": 47,
+        "endLine": 118,
+        "endChar": 53
+      },
+      "revId": "db6201ea835437d7699619746f494fe5cb75d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a89d17_76b22f87",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-07-28T15:51:11Z",
+      "side": 1,
+      "message": "Check error",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 10
+      },
+      "revId": "db6201ea835437d7699619746f494fe5cb75d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe9f41f_f9ed23c4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-07-28T15:51:11Z",
+      "side": 1,
+      "message": "just return nil, err",
+      "range": {
+        "startLine": 132,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 11
+      },
+      "revId": "db6201ea835437d7699619746f494fe5cb75d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb8f094_dd1355a9",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-07-28T15:51:11Z",
+      "side": 1,
+      "message": "Add a test for the empty case",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "db6201ea835437d7699619746f494fe5cb75d2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
