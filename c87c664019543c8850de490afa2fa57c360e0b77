@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc6e19e_c51b718f",
+        "filename": "go/src/infra/tools/dirmd/read_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-28T08:11:04Z",
+      "side": 1,
+      "message": "testdata/sym_root cannot be recognized as a symlink on windows, so skip this test on win builders.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 4
+      },
+      "revId": "c87c664019543c8850de490afa2fa57c360e0b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
