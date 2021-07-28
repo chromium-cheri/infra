@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc070ddc_3e14916f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-07-28T16:57:45Z",
+      "side": 1,
+      "message": "Looks plausible but I\u0027m not an owner.\n\nDo we know what symlink we\u0027re choking on?",
+      "revId": "5917aaf72178977e6fdb0d23466684d9605e0d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5a5528_ef716caa",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-07-28T16:57:45Z",
+      "side": 1,
+      "message": "Can\u0027t you just assign `dir \u003d p` unconditionally?",
+      "revId": "5917aaf72178977e6fdb0d23466684d9605e0d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
