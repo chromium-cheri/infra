@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9c4786_5af4dd8e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-07-28T21:29:26Z",
+      "side": 1,
+      "message": "if no other packages need to call this function, it\u0027s best to make it non-exported (name it lower-case f filter() instead of Filter).",
+      "revId": "7a343c48f07d44c71b5dd5629ec07c9f203ca8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53870374_6d48f483",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-07-28T21:29:26Z",
+      "side": 1,
+      "message": "nit: 2021\n\n[says a person who still writes 2020 on forms he fills out by hand...]",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "7a343c48f07d44c71b5dd5629ec07c9f203ca8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
