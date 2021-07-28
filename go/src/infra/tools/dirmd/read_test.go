@@ -211,6 +211,42 @@ func TestRead(t *testing.T) {
 			})
 		})
 
+		Convey(`Computed, from a symlink`, func() {
+			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, "testdata/sym_root")
+			So(err, ShouldBeNil)
+			So(m.Proto(), ShouldResembleProto, &dirmdpb.Mapping{
+				Dirs: map[string]*dirmdpb.Metadata{
+					rootKey: {
+						TeamEmail: "chromium-review@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+					},
+					rootKey + "/subdir": {
+						TeamEmail: "team-email@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+						Resultdb: &dirmdpb.ResultDB{
+							Tags: []string{
+								"feature:read-later",
+								"feature:another-one",
+							},
+						},
+					},
+					rootKey + "/subdir_with_owners": {
+						TeamEmail: "team-email@chromium.org",
+						Os:        dirmdpb.OS_LINUX,
+						Monorail: &dirmdpb.Monorail{
+							Project:   "chromium",
+							Component: "Some>Component",
+						},
+					},
+				},
+				Repos: dummyRepos,
+			})
+		})
+
 		Convey(`Computed, with mixin`, func() {
 			mxKey := testDataKey + "/mixins"
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, "testdata/mixins")
