@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d630bf8_ed095cc9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T20:02:27Z",
+      "side": 1,
+      "message": "Resolved offline, done.",
+      "parentUuid": "b0b6cd04_c8e0df40",
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de929c2d_2de09488",
