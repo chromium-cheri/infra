@@ -1,0 +1,49 @@
+[
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "glob",
+      "[START_DIR]/reclient_cfgs",
+      "*/*/*"
+    ],
+    "infra_step": true,
+    "name": "find reclient cfgs dir",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@glob@[START_DIR]/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang/llvmorg-13-init-16514-gb1777b04-1@@@",
+      "@@@STEP_LOG_LINE@glob@[START_DIR]/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang/templates@@@",
+      "@@@STEP_LOG_END@glob@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "create",
+      "-pkg-def",
+      "{\"data\": [], \"install_mode\": \"copy\", \"package\": \"infra_internal/rbe/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang\", \"root\": \"[START_DIR]/reclient_cfgs/[START_DIR]/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang\"}",
+      "-hash-algo",
+      "sha256",
+      "-ref",
+      "llvmorg-13-init-16514-gb1777b04-1",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "create infra_internal/rbe/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"instance_id\": \"40-chars-fake-of-the-package-instance_id\", @@@",
+      "@@@STEP_LOG_LINE@json.output@    \"package\": \"infra_internal/rbe/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@40-chars-fake-of-the-package-instance_id@https://chrome-infra-packages.appspot.com/p/infra_internal/rbe/reclient_cfgs/goma-rbe-chromium/chromium-browser-clang/+/40-chars-fake-of-the-package-instance_id@@@"
+    ]
+  },
+  {
+    "name": "$result"
+  }
+]
