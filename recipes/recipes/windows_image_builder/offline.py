@@ -32,7 +32,7 @@ def RunSteps(api, inputs):
     raise api.step.StepFailure("`config_path` is a required property")
 
   builder_named_cache = api.path['cache'].join('builder')
-  config = None
+
   with api.step.nest('read user config'):
     # download the configs repo
     api.gclient.set_config('infradata_config')
