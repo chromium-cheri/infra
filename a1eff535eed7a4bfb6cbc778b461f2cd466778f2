@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8afd6c_6866c3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-07-28T23:23:04Z",
+      "side": 1,
+      "message": "Some initial thoughts.",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bcf213_f01df453",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-07-28T23:23:04Z",
+      "side": 1,
+      "message": "Seems strange for a fake to exec something on the command line, and might break if git isn\u0027t in the path. Thoughts about adding a:\n\nDiffs map[string]string\n\nTo the revisions struct, which will return a static diff when a revision is diffed against another revision?",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755986c5_9bb6bab9",
+        "filename": "go/src/infra/chromium/bootstrapper/util/panic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-07-28T23:23:04Z",
+      "side": 1,
+      "message": "You can also do log.Panicf(...)",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
