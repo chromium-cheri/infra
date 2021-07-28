@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542966d5_598e7393",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/local_recovery.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T21:15:19Z",
+      "side": 1,
+      "message": "nit: IndentString",
+      "revId": "5cd0687f4dd7e622aa904890fffdb0f56e39a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7978a522_217ca100",
+        "filename": "go/src/infra/cros/recovery/logger/indenter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T21:15:19Z",
+      "side": 1,
+      "message": "r/indent/indentation",
+      "revId": "5cd0687f4dd7e622aa904890fffdb0f56e39a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae5a889_c57ed423",
+        "filename": "go/src/infra/cros/recovery/logger/indenter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T21:15:19Z",
+      "side": 1,
+      "message": "nit: Generate an indent string that will be placed before messages.",
+      "revId": "5cd0687f4dd7e622aa904890fffdb0f56e39a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce76e34_1164fcbc",
+        "filename": "go/src/infra/cros/recovery/logger/indenter.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T21:15:19Z",
+      "side": 1,
+      "message": "r/Intent/Indent\n\nAlso use just GetIndent is good enough(in which case indent is treated as a noun), while IntendString likely make people think intend is a verb and the method is taking a string and indent it.",
+      "revId": "5cd0687f4dd7e622aa904890fffdb0f56e39a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
