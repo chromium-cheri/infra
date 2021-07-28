@@ -20,6 +20,7 @@ import (
 	"infra/cmd/mallet/internal/site"
 	"infra/cmdsupport/cmdlib"
 	"infra/cros/recovery"
+	rlogger "infra/cros/recovery/logger"
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 
@@ -140,6 +141,8 @@ func setupContextNamespace(ctx context.Context, namespace string) context.Contex
 // recoveryLogger represents local recovery logger implementation.
 type recoveryLogger struct {
 	log logging.Logger
+	// indenter holds indent for each message.
+	indenter rlogger.Indenter
 	// callDepth sets desired stack depth (code line at which logging message is reported).
 	callDepth int
 }
@@ -162,4 +165,12 @@ func (l *recoveryLogger) Warning(format string, args ...interface{}) {
 // Error is like Debug, but logs at Error level.
 func (l *recoveryLogger) Error(format string, args ...interface{}) {
 	l.log.LogCall(logging.Error, l.callDepth, format, args)
+}
+
+// Indenter provides access to logger intender.
+func (l *recoveryLogger) GetIndenter() rlogger.Indenter {
+	if l.indenter == nil {
+		l.indenter = rlogger.NewIndenter()
+	}
+	return l.indenter
 }
