@@ -6,12 +6,19 @@ package gitiles
 
 import (
 	"context"
+	stderrors "errors"
 	"fmt"
 	"infra/chromium/bootstrapper/gitiles"
+	"io/ioutil"
+	"os"
+	"os/exec"
+	"path/filepath"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
+	"go.chromium.org/luci/common/system/filesystem"
+	"go.chromium.org/luci/common/testing/testfs"
 	"google.golang.org/grpc"
 )
 
@@ -109,27 +116,113 @@ func (c *Client) Log(ctx context.Context, request *gitilespb.LogRequest, options
 	}, nil
 }
 
-func (c *Client) DownloadFile(ctx context.Context, request *gitilespb.DownloadFileRequest, options ...grpc.CallOption) (*gitilespb.DownloadFileResponse, error) {
-	project, err := c.getProject(request.Project)
+type commit struct {
+	id       string
+	revision *Revision
+}
+
+func (c *Client) getRevisionHistory(projectName, commitId string) ([]*commit, error) {
+	project, err := c.getProject(projectName)
 	if err != nil {
 		return nil, err
 	}
-	var revision *Revision
-	for commitId := request.Committish; commitId != ""; {
-		var ok bool
-		revision, ok = project.Revisions[commitId]
+	var history []*commit
+	for commitId != "" {
+		revision, ok := project.Revisions[commitId]
 		if !ok {
 			revision = &Revision{}
 		} else if revision == nil {
-			return nil, errors.Reason("unknown revision %#v of project %#v on host %#v", request.Committish, request.Project, c.hostname).Err()
+			return nil, errors.Reason("unknown revision %#v of project %#v on host %#v", commitId, projectName, c.hostname).Err()
 		}
+		history = append(history, &commit{commitId, revision})
 		commitId = revision.Parent
 	}
-	contents := revision.Files[request.Path]
+	return history, nil
+}
+
+func (c *Client) DownloadFile(ctx context.Context, request *gitilespb.DownloadFileRequest, options ...grpc.CallOption) (*gitilespb.DownloadFileResponse, error) {
+	history, err := c.getRevisionHistory(request.Project, request.Committish)
+	if err != nil {
+		return nil, err
+	}
+	var contents *string
+	var ok bool
+	for _, commit := range history {
+		contents, ok = commit.revision.Files[request.Path]
+		if ok {
+			break
+		}
+	}
 	if contents == nil {
 		return nil, errors.Reason("unknown file %#v at revision %#v of project %#v on host %#v", request.Path, request.Committish, request.Project, c.hostname).Err()
 	}
 	return &gitilespb.DownloadFileResponse{
 		Contents: *contents,
 	}, nil
+}
+
+func (c *Client) DownloadDiff(ctx context.Context, request *gitilespb.DownloadDiffRequest, options ...grpc.CallOption) (*gitilespb.DownloadDiffResponse, error) {
+	history, err := c.getRevisionHistory(request.Project, request.Committish)
+	if err != nil {
+		return nil, err
+	}
+
+	tmp, err := ioutil.TempDir("", "")
+	if err != nil {
+		panic(err)
+	}
+
+	git := func(args ...string) string {
+		cmd := exec.CommandContext(ctx, "git", args...)
+		cmd.Dir = tmp
+		output, err := cmd.Output()
+		if err != nil {
+			if err, ok := err.(*exec.ExitError); ok {
+				panic(fmt.Sprintf("%s\n%s", err, string(err.Stderr)))
+			}
+			panic(err)
+		}
+		return string(output)
+	}
+	git("init")
+
+	commit := func(message string) {
+		git("add", ".")
+		git("commit", "--allow-empty", "-m", message)
+	}
+
+	files := map[string]string{}
+	for i := len(history) - 1; i > 0; i -= 1 {
+		for path, contents := range history[i].revision.Files {
+			if contents == nil {
+				delete(files, path)
+			} else {
+				files[path] = *contents
+			}
+		}
+	}
+	if err := testfs.Build(tmp, files); err != nil {
+		panic(err)
+	}
+	commit("parent commit")
+
+	for path, contents := range history[0].revision.Files {
+		f := filepath.Join(tmp, filepath.FromSlash(path))
+		if contents != nil {
+			if err := filesystem.MakeDirs(filepath.Dir(f)); err != nil {
+				panic(err)
+			}
+			if err := ioutil.WriteFile(f, []byte(*contents), 0644); err != nil {
+				panic(err)
+			}
+		} else {
+			if err := os.Remove(f); !stderrors.Is(err, os.ErrNotExist) {
+				panic(err)
+			}
+		}
+	}
+	commit("target commit")
+
+	diff := git("diff", "HEAD^", "HEAD")
+	return &gitilespb.DownloadDiffResponse{Contents: string(diff)}, nil
 }
