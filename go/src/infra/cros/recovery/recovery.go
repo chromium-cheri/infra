@@ -33,8 +33,9 @@ func Run(ctx context.Context, args *RunArgs) error {
 		return errors.Annotate(err, "run recovery: verify input").Err()
 	}
 	if args.Logger != nil {
-		ctx = log.WithLogger(ctx, args.Logger)
+		args.Logger = logger.NewLogger()
 	}
+	ctx = log.WithLogger(ctx, args.Logger)
 	if !args.EnableRecovery {
 		log.Info(ctx, "Recovery actions is blocker by run arguments.")
 	}
