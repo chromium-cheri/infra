@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3ff97d_daa92dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-28T18:30:23Z",
+      "side": 1,
+      "message": "Based on the bug #11, I think it\u0027s a symlink to chrome_root.",
+      "parentUuid": "cc070ddc_3e14916f",
+      "revId": "5917aaf72178977e6fdb0d23466684d9605e0d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de5a5528_ef716caa",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-28T16:57:45Z",
       "side": 1,
       "message": "Can\u0027t you just assign `dir \u003d p` unconditionally?",
+      "revId": "5917aaf72178977e6fdb0d23466684d9605e0d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe47b5b_07045106",
+        "filename": "go/src/infra/tools/dirmd/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-28T18:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5a5528_ef716caa",
       "revId": "5917aaf72178977e6fdb0d23466684d9605e0d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
