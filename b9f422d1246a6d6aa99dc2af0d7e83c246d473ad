@@ -270,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f13eea_138ae8bb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "Right. We need to look to it as declaration what to do.\n\nAS see it close to power_state we have in servod :)\n\nlets keep it like that for now.",
+      "parentUuid": "c8c95705_d36102df",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "b9f422d1246a6d6aa99dc2af0d7e83c246d473ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39d0a0c_4295479a",

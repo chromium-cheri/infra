@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af73541_1a05882d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "sorry for so many comments",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d79afc_8490f4c2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "Please rename folder to match the package.",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93b2fd8_4c8f3250",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "additional space?",
+      "range": {
+        "startLine": 36,
+        "startChar": 76,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1aff622_f153ebed",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "RPMPowerRequest holds data required to generate request to rpm service to perform state change.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 99
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadf7419_ecbf0869",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "nit: based on description sounds that name need to be SetPowerState()?",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb8fe64_e780e3d9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "please annotate error",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1721d9e_8551dfa0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-28T21:33:47Z",
+      "side": 1,
+      "message": "please keep all error message in lower case.",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
