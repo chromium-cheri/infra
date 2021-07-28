@@ -48,7 +48,13 @@ const defaultConfig = `
 			"critical_actions": [
 				"sample_pass"
 			],
-			"actions": {}
+			"actions": {
+				"sample_pass":{
+					"conditions": [
+						"sample_fail"
+					]
+				}
+			}
 		},
 		"labstation_deploy":{
 			"critical_actions": [
