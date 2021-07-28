@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73537faa_ca6bc415",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d79afc_8490f4c2",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93b2fd8_4c8f3250",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-28T21:33:47Z",
       "side": 1,
       "message": "additional space?",
+      "range": {
+        "startLine": 36,
+        "startChar": 76,
+        "endLine": 36,
+        "endChar": 78
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47db77c9_80a3b748",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93b2fd8_4c8f3250",
       "range": {
         "startLine": 36,
         "startChar": 76,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3092b025_5e7678fb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1aff622_f153ebed",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 99
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cadf7419_ecbf0869",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-07-28T21:33:47Z",
       "side": 1,
       "message": "nit: based on description sounds that name need to be SetPowerState()?",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 19
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc7b0ec_39112d2d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadf7419_ecbf0869",
       "range": {
         "startLine": 55,
         "startChar": 5,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce9efc1_e9b93749",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb8fe64_e780e3d9",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1721d9e_8551dfa0",
@@ -140,6 +254,24 @@
       "writtenOn": "2021-07-28T21:33:47Z",
       "side": 1,
       "message": "please keep all error message in lower case.",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d8f594_4ebdcd14",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-28T22:38:57Z",
+      "side": 1,
+      "message": "It\u0027s start with lower case already, do you mean Hostname or PowerUnitHostname is in upper case? That\u0027s because I try to use the original field name, so it become easier to search for code when hit this error.",
+      "parentUuid": "b1721d9e_8551dfa0",
       "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
