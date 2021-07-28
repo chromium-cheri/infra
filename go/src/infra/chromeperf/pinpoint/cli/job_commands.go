@@ -26,9 +26,12 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"google.golang.org/protobuf/encoding/prototext"
 )
 
@@ -85,7 +88,8 @@ func waitAndDownloadJobList(br *baseCommandRun,
 
 type listJobs struct {
 	baseCommandRun
-	filter string
+	filter    string
+	authFlags authcli.Flags
 }
 
 func cmdListJobs(p Param) *subcommands.Command {
@@ -104,19 +108,44 @@ func cmdListJobs(p Param) *subcommands.Command {
 
 func (lj *listJobs) RegisterFlags(p Param) {
 	lj.baseCommandRun.RegisterFlags(p)
+	lj.authFlags.Register(&lj.Flags, chromeinfra.DefaultAuthOptions())
 	// TODO(dberris): Link to documentation about supported fields in the filter.
 	lj.Flags.StringVar(&lj.filter, "filter", "", text.Doc(`
-		Optional filter to apply to restrict the set of jobs listed. Jobs can be filtered by user, configuration, or batch_id. Example: --filter='user=your-email'
+		Optional filter to apply to restrict the set of jobs listed. Jobs can be filtered by user, configuration, or batch_id. Example: --filter='user=your-email'. If not specified, will filter by user email.
 	`))
+}
+
+func Filter(lj *listJobs, ctx context.Context) string {
+	filter := lj.filter
+
+	// If a filter is specified, use it. No need to authenticate.
+	if len(filter) != 0 {
+		return filter
+	}
+
+	flags := &lj.authFlags
+	opts, err := flags.Options()
+
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
+	email, err := authenticator.GetEmail()
+	if err != nil {
+		fmt.Printf("WARNING: Failed to authenticate user. All jobs will be listed.")
+		return ""
+	}
+
+	return fmt.Sprintf("user=%s", email)
 }
 
 func (lj *listJobs) Run(ctx context.Context, a subcommands.Application, args []string) error {
 	c, err := lj.pinpointClient(ctx)
+
 	if err != nil {
 		return err
 	}
 
-	req := &proto.ListJobsRequest{Filter: lj.filter}
+	filter := Filter(lj, ctx)
+
+	req := &proto.ListJobsRequest{Filter: filter}
 	resp, err := c.ListJobs(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "failed during ListJobs").Err()
