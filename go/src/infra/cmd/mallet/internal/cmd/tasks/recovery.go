@@ -15,6 +15,9 @@ import (
 
 	"infra/cmd/mallet/internal/site"
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/recovery"
+
+	structbuilder "google.golang.org/protobuf/types/known/structpb"
 )
 
 // Recovery subcommand: Recovering the devices.
@@ -25,6 +28,8 @@ var Recovery = &subcommands.Command{
 	CommandRun: func() subcommands.CommandRun {
 		c := &recoveryRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
+		c.envFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.onlyVerify, "only-verify", false, "Block recovery actions and run only verifiers.")
 		return c
 	},
 }
@@ -32,6 +37,9 @@ var Recovery = &subcommands.Command{
 type recoveryRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
+	envFlags  site.EnvFlags
+
+	onlyVerify bool
 }
 
 func (c *recoveryRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -51,15 +59,28 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 	}
 	var unit string
 	if len(args) == 0 {
-		return errors.New("Repair target is not specified")
+		return errors.Reason("create recovery task: unit is not specified").Err()
 	} else {
 		unit = args[0]
 	}
-
-	taskID, err := bc.ScheduleRepair(ctx, unit)
+	e := c.envFlags.Env()
+	props, err := structbuilder.NewStruct(map[string]interface{}{
+		"unit_name":         unit,
+		"task_name":         string(recovery.TaskNameRecovery),
+		"enable_recovery":   !c.onlyVerify,
+		"admin_service":     e.AdminService,
+		"inventory_service": e.UFSService,
+		// Switch to true when ready.
+		"update_inventory": false,
+	})
 	if err != nil {
-		return err
+		return errors.Annotate(err, "create recovery task").Err()
 	}
-	fmt.Fprintf(a.GetOut(), "Created repair task for %s: %s\n", unit, bc.BuildURL(taskID))
+
+	taskID, err := bc.ScheduleLabpackTask(ctx, unit, props)
+	if err != nil {
+		return errors.Annotate(err, "create repair task").Err()
+	}
+	fmt.Fprintf(a.GetOut(), "Created recovery task for %s: %s\n", unit, bc.BuildURL(taskID))
 	return nil
 }
