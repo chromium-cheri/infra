@@ -39,6 +39,24 @@
       "message": "remove?",
       "revId": "89d63e996c6a762ff29be9e306dbceca1c118d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88a8286_959ab3ec",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T18:52:04Z",
+      "side": 1,
+      "message": "This is a real TODO. It is P3 or P4, but the karte command line tool should have a unique ID eventually.",
+      "parentUuid": "572c5c34_8f515c21",
+      "revId": "89d63e996c6a762ff29be9e306dbceca1c118d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
