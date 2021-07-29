@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbaf5c9d_6cda19a6",
+        "filename": "go/src/infra/cros/karte/api/querylanguage.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T19:06:09Z",
+      "side": 1,
+      "message": "The example usage in Karte doesn\u0027t exist yet. I am going to implement filtering for kind only once this change is in.",
+      "parentUuid": "a830c625_de75a4e7",
+      "revId": "00073e22a1a1176a370f93b413c300f13edb578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386d0af7_886cd64c",
