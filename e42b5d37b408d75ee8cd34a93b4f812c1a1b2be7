@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5afd71_25ecb1e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409819
+      },
+      "writtenOn": "2021-07-29T16:41:14Z",
+      "side": 1,
+      "message": "I didn\u0027t change the `patch_version`. In this case will this package be built for armv6l?",
+      "revId": "e42b5d37b408d75ee8cd34a93b4f812c1a1b2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
