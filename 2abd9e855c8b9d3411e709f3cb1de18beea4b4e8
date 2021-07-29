@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abeae17a_ba834529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-29T22:32:15Z",
+      "side": 1,
+      "message": "To avoid confusion since we now have https://chromium-review.googlesource.com/c/infra/infra/+/3061005 as well, let\u0027s go ahead and abandon this CL - there should be an \"Abandon\" button in the upper right hand corner of Gerrit. ",
+      "revId": "2abd9e855c8b9d3411e709f3cb1de18beea4b4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
