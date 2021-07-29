@@ -16,6 +16,24 @@
       "message": "You have an inconsistent gclient checkout (luci-go on disk is behind of what\u0027s in DEPS).",
       "revId": "f789060119cd548aa1359695e26df4e3fdb83c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dd80e4_eca0e38c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-29T17:34:09Z",
+      "side": 1,
+      "message": "I did a gclient sync in infra_internal right before I encountered the warnings. Shouldn\u0027t that have brought everything up?",
+      "parentUuid": "a1651626_bfda2512",
+      "revId": "f789060119cd548aa1359695e26df4e3fdb83c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
