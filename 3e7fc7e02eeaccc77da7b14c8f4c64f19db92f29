@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167c68be_a67836ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T03:23:59Z",
+      "side": 1,
+      "message": "LGTM % comments.",
+      "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62a6c31_e8208828",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T03:23:59Z",
+      "side": 1,
+      "message": "Why do we need to convert this to a string?",
+      "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbc756d_76fa0efb",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T03:23:59Z",
+      "side": 1,
+      "message": "This should be a cosntant.",
+      "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
