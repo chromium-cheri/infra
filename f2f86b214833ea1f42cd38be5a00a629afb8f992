@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3063ae5_01451f81",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T21:39:03Z",
+      "side": 1,
+      "message": "not merged yet",
+      "parentUuid": "83d06879_2f4aa840",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a4f4302_5a05bd29",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
         "patchSetId": 4
