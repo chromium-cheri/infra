@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faa4875_6ee7614e",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T18:27:34Z",
+      "side": 1,
+      "message": "Please add a comment to parse command line arguments differently.\n\nI don\u0027t think we should be looking for fixed strings inside our args.",
+      "revId": "25a95b31ffb2f714c647bacf9eac2f6d9ef7811f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
