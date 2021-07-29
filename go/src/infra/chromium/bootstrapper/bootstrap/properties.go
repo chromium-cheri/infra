@@ -6,8 +6,8 @@ package bootstrap
 
 import (
 	"context"
-	"fmt"
 	"infra/chromium/bootstrapper/gitiles"
+	"infra/chromium/bootstrapper/util"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
@@ -59,7 +59,7 @@ func (b *PropertyBootstrapper) ComputeBootstrappedProperties(ctx context.Context
 		}
 
 	default:
-		panic(fmt.Sprintf("config_project handling for type %T is not implemented", config))
+		util.Panic("config_project handling for type %T is not implemented", config)
 	}
 
 	if err := b.populateCommitId(ctx, configCommit); err != nil {
