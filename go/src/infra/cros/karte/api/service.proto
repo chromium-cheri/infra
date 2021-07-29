@@ -78,6 +78,10 @@ message ListActionsRequest {
   // When paginating, all other parameters provided to `ListActions` must match
   // the call that provided the page token.
   string page_token = 2;
+
+  // Filter is a query using an expression syntax described in
+  // query_language.md.
+  string filter = 3;
 }
 
 // ListActionsResponse returns the actions in question and returns a page token
@@ -108,6 +112,10 @@ message ListObservationsRequest {
   // When paginating, all other parameters provided to `ListObservations` must
   // match the call that provided the page token.
   string page_token = 2;
+
+  // Filter is a query using an expression syntax described in
+  // query_language.md.
+  string filter = 3;
 }
 
 // ListObservationsResponse returns the observations in quetoin and returns a
