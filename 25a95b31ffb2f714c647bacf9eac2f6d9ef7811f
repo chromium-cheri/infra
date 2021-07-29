@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a04edbf_46027253",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T23:54:42Z",
+      "side": 1,
+      "message": "Ack. I think we should pick a standard string like `FOR DEVELOPMENT` that can be used in code to mark things as for development.",
+      "parentUuid": "92b50adb_406cd24b",
+      "revId": "25a95b31ffb2f714c647bacf9eac2f6d9ef7811f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7029c3b0_b63947cf",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 6
