@@ -51,6 +51,40 @@
       "parentUuid": "8faa4875_6ee7614e",
       "revId": "25a95b31ffb2f714c647bacf9eac2f6d9ef7811f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7029c3b0_b63947cf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-29T21:53:40Z",
+      "side": 1,
+      "message": "Assuming -1 meaning not found, but can i \u003d\u003d 0 here?",
+      "revId": "25a95b31ffb2f714c647bacf9eac2f6d9ef7811f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabe5653_293abead",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-29T21:53:40Z",
+      "side": 1,
+      "message": "filename is not provided",
+      "revId": "25a95b31ffb2f714c647bacf9eac2f6d9ef7811f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
