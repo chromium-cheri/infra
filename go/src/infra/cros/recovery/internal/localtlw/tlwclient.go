@@ -21,6 +21,7 @@ import (
 	"infra/cros/recovery/internal/localtlw/dutinfo"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
+	"infra/cros/recovery/internal/localtlw/tls"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
@@ -29,6 +30,10 @@ import (
 	ufsAPI "infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "infra/unifiedfleet/app/util"
 )
+
+// ImageArchivePrefix is the base URL for the Google Storage bucket for
+// ChromeOS image archives.
+const ImageArchivePrefix = "gs://chromeos-image-archive"
 
 // UFSClient is a client that knows how to work with UFS RPC methods.
 type UFSClient interface {
@@ -210,6 +215,25 @@ func (c *tlwClient) SetPowerSupply(ctx context.Context, req *tlw.SetPowerSupplyR
 		Status: tlw.PowerSupplyResponseStatusError,
 		Reason: "not implemented",
 	}
+}
+
+// GetImageUrl provides URL to the image requested to load.
+// URL will use to download image to USB-drive and provisioning.
+func (c *tlwClient) GetImageUrl(ctx context.Context, resourceName, imageName string) (string, error) {
+	// Start local instance for TLS
+	bt, err := tls.NewBackgroundTLS()
+	if err != nil {
+		return "", errors.Annotate(err, "get image url %q", imageName).Err()
+	}
+	defer bt.Close()
+
+	bs, err := tls.NewBackgroundTLS()
+	if err != nil {
+		return "", errors.Annotate(err, "get image url %q", imageName).Err()
+	}
+	defer bs.Close()
+	gsImagePath := fmt.Sprintf("%s/%s", ImageArchivePrefix, imageName)
+	return bs.CacheForDut(ctx, gsImagePath, resourceName)
 }
 
 // ListResourcesForUnit provides list of resources names related to target unit.
