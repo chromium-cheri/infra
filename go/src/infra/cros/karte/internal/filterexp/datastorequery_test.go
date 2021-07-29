@@ -1,0 +1,74 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package filterexp
+
+import (
+	"testing"
+)
+
+// TestValidateComparison tests that ValidateComparison is capable of extracting
+// fields and values and successfully rejects ill-formed comparisons.
+func TestValidateComparison(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name   string
+		input  Expression
+		output *comparisonParseResult
+		ok     bool
+	}{
+		{
+			"nil",
+			nil,
+			nil,
+			false,
+		},
+		{
+			"constant",
+			NewConstant(4),
+			nil,
+			false,
+		},
+		{
+			"valid comparison",
+			NewCall(
+				"_==_",
+				NewIdentifier("a"),
+				NewConstant("\"b\""),
+			),
+			&comparisonParseResult{
+				comparator: "_==_",
+				field:      "a",
+				value:      "b",
+			},
+			true,
+		},
+		{
+			"reversed comparison",
+			NewCall(
+				"_==_",
+				NewConstant(4),
+				NewIdentifier("a"),
+			),
+			nil,
+			false,
+		},
+	}
+
+	for _, tt := range cases {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			_, err := validateComparison(tt.input)
+			if tt.ok {
+				if err != nil {
+					t.Errorf("unexpected error: %s", err)
+				}
+			} else {
+				if err == nil {
+					t.Errorf("expected error to not be nil")
+				}
+			}
+		})
+	}
+}
