@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd49a5fe_73ed2e05",
+        "filename": "go/src/infra/cros/karte/internal/expressionparser/expressionparser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-29T20:15:52Z",
+      "side": 1,
+      "message": "Package name is long.  Ideas: expparser, filterexp\n\nKeep in mind how members of the package get used:\n\n expparser.Parse() # redundant\n filterexp.Parse() # better",
+      "revId": "b3577d4b5c0b6269ca10697569c050f291e8b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2eab92_762a92e2",
+        "filename": "go/src/infra/cros/karte/internal/expressionparser/expressionparser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-29T20:15:52Z",
+      "side": 1,
+      "message": "s/cel/CEL/",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "b3577d4b5c0b6269ca10697569c050f291e8b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8172336_74cb7354",
+        "filename": "go/src/infra/cros/karte/internal/expressionparser/expressionparser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-29T20:15:52Z",
+      "side": 1,
+      "message": "Is this describing the package?  If so, should precede the package line",
+      "revId": "b3577d4b5c0b6269ca10697569c050f291e8b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f58024_9f0e0d9f",
+        "filename": "go/src/infra/cros/karte/internal/expressionparser/expressionparser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-29T20:15:52Z",
+      "side": 1,
+      "message": "API is weird.  You have an output parameter that is also returned?  Is that intentional?",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "b3577d4b5c0b6269ca10697569c050f291e8b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3be7452_1dee64cb",
+        "filename": "go/src/infra/cros/karte/internal/expressionparser/expressionparser.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-07-29T20:15:52Z",
+      "side": 1,
+      "message": "unsure how this is needed.  Only for debugging?  Recommend not indenting if printing to logs since it\u0027s preferable to keep each log message in one line",
+      "revId": "b3577d4b5c0b6269ca10697569c050f291e8b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
