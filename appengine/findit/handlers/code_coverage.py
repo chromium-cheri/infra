@@ -396,6 +396,7 @@ def _IsFileAvailableInGs(gs_path):  # pragma: no cover.
   Returns:
     True if the object exists, otherwise False.
   """
+  logging.info("gs_path =" + gs_path)
   try:
     _ = cloudstorage.stat(gs_path)
     return True
@@ -910,6 +911,7 @@ class ProcessCodeCoverageData(BaseHandler):
 
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
+        logging.info('Processing data for builder' + mimic_builder_name)
         full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
         all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
         data = _GetValidatedData(all_json_gs_path)
@@ -1401,6 +1403,8 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('revision=%s', revision)
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
+    logging.info('test_suite_type=%s' % test_suite_type)
+    logging.info('reference_mode=%s' % str(reference_mode))
 
     configs = _GetAllowedGitilesConfigs()
     if ref not in configs.get(host, {}).get(project, []):
