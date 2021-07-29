@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1055b17_5b951d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T23:52:17Z",
+      "side": 1,
+      "message": "Please reserve the numbers for the no-longer-used fields.\n\nFor protos, I think we should adopt the rule that once something\u0027s checked in, it will only be changed backwards-compatibly.",
+      "revId": "0b826a5b9bfeaf0a23931e2829ea704f38fabc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
