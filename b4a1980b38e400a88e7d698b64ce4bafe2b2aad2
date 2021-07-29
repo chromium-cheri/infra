@@ -16,6 +16,24 @@
       "message": "Why do we need this ability? \nwhat is the usage in karte? ",
       "revId": "b4a1980b38e400a88e7d698b64ce4bafe2b2aad2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a49d608_049bbad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T16:50:25Z",
+      "side": 1,
+      "message": "Filter strings in the ListActions and ListObservations API. Instead of constructing a proto with the search query, you use a string like `time \u003e 21312093821`. Cel has many more features than Karte will need, so we can extend the filter language in backwards-compatible ways in the future if we use it.",
+      "parentUuid": "7c7d6c09_ee8ac10e",
+      "revId": "b4a1980b38e400a88e7d698b64ce4bafe2b2aad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
