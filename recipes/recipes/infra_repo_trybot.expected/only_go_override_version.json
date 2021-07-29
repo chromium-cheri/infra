@@ -194,6 +194,34 @@
   },
   {
     "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[START_DIR]/result_adapter",
+      "-ensure-file",
+      "infra/tools/result_adapter/${platform} git_revision:cce894b7a738d4737c13e048d7c36d2548692097",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "name": "ensure result_adapter",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-git_revision:cce\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/result_adapter/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
       "vpython",
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/go/bootstrap.py",
@@ -231,6 +259,9 @@
   },
   {
     "cmd": [
+      "rdb",
+      "stream",
+      "--",
       "vpython",
       "-u",
       "[CACHE]/infra_gclient_with_go/infra/go/test.py"
@@ -245,6 +276,7 @@
     },
     "env_prefixes": {
       "PATH": [
+        "[START_DIR]/result_adapter",
         "[CACHE]/infra_gclient_with_go/golang/go"
       ]
     },
