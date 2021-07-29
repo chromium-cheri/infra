@@ -7,7 +7,29 @@ package util
 import (
 	"fmt"
 	"os/exec"
+
+	"go.chromium.org/luci/common/errors"
 )
+
+// Panic will panic with a custom error.
+func Panic(message string, args ...interface{}) {
+	panic(errors.Reason(message, args...).Err())
+}
+
+// PanicIf will panic with a custom error if a condition is true.
+//
+// In fakes and tests, it is often desirable to panic when some precondition is
+// violated to provide a loud indication that something wasn't set correctly.
+// PanicIf allows for panicking in those situations without having to introduce
+// uncovered conditional code and/or adding tests to cover those situations.
+//
+// Generally, this should be limited to test code and fakes. The code for the
+// actual binary should use proper error handling in most situations.
+func PanicIf(condition bool, message string, args ...interface{}) {
+	if condition {
+		Panic(message, args...)
+	}
+}
 
 // PanicOnError will panic if err is not nil.
 //
@@ -22,7 +44,8 @@ import (
 // to introduce uncovered conditional code and/or adding tests to cover those
 // situations.
 //
-// Please avoid using this in the actual binary code.
+// Generally, this should be limited to test code and fakes. The code for the
+// actual binary should use proper error handling in most situations.
 func PanicOnError(err error) {
 	if err != nil {
 		if err, ok := err.(*exec.ExitError); ok {
