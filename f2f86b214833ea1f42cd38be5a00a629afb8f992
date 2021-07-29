@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db37ef24_a4b772c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T17:35:18Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3cd16a_99ffeb27",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T17:35:18Z",
+      "side": 1,
+      "message": "nit: extra as next check is doing it.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4f4302_5a05bd29",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T17:35:18Z",
+      "side": 1,
+      "message": "nit: lower case?",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
