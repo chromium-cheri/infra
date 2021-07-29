@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe48dc83_cb6eaab7",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T05:19:39Z",
+      "side": 1,
+      "message": "is it wrong package or folder?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e5ae7d_65a382dd",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T05:19:39Z",
+      "side": 1,
+      "message": "why do we created alias?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc4a8f0_a82274df",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T05:19:39Z",
+      "side": 1,
+      "message": "what is the purpose of options?",
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3b3ec5_f51f17cc",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T05:19:39Z",
+      "side": 1,
+      "message": "Please correct me if i am wrong but path to the service is part of client, is it?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
