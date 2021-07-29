@@ -1,0 +1,276 @@
+# Copyright 2021 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import json
+import logging
+import difflib
+
+from google.appengine.ext import ndb
+
+from libs import time_util
+from model.code_coverage import FileCoverageData
+from model.code_coverage import PostsubmitReport
+from services import bigquery_helper
+from services.code_coverage import code_coverage_util
+from services.code_coverage import diff_util
+
+# List of builders for which coverage metrics to be exported.
+# These should be ci builders.
+# TODO(pasthana): Add CI builders for other platforms
+_SOURCE_BUILDERS = ['linux-code-coverage', 'linux-code-coverage_unit']
+
+_FEATURE_HASHTAGS = ['paint-preview']
+
+_CHROMIUM_HOST = 'chromium-review.googlesource.com'
+
+_CHROMIUM_PROJECT = 'chromium/src'
+
+
+def _GetFeatureCommits(hashtag):
+  """Returns merged commits corresponding to a feature.
+
+  Args:
+    hashtag (string): Gerrit hashtag corresponding to the feature.
+
+  Returns:
+    A list of dict which looks like
+    {
+      'feature_commit' : c1,
+      'parent_commit': c2
+      'files': list of files affected as part of the commit
+    }
+    where c1 is the commit_hash corresponding to a feature CL
+    submitted as part of the feature and c2 is the hash of the parent commit of
+    c1.
+  """
+  changes = code_coverage_util.FetchMergedChangesWithHashtag(
+      _CHROMIUM_HOST, _CHROMIUM_PROJECT, hashtag)
+  commits = []
+  for change in changes:
+    commit = change['current_revision']
+    parent_commit = change['revisions'][commit]['commit']['parents'][0][
+        'commit']
+    files = change['revisions'][commit]['files'].keys()
+    commits.append({
+        'feature_commit': commit,
+        'parent_commit': parent_commit,
+        'files': files
+    })
+  return commits
+
+
+def _GetInterestingLines(latest_lines, feature_commit_lines,
+                         parent_commit_lines):
+  """Returns interesting_lines in latest_lines corresponding to a feature commit
+ 
+  interesting_lines are defined as lines, which were modified/added at feature
+  commit and have not been modified/deleted since.
+
+  Args:
+    latest_lines (list): A list of strings representing the content of a file
+      in latest coverage report.
+    feature_commit_lines (list): A list of strings representing the content of a
+      file right after the feature commit was merged.
+    parent_commit_lines (list): A list of strings representing the content of a
+      file right before the feature commit was merged.
+
+  Returns:
+    A set of integers, representing interesting line numbers in latest_lines.
+    Line numbers start from 1.
+  """
+
+  def _GetUnmodifiedLinesSinceCommit(latest_lines, commit_lines):
+    if not commit_lines:
+      return []
+    diff_lines = [
+        x
+        for x in difflib.unified_diff(latest_lines, commit_lines, lineterm='')
+    ]
+    unchanged_lines = (
+        diff_util.generate_line_number_mapping(diff_lines, latest_lines,
+                                               commit_lines).keys())
+    return unchanged_lines
+
+  lines_unmodified_since_feature_commit = _GetUnmodifiedLinesSinceCommit(
+      latest_lines, feature_commit_lines)
+  lines_modified_since_feature_commit = [
+      x for x in range(1,
+                       len(feature_commit_lines) + 1)
+      if x not in lines_unmodified_since_feature_commit
+  ]
+
+  lines_unmodified_since_parent_commit = _GetUnmodifiedLinesSinceCommit(
+      latest_lines, parent_commit_lines)
+
+  interesting_lines = [
+      x for x in range(1,
+                       len(latest_lines) + 1)
+      if x not in lines_modified_since_feature_commit and
+      x not in lines_unmodified_since_parent_commit
+  ]
+  return set(interesting_lines)
+
+
+def _GetFeatureCoveragePerFile(postsubmit_report, interesting_lines_per_file):
+  """Returns line coverage metrics for interesting lines in a file.
+
+  Args:
+    postsubmit_report (PostsubmitReport): Full codebase report object containing
+      metadata required to fetch filecoverage report e.g. builder, revision etc.
+    interesting_lines_per_file (dict): A mapping from filepath to the set of
+    interesting lines.
+
+  Returns:
+    Returns a dict with filepath as key and value with structure
+      {
+        'total': T,
+        'covered': C
+      }
+    where T = total number of interesting lines and C = number of interesting
+      lines with non zero coverage count.
+  """
+  logging.info(interesting_lines_per_file)
+  coverage_per_file = {}
+  for file_path in interesting_lines_per_file.keys():
+    file_coverage = FileCoverageData.Get(
+        postsubmit_report.gitiles_commit.server_host,
+        postsubmit_report.gitiles_commit.project,
+        postsubmit_report.gitiles_commit.ref,
+        postsubmit_report.gitiles_commit.revision, file_path,
+        postsubmit_report.bucket, postsubmit_report.builder)
+    total = 0
+    covered = 0
+    for line_range in file_coverage.data['lines']:
+      for line_num in range(line_range['first'], line_range['last'] + 1):
+        if line_num in interesting_lines_per_file[file_path]:
+          total += 1
+          if line_range['count'] != 0:
+            covered += 1
+    coverage_per_file[file_path] = {'total': total, 'covered': covered}
+  return coverage_per_file
+
+
+def _CreateBigqueryRows(postsubmit_report, hashtag, coverage_per_file):
+  """Create bigquery rows for files modified as part of a feature.
+
+  Args:
+    postsubmit_report (PostsubmitReport): Full codebase report object containing
+      metadata corresponding to the report e.g. builder, revision etc.
+      hashtag (string): Unique gerrit hashtag corresponding to the feature.
+      coverage_per_file (dict): Mapping from file_path to the coverage data
+                              corresponding to interesting lines in the file.
+
+  Returns:
+    A list of dict objects whose keys are column names and values are column
+    values corresponding to the schema of the bigquery table.
+  """
+  bqrows = []
+  for file_path in coverage_per_file.keys():
+    bqrows.append({
+        'project': postsubmit_report.gitiles_commit.project,
+        'revision': postsubmit_report.gitiles_commit.revision,
+        'builder': postsubmit_report.builder,
+        'gerrit_hashtag': hashtag,
+        'path': file_path[2:],
+        'total_lines': coverage_per_file[file_path]['total'],
+        'covered_lines': coverage_per_file[file_path]['covered'],
+        'commit_timestamp': postsubmit_report.commit_timestamp.isoformat(),
+        'insert_timestamp': time_util.GetUTCNow().isoformat()
+    })
+  return bqrows
+
+
+def _GetWatchedFeatureHashtags():
+  """Return a list of hashtags for which coverage is to be generated."""
+  # TODO(pasthana) : Fetch list of watched hashtags from datastore
+  return _FEATURE_HASHTAGS
+
+
+def _GetFileContentAtCommit(file_path, revision):
+  """Returns lines in a file at the specified revision.
+
+  Args:
+    file_path (string): chromium/src relative path to file whose content is to
+      be fetched.
+    revision (string): commit hash of the revision.
+
+  Returns:
+    A list of strings representing the lines in the file. If file is not found
+    at the specified revision, an empty list is returned.
+  """
+  # TODO(pasthana): Implement this
+  logging.info(file_path)
+  logging.info(revision)
+  return []
+
+
+def _ExportFeatureCoverage(postsubmit_report):
+  """Exports coverage metrics to Bigquery for 'watched' features.
+
+  Args:
+    postsubmit_report(PostsubmitReport): Full codebase report which acts as
+                        input to the algorithm for finding coverage per feature.
+  """
+  files_deleted_at_latest = []
+
+  for hashtag in _GetWatchedFeatureHashtags():
+    interesting_lines_per_file = {}
+    commits = _GetFeatureCommits(hashtag)
+    for commit in commits:
+      for file_path in commit['files']:
+        file_path = '//' + file_path
+        if file_path in files_deleted_at_latest:
+          continue
+        latest_lines = _GetFileContentAtCommit(
+            file_path, postsubmit_report.gitiles_commit.revision)
+        if not latest_lines:
+          files_deleted_at_latest.append(file_path)
+          continue
+
+        feature_commit_lines = _GetFileContentAtCommit(file_path,
+                                                       commit['feature_commit'])
+        assert feature_commit_lines
+
+        parent_commit_lines = _GetFileContentAtCommit(file_path,
+                                                      commit['parent_commit'])
+
+        interesting_lines = _GetInterestingLines(latest_lines,
+                                                 feature_commit_lines,
+                                                 parent_commit_lines)
+        interesting_lines_per_file[file_path] = interesting_lines_per_file.get(
+            file_path, set()) | interesting_lines
+
+    coverage_per_file = _GetFeatureCoveragePerFile(postsubmit_report,
+                                                   interesting_lines_per_file)
+    bq_rows = _CreateBigqueryRows(postsubmit_report, hashtag, coverage_per_file)
+    if bq_rows:
+      bigquery_helper.ReportRowsToBigquery(bq_rows, 'findit-for-me',
+                                           'code_coverage_summaries',
+                                           'feature_coverage')
+      logging.info('Rows added for feature %s = %d', hashtag, len(bq_rows))
+
+
+def _GetLatestPostsubmitReport(builder):
+  """Returns the latest visible full codebase report for a builder.
+
+  Args:
+    builder (string): mimic_builder_name of the full codebase builder for which
+     latest report is to be found. e.g. linux-code-coverage_unit.
+  Returns:
+    A PostsubmitReport object corresponding to the latest report.
+  """
+  query = PostsubmitReport.query(
+      PostsubmitReport.gitiles_commit.server_host == _CHROMIUM_HOST,
+      PostsubmitReport.gitiles_commit.project == _CHROMIUM_PROJECT,
+      PostsubmitReport.bucket == "ci", PostsubmitReport.builder == builder,
+      PostsubmitReport.visible == True).order(
+          -PostsubmitReport.commit_timestamp)
+  entities = query.fetch(limit=1)
+  return entities[0]
+
+
+def ExportFeatureCoverage():
+  for builder in _SOURCE_BUILDERS:
+    report = _GetLatestPostsubmitReport(builder)
+    _ExportFeatureCoverage(report)
