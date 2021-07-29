@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ac8d0b_184f7333",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T16:33:22Z",
+      "side": 1,
+      "message": "No. The client needs to be publicly visible, so it can\u0027t be in internal. I think it should also be defined in the same place as the protos because we need access to some internal methods inside the generated code.",
+      "parentUuid": "fe48dc83_cb6eaab7",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 15
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e5ae7d_65a382dd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-29T05:19:39Z",
       "side": 1,
       "message": "why do we created alias?",
+      "range": {
+        "startLine": 8,
+        "startChar": 1,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a255f6_3d11cb98",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T16:33:22Z",
+      "side": 1,
+      "message": "Good point. Fixed.",
+      "parentUuid": "87e5ae7d_65a382dd",
       "range": {
         "startLine": 8,
         "startChar": 1,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cfa33e_8efe8d60",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T16:33:22Z",
+      "side": 1,
+      "message": "It is similar to the UFS client. The options change settings like the user agent. I have currently not defined any options.",
+      "parentUuid": "afc4a8f0_a82274df",
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db3b3ec5_f51f17cc",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-07-29T05:19:39Z",
       "side": 1,
       "message": "Please correct me if i am wrong but path to the service is part of client, is it?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "ba04db7a552e4f788e7bfb027583294ca057b70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b668c84d_5fe0ea35",
+        "filename": "go/src/infra/cros/karte/api/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T16:33:22Z",
+      "side": 1,
+      "message": "Yes. This is just a default. I am going to put the real address in later once it exists. The client will be able to override it with an option.",
+      "parentUuid": "db3b3ec5_f51f17cc",
       "range": {
         "startLine": 30,
         "startChar": 2,
