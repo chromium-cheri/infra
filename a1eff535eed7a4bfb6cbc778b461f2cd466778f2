@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8322fbf_d550d76a",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-29T00:52:03Z",
+      "side": 1,
+      "message": "Then people have to manually construct diffs and there\u0027s a risk that the diffs that are set don\u0027t match the actual file contents, this seems much more manageable.",
+      "parentUuid": "74bcf213_f01df453",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755986c5_9bb6bab9",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-28T23:23:04Z",
       "side": 1,
       "message": "You can also do log.Panicf(...)",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937a31dc_7be67df0",
+        "filename": "go/src/infra/chromium/bootstrapper/util/panic.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-29T00:52:03Z",
+      "side": 1,
+      "message": "I\u0027m using the logging module https://pkg.go.dev/go.chromium.org/luci/common/logging elsewhere and it doesn\u0027t have a Panicf. I don\u0027t really want to duplicate the functionality of logging or create a logger through other means and possibly have logs not formatted the same way or sent to the same location if the logging implementation changes. The panic will be displayed in some fashion anyways, so I don\u0027t know that logging it really provides much benefit.",
+      "parentUuid": "755986c5_9bb6bab9",
       "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
