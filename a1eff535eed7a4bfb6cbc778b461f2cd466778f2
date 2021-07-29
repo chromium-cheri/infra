@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6d7e89_e506d649",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-07-29T17:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7aa0570_e8fccd02",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755986c5_9bb6bab9",
