@@ -274,6 +274,24 @@
       "parentUuid": "b1721d9e_8551dfa0",
       "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5ab2a1_1a98d5cf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm_client/rpm_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T17:35:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "79d8f594_4ebdcd14",
+      "revId": "7390dd180976a9e4e171b65b8a648dbae61a60bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
