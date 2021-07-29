@@ -12,6 +12,7 @@ import (
 	fakecipd "infra/chromium/bootstrapper/fakes/cipd"
 	fakegitiles "infra/chromium/bootstrapper/fakes/gitiles"
 	"infra/chromium/bootstrapper/gitiles"
+	"infra/chromium/bootstrapper/util"
 	"io"
 	"io/ioutil"
 	"path/filepath"
@@ -31,13 +32,9 @@ func strPtr(s string) *string {
 
 func createInput(buildJson string) io.Reader {
 	build := &buildbucketpb.Build{}
-	if err := protojson.Unmarshal([]byte(buildJson), build); err != nil {
-		panic(err)
-	}
+	util.PanicOnError(protojson.Unmarshal([]byte(buildJson), build))
 	buildProtoBytes, err := proto.Marshal(build)
-	if err != nil {
-		panic(err)
-	}
+	util.PanicOnError(err)
 	return bytes.NewReader(buildProtoBytes)
 }
 

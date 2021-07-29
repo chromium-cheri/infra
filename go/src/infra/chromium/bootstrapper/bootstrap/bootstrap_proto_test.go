@@ -6,6 +6,7 @@ package bootstrap
 
 import (
 	"errors"
+	"infra/chromium/bootstrapper/util"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -115,9 +116,7 @@ func TestValidate(t *testing.T) {
 
 func createBootstrapProperties(propsJson []byte) *BootstrapProperties {
 	props := &BootstrapProperties{}
-	if err := protojson.Unmarshal(propsJson, props); err != nil {
-		panic(err)
-	}
+	util.PanicOnError(protojson.Unmarshal(propsJson, props))
 	return props
 }
 

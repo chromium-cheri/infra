@@ -59,7 +59,7 @@ func (b *PropertyBootstrapper) ComputeBootstrappedProperties(ctx context.Context
 		}
 
 	default:
-		panic(fmt.Sprintf("config_project handling for type %T is not implemented", config))
+		panic(fmt.Errorf("config_project handling for type %T is not implemented", config))
 	}
 
 	if err := b.populateCommitId(ctx, configCommit); err != nil {

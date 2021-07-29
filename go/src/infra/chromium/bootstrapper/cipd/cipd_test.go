@@ -7,6 +7,7 @@ package cipd
 import (
 	"context"
 	"errors"
+	"infra/chromium/bootstrapper/util"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -50,9 +51,7 @@ func factoryForRecipesCfg(contents string) CipdClientFactory {
 				for subdir := range packages {
 					layout[strings.Join([]string{subdir, "infra", "config", "recipes.cfg"}, "/")] = contents
 				}
-				if err := testfs.Build(cipdRoot, layout); err != nil {
-					panic(err)
-				}
+				util.PanicOnError(testfs.Build(cipdRoot, layout))
 				return nil, nil
 			},
 		}, nil
