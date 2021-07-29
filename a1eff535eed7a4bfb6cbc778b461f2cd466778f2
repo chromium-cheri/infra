@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db79176e_a98834da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-07-29T15:17:46Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74bcf213_f01df453",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Then people have to manually construct diffs and there\u0027s a risk that the diffs that are set don\u0027t match the actual file contents, this seems much more manageable.",
       "parentUuid": "74bcf213_f01df453",
+      "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7aa0570_e8fccd02",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gitiles/gitiles.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-07-29T15:17:46Z",
+      "side": 1,
+      "message": "Would be good to add some documentation around what this is doing. Something like \"The fake uses git to reconstruct the revisions using a local git repo and generates the diff between the two\"",
+      "parentUuid": "e8322fbf_d550d76a",
       "revId": "a1eff535eed7a4bfb6cbc778b461f2cd466778f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
