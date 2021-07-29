@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	kartepb "infra/cros/karte/api"
+	"infra/cros/karte/internal/filterexp"
 )
 
 // DefaultBatchSize is the default size of a batch for a datastore query.
@@ -245,6 +246,20 @@ func MakeAllObservationEntitiesQuery(token string) *ObservationEntitiesQuery {
 		Token: token,
 		Query: datastore.NewQuery(ObservationKind),
 	}
+}
+
+// MakeFilteredObservationEntitiesQuery
+func MakeFilteredObservationEntitiesQuery(token string, parseResult *filterexp.ParseResult) (*ObservationEntitiesQuery, error) {
+	q := MakeAllObservationEntitiesQuery(token)
+	if parseResult == nil {
+		return q, nil
+	}
+	dq, err := filterexp.ApplyParsedQuery(q.Query, parseResult)
+	if err != nil {
+		return nil, errors.Annotate(err, "make filtered observation query").Err()
+	}
+	q.Query = dq
+	return q, nil
 }
 
 // ConvertActionToActionEntity takes an action and converts it to an action entity.
