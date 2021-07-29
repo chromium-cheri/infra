@@ -5,6 +5,7 @@ package gs
 
 import (
 	"context"
+	"fmt"
 	"io/ioutil"
 	"reflect"
 	"testing"
@@ -39,6 +40,9 @@ func (f *FakeClient) Download(gsPath gs.Path, localPath string) error {
 	data, ok := f.ExpectedDownloads[string(gsPath)]
 	if !ok {
 		f.T.Fatalf("unexpected download of file %s", gsPath)
+	}
+	if data == nil {
+		return fmt.Errorf("error downloading %s: download: storage: object doesn't exist", string(gsPath))
 	}
 	assert.NilError(f.T, ioutil.WriteFile(localPath, data, 0644))
 	return nil
