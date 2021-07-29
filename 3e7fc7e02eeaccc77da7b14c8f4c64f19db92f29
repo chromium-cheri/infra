@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e5d1c6_41017dc7",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T06:34:13Z",
+      "side": 1,
+      "message": "NewStruct is not allowed only primitive types. \n\nhere details https://github.com/protocolbuffers/protobuf-go/blob/master/types/known/structpb/struct.pb.go#L281",
+      "parentUuid": "b62a6c31_e8208828",
+      "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdbc756d_76fa0efb",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-29T03:23:59Z",
       "side": 1,
       "message": "This should be a cosntant.",
+      "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac715d3_257ea247",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-29T06:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdbc756d_76fa0efb",
       "revId": "3e7fc7e02eeaccc77da7b14c8f4c64f19db92f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
