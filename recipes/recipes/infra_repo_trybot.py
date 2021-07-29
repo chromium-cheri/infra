@@ -9,6 +9,7 @@ DEPS = [
     'infra_checkout',
     'infra_system',
     'recipe_engine/buildbucket',
+    'recipe_engine/cipd',
     'recipe_engine/context',
     'recipe_engine/file',
     'recipe_engine/path',
@@ -16,6 +17,7 @@ DEPS = [
     'recipe_engine/properties',
     'recipe_engine/python',
     'recipe_engine/raw_io',
+    'recipe_engine/resultdb',
     'recipe_engine/runtime',
     'recipe_engine/step',
 ]
@@ -89,10 +91,31 @@ def RunSteps(api, go_version_variant):
     api.step('skipping Go and CIPD packaging tests', cmd=None)
     return
 
+  # Deploy a version of result_adapter that supports uploading results of golang
+  # tests to resultdb.
+  # test.py below depends on this.
+  ensure_file = api.cipd.EnsureFile()
+  ensure_file.add_package(
+      'infra/tools/result_adapter/${platform}',
+      'git_revision:cce894b7a738d4737c13e048d7c36d2548692097')
+  adapter_path = api.path['start_dir'].join('result_adapter')
+  api.cipd.ensure(
+      adapter_path,
+      ensure_file,
+      name='ensure result_adapter',
+  )
+  paths_to_add = [api.path.pathsep.join([str(adapter_path)])]
+
   # Some third_party go packages on OSX rely on cgo and thus a configured
   # clang toolchain.
   with api.osx_sdk('mac'), co.go_env():
-    api.python('go tests', co.path.join(patch_root, 'go', 'test.py'), venv=True)
+    with api.context(env_prefixes={'PATH': paths_to_add}):
+      api.step(
+          'go tests',
+          api.resultdb.wrap(
+              ['vpython', '-u',
+               co.path.join(patch_root, 'go', 'test.py')]))
+
 
     # Do slow *.cipd packaging tests only when touching build/* or DEPS. This
     # will build all registered packages (without uploading them), and run
