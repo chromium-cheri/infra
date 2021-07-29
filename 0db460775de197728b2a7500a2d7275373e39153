@@ -16,6 +16,24 @@
       "message": "Markdown title:\n\n # title here\n\nDon\u0027t need to give it a custom name like Karte Query Language.  Also, use \"filter\" instead of \"query\" for consistency. e.g.\n\n # Filter string syntax\n\n The Karte API uses a filter string syntax that is consistent with AIP-XXX, although only a subset of features are supported.\n Supported operands: AND, \u003e, \u003d, \u003c, ...\n\n Other limitations: Only field comparisons joined by AND are supported.  For example: foo \u003d \"bar\" AND count \u003c 5\n\n Check the respective List methods for the supported filter fields for each resource type.",
       "revId": "0db460775de197728b2a7500a2d7275373e39153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d274dfa_5bdd199a",
+        "filename": "go/src/infra/cros/karte/api/query_language.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T20:10:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e6935d_3701bb15",
+      "revId": "0db460775de197728b2a7500a2d7275373e39153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
