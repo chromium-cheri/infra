@@ -16,6 +16,24 @@
       "message": "I didn\u0027t change the `patch_version`. In this case will this package be built for armv6l?",
       "revId": "e42b5d37b408d75ee8cd34a93b4f812c1a1b2be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29941d35_492b95f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-07-29T17:12:19Z",
+      "side": 1,
+      "message": "Yes, because it has never been built successfully for that platform.",
+      "parentUuid": "3a5afd71_25ecb1e2",
+      "revId": "e42b5d37b408d75ee8cd34a93b4f812c1a1b2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
