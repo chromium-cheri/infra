@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb972cd9_fcfe81ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T18:24:11Z",
+      "side": 1,
+      "message": "LGTM mod question",
+      "revId": "df5f26eb1d29615304089222fc7df0d08b9d317d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7428c13f_248df446",
+        "filename": "go/src/infra/cros/cmd/labpack/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-07-29T18:24:11Z",
+      "side": 1,
+      "message": "Where does this version number come from?",
+      "revId": "df5f26eb1d29615304089222fc7df0d08b9d317d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
