@@ -11,6 +11,8 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 
 	kartepb "infra/cros/karte/api"
+	"infra/cros/karte/internal/filterexp/datastorequery"
+	"infra/cros/karte/internal/filterexp/expression"
 )
 
 // karteFrontend is the implementation of kartepb.KarteServer
@@ -61,6 +63,17 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 // ListActions lists the actions that Karte knows about.
 func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListActionsRequest) (*kartepb.ListActionsResponse, error) {
 	q := MakeAllActionEntitiesQuery(req.GetPageToken())
+	if req.GetFilter() != "" {
+		expr, err := expression.Parse(req.GetFilter())
+		if err != nil {
+			return nil, err
+		}
+		q.Query, err = datastorequery.ApplyConditions(q.Query, expr)
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	es, err := q.Next(ctx, req.GetPageSize())
 	if err != nil {
 		return nil, errors.Annotate(err, "list actions (page size: %d)", req.GetPageSize()).Err()
