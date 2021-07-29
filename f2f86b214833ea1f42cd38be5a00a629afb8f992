@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d06879_2f4aa840",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-29T21:09:49Z",
+      "side": 1,
+      "message": "Good catch, I merged it in switch to provide more clear error message in empty state case.",
+      "parentUuid": "af3cd16a_99ffeb27",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4f4302_5a05bd29",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-29T17:35:18Z",
       "side": 1,
       "message": "nit: lower case?",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "f2f86b214833ea1f42cd38be5a00a629afb8f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "184f795b_b21eb6d2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/rpm/rpm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-07-29T21:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4f4302_5a05bd29",
       "range": {
         "startLine": 91,
         "startChar": 42,
