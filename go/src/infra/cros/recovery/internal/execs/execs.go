@@ -10,6 +10,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/logger"
 	"infra/cros/recovery/tlw"
 )
 
@@ -27,6 +28,10 @@ type RunArgs struct {
 	ResourceName string
 	DUT          *tlw.Dut
 	Access       tlw.Access
+	// Logger prints message to the logs.
+	Logger logger.Logger
+	// StepHandler provides option to report steps.
+	StepHandler logger.StepHandler
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
 }
