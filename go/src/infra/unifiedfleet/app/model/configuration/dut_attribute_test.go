@@ -5,6 +5,7 @@
 package configuration
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -104,6 +105,49 @@ func TestGetDutAttribute(t *testing.T) {
 		}
 		if c := status.Code(err); c != codes.NotFound {
 			t.Errorf("Unexpected error when calling GetDutAttribute: %s", err)
+		}
+	})
+}
+
+func TestListDutAttributes(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContextWithAppID("go-test")
+	datastore.GetTestable(ctx).Consistent(true)
+
+	wantFull := make([]*api.DutAttribute, 0, 4)
+	wantKeys := make([]*api.DutAttribute, 0, 4)
+	for i := 0; i < 4; i++ {
+		id := fmt.Sprintf("attr%d", i)
+		da := mockDutAttribute(id, fmt.Sprintf("test.path.%d", i))
+		rsp, err := UpdateDutAttribute(ctx, da)
+		if err != nil {
+			t.Fatalf("UpdateDutAttribute failed: %s", err)
+		}
+		wantFull = append(wantFull, rsp)
+		wantKeys = append(wantKeys, &api.DutAttribute{
+			Id: &api.DutAttribute_Id{
+				Value: id,
+			},
+		})
+	}
+
+	t.Run("list DutAttributes happy path; keysOnly false", func(t *testing.T) {
+		got, err := ListDutAttributes(ctx, false)
+		if err != nil {
+			t.Fatalf("ListDutAttributes failed: %s", err)
+		}
+		if diff := cmp.Diff(wantFull, got, protocmp.Transform()); diff != "" {
+			t.Errorf("ListDutAttributes returned unexpected diff (-want +got):\n%s", diff)
+		}
+	})
+
+	t.Run("list DutAttributes happy path; keysOnly true", func(t *testing.T) {
+		got, err := ListDutAttributes(ctx, true)
+		if err != nil {
+			t.Fatalf("ListDutAttributes failed: %s", err)
+		}
+		if diff := cmp.Diff(wantKeys, got, protocmp.Transform()); diff != "" {
+			t.Errorf("ListDutAttributes returned unexpected diff (-want +got):\n%s", diff)
 		}
 	})
 }
