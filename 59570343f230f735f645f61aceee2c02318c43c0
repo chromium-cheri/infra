@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d401857d_db51b1fa",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-07-29T22:13:32Z",
+      "side": 1,
+      "message": "I think this\u0027ll probably break somewhere down the line when we least expect it.  I think you want to .Unwrap() the error and see if it\u0027s an ErrObjectNotExist:\n\nhttps://pkg.go.dev/cloud.google.com/go/storage#pkg-variables\n\nGo\u0027s bad at this.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 62
+      },
+      "revId": "59570343f230f735f645f61aceee2c02318c43c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
