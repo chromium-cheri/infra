@@ -146,18 +146,6 @@ def GenTests(api):
           '-LogLevel WarningsInfo', '-Save'
       ])
 
-  CIPD_PP_DOT3SVC = api.post_process(
-      StepCommandRE, 'execute config win10_2013_x64.offline winpe ' +
-      'customization offline_winpe_2013_x64.Downloading infra_internal/' +
-      'labs/drivers/microsoft/windows_adk/winpe/winpe-dot3svc:latest', [
-          'cipd.bat', 'ensure', '-root', '\[CACHE\]\\\\CIPDPkgs\\\\latest' +
-          '\\\\infra_internal\\\\labs\\\\drivers\\\\microsoft\\\\windows_adk' +
-          '\\\\winpe\\\\winpe-dot3svc\\\\windows-amd64', '-ensure-file',
-          'infra_internal/labs/drivers/microsoft/windows_adk/winpe/' +
-          'winpe-dot3svc/windows-amd64 latest', '-max-threads', '0',
-          '-json-output', '/path/to/tmp/json'
-      ])
-
   yield (
       api.test('Fail win image folder creation', api.platform('win', 64)) +
       api.properties(
@@ -217,7 +205,7 @@ def GenTests(api):
                      ]))) + GEN_WPE_MEDIA_PASS + MOUNT_WIM_PASS +
          ADD_FILE_STARTNET_PASS + ADD_FILE_CIPD_PASS +
          UMOUNT_WIM_PASS +  # Unmount the wim
-         CIPD_PP_DOT3SVC + UMOUNT_PP_SAVE + api.post_process(StatusSuccess) +
+         UMOUNT_PP_SAVE + api.post_process(StatusSuccess) +
          api.post_process(DropExpectation))
 
   yield (api.test('Happy path', api.platform('win', 64)) + api.properties(
