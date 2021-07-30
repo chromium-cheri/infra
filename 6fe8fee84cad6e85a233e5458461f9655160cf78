@@ -221,6 +221,24 @@
       "parentUuid": "1fec06f1_ba38e84b",
       "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed87b2b_678a0b59",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-30T21:35:59Z",
+      "side": 1,
+      "message": "Without RTL support, we wouldn\u0027t need the conditional anymore with the `theme.direction \u003d\u003d\u003d \u0027rtl\u0027` case. ie: \n\n`{theme.direction \u003d\u003d\u003d \u0027rtl\u0027 ? \u003cKeyboardArrowLeft /\u003e : \u003cKeyboardArrowRight /\u003e}` would become just `{\u003cKeyboardArrowRight /\u003e}`\n\nThen in the backButton: \n\n`{theme.direction \u003d\u003d\u003d \u0027rtl\u0027 ? \u003cKeyboardArrowRight /\u003e : \u003cKeyboardArrowLeft /\u003e}` would become `{\u003cKeyboardArrowLeft /\u003e}`\n\nThis allows us to simplify the code a bit since we don\u0027t need to support RTL for internationalization.",
+      "parentUuid": "c69ae607_519f5bab",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
