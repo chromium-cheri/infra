@@ -16,6 +16,23 @@
       "message": "Hi, PTAL!",
       "revId": "8b62543dbd4c3c3edcab98798fc4843dc24857f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923bd8e6_c388e22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-07-30T16:13:35Z",
+      "side": 1,
+      "message": "This copy of devil is vendored into infra/infra.git, meaning it\u0027s a bulk copy-paste of the source of truth (see https://chromium.googlesource.com/infra/infra/+/HEAD/infra/services/android_docker/third_party/README.infra)\n\nIdeally it has no local modifications and instead if we want to change it, we change the source of truth (in catapult.git) and re-import the new version.\n\nAdditionally, the USE_PYTHON3 global var is a presubmit construct. ie: It has no effect on python files that aren\u0027t like \"PRESUBMIT.py\"\n\nMigrating //infra/services/*_docker/ to py3 is on my TODO, and changes like this ought to be handled as part of that effort.",
+      "revId": "8b62543dbd4c3c3edcab98798fc4843dc24857f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
