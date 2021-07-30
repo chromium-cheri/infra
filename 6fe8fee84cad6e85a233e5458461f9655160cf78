@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d273aed6_7d256502",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-30T21:08:15Z",
+      "side": 1,
+      "message": "ah okie working on it :)",
+      "parentUuid": "ae7dafc5_b79ae45d",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fec06f1_ba38e84b",
         "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
         "patchSetId": 2
@@ -183,6 +201,24 @@
       "writtenOn": "2021-07-21T20:30:57Z",
       "side": 1,
       "message": "I think we should remove rtl support here, since the rest of the app doesn\u0027t support it, and it\u0027d end up being confusing. And we\u0027d have to write unit tests for it.",
+      "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69ae607_519f5bab",
+        "filename": "appengine/monorail/static_src/react/DotMobileStepper.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-07-30T21:08:15Z",
+      "side": 1,
+      "message": "hmmm do you have suggestions for something to use instead?",
+      "parentUuid": "1fec06f1_ba38e84b",
       "revId": "6fe8fee84cad6e85a233e5458461f9655160cf78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
