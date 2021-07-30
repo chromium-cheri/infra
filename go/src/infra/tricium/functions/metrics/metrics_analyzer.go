@@ -12,6 +12,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/waigani/diffparser"
 	"go.chromium.org/luci/common/data/stringset"
@@ -63,9 +64,10 @@ func main() {
 		f := openFileOrDie(inputPath)
 		defer closeFileOrDie(f)
 		if filepath.Ext(filePath) == ".xml" {
-			if filepath.Base(filePath) == "histograms" {
+			log.Printf(filepath.Base(filePath))
+			if strings.Contains(filepath.Base(filePath), "histograms") {
 				results.Comments = append(results.Comments, analyzeHistogramFile(f, filePath, *prevDir, filesChanged, singletonEnums)...)
-			} else if filepath.Base(filePath) == "histograms_suffixes_list" {
+			} else if strings.Contains(filepath.Base(filePath), "histograms_suffixes_list") {
 				results.Comments = append(results.Comments, analyzeHistogramSuffixesFile(f, filePath, filesChanged)...)
 			}
 		} else if filepath.Ext(filePath) == ".json" {

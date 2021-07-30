@@ -530,12 +530,12 @@ func TestHistogramsCheck(t *testing.T) {
 	// REMOVED HISTOGRAM tests
 
 	Convey("Analyze XML file with error: histogram deleted", t, func() {
-		results := analyzeHistogramTestFile(t, "rm/remove_histogram.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src")
+		results := analyzeHistogramTestFile(t, "rm/remove_histograms.xml", "prevdata/tricium_generated_diff.patch", "prevdata/src")
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:             category + "/Removed",
 				Message:              removedHistogramError,
-				Path:                 "rm/remove_histogram.xml",
+				Path:                 "rm/remove_histograms.xml",
 				ShowOnUnchangedLines: true,
 			},
 		})
