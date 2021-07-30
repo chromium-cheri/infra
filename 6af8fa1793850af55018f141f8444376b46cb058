@@ -120,6 +120,24 @@
       "parentUuid": "34815ded_5ff2331d",
       "revId": "6af8fa1793850af55018f141f8444376b46cb058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cb732f_761e4bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-07-30T18:08:15Z",
+      "side": 1,
+      "message": "For reference, in the chroot (which was where this was failing), we mount the chrome checkout at ~/chrome_root. Then we create a symlink under /build/amd64-generic/tmp/portage/chromeos-base/chromeos-chrome-9999/work/ that points to that chrome checkout.\n\nTracking through the logs, I _think_ the ebuild CDs into that /build/amd64-generic/tmp/portage/chromeos-base/chromeos-chrome-9999/work/ dir, and runs gclient from there. (The log lines coming out of gclient say it\u0027s running under ~/chrome_root because I think gclient\u0027s code _does_ follow symlinks.)\n\nSo in other words, I do think this CL will fix the original error. Worth a shot though, at least.\n\nlgtm, but when it comes time to roll depot_tools\u0027 pin, please CC the gardener at the time on the roll to let them know.",
+      "parentUuid": "dab756a4_2965366a",
+      "revId": "6af8fa1793850af55018f141f8444376b46cb058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
