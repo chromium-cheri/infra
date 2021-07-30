@@ -69,6 +69,24 @@
       "parentUuid": "3032ee16_b21c1c64",
       "revId": "df5f26eb1d29615304089222fc7df0d08b9d317d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa464c5b_56bfde09",
+        "filename": "go/src/infra/cros/cmd/labpack/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T01:35:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d7a5b64a_406f02cf",
+      "revId": "df5f26eb1d29615304089222fc7df0d08b9d317d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
