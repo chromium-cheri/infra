@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8334401c_4e701652",
+        "filename": "appengine/findit/services/code_coverage/files_absolute_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-07-30T23:10:15Z",
+      "side": 0,
+      "message": "Was this fixed in this CL? Changes in this file look unrelated.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 29
+      },
+      "revId": "8e30c9c29d007b9e5ab8d46d61623d8e142e15ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

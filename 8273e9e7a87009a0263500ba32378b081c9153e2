@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b853b2_067a1c56",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-07-30T23:10:15Z",
+      "side": 1,
+      "message": "Should this be |latest_lines|?",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 111,
+        "endChar": 47
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec353c4_ae9990fc",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-07-30T23:10:15Z",
+      "side": 1,
+      "message": "If my last comment is correct we could just use |in lines_unmodified_since_feature_commit|.",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 53
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f74edc_1b64396f",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-07-30T23:10:15Z",
+      "side": 1,
+      "message": "This seems to be a set of line numbers. Do we need to log this, or I think we should append at least filename info?",
+      "range": {
+        "startLine": 145,
+        "startChar": 15,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59dd70b_5890a1e4",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-07-30T23:10:15Z",
+      "side": 1,
+      "message": "nit: This can be a set for better efficiency when volume is large.",
+      "range": {
+        "startLine": 226,
+        "startChar": 28,
+        "endLine": 226,
+        "endChar": 30
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
