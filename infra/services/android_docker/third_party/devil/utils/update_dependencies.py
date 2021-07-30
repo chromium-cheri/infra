@@ -22,6 +22,8 @@ from devil import base_error
 from devil import devil_env
 from devil.utils import cmd_helper
 
+USE_PYTHON3 = True
+
 _DEVICE_ARCHS = [
     {
         'cpu': 'arm',

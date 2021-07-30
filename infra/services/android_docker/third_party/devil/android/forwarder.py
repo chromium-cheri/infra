@@ -20,6 +20,8 @@ from devil.android.sdk import adb_wrapper
 from devil.android.valgrind_tools import base_tool
 from devil.utils import cmd_helper
 
+USE_PYTHON3 = True
+
 logger = logging.getLogger(__name__)
 
 # If passed as the device port, this will tell the forwarder to allocate

@@ -47,6 +47,8 @@ from devil.utils import zip_utils
 
 from py_utils import tempfile_ext
 
+USE_PYTHON3 = True
+
 try:
   from devil.utils import reset_usb
 except ImportError:
