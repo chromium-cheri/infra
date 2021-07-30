@@ -16,6 +16,70 @@
       "message": "Had to add this file to be allowed to continue to check in changes to setup_project.sh, which now contains a public secret OAuth Client ID that triggers git-secrets.",
       "revId": "c68d1455fb9ea4550c4d1c47cabd0092264d2c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0606d469_83326173",
+        "filename": ".gitallowed",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-07-30T17:18:45Z",
+      "side": 1,
+      "message": "Defer to Andrii or someone else w/ more context to review this.",
+      "parentUuid": "f49639fe_14e94fa7",
+      "revId": "c68d1455fb9ea4550c4d1c47cabd0092264d2c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971d3a2a_8e0ddfb4",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-07-30T17:18:45Z",
+      "side": 1,
+      "message": "Why does this exception only apply if buildspec is set? I.e. couldn\u0027t someone call this on a program w/o a local_manifest, but not using a buildspec?",
+      "range": {
+        "startLine": 278,
+        "startChar": 20,
+        "endLine": 278,
+        "endChar": 31
+      },
+      "revId": "c68d1455fb9ea4550c4d1c47cabd0092264d2c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36db7eb_0fda7922",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-07-30T17:18:45Z",
+      "side": 1,
+      "message": "Nit: Doesn\u0027t `Is` consider all errors in the chain? I.e. why is there a need to call Unwrap explicitly?\n\nAlso, logging a warning here would be good, since it is a bit unexpected.",
+      "range": {
+        "startLine": 285,
+        "startChar": 16,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "c68d1455fb9ea4550c4d1c47cabd0092264d2c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
