@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08cf20c_ca030398",
+        "filename": "go/src/infra/cros/cmd/labpack/steps/steps.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T01:31:57Z",
+      "side": 0,
+      "message": "previous version was beta to try it out and not shared to anybody. will merge as it is.",
+      "parentUuid": "67eef988_6ba2fd77",
+      "revId": "2b341b9bb2a3d5079368b10d551ac05642185e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee89c41a_37d39e9c",
@@ -103,6 +121,24 @@
       "side": 0,
       "message": "We shouldn\u0027t break backwards compatibility if we can avoid it.",
       "parentUuid": "598ce98d_07a81eb0",
+      "revId": "2b341b9bb2a3d5079368b10d551ac05642185e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a34f8f_efb73e3c",
+        "filename": "go/src/infra/cros/cmd/labpack/steps/steps.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T01:31:57Z",
+      "side": 0,
+      "message": "previous version was beta to try it out and not shared to anybody. will merge as it is.",
+      "parentUuid": "dfd6fce8_97056337",
       "revId": "2b341b9bb2a3d5079368b10d551ac05642185e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
