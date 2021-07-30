@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3014534_b3766ff3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3bbe46_29adfd57",
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6aa656_89a6b5fd",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "it is the same path on the drones?",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799a1597_09b39e16",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "The path on drone is \"/bin/tar\". I tested that supplying an absolute path is not required. Hence I have changed this portion in the next commit.",
+      "parentUuid": "2c6aa656_89a6b5fd",
       "range": {
         "startLine": 20,
         "startChar": 18,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43af9703_e7682b8d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "I have factored the constants. However, now a single constant string is used for remote as well as local tar. So, it seems the purpose of variables is obvious and additional documentation might not add value.\n\nHowever, looking from your perspective, if adding comments will be meaningful, I will be happy to do so.",
+      "parentUuid": "72523997_81e6a582",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88ed0109_ad399f51",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "please avoid creating extra local variable till they needed.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c16b782_cbdf7298",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ed0109_ad399f51",
       "range": {
         "startLine": 31,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab42f26d_fee9b9d3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b277ba47_b5cca109",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193c87e1_bd3fd9a9",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "please extract to sub method to validate as CopyRequest is common type for all copy requests.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17306be8_85ae88c0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193c87e1_bd3fd9a9",
       "range": {
         "startLine": 37,
         "startChar": 8,
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b09121_ae248ced",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5def14e3_b3558837",
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eaccd4f_3cde1b1d",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "please annotate error here and other places",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b40168_dad561d2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eaccd4f_3cde1b1d",
       "range": {
         "startLine": 47,
         "startChar": 2,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181beacc_edbdea3d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8dc1668_9ab8b333",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087f107d_2b12b214",
@@ -213,6 +417,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d35231_f435e8c4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "087f107d_2b12b214",
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da55a011_c07368e2",
@@ -226,6 +448,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "removeFileName?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e751a15_469a2267",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da55a011_c07368e2",
       "range": {
         "startLine": 59,
         "startChar": 1,
@@ -282,6 +528,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8945f7_c604f8b7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done.\n\nEarlier I had thought that this is not needed because if the destination is an existing file, or a non-existent location, the download process will error out on its own.\n\nHowever, a better way is to detect this case directly and return an appropriate error, and not even proceed with any part of download. This is done in the new code change.",
+      "parentUuid": "cee3570b_997a34d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 27,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e280d5_e80bd8d4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a8f85a_76172912",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1974ec4_93108569",
@@ -328,6 +622,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee547d0_987f3615",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done. I am now printing debug messages for this as well as other parameters right from the validation function.",
+      "parentUuid": "0aa23fde_2b839848",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 6
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b478c2b1_91a78b28",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done. I moved this debug message to a different place, but I have followed the suggestion for all log messages.",
+      "parentUuid": "e1974ec4_93108569",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bacc258a_e536dc39",
@@ -341,6 +683,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "you can keep in one line till it will be really bad in length 😊\n\nmostly comments making with net line as easy to read in editors",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948b69a8_93e5ab46",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bacc258a_e536dc39",
       "range": {
         "startLine": 65,
         "startChar": 1,
@@ -374,6 +740,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d71ff4_7d8e975e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d65e549_83a60ec4",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfb70189_33aaf7cc",
@@ -387,6 +777,24 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "extra empty line",
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4de311_95adc339",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb70189_33aaf7cc",
       "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -414,6 +822,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cf682b_ba7fb196",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Yes, defer does not make sense. I have removed it. \n\nInitially I had borrowed the idea from \"cs/chromeos_public/src/platform/tast/src/chromiumos/tast/internal/linuxssh/fileutil.go?l\u003d71\". But I agree it does not make sense. \n\nI have now changed this, and am also checking that the remote command completes with success before proceeding to next steps.",
+      "parentUuid": "d6c1efa2_6e29f50b",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a50db25_c43cae35",
@@ -427,6 +859,30 @@
       "writtenOn": "2021-07-28T22:41:36Z",
       "side": 1,
       "message": "tlwio?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6068905a_903d939a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-07-30T03:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a50db25_c43cae35",
       "range": {
         "startLine": 23,
         "startChar": 1,
