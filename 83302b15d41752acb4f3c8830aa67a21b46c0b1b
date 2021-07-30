@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d02389_d5ffcfec",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-07-30T23:52:38Z",
+      "side": 1,
+      "message": "nit: this function is too long. Consider refactoring.",
+      "revId": "83302b15d41752acb4f3c8830aa67a21b46c0b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
