@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc28fa4_301ec778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-30T21:29:10Z",
+      "side": 1,
+      "message": "Nice progress!! This is looking great - I just have a few suggestions on how to improve the tests here but this change should otherwise be good to go. ",
+      "revId": "73545d87b06e5a61e0a73c653a93c386383be504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51c49a0_462b1f8f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DotMobileStepper.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-30T21:29:10Z",
+      "side": 1,
+      "message": "Nit: `async` not needed for this test because we don\u0027t use any async logic. \n\nOne way you can tell if a function needs to be `async` is if its uses an `await` call inside of the code. Only functions using `await` need to have `async` headers!",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "73545d87b06e5a61e0a73c653a93c386383be504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e020cb11_7f2a5316",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DotMobileStepper.test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-07-30T21:29:10Z",
+      "side": 1,
+      "message": "Let\u0027s also add tests that the \"Next\" and \"Back\" buttons are proper disabled when we\u0027re on the first and last step. I\u0027m imagining something that might look something like this: \n\n```\n// Replace our testing-library/react import at the top of the file with this:\nimport {render, screen} from \u0027@testing-library/react\u0027;\nimport userEvent from \u0027@testing-library/user-event\u0027;\n\n\n  // Put this inside of curly braces for our describe() section. \n  it(\u0027back button disabled on first step\u0027, () \u003d\u003e {\n    // Finds a button on the page with \"back\" as text using React testing library.\n    const backButton \u003d screen.getByRole(\u0027button\u0027, {name: /back/i});\n\n    // Back button is disabled on the first step. \n    assert.isTrue(backButton.disabled);\n    \n    // Click the next button to move to the second step.\n    const nextButton \u003d screen.getByRole(\u0027button\u0027, {name: /next/i});\n    userEvent.click(nextButton); \n    \n    // Back button is not disabled on the second step.\n    assert.isFalse(backButton.disabled);\n  });\n  \n  it(\u0027next button disabled on last step\u0027, () \u003d\u003e {\n    // Finds a button on the page with \"next\" as text using React testing library.\n    const nextButton \u003d screen.getByRole(\u0027button\u0027, {name: /next/i});\n    \n    // Next button is available on the first step. \n    assert.isFalse(nextButton.disabled);\n    \n    // Click the next button twice to go to the third step.\n    userEvent.click(nextButton); \n    userEvent.click(nextButton); \n    \n    // Now the next button should be disabled.\n    assert.isTrue(nextButton.disabled);\n  });\n```\n\nHere, we\u0027re leaning on React testing library to allow us to find buttons with specific text, which prevents us from needing to add extra IDs to our buttons. See: https://testing-library.com/docs/queries/about/#queries for full docs for more info",
+      "revId": "73545d87b06e5a61e0a73c653a93c386383be504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
