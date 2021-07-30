@@ -848,6 +848,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ddc6064_ac9c6876",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "it make sense in set of waiting abort.\n\nPart from original source. when task finished it abort the action if reached timeout and then wait till abort finished.\ndefer rcmd.Wait(ctx)\ndefer rcmd.Abort()",
+      "parentUuid": "f8cf682b_ba7fb196",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a50db25_c43cae35",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
         "patchSetId": 2

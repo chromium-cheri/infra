@@ -16,6 +16,378 @@
       "message": "I have make the suggested changes Otabek, can you kindly review this? ",
       "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c8b4c8_a19c33ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "sorry again for many comments",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9707b20b_4233ce0f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "please verify error messages to make simple to read",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce46201d_03ae139c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "you do not need alias as you can just use errors.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afec79f_0446783c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "please add comments why you need it",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef50876_1bcd5bf6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "wonder do we need tar all files? i guess it will cut the time to cpy but will it increase time for tar/untar them?\n\nhere is example of how just copy the file which will simplify flow https://stackoverflow.com/questions/53256373/sending-file-over-ssh-in-go",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d83b06a_545d1ac1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "error message always in lower, exception special cases to pass particualr name which still ca be in lower case",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed95a08_6bb0f5a5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "Annotate is formatted method you can do \n\nerrors.Annotate(err, \"my supper message: %s and %d\", val, val2).Err()",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3d10f6_ac7b76af",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "nit: can we keep it in one line and next one too. in python we have limit but not in golang.\n\nrecommendation to keep comments shorter for reading purpose.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a19b8e_cd9905c4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "I think if dir is not exist we can create it as it is expected?",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f25664_acda4e09",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "i think we need more it  outside and just provide address here. it will simplify if somehow the port will change",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd6f378_6e300353",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "nit: in one line?",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541e709b_3ed6c45c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "why not use tmp directory? then you just need to move it or untar to your destination folder?",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096eaa57_c4222d35",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "you can just set \"copy_file\" as otehr part will be generated https://pkg.go.dev/io/ioutil#TempDir",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cdfbcb_924500eb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "in like 70 you use formated and line 99 commander. Is three reason to use diff approach? \n\ni think you need or remove tarCmd and keep all formatters or extract them as whole cmd constant with detail wha for to use.",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fb3768_4b7bf020",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "`Successfully moved %q to %q.`",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f644d2_f4b93f66",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "ctx is always first https://pkg.go.dev/context",
+      "range": {
+        "startLine": 119,
+        "startChar": 35,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085f8022_a5b5b578",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "for error messages first part is method which doing it. in this case that is \"validate request\" and then parent will annotate by add \"copy file from\" that will generate error  \"copy file from: validate request: pool is not provided\"\n\nplease do not pass error prefix down",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace2f814_5fe94838",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-07-30T18:04:11Z",
+      "side": 1,
+      "message": "you can simplify reading by removing extra else blocks\n\n```\n       if s, err :\u003d os.Stat(d); err !\u003d nil {\n\t\tif os.IsNotExist(err) {\n\t\t\treturn false, nil\n\t\t} \n\t\treturn false, err\n\t}\n\treturn s.IsDir(), nil\n```",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
