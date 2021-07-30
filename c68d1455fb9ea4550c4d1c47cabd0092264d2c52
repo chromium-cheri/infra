@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49639fe_14e94fa7",
+        "filename": ".gitallowed",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-07-30T16:22:54Z",
+      "side": 1,
+      "message": "Had to add this file to be allowed to continue to check in changes to setup_project.sh, which now contains a public secret OAuth Client ID that triggers git-secrets.",
+      "revId": "c68d1455fb9ea4550c4d1c47cabd0092264d2c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
