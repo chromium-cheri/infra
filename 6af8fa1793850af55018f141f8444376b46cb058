@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f659f8b_d058273c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-30T00:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "035f56a6_434337b4",
+      "revId": "6af8fa1793850af55018f141f8444376b46cb058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34815ded_5ff2331d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -82,6 +100,24 @@
       "writtenOn": "2021-07-29T22:48:46Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "6af8fa1793850af55018f141f8444376b46cb058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab756a4_2965366a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-07-30T00:11:04Z",
+      "side": 1,
+      "message": "Yeah I think the problem is that generate_location_tags.py is run in the dir with the symlink, instead of the checked out repo, which is the opposite of what you think.\n\nLet\u0027s wait for Ben\u0027s opinion.",
+      "parentUuid": "34815ded_5ff2331d",
       "revId": "6af8fa1793850af55018f141f8444376b46cb058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
