@@ -33,6 +33,24 @@
       "message": "I think we need to wrap result_adapter here. so the command should be look like \n\nrdb stream -- result_adapter go -- vpython -u [CACHE]/infra_gclient_with_go/infra/go/test.py",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9bbca4e_77302ba5",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-07-31T06:59:08Z",
+      "side": 1,
+      "message": "test.py itself wraps the go test invocation with result_adapter (see crrev.com/c/3044415), depending on whether resultdb is configured (as per os.environ[\u0027LUCI_CONTEXT\u0027])\n\nDoes that seem like a bad idea?",
+      "parentUuid": "1646bd89_c728f243",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
