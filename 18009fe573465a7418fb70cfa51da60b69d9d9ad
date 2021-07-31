@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab0ccd6_664b740e",
+        "filename": "go/test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-07-31T01:01:48Z",
+      "side": 1,
+      "message": "nit; I\u0027d probably recover back the original value at L88. I wonder if we have already implemented a context manager to limit the impact of an environment change to a scope.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "18009fe573465a7418fb70cfa51da60b69d9d9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
