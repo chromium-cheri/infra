@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75e8888_b5b840eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-07-31T00:30:12Z",
+      "side": 1,
+      "message": "lgtm with a question",
+      "revId": "951f81ec328229554c2b79b90e957382c3f9a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc44028c_8c8aeaa2",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-07-31T00:30:12Z",
+      "side": 1,
+      "message": "It sounds like this is to serve an important business use case, should we enable retry to minimize potential latencies?",
+      "range": {
+        "startLine": 86,
+        "startChar": 21,
+        "endLine": 86,
+        "endChar": 22
+      },
+      "revId": "951f81ec328229554c2b79b90e957382c3f9a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f9c472_f8ce50ba",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-07-31T00:30:12Z",
+      "side": 1,
+      "message": "nit: remove extra white space.",
+      "range": {
+        "startLine": 1694,
+        "startChar": 61,
+        "endLine": 1694,
+        "endChar": 63
+      },
+      "revId": "951f81ec328229554c2b79b90e957382c3f9a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7b3194_52396855",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-07-31T00:30:12Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 114,
+        "startChar": 22,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "951f81ec328229554c2b79b90e957382c3f9a1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
