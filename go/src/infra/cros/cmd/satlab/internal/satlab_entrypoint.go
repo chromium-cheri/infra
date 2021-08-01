@@ -7,10 +7,11 @@ package satlab
 import (
 	"errors"
 	"fmt"
+	"strings"
+
 	"infra/cros/cmd/satlab/internal/commands"
 	"infra/cros/cmd/satlab/internal/parse"
 	"infra/cros/cmd/satlab/internal/tasks"
-	"strings"
 )
 
 // CommandArities is a map from subcommands to the number of
@@ -63,7 +64,7 @@ func Entrypoint(args []string) error {
 
 	switch strings.ToLower(strings.Join(parsed.Command, " ")) {
 	case "add dut":
-		return errors.New("command not yet implemented")
+		return errors.New("not yet implemented")
 	case "get dut":
 		out, err := tasks.GetDUT(serviceAccountJson, satlab, parsed)
 		if out != "" {
@@ -71,7 +72,7 @@ func Entrypoint(args []string) error {
 		}
 		return err
 	case "delete dut":
-		return errors.New("command not yet implemented")
+		return tasks.DeleteDUT(serviceAccountJson, satlab, parsed)
 	}
 
 	return fmt.Errorf("unrecognized command: %s", strings.ToLower(strings.Join(parsed.Command, " ")))
