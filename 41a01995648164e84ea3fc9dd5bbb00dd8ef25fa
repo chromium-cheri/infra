@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c5d895_145ee5c3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "Missing copyright header.",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db32850c_b9c0d546",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "no doc.",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbf6ed9_77d8b924",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "no doc",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b130db_1e60040c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "Break this into a helper function.",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec0c891_40e42987",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "Better doc.",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088af51f_47fe6a38",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e5137f_1eb85f28",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "copyright header",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de92229e_66ac0f2f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:29:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
