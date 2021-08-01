@@ -870,6 +870,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf89b4a4_1259d5d4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "The right thing to do with ssh session seems closing the session when everything is completed. Hence, I have changed this accordingly.\n\nThe example from tast is not directly applicable because session does not offer the Abort method. Tast library implements its own custom object which supports this method. But ssh session does not.",
+      "parentUuid": "5ddc6064_ac9c6876",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "6e3f239f365287321a47393d8cb24cb7a759ca9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a50db25_c43cae35",

@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0b1b35_cab7c3e6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9707b20b_4233ce0f",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce46201d_03ae139c",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "you do not need alias as you can just use errors.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2db9210_aaf4f0f3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce46201d_03ae139c",
       "range": {
         "startLine": 17,
         "startChar": 1,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc09dcf_871ee517",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afec79f_0446783c",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ef50876_1bcd5bf6",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "860ff8f3_8e54c6aa",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "As discussed earlier today, the currently implemented approach seems cleaner. Reasons:\n1. The suggested approach pre-supposes the availability of \u0027scp\u0027 executable on the receiving side. \n2. We need to specify the file-creation mode for the file on the receiving side, and it is difficult to justify one mode over the other. We can avoid making an arbitrary decision by following the method in current implementation. \n\nSo am letting this stay, but I will be happy to revisit this if you feel otherwise.",
+      "parentUuid": "3ef50876_1bcd5bf6",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d83b06a_545d1ac1",
@@ -128,6 +212,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "error message always in lower, exception special cases to pass particualr name which still ca be in lower case",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b777be_90c7b159",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d83b06a_545d1ac1",
       "range": {
         "startLine": 39,
         "startChar": 35,
@@ -161,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523ff83c_c2e9334c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed95a08_6bb0f5a5",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3d10f6_ac7b76af",
@@ -174,6 +306,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "nit: can we keep it in one line and next one too. in python we have limit but not in golang.\n\nrecommendation to keep comments shorter for reading purpose.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d332e1e_d1801d12",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba3d10f6_ac7b76af",
       "range": {
         "startLine": 43,
         "startChar": 2,
@@ -201,6 +357,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6a4723_a762a4ab",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11a19b8e_cd9905c4",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f25664_acda4e09",
@@ -214,6 +388,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "i think we need more it  outside and just provide address here. it will simplify if somehow the port will change",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 69
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384d9d83_e3e9c3af",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "I see what you mean about handling the situation where port number changes. \n\nHowever, here the port number is read-off a constant defined in the beginning of this file. So if the port number changes, it will be easy to handle. \n\nAt the beginning of this copy-from function, we validate that the \u0027req\u0027 parameter has all required values. Hence, we should extract the Resource from req only after the validation has happened. Otherwise validation will not provide any benefit. \n\nLet me know what you think, I will be happy to revisit this again if you feel otherwise.",
+      "parentUuid": "f5f25664_acda4e09",
       "range": {
         "startLine": 52,
         "startChar": 1,
@@ -241,6 +439,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7b524a_5147c653",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cd6f378_6e300353",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "541e709b_3ed6c45c",
@@ -254,6 +470,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "why not use tmp directory? then you just need to move it or untar to your destination folder?",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707b2a78_25b76675",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541e709b_3ed6c45c",
       "range": {
         "startLine": 90,
         "startChar": 32,
@@ -287,6 +527,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d6f0ad_481ad845",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096eaa57_c4222d35",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7cdfbcb_924500eb",
@@ -304,6 +568,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16eabad4_d35dfd7f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "The objects for remote tar (which reads the source file on remote device), and the object for local tar (which reads the stdout of ssh session and creates local file) offer different syntax. \n\nFor reading source file on remote device, the command needs to be a single string. \n\nFor writing the destination file on local device, the command is a variadic function. Hence, each component of the local tar command needs to be specified as a separate string. \n\nThis is why the syntax for the commands on the remote device and the local machine are different. \n\nThe tast library includes similar functionality: For the remote device, the tar command is wrapped in a variadic function, but ultimately, that function also creates a single string from the slice of strings here:\n\nhttps://source.corp.google.com/chromeos_public/src/platform/tast/src/chromiumos/tast/shutil/shutil.go;l\u003d41;rcl\u003d856d8060ad2ffe9634492c0039bee3e800fe45ae\n\nIn our case, we are directly using the final single string that gets created, instead wrapping this within a variadic function.",
+      "parentUuid": "b7cdfbcb_924500eb",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9fb3768_4b7bf020",
@@ -317,6 +599,30 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "`Successfully moved %q to %q.`",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6234819a_126157e8",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fb3768_4b7bf020",
       "range": {
         "startLine": 115,
         "startChar": 17,
@@ -373,6 +679,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "883d3625_57adbdaf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085f8022_a5b5b578",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5701f539_46576d1f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for pointing this out, I was not aware the this needs to be the first. I will keep this in mind.",
+      "parentUuid": "a1f644d2_f4b93f66",
+      "range": {
+        "startLine": 119,
+        "startChar": 35,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace2f814_5fe94838",
@@ -386,6 +740,24 @@
       "writtenOn": "2021-07-30T18:04:11Z",
       "side": 1,
       "message": "you can simplify reading by removing extra else blocks\n\n```\n       if s, err :\u003d os.Stat(d); err !\u003d nil {\n\t\tif os.IsNotExist(err) {\n\t\t\treturn false, nil\n\t\t} \n\t\treturn false, err\n\t}\n\treturn s.IsDir(), nil\n```",
+      "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee42509_d34a6d97",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-01T05:12:24Z",
+      "side": 1,
+      "message": "This function has been replaced with a function the checks whether the directory exists, and accordingly, creates it. I have followed this suggestion in the new function created.",
+      "parentUuid": "ace2f814_5fe94838",
       "revId": "6131abc913ed3d81f3709de45707eea49bfb1290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
