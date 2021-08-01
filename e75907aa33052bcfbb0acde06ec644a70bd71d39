@@ -16,6 +16,24 @@
       "message": "nit: please add chromium and google counts for all",
       "revId": "e75907aa33052bcfbb0acde06ec644a70bd71d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4331d0e6_b53bda4c",
+        "filename": "go/src/infra/cros/cmd/satlab/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T22:50:20Z",
+      "side": 1,
+      "message": "Ack. I can\u0027t. Some of the email addresses can\u0027t be resolved. Once they can be resolved, I will add them.",
+      "parentUuid": "06c55df6_4f781744",
+      "revId": "e75907aa33052bcfbb0acde06ec644a70bd71d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
