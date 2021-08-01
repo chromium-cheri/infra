@@ -34,6 +34,24 @@
       "parentUuid": "db671775_7e763539",
       "revId": "941c3ce66389c875c202f7d963a9c1ad569eac06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e319ab03_f9243284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T23:16:39Z",
+      "side": 1,
+      "message": "Resolved via in-person discussion. We\u0027re going to go with non-subcommands for now, but remove some of custom argument parsing `--key` and `--key\u003dvalue` from the argument parser.",
+      "parentUuid": "30f0f5b5_78825248",
+      "revId": "941c3ce66389c875c202f7d963a9c1ad569eac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
