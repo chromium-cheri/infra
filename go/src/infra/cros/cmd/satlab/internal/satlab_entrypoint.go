@@ -5,7 +5,6 @@
 package satlab
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -56,22 +55,22 @@ func Entrypoint(args []string) error {
 	if err != nil {
 		return err
 	}
-	satlab := fmt.Sprintf("satlab-%s", dockerHostBoxIdentifier)
+	satlabPrefix := fmt.Sprintf("satlab-%s", dockerHostBoxIdentifier)
 
 	switch strings.ToLower(parsed.Commands[0]) {
 	case "add":
 		// TODO(gregorynisbet): support more command than just "DUT".
-		return errors.New("command not yet implemented")
+		return tasks.AddDUT(serviceAccountJson, satlabPrefix, parsed)
 	case "get":
 		// TODO(gregorynisbet): support more command than just "DUT".
-		out, err := tasks.GetDUT(serviceAccountJson, satlab, parsed)
+		out, err := tasks.GetDUT(serviceAccountJson, satlabPrefix, parsed)
 		if out != "" {
 			fmt.Printf("%s\n", out)
 		}
 		return err
 	case "delete":
 		// TODO(gregorynisbet): support more command than just "DUT".
-		return tasks.DeleteDUT(serviceAccountJson, satlab, parsed)
+		return tasks.DeleteDUT(serviceAccountJson, satlabPrefix, parsed)
 	}
 
 	return fmt.Errorf("unrecognized command: %s", strings.ToLower(strings.Join(parsed.Commands, " ")))
