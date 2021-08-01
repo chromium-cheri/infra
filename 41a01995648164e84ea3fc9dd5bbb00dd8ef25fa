@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cc5824_4fba8a87",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec0c891_40e42987",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "088af51f_47fe6a38",
@@ -210,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "593228a0_1e823cca",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e5137f_1eb85f28",
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de92229e_66ac0f2f",
@@ -223,6 +259,30 @@
       "writtenOn": "2021-08-01T19:29:05Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 48
+      },
+      "revId": "41a01995648164e84ea3fc9dd5bbb00dd8ef25fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39081bed_f281930a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T19:54:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de92229e_66ac0f2f",
       "range": {
         "startLine": 9,
         "startChar": 36,
