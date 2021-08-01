@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6e763f_320d7b4f",
+        "filename": ".gitallowed",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-01T22:20:40Z",
+      "side": 1,
+      "message": "FWIW: Yeah, we (Foundation team) have a few client IDs in other places, too.\n\nHowever, we don\u0027t actually add the .gitallowed as the frequency with which we touch files containing them is low, so I and probably others just manually type extra option in a git command.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 72
+      },
+      "revId": "53a0309c0d502ce260c91ff5930a128682687dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
