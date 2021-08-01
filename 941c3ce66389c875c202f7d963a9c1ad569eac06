@@ -16,6 +16,24 @@
       "message": "why not just use https://github.com/google/subcommands instead parse all commands?",
       "revId": "941c3ce66389c875c202f7d963a9c1ad569eac06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f0f5b5_78825248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-01T21:36:08Z",
+      "side": 1,
+      "message": "I need to grab all the arguments that I don\u0027t recognize and forward them to shivas verbatim.\n\nI can\u0027t use subcommands here because it makes too many assumptions about the argument structure.",
+      "parentUuid": "db671775_7e763539",
+      "revId": "941c3ce66389c875c202f7d963a9c1ad569eac06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
