@@ -1,0 +1,76 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package satlab
+
+import (
+	"errors"
+	"fmt"
+	"strings"
+)
+
+// CommandArities is a map from subcommands to the number of
+// components of the subcommand. For example "add" has arity 2
+// because "add dut" is a complete command.
+var commandArities = map[string]int{
+	"add":    2,
+	"get":    2,
+	"delete": 2,
+}
+
+// KnownNullaryFlags is a set of flags that never take an argument
+// in any context. One example is the -json flag.
+var knownNullaryFlags = map[string]bool{
+	"json": true,
+}
+
+// Entrypoint takes a list of command line arguments excluding argv[0] and delegates to the appropriate subcommand.
+func Entrypoint(args []string) error {
+	parsed, err := ParseCommand(
+		args,
+		commandArities,
+		knownNullaryFlags,
+	)
+	if err != nil {
+		return fmt.Errorf("Entrypoint: %s", err)
+	}
+
+	// Check for the presence of the --use-drone-credential flag.
+	// If the flag is present, get the drone credential and do stuff.
+	serviceAccountJson := ""
+	if _, ok := parsed.Flags["use-drone-credential"]; ok {
+		content, err := getServiceAccountContent()
+		if err != nil {
+			return err
+		}
+		path, err := makeTempFile(content)
+		if err != nil {
+			return err
+		}
+		serviceAccountJson = path
+	}
+
+	// Get the name of the satlab.
+	hostIdentifier, err := getHostIdentifier()
+	if err != nil {
+		return err
+	}
+	satlab := fmt.Sprintf("satlab-%s", hostIdentifier)
+
+	switch strings.ToLower(strings.Join(parsed.Command, " ")) {
+	case "add dut":
+		return AddDUT(serviceAccountJson, satlab, parsed)
+	case "get dut":
+		out, err := GetDUT(serviceAccountJson, satlab, parsed)
+		if out != "" {
+			fmt.Printf("%s\n", out)
+		}
+		return err
+	case "delete dut":
+		return DeleteDUT(serviceAccountJson, satlab, parsed)
+		return errors.New("unrecognized command")
+	}
+
+	return fmt.Errorf("unrecognized command: %s", strings.ToLower(strings.Join(parsed.Command, " ")))
+}
