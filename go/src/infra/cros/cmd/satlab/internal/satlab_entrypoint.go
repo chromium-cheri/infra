@@ -5,7 +5,6 @@
 package satlab
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -64,7 +63,7 @@ func Entrypoint(args []string) error {
 
 	switch strings.ToLower(strings.Join(parsed.Command, " ")) {
 	case "add dut":
-		return errors.New("not yet implemented")
+		return tasks.AddDUT(serviceAccountJson, satlab, parsed)
 	case "get dut":
 		out, err := tasks.GetDUT(serviceAccountJson, satlab, parsed)
 		if out != "" {
