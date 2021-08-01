@@ -5,9 +5,38 @@
 package satlab
 
 import (
+	"errors"
 	"fmt"
 	"io/ioutil"
 )
+
+// A classifier takes a line and determines whether to keep, remove, or modify it.
+type classifier func(string) int
+
+// A replacer takes a line that is selected to be modified and modifies it.
+type replacer func(string) string
+
+// ReplaceLineContents walks a sequence of lines and keeps, modifies, or removes each line
+// according to the classifier and replacer.
+func replaceLineContents(lines []string, classifier classifier, replacer replacer) ([]string, error) {
+	var out []string
+	for _, line := range lines {
+		decision := classifier(line)
+		switch decision {
+		case unknown:
+			return nil, errors.New("unexpected decision")
+		case keep:
+			out = append(out, line)
+		case modify:
+			out = append(out, replacer(line))
+		case reject:
+			continue
+		default:
+			return nil, errors.New("unrecongized decision")
+		}
+	}
+	return out, nil
+}
 
 // MakeTempFile makes a temporary file.
 func makeTempFile(content string) (string, error) {

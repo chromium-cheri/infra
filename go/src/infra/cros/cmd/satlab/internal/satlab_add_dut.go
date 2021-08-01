@@ -1,0 +1,148 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package satlab
+
+import (
+	"errors"
+	"fmt"
+	"infra/cros/cmd/satlab/internal/parse"
+	"os"
+	"os/exec"
+	"strings"
+)
+
+// AddDUT adds a DUT.
+func AddDUT(serviceAccountJSON string, satlab string, p *parse.CommandParseResult) error {
+	if p == nil {
+		return errors.New("command parse cannot be nil")
+	}
+
+	// Check for the DNS records up front.
+	host := p.Flags["name"]
+	addr := p.Flags["address"]
+	if host == "" {
+		return fmt.Errorf("AddDUT: hostname (-name) is required")
+	}
+	if addr == "" {
+		return fmt.Errorf("AddDUT: address (-address) is required")
+	}
+
+	args, err := MakeShivasCommand(&ShivasParams{
+		ServiceAccountJson: serviceAccountJSON,
+		Command: &parse.CommandParseResult{
+			Command:        []string{"get", "asset"},
+			PositionalArgs: []string{p.Flags["asset"]},
+			NullaryFlags: map[string]bool{
+				"json": true,
+			},
+		},
+	})
+	command := exec.Command(args[0], args[1:]...)
+	command.Stderr = os.Stderr
+	assetMsg, err := command.Output()
+	if err != nil {
+		return fmt.Errorf("AddDUT: %s", err)
+	}
+
+	if string(assetMsg) == "" {
+		// Add the asset.
+		args, err := MakeShivasCommand(&ShivasParams{
+			ServiceAccountJson: serviceAccountJSON,
+			Command: &parse.CommandParseResult{
+				Command:        []string{"add", "asset"},
+				PositionalArgs: p.PositionalArgs,
+				NullaryFlags:   p.NullaryFlags,
+				Flags:          p.Flags,
+			},
+			DefaultDecision: reject,
+			RetainFlag: map[string]int{
+				"model": keep,
+				"board": keep,
+				"rack":  keep,
+				"zone":  keep,
+			},
+			PrefixFlags: map[string]string{
+				"rack": satlab,
+			},
+			InsertedFlags: map[string]string{
+				"name": p.Flags["asset"],
+				"rack": "rack",
+				"type": "dut",
+			},
+		})
+		if err != nil {
+			return fmt.Errorf("AddDUT: %s", err)
+		}
+		command := exec.Command(args[0], args[1:]...)
+		command.Stdout = os.Stdout
+		command.Stderr = os.Stderr
+		if err := command.Run(); err != nil {
+			return fmt.Errorf("AddDUT: running %s: %s", strings.Join(args, " "), err)
+		}
+	}
+
+	// Add the DUT.
+	args, err = MakeShivasCommand(&ShivasParams{
+		ServiceAccountJson: serviceAccountJSON,
+		Command: &parse.CommandParseResult{
+			Command:        []string{"get", "dut"},
+			PositionalArgs: []string{host},
+			NullaryFlags:   p.NullaryFlags,
+			Flags:          p.Flags,
+		},
+		DefaultDecision: reject,
+		RetainFlag: map[string]int{
+			"namespace": keep,
+			"zone":      keep,
+		},
+		PrefixPositionalArgs: map[int]string{
+			0: satlab,
+		},
+	})
+	if err != nil {
+		return fmt.Errorf("AddDUT:  %s", err)
+	}
+	command = exec.Command(args[0], args[1:]...)
+	command.Stderr = os.Stderr
+	dutMsg, err := command.Output()
+	if err != nil {
+		return fmt.Errorf("AddDUT: running %s: %s", strings.Join(args, " "), err)
+	}
+
+	if string(dutMsg) != "" {
+		args, err := MakeShivasCommand(&ShivasParams{
+			ServiceAccountJson: serviceAccountJSON,
+			Command: &parse.CommandParseResult{
+				Command:        []string{"add", "dut"},
+				PositionalArgs: p.PositionalArgs,
+				NullaryFlags:   p.NullaryFlags,
+				Flags:          p.Flags,
+			},
+			DefaultDecision: keep,
+			RetainFlag: map[string]int{
+				"model":   reject,
+				"board":   reject,
+				"rack":    reject,
+				"address": reject,
+			},
+			PrefixFlags: map[string]string{
+				"name": satlab,
+			},
+		})
+		if err != nil {
+			return fmt.Errorf("AddDUT: %s", err)
+		}
+		command := exec.Command(args[0], args[1:]...)
+		command.Stdout = os.Stdout
+		command.Stderr = os.Stderr
+		if err := command.Run(); err != nil {
+			return fmt.Errorf("AddDUT: running %s: %s", strings.Join(args, " "), err)
+		}
+	}
+	if err := updateSingleDNSRecord(host, addr); err != nil {
+		return fmt.Errorf("AddDUT: %s", err)
+	}
+	return nil
+}
