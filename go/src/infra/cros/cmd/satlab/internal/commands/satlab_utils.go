@@ -10,6 +10,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+// A classifier takes a line and determines whether to keep, remove, or modify it.
+type classifier func(string) Decision
+
+// A replacer takes a line that is selected to be modified and modifies it.
+type replacer func(string) string
+
 // MakeTempFile makes a temporary file.
 func MakeTempFile(content string) (string, error) {
 	f, err := ioutil.TempFile("", "")
