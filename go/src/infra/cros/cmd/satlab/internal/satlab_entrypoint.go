@@ -7,10 +7,11 @@ package satlab
 import (
 	"errors"
 	"fmt"
+	"strings"
+
 	"infra/cros/cmd/satlab/internal/commands"
 	"infra/cros/cmd/satlab/internal/parse"
 	"infra/cros/cmd/satlab/internal/tasks"
-	"strings"
 )
 
 // UseDroneCredential is the stem of a flag (the flag is "-use-drone-credential") that directs
@@ -78,7 +79,7 @@ func Entrypoint(args []string) error {
 		return err
 	case "delete":
 		// TODO(gregorynisbet): support more command than just "DUT".
-		return errors.New("command not yet implemented")
+		return tasks.DeleteDUT(serviceAccountJson, satlab, parsed)
 	}
 
 	return fmt.Errorf("unrecognized command: %s", strings.ToLower(strings.Join(parsed.Commands, " ")))
