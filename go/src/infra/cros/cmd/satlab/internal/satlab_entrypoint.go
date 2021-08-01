@@ -61,7 +61,7 @@ func Entrypoint(args []string) error {
 
 	switch strings.ToLower(strings.Join(parsed.Command, " ")) {
 	case "add dut":
-		return errors.New("command not yet implemented")
+		return errors.New("not yet implemented")
 	case "get dut":
 		out, err := GetDUT(serviceAccountJson, satlab, parsed)
 		if out != "" {
@@ -69,7 +69,8 @@ func Entrypoint(args []string) error {
 		}
 		return err
 	case "delete dut":
-		return errors.New("command not yet implemented")
+		return DeleteDUT(serviceAccountJson, satlab, parsed)
+		return errors.New("unrecognized command")
 	}
 
 	return fmt.Errorf("unrecognized command: %s", strings.ToLower(strings.Join(parsed.Command, " ")))
