@@ -1,0 +1,55 @@
+// Copyright 2021 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package satlab
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"strings"
+)
+
+const allFlagMessage = `to get all DUTs, please use "satlab get dut -all"`
+
+// GetDUT gets information about a DUT.
+func GetDUT(serviceAccountJSON string, satlab string, p *CommandParseResult) (string, error) {
+	if p == nil {
+		return "", errors.New("command parse cannot be nil")
+	}
+
+	// 'shivas get dut' will list all DUTs everywhere.
+	// This command takes a while to execute and gives no immediate feedback, so provide an error message to the user.
+	if len(p.PositionalArgs) == 0 {
+		if _, ok := p.NullaryFlags["all"]; !ok {
+			fmt.Fprintf(os.Stderr, "%s\n", allFlagMessage)
+			return "", errors.New(`missing -all flag`)
+		}
+	}
+
+	args, err := MakeShivasCommand(&ShivasParams{
+		ServiceAccountJson: serviceAccountJSON,
+		Command: &CommandParseResult{
+			Command:        []string{"get", "dut"},
+			PositionalArgs: p.PositionalArgs,
+			NullaryFlags:   p.NullaryFlags,
+			Flags:          p.Flags,
+		},
+		DefaultDecision: keep,
+		RetainFlag: map[string]int{
+			"all": reject,
+		},
+		PrefixPositionalArgs: map[int]string{
+			0: satlab,
+		},
+	})
+	if err != nil {
+		return "", fmt.Errorf("GetDUT:  %s", err)
+	}
+	out, err := commandPreservingFDs("e", args).Output()
+	if err != nil {
+		return "", fmt.Errorf("GetDUT: running %s: %s", strings.Join(args, " "), err)
+	}
+	return string(out), nil
+}
