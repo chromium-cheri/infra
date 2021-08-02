@@ -300,7 +300,10 @@ SPECS.update({
             ],
         ),
         SourceOrPrebuilt(
-            'grpcio', '1.4.0', pyversions=['py2'], skip_plat=['mac-arm64']),
+            'grpcio',
+            '1.4.0',
+            pyversions=['py2'],
+            skip_plat=['mac-arm64', 'linux-arm64']),
         SourceOrPrebuilt(
             'grpcio',
             '1.32.0',

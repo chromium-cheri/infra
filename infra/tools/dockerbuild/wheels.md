@@ -2627,7 +2627,6 @@ wheel: <
 ```
 
 
-* *linux-arm64*
 * *linux-armv6*
 * *linux-mips*
 * *linux-mips64*
