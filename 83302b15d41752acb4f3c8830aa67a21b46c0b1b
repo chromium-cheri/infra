@@ -16,6 +16,24 @@
       "message": "nit: this function is too long. Consider refactoring.",
       "revId": "83302b15d41752acb4f3c8830aa67a21b46c0b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8577c29d_ff2347aa",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-02T16:39:47Z",
+      "side": 1,
+      "message": "Ack, will consider cleanup in upcoming CLs",
+      "parentUuid": "49d02389_d5ffcfec",
+      "revId": "83302b15d41752acb4f3c8830aa67a21b46c0b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
