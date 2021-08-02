@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76e45f7_1840b43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T23:57:10Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "cea73dce19abaa19ba23d012ae336ffde61554b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefde1c3_4a1dc590",
+        "filename": "bootstrap/cipd/cipd_linux_amd64.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T23:57:10Z",
+      "side": 1,
+      "message": "eh, I\u0027d leave this off; It\u0027ll be obvious if someone does that.",
+      "revId": "cea73dce19abaa19ba23d012ae336ffde61554b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
