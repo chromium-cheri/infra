@@ -159,3 +159,23 @@ func ensureDirExists(d string) (*bool, error) {
 	}
 	return &t, fmt.Errorf("cannot create directory %s: it is a pre-existing file", d)
 }
+
+// Checks whether the file f exists. Returns true if the file exists,
+// and false otherwise. If it is unable to determine whether or not
+// the file exists, it returns an error.
+func isExistingFile(f string) (*bool, error) {
+	if s, err := os.Stat(f); err != nil {
+		b := false
+		if os.IsNotExist(err) {
+			return &b, nil
+		}
+
+		// This will happen when 'er' is not known to report
+		// whether or not 'f' already exists.
+		return &b, fmt.Errorf("IsExistingDir: Could not determine if %s exists:%v", f, err)
+
+	} else {
+		b := !s.IsDir()
+		return &b, nil
+	}
+}
