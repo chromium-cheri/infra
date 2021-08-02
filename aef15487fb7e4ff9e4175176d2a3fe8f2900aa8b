@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "096ec53e_b5b5bb5c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-02T21:56:35Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e When we are parsing the actual attribute value from the DUT, the label here will be used for query in the DUT\u0027s ConfigBundle. If there is a value in the ConfigBundle, then we expose that value for the schedulable label. If not, then we omit it.\n\nWhere does this happen? It\u0027s not happening inside GetChromeOS*** RPC and gets returned as SchedulableLabels? i.e. SchedulableLabels\u0027s format is A:aaa, B:bbb, instead of A, B",
+      "parentUuid": "0b9b0a10_2f369bad",
+      "range": {
+        "startLine": 902,
+        "startChar": 5,
+        "endLine": 902,
+        "endChar": 25
+      },
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "624521df_dab042a3",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
