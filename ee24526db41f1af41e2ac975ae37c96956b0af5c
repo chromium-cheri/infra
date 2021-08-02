@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1f9881_8869866d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d21db97a_7ff4925f",
+      "range": {
+        "startLine": 54,
+        "startChar": 30,
+        "endLine": 54,
+        "endChar": 102
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785ed1ff_9185487b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-02T20:40:11Z",
       "side": 1,
       "message": "`Copy file from: %q path to new file.` ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd36ea65_26868291",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785ed1ff_9185487b",
       "range": {
         "startLine": 84,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac401631_e3d2e5bf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1c70e4_334c496c",
+      "range": {
+        "startLine": 107,
+        "startChar": 16,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d226e30e_af96948b",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-02T20:34:53Z",
       "side": 1,
       "message": "validateInputParams?",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cb372d_1d02d84a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d226e30e_af96948b",
       "range": {
         "startLine": 111,
         "startChar": 5,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12b48f9_22181924",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa62e895_30ce4e24",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affcc1c8_55feff3f",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b35ceaf_9d5c049f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affcc1c8_55feff3f",
+      "range": {
+        "startLine": 134,
+        "startChar": 19,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c2bd66_053f55bf",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-08-02T20:34:53Z",
       "side": 1,
       "message": "please use go.chromium.org/luci/common/errors\n\nerrors.Annotate(err, \"ensure directory exists %q\", d).Err()",
+      "range": {
+        "startLine": 142,
+        "startChar": 19,
+        "endLine": 142,
+        "endChar": 51
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79196dc3_fbce9295",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c2bd66_053f55bf",
       "range": {
         "startLine": 142,
         "startChar": 19,
