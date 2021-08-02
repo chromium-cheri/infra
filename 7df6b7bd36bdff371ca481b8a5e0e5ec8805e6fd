@@ -69,6 +69,24 @@
       "parentUuid": "f9bbca4e_77302ba5",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1e84da_d8bc2a6f",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-02T19:41:54Z",
+      "side": 1,
+      "message": "That\u0027s a question I had. My thinking is that it would make most sense to call api.step(\n   \"go tests\", api.resultdb.wrap(\n      [\"result_adapter\", \"go\", \"--\", \"go\", \"test\",\n       \"$[INFRAGO_DIR]/...\", \"--json\"]\n    )\n)\nBut there\u0027s still a couple things in test.py hiding some complexity, we may as well do it this time. That way, we can think of test.py as just a test script that complies with go/result-sink and remove the knowledge of result_adapter (which in theory is a just a transition tool towards a result-sink compliant framework) out of recipes.",
+      "parentUuid": "e2318f05_f8a7c3e7",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
