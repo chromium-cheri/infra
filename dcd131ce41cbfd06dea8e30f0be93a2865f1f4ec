@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d80d76_ead3d441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-02T21:57:52Z",
+      "side": 1,
+      "message": "PTAL, fixes a regression. \n\n@oliviasturman: CCing you here for frontend test change visibility + this touches some code you wrote with the removal of the \".only()\"",
+      "revId": "dcd131ce41cbfd06dea8e30f0be93a2865f1f4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
