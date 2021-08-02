@@ -94,11 +94,21 @@ def run_tests(package_root):
     return 1
   clean_go_bin()
   command = ['go', 'test', '%s/...' % package_root]
+
   if use_resultdb():
-    command = [get_adapter_path(), 'go', '--'] + command
-  proc = subprocess.Popen(command)
-  proc.wait()
-  return proc.returncode
+    # To undo any changes to os.environ.
+    prev_env = os.environ.copy()
+    try:
+      # Silence goconvey reporter to avoid interference with result_adapter.
+      # https://github.com/smartystreets/goconvey/blob/0fc5ef5371303f55e76d89a57286fb7076777e5b/convey/init.go#L37
+      os.environ['GOCONVEY_REPORTER'] = 'silent'
+      proc = subprocess.Popen([get_adapter_path(), 'go', '--'] + command)
+      return proc.wait()
+    finally:
+      os.environ.clear()
+      os.environ.update(prev_env)
+
+  return subprocess.Popen(command).wait()
 
 
 def main(args):
