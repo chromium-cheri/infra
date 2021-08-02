@@ -22,6 +22,30 @@
       },
       "revId": "a3b1a4a09d31e2d6136675ae1e25be3e2bd2881f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c6b6b6_0b3441a4",
+        "filename": "go/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T19:55:51Z",
+      "side": 1,
+      "message": "+1; this is definitely \u0027spooky action at a distance\u0027. This should all live around line 90 or so.",
+      "parentUuid": "64e9b293_7d35300a",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "a3b1a4a09d31e2d6136675ae1e25be3e2bd2881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
