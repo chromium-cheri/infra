@@ -82,6 +82,10 @@ def run_tests(package_root):
   clean_go_bin()
   command = ['go', 'test', '%s/...' % package_root]
   if use_resultdb():
+    # Silence goconvey reporter to avoid interference with result_adapter.
+    # https://github.com/smartystreets/goconvey/blob/0fc5ef5371303f55e76d89a57286fb7076777e5b/convey/init.go#L37
+    os.environ['GOCONVEY_REPORTER'] = 'silent'
+
     command = ['result_adapter', 'go', '--'] + command
   proc = subprocess.Popen(command)
   proc.wait()
@@ -96,7 +100,14 @@ def main(args):
   else:
     print(sys.modules['__main__'].__doc__.strip(), file=sys.stderr)
     return 1
-  return run_tests(package_root)
+
+  # Undo any changes run_tests() may do to os.environ.
+  prev_env = os.environ.copy()
+  try:
+    return run_tests(package_root)
+  finally:
+    os.environ.clear()
+    os.environ.update(prev_env)
 
 
 if __name__ == '__main__':
