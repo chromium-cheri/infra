@@ -222,6 +222,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b833cd30_0671253d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T05:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143b7a4d_fd0a8fb8",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac26950_9a9a6595",
