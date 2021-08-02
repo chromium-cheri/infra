@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b9b0a10_2f369bad",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-02T21:45:31Z",
+      "side": 1,
+      "message": "I think at the moment, the list of DutAttributes will apply to all the DUTs the same way. The DutAttributes have no knowledge of which DUT has that attribute. We can probably eventually change that with DutCriterion if needed.\n\nWhen we are parsing the actual attribute value from the DUT, the label here will be used for query in the DUT\u0027s ConfigBundle. If there is a value in the ConfigBundle, then we expose that value for the schedulable label. If not, then we omit it.",
+      "parentUuid": "7615e472_bc45fb83",
+      "range": {
+        "startLine": 902,
+        "startChar": 5,
+        "endLine": 902,
+        "endChar": 25
+      },
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "624521df_dab042a3",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-02T19:04:05Z",
       "side": 1,
       "message": "Are there constraints on what characters can be in a label?  Or the format?  If so we should check here.",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 48
+      },
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4dab71_f113bf8f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-02T21:45:31Z",
+      "side": 1,
+      "message": "The only current constraint is that it is a snake_case string. I can add that check.",
+      "parentUuid": "624521df_dab042a3",
       "range": {
         "startLine": 909,
         "startChar": 0,
