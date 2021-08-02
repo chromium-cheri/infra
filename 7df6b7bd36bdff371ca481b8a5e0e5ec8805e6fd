@@ -141,6 +141,24 @@
       "parentUuid": "acf3cc2e_11e09afc",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a24a731_a59dc8aa",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T21:17:15Z",
+      "side": 1,
+      "message": "\u003e @iannucci: how? should it subprocess a cipd command?\n\nI think the best way would be to do it at gclient hooks time (but not necessarily put it in PATH). A simple way to do this would be to allow the install_cipd_packages script[1] to generate @subdir directives. Then you could install result_adapter to some not-on-path folder, which test.py can find and use.\n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/bootstrap/install_cipd_packages.py#151\n\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipd/client/cipd/ensure/doc.go;l\u003d106?q\u003dcipd%20%22@subdir%22%20\u0026ss\u003dchromium",
+      "parentUuid": "31e4a893_073ce274",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
