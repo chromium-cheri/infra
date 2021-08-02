@@ -16,6 +16,23 @@
       "message": "I think the CQ dryrun is failing because the upstream this CL changes the file io.go, and that file does not exist in the code base yet because the CL crrev.com/c/3057889 has not yet been submitted. \n\nThe error message says:\nCONFLICT (modify/delete): go/src/infra/cros/recovery/internal/localtlw/io/io.go deleted in HEAD and modified in 7d1e746629 ([recovery]: \n\nHowever, I think this CL is ready to be reviewed, and when the parent CL is submitted, this will successfully get submitted also. ",
       "revId": "7d1e746629bac61f9baff19991002d8b847b5d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba7a9e8_d3f2ad6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T16:33:33Z",
+      "side": 1,
+      "message": "please apply the same comments from CL https://crrev.com/c/3057889",
+      "revId": "7d1e746629bac61f9baff19991002d8b847b5d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
