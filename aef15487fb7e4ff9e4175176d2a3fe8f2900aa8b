@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624521df_dab042a3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-02T19:04:05Z",
+      "side": 1,
+      "message": "Are there constraints on what characters can be in a label?  Or the format?  If so we should check here.",
+      "range": {
+        "startLine": 909,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 48
+      },
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
