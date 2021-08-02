@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e45d2d_3d2f5fa3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_delete_dut.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T15:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd532eb5_9baaa843",
+      "revId": "153991624c5690e00137c470707cd51f14d8c450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11bcd91e_cc2daae9",
