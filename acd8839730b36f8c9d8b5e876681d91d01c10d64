@@ -1,0 +1,348 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c295f9ff_d6fd2ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "not done yet\n",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0b37a3_8f3d2f7b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "can ask to move all dns logic to separate file for simplicity",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db00bc65_afd0b6a9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "You can do like \n\nout, err :\u003d exec.Command(args[0], args[1:]...).Output()\nreturn strings.TrimRight(string(out), \"\\n\\t\"), errors.Annotate(err, \"get dns file content\").Err()",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f55496_1805e16d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "nit: please inline it",
+      "range": {
+        "startLine": 216,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 0
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c158cf_c8df0723",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "just.\nreturn errors.Annotate(err,\"set backup dns file content: running %s\",strings.Join(args, \" \")).Err()",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 11
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f23079_265908f9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "setDNSFileContent?",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a4313f_1a7834ce",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "please fix the name",
+      "range": {
+        "startLine": 255,
+        "startChar": 22,
+        "endLine": 255,
+        "endChar": 31
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9032fc_aac95632",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "the same",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b91ffa0_3ae0db06",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "reloadDNSProcess will be more clear as hup is apraticular command when you goal is reload the config",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 18
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d97ce54_29599720",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "`return errors.Annotate(err, \"hup dns process\").Err()`",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a36088e_d2f99b75",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "q: why not just copy the file as backup or set the context to backup is tetsing wthat the logic works?",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d714589_adf3a798",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "why do we need split it here? (we have logic on 217)\ni think content is sepaarted lines of the hosts already there?",
+      "range": {
+        "startLine": 299,
+        "startChar": 38,
+        "endLine": 299,
+        "endChar": 66
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f95cd61_5e4a6704",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "can be private?\n\nplease make better name and maybe just create required function where to use it?",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bebb8af_5f4e2bd8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_utils.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "left over? please move to where it used or delete",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd107b7b_5bda98ed",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "`add dut` - as other message generated in addRackIfApplicable\n\nplease fix here and below",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8135b7de_f4ead05e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T19:14:06Z",
+      "side": 1,
+      "message": "check separately that flag is exist, here and below\n ok if address later.",
+      "range": {
+        "startLine": 122,
+        "startChar": 28,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
