@@ -22,6 +22,30 @@
       },
       "revId": "0781b2f38399bfaa1a241d8a881c2148a813e875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa40b57b_aaf614e5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-02T21:08:14Z",
+      "side": 1,
+      "message": "not sure if it\u0027s what you\u0027re asking for, it will fallthrough to all checks for case \"osVersion\", you\u0027re referring to more checks?",
+      "parentUuid": "253c92fc_a732a41f",
+      "range": {
+        "startLine": 1396,
+        "startChar": 4,
+        "endLine": 1396,
+        "endChar": 15
+      },
+      "revId": "0781b2f38399bfaa1a241d8a881c2148a813e875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
