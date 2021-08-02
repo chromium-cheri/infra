@@ -828,6 +828,10 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
+	schedulableLabels, err := getSchedulableLabels(ctx)
+	if err != nil {
+		logging.Warningf(ctx, "SchedulableLabels not found. Error: %s", err)
+	}
 	data := &ufspb.ChromeOSDeviceData{
 		LabConfig:           lse,
 		Machine:             machine,
@@ -835,6 +839,7 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 		ManufacturingConfig: mfgConfig,
 		HwidData:            hwidData,
 		DutState:            dutState,
+		SchedulableLabels:   schedulableLabels,
 	}
 	dutV1, err := osutil.AdaptToV1DutSpec(data)
 	if err != nil {
@@ -891,6 +896,19 @@ func getHwidData(ctx context.Context, inv2Client external.CrosInventoryClient, i
 	proto.UnmarshalText(s, &hwidData)
 	logging.Debugf(ctx, "InvV2 hwid data:\n %+v\nUFS hwid data:\n %+v ", resp, &hwidData)
 	return &hwidData, err
+}
+
+// getSchedulableLabels gets schedulable labels based on DutAttributes from UFS datastore
+func getSchedulableLabels(ctx context.Context) ([]string, error) {
+	attrs, err := ListDutAttributes(ctx, true)
+	if err != nil {
+		return nil, err
+	}
+	labels := make([]string, 0, len(attrs))
+	for _, da := range attrs {
+		labels = append(labels, da.GetId().GetValue())
+	}
+	return labels, nil
 }
 
 func getInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {

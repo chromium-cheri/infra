@@ -15,6 +15,7 @@ import (
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
@@ -2445,6 +2446,12 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 
 	hwidData := &ufspb.HwidData{Sku: "test", Variant: "test"}
 
+	attr1 := mockDutAttribute("attr1", "test.path.1")
+	configuration.UpdateDutAttribute(ctx, attr1)
+	attr2 := mockDutAttribute("attr2", "test.path.2")
+	configuration.UpdateDutAttribute(ctx, attr2)
+	schedulableLabels := []string{"attr1", "attr2"}
+
 	Convey("TestGetChromeOSDevicedata", t, func() {
 		Convey("GetChromeOSDevicedata - id happy path", func() {
 			resp, err := GetChromeOSDeviceData(ctx, "machine-1", "")
@@ -2456,6 +2463,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
 			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetSchedulableLabels(), ShouldResembleProto, schedulableLabels)
 		})
 
 		Convey("GetChromeOSDevicedata - hostname happy path", func() {
@@ -2468,6 +2476,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
 			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetSchedulableLabels(), ShouldResembleProto, schedulableLabels)
 		})
 
 		Convey("GetChromeOSDevicedata - InvV2 errors", func() {
@@ -2499,6 +2508,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldBeNil)
 			So(resp.GetManufacturingConfig(), ShouldBeNil)
 			So(resp.GetHwidData(), ShouldBeNil)
+			So(resp.GetSchedulableLabels(), ShouldResembleProto, schedulableLabels)
 		})
 
 		Convey("GetChromeOSDevicedata - dutState not found", func() {
@@ -2527,6 +2537,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldBeNil)
 			So(resp.GetManufacturingConfig(), ShouldBeNil)
 			So(resp.GetHwidData(), ShouldBeNil)
+			So(resp.GetSchedulableLabels(), ShouldResembleProto, schedulableLabels)
 		})
 
 		Convey("GetChromeOSDevicedata - machine not found by hostname", func() {
@@ -2543,6 +2554,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldBeNil)
 			So(resp.GetManufacturingConfig(), ShouldBeNil)
 			So(resp.GetHwidData(), ShouldBeNil)
+			So(resp.GetSchedulableLabels(), ShouldBeNil)
 		})
 
 		Convey("GetChromeOSDevicedata - machine not found by id", func() {
@@ -2559,6 +2571,7 @@ func TestGetChromeOSDevicedata(t *testing.T) {
 			So(resp.GetDeviceConfig(), ShouldBeNil)
 			So(resp.GetManufacturingConfig(), ShouldBeNil)
 			So(resp.GetHwidData(), ShouldBeNil)
+			So(resp.GetSchedulableLabels(), ShouldBeNil)
 		})
 
 		Convey("GetChromeOSDevicedata - machinelse not found Error", func() {
