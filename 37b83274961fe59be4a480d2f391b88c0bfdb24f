@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff2b331_2a051ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:34:18Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "37b83274961fe59be4a480d2f391b88c0bfdb24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5764044_1bb08145",
+        "filename": "build/packages/satlab.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:34:18Z",
+      "side": 1,
+      "message": "this tool is only for lab running test on chromeos devices.\n\n`Satlab command line tool for Satlab-Box.`",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "37b83274961fe59be4a480d2f391b88c0bfdb24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
