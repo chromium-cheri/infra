@@ -369,6 +369,7 @@ func (gerritServer) setReview(c context.Context, host, change, revision string, 
 		default:
 			msg = string(out)
 		}
+		logging.Debugf(c, "crbug/1152879: code %d, msg %s", resp.StatusCode, msg)
 		return errors.Annotate(err, "failed to connect to Gerrit: code %d, msg %q", resp.StatusCode, msg).Err()
 	}
 	return nil
