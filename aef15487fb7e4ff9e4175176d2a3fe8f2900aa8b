@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592450cd_8f63e004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-02T22:15:20Z",
+      "side": 1,
+      "message": "Let me change this to expose the labels and their values based on hostname/id.",
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7615e472_bc45fb83",
