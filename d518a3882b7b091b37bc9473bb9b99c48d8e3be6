@@ -306,6 +306,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c848ae5_8770bd1c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T04:02:52Z",
+      "side": 1,
+      "message": "I\u0027m using the backup /etc/dut_hosts/hosts file so that the user can see the previous state of the system, not because the current operation might fail. Added comment.",
+      "parentUuid": "31544432_8e28b3e4",
+      "revId": "d518a3882b7b091b37bc9473bb9b99c48d8e3be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a724e957_b17f325c",
