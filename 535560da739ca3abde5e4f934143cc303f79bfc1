@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782b93f5_7c448a95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:50:02Z",
+      "side": 1,
+      "message": "giving +1 to avoid blockage the CL merge as the project under hard deadline.\n\nrelay to Gregory to target all comments here or later in follow Cls.",
+      "revId": "535560da739ca3abde5e4f934143cc303f79bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff4fdc9_7c32f19e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:50:02Z",
+      "side": 1,
+      "message": "that is already part of utils file. why do we need it here?",
+      "revId": "535560da739ca3abde5e4f934143cc303f79bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04523524_92ae7d44",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_delete_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:50:02Z",
+      "side": 1,
+      "message": "move to separate package like \u0027tasks\u0027?",
+      "revId": "535560da739ca3abde5e4f934143cc303f79bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2a3e4d_9d2643c1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_delete_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:50:02Z",
+      "side": 1,
+      "message": "nit: please use annotate\n\nmake error message in lower case.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "535560da739ca3abde5e4f934143cc303f79bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa94949_41260dba",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_delete_dut.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T01:50:02Z",
+      "side": 1,
+      "message": "please copy contains from commandPreservingFDs for simplicity and readability.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "535560da739ca3abde5e4f934143cc303f79bfc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
