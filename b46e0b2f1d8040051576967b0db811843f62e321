@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87347cb9_8e9ae566",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T05:05:35Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this comment (or I forgot what we talked about earlier today). ParseSingleArgument is a helper function that assists with ParseArgument so that the loop of ParseArgument can be simpler. What should we change about it?",
+      "parentUuid": "0ac8cbc6_82b9f3c2",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d6d0d21_eb4348c3",
         "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
         "patchSetId": 11
@@ -165,6 +183,24 @@
       "writtenOn": "2021-08-02T01:29:55Z",
       "side": 1,
       "message": "Talk offline, rewrite MakeShivasCommand and ShivasParams to pass only data to use for generate the command.\n\nremove:\n1) logic to check params `Decision`\n2) remove RetainFlag and update other fields\n\nfor follow Cls.",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231bed9f_7526c69c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_commands.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T05:05:35Z",
+      "side": 1,
+      "message": "Done. I added a TODO. I have some ideas on how to simplify this API.",
+      "parentUuid": "67320b51_ffe377ac",
       "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
