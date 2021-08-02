@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec773d3_a542fead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "not done yet\n",
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21db97a_7ff4925f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "only `\"copy file from\"` as continue is generated in ensureDirExists?",
+      "range": {
+        "startLine": 54,
+        "startChar": 30,
+        "endLine": 54,
+        "endChar": 102
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d226e30e_af96948b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "validateInputParams?",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa62e895_30ce4e24",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "`validate input params: ssh pool is not provided`\n\nplease use prefix `validate input params`",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 49
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affcc1c8_55feff3f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "\"Ensure directory exists: creating the directory %q.\"\n\nplease use `Ensure directory exists:` for messages and `ensure directory exists:` for errors",
+      "range": {
+        "startLine": 134,
+        "startChar": 19,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c2bd66_053f55bf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:34:53Z",
+      "side": 1,
+      "message": "please use go.chromium.org/luci/common/errors\n\nerrors.Annotate(err, \"ensure directory exists %q\", d).Err()",
+      "range": {
+        "startLine": 142,
+        "startChar": 19,
+        "endLine": 142,
+        "endChar": 51
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
