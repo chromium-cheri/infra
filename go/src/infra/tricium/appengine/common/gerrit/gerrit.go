@@ -229,6 +229,10 @@ func fetchResponse(c context.Context, url string, headers map[string]string) ([]
 // Related documentation:
 // https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#robot-comment-info
 func createRobotComment(c context.Context, runID int64, comment tricium.Data_Comment) *robotCommentInput {
+	d := comment
+	if d.StartChar == 127 {
+		logging.Debugf(c, "testing tricium %d %v", "wrong arg type!", d)
+	}
 	roco := &robotCommentInput{
 		Message:        comment.Message,
 		RobotID:        comment.Category,
