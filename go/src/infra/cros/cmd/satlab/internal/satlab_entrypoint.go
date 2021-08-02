@@ -80,7 +80,7 @@ func Entrypoint(args []string) error {
 		return err
 	case "delete":
 		// TODO(gregorynisbet): support more command than just "DUT".
-		return errors.New("command not yet implemented")
+		return tasks.DeleteDUT(serviceAccountJson, satlab, parsed)
 	}
 
 	return errors.Annotate(
