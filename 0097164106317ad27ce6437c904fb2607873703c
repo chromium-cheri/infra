@@ -22,6 +22,30 @@
       },
       "revId": "0097164106317ad27ce6437c904fb2607873703c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd2c8fb_2d90af76",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-02T00:53:32Z",
+      "side": 1,
+      "message": "Done. Ultimately this is needed in order to rebuild all the images, so I\u0027d rather include it here.",
+      "parentUuid": "f01a77f8_5bcb707f",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "0097164106317ad27ce6437c904fb2607873703c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
