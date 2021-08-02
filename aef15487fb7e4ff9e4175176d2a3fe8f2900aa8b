@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7615e472_bc45fb83",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-02T21:23:03Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused by this function. The schedulable labels are not related to this DUT\u0027s id or hostname? It looks to me that for any DUT the schedulable labels are the same?\n\nHow the schedulable labels will be used further?",
+      "range": {
+        "startLine": 902,
+        "startChar": 5,
+        "endLine": 902,
+        "endChar": 25
+      },
+      "revId": "aef15487fb7e4ff9e4175176d2a3fe8f2900aa8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "624521df_dab042a3",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
