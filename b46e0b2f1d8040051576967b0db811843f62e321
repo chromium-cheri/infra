@@ -255,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b91eae_25f589da",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T04:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688b3ade_4c655864",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8533310d_0da7184c",
@@ -296,6 +320,30 @@
         "startChar": 26,
         "endLine": 42,
         "endChar": 48
+      },
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e20bfd_0751545b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T04:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8533310d_0da7184c",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 14
       },
       "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -361,6 +409,24 @@
       "writtenOn": "2021-08-02T01:29:55Z",
       "side": 1,
       "message": "if we not planing to support more command like `add servo` then probably it is easier just have commands like `add/get/delete` as we do not have option for other components",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c8be6a_94154e22",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T04:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38282538_d7d6a0e2",
       "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
