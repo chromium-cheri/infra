@@ -159,6 +159,24 @@
       "parentUuid": "31e4a893_073ce274",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e162cd_584ba697",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-02T22:17:39Z",
+      "side": 1,
+      "message": "After reviewing the above do I understand correctly that no change is needed to the bootstrap script? AFAICT the cipd_${OS}_${ARCH}.txt is passed verbatim to cipd, and should therefore allow @subdir directives. What doesn\u0027t support it is the cipd_ensure_list() function that is only ever called by another script get_gcloud.py.\n\nIf so, the only change would be to add result_adapter (in a subdir) to the existing config files in https://source.chromium.org/chromium/infra/infra/+/main:bootstrap/cipd/",
+      "parentUuid": "7a24a731_a59dc8aa",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
