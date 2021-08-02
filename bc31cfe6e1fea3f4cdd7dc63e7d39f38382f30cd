@@ -16,6 +16,23 @@
       "message": "removed all local testing code",
       "revId": "bc31cfe6e1fea3f4cdd7dc63e7d39f38382f30cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb7c7f0_c5808405",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T22:51:50Z",
+      "side": 1,
+      "message": "NIT: Why not use a `map[recovery.TaskName]bool` ?",
+      "revId": "bc31cfe6e1fea3f4cdd7dc63e7d39f38382f30cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
