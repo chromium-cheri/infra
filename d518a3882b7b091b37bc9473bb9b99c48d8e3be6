@@ -524,6 +524,24 @@
       "message": "please move where you use it.",
       "revId": "d518a3882b7b091b37bc9473bb9b99c48d8e3be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757a217f_0114383a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_utils.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T15:49:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d3e98a_35202a6f",
+      "revId": "d518a3882b7b091b37bc9473bb9b99c48d8e3be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
