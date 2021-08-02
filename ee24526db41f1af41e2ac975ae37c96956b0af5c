@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "785ed1ff_9185487b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:40:11Z",
+      "side": 1,
+      "message": "`Copy file from: %q path to new file.` ?",
+      "range": {
+        "startLine": 84,
+        "startChar": 17,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1c70e4_334c496c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T20:40:11Z",
+      "side": 1,
+      "message": "`\"Copy file from: successfully moved %q to :%q.\"`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 16,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "ee24526db41f1af41e2ac975ae37c96956b0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d226e30e_af96948b",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
         "patchSetId": 8
