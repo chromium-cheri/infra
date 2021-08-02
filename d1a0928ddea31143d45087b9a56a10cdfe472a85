@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef3cb6e_cb82cee1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T05:20:12Z",
+      "side": 1,
+      "message": "I added a TODO for this.",
+      "parentUuid": "dd61057d_79c0d851",
+      "revId": "d1a0928ddea31143d45087b9a56a10cdfe472a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df518ba_68b3ca80",
@@ -78,6 +96,30 @@
       "writtenOn": "2021-08-02T01:29:55Z",
       "side": 1,
       "message": "i think that has to be param for parser",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "d1a0928ddea31143d45087b9a56a10cdfe472a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc76b234_817b909f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T05:20:12Z",
+      "side": 1,
+      "message": "The only commands that I have have arity 2. I think that hardcoding an arity is okay for now.",
+      "parentUuid": "c412093e_bcea19a3",
       "range": {
         "startLine": 31,
         "startChar": 1,
