@@ -29,37 +29,44 @@ func TestCLFlagParsing(t *testing.T) {
 		fs := flag.NewFlagSet("cl-flag-parsing", flag.PanicOnError)
 		clFlag := clValue{}
 		fs.Var(&clFlag, "cl", "a gerrit CL")
-		So(fs.Parse([]string{"-cl", "1234/12"}), ShouldBeNil)
-		So(clFlag.clNum, ShouldEqual, 1234)
-		So(clFlag.patchSet, ShouldEqual, 12)
+		Convey("GerritURL/CL", func() {
+			s := "https://chromium-review.googlesource.com/c/d/d/+/1234"
+			So(fs.Parse([]string{"-cl", s}), ShouldBeNil)
+			So(clFlag.clNum, ShouldEqual, 1234)
+			So(clFlag.patchSet, ShouldEqual, 0)
+		})
+		Convey("GerritURL/CL/12", func() {
+			s := "https://chromium-review.googlesource.com/c/d/d/+/1234/12"
+			So(fs.Parse([]string{"-cl", s}), ShouldBeNil)
+			So(clFlag.clNum, ShouldEqual, 1234)
+			So(clFlag.patchSet, ShouldEqual, 12)
+		})
+		Convey("GerritURL/CL/12 short repo", func() {
+			s := "https://chromium-review.googlesource.com/c/d/+/1234/12"
+			So(fs.Parse([]string{"-cl", s}), ShouldBeNil)
+			So(clFlag.clNum, ShouldEqual, 1234)
+			So(clFlag.patchSet, ShouldEqual, 12)
+		})
 	})
 	Convey("When provided some invalid cases", t, func() {
 		fs := flag.NewFlagSet("cl-error-flag-parsing", flag.ContinueOnError)
 		clFlag := clValue{}
 		fs.Var(&clFlag, "cl", "a gerrit CL")
-		Convey("CL/0", func() {
-			err := fs.Parse([]string{"-cl", "1234/0"})
-			So(err, ShouldNotBeNil)
+		Convey("CL/Patch", func() {
+			s := "1234/12"
+			So(fs.Parse([]string{"-cl", s}), ShouldNotBeNil)
 		})
-		Convey("CL/01", func() {
-			err := fs.Parse([]string{"-cl", "1234/01"})
-			So(err, ShouldNotBeNil)
+		Convey("GerritURL", func() {
+			s := "https://chromium-review.googlesource.com/c/d/d/+"
+			So(fs.Parse([]string{"-cl", s}), ShouldNotBeNil)
 		})
-		Convey("CL/", func() {
-			err := fs.Parse([]string{"-cl", "1234/"})
-			So(err, ShouldNotBeNil)
+		Convey("GerritURL/0/01", func() {
+			s := "https://chromium-review.googlesource.com/c/d/d/+/0/01"
+			So(fs.Parse([]string{"-cl", s}), ShouldNotBeNil)
 		})
-		Convey("0/0", func() {
-			err := fs.Parse([]string{"-cl", "0/0"})
-			So(err, ShouldNotBeNil)
-		})
-		Convey("0/", func() {
-			err := fs.Parse([]string{"-cl", "0/"})
-			So(err, ShouldNotBeNil)
-		})
-		Convey("0", func() {
-			err := fs.Parse([]string{"-cl", "0"})
-			So(err, ShouldNotBeNil)
+		Convey("GerritURL/CL/", func() {
+			s := "https://chromium-review.googlesource.com/c/d/d/+/1234/"
+			So(fs.Parse([]string{"-cl", s}), ShouldNotBeNil)
 		})
 	})
 }
