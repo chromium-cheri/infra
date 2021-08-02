@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01a77f8_5bcb707f",
+        "filename": "infra/tools/dockerbuild/build_platform.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-02T00:48:34Z",
+      "side": 1,
+      "message": "The changes involving \u0027dockcross_tag\u0027 seem unrelated to what\u0027s mentioned in the commit message. Should this be here, or in a separate CL?",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "0097164106317ad27ce6437c904fb2607873703c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
