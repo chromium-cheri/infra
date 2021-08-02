@@ -338,6 +338,24 @@
       "message": "please just apply inline where you need it",
       "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69af48ee_739c665c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_utils.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T03:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cfeaff5_b42dfb06",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
