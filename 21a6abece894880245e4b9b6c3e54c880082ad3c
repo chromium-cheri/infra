@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8908c53a_2d2f2329",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T23:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd99da4_e605d83e",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "21a6abece894880245e4b9b6c3e54c880082ad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a624a39_7f0e70a3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-02T22:56:17Z",
       "side": 1,
       "message": "Please do not refuse the op variable.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "21a6abece894880245e4b9b6c3e54c880082ad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de7c4af_1ad96726",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T23:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a624a39_7f0e70a3",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa120d2d_6c9d9bde",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T23:32:54Z",
+      "side": 1,
+      "message": "cannot as used in 42.",
+      "parentUuid": "da3ffad0_05cb6564",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "21a6abece894880245e4b9b6c3e54c880082ad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e72a9c6_a725db7e",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-02T22:56:17Z",
       "side": 1,
       "message": "Can we call this a \"bucket\" instead?",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "21a6abece894880245e4b9b6c3e54c880082ad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33400c0d_b62f4328",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T23:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e72a9c6_a725db7e",
       "range": {
         "startLine": 36,
         "startChar": 1,
