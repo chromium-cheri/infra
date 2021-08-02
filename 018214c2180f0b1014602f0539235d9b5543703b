@@ -16,6 +16,63 @@
       "message": "Otabek, this is the CL for copying a directory from remote device to the local. This CL implements the method CopyDirectoryFrom just a a wrapper around CopyFileFrom because all the heavy lifting is done by the underlying \u0027tar\u0027 command. \n\nI was on double mind about whether this method needs to throw an error if, after downloading, it discovers that the input was a file instead of the directory. But I am not sure if this is necessary because this method will work successfully for a directory. So I thought to check with you if you have an opinion about this.\n\nCan you please review this? ",
       "revId": "018214c2180f0b1014602f0539235d9b5543703b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95fa1f1_f7817e17",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T16:41:35Z",
+      "side": 1,
+      "message": "nit: i think previous description was good as explain that file moved, data is abstruction which can mean many files or derictories.",
+      "revId": "018214c2180f0b1014602f0539235d9b5543703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34325d79_338d8111",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T16:41:35Z",
+      "side": 1,
+      "message": "CopyDirectoryFrom",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 15
+      },
+      "revId": "018214c2180f0b1014602f0539235d9b5543703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edc9f5d_f64734bb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T16:41:35Z",
+      "side": 1,
+      "message": "i think is better to extract common logic from CopyFileFrom to some method and then reuse it. The CopyFileFrom has name to manage the file name which ic confusing maybe we need address them and call extract method  like \u0027copyDataFrom\u0027?",
+      "revId": "018214c2180f0b1014602f0539235d9b5543703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
