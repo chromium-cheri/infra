@@ -105,6 +105,24 @@
       "parentUuid": "9d1e84da_d8bc2a6f",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf3cc2e_11e09afc",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-02T20:45:51Z",
+      "side": 1,
+      "message": "Yeah, actually, that makes a lot of sense to me; could we have test.py just pull result_adapter for itself if it\u0027s in resultdb mode?",
+      "parentUuid": "fb0fa044_a15e78fa",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
