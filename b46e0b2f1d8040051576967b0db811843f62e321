@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f2dc318_a82ed659",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-02T16:49:29Z",
+      "side": 1,
+      "message": "the idea i explained was to redu steps in the parser.\n1) read all arguments and convert to the list of Entry wheer each entry can explain aht kind of entry it is.\n2) then go by list of Entry and generate the Parse Result.",
+      "parentUuid": "87347cb9_8e9ae566",
+      "revId": "b46e0b2f1d8040051576967b0db811843f62e321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d6d0d21_eb4348c3",
         "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
         "patchSetId": 11
