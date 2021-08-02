@@ -123,6 +123,24 @@
       "parentUuid": "fb0fa044_a15e78fa",
       "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e4a893_073ce274",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-02T21:09:36Z",
+      "side": 1,
+      "message": "@chanli: recipes is harder to maintain than a dedicated script. Also, result_adapter is not intended to be used by everyone, instead, we would prefer results to be sent to the sink by the test framework itself, that way it has more control over the results and artifacts it uploads, _and_ its owned by the owners of the test and not by the owners of resultdb.\n\n@iannucci: how? should it subprocess a cipd command?",
+      "parentUuid": "acf3cc2e_11e09afc",
+      "revId": "7df6b7bd36bdff371ca481b8a5e0e5ec8805e6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
