@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4ae6ae_3b8b7299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-02T09:07:44Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for copying a directory from remote device to the local. This CL implements the method CopyDirectoryFrom just a a wrapper around CopyFileFrom because all the heavy lifting is done by the underlying \u0027tar\u0027 command. \n\nI was on double mind about whether this method needs to throw an error if, after downloading, it discovers that the input was a file instead of the directory. But I am not sure if this is necessary because this method will work successfully for a directory. So I thought to check with you if you have an opinion about this.\n\nCan you please review this? ",
+      "revId": "018214c2180f0b1014602f0539235d9b5543703b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
