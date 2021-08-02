@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e9b293_7d35300a",
+        "filename": "go/test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-02T19:52:50Z",
+      "side": 1,
+      "message": "It\u0027s probably better to move this to where the env is modified? i.e., inside run_tests().\n\nThe recovery in this patchset looks too obvious that it is a noop. 😂",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 31
+      },
+      "revId": "a3b1a4a09d31e2d6136675ae1e25be3e2bd2881f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
