@@ -156,6 +156,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e544bea3_e8f8b355",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T03:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94e94935_f84ae989",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "d1a0928ddea31143d45087b9a56a10cdfe472a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c5acf3d_d492ba0c",
@@ -169,6 +193,30 @@
       "writtenOn": "2021-08-02T01:29:55Z",
       "side": 1,
       "message": "move it down after 92",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "d1a0928ddea31143d45087b9a56a10cdfe472a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69a23c5_cb2976c7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T03:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5acf3d_d492ba0c",
       "range": {
         "startLine": 70,
         "startChar": 1,
@@ -238,6 +286,30 @@
       "writtenOn": "2021-08-02T01:29:55Z",
       "side": 1,
       "message": "nit; easy to read dirrect math like `len(args) - 1`",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 114,
+        "endChar": 26
+      },
+      "revId": "d1a0928ddea31143d45087b9a56a10cdfe472a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26aa6dd_8d43aca3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse_arguments.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-02T03:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e231b2_ffdecf83",
       "range": {
         "startLine": 114,
         "startChar": 12,
