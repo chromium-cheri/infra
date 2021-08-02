@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c6c9d4_3a1a432f",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-08-02T22:03:55Z",
+      "side": 1,
+      "message": "Attach a run that correctly pulls in https://chromium-review.googlesource.com/c/v8/v8/+/3067221",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "546f872c9fe73b691f859172c9007f5799b80c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684c15ba_4210e479",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-08-02T22:03:55Z",
+      "side": 1,
+      "message": "I see this is copy-pasted from the right. But, why are there two nested capture groups? If I use \n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3067221/2\n\nI get:\n3067221\n/2\n2\n\n\nEDIT: Nevermind, the regex doesn\u0027t work otherwise.",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "546f872c9fe73b691f859172c9007f5799b80c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
