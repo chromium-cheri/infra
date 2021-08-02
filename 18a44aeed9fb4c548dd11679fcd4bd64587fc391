@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e887de53_a5dd6b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-02T14:45:07Z",
+      "side": 1,
+      "message": "I don\u0027t know if we should do anything about Tricium \u0026 its JS dependencies. My preference is to avoid doing UI inside Tricium (and CV in the future) entirely.",
+      "revId": "18a44aeed9fb4c548dd11679fcd4bd64587fc391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
