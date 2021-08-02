@@ -41,12 +41,11 @@ const (
 	dirPermission = os.FileMode(0755)
 )
 
-// CopyFileFrom copies a single file from remote device to local
-// machine. req contains the complete path of the source file on the
-// remote machine, and the complete path of the destination directory
-// on the local machine where the source file will be copied. The
-// destination path is just the directory name, and does not include
-// the filename.
+// CopyFileFrom copies data from remote device to local machine. req
+// contains the complete path of the source on the remote machine, and
+// the complete path of the destination directory on the local machine
+// where the data will be copied. The destination path is just the
+// directory name, and does not include the filename.
 func CopyFileFrom(ctx context.Context, pool *sshpool.Pool,
 	req *tlw.CopyRequest) error {
 
@@ -116,6 +115,16 @@ func CopyFileFrom(ctx context.Context, pool *sshpool.Pool,
 
 	log.Debug(ctx, "Successfully moved :%s: to :%s.", tmpLocalFile, destFileName)
 	return nil
+}
+
+// CopyFileFrom copies a directory from remote device to local
+// machine. req contains the complete path of the source directory on
+// the remote machine, and the complete path of the destination
+// directory on the local machine where the source directory will be
+// copied. The destination path is just the directory name, and does
+// not include the filename.
+func CopyDirectoryFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+	return CopyFileFrom(ctx, pool, req)
 }
 
 // CopyFileTo copies a single file from local machine to remote

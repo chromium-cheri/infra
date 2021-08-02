@@ -201,9 +201,9 @@ func (c *tlwClient) CopyDirectoryTo(ctx context.Context, req *tlw.CopyRequest) e
 	return status.Errorf(codes.Unimplemented, "not implemented")
 }
 
-// CopyDirectoryFrom copies directory from destination device to local, recursively.
+// CopyDirectoryFrom copies directory from remote device to local, recursively.
 func (c *tlwClient) CopyDirectoryFrom(ctx context.Context, req *tlw.CopyRequest) error {
-	return status.Errorf(codes.Unimplemented, "not implemented")
+	return tlwio.CopyDirectoryFrom(ctx, c.sshPool, req)
 }
 
 // SetPowerSupply manages power supply for requested.
