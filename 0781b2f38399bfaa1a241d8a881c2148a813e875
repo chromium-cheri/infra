@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253c92fc_a732a41f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-02T17:12:55Z",
+      "side": 1,
+      "message": "No nil checks?",
+      "range": {
+        "startLine": 1396,
+        "startChar": 4,
+        "endLine": 1396,
+        "endChar": 15
+      },
+      "revId": "0781b2f38399bfaa1a241d8a881c2148a813e875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
