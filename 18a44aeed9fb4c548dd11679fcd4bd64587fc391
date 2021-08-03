@@ -33,6 +33,24 @@
       "message": "Weiwei, your opinion would be really appreciated here.",
       "revId": "18a44aeed9fb4c548dd11679fcd4bd64587fc391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fec53e_1cbf8237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-08-03T22:26:08Z",
+      "side": 1,
+      "message": "LGTM. Seems like package-lock.json hasn\u0027t been updated for a while and this is just a v1 lock.json to v2 lock.json update.\nGlanced through the dependencies, seems like no existing dependencies were updated so the build output should be the same.",
+      "parentUuid": "514b2d99_5e0ba519",
+      "revId": "18a44aeed9fb4c548dd11679fcd4bd64587fc391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
