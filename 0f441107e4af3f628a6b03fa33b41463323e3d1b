@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd50edf8_1b12b3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T20:25:31Z",
+      "side": 1,
+      "message": "Just a thought, but is it stylistically possible to use different names for the newly generated context, the context as a return value, and the original context?\n\ne.g.\n\n```\nfunc DoThing(ctx context.Context, ...) (returnedCtx context.Context, err error) {\n   newCtx :\u003d ...\n}\n```\n\nThis way there\u0027s no ambiguity between the new context, the context being used as the return value, and the original context. It may not be possible. I\u0027m curious what people think.",
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e390049c_8332b98d",
