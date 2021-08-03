@@ -28,14 +28,27 @@ const (
 	Modify
 )
 
+// GetFlagDecision takes a flag, a retention map and the default decision and determines
+// what to do with a given command line flag.
+func getFlagDecision(
+	flag string,
+	defaultDecision Decision,
+	retainFlag map[string]Decision,
+) Decision {
+	decision, ok := retainFlag[flag]
+	if !ok {
+		return defaultDecision
+	}
+	return decision
+}
+
 // GetHostIdentifier gets the host identifier value.
 func GetDockerHostBoxIdentifier() (string, error) {
 	out, err := exec.Command(paths.GetHostIdentifierPath).Output()
 	if err != nil {
 		return "", errors.Annotate(err, "get host identifier").Err()
 	}
-	s := string(out)
-	return strings.TrimRight(s, "\n\t"), nil
+	return strings.TrimRight(string(out), "\n\t"), nil
 }
 
 // GetServiceAccountContent gets the content of the service account.
