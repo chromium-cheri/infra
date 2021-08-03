@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2758ef_b903e7a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-03T02:12:12Z",
+      "side": 1,
+      "message": "PTAL, this should resolve issues with makeStyles being fragile when making package.json changes. ",
+      "revId": "9c83d8b2d478875cc056a9abf1453120147cc0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
