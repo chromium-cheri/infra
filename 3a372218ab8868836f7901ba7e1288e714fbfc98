@@ -33,6 +33,24 @@
       "message": "nit: use stepHandler for where stepper applies for consistency.",
       "revId": "3a372218ab8868836f7901ba7e1288e714fbfc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8227161a_effcb842",
+        "filename": "go/src/infra/cros/cmd/labpack/tlw/step_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a63d9f_24b9bc21",
+      "revId": "3a372218ab8868836f7901ba7e1288e714fbfc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
