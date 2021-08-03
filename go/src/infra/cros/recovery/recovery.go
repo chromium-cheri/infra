@@ -41,12 +41,12 @@ func Run(ctx context.Context, args *RunArgs) error {
 		log.Info(ctx, "Recovery actions is blocker by run arguments.")
 	}
 	log.Info(ctx, "Run recovery for %q", args.UnitName)
-	resources, err := retrieveResources(ctx, args)
+	ctx, resources, err := retrieveResources(ctx, args)
 	if err != nil {
 		return errors.Annotate(err, "run recovery %q", args.UnitName).Err()
 	}
 	// Load Configuration.
-	config, err := loadConfiguration(ctx, args)
+	ctx, config, err := loadConfiguration(ctx, args)
 	if err != nil {
 		return errors.Annotate(err, "run recovery %q", args.UnitName).Err()
 	}
@@ -55,14 +55,16 @@ func Run(ctx context.Context, args *RunArgs) error {
 	lastResourceIndex := len(resources) - 1
 	for ir, resource := range resources {
 		log.Info(ctx, "Resource %q: started", resource)
-		dut, err := readResource(ctx, resource, args)
+		ctx, dut, err := readResource(ctx, resource, args)
 		if err != nil {
 			return errors.Annotate(err, "run resource %q", resource).Err()
 		}
-		if err := runDUTPlans(ctx, dut, config, args); err != nil {
+		ctx, err = runDUTPlans(ctx, dut, config, args)
+		if err != nil {
 			errs = append(errs, err)
 		}
-		if err := updateInventory(ctx, dut, args); err != nil {
+		ctx, err = updateInventory(ctx, dut, args)
+		if err != nil {
 			return errors.Annotate(err, "run resource %q", resource).Err()
 		}
 		if ir != lastResourceIndex {
@@ -76,7 +78,7 @@ func Run(ctx context.Context, args *RunArgs) error {
 }
 
 // retrieveResources retrieves a list of target resources.
-func retrieveResources(ctx context.Context, args *RunArgs) (resources []string, err error) {
+func retrieveResources(ctx context.Context, args *RunArgs) (newCtx context.Context, resources []string, err error) {
 	if args.StepHandler != nil {
 		var step logger.Step
 		step, ctx = args.StepHandler.StartStep(ctx, fmt.Sprintf("Retrieve resources for %s", args.UnitName))
@@ -87,12 +89,12 @@ func retrieveResources(ctx context.Context, args *RunArgs) (resources []string, 
 		defer args.Logger.DedentLogging()
 	}
 	resources, err = args.Access.ListResourcesForUnit(ctx, args.UnitName)
-	return resources, errors.Annotate(err, "retrieve resources").Err()
+	return ctx, resources, errors.Annotate(err, "retrieve resources").Err()
 }
 
 // loadConfiguration loads and verifies a configuration.
 // If configuration is not provided by args then default is used.
-func loadConfiguration(ctx context.Context, args *RunArgs) (config *planpb.Configuration, err error) {
+func loadConfiguration(ctx context.Context, args *RunArgs) (newCtx context.Context, config *planpb.Configuration, err error) {
 	if args.StepHandler != nil {
 		var step logger.Step
 		step, ctx = args.StepHandler.StartStep(ctx, "Load Configuration")
@@ -108,16 +110,16 @@ func loadConfiguration(ctx context.Context, args *RunArgs) (config *planpb.Confi
 		cr = DefaultConfig()
 	}
 	if config, err = loader.LoadConfiguration(ctx, cr); err != nil {
-		return nil, errors.Annotate(err, "load configuration").Err()
+		return ctx, nil, errors.Annotate(err, "load configuration").Err()
 	}
 	if len(config.GetPlans()) == 0 {
-		return nil, errors.Reason("load configuration: no plans provided by configuration").Err()
+		return ctx, nil, errors.Reason("load configuration: no plans provided by configuration").Err()
 	}
-	return config, nil
+	return ctx, config, nil
 }
 
 // readResource reads single DUT info from inventory.
-func readResource(ctx context.Context, resource string, args *RunArgs) (dut *tlw.Dut, err error) {
+func readResource(ctx context.Context, resource string, args *RunArgs) (newCtx context.Context, dut *tlw.Dut, err error) {
 	if args.StepHandler != nil {
 		var step logger.Step
 		step, ctx = args.StepHandler.StartStep(ctx, fmt.Sprintf("Read %s from inventory", resource))
@@ -129,16 +131,16 @@ func readResource(ctx context.Context, resource string, args *RunArgs) (dut *tlw
 	}
 	dut, err = args.Access.GetDut(ctx, resource)
 	if err != nil {
-		return nil, errors.Annotate(err, "read resource %q", resource).Err()
+		return ctx, nil, errors.Annotate(err, "read resource %q", resource).Err()
 	}
 	logDUTInfo(ctx, resource, dut, "DUT info from inventory")
-	return dut, nil
+	return ctx, dut, nil
 }
 
 // updateInventory updates updated DUT info back to inventory.
 //
 // Skip update if not enabled.
-func updateInventory(ctx context.Context, dut *tlw.Dut, args *RunArgs) (err error) {
+func updateInventory(ctx context.Context, dut *tlw.Dut, args *RunArgs) (newCtx context.Context, err error) {
 	if args.StepHandler != nil {
 		var step logger.Step
 		step, ctx = args.StepHandler.StartStep(ctx, fmt.Sprintf("Update %s in inventory", dut.Name))
@@ -153,12 +155,12 @@ func updateInventory(ctx context.Context, dut *tlw.Dut, args *RunArgs) (err erro
 		log.Info(ctx, "Update inventory %q: starting...", dut.Name)
 		// Update DUT info in inventory in any case. When fail and when it passed
 		if err := args.Access.UpdateDut(ctx, dut); err != nil {
-			return errors.Annotate(err, "update inventory").Err()
+			return ctx, errors.Annotate(err, "update inventory").Err()
 		}
 	} else {
 		log.Info(ctx, "Update inventory %q: disabled.", dut.Name)
 	}
-	return nil
+	return ctx, nil
 }
 
 func logDUTInfo(ctx context.Context, resource string, dut *tlw.Dut, msg string) {
@@ -171,7 +173,7 @@ func logDUTInfo(ctx context.Context, resource string, dut *tlw.Dut, msg string) 
 }
 
 // runDUTPlans executes single DUT against task's plans.
-func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration, args *RunArgs) (err error) {
+func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration, args *RunArgs) (newCtx context.Context, err error) {
 	if args.StepHandler != nil {
 		var step logger.Step
 		step, ctx = args.StepHandler.StartStep(ctx, fmt.Sprintf("Run DUT %q", dut.Name))
@@ -186,7 +188,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 	log.Debug(ctx, "Run DUT %q plans: will use %s.", dut.Name, planNames)
 	for _, planName := range planNames {
 		if _, ok := config.GetPlans()[planName]; !ok {
-			return errors.Reason("run dut %q plans: plan %q not found in configuration", dut.Name, planName).Err()
+			return ctx, errors.Reason("run dut %q plans: plan %q not found in configuration", dut.Name, planName).Err()
 		}
 	}
 	// Creating one run argument for each resource.
@@ -199,16 +201,17 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 	}
 	// TODO(otabek@): Add closing plan logic.
 	for _, planName := range planNames {
-		if err = runDUTPlan(ctx, planName, dut, config, execArgs); err != nil {
+		ctx, err = runDUTPlan(ctx, planName, dut, config, execArgs)
+		if err != nil {
 			log.Debug(ctx, "Run DUT %q plans: finished with error: %s.", dut.Name, err)
 		}
 	}
 	log.Info(ctx, "Run DUT %q plans: finished successfully.", dut.Name)
-	return nil
+	return ctx, nil
 }
 
 // runDUTPlan runs simple plan against the DUT.
-func runDUTPlan(ctx context.Context, planName string, dut *tlw.Dut, config *planpb.Configuration, execArgs *execs.RunArgs) (err error) {
+func runDUTPlan(ctx context.Context, planName string, dut *tlw.Dut, config *planpb.Configuration, execArgs *execs.RunArgs) (newCtx context.Context, err error) {
 	if execArgs.StepHandler != nil {
 		var step logger.Step
 		step, ctx = execArgs.StepHandler.StartStep(ctx, fmt.Sprintf("Run plan %q", planName))
@@ -226,16 +229,17 @@ func runDUTPlan(ctx context.Context, planName string, dut *tlw.Dut, config *plan
 	for _, resource := range resources {
 		execArgs.ResourceName = resource
 		log.Info(ctx, "Run plan %q for %q: started", planName, resource)
-		if err := engine.Run(ctx, planName, plan, execArgs); err != nil {
+		ctx, err = engine.Run(ctx, planName, plan, execArgs)
+		if err != nil {
 			log.Error(ctx, "Run plan %q for %q: fail. Error: %s", planName, resource, err)
 			if plan.GetAllowFail() {
 				log.Debug(ctx, "Run plan %q for %q: ignore error as allowed to fail.", planName, resource)
 			} else {
-				return errors.Annotate(err, "run plan %q for %q", planName, resource).Err()
+				return ctx, errors.Annotate(err, "run plan %q for %q", planName, resource).Err()
 			}
 		}
 	}
-	return nil
+	return ctx, nil
 }
 
 // collectResourcesForPlan collect resource names for supported plan.
