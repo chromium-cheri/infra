@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313c5531_b3fb6f81",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-03T04:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069af766_ca8a9d96",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "32529402e86da73ee665b8046b8244817d4fc44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5204d1_13cce021",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-03T04:27:51Z",
       "side": 1,
       "message": "flaky_verdict_count?\n\nat the moment it is not obvious that this is related to total_verdict_count",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "32529402e86da73ee665b8046b8244817d4fc44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62f003e_89d66d84",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-03T04:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5204d1_13cce021",
       "range": {
         "startLine": 55,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89355794_077bff43",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-03T04:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "964d7b26_87eeb1f8",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 20
+      },
+      "revId": "32529402e86da73ee665b8046b8244817d4fc44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1834b4a_1541c593",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-03T04:27:51Z",
       "side": 1,
       "message": "total_result_count?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "32529402e86da73ee665b8046b8244817d4fc44d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4408e817_4a6c6b6e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-03T04:40:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1834b4a_1541c593",
       "range": {
         "startLine": 65,
         "startChar": 8,
