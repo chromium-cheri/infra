@@ -16,6 +16,24 @@
       "message": "Is this deployed anywhere that we can try this out?",
       "revId": "74dbdfa8048099fe79195ba05700644fd2fb1668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de4fe9e_a3a882e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-03T16:59:50Z",
+      "side": 1,
+      "message": "As committed in the codebase, these components aren\u0027t currently accessible through Monorail\u0027s UI yet.",
+      "parentUuid": "bb33ba23_acf92cd1",
+      "revId": "74dbdfa8048099fe79195ba05700644fd2fb1668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

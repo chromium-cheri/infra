@@ -34,6 +34,24 @@
       "parentUuid": "0e2758ef_b903e7a3",
       "revId": "9c83d8b2d478875cc056a9abf1453120147cc0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f948a3ce_5b472ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-03T16:59:50Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s unfortunate that @material-ui changed so many things in v5.0.0, but I\u0027m hoping this will make things better in the end because we won\u0027t have to deal with the packages every time we update dependencies anymore.",
+      "parentUuid": "19aa3e44_ef9544f9",
+      "revId": "9c83d8b2d478875cc056a9abf1453120147cc0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
