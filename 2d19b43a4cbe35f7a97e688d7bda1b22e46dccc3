@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0e3cd8_019c5d77",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:16:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd35f483_f4e040e9",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "590641ea_6030f199",
@@ -237,6 +261,24 @@
       "writtenOn": "2021-08-03T22:03:35Z",
       "side": 1,
       "message": "the same",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c23b277_0b128d4b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:16:08Z",
+      "side": 1,
+      "message": "I think it makes sense to keep this separate, otherwise the replace line contents function will be too large.",
+      "parentUuid": "b17d6037_f49ed525",
       "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -495,6 +537,30 @@
       "writtenOn": "2021-08-03T22:03:35Z",
       "side": 1,
       "message": "validate value before usage\n\ndo we plan to generate it or always ask from user?",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77a7d8f_9f06d14b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:16:08Z",
+      "side": 1,
+      "message": "It will be generated. Right now it has to be passed explicitly, but I will add in the generating functionality in a little bit.",
+      "parentUuid": "78881ac0_7e054820",
       "range": {
         "startLine": 103,
         "startChar": 27,
