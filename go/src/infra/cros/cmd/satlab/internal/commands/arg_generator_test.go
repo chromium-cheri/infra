@@ -21,10 +21,10 @@ func TestToCommand(t *testing.T) {
 			"full example",
 			&CommandWithFlags{
 				Commands: []string{"a", "b", "c"},
-				Flags: map[string]*FlagEntry{
-					"d": {"e"},
+				Flags: map[string][]string{
+					"d": []string{"e"},
 					"f": nil,
-					"g": {"h"},
+					"g": []string{"h"},
 				},
 				PositionalArgs: []string{"i", "j", "k"},
 			},
@@ -34,7 +34,7 @@ func TestToCommand(t *testing.T) {
 			"single positional param",
 			&CommandWithFlags{
 				Commands: []string{"a"},
-				Flags: map[string]*FlagEntry{
+				Flags: map[string][]string{
 					"b": nil,
 				},
 			},
@@ -65,10 +65,10 @@ func TestApplyFlagFilter(t *testing.T) {
 			"full example",
 			&CommandWithFlags{
 				Commands: []string{"a", "b", "c"},
-				Flags: map[string]*FlagEntry{
-					"d": {"e"},
+				Flags: map[string][]string{
+					"d": []string{"e"},
 					"f": nil,
-					"g": {"h"},
+					"g": []string{"h"},
 				},
 				PositionalArgs: []string{"i", "j", "k"},
 			},
@@ -82,10 +82,10 @@ func TestApplyFlagFilter(t *testing.T) {
 			"exclude all flags",
 			&CommandWithFlags{
 				Commands: []string{"a", "b", "c"},
-				Flags: map[string]*FlagEntry{
-					"d": {"e"},
+				Flags: map[string][]string{
+					"d": []string{"e"},
 					"f": nil,
-					"g": {"h"},
+					"g": []string{"h"},
 				},
 				PositionalArgs: []string{"i", "j", "k"},
 			},
@@ -97,10 +97,10 @@ func TestApplyFlagFilter(t *testing.T) {
 			"include all flags",
 			&CommandWithFlags{
 				Commands: []string{"a", "b", "c"},
-				Flags: map[string]*FlagEntry{
-					"d": {"e"},
+				Flags: map[string][]string{
+					"d": []string{"e"},
 					"f": nil,
-					"g": {"h"},
+					"g": []string{"h"},
 				},
 				PositionalArgs: []string{"i", "j", "k"},
 			},
@@ -112,10 +112,10 @@ func TestApplyFlagFilter(t *testing.T) {
 			"exclude one flag",
 			&CommandWithFlags{
 				Commands: []string{"a"},
-				Flags: map[string]*FlagEntry{
-					"d": {"e"},
+				Flags: map[string][]string{
+					"d": []string{"e"},
 					"f": nil,
-					"g": {"h"},
+					"g": []string{"h"},
 				},
 				PositionalArgs: []string{"i", "j", "k"},
 			},
