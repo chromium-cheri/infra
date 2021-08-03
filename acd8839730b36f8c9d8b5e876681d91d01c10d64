@@ -361,6 +361,30 @@
       },
       "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b864f9a4_3f4a2c00",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T18:41:10Z",
+      "side": 1,
+      "message": "Added TODOs.",
+      "parentUuid": "8135b7de_f4ead05e",
+      "range": {
+        "startLine": 122,
+        "startChar": 28,
+        "endLine": 122,
+        "endChar": 43
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
