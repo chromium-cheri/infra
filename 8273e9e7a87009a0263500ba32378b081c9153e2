@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d945fb4e_8c626d9e",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-03T20:22:41Z",
+      "side": 1,
+      "message": "Yes. Thanks for pointing out",
+      "parentUuid": "98b853b2_067a1c56",
+      "range": {
+        "startLine": 111,
+        "startChar": 27,
+        "endLine": 111,
+        "endChar": 47
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ec353c4_ae9990fc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-30T23:10:15Z",
       "side": 1,
       "message": "If my last comment is correct we could just use |in lines_unmodified_since_feature_commit|.",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 53
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81696236_c0978309",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-03T20:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec353c4_ae9990fc",
       "range": {
         "startLine": 121,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "419f7d95_c27cf9a9",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-03T20:22:41Z",
+      "side": 1,
+      "message": "removed this log",
+      "parentUuid": "17f74edc_1b64396f",
+      "range": {
+        "startLine": 145,
+        "startChar": 15,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f59dd70b_5890a1e4",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-07-30T23:10:15Z",
       "side": 1,
       "message": "nit: This can be a set for better efficiency when volume is large.",
+      "range": {
+        "startLine": 226,
+        "startChar": 28,
+        "endLine": 226,
+        "endChar": 30
+      },
+      "revId": "8273e9e7a87009a0263500ba32378b081c9153e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af83fa89_7302839a",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-03T20:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59dd70b_5890a1e4",
       "range": {
         "startLine": 226,
         "startChar": 28,
