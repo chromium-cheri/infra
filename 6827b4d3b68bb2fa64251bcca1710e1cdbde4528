@@ -22,6 +22,30 @@
       },
       "revId": "6827b4d3b68bb2fa64251bcca1710e1cdbde4528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d4635f_d710c29d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T16:32:51Z",
+      "side": 1,
+      "message": "i am using err for closing the step and i need set new name for ctx as well. I cannot set ctx as it will complains with duplicate params. \n\nto use it i am using newCtx for steps too, now. 😊\n\nThank you for pointing.",
+      "parentUuid": "61a2b545_7ff41b84",
+      "range": {
+        "startLine": 81,
+        "startChar": 60,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "6827b4d3b68bb2fa64251bcca1710e1cdbde4528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
