@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a2b545_7ff41b84",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-03T04:19:51Z",
+      "side": 1,
+      "message": "It looks like you defined named return value but don\u0027t actually use it, comment applies to other functions as well.",
+      "range": {
+        "startLine": 81,
+        "startChar": 60,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "6827b4d3b68bb2fa64251bcca1710e1cdbde4528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
