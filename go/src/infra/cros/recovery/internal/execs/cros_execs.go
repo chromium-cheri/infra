@@ -13,25 +13,24 @@ import (
 	"infra/cros/recovery/internal/retry"
 )
 
-// NOTE: That is just fake execs for local testing during developing.
-// TODO(otabek@): Replace with real execs.
-
-func pingDUTActionExec(ctx context.Context, args *RunArgs) error {
+// pingCrosDUTActionExec performs ping action to the ChromeOS DUT.
+func pingCrosDUTActionExec(ctx context.Context, args *RunArgs) error {
 	return retry.LimitCount(ctx, 3, time.Second, func() error {
 		return args.Access.Ping(ctx, args.DUT.Name, 2)
-	}, "ping dut")
+	}, "cros dut ping")
 }
 
-func sshDUTActionExec(ctx context.Context, args *RunArgs) error {
+// sshCrosDUTActionExec performs ssh present verification for ChromeOS DUT.
+func sshCrosDUTActionExec(ctx context.Context, args *RunArgs) error {
 	return retry.LimitCount(ctx, 3, time.Second, func() error {
 		if r := args.Access.Run(ctx, args.DUT.Name, "true"); r.ExitCode != 0 {
-			return errors.Reason("check ssh access, code: %d, %s", r.ExitCode, r.Stderr).Err()
+			return errors.Reason("cros dut ssh access, code: %d, %s", r.ExitCode, r.Stderr).Err()
 		}
 		return nil
-	}, "check ssh access")
+	}, "cros dut ssh access")
 }
 
 func init() {
-	execMap["dut_ping"] = pingDUTActionExec
-	execMap["dut_ssh"] = sshDUTActionExec
+	execMap["cros_ping"] = pingCrosDUTActionExec
+	execMap["cros_ssh"] = sshCrosDUTActionExec
 }
