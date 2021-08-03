@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee95bbb_9ac4d005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-03T01:55:31Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "3a372218ab8868836f7901ba7e1288e714fbfc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a63d9f_24b9bc21",
+        "filename": "go/src/infra/cros/cmd/labpack/tlw/step_handler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-03T01:55:31Z",
+      "side": 1,
+      "message": "nit: use stepHandler for where stepper applies for consistency.",
+      "revId": "3a372218ab8868836f7901ba7e1288e714fbfc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
