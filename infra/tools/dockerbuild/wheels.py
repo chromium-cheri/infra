@@ -423,6 +423,15 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'numpy',
+            '1.21.0',
+            packaged=[],
+            only_plat=[
+                'mac-arm64-cp38',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'pandas',
             '1.1.3',
             packaged=[],
@@ -731,7 +740,7 @@ SPECS.update({
             '8.2.0',
             [
                 'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
-                'windows-x64-py3'
+                'windows-x64-py3', 'mac-arm64-cp38'
             ],
         ),
         Prebuilt('pynacl', '1.2.1', ['manylinux-x64', 'mac-x64']),
@@ -1220,6 +1229,12 @@ SPECS.update({
             arch_map={'mac-x64': _NUMPY_MAC_x64},
             only_plat=['mac-64', 'manylinux-x64', 'windows-x86', 'windows-x64'],
         ),
+        OpenCV(
+            'opencv_python',
+            '4.5.3.56',
+            '1.21.0',
+            only_plat=['mac-arm64'],
+        ),
     )
 })
 
@@ -1606,7 +1621,7 @@ SPECS.update({
                     ]
                 ]
             ]),
-            only_plat=['mac-x64'],
+            only_plat=['mac-x64', 'mac-arm64'],
             # This wheel currently doesn't build at HEAD.
             # TODO(crbug.com/1218659): Get it working again.
             default=False,
