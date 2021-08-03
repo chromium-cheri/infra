@@ -731,7 +731,7 @@ SPECS.update({
             '8.2.0',
             [
                 'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
-                'windows-x64-py3'
+                'windows-x64-py3', 'mac-arm64-cp38'
             ],
         ),
         Prebuilt('pynacl', '1.2.1', ['manylinux-x64', 'mac-x64']),
@@ -1606,7 +1606,7 @@ SPECS.update({
                     ]
                 ]
             ]),
-            only_plat=['mac-x64'],
+            only_plat=['mac-x64', 'mac-arm64-cp38'],
             # This wheel currently doesn't build at HEAD.
             # TODO(crbug.com/1218659): Get it working again.
             default=False,
