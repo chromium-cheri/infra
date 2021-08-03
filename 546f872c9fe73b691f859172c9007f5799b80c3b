@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed77306_5570c8ad",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518167
+      },
+      "writtenOn": "2021-08-03T13:19:16Z",
+      "side": 1,
+      "message": "I\u0027ve attached an example. Let me know if that works.",
+      "parentUuid": "689ddf14_cc005ad4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "546f872c9fe73b691f859172c9007f5799b80c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "684c15ba_4210e479",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\u003cno action needed\u003e",
       "parentUuid": "684c15ba_4210e479",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "546f872c9fe73b691f859172c9007f5799b80c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04772e54_d6fc54c7",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experimentbaserun.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1518167
+      },
+      "writtenOn": "2021-08-03T13:19:16Z",
+      "side": 1,
+      "message": "It\u0027s for the \"?\" quantifier to capture that entire pattern (have either zero or one \"/\u003cpatch number\u003e\"), but yeah, it shouldn\u0027t be a capture group. I\u0027ve changed it to a non-capturing group.",
+      "parentUuid": "166d40cb_9dc74077",
       "range": {
         "startLine": 93,
         "startChar": 15,
