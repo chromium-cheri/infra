@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afcb386_6fcea680",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-03T18:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28fa52bb_ea21e8ea",
+      "revId": "9b3c519c693b0bce73d8f087cddf82a24f00565c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53da7aca_ae208716",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-03T05:49:48Z",
       "side": 1,
       "message": "will we ever enter this if block? if filePath \u003d\u003d histograms_suffixes_list, condition on L68 also evaluates to True. Can we refactor to \n\n```\nif ext :\u003d filepath.Ext(filePath); ext \u003d\u003d \".xml\"; {\n  base :\u003d \n  switch strings.TrimSuffix(filepath.Base(filePath), ext) {\n  case \"histograms\":\n    results.Comments \u003d append(results.Comments, analyzeHistogramFile(f, filePath, *prevDir, filesChanged, singletonEnums)...)\n  case \"histograms_suffixes_list\":\n    results.Comments \u003d append(results.Comments, analyzeHistogramSuffixesFile(f, filePath, filesChanged)...)\n  }\n}\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 82
+      },
+      "revId": "9b3c519c693b0bce73d8f087cddf82a24f00565c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4037f3_53fa0c38",
+        "filename": "go/src/infra/tricium/functions/metrics/metrics_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-03T18:29:32Z",
+      "side": 1,
+      "message": "Oh sorry. Actually the file name should be histogram_suffixes_list so it should be ok. But I agree this is clear and less error-prone.\n\nI added a new test to make sure both blocks can be entered.",
+      "parentUuid": "53da7aca_ae208716",
       "range": {
         "startLine": 70,
         "startChar": 13,
