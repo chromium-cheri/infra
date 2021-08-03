@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef81226_6233d12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-03T20:31:48Z",
+      "side": 1,
+      "message": "I found some issues with the previous v1.4.14, which are addressed here. I deleted the old images from the registry and uploaded new ones -- hopefully that doesn\u0027t break anything.",
+      "revId": "f529530ccf4308d267080a89897580015667dd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
