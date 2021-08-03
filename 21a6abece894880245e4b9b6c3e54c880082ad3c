@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcb891e3_1a9c03bb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T01:54:18Z",
+      "side": 1,
+      "message": "reuse*.",
+      "parentUuid": "0a624a39_7f0e70a3",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 3
+      },
+      "revId": "21a6abece894880245e4b9b6c3e54c880082ad3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da3ffad0_05cb6564",
         "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
         "patchSetId": 3
