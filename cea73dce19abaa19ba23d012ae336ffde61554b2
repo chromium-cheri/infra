@@ -33,6 +33,24 @@
       "message": "eh, I\u0027d leave this off; It\u0027ll be obvious if someone does that.",
       "revId": "cea73dce19abaa19ba23d012ae336ffde61554b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fbe3f_7b0541d6",
+        "filename": "bootstrap/cipd/cipd_linux_amd64.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-08-03T00:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cefde1c3_4a1dc590",
+      "revId": "cea73dce19abaa19ba23d012ae336ffde61554b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
