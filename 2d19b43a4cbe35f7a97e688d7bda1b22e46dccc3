@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd35f483_f4e040e9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "readRecords or readContent?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590641ea_6030f199",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "ensureRecords?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 21
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e79b11c_7c2365c1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "createBackup or createBackupFile?",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2daec9_c0dbf1f2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "mergeRecords or updateRecords?",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667954a6_a263abc7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "just make function which will receive arguments you need then generat function as it used once",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17d6037_f49ed525",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "the same",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af39691c_1783c9d7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "merge with replaceLineContents to make flow simplier",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 22
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb093b77_4e17e3da",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "where we use it?",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569514b7_1dac0fc7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "dns.AddRecord or dns.UpdateRecord?",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad8c116_b49d86f7",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "please print if\n- asset exist\n- successfully added\n\n\napplicable for other functions too",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52242023_afe7a63f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "please validate present of the flags before ussage\n\ndo we plan to ask all of them by default or ask some of them?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 31
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78881ac0_7e054820",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "validate value before usage\n\ndo we plan to generate it or always ask from user?",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 42
+      },
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce69fca4_bc05a65e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T22:03:35Z",
+      "side": 1,
+      "message": "what about servo info?",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
