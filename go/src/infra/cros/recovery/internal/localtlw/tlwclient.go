@@ -19,6 +19,8 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cros/recovery/internal/localtlw/dutinfo"
+
+	tlwio "infra/cros/recovery/internal/localtlw/io"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/log"
@@ -184,14 +186,14 @@ func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServodRequest) 
 	return res
 }
 
-// CopyFileTo copies file to destination device from local.
+// CopyFileTo copies file to remote device from local.
 func (c *tlwClient) CopyFileTo(ctx context.Context, req *tlw.CopyRequest) error {
-	return status.Errorf(codes.Unimplemented, "not implemented")
+	return tlwio.CopyFileTo(ctx, c.sshPool, req)
 }
 
-// CopyFileFrom copies file from destination device to local.
+// CopyFileFrom copies file from remote device to local.
 func (c *tlwClient) CopyFileFrom(ctx context.Context, req *tlw.CopyRequest) error {
-	return status.Errorf(codes.Unimplemented, "not implemented")
+	return tlwio.CopyFileFrom(ctx, c.sshPool, req)
 }
 
 // CopyDirectoryTo copies directory to destination device from local, recursively.
