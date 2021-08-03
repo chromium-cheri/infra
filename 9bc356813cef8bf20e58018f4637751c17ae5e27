@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2277155_988d15c7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549a060d_0059fa5f",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc71cafd_4b710e4a",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5336a547_b00bab12",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1256c312_24a53a76",
+      "range": {
+        "startLine": 385,
+        "startChar": 37,
+        "endLine": 385,
+        "endChar": 41
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fc1dcd4_29e2fda9",
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "I had that check there originally but removed it. This is because the exposed RPC is UpdateMachineLSE not UpdateDUT, UpdateMachineLSE calls UpdateDUT if the input machineLSE.GetChromeosMachineLse().GetDeviceLse().GetDut !\u003d nil here https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d189. I meant to replace this with dut \u003d machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut(), but I must have made a mistake keeping the if condition for deviceLse.\nI didn\u0027t include the check because it would be redundant. If you think it\u0027s not good practice to do so. I\u0027ll add it, else I\u0027ll make it even simpler.",
       "parentUuid": "8fc1dcd4_29e2fda9",
+      "range": {
+        "startLine": 392,
+        "startChar": 2,
+        "endLine": 392,
+        "endChar": 26
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cb81c5_a12bc079",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "291ff3c0_5cb83fed",
       "range": {
         "startLine": 392,
         "startChar": 2,
@@ -297,6 +369,30 @@
       "side": 1,
       "message": "Separated into several convey. Didn\u0027t use a helper function specifically as I reused the same code.",
       "parentUuid": "2cf46118_ec5f37c3",
+      "range": {
+        "startLine": 540,
+        "startChar": 3,
+        "endLine": 550,
+        "endChar": 32
+      },
+      "revId": "9bc356813cef8bf20e58018f4637751c17ae5e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34807a4_10082e8c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a8a911_17c84dc3",
       "range": {
         "startLine": 540,
         "startChar": 3,
