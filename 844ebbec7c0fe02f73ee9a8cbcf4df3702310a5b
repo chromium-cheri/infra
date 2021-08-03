@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3538b8fc_d6433d6b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "maybe just shivas as the package to generate command for shivas?",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f01c9a_18a62688",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "FlagEntry?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c548147_b7e4fc58",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "please add one more to show how generate empty param",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfdafde_e456ac2a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "can we extend list of cases to cover\n- only default without list of field.\n- field with true, false, mix",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad6d958_880e2ea3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "private?",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f6ce92_145eb738",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "hostIdentifierPath?",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9363e80b_55b44930",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "please add docs.",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143096f9_4a0a6da4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/parse/parse_arguments.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "Will not address any review here as parser will be rewritten bu further CLs",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf10b42_41f11e89",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "i hope we will remove this later as it does not make sense and not match to commands\n\nWe can just hard-code 2 fror now for parser and later we should not even pass  to it and parser should never know about it.\n\nDefer to follow LCs",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d0dfc1_15709d3d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "this one should be in parser only and never outside. \n\ndefere to later CLs",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7bd477_c693e364",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "Please add check for \"dut\" command present in request.\n\nPlease add todo to add section for help",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94561dc_e34959d8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-03T02:18:53Z",
+      "side": 1,
+      "message": "move where you use it and add defer to delete account file after usage",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
