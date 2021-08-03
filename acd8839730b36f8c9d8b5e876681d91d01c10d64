@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e696d4d6_c57f7d07",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db00bc65_afd0b6a9",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f55496_1805e16d",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "nit: please inline it",
+      "range": {
+        "startLine": 216,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 0
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe7e83c_54b9cb01",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Ack. Added TODO.",
+      "parentUuid": "84f55496_1805e16d",
       "range": {
         "startLine": 216,
         "startChar": 1,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6843bc9_aac454ef",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c158cf_c8df0723",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 11
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4f23079_265908f9",
@@ -135,6 +207,30 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "setDNSFileContent?",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9035e696_4e176e4b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4f23079_265908f9",
       "range": {
         "startLine": 245,
         "startChar": 3,
@@ -168,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6aeea4_4d4bf1b9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50a4313f_1a7834ce",
+      "range": {
+        "startLine": 255,
+        "startChar": 22,
+        "endLine": 255,
+        "endChar": 31
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f9032fc_aac95632",
@@ -181,6 +301,24 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "the same",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688c00b1_12967ad8",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9032fc_aac95632",
       "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c29214_96418b62",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b91ffa0_3ae0db06",
+      "range": {
+        "startLine": 272,
+        "startChar": 5,
+        "endLine": 272,
+        "endChar": 18
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d97ce54_29599720",
@@ -221,6 +383,30 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "`return errors.Annotate(err, \"hup dns process\").Err()`",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cb2d29_fc0e0cf1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d97ce54_29599720",
       "range": {
         "startLine": 282,
         "startChar": 1,
@@ -256,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3a34886_55960505",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Certain operations like updating the DNS records with a new IP address are destructive.\n\nI want to be able to show users the old state (and possibly allow one-level undo).",
+      "parentUuid": "9a36088e_d2f99b75",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d714589_adf3a798",
         "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
         "patchSetId": 41
@@ -267,6 +477,30 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "why do we need split it here? (we have logic on 217)\ni think content is sepaarted lines of the hosts already there?",
+      "range": {
+        "startLine": 299,
+        "startChar": 38,
+        "endLine": 299,
+        "endChar": 66
+      },
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4baf5027_838e1e3f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Content gets all the lines as a string. makeNewDNS content operates on a set of lines. I think this makes sense because the updates that we do (replacing entries for named hosts with new addresses) is fundamentally linewise.",
+      "parentUuid": "4d714589_adf3a798",
       "range": {
         "startLine": 299,
         "startChar": 38,
@@ -290,6 +524,24 @@
       "writtenOn": "2021-08-02T19:14:06Z",
       "side": 1,
       "message": "can be private?\n\nplease make better name and maybe just create required function where to use it?",
+      "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58e41f6_4ab6063c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T19:33:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f95cd61_5e4a6704",
       "revId": "acd8839730b36f8c9d8b5e876681d91d01c10d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
