@@ -283,6 +283,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d91ec79_20c16451",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:18:50Z",
+      "side": 1,
+      "message": "speculatively marking resolved.",
+      "parentUuid": "3c23b277_0b128d4b",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af39691c_1783c9d7",
@@ -343,6 +361,24 @@
       "writtenOn": "2021-08-03T22:03:35Z",
       "side": 1,
       "message": "where we use it?",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca25f05_c9f725b3",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:18:50Z",
+      "side": 1,
+      "message": "Deleting this function. you are right we don\u0027t use it anymore.",
+      "parentUuid": "cb093b77_4e17e3da",
       "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -584,6 +620,24 @@
       "writtenOn": "2021-08-03T22:03:35Z",
       "side": 1,
       "message": "what about servo info?",
+      "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ef4e01_e3dbec98",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 53
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T23:18:50Z",
+      "side": 1,
+      "message": "This command is open-ended. Its arguments are all of the arguments to the original command.\n\nmodel/board/rack/address are being removed.",
+      "parentUuid": "ce69fca4_bc05a65e",
       "revId": "2d19b43a4cbe35f7a97e688d7bda1b22e46dccc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
