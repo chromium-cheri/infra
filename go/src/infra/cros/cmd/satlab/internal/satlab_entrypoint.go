@@ -71,7 +71,7 @@ func Entrypoint(args []string) error {
 	if err != nil {
 		return err
 	}
-	satlab := fmt.Sprintf("satlab-%s", dockerHostBoxIdentifier)
+	satlabPrefix := fmt.Sprintf("satlab-%s", dockerHostBoxIdentifier)
 
 	switch strings.ToLower(parsed.Commands[0]) {
 	case "add":
@@ -79,13 +79,13 @@ func Entrypoint(args []string) error {
 		if strings.ToLower(parsed.Commands[1]) != "dut" {
 			return errors.New("only add dut supported")
 		}
-		return errors.New("command not yet implemented")
+		return tasks.AddDUT(serviceAccountJson, satlabPrefix, parsed)
 	case "get":
 		// TODO(gregorynisbet): support more command than just "DUT".
 		if strings.ToLower(parsed.Commands[1]) != "dut" {
 			return errors.New("only add dut supported")
 		}
-		out, err := tasks.GetDUT(serviceAccountJson, satlab, parsed)
+		out, err := tasks.GetDUT(serviceAccountJson, satlabPrefix, parsed)
 		if out != "" {
 			fmt.Printf("%s\n", out)
 		}
@@ -95,7 +95,7 @@ func Entrypoint(args []string) error {
 		if strings.ToLower(parsed.Commands[1]) != "dut" {
 			return errors.New("only add dut supported")
 		}
-		return tasks.DeleteDUT(serviceAccountJson, satlab, parsed)
+		return tasks.DeleteDUT(serviceAccountJson, satlabPrefix, parsed)
 	}
 
 	return errors.Annotate(
