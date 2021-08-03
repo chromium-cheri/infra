@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db59a3ee_24e310bb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "I would like to keep this package generic and not tied to shivas.",
+      "parentUuid": "3538b8fc_d6433d6b",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f01c9a_18a62688",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-03T02:18:53Z",
       "side": 1,
       "message": "FlagEntry?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77162a76_e59c79d1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f01c9a_18a62688",
       "range": {
         "startLine": 14,
         "startChar": 5,
@@ -152,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b20f89_40a79ad0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Moved to new package.",
+      "parentUuid": "5ad6d958_880e2ea3",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89f6ce92_145eb738",
@@ -175,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e974f7_dd46b5eb",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "This is the path to an executable that gets the host identifier.",
+      "parentUuid": "89f6ce92_145eb738",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9363e80b_55b44930",
@@ -188,6 +272,24 @@
       "writtenOn": "2021-08-03T02:18:53Z",
       "side": 1,
       "message": "please add docs.",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301897f1_7dc53dc5",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/satlab_commands.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9363e80b_55b44930",
       "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -232,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfa86c0_666344f4",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "9bf10b42_41f11e89",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5d0dfc1_15709d3d",
@@ -245,6 +371,30 @@
       "writtenOn": "2021-08-03T02:18:53Z",
       "side": 1,
       "message": "this one should be in parser only and never outside. \n\ndefere to later CLs",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104358bb_ba6be01f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d0dfc1_15709d3d",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -272,6 +422,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b67e01b_acaeea01",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7bd477_c693e364",
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f94561dc_e34959d8",
@@ -285,6 +453,30 @@
       "writtenOn": "2021-08-03T02:18:53Z",
       "side": 1,
       "message": "move where you use it and add defer to delete account file after usage",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "844ebbec7c0fe02f73ee9a8cbcf4df3702310a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7ea3fb_867a074e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/satlab_entrypoint.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-03T17:42:57Z",
+      "side": 1,
+      "message": "This function is used in `entrypoint`. Grabbing the credential is the first thing we do, it\u0027s part of setting up the command. Added comment.",
+      "parentUuid": "f94561dc_e34959d8",
       "range": {
         "startLine": 97,
         "startChar": 1,
