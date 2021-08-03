@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "691fdadc_947ae9e9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7105551_6c2507ed",
+      "range": {
+        "startLine": 343,
+        "startChar": 44,
+        "endLine": 343,
+        "endChar": 54
+      },
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da18ba7_26f9b073",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "The full error message does contain hosts. Just not checking here because I think it\u0027s not important. I\u0027d rather not edit the error message to make it small here, as it is displayed \u0027as is\u0027 by shivas and would be helpful for the end user. https://source.chromium.org/chromium/infra/infra/+/master:go/src/infra/unifiedfleet/app/controller/machine_lse.go;l\u003d946",
       "parentUuid": "9da18ba7_26f9b073",
+      "range": {
+        "startLine": 370,
+        "startChar": 91,
+        "endLine": 370,
+        "endChar": 102
+      },
+      "revId": "7f1734466a001d6b4bc93fe8ec6f35aa00654394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c646508_98eda88a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c045f1bc_6ce73b4c",
       "range": {
         "startLine": 370,
         "startChar": 91,

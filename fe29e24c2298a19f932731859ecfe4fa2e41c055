@@ -242,6 +242,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8739f1_2e175b42",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Resolving this as currently done only on servo update and not on all updates",
+      "parentUuid": "66be1af6_f72ae754",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7875ee32_862dbe86",
@@ -343,6 +361,24 @@
       "side": 1,
       "message": "This mock is not for inventoryV2. It\u0027s for UFS, They are similar to some degree. But, I don\u0027t agree that we should merge them both. The protos are also not from the same location.",
       "parentUuid": "ca9656b5_2f7101c5",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65c56f0_28bc5204",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e15eb33_d0631a17",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -523,6 +559,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "debd55b5_2d6d35fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea07241_ac5d4a61",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7480823b_c257d6fb",
@@ -558,6 +612,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04fde20_1d7fa711",
+        "filename": "go/src/infra/unifiedfleet/app/util/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25bbe300_748c2338",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f84bd3_e9d15f15",
@@ -589,6 +661,24 @@
       "side": 1,
       "message": "Deleted both the generated files",
       "parentUuid": "86f84bd3_e9d15f15",
+      "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ab84a3_420ea24b",
+        "filename": "go/src/infra/unifiedfleet/fake/inventory_v2.mock.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-03T18:38:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a4b288_94f20371",
       "revId": "fe29e24c2298a19f932731859ecfe4fa2e41c055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
