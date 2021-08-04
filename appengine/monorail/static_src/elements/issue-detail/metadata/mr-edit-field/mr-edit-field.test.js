@@ -41,6 +41,7 @@ describe('mr-edit-field', () => {
 
     enterInput(input, 'jackalope');
     await element.updateComplete;
+    await element.updateComplete;
 
     assert.equal(element.value, 'jackalope');
 
@@ -88,6 +89,7 @@ describe('mr-edit-field', () => {
 
     enterInput(input, 'jackalope');
     await element.updateComplete;
+    await element.updateComplete;
 
     assert.deepEqual(element.initialValues, ['hello']);
     assert.equal(element.value, 'jackalope');
@@ -108,6 +110,7 @@ describe('mr-edit-field', () => {
     await element.updateComplete;
 
     enterInput(input, 'jackalope');
+    await element.updateComplete;
     await element.updateComplete;
 
     assert.deepEqual(element.getValuesAdded(), ['jackalope']);
