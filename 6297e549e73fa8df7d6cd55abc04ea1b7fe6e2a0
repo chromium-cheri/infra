@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e22de6b_75921bf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-04T00:22:12Z",
+      "side": 1,
+      "message": "s//export functions for converting state",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6297e549e73fa8df7d6cd55abc04ea1b7fe6e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fed9e9_d1562e46",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-04T00:22:12Z",
+      "side": 1,
+      "message": "Exported functions need doc comment",
+      "revId": "6297e549e73fa8df7d6cd55abc04ea1b7fe6e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
