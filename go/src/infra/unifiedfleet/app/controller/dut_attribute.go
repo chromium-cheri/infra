@@ -6,10 +6,13 @@ package controller
 
 import (
 	"context"
+	"fmt"
 
 	"infra/unifiedfleet/app/model/configuration"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // GetDutAttribute returns DutAttribute for the given DutAttribute ID from datastore.
@@ -20,4 +23,21 @@ func GetDutAttribute(ctx context.Context, id string) (*api.DutAttribute, error) 
 // ListDutAttributes lists the DutAttributes from datastore.
 func ListDutAttributes(ctx context.Context, keysOnly bool) ([]*api.DutAttribute, error) {
 	return configuration.ListDutAttributes(ctx, keysOnly)
+}
+
+// validateDutAttributeId checks whether DutAttribute is a snake case string.
+func validateDutAttributeId(id string) error {
+	if !configuration.DutAttributeRegex.MatchString(id) {
+		return status.Errorf(codes.InvalidArgument, "Invalid input - ID must be snake case.")
+	}
+	return nil
+}
+
+// generateSwarmingLabelName takes a DutAttribute ID and return the
+// corresponding Swarming label in the form of `label-xxx_xxx`.
+func generateSwarmingLabelName(id string) (string, error) {
+	if err := validateDutAttributeId(id); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("label-%s", id), nil
 }
