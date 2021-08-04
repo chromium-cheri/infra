@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968a86cc_847bc4d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:49:27Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "8812c1e8740332a35d0af76dc63e851926fd1241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d466db5b_b985e029",
+        "filename": "go/src/infra/cros/cmd/satlab/devscripts/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:49:27Z",
+      "side": 1,
+      "message": "Here is a sample how runs gofmt and tests.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "8812c1e8740332a35d0af76dc63e851926fd1241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
