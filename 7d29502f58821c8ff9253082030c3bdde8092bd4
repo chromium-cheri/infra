@@ -70,6 +70,52 @@
       "parentUuid": "ad616b15_ecb6c2ba",
       "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af14c566_f0dd9a35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T20:58:19Z",
+      "side": 1,
+      "message": "Please use a lookslikefirmareversion function",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9438534_69fc64ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T20:58:19Z",
+      "side": 1,
+      "message": "same comment, please use a helper function for this.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
