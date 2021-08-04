@@ -34,6 +34,24 @@
       "parentUuid": "fd826108_bf254139",
       "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad616b15_ecb6c2ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T20:28:52Z",
+      "side": 1,
+      "message": "Yea you can decide the detailed number here, just say we can make it a const and comment clear here.\nE.g.\n// A length to compare with to avoid empty or basic incorrect version, the length is determined based on length of normal cros/firmware builder path. \nconst MinStableVersionLength \u003d 10",
+      "parentUuid": "44eef297_b5896261",
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
