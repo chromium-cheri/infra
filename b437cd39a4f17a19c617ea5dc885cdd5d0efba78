@@ -22,6 +22,30 @@
       },
       "revId": "b437cd39a4f17a19c617ea5dc885cdd5d0efba78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e968441_8a1adfd5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:21:37Z",
+      "side": 1,
+      "message": "dutstate use another interface with a set of methods, here interface different as set of method too.",
+      "parentUuid": "b18140e6_76513e5d",
+      "range": {
+        "startLine": 357,
+        "startChar": 16,
+        "endLine": 357,
+        "endChar": 48
+      },
+      "revId": "b437cd39a4f17a19c617ea5dc885cdd5d0efba78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
