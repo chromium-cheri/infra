@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd826108_bf254139",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T19:27:20Z",
+      "side": 1,
+      "message": "Same as comment in another CL, why do we use 10 here? If it\u0027s our estimate minimum length to help filter out invalid stable_version, extract it as a constant and have a comment to describe it.",
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
