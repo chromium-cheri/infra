@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d76faf4_4a2e7726",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T18:57:50Z",
+      "side": 1,
+      "message": "assuming this check the length of powerunit hostname|outlet? Any reason we choice to use 10 as threshold here?",
+      "revId": "1a13f6ae6d94d2e206eaaf9a548b7e698152e8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf94d8d_d3d92fd6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T18:57:50Z",
+      "side": 1,
+      "message": "The check seems redundant here?",
+      "revId": "1a13f6ae6d94d2e206eaaf9a548b7e698152e8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
