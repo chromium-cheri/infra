@@ -16,6 +16,24 @@
       "message": "It looks like we probably want rename this one to distinguish with the update state below? e.g. UpdateDUTInfo?",
       "revId": "5572103201610781aaa59bbefacf8a647917d6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62786774_2695c15f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T19:10:23Z",
+      "side": 1,
+      "message": "That is existing API of UFS, i think we can extend it to receive the state as part of changes. \n\nWe can extend it to suuport the dut_state as well just need compatible as it used by SSW for now.",
+      "parentUuid": "745fb45c_2ac26ba9",
+      "revId": "5572103201610781aaa59bbefacf8a647917d6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
