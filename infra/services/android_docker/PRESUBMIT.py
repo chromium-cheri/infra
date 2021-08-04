@@ -36,9 +36,7 @@ def CommonChecks(input_api, output_api):
       # TODO(crbug.com/1236129): Enable py3.
       run_on_python3=False)
 
-  # TODO(crbug.com/1236129): Actually run these tests after fixing them.
-  #results += input_api.RunTests(tests)
-
+  results += input_api.RunTests(tests)
   return results
 
 
