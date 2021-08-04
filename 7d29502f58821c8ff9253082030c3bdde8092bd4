@@ -52,6 +52,24 @@
       "parentUuid": "44eef297_b5896261",
       "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7149ec09_cd9fb36e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T20:57:25Z",
+      "side": 1,
+      "message": "If you are going to apply a heuristic like this, please use a function like `looksLikeStableVersion` or something. That way we know that it is a heuristic check for a specific property.",
+      "parentUuid": "ad616b15_ecb6c2ba",
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
