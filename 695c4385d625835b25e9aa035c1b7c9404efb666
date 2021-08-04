@@ -223,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16566cd2_a1ec832c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T18:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b24dcf85_47fc6664",
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eba1e67_3d2e1046",
@@ -236,6 +254,24 @@
       "writtenOn": "2021-08-04T18:07:36Z",
       "side": 1,
       "message": "nit: include DUT\u0027s hostname, powerunit hostname, and outlet here for easy debugging.",
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f98866b_68c853bf",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T18:23:26Z",
+      "side": 1,
+      "message": "Changes the states to print name instead numbers.",
+      "parentUuid": "3eba1e67_3d2e1046",
       "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
