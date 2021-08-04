@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e8ecf4_8bdf2f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T22:49:58Z",
+      "side": 1,
+      "message": "lgtm w/ question",
+      "revId": "689a54bd1f2757263d129befe8d162972c575873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8864c2e0_9c481e69",
+        "filename": "infra/tools/bot_setup/start/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-04T22:49:58Z",
+      "side": 1,
+      "message": "why is cwd important?",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "689a54bd1f2757263d129befe8d162972c575873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
