@@ -34,6 +34,24 @@
       "parentUuid": "745fb45c_2ac26ba9",
       "revId": "5572103201610781aaa59bbefacf8a647917d6ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f97509_e2de40d5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T19:17:52Z",
+      "side": 1,
+      "message": "Oh right, wasn\u0027t realized this is a UFS API.\n\nnit(can be injected in a upcoming CL): add comment to clarify it\u0027s update DUT info, and the below is update DUT state.",
+      "parentUuid": "62786774_2695c15f",
+      "revId": "5572103201610781aaa59bbefacf8a647917d6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
