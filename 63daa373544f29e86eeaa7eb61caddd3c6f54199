@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45784a7c_23872d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:34:47Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "63daa373544f29e86eeaa7eb61caddd3c6f54199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c67db91_c809dbde",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 59
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:34:47Z",
+      "side": 1,
+      "message": "you can create inside makeClassifier and keep it there",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "63daa373544f29e86eeaa7eb61caddd3c6f54199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4f2294_7271721e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 59
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:34:47Z",
+      "side": 1,
+      "message": "newRecords?",
+      "range": {
+        "startLine": 127,
+        "startChar": 42,
+        "endLine": 127,
+        "endChar": 52
+      },
+      "revId": "63daa373544f29e86eeaa7eb61caddd3c6f54199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452d852d_e32f955e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/tasks/satlab_add_dut.go",
+        "patchSetId": 59
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:34:47Z",
+      "side": 1,
+      "message": "return errors.Annotate(err,\"add dut if applicable: running %s\",strings.Join(args, \" \")).Err()\n\n\nand other places do not use extra structures",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 9
+      },
+      "revId": "63daa373544f29e86eeaa7eb61caddd3c6f54199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
