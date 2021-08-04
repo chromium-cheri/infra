@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8befc1_8ad52010",
+        "filename": "infra/services/android_docker/test/.vpython3",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-08-04T23:26:33Z",
+      "side": 1,
+      "message": "Probably a good idea. Done.",
+      "parentUuid": "2e9ddd72_951db858",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "daddd0ff6b62e85e774547cee1d11b894a4bde90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e91067_e834c06b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-04T22:27:24Z",
       "side": 1,
       "message": "Same here. Consider using \"3.8\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "daddd0ff6b62e85e774547cee1d11b894a4bde90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621cc941_966c8a2b",
+        "filename": "infra/services/android_docker/vpython_main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-08-04T23:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8e91067_e834c06b",
       "range": {
         "startLine": 19,
         "startChar": 19,
