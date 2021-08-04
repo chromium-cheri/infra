@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4313e8e5_166b5efc",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T20:59:30Z",
+      "side": 1,
+      "message": "So that we don\u0027t reuse the same variable and make `ctx` consistently refer to the original context.",
+      "parentUuid": "14dcf37c_42014edb",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 4
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c956745a_f9e6259b",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 5
