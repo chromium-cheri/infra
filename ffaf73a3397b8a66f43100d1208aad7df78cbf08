@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab45a71_38601b93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-04T23:55:47Z",
+      "side": 1,
+      "message": "I split the CL. This one has the validation and a helper. The matching will be in another CL.",
+      "revId": "ffaf73a3397b8a66f43100d1208aad7df78cbf08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
