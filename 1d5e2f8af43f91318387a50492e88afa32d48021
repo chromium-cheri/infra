@@ -16,6 +16,29 @@
       "message": "during review found issue with context, thank you for review.",
       "revId": "1d5e2f8af43f91318387a50492e88afa32d48021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8478d37_b3a33ee5",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T23:06:50Z",
+      "side": 1,
+      "message": "Since err is being used as a named return value, please use a different variable as the internal error inside this function. I suggest `e`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "1d5e2f8af43f91318387a50492e88afa32d48021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
