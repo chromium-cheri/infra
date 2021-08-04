@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c375c4f_3b0e8fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T18:07:36Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56aabb06_d37c3dbf",
@@ -185,6 +202,40 @@
         "endLine": 250,
         "endChar": 0
       },
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24dcf85_47fc6664",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T18:07:36Z",
+      "side": 1,
+      "message": "nit: \"Unkown rpm state: %s\", req.State",
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eba1e67_3d2e1046",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T18:07:36Z",
+      "side": 1,
+      "message": "nit: include DUT\u0027s hostname, powerunit hostname, and outlet here for easy debugging.",
       "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
