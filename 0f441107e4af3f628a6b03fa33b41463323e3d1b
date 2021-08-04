@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87548e4_744959cf",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "let me keep like that as it is normal usage",
+      "parentUuid": "e390049c_8332b98d",
+      "range": {
+        "startLine": 93,
+        "startChar": 90,
+        "endLine": 93,
+        "endChar": 93
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3aad952_1fdc6561",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-03T20:10:58Z",
       "side": 1,
       "message": "Consider naming this newCtx",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230807ec_7bd3f41e",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "i prefer to keep the ctx name",
+      "parentUuid": "b3aad952_1fdc6561",
       "range": {
         "startLine": 60,
         "startChar": 2,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14dcf37c_42014edb",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "why to use newCtx?",
+      "parentUuid": "d89480c9_7fd3bd6a",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 4
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c956745a_f9e6259b",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 5
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-03T20:10:58Z",
       "side": 1,
       "message": "Please add a comment here explaining that we must stop executing after the first failed action.\n\nAlternatively, if we are supposed to keep going, please use a multierror.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5f5909_602746cc",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "this logic is below function. here is clean explain that it will break if below function return err. I think that is the same",
+      "parentUuid": "c956745a_f9e6259b",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcc8de1_952f7900",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "thank you for pointing :), done,",
+      "parentUuid": "fb824de1_dd34c48b",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a715e67_7e172f7f",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-03T20:10:58Z",
       "side": 1,
       "message": "Please change this comment to \"return nil error so that recovery execution continues\" ... the function that calls this function continues onto the next action, not this function itself.",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb13d599_b9afc546",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "change the sentence, done.",
+      "parentUuid": "0a715e67_7e172f7f",
       "range": {
         "startLine": 111,
         "startChar": 3,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef28e05_ea06916e",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de1b1ce2_7179b75f",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 30
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b83c454_cd054932",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455d07f1_e4054445",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b83c454_cd054932",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26cc1495_3816af37",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-08-03T20:10:58Z",
       "side": 1,
       "message": "same.",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "0f441107e4af3f628a6b03fa33b41463323e3d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3aa94e_03143400",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T17:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26cc1495_3816af37",
       "range": {
         "startLine": 148,
         "startChar": 1,
