@@ -8,6 +8,7 @@ import (
 	"context"
 	"infra/chromium/bootstrapper/cipd"
 	fakecipd "infra/chromium/bootstrapper/fakes/cipd"
+	"infra/chromium/bootstrapper/util"
 	"path/filepath"
 	"testing"
 
@@ -38,9 +39,7 @@ func TestExeBootstrapper(t *testing.T) {
 
 		cipdRoot := t.TempDir()
 		cipdClient, err := cipd.NewClient(ctx, cipdRoot)
-		if err != nil {
-			panic(err)
-		}
+		util.PanicOnError(err)
 
 		bootstrapper := NewExeBootstrapper(cipdClient)
 
