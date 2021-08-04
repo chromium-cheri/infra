@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745fb45c_2ac26ba9",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-04T19:04:19Z",
+      "side": 1,
+      "message": "It looks like we probably want rename this one to distinguish with the update state below? e.g. UpdateDUTInfo?",
+      "revId": "5572103201610781aaa59bbefacf8a647917d6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
