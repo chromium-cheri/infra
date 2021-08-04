@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61c40e0_aca25ee1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e22de6b_75921bf0",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6297e549e73fa8df7d6cd55abc04ea1b7fe6e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23fed9e9_d1562e46",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-04T00:22:12Z",
       "side": 1,
       "message": "Exported functions need doc comment",
+      "revId": "6297e549e73fa8df7d6cd55abc04ea1b7fe6e2a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57952018_a914d02e",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T01:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fed9e9_d1562e46",
       "revId": "6297e549e73fa8df7d6cd55abc04ea1b7fe6e2a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
