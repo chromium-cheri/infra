@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42f5d5c_a877f166",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T16:39:09Z",
+      "side": 1,
+      "message": "try to avoid creating extra struct when we do not need them",
+      "parentUuid": "56aabb06_d37c3dbf",
+      "range": {
+        "startLine": 104,
+        "startChar": 50,
+        "endLine": 104,
+        "endChar": 75
+      },
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fa52f45_5609d3db",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-04T03:43:12Z",
       "side": 1,
       "message": "Consider using a dedicated error if the request is nil.",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd98e71_02bdf1cc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T16:39:09Z",
+      "side": 1,
+      "message": "if it is nil we still do not have Resource. and i expect there will not cases like that. \nlet keep it simple as error is nill will not get so match. + thi scan be changed soon",
+      "parentUuid": "6fa52f45_5609d3db",
       "range": {
         "startLine": 221,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96216ae4_13699b69",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T16:39:09Z",
+      "side": 1,
+      "message": "This logic will be captured in the audit actions here we do only simple check if config resent.",
+      "parentUuid": "6aa185f3_becb92ad",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ea10b09_56efc1e1",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-04T03:43:12Z",
       "side": 1,
       "message": "Can this conversion be done with a helper function or a map rather than a bunch of cases in a switch?",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 0
+      },
+      "revId": "695c4385d625835b25e9aa035c1b7c9404efb666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff35c3c_738cd592",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T16:39:09Z",
+      "side": 1,
+      "message": "that is single place where it will be used and I think simple switch is good enough.",
+      "parentUuid": "3ea10b09_56efc1e1",
       "range": {
         "startLine": 244,
         "startChar": 1,
