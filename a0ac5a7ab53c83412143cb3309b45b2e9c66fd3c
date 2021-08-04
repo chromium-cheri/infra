@@ -22,6 +22,30 @@
       },
       "revId": "a0ac5a7ab53c83412143cb3309b45b2e9c66fd3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc709e8_5f395d31",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 58
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T03:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f297b6_82c7e8f3",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "a0ac5a7ab53c83412143cb3309b45b2e9c66fd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
