@@ -39,6 +39,30 @@
       },
       "revId": "1d5e2f8af43f91318387a50492e88afa32d48021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843710f3_9346faf6",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T23:11:42Z",
+      "side": 1,
+      "message": "i think that is normal practice for err.",
+      "parentUuid": "a8478d37_b3a33ee5",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "1d5e2f8af43f91318387a50492e88afa32d48021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
