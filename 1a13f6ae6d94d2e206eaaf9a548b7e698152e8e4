@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "067b4742_48eef28b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T20:53:40Z",
+      "side": 1,
+      "message": "add commends and todo",
+      "parentUuid": "4d76faf4_4a2e7726",
+      "revId": "1a13f6ae6d94d2e206eaaf9a548b7e698152e8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf94d8d_d3d92fd6",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-04T18:57:50Z",
       "side": 1,
       "message": "The check seems redundant here?",
+      "revId": "1a13f6ae6d94d2e206eaaf9a548b7e698152e8e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27531078_c9c464b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T20:53:40Z",
+      "side": 1,
+      "message": "keeping to avoid null pointer errors. as they will fail with panic.",
+      "parentUuid": "1cf94d8d_d3d92fd6",
       "revId": "1a13f6ae6d94d2e206eaaf9a548b7e698152e8e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
