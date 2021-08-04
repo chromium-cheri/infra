@@ -16,6 +16,121 @@
       "message": "ping",
       "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbcdfea_2be2758e",
+        "filename": "recipes/recipes/build_reclient_cfgs_cipd_pkg.expected/linux.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T00:30:19Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right",
+      "range": {
+        "startLine": 26,
+        "startChar": 154,
+        "endLine": 26,
+        "endChar": 205
+      },
+      "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c4de0f_de44abf6",
+        "filename": "recipes/recipes/build_reclient_cfgs_cipd_pkg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T00:30:19Z",
+      "side": 1,
+      "message": "Recipes that deal primarily with internal systems are usually kept in https://chrome-internal.googlesource.com/chrome/tools/build_limited/scripts/slave/+/refs/heads/main/recipes/",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f751619_1b9b11c9",
+        "filename": "recipes/recipes/build_reclient_cfgs_cipd_pkg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T00:30:19Z",
+      "side": 1,
+      "message": "This will always be empty, there\u0027s nothing in `start_dir`. The recipe needs to checkout the git repository (e.g. by using api.git.checkout(...)).",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56271f71_9afd387c",
+        "filename": "recipes/recipes/build_reclient_cfgs_cipd_pkg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T00:30:19Z",
+      "side": 1,
+      "message": "should this just be \u0027d\u0027? What should end up in the package?",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 72
+      },
+      "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fcce81_7c9bbf28",
+        "filename": "recipes/recipes/build_reclient_cfgs_cipd_pkg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-04T00:30:19Z",
+      "side": 1,
+      "message": "it will create an empty package\n\nUse pkg_def.add_dir or pkg_def.add_file to add files to it before calling create_from_pkg.\n\nFor example, if you need all of `d` to end up in the package:\n\n pkg_def \u003d api.cipd.PackageDefinition(..., package_root\u003dd)\n pkg_def.add_dir(d)",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "c6a9efe58b07206f1067657ee7c500a71a25177b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
