@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18df77f_144f6e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-04T22:27:24Z",
+      "side": 1,
+      "message": "LGTM with one question",
+      "revId": "daddd0ff6b62e85e774547cee1d11b894a4bde90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9ddd72_951db858",
+        "filename": "infra/services/android_docker/test/.vpython3",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-04T22:27:24Z",
+      "side": 1,
+      "message": "I think for vpython3, the supported version is 3.8 [1]. Should we use 3.8 directly?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:styleguide/python/python.md;drc\u003dbe05130dfdd2db2b14f73d0b99be3a2b4b118869;l\u003d11",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "daddd0ff6b62e85e774547cee1d11b894a4bde90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e91067_e834c06b",
+        "filename": "infra/services/android_docker/vpython_main.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-04T22:27:24Z",
+      "side": 1,
+      "message": "Same here. Consider using \"3.8\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 19,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "daddd0ff6b62e85e774547cee1d11b894a4bde90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
