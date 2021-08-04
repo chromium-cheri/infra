@@ -110,6 +110,30 @@
       },
       "revId": "ede4a3083c19fca3470ccd574f28503a166eb0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46a5c20_6417463a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/arg_generator_test.go",
+        "patchSetId": 66
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-04T17:01:04Z",
+      "side": 1,
+      "message": "I added additional tests for the combinations you described, but I want to keep this test.\n\nThis test is testing the removal logic in ApplyFilter ... and I want to make sure that there is coverage of that.",
+      "parentUuid": "a5d2be1f_963d6046",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 4
+      },
+      "revId": "ede4a3083c19fca3470ccd574f28503a166eb0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
