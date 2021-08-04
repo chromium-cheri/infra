@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3113377_e73f63e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T23:07:34Z",
+      "side": 1,
+      "message": "replace to compare to empty string\n\nThank you for ideas. Will apply them later when allow to pass action arguments",
+      "parentUuid": "7149ec09_cd9fb36e",
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af14c566_f0dd9a35",
@@ -95,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d71e5f3_00666054",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T23:07:34Z",
+      "side": 1,
+      "message": "replace to compare to empty string",
+      "parentUuid": "af14c566_f0dd9a35",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9438534_69fc64ab",
@@ -108,6 +150,30 @@
       "writtenOn": "2021-08-04T20:58:19Z",
       "side": 1,
       "message": "same comment, please use a helper function for this.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "7d29502f58821c8ff9253082030c3bdde8092bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3779b86d_e3464a48",
+        "filename": "go/src/infra/cros/recovery/internal/execs/stable_version_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-04T23:07:34Z",
+      "side": 1,
+      "message": "replace to compare to empty string",
+      "parentUuid": "e9438534_69fc64ab",
       "range": {
         "startLine": 48,
         "startChar": 6,
