@@ -6,6 +6,10 @@ omit =
     ./infra/services/bugdroid/*
     # Smoke tests do not cover the actual source.
     ./infra/tools/dockerbuild/test/*
+    # The following run their tests on python3 via PRESUBMIT.py
+    ./infra/services/android_docker/*
+    ./infra/services/cros_docker/*
+    ./infra/services/swarm_docker/*
 
 [report]
 exclude_lines =
