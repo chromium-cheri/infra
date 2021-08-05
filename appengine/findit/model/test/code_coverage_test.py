@@ -168,6 +168,7 @@ class CodeCoverageTest(WaterfallTestCase):
     path = '//dir/test.cc'
     bucket = 'coverage'
     builder = 'linux-code-coverage'
+    modifier_id = 123
     data = {
         'path': '//dir/test.cc',
         'lines': [{
@@ -187,13 +188,14 @@ class CodeCoverageTest(WaterfallTestCase):
         path=path,
         bucket=bucket,
         builder=builder,
+        modifier_id=modifier_id,
         data=data)
     file_coverage_data.put()
 
     # Test key.
     self.assertEqual(
         ('chromium.googlesource.com$chromium/src$refs/heads/master$99999$'
-         '//dir/test.cc$coverage$linux-code-coverage'),
+         '//dir/test.cc$coverage$linux-code-coverage$123'),
         file_coverage_data.key.id())
 
     # Test Create.
@@ -211,7 +213,8 @@ class CodeCoverageTest(WaterfallTestCase):
             revision=revision,
             path=path,
             bucket=bucket,
-            builder=builder))
+            builder=builder,
+            modifier_id=modifier_id))
 
   def testAndCreateAndGetDirectoryCoverageData(self):
     server_host = 'chromium.googlesource.com'
