@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362f743f_b399a59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "Nice work! Round of comments inline with some suggestions on testing. ",
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6172dfcc_d2e4639a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "Nice work! So for a component like this, there\u0027s essentially two tests we want: \n\n1. A \"renders\" type test - we can check that 3 radio buttons render, with the texts \"End User\", \"Web Developer\", and \"Chromium Contributor\"\n2. A test where we check that the right radio button is marked as \"checked\" given a specific value. Might be something like:\n```\n  it(\u0027checks select radio value\u0027, () \u003d\u003e {\n    // Note that we\u0027re passing in the \"Web Developer\" value here manually\n    // to tell our code that that radio button is selected. \n    render(\u003cRadioDescription value\u003d{\u0027Web Developer\u0027} /\u003e);\n\n    // Depending on exactly how Material UI structures their DOM for their\n    // radio buttons, this may need to be adjusted. If needed, can use IDs, etc.\n    const checkedRadio \u003d screen.getByLabelText(\u0027Web Developer\u0027);\n    assert.isTrue(checkedRadio.checked);\n    \n    // Extra check to make sure we haven\u0027t checked every single radio button.\n    const uncheckedRadio \u003d screen.getByLabelText(\u0027End User\u0027);\n    assert.isTrue(uncheckedRadio.checked);\n  });\n```\n3. A test where we click one radio button and check that \"setRadioValue\" is called with the right value. Something like: \n```\n// Add this to your imports section.\nimport sinon from \u0027sinon\u0027;\n\n// ...\n\n  it(\u0027sets radio value when clicked\u0027, () \u003d\u003e {\n    // Using the sinon.js testing library to create a function for testing.\n    const setValue \u003d sinon.stub();\n    \n    render(\u003cRadioDescription setValue\u003d{setValue} /\u003e);\n    \n    const radio \u003d screen.getByLabelText(\u0027Web Developer\u0027);\n    userEvent.click(radio);\n    \n    // Asserts that \"Web Developer\" was passed into our \"setValue\" function.\n    sinon.assert.calledWith(setValue, \u0027Web Developer\u0027);\n  });\n```",
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21181f47_836090e1",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "Nit: We could probably rename these to just `value` and `setValue` since calling them `radioValue` is a bit redundant - We wouldn\u0027t really expect a radio button to have any other kind of value besides a radio value. :)",
+      "range": {
+        "startLine": 61,
+        "startChar": 42,
+        "endLine": 61,
+        "endChar": 67
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6b8ac0_4711ed21",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "\u0027End User\u0027, \u0027Web Developer\u0027, and \u0027Chromium Contributor\u0027 are hardcoded a lot in different places - with hardcoded strings like this, there\u0027s a risk that we might make typos, especially since later on we\u0027ll add logic in components like \u003cIssueWizard /\u003e that might check if the radio button is set to eg. \"End User\". \n\nFor cases like this, it\u0027s often recommend to move hardcoded strings into shared constants to make the values easier to change and to reduce risk of typos. \n\nSo maybe at the top of the file we could add something like: \n\n```\nconst userGroups \u003d Object.freeze({\n  END_USER: \u0027End User\u0027,\n  WEB_DEVELOPER: \u0027Web Developer\u0027,\n  CONTRIBUTOR: \u0027Chromium Contributor\u0027,\n}};\n```\n\nThen in the code, we could call this like so: \n\n```\nchecked\u003d{radioValue \u003d\u003d\u003d userGroups.END_USER}\n\\\\ other stuff ...\nvalue\u003d{userGroups.END_USER}\n```\n\nIn the future, userGroups could even be exported from this file, which could allow other components to use these same strings without having to hardcode them themselves.",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff19461e_c04ff072",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "Nit: Contributer -\u003e Contributor",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 63
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f5e5b3_9b84f6b5",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T19:14:07Z",
+      "side": 1,
+      "message": "Nit: Missing space between these two chars",
+      "range": {
+        "startLine": 107,
+        "startChar": 28,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
