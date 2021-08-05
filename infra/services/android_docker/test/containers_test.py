@@ -152,7 +152,7 @@ class TestAddDevice(unittest.TestCase):
     self.assertTrue('abc123' in mock_open.call_args[0][0])
     # Ensure the device's major and minor numbers were written to the
     # cgroup file.
-    self.assertEqual(mock_write.call_args[0][1], 'c 111:9 rwm')
+    self.assertEqual(mock_write.call_args[0][1], b'c 111:9 rwm')
     self.assertTrue(mock_close.called)
     self.assertFalse(self.container_backend.is_paused)
 
@@ -194,7 +194,7 @@ class TestAddDevice(unittest.TestCase):
     self.client.add_device(self.desc)
 
     self.assertTrue('abc123' in mock_open.call_args[0][0])
-    self.assertEqual(mock_write.call_args[0][1], 'c 111:9 rwm')
+    self.assertEqual(mock_write.call_args[0][1], b'c 111:9 rwm')
     self.assertTrue(mock_close.called)
     self.assertEqual(len(self.container_backend.exec_inputs), 1)
     self.assertFalse(self.container_backend.is_paused)
