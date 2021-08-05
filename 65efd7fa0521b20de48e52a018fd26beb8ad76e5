@@ -34,6 +34,24 @@
       "parentUuid": "17ba4fd3_52a99df3",
       "revId": "65efd7fa0521b20de48e52a018fd26beb8ad76e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a43e94_2f101853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-05T19:01:58Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s remove. I don\u0027t think we\u0027ll be skipping again soon (hopefully), so the code/test would be dead weight.",
+      "parentUuid": "06a6c090_8dcf935f",
+      "revId": "65efd7fa0521b20de48e52a018fd26beb8ad76e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
