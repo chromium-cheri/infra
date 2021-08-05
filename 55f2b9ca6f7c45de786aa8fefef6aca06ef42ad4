@@ -60,6 +60,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ddb05fb_3505988a",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-05T20:07:20Z",
+      "side": 1,
+      "message": "should I also have it as setValue and value on the issue wizard component?",
+      "parentUuid": "21181f47_836090e1",
+      "range": {
+        "startLine": 61,
+        "startChar": 42,
+        "endLine": 61,
+        "endChar": 67
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b71cd8_5f462206",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-05T20:07:20Z",
+      "side": 1,
+      "message": "sounds good! working on it",
+      "parentUuid": "6172dfcc_d2e4639a",
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba6b8ac0_4711ed21",
         "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2021-08-05T19:14:07Z",
       "side": 1,
       "message": "\u0027End User\u0027, \u0027Web Developer\u0027, and \u0027Chromium Contributor\u0027 are hardcoded a lot in different places - with hardcoded strings like this, there\u0027s a risk that we might make typos, especially since later on we\u0027ll add logic in components like \u003cIssueWizard /\u003e that might check if the radio button is set to eg. \"End User\". \n\nFor cases like this, it\u0027s often recommend to move hardcoded strings into shared constants to make the values easier to change and to reduce risk of typos. \n\nSo maybe at the top of the file we could add something like: \n\n```\nconst userGroups \u003d Object.freeze({\n  END_USER: \u0027End User\u0027,\n  WEB_DEVELOPER: \u0027Web Developer\u0027,\n  CONTRIBUTOR: \u0027Chromium Contributor\u0027,\n}};\n```\n\nThen in the code, we could call this like so: \n\n```\nchecked\u003d{radioValue \u003d\u003d\u003d userGroups.END_USER}\n\\\\ other stuff ...\nvalue\u003d{userGroups.END_USER}\n```\n\nIn the future, userGroups could even be exported from this file, which could allow other components to use these same strings without having to hardcode them themselves.",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cd25df_e8527704",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-05T20:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6b8ac0_4711ed21",
       "range": {
         "startLine": 72,
         "startChar": 34,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c8f263_6ceb047f",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-05T20:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff19461e_c04ff072",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 63
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f5e5b3_9b84f6b5",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-08-05T19:14:07Z",
       "side": 1,
       "message": "Nit: Missing space between these two chars",
+      "range": {
+        "startLine": 107,
+        "startChar": 28,
+        "endLine": 107,
+        "endChar": 30
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec1b185_24c5fd57",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-05T20:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f5e5b3_9b84f6b5",
       "range": {
         "startLine": 107,
         "startChar": 28,
