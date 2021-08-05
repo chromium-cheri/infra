@@ -423,6 +423,7 @@ def BuildPackageFromSource(system, wheel, src, env=None):
 
     for patch in src.get_patches():
       util.LOGGER.info('Applying patch %s', os.path.basename(patch))
+      util.LOGGER.info('Run: git apply -p1 %s', patch)
       cmd = ['git', 'apply', '-p1', patch]
       subprocess.check_call(cmd, cwd=build_dir)
 
