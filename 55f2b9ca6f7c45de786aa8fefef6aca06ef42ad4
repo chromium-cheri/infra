@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a2cf85d_8ac751a9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-05T20:34:00Z",
+      "side": 1,
+      "message": "We\u0027d probably want to call it something like \"userType\" and \"setUserType\" in the wizard component. \n\nIt\u0027s perfectly fine for the a variable passed down across multiple components to have a different name in different components. One way to think about it is that \u003cissueWizard /\u003e deals with many different \"value\"s but \u003cRadioDescription /\u003e only has one value - so it\u0027s okay for the name of the variable to be less specific in \u003cRadioDescription /\u003e\n\nUsually, as a best practice, we want to think of the props of a component as that component\u0027s API - so one way to think of what\u0027s best to name a particular prop in a component like \u003cRadioDescription /\u003e could be \"When \u003cIssueWizard /\u003e tries doing something with \u003cRadioDescription /\u003e, what knobs does \u003cIssueWizard /\u003e expect to be able to turn?\"",
+      "parentUuid": "6ddb05fb_3505988a",
+      "range": {
+        "startLine": 61,
+        "startChar": 42,
+        "endLine": 61,
+        "endChar": 67
+      },
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba6b8ac0_4711ed21",
         "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
         "patchSetId": 1
