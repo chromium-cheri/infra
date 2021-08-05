@@ -423,6 +423,16 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'numpy',
+            '1.21.1',
+            packaged=[],
+            only_plat=[
+                'mac-x64-cp38',
+                #'mac-arm64-cp38',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'pandas',
             '1.1.3',
             packaged=[],
@@ -1220,6 +1230,18 @@ SPECS.update({
             arch_map={'mac-x64': _NUMPY_MAC_x64},
             only_plat=['mac-64', 'manylinux-x64', 'windows-x86', 'windows-x64'],
         ),
+        #OpenCV(
+        #    'opencv_python',
+        #    '4.5.3.56',
+        #    '1.21.0',
+        #    packaged=[
+        #        'mac-x64',
+        #        'manylinux-x64',
+        #        'windows-x86',
+        #        'windows-x64',
+        #    ],
+        #    only_plat=['mac-arm64'],
+        #),
     )
 })
 
