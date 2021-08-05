@@ -58,7 +58,7 @@ def get_cipd_version():  # pragma: no cover
 
 def fuzz_max_uptime(max_uptime):
   """Returns max_uptime fuzzed by up to 20% of the original value."""
-  fqdn = socket.getfqdn()
+  fqdn = socket.getfqdn().encode('utf-8')
   # Don't use the built-in hash function since that's not deterministic across
   # different processes.
   fqdn_hash = hashlib.md5(fqdn).hexdigest()
@@ -386,7 +386,7 @@ def configure_logging(log_filename, log_prefix, verbose):  # pragma: no cover
 
 @contextlib.contextmanager
 def main_wrapper():  # pragma: no cover
-  if sys.platform != 'linux2':
+  if not sys.platform.startswith('linux'):
     print('Only supported on linux.', file=sys.stderr)
     sys.exit(1)
   try:
