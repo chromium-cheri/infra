@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81cf95c_03033fa5",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/exe_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-08-05T18:53:44Z",
+      "side": 1,
+      "message": "I\u0027m surprised gofmt and goimports aren\u0027t automatically formatting this section.\n\nbtw, for tests, you may also want to import this as:\n\n. \"infra/chromium/bootstrapper/util\"\n\nThat way you can just write PanicOnError(err)",
+      "revId": "08a0071143452a2d7fe385db5a9440bf9e7a5559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
