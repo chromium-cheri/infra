@@ -34,6 +34,24 @@
       "parentUuid": "ebca2218_10edaa39",
       "revId": "d54d240275d0aad59438aaab5d7990c33dab85f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c01ce4_f4c1d35f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-05T23:04:45Z",
+      "side": 1,
+      "message": "Great, because in recipe it is hard to check the file existence. I will drop this CL. Thanks for your quick response.",
+      "parentUuid": "49fe4e2f_342e0771",
+      "revId": "d54d240275d0aad59438aaab5d7990c33dab85f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
