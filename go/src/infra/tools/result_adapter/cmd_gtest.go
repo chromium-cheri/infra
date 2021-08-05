@@ -48,6 +48,9 @@ func (r *gtestRun) Run(a subcommands.Application, args []string, env subcommands
 
 // generateTestResults converts test results from results file to sinkpb.TestResult.
 func (r *gtestRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkpb.TestResult, error) {
+	if _, err := os.Stat(r.resultFile); err != nil {
+		return nil, errors.Annotate(err, "result file does not exist").Err()
+	}
 	f, err := os.Open(r.resultFile)
 	if err != nil {
 		return nil, errors.Annotate(err, "open result file").Err()
