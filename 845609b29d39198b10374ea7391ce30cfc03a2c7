@@ -16,6 +16,24 @@
       "message": "It would be good to also add this experiment to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/buildbucket/proto/project_config.proto#494\n\n(and make a note that it only works if the build is already set to use bbagent one way or the other)",
       "revId": "845609b29d39198b10374ea7391ce30cfc03a2c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dfc853_cdbcd000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-08-05T23:05:34Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3077179",
+      "parentUuid": "4612309e_742b36b0",
+      "revId": "845609b29d39198b10374ea7391ce30cfc03a2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
