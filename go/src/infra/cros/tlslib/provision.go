@@ -319,11 +319,13 @@ func runCmd(c *ssh.Client, cmd string) error {
 	}
 	defer s.Close()
 
+	s.Stdin = strings.NewReader(cmd)
 	s.Stdout = os.Stdout
 	s.Stderr = os.Stderr
 
 	log.Printf("Running command: %s", cmd)
-	err = s.Run(cmd)
+	// Always run commands under /bin/bash.
+	err = s.Run("/bin/bash -")
 
 	if err != nil {
 		return fmt.Errorf("runCmd: failed to run command, %v", err)
