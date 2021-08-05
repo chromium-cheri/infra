@@ -16,6 +16,24 @@
       "message": "Do you think it is better to check file existence before open it?",
       "revId": "d54d240275d0aad59438aaab5d7990c33dab85f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fe4e2f_342e0771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-05T22:57:58Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s necessary, the error message of os.Open should have that info alraedy: https://screenshot.googleplex.com/P7WNW8jvmmj6WSq",
+      "parentUuid": "ebca2218_10edaa39",
+      "revId": "d54d240275d0aad59438aaab5d7990c33dab85f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
