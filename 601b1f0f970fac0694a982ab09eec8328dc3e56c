@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93dcd3e0_0a6dd263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T21:54:19Z",
+      "side": 1,
+      "message": "lgtm w/ suggestion",
+      "revId": "601b1f0f970fac0694a982ab09eec8328dc3e56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60c4cc9_9b62d9c8",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-08-05T21:54:19Z",
+      "side": 1,
+      "message": "pro tip:\n\n  https://ci.chromium.org/b/$build_id\n\nwill redirect to the longer URL",
+      "revId": "601b1f0f970fac0694a982ab09eec8328dc3e56c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
