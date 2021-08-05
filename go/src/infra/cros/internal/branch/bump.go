@@ -43,6 +43,11 @@ func (c *Client) bumpVersion(
 	}
 
 	version.IncrementVersion(component)
+	// If the version is 95, skip ahead to 96. b/184153693 for context.
+	if component == mv.ChromeBranch && version.ChromeBranch == 95 {
+		version.IncrementVersion(component)
+	}
+
 	// We are cloning from a remote, so the remote name will be origin.
 	remoteRef := git.RemoteRef{
 		Remote: "origin",
@@ -83,6 +88,7 @@ func (c *Client) BumpForCreate(componentToBump mv.VersionComponent, release, pus
 		if err := c.bumpVersion(mv.ChromeBranch, sourceUpstream, commitMsg, !push); err != nil {
 			return err
 		}
+
 		// Also need to bump the build number, otherwise two release will have conflicting versions.
 		// See crbug.com/213075.
 		commitMsg = fmt.Sprintf("Bump build number after creating release branch %s", branchName)
