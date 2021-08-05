@@ -58,7 +58,7 @@ def get_cipd_version():  # pragma: no cover
 
 def fuzz_max_uptime(max_uptime):
   """Returns max_uptime fuzzed by up to 20% of the original value."""
-  fqdn = socket.getfqdn()
+  fqdn = socket.getfqdn().encode('utf-8')
   # Don't use the built-in hash function since that's not deterministic across
   # different processes.
   fqdn_hash = hashlib.md5(fqdn).hexdigest()
