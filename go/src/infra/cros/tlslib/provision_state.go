@@ -23,12 +23,14 @@ type provisionState struct {
 	dutName           string
 	imagePath         string
 	targetBuilderPath string
+	forced            bool
 }
 
 func newProvisionState(s *Server, req *tls.ProvisionDutRequest) (*provisionState, error) {
 	p := &provisionState{
 		s:       s,
 		dutName: req.Name,
+		forced:  req.forced,
 	}
 
 	// Verify the incoming request path oneof is valid.
