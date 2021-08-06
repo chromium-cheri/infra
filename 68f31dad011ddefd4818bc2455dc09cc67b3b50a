@@ -63,6 +63,30 @@
       },
       "revId": "68f31dad011ddefd4818bc2455dc09cc67b3b50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906d308b_2d80472d",
+        "filename": "infra/services/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-06T16:47:12Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.",
+      "parentUuid": "e5d3b6ea_e4b6a01a",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "68f31dad011ddefd4818bc2455dc09cc67b3b50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
