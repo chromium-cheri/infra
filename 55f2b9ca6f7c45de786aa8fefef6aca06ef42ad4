@@ -148,6 +148,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c07d5e_c86fb296",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-06T15:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b71cd8_5f462206",
+      "revId": "55f2b9ca6f7c45de786aa8fefef6aca06ef42ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba6b8ac0_4711ed21",
