@@ -2,10 +2,6 @@ python_version: "3.8"
 
 # Needed for unittests.
 wheel: <
-  name: "infra/python/wheels/six-py2_py3"
-  version: "version:1.15.0"
->
-wheel: <
   name: "infra/python/wheels/pbr-py2_py3"
   version: "version:3.0.0"
 >
@@ -21,7 +17,7 @@ wheel: <
 #  Needed for the main service.
 wheel: <
   name: "infra/python/wheels/docker-py2_py3"
-  version: "version:5.0.0"
+  version: "version:2.7.0"
 >
 wheel: <
   name: "infra/python/wheels/docker-pycreds-py2_py3"
@@ -33,7 +29,7 @@ wheel: <
 >
 wheel: <
   name: "infra/python/wheels/six-py2_py3"
-  version: "version:1.15.0"
+  version: "version:1.10.0"
 >
 wheel: <
   name: "infra/python/wheels/requests-py2_py3"
