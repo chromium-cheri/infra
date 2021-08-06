@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e6d3d8_3274efee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-06T00:20:35Z",
+      "side": 1,
+      "message": "LGTM with one question",
+      "revId": "68f31dad011ddefd4818bc2455dc09cc67b3b50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f68957_d2f7327c",
+        "filename": "infra/services/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-08-06T00:20:35Z",
+      "side": 1,
+      "message": "This would mean presubmit will run tests for cros_docker even if the changes are only in android_docker.\nWould it make sense to optimize a little bit so that we only run tests for affect docker service folder?\n\n # Given the use of USB subsystems, the code here has a hard-dependency on linux.\n if sys.platform.startswith(\u0027linux\u0027):\n   for service in docker_services:\n     # only run tests on affected docker services\n     for f in affected_files:\n       if any(service in f.split(os.sep):\n         test_env \u003d ...\n         tests.extend(....)\n         break",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 71
+      },
+      "revId": "68f31dad011ddefd4818bc2455dc09cc67b3b50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
