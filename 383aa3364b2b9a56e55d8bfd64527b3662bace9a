@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abbcc158_64af4dcd",
+        "filename": "appengine_module/gae_ts_mon/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-08-06T16:50:43Z",
+      "side": 1,
+      "message": "Without this, was getting `AttributeError: partially initialized module \u0027gae_ts_mon\u0027 has no attribute \u0027httplib2_utils\u0027 (most likely due to a circular import)` when running ChromiumDash\u0027s Py3 unit tests",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "383aa3364b2b9a56e55d8bfd64527b3662bace9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
