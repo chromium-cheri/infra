@@ -104,6 +104,12 @@ func (s *Store) path() string {
 
 func readJSONPb(inFile string, payload proto.Message) error {
 	r, err := os.Open(inFile)
+	// DUTs managed by a scheduling unit may not have their local state
+	// file created until first test/admin task run, so not to return error
+	// here, so that a later writeJSONPb call will create the local state file.
+	if err != nil && os.IsNotExist(err) {
+		return nil
+	}
 	if err != nil {
 		return errors.Annotate(err, "read JSON pb").Err()
 	}

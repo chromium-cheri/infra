@@ -14,12 +14,15 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"infra/cros/cmd/phosphorus/internal/botcache"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs"
 	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/inventory/autotest/labels"
+	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsapi "infra/unifiedfleet/api/v1/rpc"
 	ufsutil "infra/unifiedfleet/app/util"
 
@@ -109,30 +112,31 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	dut, err := getDutInfo(ctx, client, request.DutName)
+	duts, err := getDutsInfo(ctx, client, request.DutName)
 	if err != nil {
 		return err
 	}
-
-	bcs := botcache.Store{
-		CacheDir: request.Config.AutotestDir,
-		Name:     request.DutName,
-	}
-	dutState, err := bcs.Load()
-	if err != nil {
-		return err
-	}
-
-	hostInfo := getFullHostInfo(dut, dutState)
 
 	resultsDir := location.ResultsDir(request.Config.AutotestDir, request.RunId, request.TestId)
 
-	if err := writeHostInfo(resultsDir, request.DutName, hostInfo); err != nil {
-		return err
+	for _, dut := range duts {
+		bcs := botcache.Store{
+			CacheDir: request.Config.AutotestDir,
+			Name:     *dut.GetCommon().Hostname,
+		}
+		dutState, err := bcs.Load()
+		if err != nil {
+			return err
+		}
+		hostInfo := getFullHostInfo(dut, dutState)
+		if err := writeHostInfo(resultsDir, *dut.GetCommon().Hostname, hostInfo); err != nil {
+			return err
+		}
 	}
 
 	response := skylab_local_state.LoadResponse{
-		ResultsDir: resultsDir,
+		ResultsDir:  resultsDir,
+		DutTopology: getDutTopology(duts),
 	}
 
 	return writeJSONPb(c.outputPath, &response)
@@ -172,6 +176,36 @@ func validateLoadRequest(request *skylab_local_state.LoadRequest) error {
 	return nil
 }
 
+// getDutsInfo
+func getDutsInfo(ctx context.Context, client ufsapi.FleetClient, resourceName string) ([]*inventory.DeviceUnderTest, error) {
+	var duts []*inventory.DeviceUnderTest
+	dut, err := getDutInfo(ctx, client, resourceName)
+	// Try scheduling unit(multi-DUTs unit) if no DUT found from the resource name.
+	if err != nil && status.Code(err) == codes.NotFound {
+		su, suErr := getSchedulingUnit(ctx, client, resourceName)
+		if suErr != nil {
+			if status.Code(suErr) == codes.NotFound {
+				return nil, fmt.Errorf("resource %s not found from UFS", resourceName)
+			}
+			return nil, errors.Annotate(err, "get DUTs info").Err()
+		}
+		// Get DUT info for every DUTs in the scheduling unit.
+		for _, hostname := range su.GetMachineLSEs() {
+			suDut, suDutErr := getDutInfo(ctx, client, hostname)
+			if suDutErr != nil {
+				return nil, errors.Annotate(err, "get DUTs info").Err()
+			}
+			duts = append(duts, suDut)
+		}
+		return duts, nil
+	}
+	if err != nil {
+		return nil, errors.Annotate(err, "get DUTs info").Err()
+	}
+	duts = append(duts, dut)
+	return duts, nil
+}
+
 // getDutInfo fetches the DUT inventory entry from UFS.
 func getDutInfo(ctx context.Context, client ufsapi.FleetClient, dutName string) (*inventory.DeviceUnderTest, error) {
 	osctx := ufs.SetupContext(ctx, ufsutil.OSNamespace)
@@ -180,9 +214,27 @@ func getDutInfo(ctx context.Context, client ufsapi.FleetClient, dutName string) 
 	}
 	resp, err := client.GetChromeOSDeviceData(osctx, req)
 	if err != nil {
+		// In order to keep the status code for not found case, we don't annotate.
+		if status.Code(err) == codes.NotFound {
+			return nil, err
+		}
 		return nil, errors.Annotate(err, fmt.Sprintf("get DUT info for %s", dutName)).Err()
 	}
 	return resp.GetDutV1(), nil
+}
+
+// getSchedulingUnit fetchs the scheduling unit entry from UFS.
+func getSchedulingUnit(ctx context.Context, client ufsapi.FleetClient, unitName string) (*ufspb.SchedulingUnit, error) {
+	osctx := ufs.SetupContext(ctx, ufsutil.OSNamespace)
+	req := &ufsapi.GetSchedulingUnitRequest{
+		Name: ufsutil.AddPrefix(ufsutil.SchedulingUnitCollection, unitName),
+	}
+	su, err := client.GetSchedulingUnit(osctx, req)
+	if err != nil {
+		return nil, errors.Annotate(err, fmt.Sprintf("get Scheduling unit info for %s", unitName)).Err()
+	}
+
+	return su, nil
 }
 
 // hostInfoFromDutInfo extracts attributes and labels from an inventory
@@ -229,4 +281,17 @@ func getFullHostInfo(dut *inventory.DeviceUnderTest, dutState *lab_platform.DutS
 
 	addDutStateToHostInfo(hostInfo, dutState)
 	return hostInfo
+}
+
+// getDutTopology construct a DutTopology will be wrapped into LoadResponse.
+func getDutTopology(duts []*inventory.DeviceUnderTest) []*skylab_local_state.Dut {
+	var dt []*skylab_local_state.Dut
+	for _, dut := range duts {
+		dt = append(dt, &skylab_local_state.Dut{
+			Hostname: *dut.GetCommon().Hostname,
+			Board:    *dut.GetCommon().GetLabels().Board,
+			Model:    *dut.GetCommon().GetLabels().Model,
+		})
+	}
+	return dt
 }
