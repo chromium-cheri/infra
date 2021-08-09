@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87eeb60_7c0043b6",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "uber nit: above you had Status followed by StatusUpdateTime, here you have FlakeStatisticComputeTime followed by FlakeStatistics.\n\nWhat about reordering, and using the same naming conventions for update time, e.g. FlakeStatisticsUpdateTime?",
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bc1928_f42e1e05",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "Do we need to clarify this when/if we start taking data from CI as well?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 69
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15bbf59a_fe539e44",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "what about: HasContributedToClSubmission?\n(I think starting boolean fields with Is or Has I think is clearer, see also go/sqlstyle#column-names).",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cc0809_d5e3e4d7",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "FYI only: cluster algorithms as previously proposed could contain colons. E.g. \"reason:1\". I have updated the clustering design to change the conventions so that we can use colons here to delimit keys as you prefer. The new convention would look like: \"reason-0.1:cluster_id\"",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 30
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d51735_165596d2",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "nit: I am not sure this is statement is correct -- I understand the verdicts here have different semantics to those in TestVariantStatus:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_variant.proto;l\u003d65\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/testvariants/query.go;l\u003d408\n\nSpecifically, for luci.resultdb.v1.TestVariantStatus, UNEXPECTED, FLAKY and EXPECTED excludes the cases where a test variant has an exonerated test result. For this service, IIUC we ignore exoneration, so allow exonerated test results as part of any of these verdicts.\n\nSuggested action:\n - Drop \"A subset of luci.resultdb.v1.TestVariantStatus.\"\n - Make clear through a sentence somewhere exoneration is ignored for the purposes of determining the verdict.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2cb4c0_baedc73c",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-09T00:41:46Z",
+      "side": 1,
+      "message": "Should this be: VERDICT_STATUS_UNSPECIFIED? (given different enum name?)",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
