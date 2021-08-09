@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0831280_670b1bb2",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/botcache/botcache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:01:38Z",
+      "side": 1,
+      "message": "We should have one err handling block. Can you nest this inside the other `if err !\u003d nil` block?\n\nAlso, I might just not understand why, but do we really want to return nil here and skip the rest of the logic below?",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb0e2eb_c5205277",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/save.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:01:38Z",
+      "side": 1,
+      "message": "Nit: is PeerDuts already a slice? Faster to just write:\n\ntargets :\u003d append(request.PeerDuts, request.DutName)\n\nUnless we need DutName first:\n\ntargets :\u003d append(request.DutName, request.PeerDuts...)",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
