@@ -16,6 +16,75 @@
       "message": "This is my first try at this so I imagine there will be a lot of comments. It is not tested using Led since i was not sure how to handle for the proto change.\n\nHoping to get some next steps on property testing of the CL, code health, and adding tests to this module.\n\nAfter we have it implemented here I image we can work on getting a POC change added to our user config for testing the actual image builder.",
       "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88f8d21_572e59ea",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-09T18:34:54Z",
+      "side": 1,
+      "message": "TODO: Add tests?",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 59
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782732b7_333cbe0a",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-09T18:34:54Z",
+      "side": 1,
+      "message": "EditOfflineRegistry",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f3b048_8fb3622e",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-09T18:34:54Z",
+      "side": 1,
+      "message": "This string will support all the propertyTypes? I\u0027m worried about the strings and encoding issues in Windows. Just to keep in mind while debugging the next issue.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
