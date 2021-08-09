@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea0dfd5_4a3a81d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-09T21:58:41Z",
+      "side": 1,
+      "message": "LGTM % nits.",
+      "revId": "79d0dea42125880dc9d3b81702a870416b73075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e26e76_ae6a32ec",
+        "filename": "go/src/infra/cros/cmd/provisioning/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-09T21:58:41Z",
+      "side": 1,
+      "message": "Please add copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "79d0dea42125880dc9d3b81702a870416b73075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467f466e_14d8261d",
+        "filename": "go/src/infra/cros/cmd/provisioning/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-09T21:58:41Z",
+      "side": 1,
+      "message": "Please document what the provision command is for.",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 8
+      },
+      "revId": "79d0dea42125880dc9d3b81702a870416b73075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
