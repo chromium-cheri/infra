@@ -26,6 +26,100 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece7539e_9dc4d57e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/botcache/botcache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:17:22Z",
+      "side": 1,
+      "message": "Returning nil here seems like an antipattern, since it makes it less clear what this function does.\n\nBefore: either return nil which means file was written to, or return error\nNow: return nil which means file might have been written to, but we might have failed silently, or we might return an error",
+      "parentUuid": "f0831280_670b1bb2",
+      "range": {
+        "startLine": 110,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce28f437_b855d1a6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:17:22Z",
+      "side": 1,
+      "message": "See my comment below about returning a bool from getDutInfo--I think the error handling here is complex and nested pretty deep which hurts readability. \"err !\u003d nil\" should mean something went wrong, but in the multi-dut use case, a NotFound error doesn\u0027t mean something is wrong.\n\nI think this should be:\n```\ndut, dutFound, err :\u003d getDutInfo(ctx, client, resourceName)\nif err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"get DUTs info\").Err()\n}\nif dutFound {\n  return []*inventory.DeviceUnderTest{dut}\n}\n\nvar duts []*inventory.DeviceUnderTest\n// rest of multi-DUT logic\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd5f4831_f47047eb",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:17:22Z",
+      "side": 1,
+      "message": "If the multi-DUT use-case makes this NotFound error expected behavior, we shouldn\u0027t be treating it like an error.\n\nI think we should add a dutFound bool to the return variables here:\n\nif status.Code(err) \u003d\u003d codes.NotFound {\n  return nil, false, nil\n}",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 220,
+        "endChar": 3
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4c6df0_1394052d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-09T23:17:22Z",
+      "side": 1,
+      "message": "\u003e \"fetchs\" is a possible misspelling of \"fetches\".\n\nPlease fix.",
+      "parentUuid": "02d61372_70baf5c5",
+      "range": {
+        "startLine": 226,
+        "startChar": 21,
+        "endLine": 226,
+        "endChar": 27
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb0e2eb_c5205277",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/save.go",
         "patchSetId": 1
