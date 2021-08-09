@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc13e93e_da1212d5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-08-09T19:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88f8d21_572e59ea",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 59
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "782732b7_333cbe0a",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "560d79ad_1a2a3676",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-08-09T19:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782732b7_333cbe0a",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "30f3b048_8fb3622e",
         "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-09T18:34:54Z",
       "side": 1,
       "message": "This string will support all the propertyTypes? I\u0027m worried about the strings and encoding issues in Windows. Just to keep in mind while debugging the next issue.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 28
+      },
+      "revId": "969d5b99a14b245b1be53dceb3ff2a94b558ecc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045e836b_86436590",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_builder.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-08-09T19:29:43Z",
+      "side": 1,
+      "message": "The Powershell commands expect a string to be passed to them and will perform the conversion into the property type specified. If the literal value specified by the user is passed to the powershell command, we should not run into any issues for known imaging use case\u0027s.\n\nTo my knowledge our imaging process only involves the use of integers and strings. If we run into something else, I think we could re-evaluate then.",
+      "parentUuid": "30f3b048_8fb3622e",
       "range": {
         "startLine": 98,
         "startChar": 2,
