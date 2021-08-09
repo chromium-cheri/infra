@@ -99,6 +99,28 @@ def GenTests(api):
           'Success': True,
       }}))
 
+  EDIT_OFFLINE_REGISTRY_TAMPER_PROTECTION_PASS = api.step_data(
+      'execute config win10_2013_x64.offline ' +
+      'winpe customization offline_winpe_2013_x64.PowerShell> ' +
+      'Edit offline registry tamper protection>',
+      stdout=api.json.output({'results': {
+          'Success': True,
+      }}))
+
+  EDIT_OFFLINE_REGISTRY_TAMPER_PROTECTION_FAIL = api.step_data(
+      'execute config win10_2013_x64.offline ' +
+      'winpe customization offline_winpe_2013_x64.PowerShell> ' +
+      'Edit offline registry tamper protection>',
+      stdout=api.json.output({
+          'results': {
+              'Success': False,
+              'Command': 'powershell',
+              'ErrorInfo': {
+                  'Message': 'Failed step',
+              },
+          }
+      }))
+
   # actions for adding files
   ACTION_ADD_STARTNET = wib.Action(
       add_file=wib.AddFile(
@@ -117,6 +139,16 @@ def GenTests(api):
               platform='windows-amd64',
           ),
           dst='Windows\\System32\\',
+      ))
+
+  ACTION_EDIT_OFFLINE_REGISTRY_TAMPER_PROTECTION = wib.Action(
+      edit_registry=wib.EditOfflineRegistry(
+          name='edit tamper protection',
+          reg_hive_file='Windows\System32\Config\software',
+          reg_key_path='Microsoft\Windows Defender\Features',
+          property_name='TamperProtection',
+          property_value='0',
+          property_type='DWord',
       ))
 
   # Post process check for save and discard options during unmount
@@ -230,6 +262,23 @@ def GenTests(api):
                   wib.OfflineAction(
                       name='network_setup', actions=[
                           ACTION_ADD_STARTNET,
+                      ])
+              ]))) + GEN_WPE_MEDIA_PASS + MOUNT_WIM_PASS +
+         ADD_FILE_STARTNET_PASS + UMOUNT_WIM_PASS +
+         UMOUNT_PP_SAVE +  # Save the changes made to the wim
+         api.post_process(StatusSuccess) + api.post_process(DropExpectation))
+
+  yield (api.test(
+    'Successful Offline Reg Edit', api.platform('win', 64)) + api.properties(
+      wib.Image(
+          name='win10_2013_x64',
+          arch=wib.ARCH_X86,
+          offline_winpe_customization=wib.OfflineCustomization(
+              name='offline_winpe_2013_x64',
+              offline_customization=[
+                  wib.OfflineAction(
+                      name='Disable Tamper Protection', actions=[
+                          ACTION_EDIT_OFFLINE_REGISTRY_TAMPER_PROTECTION,
                       ])
               ]))) + GEN_WPE_MEDIA_PASS + MOUNT_WIM_PASS +
          ADD_FILE_STARTNET_PASS + UMOUNT_WIM_PASS +
