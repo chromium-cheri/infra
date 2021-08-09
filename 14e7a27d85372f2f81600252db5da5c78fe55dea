@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "500d423f_39f10ae5",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-09T22:30:02Z",
+      "side": 1,
+      "message": "This is slightly confusing, it is actually the time the row was created, not the test variant right?",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359eb7e7_2839bfef",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-09T22:30:02Z",
+      "side": 1,
+      "message": "similar, you are talking about the row here, not the actual test variant",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87eeb60_7c0043b6",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 1
@@ -76,6 +122,29 @@
         "startChar": 2,
         "endLine": 83,
         "endChar": 26
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e43dbd_62f6fdbe",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-09T22:30:02Z",
+      "side": 1,
+      "message": "Why track this in both verdicts and analyzedtestvariants?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 6
       },
       "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
