@@ -10,6 +10,8 @@ import (
 	"infra/unifiedfleet/app/model/configuration"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // GetDutAttribute returns DutAttribute for the given DutAttribute ID from datastore.
@@ -20,4 +22,12 @@ func GetDutAttribute(ctx context.Context, id string) (*api.DutAttribute, error) 
 // ListDutAttributes lists the DutAttributes from datastore.
 func ListDutAttributes(ctx context.Context, keysOnly bool) ([]*api.DutAttribute, error) {
 	return configuration.ListDutAttributes(ctx, keysOnly)
+}
+
+// validateDutAttributeId checks whether DutAttribute is a snake case string.
+func validateDutAttributeId(id string) error {
+	if !configuration.DutAttributeRegex.MatchString(id) {
+		return status.Errorf(codes.InvalidArgument, "Invalid input - ID must be snake case.")
+	}
+	return nil
 }
