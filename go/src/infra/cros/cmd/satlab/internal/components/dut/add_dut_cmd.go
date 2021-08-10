@@ -39,6 +39,7 @@ var AddDUTCmd = &subcommands.Command{
 
 		c.Flags.StringVar(&c.address, "address", "", "IP address of host")
 		c.Flags.BoolVar(&c.skipDNS, "skip-dns", false, "whether to skip updating the DNS")
+		c.Flags.StringVar(&c.assetType, "type", "dut", "type of asset (defaults to \"dut\")")
 		registerAddShivasFlags(c)
 		return c
 	},
@@ -48,6 +49,9 @@ var AddDUTCmd = &subcommands.Command{
 // qualified arguments that are the result of adding the satlab prefix to "raw" arguments.
 type addDUT struct {
 	shivasAddDUT
+	// AssetType is the type of the asset, it defaults to "dut". Other possible values include
+	// labstation.
+	assetType string
 	// Satlab-specific fields, if any exist, go here.
 	// Address is the IP adderss of the DUT.
 	address string
@@ -126,16 +130,25 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		Model:     c.model,
 		Board:     c.board,
 		Namespace: c.envFlags.Namespace,
+		Type:      c.assetType,
 	}).CheckAndUpdate(); err != nil {
 		return errors.Annotate(err, "add dut").Err()
+	}
+
+	shivasArgs := make(map[string][]string)
+	for key, value := range makeAddShivasFlags(c) {
+		if key != "name" && key != "rack" && key != "zone" && key != "servo" {
+			shivasArgs[key] = value
+		}
 	}
 
 	if err := (&shivas.DUT{
 		Namespace:  c.envFlags.Namespace,
 		Zone:       c.zone,
 		Name:       c.qualifiedHostname,
+		Rack:       c.qualifiedRack,
 		Servo:      c.qualifiedServo,
-		ShivasArgs: makeAddShivasFlags(c),
+		ShivasArgs: shivasArgs,
 	}).CheckAndUpdate(); err != nil {
 		return errors.Annotate(err, "add dut").Err()
 	}

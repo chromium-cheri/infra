@@ -144,10 +144,10 @@ func makeAddShivasFlags(c *addDUT) flagmap {
 		out["smartusbhub"] = []string{}
 	}
 	if c.model != "" {
-		out["model"] = []string{}
+		out["model"] = []string{c.model}
 	}
 	if c.board != "" {
-		out["board"] = []string{}
+		out["board"] = []string{c.board}
 	}
 	if c.envFlags.Namespace != "" {
 		out["namespace"] = []string{c.envFlags.Namespace}
