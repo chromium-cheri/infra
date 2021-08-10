@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab694fc_8640cf03",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-10T19:32:17Z",
+      "side": 1,
+      "message": "They start from 1",
+      "parentUuid": "8306982d_4337424f",
+      "range": {
+        "startLine": 163,
+        "startChar": 53,
+        "endLine": 163,
+        "endChar": 55
+      },
+      "revId": "72130adb69d0d5306abd999250bde6b0a317b7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8445e3_42059f01",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-06T01:05:01Z",
       "side": 1,
       "message": "feature",
+      "range": {
+        "startLine": 209,
+        "startChar": 54,
+        "endLine": 209,
+        "endChar": 62
+      },
+      "revId": "72130adb69d0d5306abd999250bde6b0a317b7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc3ba9c_43370ab8",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-10T19:32:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8445e3_42059f01",
       "range": {
         "startLine": 209,
         "startChar": 54,
