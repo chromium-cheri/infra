@@ -5,6 +5,7 @@
 from recipe_engine import recipe_api
 from recipe_engine.recipe_api import Property
 from . import cipd_downloader
+from . import git_downloader
 
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
 
@@ -36,6 +37,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     self._copype = self._scripts.join(COPYPE)
     self._workdir = ''
     self._cipd = None
+    self._git = None
 
   def pin_wib_config(self, config):
     """ pin_wib_config pins the given config to current refs."""
@@ -44,18 +46,26 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
     # Using a dir in cache to download all cipd artifacts
     cipd_packages = self.m.path['cache'].join('CIPDPkgs')
+    # Using a dir in cache to download all git artifacts
+    git_packages = self.m.path['cache'].join('GITPkgs')
 
     # Initialize cipd downloader
     self._cipd = cipd_downloader.CIPDDownloader(self.m.step, self.m.cipd,
                                                 cipd_packages)
+    # Initialize git downloader
+    self._git = git_downloader.GITDownloader(self.m.step, self.m.gitiles,
+                                             self.m.file, git_packages)
 
     # Pin all the cipd instance
     self._cipd.pin_packages('Pin all the cipd packages', config)
+    # Pin all the windows artifacts from git
+    self._git.pin_packages('Pin git artifacts to refs', config)
 
   def execute_wib_config(self, config):
     """Executes the windows image builder user config."""
     # Using a directory in cache for working
     self._workdir = self.m.path['cache'].join('WinPEImage')
+    #TODO(anushruth): Generate a unique config for the build and verify with gcs
 
     with self.m.step.nest('execute config ' + config.name):
       wpec = config.offline_winpe_customization
@@ -77,6 +87,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
   def download_wib_artifacts(self, config):
     # Download all the windows artifacts from cipd
     self._cipd.download_packages('Get all cipd artifacts', config)
+    # Download all the windows artifacts from git
+    self._git.download_packages('Get all git artifacts', config)
 
   def perform_winpe_action(self, action):
     """Performs the given action"""
@@ -95,7 +107,9 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
       src = self._cipd.get_local_src(f.src.cipd_src)
       # Include everything in the subdir
       src = src.join('*')
-    elif f.src.WhichOneof('src') == 'local_src':
+    elif f.src.WhichOneof('src') == 'git_src':
+      src = self._git.get_local_src(f.src.git_src)
+    elif f.src.WhichOneof('src') == 'local_src':  # pragma: no cover
       src = f.src.local_src
     self.execute_script('Add file {}'.format(src), ADDFILE, None, '-Path', src,
                         '-Recurse', '-Force', '-Destination',
