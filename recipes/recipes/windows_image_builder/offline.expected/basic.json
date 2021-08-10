@@ -120,6 +120,10 @@
     "name": "Pin all the cipd packages"
   },
   {
+    "cmd": [],
+    "name": "Pin git artifacts to refs"
+  },
+  {
     "cmd": [
       "vpython",
       "-u",
@@ -131,7 +135,7 @@
       "[CACHE]\\test_config.cfg"
     ],
     "infra_step": true,
-    "name": "Write wim config test_config",
+    "name": "Write wim config test_config.cfg",
     "~followup_annotations": [
       "@@@STEP_LOG_LINE@test_config.cfg@name: \"test_config\"@@@",
       "@@@STEP_LOG_LINE@test_config.cfg@arch: ARCH_X86@@@",
@@ -150,7 +154,7 @@
       "test_config.cfg"
     ],
     "infra_step": true,
-    "name": "Gen checksum for wim test_config",
+    "name": "Gen checksum for wim test_config.cfg",
     "~followup_annotations": [
       "@@@STEP_TEXT@Hash calculated: 650861a854a77e6591cdc1195e3c3000f155dc2a85a7f3f3f42c126231526a79@@@"
     ]
@@ -288,6 +292,10 @@
       "@@@STEP_LOG_LINE@results@Success@@@",
       "@@@STEP_LOG_END@results@@@"
     ]
+  },
+  {
+    "cmd": [],
+    "name": "Get all git artifacts"
   },
   {
     "cmd": [],
