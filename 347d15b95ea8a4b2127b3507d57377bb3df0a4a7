@@ -52,6 +52,24 @@
       "parentUuid": "0f23d098_21272e8c",
       "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdf5311_698d816d",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-10T15:58:41Z",
+      "side": 1,
+      "message": "Just upload a new patch and click \"CQ dry run\" in gerrit.",
+      "parentUuid": "fb2b1a9d_be604d68",
+      "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
