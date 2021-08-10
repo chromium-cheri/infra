@@ -34,7 +34,6 @@ def RunSteps(api, inputs):
   builder_named_cache = api.path['cache'].join('builder')
 
   config = None
-
   with api.step.nest('read user config'):
     # download the configs repo
     api.gclient.set_config('infradata_config')
@@ -61,12 +60,12 @@ def RunSteps(api, inputs):
 
   # Write back the config to generate this image deterministically.
   api.file.write_proto(
-      'Write wim config {}'.format(config.name),
+      'Write wim config {}.cfg'.format(config.name),
       api.path['cache'].join('{}.cfg'.format(config.name)),
       config,
       codec='TEXTPB')
   # Calculate the checksum for the config for use as unique id for the image.
-  api.file.compute_hash('Gen checksum for wim {}'.format(config.name),
+  api.file.compute_hash('Gen checksum for wim {}.cfg'.format(config.name),
                         [api.path['cache'].join('{}.cfg'.format(config.name))],
                         api.path['cache'])
 
