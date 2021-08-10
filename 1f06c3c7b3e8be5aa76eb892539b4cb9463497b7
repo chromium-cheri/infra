@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5811824_e7cc5d8e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "nit: is good if set the name for boot as function does not tell what it is",
+      "range": {
+        "startLine": 217,
+        "startChar": 109,
+        "endLine": 217,
+        "endChar": 113
+      },
+      "revId": "1f06c3c7b3e8be5aa76eb892539b4cb9463497b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac08bd0d_fe8e151f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 229,
+        "startChar": 42,
+        "endLine": 229,
+        "endChar": 85
+      },
+      "revId": "1f06c3c7b3e8be5aa76eb892539b4cb9463497b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc398694_817aa59b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "nIt: not important but it has to be true",
+      "range": {
+        "startLine": 229,
+        "startChar": 14,
+        "endLine": 229,
+        "endChar": 19
+      },
+      "revId": "1f06c3c7b3e8be5aa76eb892539b4cb9463497b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b16e788_17912760",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 280,
+        "startChar": 9,
+        "endLine": 280,
+        "endChar": 83
+      },
+      "revId": "1f06c3c7b3e8be5aa76eb892539b4cb9463497b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980bd37c_6212c2e3",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/save.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "errors.Annotate(err, \"get host info for %s\", dutName).Err()\n\ndo not need extra wrapper",
+      "range": {
+        "startLine": 167,
+        "startChar": 14,
+        "endLine": 167,
+        "endChar": 86
+      },
+      "revId": "1f06c3c7b3e8be5aa76eb892539b4cb9463497b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

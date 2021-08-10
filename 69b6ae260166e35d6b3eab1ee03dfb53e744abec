@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc10eb71_6c9d4faa",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "yes, right. that is just to be sure that we have data as if you have empty list all logic below will work without any issue as nil is still valid slice with len\u003d0",
+      "parentUuid": "e808093a_8e0ca067",
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42823abb_62a191ea",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
         "patchSetId": 1
@@ -496,6 +514,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5487bd64_d974f1e9",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/save.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "Annotation has to be in each level of error, please add it from calling place\n\nagains that is nit as code still will work just trail of error is different",
+      "parentUuid": "e3c79390_d65827c8",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 13
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c63a849_4b6a5c45",
@@ -533,6 +575,30 @@
       "side": 1,
       "message": "Added the annotation in getHostInfo()",
       "parentUuid": "2c63a849_4b6a5c45",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9530ede0_75ab58f8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/save.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T02:15:57Z",
+      "side": 1,
+      "message": "the same",
+      "parentUuid": "b3696939_609559be",
       "range": {
         "startLine": 109,
         "startChar": 3,
