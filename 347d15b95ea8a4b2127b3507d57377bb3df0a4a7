@@ -70,6 +70,24 @@
       "parentUuid": "fb2b1a9d_be604d68",
       "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db2b206_b0690b07",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-10T16:32:51Z",
+      "side": 1,
+      "message": "Guess linux-arm64 still has some issues, thanks for trying though.",
+      "parentUuid": "bfdf5311_698d816d",
+      "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
