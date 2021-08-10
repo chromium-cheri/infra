@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ee46b9_93c60e2b",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-10T22:59:50Z",
+      "side": 1,
+      "message": "nit, nit: I would be explicit here i.e. `microsec(onds)?` which allows both microsec and microseconds unless you really meant to accept anything starts with microsec.",
+      "range": {
+        "startLine": 71,
+        "startChar": 51,
+        "endLine": 71,
+        "endChar": 61
+      },
+      "revId": "614f77685a6fd4fb9cb89081f76dc185b19b2d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
