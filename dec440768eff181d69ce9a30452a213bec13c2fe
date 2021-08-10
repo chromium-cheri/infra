@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25d533f_41c80b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-10T16:48:13Z",
+      "side": 1,
+      "message": "Thanks for iterating, LGTM!",
+      "revId": "dec440768eff181d69ce9a30452a213bec13c2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2202c4_d39a83a7",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-10T16:48:13Z",
+      "side": 1,
+      "message": "Minor nit: declare this variale after the \"if dutFound {...}\" block since we do\u0027nt use it until then.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 38
+      },
+      "revId": "dec440768eff181d69ce9a30452a213bec13c2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
