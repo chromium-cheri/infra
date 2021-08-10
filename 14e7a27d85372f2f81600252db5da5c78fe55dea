@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28473d3_69f0d5fd",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500d423f_39f10ae5",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359eb7e7_2839bfef",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-09T22:30:02Z",
       "side": 1,
       "message": "similar, you are talking about the row here, not the actual test variant",
+      "range": {
+        "startLine": 39,
+        "startChar": 24,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf5ddeb_7e39e15e",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359eb7e7_2839bfef",
       "range": {
         "startLine": 39,
         "startChar": 24,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f706ff2_c5385e2a",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87eeb60_7c0043b6",
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24bc1928_f42e1e05",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-08-09T00:41:46Z",
       "side": 1,
       "message": "Do we need to clarify this when/if we start taking data from CI as well?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 69
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963cda1b_ea539c54",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Nice catch. Updated the comment a bit.",
+      "parentUuid": "24bc1928_f42e1e05",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f302ee_0502eba1",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bbf59a_fe539e44",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e43dbd_62f6fdbe",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-08-09T22:30:02Z",
       "side": 1,
       "message": "Why track this in both verdicts and analyzedtestvariants?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 6
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c582ec_2f9d8bd5",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "I don\u0027t remember the intention of having tags in Verdicts table any more. Remove it for now.",
+      "parentUuid": "17e43dbd_62f6fdbe",
       "range": {
         "startLine": 100,
         "startChar": 2,
@@ -196,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ececab_6bf124db",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d51735_165596d2",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b2cb4c0_baedc73c",
@@ -209,6 +371,30 @@
       "writtenOn": "2021-08-09T00:41:46Z",
       "side": 1,
       "message": "Should this be: VERDICT_STATUS_UNSPECIFIED? (given different enum name?)",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "14e7a27d85372f2f81600252db5da5c78fe55dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0986b53e_defeaa7b",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-10T21:15:35Z",
+      "side": 1,
+      "message": "Nice catch! done.",
+      "parentUuid": "9b2cb4c0_baedc73c",
       "range": {
         "startLine": 37,
         "startChar": 2,
