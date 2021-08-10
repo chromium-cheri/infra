@@ -67,6 +67,24 @@
       "message": "Probably one high-level question for preethim@ is whether this code should be moved earlier to avoid the truncation of snippets:\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/test/launcher/test_launcher.cc;l\u003d1145;drc\u003d3404bf3ad310c61c3850ec8f37e9f43ac58c960b;bpv\u003d1;bpt\u003d1\n\nI also understand this is not the only place Chrome tests get uploaded to ResultDB, though if you have a complete list this would be useful.",
       "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e6cdfb_af01ef90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-10T23:20:48Z",
+      "side": 1,
+      "message": "Context for preethim@: go/weetbix-bugs-dd. (We want to cluster test failures based on the extracted failure reason. It is desirable that the reason is specific enough to identify a unique bug in the code, but at the same time, is not so specific that the same bug has multiple failure reasons.)\n\nI think moving the extraction earlier would be a good thing but it would involve a change in test results output format to add a new field. Are we open to that?",
+      "parentUuid": "9bf17bec_d6a7b6d9",
+      "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
