@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03d5302d_b14b9267",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-10T07:43:15Z",
+      "side": 1,
+      "message": "I think the logic in getDutsInfo should already guaranteed that the slice won\u0027t be empty.",
+      "parentUuid": "cc10eb71_6c9d4faa",
+      "revId": "69b6ae260166e35d6b3eab1ee03dfb53e744abec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42823abb_62a191ea",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
         "patchSetId": 1
