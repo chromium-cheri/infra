@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e390037_32ad6476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-10T22:48:34Z",
+      "side": 1,
+      "message": "LGTM with a few minor nits left. Great work on the tests!",
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be296033_c995952b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-10T22:48:34Z",
+      "side": 1,
+      "message": "Nit: select -\u003e selected",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a8f6e7_f951e8b4",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-10T22:48:34Z",
+      "side": 1,
+      "message": "Nit: Move this JS doc to the line above `export default function RadioDescription`.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accd4776_c21e1612",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-10T22:48:34Z",
+      "side": 1,
+      "message": "Nit: \n\nAdd `: React.ReactElement` type annotation. (TypeScript gives warnings when type annotations are missing)",
+      "range": {
+        "startLine": 67,
+        "startChar": 96,
+        "endLine": 67,
+        "endChar": 97
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
