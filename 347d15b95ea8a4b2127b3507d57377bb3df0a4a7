@@ -34,6 +34,24 @@
       "parentUuid": "0f3b03fb_d93dc1e8",
       "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2b1a9d_be604d68",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-10T15:54:16Z",
+      "side": 1,
+      "message": "Sure, can you tell me how to run on the trybot?",
+      "parentUuid": "0f23d098_21272e8c",
+      "revId": "347d15b95ea8a4b2127b3507d57377bb3df0a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
