@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8b5143_5f4c2ae1",
+        "filename": "go/src/infra/cros/cmd/provisioning/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T04:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e26e76_ae6a32ec",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "79d0dea42125880dc9d3b81702a870416b73075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "467f466e_14d8261d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-09T21:58:41Z",
       "side": 1,
       "message": "Please document what the provision command is for.",
+      "range": {
+        "startLine": 3,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 8
+      },
+      "revId": "79d0dea42125880dc9d3b81702a870416b73075f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116dcfca_b073566d",
+        "filename": "go/src/infra/cros/cmd/provisioning/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T04:03:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467f466e_14d8261d",
       "range": {
         "startLine": 3,
         "startChar": 1,
