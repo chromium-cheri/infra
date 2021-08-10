@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b7e856_65a1ba05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-10T08:17:33Z",
+      "side": 1,
+      "message": "Linked bug (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1238265) references speadsheet with far more examples of log messages, including what the regexps used in the CL match and do not match,",
+      "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
