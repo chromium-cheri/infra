@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37061648_5d4fcd6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T16:48:12Z",
+      "side": 1,
+      "message": "dropping the cl as we will revisit provision record ",
+      "revId": "b77e8520c178473ae3c7662d8c8a9be48017973e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c1681b4_d4ba8d94",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-08-10T14:34:26Z",
       "side": 1,
       "message": "Overall this seems to print a static proto schema. At this point wouldn\u0027t it just be easier to provide an example file? I do think this would be useful if it were dynamic, but as it stands, all it seems to do is always print the same thing. On the other hand, if we want to illustrate parsing, we could just use unit tests.",
+      "revId": "b77e8520c178473ae3c7662d8c8a9be48017973e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0592d833_9821e917",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-10T16:48:12Z",
+      "side": 1,
+      "message": "yes, right , i  wanted something simple for start.",
+      "parentUuid": "0480f07d_1bf776ef",
       "revId": "b77e8520c178473ae3c7662d8c8a9be48017973e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
