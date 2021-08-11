@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50c1241_e978988e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T17:01:26Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "5c99dc8ce6cad1ddd414e17156cddb8f87a28f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9520b7e7_55e7c988",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T17:01:26Z",
+      "side": 1,
+      "message": "I think you can use `step, newCtx :\u003d ...`.\n\nThe defer block will keep `step` alive and close it at the end of the function.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 113
+      },
+      "revId": "5c99dc8ce6cad1ddd414e17156cddb8f87a28f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
