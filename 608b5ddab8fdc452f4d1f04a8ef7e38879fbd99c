@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5f3fe9_68f7e849",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-11T03:25:58Z",
+      "side": 1,
+      "message": "what about: IsPreSubmit? (prefer boolean fields starting with Is or Has?, see also go/sqlstyle#column-names)",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "revId": "608b5ddab8fdc452f4d1f04a8ef7e38879fbd99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dab24eb_92bd59e6",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-11T03:25:58Z",
+      "side": 1,
+      "message": "nit: HasContributedToClSubmission",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "608b5ddab8fdc452f4d1f04a8ef7e38879fbd99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91549fc7_c28e1c30",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-11T03:25:58Z",
+      "side": 1,
+      "message": "nit: consider adding words to the effect of: \"(i.e. failure is treated as a failure, even if it is exonerated)\" to avoid the interpretation that exonerated results are not considered when determining the verdict.",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "608b5ddab8fdc452f4d1f04a8ef7e38879fbd99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dedcb735_fb35e601",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-11T03:25:58Z",
+      "side": 1,
+      "message": "uber nit: (capital) A?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "608b5ddab8fdc452f4d1f04a8ef7e38879fbd99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
