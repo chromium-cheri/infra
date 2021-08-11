@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f593d0_efe5550c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-11T19:15:00Z",
+      "side": 1,
+      "message": "I have added explanation for the question. ",
+      "revId": "a5931d09263edb89fc41e0c1b6d1d53d7f60628d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf20f57d_7f03a159",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-08-11T16:32:25Z",
       "side": 1,
       "message": "nit: when do we need it?",
+      "range": {
+        "startLine": 270,
+        "startChar": 58,
+        "endLine": 270,
+        "endChar": 67
+      },
+      "revId": "a5931d09263edb89fc41e0c1b6d1d53d7f60628d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7940dec1_fe5a5636",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-11T19:15:00Z",
+      "side": 1,
+      "message": "ensureDirExists gets called in two cases:\n1. For creating the temporary directory when copying file (or directory) to the local host, from the remote host (line 167). In this case, createDir is passed as true. This happens for both, copyFileFrom and copyDirectoryFrom.\n2. For just checking whether the path is a directory (line 235). In this case we pass createDir as false. This is required because we need to check that if we called the function for copying a single file (CopyFileFrom), did we pass the path for a remote directory (which would be an error), or a remote file (which would be correct).",
+      "parentUuid": "bf20f57d_7f03a159",
       "range": {
         "startLine": 270,
         "startChar": 58,
