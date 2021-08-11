@@ -141,6 +141,7 @@ def flush():
     invoke_global_callbacks()
 
   rpcs = []
+  sss
   for proto in _generate_proto():
     rpcs.append(state.global_monitor.send(proto))
   for rpc in rpcs:
