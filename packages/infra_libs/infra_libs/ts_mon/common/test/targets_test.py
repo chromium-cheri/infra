@@ -50,12 +50,16 @@ class DeviceTargetTest(unittest.TestCase):
     pb = metrics_pb2.MetricsCollection()
     target = targets.DeviceTarget('reg', 'role', 'net', 'host')
     target.populate_target_pb(pb)
-    self.assertEqual(pb.network_device.metro, 'reg')
-    self.assertEqual(pb.network_device.role, 'role')
-    self.assertEqual(pb.network_device.hostgroup, 'net')
-    self.assertEqual(pb.network_device.hostname, 'host')
-    self.assertEqual(pb.network_device.realm, 'ACQ_CHROME')
-    self.assertEqual(pb.network_device.alertable, True)
+
+    expected = metrics_pb2.MetricsCollection()
+    expected.root_labels.add(key='metro', string_value='reg')
+    expected.root_labels.add(key='role', string_value='role')
+    expected.root_labels.add(key='hostgroup', string_value='net')
+    expected.root_labels.add(key='hostname', string_value='host')
+    expected.root_labels.add(key='realm', string_value='ACQ_CHROME')
+    expected.root_labels.add(key='alertable', bool_value=True)
+
+    self.assertEqual(pb, expected)
 
   def test_update_to_dict(self):
     target = targets.DeviceTarget('reg', 'role', 'net', 'host')
