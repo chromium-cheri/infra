@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f54ff62_636006e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-11T22:00:41Z",
+      "side": 1,
+      "message": "(Did I leave this comment somewhere?)\n\nI thought cipd should already be a recipe module? lots of recipe uses cipd to download package",
+      "revId": "fd6e93dd47e5ca57347ae62115f7bd865a7156a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
