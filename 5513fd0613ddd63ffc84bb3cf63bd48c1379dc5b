@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4229c7_3c34e2ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T01:01:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb06af0f_2238abb3",
+      "revId": "5513fd0613ddd63ffc84bb3cf63bd48c1379dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a494647_268c3abc",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-10T23:29:17Z",
       "side": 1,
       "message": "i think you can just hard-code it for now if we do not know other values",
+      "revId": "5513fd0613ddd63ffc84bb3cf63bd48c1379dc5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bf31c2_f6b6b0da",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T01:01:47Z",
+      "side": 1,
+      "message": "This is an argument that shivas needs.\n\nI want the interface of `Asset.CheckAndUpdate` to be pretty close to the required flags for the relevant shivas get and add commands.",
+      "parentUuid": "7a494647_268c3abc",
       "revId": "5513fd0613ddd63ffc84bb3cf63bd48c1379dc5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
