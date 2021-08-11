@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe46c2bd_dd65f058",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T17:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c035a17_47ec26ca",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "941cf0c59d0a796da92d2705881bf622f9c9525e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06aaacc4_0b93aba1",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-08-11T17:29:10Z",
       "side": 1,
       "message": "idea: i think we need re-think this part of how to pass data for shivas actions later.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "941cf0c59d0a796da92d2705881bf622f9c9525e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca0a5ec_d868943d",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T17:43:40Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "06aaacc4_0b93aba1",
       "range": {
         "startLine": 53,
         "startChar": 1,
