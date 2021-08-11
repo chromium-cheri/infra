@@ -39,6 +39,30 @@
       },
       "revId": "5c99dc8ce6cad1ddd414e17156cddb8f87a28f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530de13c_82bb5425",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-11T17:33:08Z",
+      "side": 1,
+      "message": "if i will do `:\u003d` the context will be created in the scope of if block but i need keep context to continue as it care the created step forward.",
+      "parentUuid": "9520b7e7_55e7c988",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 113
+      },
+      "revId": "5c99dc8ce6cad1ddd414e17156cddb8f87a28f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
