@@ -33,6 +33,24 @@
       "message": "Just to be confirm, do you want return here or you want to append it to errs?",
       "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74261795_b3bea461",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-11T23:59:44Z",
+      "side": 1,
+      "message": "good catch, will fix it after merge protos",
+      "parentUuid": "b788a81e_94e5a1df",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
