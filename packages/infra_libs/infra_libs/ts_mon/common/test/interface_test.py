@@ -277,8 +277,16 @@ class GlobalsTest(unittest.TestCase):
         proto.metrics_collection[0].metrics_data_set[0].data[0].int64_value)
     self.assertEqual(456,
         proto.metrics_collection[1].metrics_data_set[0].data[0].int64_value)
-    self.assertEqual('s', proto.metrics_collection[0].task.service_name)
-    self.assertEqual('foo', proto.metrics_collection[1].task.service_name)
+
+    self.assertEqual('service_name',
+      proto.metrics_collection[0].root_labels[0].key)
+    self.assertEqual('s',
+      proto.metrics_collection[0].root_labels[0].string_value)
+
+    self.assertEqual('service_name',
+      proto.metrics_collection[1].root_labels[0].key)
+    self.assertEqual('foo',
+      proto.metrics_collection[1].root_labels[0].string_value)
 
   def test_flush_different_target_fields_new(self):
     interface.state.metric_name_prefix = '/infra/test/'
