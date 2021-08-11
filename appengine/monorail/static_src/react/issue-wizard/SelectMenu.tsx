@@ -8,7 +8,13 @@ import {makeStyles} from '@material-ui/styles';
 import MenuItem from '@material-ui/core/MenuItem';
 import TextField from '@material-ui/core/TextField';
 
-
+/**
+ * Select menu component that is located on the landing step if the
+ * Issue Wizard. The menu is used for the user to indicate the category
+ * of their bug when filing an issue.
+ *
+ * @return ReactElement.
+ */
 const CATEGORIES = [
   {
     value: 'UI',
@@ -86,16 +92,8 @@ const useStyles = makeStyles((theme: Theme) => ({
   },
 }), {defaultTheme: theme});
 
-/**
- * Select menu component that is located on the landing step if the
- * Issue Wizard. The menu is used for the user to indicate the category
- * of their bug when filing an issue.
- *
- * @return ReactElement.
- */
-export default function SelectMenu(): React.ReactElement {
+export default function SelectMenu({option, setOption}: {option: string, setOption: Function}) {
   const classes = useStyles();
-  const [option, setOption] = React.useState('');
   const handleChange = (event: React.ChangeEvent<{ value: unknown }>) => {
     setOption(event.target.value as string);
   };
