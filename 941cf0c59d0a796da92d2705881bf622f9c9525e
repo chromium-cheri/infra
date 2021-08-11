@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9797fa_ff17942b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-11T17:47:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we should remove them from the addDUT struct ... I\u0027m trying to keep the contents of the add_shivas_flags file predictable to make maintenance easier.",
+      "parentUuid": "df9081b1_f27870db",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "941cf0c59d0a796da92d2705881bf622f9c9525e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c035a17_47ec26ca",
