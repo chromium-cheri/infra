@@ -104,7 +104,7 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 				Out:       do,
 				LocalAddr: c.localAddr,
 			}
-			errsChan <- provision.Run(d, &wg)
+			errsChan <- provision.Run(ctx, d, &wg)
 		}()
 	}
 	// wait until all the fetches are done and close the error channel
