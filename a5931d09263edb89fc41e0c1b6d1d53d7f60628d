@@ -16,6 +16,29 @@
       "message": "Otabek, this is the CL for copying directories from remote to the local. Can you kindly review this? ",
       "revId": "a5931d09263edb89fc41e0c1b6d1d53d7f60628d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf20f57d_7f03a159",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-11T16:32:25Z",
+      "side": 1,
+      "message": "nit: when do we need it?",
+      "range": {
+        "startLine": 270,
+        "startChar": 58,
+        "endLine": 270,
+        "endChar": 67
+      },
+      "revId": "a5931d09263edb89fc41e0c1b6d1d53d7f60628d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
