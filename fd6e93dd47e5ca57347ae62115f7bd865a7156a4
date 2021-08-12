@@ -16,6 +16,24 @@
       "message": "(Did I leave this comment somewhere?)\n\nI thought cipd should already be a recipe module? lots of recipe uses cipd to download package",
       "revId": "fd6e93dd47e5ca57347ae62115f7bd865a7156a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d1927e_37e4cdeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-12T22:03:11Z",
+      "side": 1,
+      "message": "Yes, it is. This is functionality built above the existing cipd module. It\u0027s because the use case is different here. This module is required for following reasons\n1. Determine if the build is necessary \n2. Generate unique config to reproduce build\n3. Download all the required packages",
+      "parentUuid": "9f54ff62_636006e2",
+      "revId": "fd6e93dd47e5ca57347ae62115f7bd865a7156a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
