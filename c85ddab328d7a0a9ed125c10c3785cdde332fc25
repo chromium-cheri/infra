@@ -33,6 +33,23 @@
       "message": "Code change looks good. But I\u0027m not familiar with tsmon.\nSo better to wait for Scott to review.",
       "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da51c691_ac0b985f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T06:31:49Z",
+      "side": 1,
+      "message": "What\u0027s the testing plan? The change of this CL will be auto-deployed to python apps, some of which run in bare metal machines, and some of which run in GAE.",
+      "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
