@@ -85,6 +85,41 @@
       "parentUuid": "9bf17bec_d6a7b6d9",
       "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5e782a_69fbb62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-12T07:09:14Z",
+      "side": 1,
+      "message": "I think the causality is fairly straight-forward in the sense that we are trying to grab the fatal messages, which crash the process when written, see here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/logging.cc;l\u003d852?q\u003dlog.h%20fatal\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d11\n\nIn terms of usefulness, the main criteria for these messages is that it is useful as a basis for clustering. For this reason I deliberately discard the failure time/process IDs/etc (which are noise), but retain the log message and containing file.",
+      "parentUuid": "ee935e5c_a2ad5dd2",
+      "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0271ce_600dc15a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-12T07:09:14Z",
+      "side": 1,
+      "message": "preethim@ gave permission to upstream some of the logs analysis and modify the gtest output format, but it seems like if I want to run regular expressions I need to import a new regular expression library into some core code, which is more than I was gaming for.\n\nMy proposal now is to use some simple string matching to preferentially include FATAL messages in the snippets that are truncated, with full extraction occuring here. While this is not perfect, it should mean fatal error messages are mostly picked up, even in the unlikely case the logs for a test exceed 300 KB (the truncation limit).\n\nUltimately logs-based analysis has limitations and we are simply trying to get a good yield on failure reason extraction in this initial implementation.\n",
+      "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
