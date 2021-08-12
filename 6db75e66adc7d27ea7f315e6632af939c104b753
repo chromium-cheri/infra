@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac867bd7_242cceff",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14f2a85_00523ab8",
+      "range": {
+        "startLine": 22,
+        "startChar": 53,
+        "endLine": 22,
+        "endChar": 140
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e8a15f_07603f50",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfd1394_f6d499d2",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32e8a15f_07603f50",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 184
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1bec822_eae5616b",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-11T21:51:25Z",
       "side": 1,
       "message": "Nit: !\u003d\u003d instead of !\u003d - Google JS style guide recommends always using !\u003d\u003d and \u003d\u003d\u003d instead of !\u003d and \u003d\u003d. \n\nThis is because JavaScript does type coercion on !\u003d and \u003d\u003d, which can cause unexpected bugs. For example \n\n```\ntrue \u003d\u003d \u0027hello\u0027; // This evaluates to \u0027true\u0027\ntrue \u003d\u003d\u003d \u0027hello\u0027; // This evaluates to \u0027false\u0027\n```\n\nSee: https://google.github.io/styleguide/jsguide.html#features-equality-checks",
+      "range": {
+        "startLine": 28,
+        "startChar": 57,
+        "endLine": 28,
+        "endChar": 59
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c8191a_06786d4b",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bec822_eae5616b",
       "range": {
         "startLine": 28,
         "startChar": 57,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dddbae42_90f0ef24",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "ah but the additional comments aren\u0027t required! so I want to leave that out of the conditional",
+      "parentUuid": "5e4dc84d_4b5a89b5",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 150
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10cfac6a_98d03b7c",
         "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2021-08-11T21:51:25Z",
       "side": 1,
       "message": "Nit: Indent one level",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1eda91_5468001a",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10cfac6a_98d03b7c",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc165c9d_fc134d88",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "oops this shouldn\u0027t even be here anymore I will remove!",
+      "parentUuid": "362b9f44_a23512c9",
+      "range": {
+        "startLine": 4,
+        "startChar": 15,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f6bb2e_9fd3e5b4",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-08-11T21:51:25Z",
       "side": 1,
       "message": "Nit: Extra spaces between the {} here as well",
+      "range": {
+        "startLine": 6,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 33
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95bc49a_dddc3fde",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f6bb2e_9fd3e5b4",
       "range": {
         "startLine": 6,
         "startChar": 18,
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de767cb_445b205e",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf385ae3_972f7b79",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 53
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf565bc8_b2d83ec9",
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce373e9_cd56b841",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "also removing this part (I moved it into Radio Description)",
+      "parentUuid": "cf565bc8_b2d83ec9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 66
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce29d6bb_229bca7e",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-08-11T21:51:25Z",
       "side": 1,
       "message": "Nit: I think there\u0027s one extra level of indent here then expected.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723d3b33_ac9a3d61",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce29d6bb_229bca7e",
       "range": {
         "startLine": 31,
         "startChar": 0,
