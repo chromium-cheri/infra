@@ -183,7 +183,8 @@ def _GetFeatureCoveragePerFile(postsubmit_report, interesting_lines_per_file):
             'name': 'line',
             'total': total,
             'covered': covered
-        }]
+        }],
+        'revision': postsubmit_report.gitiles_commit.revision
     }
   return coverage_per_file, files_with_missing_coverage
 
