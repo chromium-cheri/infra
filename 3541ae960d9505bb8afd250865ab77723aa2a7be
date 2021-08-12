@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d8cc99_19926d72",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T17:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be296033_c995952b",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a8f6e7_f951e8b4",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eabab56_e1d677a9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T17:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a8f6e7_f951e8b4",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "accd4776_c21e1612",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-10T22:48:34Z",
       "side": 1,
       "message": "Nit: \n\nAdd `: React.ReactElement` type annotation. (TypeScript gives warnings when type annotations are missing)",
+      "range": {
+        "startLine": 67,
+        "startChar": 96,
+        "endLine": 67,
+        "endChar": 97
+      },
+      "revId": "3541ae960d9505bb8afd250865ab77723aa2a7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197bc3bf_51571d8b",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1510787
+      },
+      "writtenOn": "2021-08-12T17:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "accd4776_c21e1612",
       "range": {
         "startLine": 67,
         "startChar": 96,
