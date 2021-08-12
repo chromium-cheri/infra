@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf14a2_841dfb65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-12T08:15:59Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f862b5f1_dee70559",
+      "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f659c66e_7c8a1da1",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "mark as unresolved",
       "parentUuid": "da51c691_ac0b985f",
+      "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b254457_5f348db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-08-12T08:15:59Z",
+      "side": 1,
+      "message": "I planned something like this:\n 1) Send this CL for review.\n 2) Get it reviewed and approved without submitting.\n 3) Merge this CL into Swarming codebase as feature branch.\n 4) Build and deploy feature branch to Swarming dev.\n 5) Confirm there is no change to schema and metrics are visible in Monarch.\n 6) Merge this CL into Swarming main.\n 7) Deploy to Swarming prod and confirm if metrics are visible in Monarch.\n 8) Communicate this more broadly eg. g/luci-releases\n 9) After 1-2 days submit this CL.",
+      "parentUuid": "80db73a5_e615d44d",
       "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
