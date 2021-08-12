@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "460c91ee_4b472c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-08-12T09:03:48Z",
+      "side": 1,
+      "message": "thank you, but markdown is not supported in gerrit description.",
+      "parentUuid": "6cbf14a2_841dfb65",
+      "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f659c66e_7c8a1da1",
