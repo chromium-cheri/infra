@@ -50,6 +50,24 @@
       "message": "What\u0027s the testing plan? The change of this CL will be auto-deployed to python apps, some of which run in bare metal machines, and some of which run in GAE.",
       "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80db73a5_e615d44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-08-12T06:38:09Z",
+      "side": 1,
+      "message": "mark as unresolved",
+      "parentUuid": "da51c691_ac0b985f",
+      "revId": "c85ddab328d7a0a9ed125c10c3785cdde332fc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
