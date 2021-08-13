@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b09e46_d2bdcd98",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T01:24:32Z",
+      "side": 1,
+      "message": "I was a little confused at the nomenclature here so I renamed it. Let me know if you think it should be otherwise.",
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
