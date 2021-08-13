@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e9bf0d_7ce866a9",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T17:42:04Z",
+      "side": 1,
+      "message": "\"So, a range over part of a line will have start_line equal to end_line; however a range with end_line set to 5 and end_character equal to 0 will not include any characters on line 5,\"\n\nI think end_character is implicitly set to the character at the end of the line so what we currently have is correct? At least it works for us the whole time.",
+      "parentUuid": "91fcb9cc_c00bf173",
+      "range": {
+        "startLine": 301,
+        "startChar": 14,
+        "endLine": 301,
+        "endChar": 42
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "94150163_49701ff7",
