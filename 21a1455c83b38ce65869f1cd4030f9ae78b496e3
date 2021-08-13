@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b31d5b4_5df63b62",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-13T17:34:07Z",
+      "side": 1,
+      "message": "If that helps I can extract it as lib and others CLIs will use it.",
+      "parentUuid": "e0d04e2d_97a0be46",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc0788b6_b0ee28ed",
         "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-13T17:21:27Z",
       "side": 1,
       "message": "who owns this when many folks are running this cli on the same drone?\n\nhow do they know someone else isn\u0027t in mid pull/exec",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5d1a28_c1132fa1",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-13T17:34:07Z",
+      "side": 1,
+      "message": "I think removing the docker image has to addressed separately from one CLI as several request can use it, right.\n\nThis is only removing container created, not image. Every time when you run image it creates container. To stop/start containre you need to know id or name. Based on that one DUT is used by one task/test per time we safe as we do not have any overlap by names or ids. Plus we do not share this data between executions.\n\nThe sort version we safe to delete what we created but not what we pulled.",
+      "parentUuid": "dc0788b6_b0ee28ed",
       "range": {
         "startLine": 83,
         "startChar": 17,
@@ -163,6 +211,30 @@
       "writtenOn": "2021-08-13T17:21:27Z",
       "side": 1,
       "message": "can we label with something else\n\n\"default\"",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04929c27_7353e10f",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-13T17:34:07Z",
+      "side": 1,
+      "message": "right. will update with next patch. That is just preview version of usage to be sure everything looks right in flow which we expect.",
+      "parentUuid": "4ea67834_151a243e",
       "range": {
         "startLine": 31,
         "startChar": 41,
