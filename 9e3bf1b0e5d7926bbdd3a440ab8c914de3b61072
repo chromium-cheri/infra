@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0286e3_7d0d3dda",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ecba7e_b96e2a33",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e97a4093_ebbbe527",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-13T05:52:32Z",
       "side": 1,
       "message": "^OSX.\n\nWe don\u0027t want to warn OSXABC.Histogram about this.",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58a65cd_524a9e7e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97a4093_ebbbe527",
       "range": {
         "startLine": 66,
         "startChar": 47,
@@ -111,6 +159,30 @@
       "writtenOn": "2021-08-13T05:52:32Z",
       "side": 1,
       "message": "Add a logging statement here like others did for better debugging.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 51
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c182e2e_1fb92c73",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691cd9fe_76acf3cc",
       "range": {
         "startLine": 295,
         "startChar": 0,
@@ -194,6 +266,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d05746a_99aa9c24",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Hmm that is weird. I will add the +1 to be safe",
+      "parentUuid": "235a475e_d61586f3",
+      "range": {
+        "startLine": 301,
+        "startChar": 14,
+        "endLine": 301,
+        "endChar": 42
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "94150163_49701ff7",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
         "patchSetId": 3
@@ -238,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181333d3_146b550d",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419811a9_17f40728",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 89
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df313096_04c1662f",
@@ -251,6 +371,30 @@
       "writtenOn": "2021-08-13T05:52:32Z",
       "side": 1,
       "message": "This one is good except that you don\u0027t need two histograms and instead of changing the units which seems unlikely, I\u0027d change the expires_after which is more align with the real world example.",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 147
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0f4670_45a64dca",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df313096_04c1662f",
       "range": {
         "startLine": 655,
         "startChar": 0,
@@ -284,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcc3269_a3a80ef4",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f6b3d3_769c425e",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 80
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d9fea6_9beb1369",
@@ -297,6 +465,30 @@
       "writtenOn": "2021-08-13T05:52:32Z",
       "side": 1,
       "message": "%nit: You should put your name in the testing example.",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 1
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1477f45_217822e8",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1518632
+      },
+      "writtenOn": "2021-08-13T22:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d9fea6_9beb1369",
       "range": {
         "startLine": 672,
         "startChar": 0,
