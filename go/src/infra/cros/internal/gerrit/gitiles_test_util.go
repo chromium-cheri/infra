@@ -55,3 +55,26 @@ func (m RefsRequestMatcher) String() string {
 func RefsRequestEq(req *gitilespb.RefsRequest) gomock.Matcher {
 	return RefsRequestMatcher{req}
 }
+
+type ListRequestMatcher struct {
+	req *gitilespb.ListRequest
+}
+
+func (m ListRequestMatcher) Matches(x interface{}) bool {
+	req, ok := x.(*gitilespb.ListRequest)
+	if !ok {
+		return false
+	}
+	return m.req.GetProject() == req.GetProject() &&
+		m.req.GetPath() == req.GetPath() &&
+		m.req.GetCommittish() == req.GetCommittish()
+}
+
+func (m ListRequestMatcher) String() string {
+	return fmt.Sprintf("project: %s, path: %s, committish: %s",
+		m.req.GetProject(), m.req.GetPath(), m.req.GetCommittish())
+}
+
+func ListRequestEq(req *gitilespb.ListRequest) gomock.Matcher {
+	return ListRequestMatcher{req}
+}

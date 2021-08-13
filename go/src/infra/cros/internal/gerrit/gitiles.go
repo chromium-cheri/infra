@@ -256,3 +256,21 @@ func (c *Client) Projects(ctx context.Context, host string) ([]string, error) {
 	}
 	return resp.GetProjects(), err
 }
+
+// List returns a list of files/directories for a given host/project/ref/path.
+func (c *Client) List(ctx context.Context, host, project, ref, path string) ([]string, error) {
+	gc, err := c.getHostClient(host)
+	if err != nil {
+		return nil, err
+	}
+	req := &gitilespb.ListRequest{
+		Project:    project,
+		Committish: ref,
+		Path:       path,
+	}
+	resp, err := gc.List(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp.GetFiles(), err
+}
