@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3907bcf3_8ce52a01",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "Think would be simpler to use a type Expression interface{} and dispaching based on concrete constant/symbol/func types\n\n type Blah interface {\n   isBlah()\n }\n \n type SomeBlah struct{}",
+      "revId": "acfec6399ccf0b05740c809beddb69ab45f18e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfe8660_760f01d1",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "few more test cases? parsing symbol/string, multi level expr?",
+      "revId": "acfec6399ccf0b05740c809beddb69ab45f18e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "965e8ce1_ed1f7d3c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery/datastorequery.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "easier to read as\n\n if blah \u003d\u003d foo {} else {}",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d585531f_86a1042c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery/datastorequery.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "needs comment, e.g. example for what tail.tail.symbol is",
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5323abe0_2fdb291b",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery/datastorequery.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "Recommend exporting an IsComparison() instead",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99477bb_756083c4",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "Better package name?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b7bdd8_7ea410dc",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "constants redundant?",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0a847a_cd3c41c7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "Use gogen for this\n\nhttps://pkg.go.dev/golang.org/x/tools/cmd/stringer",
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7113acbc_5a3a856b",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "redundant true",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae071fdc_72311d26",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "If there\u0027s only one case, better to use a type assertion directly",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 6
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d919eb1_ea650a61",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "Suggest\n\n switch {\n case c.Function \u003d\u003d \"_\u0026\u0026_\":\n case Comparisons[c.Function]:\n default:\n }",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 9
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8404b4b7_af9bf6f4",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression/expression.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T00:48:34Z",
+      "side": 1,
+      "message": "avoid output parameters\n\ne.g. foo \u003d append(foo, blah)",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
