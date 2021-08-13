@@ -3,6 +3,69 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cae11f1e_f4fbd7e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "LGTM % nits, thanks! Impressive! 😊",
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ecba7e_b96e2a33",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "Maybe osxNamespace is more accurate?",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97a4093_ebbbe527",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "^OSX.\n\nWe don\u0027t want to warn OSXABC.Histogram about this.",
+      "range": {
+        "startLine": 66,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d4b09e46_d2bdcd98",
         "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
         "patchSetId": 3
@@ -14,6 +77,144 @@
       "writtenOn": "2021-08-13T01:24:32Z",
       "side": 1,
       "message": "I was a little confused at the nomenclature here so I renamed it. Let me know if you think it should be otherwise.",
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691cd9fe_76acf3cc",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "Add a logging statement here like others did for better debugging.",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 51
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94150163_49701ff7",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "I think what we have right now is pretty good, thanks! But I have a few suggestions:",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 30
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419811a9_17f40728",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "For this one, we don\u0027t need an existing OSX histogram to test. What you will need is a namespace/add_deprecated_namespace.xml in testdata, no prevdata and you don\u0027t need the patch which will look like:\n\n```\nresults :\u003d analyzeHistogramTestFile(t, \"namespace/add_deprecated_namespace.xml\", patchPath, inputDir)\n```",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 89
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df313096_04c1662f",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "This one is good except that you don\u0027t need two histograms and instead of changing the units which seems unlikely, I\u0027d change the expires_after which is more align with the real world example.",
+      "range": {
+        "startLine": 655,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 147
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f6b3d3_769c425e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "This one is good except that I don\u0027t think we need two histograms. Just:\n\n```\n\u003chistogram-configuration\u003e\n    \u003chistograms\u003e\n        \u003chistogram name\u003d\"OSX.Histogram1\" units\u003d\"units\" expires_after\u003d\"2019-07-30\"\u003e\n            \u003cowner\u003edinata@google.com\u003c/owner\u003e\n            \u003cowner\u003echrome-metrics-team@google.com\u003c/owner\u003e\n            \u003csummary\u003e This is a summary \u003c/summary\u003e\n        \u003c/histogram\u003e\n    \u003c/histograms\u003e\n\u003c/histogram-configuration\u003e\n```\n\n-\u003e \n\n```\n\u003chistogram-configuration\u003e\n    \u003chistograms\u003e\n        \u003chistogram name\u003d\"OSX.Histogram1\" units\u003d\"units\" expires_after\u003d\"2019-07-30\"\u003e\n            \u003cobsolete\u003e\n                Deprecated as of 07/2019. Now using Mac.Histogram1.\n            \u003c/obsolete\u003e\n            \u003cowner\u003edinata@google.com\u003c/owner\u003e\n            \u003cowner\u003echrome-metrics-team@google.com\u003c/owner\u003e\n            \u003csummary\u003e This is a summary \u003c/summary\u003e\n        \u003c/histogram\u003e\n    \u003c/histograms\u003e\n\u003c/histogram-configuration\u003e\n```",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 80
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d9fea6_9beb1369",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1294186
+      },
+      "writtenOn": "2021-08-13T05:52:32Z",
+      "side": 1,
+      "message": "%nit: You should put your name in the testing example.",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 1
+      },
       "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
