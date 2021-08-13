@@ -22,6 +22,29 @@
       },
       "revId": "63231e1721c5b38155e4942dacfc5cf77d269ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "004392e5_4a3de874",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-13T18:11:31Z",
+      "side": 1,
+      "message": "Nit: don\u0027t need to use this else clause.",
+      "range": {
+        "startLine": 530,
+        "startChar": 4,
+        "endLine": 530,
+        "endChar": 10
+      },
+      "revId": "63231e1721c5b38155e4942dacfc5cf77d269ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
