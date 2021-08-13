@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140abc38_9910281b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/cmd/prejob.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-13T15:35:34Z",
+      "side": 1,
+      "message": "nit:typo",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "63231e1721c5b38155e4942dacfc5cf77d269ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
