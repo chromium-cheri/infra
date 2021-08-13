@@ -172,6 +172,24 @@
       "message": "Are the fatal log messages always on a single line?\n\nWould it be better to just match both expressions against the whole log and take the match with the lowest index?",
       "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c884a3d_da932894",
+        "filename": "go/src/infra/tools/result_adapter/gtest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-13T08:20:59Z",
+      "side": 1,
+      "message": "The examples I\u0027ve seen have been pretty good about being on one line. Usually the following lines are then stack trace (in case of Check failed:).\n\nOther suggestion actioned.",
+      "parentUuid": "20727544_88edc51d",
+      "revId": "145cf07c39767fe24c3baf0e569d017ac2ca4e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
