@@ -111,8 +111,23 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	if err != nil {
 		log.Printf("provision: failed to get pre-provision builder path, %s", err)
 	}
-	// Only provision the OS if the DUT is not on the requested OS.
+	// Only provision the OS if:
+	//  - the DUT is not on the requested OS.
+	//  - the force marker exists on the DUT.
+	shouldProvision := false
 	if builderPath != p.targetBuilderPath {
+		log.Printf("Going to provision DUT from %s to %s", builderPath, p.targetBuilderPath)
+		shouldProvision = true
+	}
+	if shouldForceProvision(p.c) {
+		if !shouldProvision {
+			log.Printf("Going to force provision to %s", p.targetBuilderPath)
+			shouldProvision = true
+		} else {
+			log.Printf("Ignoring force provision as already provisioning")
+		}
+	}
+	if shouldProvision {
 		t := time.Now()
 		if err := p.provisionOS(ctx); err != nil {
 			setError(newOperationError(
@@ -440,7 +455,17 @@ func getBuilderPath(c *ssh.Client) (string, error) {
 }
 
 func isStatefulCorrupt(c *ssh.Client) bool {
-	exists, err := runCmdOutput(c, "if [ -f /mnt/stateful_partition/.corrupt_stateful ]; then echo found; fi")
-	// Treat failure as stateful being corrupt for sanity.
+	return fileExists(c, "/mnt/stateful_partition/.corrupt_stateful")
+}
+
+func shouldForceProvision(c *ssh.Client) bool {
+	return fileExists(c, "/mnt/stateful_partition/.force_provision")
+}
+
+// fileExists finds the file on the DUT, failures are treated as the file missing.
+func fileExists(c *ssh.Client, path string) bool {
+	exists, err := runCmdOutput(c,
+		fmt.Sprintf("if [ -f %s ]; then echo found; fi", path))
+	// Treat failure as file missing.
 	return err != nil || exists != ""
 }
