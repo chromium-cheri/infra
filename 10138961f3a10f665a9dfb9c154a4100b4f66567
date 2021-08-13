@@ -1,0 +1,524 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e78eff7_27ba6bd4",
+        "filename": "go/src/infra/cros/karte/api/action.pb.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Separate CL for protoc changes",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b88994_e132b357",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "rename to datastore_query.go for readability",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61580e6f_e630a1ed",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "s/e/conjuncts/ to make the name more useful/self documenting",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb076dcb_ab9d4c85",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "I recommend being mindful of what error messages you build up, especially since this will get exposed to gRPC clients who pass in unsupported/incorrect filter strings.\n\nFor example, I think the error would end up like `list actions: apply conditions: validate comparison: field is not identifier` which is not very helpful.\n\nAn ideal error would look like `apply filter \"1 \u003c 2\": field 1 is not an identifier` (omitting the `list action` because the gRPC client, which may not be Go, already knows it called the ListActions RPC).\n\nGenerally speaking, you should be conscious at the package public API level what error values you are returning.  That means that you need to make conscious decisions in your package internal functions about what annotations you are adding, and which values to include where when formatting errors.",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e87cd80_6c54d8fe",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Suggest making this a type with an ApplyToQuery() method.",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079d1b5c_92058113",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Use field names for the struct literals, otherwise hard to read",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99c7fee_b3c025fb",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Not testing expected output?",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a96e59_c76e1cff",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Put this comment closer to the referenced type",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cb9565_b690bd51",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Better to move the value-specific description to each value\u0027s comment below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f61a6b_26d1c262",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Run gofmt",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9121b7d5_c4ff0493",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Better to export an IsComparisons() function than a map which is an implementation detail (e.g., what if cel package exposes a canonical way to enumerate comparison functions?  The former API can be adapted transparently.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f386e8_60800eeb",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "prefer (ok bool) over error for cases like this, where the error doesn\u0027t provide meaningful additional context compared to a bool.  You could also use `Arity() int` since the `GetKind()` method already exposes whether the expression is an application.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb303df6_37777b75",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "s/golang/Go/\n\nAlthough the description sounds semantically incorrect, this is not a Go constant but rather a CEL literal value (or a filterexp literal value)",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9290c4_59447ec6",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "should mention CEL query and only a subset being supported\n\nshould explicitly mention empty expression behavior",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4b0b38_e9782202",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "include input string",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaab3e1_14f2bbb9",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "idiomatic to declare as\n\n var out []Expression",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660c724b_dd7b2ca6",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "be consistent stack vs hopper",
+      "range": {
+        "startLine": 130,
+        "startChar": 93,
+        "endLine": 130,
+        "endChar": 98
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef2fde0_cae5f48a",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "for len(hopper) !\u003d 0",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0523db1_436eef4b",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "NewApplication?  Be consistent",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d3e893_efb5cd54",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "Can use type assertion over switch",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4a4d25_ec17ada0",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "do\n\n newExpr :\u003d \u0026Application{\n  Head: e.Function,\n }",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60d89b0_fddb4282",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "More consistent if this returned a NewConstant() Expression directly",
+      "range": {
+        "startLine": 245,
+        "startChar": 47,
+        "endLine": 245,
+        "endChar": 58
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d260052f_e9d69ea4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "still used?",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d2c362_3998c691",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "nit: prefer New over Make for constructors\n\nDoes this need to be exported?",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 9
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ec2e6b_49a894ff",
+        "filename": "go/src/infra/cros/karte/internal/frontend/list_actions_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "nit: more readable to make these struct literals one line",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e2493f_107346a8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/list_actions_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-13T21:44:01Z",
+      "side": 1,
+      "message": "suggest actually testing the filtering, change one of these kinds",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
