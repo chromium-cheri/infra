@@ -1,0 +1,16 @@
+diff --git a/namespace/add_deprecated_namespace.xml b/namespace/add_deprecated_namespace.xml
+index f42f713..00bea5a 100644
+--- a/namespace/add_deprecated_namespace.xml
++++ b/namespace/add_deprecated_namespace.xml
+@@ -5,5 +5,10 @@
+             <owner>chrome-metrics-team@google.com</owner>
+             <summary> This is a summary </summary>
+         </histogram>
++        <histogram name="OSX.Histogram2" units="units" expires_after="2019-12-30">
++            <owner>dinata@google.com</owner>
++            <owner>chrome-metrics-team@google.com</owner>
++            <summary> This is a summary </summary>
++        </histogram>
+     </histograms>
+ </histogram-configuration>
+\ No newline at end of file

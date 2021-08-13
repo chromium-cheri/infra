@@ -1,0 +1,17 @@
+<histogram-configuration>
+    <histograms>
+        <histogram name="OSX.Histogram1" units="units" expires_after="2019-07-30">
+            <obsolete>
+                Deprecated as of 07/2019. Now using Mac.Histogram1.
+            </obsolete>
+            <owner>dinata@google.com</owner>
+            <owner>chrome-metrics-team@google.com</owner>
+            <summary> This is a summary </summary>
+        </histogram>
+        <histogram name="OSX.Histogram2" units="units" expires_after="2019-07-30">
+            <owner>dinata@google.com</owner>
+            <owner>chrome-metrics-team@google.com</owner>
+            <summary> This is a summary </summary>
+        </histogram>
+    </histograms>
+</histogram-configuration>
