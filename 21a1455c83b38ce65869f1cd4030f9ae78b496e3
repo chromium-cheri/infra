@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e4d263_b6b841e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "I have a few comments, but I think we should have somebody that have more experience with docker as one of the reviewers.\n\nThanks.\n",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d04e2d_97a0be46",
@@ -78,6 +95,23 @@
         "endLine": 7,
         "endChar": 14
       },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab33ac06_a7eeb212",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "Where does the log go? stdout?",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +188,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e387e889_2bd99d37",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "Should we use container id instead of container name?",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9721d65_46f97b39",
         "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
         "patchSetId": 3
@@ -171,6 +222,57 @@
         "endLine": 134,
         "endChar": 29
       },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c12b0b_4d184b17",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "Is it possible to have multiple ports opened for a container?\n\n$ docker port \u003ccontainer\u003e\n\n5678/tcp -\u003e 0.0.0.0:4321\n8765/tcp -\u003e 0.0.0.0:1234\n\nIf it is not allowed, this function should check for the case.\nIf it is allowed, this function should return map[string]string which is a mapping btweened private port and publish port.\n\nOr, we need add a port argument in the function \n\n$ docker port test 5678\n\n0.0.0.0:4321",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91754e41_6d657631",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "I think we should have a library like this.\n\nhttps://source.corp.google.com/chromeos_public/src/platform/tast-tests/src/chromiumos/tast/common/testexec/testexec.go\n\nWe need a way to specify timeout for executing command. \n\nMaybe it is not within scope for this CL. I think adding a comment of TODO will be better.",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f46937_50d22ba9",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "I don\u0027t think we should print to stdout.",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +343,40 @@
         "endLine": 31,
         "endChar": 49
       },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2170c02_e0a51aef",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "Too dense. Please add a blank line after defer.",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44eee60c_0e6251a8",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-08-13T18:43:45Z",
+      "side": 1,
+      "message": "Log it instead of printing to standout.",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
