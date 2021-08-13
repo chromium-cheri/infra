@@ -36,7 +36,7 @@ const (
 )
 
 var (
-	projectRegexp = regexp.MustCompile(`(?P<program>[a-z]+)/(?P<project>[a-z]+)`)
+	projectRegexp = regexp.MustCompile(`(?P<program>[a-z]+)/(?P<project>[a-z]+)?`)
 )
 
 type projectBuildspec struct {
@@ -69,7 +69,9 @@ func cmdProjectBuildspec(authOpts auth.Options) *subcommands.Command {
 			b.Flags.BoolVar(&b.force, "force", false,
 				"Existing buildspecs will not be regenerated unless --force is set")
 			b.Flags.Var(luciflag.CommaList(&b.projects), "projects",
-				"Name of the project(s) to create the project-specific buildspec for, e.g. galaxy/milkyway")
+				"Name of the project(s) (e.g. galaxy/milkyway) to create buildspecs for."+
+					" If only the program is specified (e.g. galaxy/), all projects"+
+					" for that program will be used. e.g. galaxy/ or galaxy/milkyway")
 			return b
 		}}
 }
@@ -157,54 +159,102 @@ func parseProject(project string) (string, string, error) {
 	return toks[1], toks[2], nil
 }
 
-func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient *gerrit.Client) error {
-	ctx := context.Background()
+// getProjects filters allProjects for only the projects associated with the
+// specified program.
+func getProjects(program string, allProjects []string) []string {
+	projects := []string{}
+	prefix := fmt.Sprintf("chromeos/project/%s/", program)
+	for _, project := range allProjects {
+		if strings.HasPrefix(project, prefix) {
+			projects = append(projects, strings.TrimPrefix(project, "chromeos/project/"))
+		}
+	}
+	return projects
+}
+
+func (b *projectBuildspec) findBuildspecs(ctx context.Context, gerritClient *gerrit.Client) ([]string, error) {
 	// Find buildspecs.
+	if len(b.watchPaths) == 0 {
+		return []string{b.buildspec}, nil
+	}
 	var buildspecs []string
-	if len(b.watchPaths) > 0 {
-		for _, watchPath := range b.watchPaths {
-			dirs, err := gerritClient.ListFiles(ctx, chromeExternalHost,
-				externalManifestVersionsProject, "HEAD", watchPath)
+	for _, watchPath := range b.watchPaths {
+		dirs, err := gerritClient.ListFiles(ctx, chromeExternalHost,
+			externalManifestVersionsProject, "HEAD", watchPath)
+		if err != nil {
+			return nil, err
+		}
+		for _, dir := range dirs {
+			mstone, err := strconv.Atoi(dir)
 			if err != nil {
-				return err
+				LogErr("dir %s in %s is not a mstone, skipping...", dir, watchPath)
+				continue
 			}
-			for _, dir := range dirs {
-				mstone, err := strconv.Atoi(dir)
+			if mstone >= b.minMilestone {
+				mstoneDir := filepath.Join(watchPath, dir)
+				contents, err := gerritClient.ListFiles(ctx, chromeExternalHost,
+					externalManifestVersionsProject, "HEAD", mstoneDir)
 				if err != nil {
-					LogErr("dir %s in %s is not a mstone, skipping...", dir, watchPath)
-					continue
+					return nil, err
 				}
-				if mstone >= b.minMilestone {
-					mstoneDir := filepath.Join(watchPath, dir)
-					contents, err := gerritClient.ListFiles(ctx, chromeExternalHost,
-						externalManifestVersionsProject, "HEAD", mstoneDir)
-					if err != nil {
-						return err
-					}
-					for _, file := range contents {
-						buildspecs = append(buildspecs, filepath.Join(mstoneDir, file))
-					}
+				for _, file := range contents {
+					buildspecs = append(buildspecs, filepath.Join(mstoneDir, file))
 				}
 			}
 		}
-	} else {
-		buildspecs = []string{b.buildspec}
 	}
+	return buildspecs, nil
+}
+
+func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient *gerrit.Client) error {
+	ctx := context.Background()
+	buildspecs, err := b.findBuildspecs(ctx, gerritClient)
+	if err != nil {
+		return err
+	}
+
+	// Resolve projects for specified programs.
+	var allProjects []string
+	projects := []string{}
 	for _, proj := range b.projects {
+		program, project, err := parseProject(proj)
+		// Just a program was specified (e.g. galaxy/), find all projects.
+		if project == "" {
+			if len(allProjects) == 0 {
+				LogOut("a program (%s) was specified, fetching all projects for %s...", proj, chromeInternalHost)
+				allProjects, err = gerritClient.Projects(ctx, chromeInternalHost)
+				if err != nil {
+					return errors.Annotate(err, "failed to fetch all projects").Err()
+				}
+			}
+			projects = getProjects(program, allProjects)
+		} else {
+			projects = append(projects, proj)
+		}
+	}
+
+	// Iterate through all projects/programs and create buildspecs.
+	var errs []error
+	for _, proj := range projects {
 		program, project, err := parseProject(proj)
 		if err != nil {
 			return err
 		}
 		if err := CreateProjectBuildspecs(program, project, buildspecs, b.force, gsClient, gerritClient); err != nil {
-			return err
+			errs = append(errs, err)
 		}
 	}
-	return nil
+	if len(errs) == 0 {
+		return nil
+	}
+	return errors.NewMultiError(errs...)
 }
 
 // CreateProjectBuildspec creates a project/program-specific buildspec as
 // outlined in go/per-project-buildspecs.
 func CreateProjectBuildspecs(program, project string, buildspecs []string, force bool, gsClient gs.Client, gerritClient *gerrit.Client) error {
+	logPrefix := fmt.Sprintf("%s/%s", program, project)
+
 	// Aggregate buildspecs by milestone.
 	buildspecsByMilestone := make(map[int][]string)
 	for _, buildspec := range buildspecs {
@@ -258,10 +308,10 @@ func CreateProjectBuildspecs(program, project string, buildspecs []string, force
 				project, releaseBranch, "local_manifest.xml")
 			if err != nil {
 				if project == programProject {
-					LogErr("couldn't load local_manifest.xml for %s, it may not exist for the program so skipping...", project)
+					LogErr("%s: couldn't load local_manifest.xml, it may not exist for the program so skipping...", logPrefix)
 					continue
 				}
-				return errors.Annotate(err, "error loading tip-of-branch manifest").Err()
+				return errors.Annotate(err, "%s: error loading tip-of-branch manifest", logPrefix).Err()
 			}
 		}
 
@@ -295,8 +345,8 @@ func CreateProjectBuildspecs(program, project string, buildspecs []string, force
 				files, err := gsClient.List(ctx, uploadPath.Bucket(), uploadPath.Filename())
 				if !force && err == nil && len(files) > 0 {
 					// This is an optimization check so don't really care if there's an error.
-					LogOut("%s already exists for %s/%s, will not regenerate unless --force is set",
-						buildspec, program, project)
+					LogOut("%s: %s already exists, will not regenerate unless --force is set",
+						logPrefix, buildspec)
 					continue
 				}
 
@@ -308,7 +358,8 @@ func CreateProjectBuildspecs(program, project string, buildspecs []string, force
 				if err := manifestutil.PinManifestFromManifest(localManifest, buildspecManifest); err != nil {
 					switch err.(type) {
 					case manifestutil.MissingProjectsError:
-						LogOut("missing projects in reference manifest, leaving unpinned: %s", err.(manifestutil.MissingProjectsError).MissingProjects)
+						LogOut("%s: missing projects in reference manifest, leaving unpinned: %s", logPrefix,
+							err.(manifestutil.MissingProjectsError).MissingProjects)
 					default:
 						return err
 					}
@@ -323,7 +374,7 @@ func CreateProjectBuildspecs(program, project string, buildspecs []string, force
 				if err := gsClient.WriteFileToGS(uploadPath, localManifestRaw); err != nil {
 					return err
 				}
-				LogOut("wrote buildspec to %s\n", string(uploadPath))
+				LogOut("%s: wrote buildspec to %s\n", logPrefix, string(uploadPath))
 			}
 		}
 	}
