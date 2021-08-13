@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fdc80a_d924cb4e",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery/datastorequery.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-13T17:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965e8ce1_ed1f7d3c",
+      "range": {
+        "startLine": 21,
+        "startChar": 10,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "16e5314944e602fd1108b523f57ff84d63aeb9e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d585531f_86a1042c",
