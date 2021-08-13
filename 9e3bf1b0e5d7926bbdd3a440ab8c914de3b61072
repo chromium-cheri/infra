@@ -121,6 +121,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fcb9cc_c00bf173",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-13T17:35:29Z",
+      "side": 1,
+      "message": "If you intend to make a comment against the entire line, I think it should be `int32(meta.HistogramLineNum)` instead because according to https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#comment-range , the end position is exclusive.",
+      "range": {
+        "startLine": 301,
+        "startChar": 14,
+        "endLine": 301,
+        "endChar": 42
+      },
+      "revId": "9e3bf1b0e5d7926bbdd3a440ab8c914de3b61072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "94150163_49701ff7",
