@@ -90,6 +90,39 @@ func TestHistogramsCheck(t *testing.T) {
 	patchFile.Close()
 	defer os.Remove(patchPath)
 
+	Convey("Analyze XML file with added histogram with a deprecated namespace>", t, func() {
+		results := analyzeHistogramTestFile(t, "namespace/add_deprecated_namespace.xml", "prevdata/add_deprecated_namespace.patch", "prevdata/src")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:             category + "/Namespace",
+				Message:              macNamespaceDeprecationError,
+				StartLine:            8,
+				EndLine:              8,
+				Path:                 "namespace/add_deprecated_namespace.xml",
+				ShowOnUnchangedLines: true,
+			},
+		})
+	})
+
+	Convey("Analyze XML file with a change in a histogram with a deprecated namespace>", t, func() {
+		results := analyzeHistogramTestFile(t, "namespace/change_deprecated_namespace.xml", "prevdata/change_deprecated_namespace.patch", "prevdata/src")
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:             category + "/Namespace",
+				Message:              macNamespaceDeprecationError,
+				StartLine:            8,
+				EndLine:              8,
+				Path:                 "namespace/change_deprecated_namespace.xml",
+				ShowOnUnchangedLines: true,
+			},
+		})
+	})
+
+	Convey("Analyze XML file with no errors: made histogram obsolete>", t, func() {
+		results := analyzeHistogramTestFile(t, "namespace/delete_deprecated_namespace.xml", "prevdata/delete_deprecated_namespace.patch", "prevdata/src")
+		So(results, ShouldBeNil)
+	})
+
 	// ENUM tests
 
 	Convey("Analyze XML file with no errors: single element enum with baseline", t, func() {
@@ -502,12 +535,74 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:             category + "/Units",
-				Message:              unitsMicrosecondsWarning,
+				Message:              unitsHighResolutionWarning,
 				StartLine:            3,
 				EndLine:              3,
 				StartChar:            42,
 				EndChar:              62,
 				Path:                 "units/microseconds_bad_summary.xml",
+				ShowOnUnchangedLines: true,
+			},
+		})
+	})
+
+	Convey("Analyze XML file no errors, units of us, all users", t, func() {
+		results := analyzeHistogramTestFile(t, "units/us_all_users.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file no errors, units of us, high-resolution", t, func() {
+		results := analyzeHistogramTestFile(t, "units/us_high_res.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file no errors, units of us, low-resolution", t, func() {
+		results := analyzeHistogramTestFile(t, "units/us_low_res.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file with error: units of us, bad summary", t, func() {
+		results := analyzeHistogramTestFile(t, "units/us_bad_summary.xml", patchPath, inputDir)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:             category + "/Units",
+				Message:              unitsHighResolutionWarning,
+				StartLine:            3,
+				EndLine:              3,
+				StartChar:            42,
+				EndChar:              52,
+				Path:                 "units/us_bad_summary.xml",
+				ShowOnUnchangedLines: true,
+			},
+		})
+	})
+
+	Convey("Analyze XML file no errors, units of usec, all users", t, func() {
+		results := analyzeHistogramTestFile(t, "units/usec_all_users.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file no errors, units of usec, high-resolution", t, func() {
+		results := analyzeHistogramTestFile(t, "units/usec_high_res.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file no errors, units of usec, low-resolution", t, func() {
+		results := analyzeHistogramTestFile(t, "units/usec_low_res.xml", patchPath, inputDir)
+		So(results, ShouldBeNil)
+	})
+
+	Convey("Analyze XML file with error: units of usec, bad summary", t, func() {
+		results := analyzeHistogramTestFile(t, "units/usec_bad_summary.xml", patchPath, inputDir)
+		So(results, ShouldResemble, []*tricium.Data_Comment{
+			{
+				Category:             category + "/Units",
+				Message:              unitsHighResolutionWarning,
+				StartLine:            3,
+				EndLine:              3,
+				StartChar:            42,
+				EndChar:              54,
+				Path:                 "units/usec_bad_summary.xml",
 				ShowOnUnchangedLines: true,
 			},
 		})
