@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1fcb0e_76143dfb",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:32:43Z",
+      "side": 1,
+      "message": "Can we make this so you always have to specify program/project but the project can be a wildcard (or perhaps regex).  Then it\u0027s consistent that you always do program/project-ish and do a matching operation to enumerate the actual projects.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "d6f084766e531de7059ee7a05e811bf83f88dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d579720_c734964d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:32:43Z",
+      "side": 1,
+      "message": "Let\u0027s move the project path to a const",
+      "range": {
+        "startLine": 166,
+        "startChar": 24,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "d6f084766e531de7059ee7a05e811bf83f88dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
