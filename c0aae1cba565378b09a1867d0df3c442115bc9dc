@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8f3d11_c9c1c514",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:29:52Z",
+      "side": 1,
+      "message": "We have program/projects with hyphens in the name too (veyron-pinky notably)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 78
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caac9e63_15af47c5",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:29:52Z",
+      "side": 1,
+      "message": "spell out milestone",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3345cb_77492b50",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:29:52Z",
+      "side": 1,
+      "message": "nit: this is the default behavior",
+      "range": {
+        "startLine": 219,
+        "startChar": 68,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7baf38d_220317b5",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:29:52Z",
+      "side": 1,
+      "message": "Is this for the sync-up with chrome?  Sucks we have to special case this forever...",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 92
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409edf80_b65e3023",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-14T17:29:52Z",
+      "side": 1,
+      "message": "path.Join for paranoia\u0027s-sake",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 65
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
