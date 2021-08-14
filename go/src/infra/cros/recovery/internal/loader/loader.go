@@ -8,6 +8,7 @@ package loader
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 
 	"go.chromium.org/luci/common/errors"
@@ -37,9 +38,11 @@ func LoadConfiguration(ctx context.Context, r io.Reader) (*planpb.Configuration,
 	if err := json.Unmarshal(data, &config); err != nil {
 		return nil, errors.Annotate(err, "load configuration").Err()
 	}
-	for _, p := range config.GetPlans() {
+
+	for pName, p := range config.GetPlans() {
 		createMissingActions(p, p.GetCriticalActions())
 		for _, a := range p.GetActions() {
+
 			createMissingActions(p, a.GetConditions())
 			createMissingActions(p, a.GetDependencies())
 			createMissingActions(p, a.GetRecoveryActions())
@@ -47,9 +50,65 @@ func LoadConfiguration(ctx context.Context, r io.Reader) (*planpb.Configuration,
 		if err := setAndVerifyExecs(p); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 		}
+
+		// check for cycle in dependency
+		if err := checkCycle(p); err != nil {
+			return nil, errors.Annotate(err, "load configuration: of %s", pName).Err()
+		}
+
 	}
+
 	log.Debug(ctx, "Load configuration: finished successfully.")
 	return &config, nil
+}
+
+// Check whether there exists a cycle of dependencies; raise error when found cycle
+func checkCycle(plan *planpb.Plan) error {
+	set := map[string]bool{}
+
+	var makrUsage func(string) error
+
+	// dpType stands for each action's type of dependency list
+	// dpType can be either one of the three: condition, dependency, recovery
+	checkFrom := func(dpType string, currentSetOfActions []string) error {
+		for _, actionName := range currentSetOfActions {
+			if _, ok := plan.Actions[actionName]; ok {
+				if err := makrUsage(actionName); err != nil {
+					return errors.Annotate(err, "check %q from %s", actionName, dpType).Err()
+				}
+			}
+		}
+		return nil
+	}
+
+	makrUsage = func(eachActionName string) error {
+
+		if set[eachActionName] {
+			fmt.Println("Error: Loop existed")
+			return errors.Reason("found loop").Err()
+		}
+		set[eachActionName] = true
+
+		if err := checkFrom("condition", plan.Actions[eachActionName].GetConditions()); err != nil {
+			return err
+		}
+		if err := checkFrom("dependency", plan.Actions[eachActionName].GetDependencies()); err != nil {
+			return err
+		}
+		if err := checkFrom("recovery", plan.Actions[eachActionName].GetRecoveryActions()); err != nil {
+			return err
+		}
+
+		set[eachActionName] = false
+
+		return nil
+	}
+	for eachActionName := range plan.Actions {
+		if _, ok := set[eachActionName]; !ok {
+			return makrUsage(eachActionName)
+		}
+	}
+	return nil
 }
 
 // createMissingActions creates missing actions to the plan.
