@@ -1,0 +1,330 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be94aa15_667279e5",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please remove empty line",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5030ddbd_52659d5d",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please remove empty line",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e3a9ad_22a26009",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "empty line",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86d5521_d177c2c3",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "Each comment has to start from upper case and describe details.\n\ne.g:\nCheck the plans critical action for present  of connection to avoid infinity loop running of recovery engine.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1783f504_9244e982",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "empty line",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b77958_8fd41e4c",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "same",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25316e8_bfbacbc8",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "template to add doc sfor method is\n```\nMethodName verb .....\n\nline here\n\ncheckCycle checks plans on presented action connection cycles.... \n```",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3411dc_013e0678",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "maybe checkGraphCycle or somthing to tell that you check action\u0027s connection cycles?",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40bbe88_18143f1d",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please find better name to discribe the functionality",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee5770c_ff44e5e8",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "i assume that is name of collection from action to check. please find better name \ne.g.: listName, referenceName, connectionType or just do not pass and use it for annotation.",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa84503_f4d6549b",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please add comment for each internal method",
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa85cac_1dbbac19",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please remove as it will be printed be generated error.\n\nis still critical please use \"infra/cros/recovery/internal/log\" with debug",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca96bf70_2f31e1aa",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please add comments to explain why we do not annotate error and just return err.",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3749d5c4_afcf11d7",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a548c8b_bd70d8e6",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f927521_8daab5b4",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-14T02:24:49Z",
+      "side": 1,
+      "message": "please run check against critical actions as the whole list of action can contains action which will not be used during an execution.",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "3d507ec72e6fdd0acbd4a10666000af7182978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
