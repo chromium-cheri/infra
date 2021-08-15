@@ -46,6 +46,30 @@
       },
       "revId": "014380d451de12924d54fae130789dfb5107d7ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9462a8e3_479deb50",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-15T08:30:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9ea7882_e8e0cf32",
+      "range": {
+        "startLine": 297,
+        "startChar": 80,
+        "endLine": 297,
+        "endChar": 90
+      },
+      "revId": "014380d451de12924d54fae130789dfb5107d7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
