@@ -16,6 +16,23 @@
       "message": "Sorry for the silliness, don\u0027t work with `git cl` that often.",
       "revId": "ad9c799b20ea3bbbfc9b83886a81cf57b3e03bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575f98fb_2c945856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-15T16:24:13Z",
+      "side": 1,
+      "message": "Good call, we\u0027ll have to do a CTP roll once this lands.",
+      "revId": "ad9c799b20ea3bbbfc9b83886a81cf57b3e03bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
