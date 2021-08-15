@@ -18,6 +18,207 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f95845_295372e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "I though to rename some variables for better reading. feel free to ignore them. \n\nI like that now we do not have default in the last select.",
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3714dd5d_5598caad",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "nit: createTarCmd?",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3006b6a3_3120b7e5",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "nit: createTarPipe?",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263ceb0b_37985720",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "nit: remotePipe?",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e935f46a_a43c4469",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "move close to 120",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32db0a1_19316421",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "just `wg` as separate scope, or do not pass it.",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 12
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94a6786_8fc52178",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "please move to 122 after `defer wg1.Done()`",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 18
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139185c8_9658cf41",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "nit: removeTarReadCmd?",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8a94ac_387d4cd1",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "just `wg` as separate scope, or do not pass it.",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 12
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e44ec36a_2e3b9dea",
@@ -31,6 +232,46 @@
       "writtenOn": "2021-08-15T21:19:15Z",
       "side": 1,
       "message": "This will cause a deadlock if any of the goroutines (such as the goroutine to extract the tar archive on remote machine) encounters an error and writes that error to the \u0027uploadErrors\u0027 channel. \n\nThat goroutine will block on that write, waiting for the receiver to read it. But the receiver is waiting on this wg.Wait() for goroutines to end before it extracts the error messages from \u0027uploadErrors\u0027. \n\nI was able to create such a situation in an example code for copy to remote, which experienced deadlocks. After that, I altered the code as in this CL, to fix the deadlock, and that successfully solves the problem.",
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63acdb55_f6f20b9f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "do you need to pas them? i think you can just read them from parent scope.",
+      "range": {
+        "startLine": 146,
+        "startChar": 9,
+        "endLine": 146,
+        "endChar": 52
+      },
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f99641d_ca8621b6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:27:10Z",
+      "side": 1,
+      "message": "please remove empty line",
       "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
