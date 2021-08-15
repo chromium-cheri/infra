@@ -139,20 +139,30 @@ func CopyFileTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) e
 			uploadErrors <- errors.Annotate(err, "copy file to: remote command did not exit cleanly").Err()
 		}
 	}(&wg)
-	wg.Wait()
 
+	// It is better to wait for remote goroutines to complete before
+	// closing the channel, This cleanly handles the situations where
+	// one goroutine errors out while the other is still executing.
+	go func(wg *sync.WaitGroup, uploadErrors chan error) {
+		wg.Wait()
+		close(uploadErrors)
+	}(&wg, uploadErrors)
+
+	// If either the upload of data to SSH session, or extracting the
+	// archive on the remote side run into errors, we will return an
+	// error.
 	select {
 	case e, ok := <-uploadErrors:
 		if ok {
+			// goroutines encountered an error.
 			return errors.Annotate(e, "copy file to").Err()
 		} else {
-			// No one is closing the channel, but we want
-			// to defensively handle this case.
+			// Errors channels is closed without any incidents of
+			// error. This implies successful copy operation.
 			return nil
 		}
-	default:
-		return nil
 	}
+
 }
 
 // copyFromHelper copies contents of the remote source path to a local
