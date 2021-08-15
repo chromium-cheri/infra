@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07607836_2d999e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-15T21:19:15Z",
+      "side": 1,
+      "message": "Otabek, this CL fixes a deadlock that can arise when any of the goroutines write to the blocking channel used for reporting errors.\n\nI have been able to reproduce this problem in a separate example code, and the fix in this CL solves that problem successfull.\n\nCan you kindly review this? ",
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44ec36a_2e3b9dea",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/io/io.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-08-15T21:19:15Z",
+      "side": 1,
+      "message": "This will cause a deadlock if any of the goroutines (such as the goroutine to extract the tar archive on remote machine) encounters an error and writes that error to the \u0027uploadErrors\u0027 channel. \n\nThat goroutine will block on that write, waiting for the receiver to read it. But the receiver is waiting on this wg.Wait() for goroutines to end before it extracts the error messages from \u0027uploadErrors\u0027. \n\nI was able to create such a situation in an example code for copy to remote, which experienced deadlocks. After that, I altered the code as in this CL, to fix the deadlock, and that successfully solves the problem.",
+      "revId": "aab14cb048f0b8671db974049cd454b08b604f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
