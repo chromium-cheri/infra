@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c534ce6_c1f98e13",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-15T22:36:06Z",
+      "side": 1,
+      "message": "servod? as that is servod-container for servo (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/moblab/src/dockerfiles/servod/Dockerfile)",
+      "range": {
+        "startLine": 74,
+        "startChar": 70,
+        "endLine": 74,
+        "endChar": 75
+      },
+      "revId": "197cd6627136b944d38f1ec216b0909094125efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e079839_43d90748",
         "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 1
