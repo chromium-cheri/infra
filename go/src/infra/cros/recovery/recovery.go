@@ -13,6 +13,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	_ "infra/cros/recovery/internal/components/cros"
 	"infra/cros/recovery/internal/engine"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/loader"
