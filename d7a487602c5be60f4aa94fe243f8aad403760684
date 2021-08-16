@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e681b2f_af1a4c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T19:34:04Z",
+      "side": 1,
+      "message": "I am somewhat against creating a package that registers definitions, since I think it would be easy to forget to register the definitions when using the package. I think it would be slightly better to just have a larger package.\n\nIf Allen\u0027s opinion is different, I defer to Allen\u0027s opinion.",
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e1541de_003cb6bc",
