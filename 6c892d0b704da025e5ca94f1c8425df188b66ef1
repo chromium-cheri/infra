@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1175672f_19fba963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2021-08-16T15:56:36Z",
+      "side": 1,
+      "message": "Not sure how actively these are used anymore but since I don\u0027t have python-is-python2 I get some failures.",
+      "revId": "6c892d0b704da025e5ca94f1c8425df188b66ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
