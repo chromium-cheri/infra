@@ -252,6 +252,13 @@ type Dut struct {
 
 	// StableVersion of the DUT.
 	StableVersion *StableVersion
+	// ProvisionInfo tells what software provisioned on the DUT.
+	ProvisionInfo *DUTProvisionInfo
+}
+
+type DUTProvisionInfo struct {
+	CrosVersion string
+	JobRepoURL  string
 }
 
 // StableVersion holds info about stable versions used for recovery devices.

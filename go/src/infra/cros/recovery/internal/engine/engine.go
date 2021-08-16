@@ -111,6 +111,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 			defer r.args.Logger.DedentLogging()
 		}
 	}
+	log.Info(newCtx, "Action %q: started.", actionName)
 	if err, ok := r.actionResultFromCache(actionName); ok {
 		if err == nil {
 			log.Info(newCtx, "Action %q: pass (cached).", actionName)
@@ -159,15 +160,16 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 // runActionExec runs action's exec function and initiates recovery flow if exec fails.
 // The recover flow start only recoveries is enabled.
 func (r *recoveryEngine) runActionExec(ctx context.Context, actionName string, enableRecovery bool) (context.Context, error) {
+	newCtx := ctx
 	a := r.getAction(actionName)
 	if err := r.runActionExecWithTimeout(ctx, a); err != nil {
-		newCtx := ctx
 		if enableRecovery && len(a.GetRecoveryActions()) > 0 {
-			newCtx, rErr := r.runRecoveries(newCtx, actionName)
+			var rErr error
+			newCtx, rErr = r.runRecoveries(newCtx, actionName)
 			if rErr != nil {
 				return newCtx, errors.Annotate(rErr, "run action %q exec", actionName).Err()
 			}
-			log.Info(ctx, "Run action %q exec: no recoveries left to try", actionName)
+			log.Info(newCtx, "Run action %q exec: no recoveries left to try", actionName)
 		}
 		// Cache the action error only after running recoveries.
 		// If no recoveries were run, we still cache the action.
@@ -175,7 +177,7 @@ func (r *recoveryEngine) runActionExec(ctx context.Context, actionName string, e
 		return newCtx, errors.Annotate(err, "run action %q exec", actionName).Err()
 	}
 	r.cacheActionResult(actionName, nil)
-	return ctx, nil
+	return newCtx, nil
 }
 
 // Default time limit per action exec function.
@@ -195,7 +197,9 @@ func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, a *planpb
 	defer cancel()
 	cw := make(chan error, 1)
 	go func() {
-		err := execs.Run(newCtx, a.ExecName, r.args)
+		args := r.args.Copy()
+		args.ExtraArgs = a.ExecExtraArgs
+		err := execs.Run(newCtx, a.ExecName, args)
 		cw <- err
 	}()
 	select {
@@ -218,7 +222,7 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 	if r.args != nil {
 		if r.args.StepHandler != nil {
 			var step logger.Step
-			step, newCtx = r.args.StepHandler.StartStep(newCtx, "Run continions")
+			step, newCtx = r.args.StepHandler.StartStep(newCtx, fmt.Sprintf("Run %s continions", actionName))
 			defer step.Close(newCtx, err)
 		}
 		if r.args.Logger != nil {
@@ -226,10 +230,15 @@ func (r *recoveryEngine) runActionConditions(ctx context.Context, actionName str
 			defer r.args.Logger.DedentLogging()
 		}
 	}
-	newCtx, err = r.runActions(newCtx, a.GetConditions(), false)
-	if err != nil {
-		log.Debug(ctx, "Action %q: conditions fails. Error: %s", actionName, err)
-		return newCtx, errors.Annotate(err, "run conditions").Err()
+	allowRecovery := false
+	for _, an := range a.GetConditions() {
+		var err error
+		newCtx, err = r.runAction(newCtx, an, allowRecovery)
+		if err != nil {
+			log.Info(newCtx, "Condition %q: fails.", an)
+			log.Debug(newCtx, "Condition %q: fails. Error: %s", an, err)
+			return newCtx, errors.Annotate(err, "run conditions").Err()
+		}
 	}
 	return newCtx, nil
 }

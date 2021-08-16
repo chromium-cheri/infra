@@ -178,9 +178,10 @@ func updateInventory(ctx context.Context, dut *tlw.Dut, args *RunArgs) (newCtx c
 func logDUTInfo(ctx context.Context, resource string, dut *tlw.Dut, msg string) {
 	s, err := json.MarshalIndent(dut, "", "\t")
 	if err != nil {
+		log.Info(ctx, "Resource %q: Fail to print DUT info.", resource)
 		log.Debug(ctx, "Resource %q: %s. Fail to print DUT info. Error: %s", resource, msg, err)
 	} else {
-		log.Debug(ctx, "Resource %q: %s \n%s", resource, msg, s)
+		log.Info(ctx, "Resource %q: %s \n%s", resource, msg, s)
 	}
 }
 
