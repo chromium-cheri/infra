@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6da675d5_722b984a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-16T21:17:06Z",
+      "side": 1,
+      "message": "Using stateful imports for this is unnecessary?  This is just a clever (negative meaning) way of having an init function in the exec package that registers all the subpackages.\n\n var execMap map[string]Exec\n func init() {\n   subpkg1.Register(execMap)\n   subpkg2.Register(execMap)\n }",
+      "revId": "0d3dded8a676f8686ffa6872cce7591b0c6b940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9986cd5_5ce2faf8",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 4
