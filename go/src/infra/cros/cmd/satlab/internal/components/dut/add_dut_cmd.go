@@ -91,6 +91,11 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 	}
 
+	// Set Satlab identifier as default pool if not  given".
+	if len(c.pools) == 0 {
+		c.pools = append(c.pools, site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, ""))
+	}
+
 	// The qualified name of a rack if no information is given is "satlab-...-rack".
 	if c.rack == "" {
 		c.rack = "rack"
