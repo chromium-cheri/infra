@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fced34f_22874c9a",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8f3d11_c9c1c514",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 78
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caac9e63_15af47c5",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-14T17:29:52Z",
       "side": 1,
       "message": "spell out milestone",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 41
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86b3129_a0edd230",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caac9e63_15af47c5",
       "range": {
         "startLine": 174,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e3e0f3_4a9e17de",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3345cb_77492b50",
+      "range": {
+        "startLine": 219,
+        "startChar": 68,
+        "endLine": 219,
+        "endChar": 71
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7baf38d_220317b5",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc784859_a7958d7a",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:06:32Z",
+      "side": 1,
+      "message": "Yeah, no 95 so the ToT-detection logic has to be special-cased for when 96 is ToT. This logic can be removed once 96 is branched and is no longer ToT, added a TODO.",
+      "parentUuid": "d7baf38d_220317b5",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 92
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409edf80_b65e3023",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-08-14T17:29:52Z",
       "side": 1,
       "message": "path.Join for paranoia\u0027s-sake",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 65
+      },
+      "revId": "c0aae1cba565378b09a1867d0df3c442115bc9dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39391ead_f30e5401",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:06:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this is the correct behavior, because these are not local file paths -- they are project names passed to the gerrit API (see the manifestutil.LoadManifestFromGitiles call below). If for some reason this CLI were to be run on windows, the project names would incorrectly be constructed as e.g. \"chromeos\\program\\foo\\bar\", which do not exist on our GoB remotes.",
+      "parentUuid": "409edf80_b65e3023",
       "range": {
         "startLine": 253,
         "startChar": 0,
