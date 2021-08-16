@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "4a07dff2_6bb7b0f1",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
@@ -20,8 +21,31 @@
         "endChar": 57
       },
       "revId": "cb5bee79cf96a412c277c6400034ffe1e53c9293",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3605d95e_ae0b1413",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/device_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a07dff2_6bb7b0f1",
+      "range": {
+        "startLine": 362,
+        "startChar": 53,
+        "endLine": 362,
+        "endChar": 57
+      },
+      "revId": "cb5bee79cf96a412c277c6400034ffe1e53c9293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
