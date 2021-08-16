@@ -51,6 +51,24 @@
       "parentUuid": "81c575ea_716f8863",
       "revId": "6c892d0b704da025e5ca94f1c8425df188b66ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e3888e7_e068b707",
+        "filename": "3pp/run_remotely_extract_repo_ref.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-16T16:19:49Z",
+      "side": 1,
+      "message": "As far as I can tell from code search, both this script and run_remotely_slurp_cl.py are only called from run_remotely.sh, so it should be safe to make them py3-only in this CL.",
+      "parentUuid": "df6240c7_6dac6651",
+      "revId": "6c892d0b704da025e5ca94f1c8425df188b66ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
