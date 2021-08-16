@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65304d79_2d1ccced",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:59:39Z",
+      "side": 1,
+      "message": "Otabek and I have discussed this before and the status quo is that we add annotations for every function and make each annotation in the frame be responsible for describing the caller and not the callee.\n\nThere is more than one possible convention that we could apply here.\n\nI want to decouple the discussion about which convention we should use from this CL.",
+      "parentUuid": "cb076dcb_ab9d4c85",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e87cd80_6c54d8fe",
