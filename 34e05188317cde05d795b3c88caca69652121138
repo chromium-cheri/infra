@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "dfb0536a_e4df62b9",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -20,10 +21,10 @@
         "endChar": 24
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "552171c6_9c8aabd5",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -44,10 +45,10 @@
         "endChar": 24
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "38989cef_98b83b25",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -67,10 +68,10 @@
         "endChar": 44
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "138eb719_6c168ba1",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -91,10 +92,10 @@
         "endChar": 44
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3ec48e41_7523e13d",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -108,10 +109,10 @@
       "side": 1,
       "message": "AssetInfoOpRes will not have AssetInfo for successful aiEntities. AssetInfo will be nil for them just like Err. You should add AssetInfo for all the AssetInfoOpRes.\n\nThe order of res will be all error entities first and then other entities after that. It wont follow the order of aInfo. Not sure if this matters a lot, but all other api\u0027s follow the order of input.",
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "dafa6a9c_f1b9277a",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -126,10 +127,10 @@
       "message": "yeah, 1) the res is not ordered, 2) the res is not homogenized, they either don\u0027t have assetInfo, either don\u0027t have entity. we should make it clear (by comments) that all res will have assetInfo set, some of them which are trying to datastore have entity set. the failed ones have error set.",
       "parentUuid": "3ec48e41_7523e13d",
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c5c9bb52_cb0bc2b6",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -144,10 +145,28 @@
       "message": "Changed to preserve the order of inputs on return. Returned AssetInfoOpRes has the following characteristics\n1. If Err !\u003d nil, then there was an error for that asset info \n2. If any two assetInfo have same AssetTag, only one of them is used (the last in the slice), no error is returned for both and the response contains entity and assetinfo pertaining to the inserted asset info for both.\n3. All inputs get corresponding response\n4. Some responses with Err !\u003d nil may have Entity !\u003d nil",
       "parentUuid": "dafa6a9c_f1b9277a",
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b77adc8_adb61f56",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c9bb52_cb0bc2b6",
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "8d4f76b5_0f8f007f",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
@@ -167,10 +186,10 @@
         "endChar": 7
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2aa48079_7ee8c327",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
@@ -191,8 +210,31 @@
         "endChar": 7
       },
       "revId": "34e05188317cde05d795b3c88caca69652121138",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b599c5f7_9d94a921",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa48079_7ee8c327",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "34e05188317cde05d795b3c88caca69652121138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
