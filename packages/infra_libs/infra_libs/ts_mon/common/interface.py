@@ -65,6 +65,8 @@ class State(object):
       store_ctor = metric_store.InProcessMetricStore
     # The Monitor object that will be used to send all metrics.
     self.global_monitor = None
+    # Default proxy zone if none is set by the target.
+    self.default_proxy_zone = 'atl'
     # The Target object that will be paired with all metrics that don't supply
     # their own.
     self.target = target
@@ -219,10 +221,16 @@ def _generate_proto():
 
       if target not in collections:
         collections[target] = proto.metrics_collection.add()
+        root_labels = collections[target].root_labels
+
         if isinstance(target, tuple):
-          _populate_root_labels(collections[target].root_labels, target)
+          _populate_root_labels(root_labels, target)
         else:
           target.populate_target_pb(collections[target])
+        
+        if not any(l.key == 'proxy_zone' for l in root_labels):
+          root_labels.add(key='proxy_zone',
+            string_value=state.default_proxy_zone)
       collection = collections[target]
 
       key = (target, metric.name)
