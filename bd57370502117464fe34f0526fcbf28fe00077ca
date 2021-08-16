@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1262118_ab2e7b0a",
+        "filename": "recipes/recipes/build_wheels.expected/success.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-16T07:28:28Z",
+      "side": 1,
+      "message": "This output doesn\u0027t look correct to me. It immediately calls \"rmtree\" without a preceding \"gclient verify\". Is it possible that it\u0027s failing in some other way, and it\u0027s still caught by your exception handler (since it catches all exception types)?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3755ce6c_98063e7b",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-16T07:28:28Z",
+      "side": 1,
+      "message": "Can you use a more specific exception type (or perhaps some extra code in the \"except\" block), so that we only run \"rmtree\" when \"gclient verify\" finishes with a non-zero return code?",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058d1c4b_53d93cea",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1275796
+      },
+      "writtenOn": "2021-08-16T07:28:28Z",
+      "side": 1,
+      "message": "To make sure this is working correctly, it would be nice if all the existing tests verified successfully, hence having \"gclient verify\" but no \"rmtree\" in their output, and we added a new test case where verification fails, and it has \"gclient verify\" and \"rmtree\" as expected.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 18
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
