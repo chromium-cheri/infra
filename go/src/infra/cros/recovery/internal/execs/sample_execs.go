@@ -21,6 +21,6 @@ func sampleFailActionExec(ctx context.Context, args *RunArgs) error {
 }
 
 func init() {
-	execMap["sample_pass"] = samplePassActionExec
-	execMap["sample_fail"] = sampleFailActionExec
+	MustRegisterExec("sample_pass", samplePassActionExec)
+	MustRegisterExec("sample_fail", sampleFailActionExec)
 }
