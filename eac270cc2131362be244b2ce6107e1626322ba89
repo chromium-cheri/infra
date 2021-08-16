@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "eb6b3c78_78886f58",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -20,10 +21,34 @@
         "endChar": 156
       },
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "364323ac_12319e28",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6b3c78_78886f58",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 156
+      },
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "61a80e31_29c036e5",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -37,10 +62,10 @@
       "side": 1,
       "message": "Can you include this as 0 and increment all others by one?\n\nREQUEST_STATUS_UNSPECIFIED \u003d 0;\nhttps://chromium.googlesource.com/infra/infra.git/+/refs/heads/master/go/src/infra/unifiedfleet/api/v1/proto/machine.proto#95\n\nThis is to make sure its AIP(https://google.aip.dev/126) compliant when you move the code to UFS.",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d129669d_2427544b",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -55,10 +80,10 @@
       "message": "+1， 0 is reserved for unspecified enum.",
       "parentUuid": "61a80e31_29c036e5",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3106fa93_5ae1356e",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -73,10 +98,10 @@
       "message": "No, I can\u0027t. That would break the implementation. It\u0027s copied from https://source.corp.google.com/piper///depot/google3/java/com/google/chrome/crosbuilds/backend/hartapi/proto/pubsub/assetinfo/assetinfo.proto. I could request them to change it, then that change must be included in a new CL as this one is required to test included \u0027phase\u0027 field.",
       "parentUuid": "d129669d_2427544b",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "dd2593b9_ff795e52",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -91,10 +116,10 @@
       "message": "kk, comment with the link and some explanations here.",
       "parentUuid": "3106fa93_5ae1356e",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6a3f5c67_cf15ee5e",
         "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
@@ -109,8 +134,25 @@
       "message": "Added TODO",
       "parentUuid": "dd2593b9_ff795e52",
       "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d9764f_445ba8d1",
+        "filename": "go/src/infra/libs/fleet/protos/src/assetinfo.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3f5c67_cf15ee5e",
+      "revId": "eac270cc2131362be244b2ce6107e1626322ba89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
