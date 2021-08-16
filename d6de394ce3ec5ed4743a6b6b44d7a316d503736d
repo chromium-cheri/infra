@@ -86,6 +86,24 @@
       "parentUuid": "c2270525_c42a21bc",
       "revId": "d6de394ce3ec5ed4743a6b6b44d7a316d503736d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05916dc_7c8ba7e0",
+        "filename": "3pp/buildifier/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2021-08-16T21:59:18Z",
+      "side": 1,
+      "message": "Had trouble with both run_locally and run_remotely, but eventually got run_remotely to work: https://ci.chromium.org/swarming/task/5569ba3fc5e20210?server\u003dchrome-swarming.appspot.com. That\u0027s with PS 3, which worked on my original code but not with modules disabled.",
+      "parentUuid": "d60ddc84_c327e00e",
+      "revId": "d6de394ce3ec5ed4743a6b6b44d7a316d503736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
