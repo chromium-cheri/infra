@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "ae38dda6_8126d800",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "docstring",
       "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "57b47314_6553ad4e",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -32,10 +33,10 @@
       "message": "Done",
       "parentUuid": "ae38dda6_8126d800",
       "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "eeb76613_f5d0b058",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -55,10 +56,10 @@
         "endChar": 35
       },
       "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "281f359b_39c2053a",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -79,8 +80,31 @@
         "endChar": 35
       },
       "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13281633_ae525b43",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281f359b_39c2053a",
+      "range": {
+        "startLine": 112,
+        "startChar": 15,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "a5c28920754dc0a0f110790b2f430f6021383d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
