@@ -131,13 +131,16 @@ def initialize(
     logging.debug('Using debug monitor')
     interface.state.global_monitor = monitors.DebugMonitor()
   else:
-    logging.debug('Using https monitor %s with %s', shared.PRODXMON_ENDPOINT,
-                  shared.PRODXMON_SERVICE_ACCOUNT_EMAIL)
+    logging.debug('Using https monitor %s with %s in %s',
+                  shared.PRODXMON_ENDPOINT,
+                  shared.PRODXMON_SERVICE_ACCOUNT_EMAIL,
+                  shared.PRODXMON_PROXY_ZONE)
     interface.state.global_monitor = monitors.HttpsMonitor(
         shared.PRODXMON_ENDPOINT,
         monitors.DelegateServiceAccountCredentials(
             shared.PRODXMON_SERVICE_ACCOUNT_EMAIL,
             monitors.AppengineCredentials()))
+    interface.state.proxy_zone = shared.PRODXMON_PROXY_ZONE
 
   interface.register_global_metrics([shared.appengine_default_version])
   interface.register_global_metrics_callback(
