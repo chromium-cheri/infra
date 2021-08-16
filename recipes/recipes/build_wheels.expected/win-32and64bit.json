@@ -6,6 +6,19 @@
       "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
       "--json-output",
       "/path/to/tmp/json",
+      "rmtree",
+      "[CACHE]\\builder\\build_wheels"
+    ],
+    "infra_step": true,
+    "name": "cleanup cache"
+  },
+  {
+    "cmd": [
+      "vpython",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
       "ensure-directory",
       "--mode",
       "0777",
@@ -140,11 +153,11 @@
       "The recipe has crashed at point 'Uncaught exception'!",
       "",
       "Traceback (most recent call last):",
-      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 71, in RunSteps",
+      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 76, in RunSteps",
       "    with PlatformSdk(api, platforms), api.context(",
       "  File \"PYTHON/lib/python2.7/contextlib.py\", in __enter__",
       "    return self.gen.next()",
-      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 159, in PlatformSdk",
+      "  File \"RECIPE_REPO[infra]/recipes/recipes/build_wheels.py\", line 164, in PlatformSdk",
       "    'Must specify either 32-bit or 64-bit windows platforms.')",
       "ValueError: Must specify either 32-bit or 64-bit windows platforms."
     ]
