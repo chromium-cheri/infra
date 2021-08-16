@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2766d20e_b3008030",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-16T18:52:39Z",
+      "side": 1,
+      "message": "OR, updated comment to \u0027if any\u0027",
+      "parentUuid": "8eeda343_34e31fac",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "34a80aa805556ed038e5cce27c073a3147a06020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5287430_8c5b38c9",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "046f4f96_0fd7b53a",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-16T18:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5287430_8c5b38c9",
+      "revId": "34a80aa805556ed038e5cce27c073a3147a06020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57273c26_d9b124c7",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-14T01:01:34Z",
       "side": 1,
       "message": "nit: we should consider file path escape.",
+      "range": {
+        "startLine": 468,
+        "startChar": 51,
+        "endLine": 468,
+        "endChar": 55
+      },
+      "revId": "34a80aa805556ed038e5cce27c073a3147a06020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f523ffc_0dca1d6c",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-16T18:52:39Z",
+      "side": 1,
+      "message": "Done, comment added as current files checked don\u0027t require escapes.",
+      "parentUuid": "57273c26_d9b124c7",
       "range": {
         "startLine": 468,
         "startChar": 51,
