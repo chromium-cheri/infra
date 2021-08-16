@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c92ca0c_9c3d8e5a",
+        "filename": "go/src/infra/cros/recovery/internal/components/components.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:36:52Z",
+      "side": 1,
+      "message": "that is only internal packages to initialize default exec. yes, if you add new execs then you need add the package. it allow to develop the component before enable it.\n\nmoved this one recovery as client for them is recovery.",
+      "parentUuid": "2e1541de_003cb6bc",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce8fc4fa_e5e6da4d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdc94fa_82d010f0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:36:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce8fc4fa_e5e6da4d",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909be7aa_d7d9c8bf",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-08-16T19:21:03Z",
       "side": 1,
       "message": "Is this import only present for the side-effects?",
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff47d31_602b7256",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:36:52Z",
+      "side": 1,
+      "message": "removed as created separate file.",
+      "parentUuid": "909be7aa_d7d9c8bf",
       "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
