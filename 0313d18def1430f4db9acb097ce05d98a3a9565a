@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "dc89e500_269e9e5d",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Why not call this projectID, topicID and subID?",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6853a421_654e8447",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -32,10 +33,10 @@
       "message": "It\u0027s exportable, because I plan to use it in logs. As to Project vs projectID does it matter?",
       "parentUuid": "dc89e500_269e9e5d",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e687dcb3_c1ec0ad9",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -50,10 +51,28 @@
       "message": "You can use ProjectID, TopicID and SubID. They are more meaningful.",
       "parentUuid": "6853a421_654e8447",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dff8a74_d0683c53",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e687dcb3_c1ec0ad9",
+      "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0a256bec_e9b12348",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -67,10 +86,10 @@
       "side": 1,
       "message": "Are you using these variables anywhere?",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "fb6002b7_0a5a9677",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -85,10 +104,10 @@
       "message": "My bad, I meant to remove them. Got rid of them in the latest patchset",
       "parentUuid": "0a256bec_e9b12348",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "425e90ba_d47bf6ef",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -103,8 +122,7 @@
       "message": "Ack",
       "parentUuid": "fb6002b7_0a5a9677",
       "revId": "0313d18def1430f4db9acb097ce05d98a3a9565a",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
