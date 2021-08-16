@@ -52,6 +52,24 @@
       "parentUuid": "4cc06a24_96fd651b",
       "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196f6bbf_88a35c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-16T17:07:18Z",
+      "side": 1,
+      "message": "\u003e cros proto or config?\n\nMy complaint doesn\u0027t care. My point is that I don\u0027t known any good reason why our recipes must be blocked on those repos. However, assuming there are good reasons \u0026\u0026 most CLs are actually automatically submitted there (as opposed to always requiring reviews), then I\u0027m OK.",
+      "parentUuid": "ed91924f_6465581f",
+      "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
