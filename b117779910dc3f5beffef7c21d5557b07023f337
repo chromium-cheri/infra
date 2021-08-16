@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "2801ec7d_b8524f0e",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "You can just do a datastore.exists for ids instead of getting the whole entity. This will improve latency and cut costs.",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "05dbe886_a097be8b",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
@@ -32,10 +33,10 @@
       "message": "Yes, Need to add ExistsAssetInfo to the datastore libs. Will do it in future. Need to test the correctness first",
       "parentUuid": "2801ec7d_b8524f0e",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f5abbb11_fda2f021",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
@@ -50,10 +51,10 @@
       "message": "Ack. Add a TODO.",
       "parentUuid": "05dbe886_a097be8b",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4d505eec_c8fb7bdb",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -73,10 +74,34 @@
         "endChar": 24
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f9482a_868ff211",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d505eec_c8fb7bdb",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "01b3b977_a8a6f6d9",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -90,10 +115,28 @@
       "side": 1,
       "message": "This is actually a pubSub Request message to your http endpoint and you have to send a response back.\nName it as PSRequest.",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab208fcb_edc27fe6",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b3b977_a8a6f6d9",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c2d845df_b6d3b0f7",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -113,10 +156,34 @@
         "endChar": 60
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dcda4c_52f72041",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d845df_b6d3b0f7",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 60
+      },
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "98e7119e_714f6887",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -130,10 +197,10 @@
       "side": 1,
       "message": "We need to send http response for message delivery ack or processing failure.\n\n\"Your push endpoint needs to handle incoming messages and return an HTTP status code to indicate success or failure. A success response is equivalent to acknowledging a message. The status codes interpreted as message acknowledgements by the Cloud Pub/Sub system are: 200, 201, 202, 204, or 102. A success response might look like this: 204 No Content\"\n\nhttps://cloud.google.com/pubsub/docs/push",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "226ec074_6852e880",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -148,10 +215,10 @@
       "message": "No response is treated as responding 200 OK. Details included in the docstring in latest patchset",
       "parentUuid": "98e7119e_714f6887",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "1d44f311_5bc41953",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -166,10 +233,10 @@
       "message": "Ack. Just make sure Hart doesn\u0027t re-deliver the message again.",
       "parentUuid": "226ec074_6852e880",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "63fa2e74_a9fc0ff6",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -189,10 +256,10 @@
         "endChar": 55
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "55b5eaf8_a1ad74b4",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -213,10 +280,10 @@
         "endChar": 55
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a280089e_2c859627",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -230,10 +297,28 @@
       "side": 1,
       "message": "missing space",
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d49ad15_001d2507",
+        "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a280089e_2c859627",
+      "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "cc438483_4c6bff09",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -253,10 +338,10 @@
         "endChar": 56
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "74c83d85_b7b580d5",
         "filename": "go/src/infra/libs/cros/lab_inventory/hart/pubsub.go",
@@ -277,8 +362,7 @@
         "endChar": 56
       },
       "revId": "b117779910dc3f5beffef7c21d5557b07023f337",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
