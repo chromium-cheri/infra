@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1541de_003cb6bc",
+        "filename": "go/src/infra/cros/recovery/internal/components/components.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T19:21:03Z",
+      "side": 1,
+      "message": "Does this mean that a user of this package has to remember to import components in order to initialize everything?",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8fc4fa_e5e6da4d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T19:21:03Z",
+      "side": 1,
+      "message": "Consider: We panic if a name is reused.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909be7aa_d7d9c8bf",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T19:21:03Z",
+      "side": 1,
+      "message": "Is this import only present for the side-effects?",
+      "revId": "d7a487602c5be60f4aa94fe243f8aad403760684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
