@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1279ba1e_2d83fc57",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T23:47:09Z",
+      "side": 1,
+      "message": "i think simple check if value is empty or not is better in this case, as if user want to set pool \"QUOTA\" it became `satlab-ID-QUOTA`. i think we do not want it\n\n\nI think we need create new method to just give satlab prefix",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 85
+      },
+      "revId": "2780b0c78fb8bd1b7d55f00e6903bdcc3ac3d190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b3675b_efad62af",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T23:47:09Z",
+      "side": 1,
+      "message": "are we ok that it will effect all other cases when we retunr empty string if content was empty? as not all of them will be replaced with satlabPrefix",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "2780b0c78fb8bd1b7d55f00e6903bdcc3ac3d190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
