@@ -37,7 +37,7 @@ func LoadConfiguration(ctx context.Context, r io.Reader) (*planpb.Configuration,
 	if err := json.Unmarshal(data, &config); err != nil {
 		return nil, errors.Annotate(err, "load configuration").Err()
 	}
-	for _, p := range config.GetPlans() {
+	for pName, p := range config.GetPlans() {
 		createMissingActions(p, p.GetCriticalActions())
 		for _, a := range p.GetActions() {
 			createMissingActions(p, a.GetConditions())
@@ -47,9 +47,55 @@ func LoadConfiguration(ctx context.Context, r io.Reader) (*planpb.Configuration,
 		if err := setAndVerifyExecs(p); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 		}
+		// Check for cycle in dependency
+		if err := checkGraphCycle(p); err != nil {
+			return nil, errors.Annotate(err, "load configuration: of %s", pName).Err()
+		}
 	}
 	log.Debug(ctx, "Load configuration: finished successfully.")
 	return &config, nil
+}
+
+// Check the plans critical action for present  of connection to avoid infinity loop running of recovery engine.
+func checkGraphCycle(plan *planpb.Plan) error {
+	set := map[string]bool{}
+	var markUsage func(string) error
+	// dpType stands for each action's type of dependency list
+	// dpType can be either one of the three: condition, dependency, recovery
+	checkFrom := func(referenceName string, currentSetOfActions []string) error {
+		for _, actionName := range currentSetOfActions {
+			if _, ok := plan.Actions[actionName]; ok {
+				if err := markUsage(actionName); err != nil {
+					return errors.Annotate(err, "check %q from %s", actionName, referenceName).Err()
+				}
+			}
+		}
+		return nil
+	}
+	// mark the usage of the current Action in the current layer of the DFS
+	markUsage = func(eachActionName string) error {
+		if set[eachActionName] {
+			return errors.Reason("found loop").Err()
+		}
+		set[eachActionName] = true
+		if err := checkFrom("condition", plan.Actions[eachActionName].GetConditions()); err != nil {
+			return err
+		}
+		if err := checkFrom("dependency", plan.Actions[eachActionName].GetDependencies()); err != nil {
+			return err
+		}
+		if err := checkFrom("recovery", plan.Actions[eachActionName].GetRecoveryActions()); err != nil {
+			return err
+		}
+		set[eachActionName] = false
+		return nil
+	}
+	for _, eachActionName := range plan.CriticalActions {
+		if _, ok := set[eachActionName]; !ok {
+			return markUsage(eachActionName)
+		}
+	}
+	return nil
 }
 
 // createMissingActions creates missing actions to the plan.
