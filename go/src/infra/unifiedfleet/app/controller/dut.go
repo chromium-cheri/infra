@@ -19,12 +19,14 @@ import (
 	"google.golang.org/grpc/status"
 
 	iv2api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/libs/fleet/boxster/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/configuration"
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
@@ -828,6 +830,10 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
+	schedulableLabels, err := getSchedulableLabels(ctx, machine)
+	if err != nil {
+		logging.Warningf(ctx, "SchedulableLabels not found. Error: %s", err)
+	}
 	data := &ufspb.ChromeOSDeviceData{
 		LabConfig:           lse,
 		Machine:             machine,
@@ -835,6 +841,7 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 		ManufacturingConfig: mfgConfig,
 		HwidData:            hwidData,
 		DutState:            dutState,
+		SchedulableLabels:   schedulableLabels,
 	}
 	dutV1, err := osutil.AdaptToV1DutSpec(data)
 	if err != nil {
@@ -891,6 +898,91 @@ func getHwidData(ctx context.Context, inv2Client external.CrosInventoryClient, i
 	proto.UnmarshalText(s, &hwidData)
 	logging.Debugf(ctx, "InvV2 hwid data:\n %+v\nUFS hwid data:\n %+v ", resp, &hwidData)
 	return &hwidData, err
+}
+
+// getSchedulableLabels gets Swarming schedulable labels based on DutAttributes
+// from UFS datastore.
+func getSchedulableLabels(ctx context.Context, machine *ufspb.Machine) ([]string, error) {
+	attrs, err := ListDutAttributes(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+
+	cbId, err := generateCBIdFromCrosMachine(machine)
+	if err != nil {
+		return nil, err
+	}
+
+	labels := make([]string, 0, len(attrs))
+	for _, da := range attrs {
+		daId := da.GetId().GetValue()
+
+		labelStr, err := getSwarmingLabelString(ctx, daId, cbId)
+		if err != nil {
+			logging.Errorf(ctx, "Could not get label string for %s %s: %s", cbId, daId, err)
+			continue
+		}
+
+		labels = append(labels, labelStr)
+	}
+
+	logging.Debugf(ctx, "UFS schedulable labels:\n %+v ", labels)
+	return labels, nil
+}
+
+// getSwarmingLabelString gets the Swarming label string based on the
+// DutAttribute ID and ConfigBundle corresponding to the DUT. The values are
+// returned as a comma-separated string: label-xxx_xxx:val1,val2,val3
+func getSwarmingLabelString(ctx context.Context, daId string, cbId string) (string, error) {
+	bundle, err := configuration.GetConfigBundle(ctx, cbId)
+	if err != nil {
+		return "", err
+	}
+
+	da, err := GetDutAttribute(ctx, daId)
+	if err != nil {
+		return "", err
+	}
+
+	fieldPath := da.GetFieldPath()
+	if fieldPath == "" {
+		return "", status.Errorf(codes.Internal, "DutAttribute has no FieldPath")
+	}
+	logging.Debugf(ctx, "DutAttribute FieldPath: %s", fieldPath)
+
+	labelName, err := configuration.GenerateSwarmingLabelName(daId)
+	if err != nil {
+		return "", status.Errorf(codes.Internal, fmt.Sprintf("Invalid label %s: %s", daId, err))
+	}
+
+	labelStr, err := swarming.Convert(labelName, fieldPath, bundle)
+	if err != nil {
+		return "", err
+	}
+
+	return labelStr, nil
+}
+
+// generateCBIdFromCrosMachine generates a ConfigBundle ID based on the
+// reference board (board) and model of a ChromeOS Machine. The result is
+// ${board}-${model}.
+func generateCBIdFromCrosMachine(machine *ufspb.Machine) (string, error) {
+	crosMachine := machine.GetChromeosMachine()
+	if crosMachine == nil {
+		return "", status.Errorf(codes.Internal, "Invalid machine type. Not a chrome OS machine")
+	}
+
+	board := crosMachine.GetReferenceBoard()
+	if board == "" {
+		return "", status.Errorf(codes.Internal, "Empty board value")
+	}
+
+	model := crosMachine.GetModel()
+	if model == "" {
+		return "", status.Errorf(codes.Internal, "Empty model value")
+	}
+
+	return fmt.Sprintf("%s-%s", board, model), nil
 }
 
 func getInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {
