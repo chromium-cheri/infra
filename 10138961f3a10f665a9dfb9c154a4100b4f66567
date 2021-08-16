@@ -179,6 +179,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26df996b_1f04152a",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a96e59_c76e1cff",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cb9565_b690bd51",
@@ -192,6 +210,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "Better to move the value-specific description to each value\u0027s comment below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4006a89_5345fbbc",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93cb9565_b690bd51",
       "range": {
         "startLine": 18,
         "startChar": 38,
@@ -272,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f817f6c_a21115fe",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9121b7d5_c4ff0493",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f386e8_60800eeb",
@@ -285,6 +351,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "prefer (ok bool) over error for cases like this, where the error doesn\u0027t provide meaningful additional context compared to a bool.  You could also use `Arity() int` since the `GetKind()` method already exposes whether the expression is an application.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7416b607_d2f8f448",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f386e8_60800eeb",
       "range": {
         "startLine": 56,
         "startChar": 15,
@@ -318,6 +408,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5578ae_901c939d",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb303df6_37777b75",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9290c4_59447ec6",
@@ -331,6 +445,24 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "should mention CEL query and only a subset being supported\n\nshould explicitly mention empty expression behavior",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796dd8b2_a38113ca",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9290c4_59447ec6",
       "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -358,6 +490,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ede5615_49dc3ee7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d4b0b38_e9782202",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eaab3e1_14f2bbb9",
@@ -371,6 +527,24 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "idiomatic to declare as\n\n var out []Expression",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b45fcc_13f72d67",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eaab3e1_14f2bbb9",
       "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -398,6 +572,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc75d78_8dc5f710",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660c724b_dd7b2ca6",
+      "range": {
+        "startLine": 130,
+        "startChar": 93,
+        "endLine": 130,
+        "endChar": 98
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef2fde0_cae5f48a",
@@ -415,6 +613,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a8e754_07cdb42c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef2fde0_cae5f48a",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0523db1_436eef4b",
@@ -428,6 +644,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "NewApplication?  Be consistent",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146bbf7a_8cfaa4b6",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0523db1_436eef4b",
       "range": {
         "startLine": 183,
         "startChar": 5,
@@ -468,6 +708,24 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "do\n\n newExpr :\u003d \u0026Application{\n  Head: e.Function,\n }",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142ad54f_efba439c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T00:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4a4d25_ec17ada0",
       "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
