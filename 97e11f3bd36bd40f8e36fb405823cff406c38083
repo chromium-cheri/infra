@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25c5f61_87f7d8d0",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:20:46Z",
+      "side": 1,
+      "message": "fixe by https://crrev.com/c/3098606",
+      "parentUuid": "02b8926d_b00c9a11",
+      "revId": "97e11f3bd36bd40f8e36fb405823cff406c38083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a5f9dc_01737e12",
@@ -71,6 +89,48 @@
       "writtenOn": "2021-08-16T20:12:15Z",
       "side": 1,
       "message": "Nit. e.g. with space and no colon.",
+      "revId": "97e11f3bd36bd40f8e36fb405823cff406c38083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a557b195_88ffc2ac",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:20:46Z",
+      "side": 1,
+      "message": "fixe by https://crrev.com/c/3098606",
+      "parentUuid": "a7a5f9dc_01737e12",
+      "range": {
+        "startLine": 265,
+        "startChar": 55,
+        "endLine": 265,
+        "endChar": 56
+      },
+      "revId": "97e11f3bd36bd40f8e36fb405823cff406c38083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3990cc4_ac514c19",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-16T20:20:46Z",
+      "side": 1,
+      "message": "fixe by https://crrev.com/c/3098606",
+      "parentUuid": "14d2da13_11dbee93",
       "revId": "97e11f3bd36bd40f8e36fb405823cff406c38083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
