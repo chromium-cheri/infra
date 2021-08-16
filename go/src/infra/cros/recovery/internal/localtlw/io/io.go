@@ -67,6 +67,24 @@ func CopyFileFrom(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest)
 	return nil
 }
 
+// CopyDirectoryTo copies a single directory from local machine to
+// remote device. req contains the complete path of the source
+// directory on the local machine, and the complete path of the
+// destination directory on the remote device where the source
+// directory will be copied.
+func CopyDirectoryTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
+	if err := validateInputParams(ctx, pool, req); err != nil {
+		return errors.Annotate(err, "copy directory to").Err()
+	}
+	if err := ensureDirExists(ctx, req.PathSource, false); err != nil {
+		return errors.Annotate(err, "copy directory to: error while checking whether the source directory exists").Err()
+	}
+	if err := copyToHelper(ctx, pool, req); err != nil {
+		return errors.Annotate(err, "copy directory to").Err()
+	}
+	return nil
+}
+
 // CopyFileTo copies a single file from local machine to remote
 // device. req contains the complete path of the source file on the
 // local machine, and the complete path of the destination directory
@@ -78,7 +96,18 @@ func CopyFileTo(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) e
 	if err := checkFileExists(ctx, req.PathSource); err != nil {
 		return errors.Annotate(err, "copy file to: error while checking whether the source file exists").Err()
 	}
+	if err := copyToHelper(ctx, pool, req); err != nil {
+		return errors.Annotate(err, "copy to file").Err()
+	}
+	return nil
+}
 
+// copyToHelper copies contents of the local path to a remote
+// destination path. req contains the complete path of the source on
+// the local machine that needs to be copied to destination on the
+// remote machine. This function can handle both, a single file, as
+// well as a single directory, as the source.
+func copyToHelper(ctx context.Context, pool *sshpool.Pool, req *tlw.CopyRequest) error {
 	addr := net.JoinHostPort(req.Resource, strconv.Itoa(defaultSSHPort))
 	client, err := pool.Get(addr)
 	if err != nil {
@@ -299,7 +328,7 @@ func ensureDirExists(ctx context.Context, dirPath string, createDir bool) error 
 		log.Debug(ctx, "Ensure directory %q exists: confirmed.", dirPath)
 		return nil
 	}
-	return errors.Reason("ensure directory exists: cannot create directory %q, it is a pre-existing file", dirPath).Err()
+	return errors.Reason("ensure directory exists: %q, is a pre-existing file instead of a directory", dirPath).Err()
 }
 
 // ensureFileExists checks whether the file 'filePath' exists, or
