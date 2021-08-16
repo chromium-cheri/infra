@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "671b930f_9fd5a187",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-16T17:26:30Z",
+      "side": 1,
+      "message": "Seems reasonable to leave it as is then, since we\u0027re only dealing with 3 questions.",
+      "parentUuid": "dddbae42_90f0ef24",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 150
+      },
+      "revId": "6db75e66adc7d27ea7f315e6632af939c104b753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10cfac6a_98d03b7c",

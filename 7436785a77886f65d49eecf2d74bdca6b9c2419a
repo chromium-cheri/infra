@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dffb3d_dbbaa9d3",
+        "filename": "appengine/monorail/static_src/react/IssueWizard.css",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-16T17:26:30Z",
+      "side": 1,
+      "message": "Nit: Copyright header for this as well. \n\nCSS headers look like this:\n\n```\n/* Copyright 2021 The Chromium Authors. All Rights Reserved.\n *\n * Use of this source code is governed by a BSD-style\n * license that can be found in the LICENSE file or at\n * https://developers.google.com/open-source/licenses/bsd\n */\n```",
+      "revId": "7436785a77886f65d49eecf2d74bdca6b9c2419a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034e6991_dca5a4c1",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/LandingStep.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-16T17:26:30Z",
+      "side": 1,
+      "message": "Nit: Copyright header.",
+      "revId": "7436785a77886f65d49eecf2d74bdca6b9c2419a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
