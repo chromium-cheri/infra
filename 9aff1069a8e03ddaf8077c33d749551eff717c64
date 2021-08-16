@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "b0c91981_a80c3083",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -20,10 +21,10 @@
         "endChar": 46
       },
       "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0f6f93bb_35b5f14c",
         "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
@@ -44,8 +45,31 @@
         "endChar": 46
       },
       "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5ab89e_1ea35449",
+        "filename": "go/src/infra/libs/cros/lab_inventory/datastore/asset.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6f93bb_35b5f14c",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 46
+      },
+      "revId": "9aff1069a8e03ddaf8077c33d749551eff717c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
