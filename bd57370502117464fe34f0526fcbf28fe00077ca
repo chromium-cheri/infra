@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e1de62_d01d0946",
+        "filename": "recipes/recipes/build_wheels.expected/success.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-16T08:35:44Z",
+      "side": 1,
+      "message": "I found that I misunderstood how recipe tests work. Now it should work correctly, thanks!",
+      "parentUuid": "d1262118_ab2e7b0a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3755ce6c_98063e7b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beda969e_25170698",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-16T08:35:44Z",
+      "side": 1,
+      "message": "I can\u0027t find the exception raised if cwd is not exist, which we should also ignore. But I think you are right. As rmtree may fail if directory not exist, we should ensure it exist before `gclient verify`.",
+      "parentUuid": "3755ce6c_98063e7b",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058d1c4b_53d93cea",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-16T07:28:28Z",
       "side": 1,
       "message": "To make sure this is working correctly, it would be nice if all the existing tests verified successfully, hence having \"gclient verify\" but no \"rmtree\" in their output, and we added a new test case where verification fails, and it has \"gclient verify\" and \"rmtree\" as expected.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 18
+      },
+      "revId": "bd57370502117464fe34f0526fcbf28fe00077ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90caded_1c880c83",
+        "filename": "recipes/recipes/build_wheels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-16T08:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "058d1c4b_53d93cea",
       "range": {
         "startLine": 177,
         "startChar": 0,
