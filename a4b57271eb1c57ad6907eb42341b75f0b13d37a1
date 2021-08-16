@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7bbc5e_a11ee660",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/generate_batch_summary.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-08-16T18:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290516da_5d78aaf9",
+      "range": {
+        "startLine": 314,
+        "startChar": 5,
+        "endLine": 316,
+        "endChar": 6
+      },
+      "revId": "a4b57271eb1c57ad6907eb42341b75f0b13d37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdee3456_68ab8c07",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-11T02:49:20Z",
       "side": 1,
       "message": "Remove",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "a4b57271eb1c57ad6907eb42341b75f0b13d37a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f014eb45_b7a62df4",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/job_commands.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-08-16T18:33:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdee3456_68ab8c07",
       "range": {
         "startLine": 72,
         "startChar": 1,
