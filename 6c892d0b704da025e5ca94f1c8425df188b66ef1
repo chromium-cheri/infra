@@ -33,6 +33,24 @@
       "message": "I assume this script needs to continue to run under python 2?",
       "revId": "6c892d0b704da025e5ca94f1c8425df188b66ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6240c7_6dac6651",
+        "filename": "3pp/run_remotely_extract_repo_ref.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2021-08-16T16:13:32Z",
+      "side": 1,
+      "message": "I don\u0027t actually know, so I was being safe. Happy to remove if you think it\u0027s not necessary.",
+      "parentUuid": "81c575ea_716f8863",
+      "revId": "6c892d0b704da025e5ca94f1c8425df188b66ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
