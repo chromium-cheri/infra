@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7597f0a_73ceed5f",
+        "filename": "3pp/buildifier/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2021-08-16T16:55:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e62129_35c0051f",
+      "revId": "d6de394ce3ec5ed4743a6b6b44d7a316d503736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2270525_c42a21bc",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-16T16:32:20Z",
       "side": 1,
       "message": "For some other go packages we\u0027ve had to disable module support, as here: https://source.chromium.org/chromium/infra/infra/+/main:3pp/protoc-gen-go/install.sh;l\u003d12;drc\u003d930faffd2141051d5f735e86c16e8e74368e975b\n\nbut if it passed run_locally.sh without that, it should be fine as-is.",
+      "revId": "d6de394ce3ec5ed4743a6b6b44d7a316d503736d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60ddc84_c327e00e",
+        "filename": "3pp/buildifier/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356118
+      },
+      "writtenOn": "2021-08-16T16:55:40Z",
+      "side": 1,
+      "message": "Running through run_locally.sh now.",
+      "parentUuid": "c2270525_c42a21bc",
       "revId": "d6de394ce3ec5ed4743a6b6b44d7a316d503736d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
