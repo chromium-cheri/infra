@@ -111,8 +111,9 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	if err != nil {
 		log.Printf("provision: failed to get pre-provision builder path, %s", err)
 	}
-	// Only provision the OS if the DUT is not on the requested OS.
-	if builderPath != p.targetBuilderPath {
+	// Only provision the OS if the force flag is used or the DUT is not on the
+	// requested OS.
+	if builderPath != p.targetBuilderPath || p.force {
 		t := time.Now()
 		if err := p.provisionOS(ctx); err != nil {
 			setError(newOperationError(
@@ -319,13 +320,11 @@ func runCmd(c *ssh.Client, cmd string) error {
 	}
 	defer s.Close()
 
-	s.Stdin = strings.NewReader(cmd)
 	s.Stdout = os.Stdout
 	s.Stderr = os.Stderr
 
 	log.Printf("Running command: %s", cmd)
-	// Always run commands under /bin/bash.
-	err = s.Run("/bin/bash -")
+	err = s.Run(cmd)
 
 	if err != nil {
 		return fmt.Errorf("runCmd: failed to run command, %v", err)
@@ -344,16 +343,15 @@ func runCmdOutput(c *ssh.Client, cmd string) (string, error) {
 
 	stdoutBuf := new(strings.Builder)
 
-	s.Stdin = strings.NewReader(cmd)
 	s.Stdout = io.MultiWriter(os.Stdout, stdoutBuf)
 	s.Stderr = os.Stderr
 
-	log.Printf("Running command with output: %s", cmd)
-	err = s.Run("/bin/bash -")
+	log.Printf("Running command: %s", cmd)
+	err = s.Run(cmd)
 
 	stdoutStr := stdoutBuf.String()
 	if err != nil {
-		return "", fmt.Errorf("runCmdOutput: failed to run command, %v", err)
+		return "", fmt.Errorf("runCmd: failed to run command, %v", err)
 	}
 
 	return stdoutStr, err
