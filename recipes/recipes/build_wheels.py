@@ -53,6 +53,11 @@ PROPERTIES = {
 
 def RunSteps(api, platforms, dry_run, rebuild):
   solution_path = api.path['cache'].join('builder', 'build_wheels')
+  try:
+    with api.context(cwd=solution_path):
+      api.gclient('verify', 'verify')
+  except Exception:
+    api.file.rmtree('cleanup cache', solution_path)
   api.file.ensure_directory("init cache if it doesn't exist", solution_path)
 
   ref = 'origin/main'
