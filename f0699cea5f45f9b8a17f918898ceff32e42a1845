@@ -16,6 +16,24 @@
       "message": "grr, i\u0027m still blocked on ChromeOS protos 😞",
       "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc06a24_96fd651b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-16T16:54:45Z",
+      "side": 1,
+      "message": "cros proto or config? I think it\u0027s blocked on this roll which again mark trivial change as non-trivial. We can ask Sean to abandon the change.",
+      "parentUuid": "ffb5ad93_35a7aca9",
+      "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
