@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c9f088_13cabc37",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1fcb0e_76143dfb",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "d6f084766e531de7059ee7a05e811bf83f88dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d579720_c734964d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-14T17:32:43Z",
       "side": 1,
       "message": "Let\u0027s move the project path to a const",
+      "range": {
+        "startLine": 166,
+        "startChar": 24,
+        "endLine": 166,
+        "endChar": 42
+      },
+      "revId": "d6f084766e531de7059ee7a05e811bf83f88dcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cd5cb9_19ddc2e2",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-16T17:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d579720_c734964d",
       "range": {
         "startLine": 166,
         "startChar": 24,
