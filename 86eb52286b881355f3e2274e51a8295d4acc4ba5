@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "880fe99c_63988c86",
         "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
@@ -20,8 +21,31 @@
         "endChar": 34
       },
       "revId": "86eb52286b881355f3e2274e51a8295d4acc4ba5",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a378f8_fac11631",
+        "filename": "go/src/infra/appengine/cros/lab_inventory/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880fe99c_63988c86",
+      "range": {
+        "startLine": 349,
+        "startChar": 3,
+        "endLine": 367,
+        "endChar": 34
+      },
+      "revId": "86eb52286b881355f3e2274e51a8295d4acc4ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
