@@ -14,7 +14,7 @@ from pkg_resources import parse_version
 
 def do_latest():
   versions = []
-  for release in json.load(urllib.urlopen('https://golang.org/dl/?mode=json')):
+  for release in json.load(urllib.urlopen('https://golang.org/dl/?mode=json&include=all')):
     ver = parse_version(release['version'].replace('go', ''))
     if ver < parse_version('1.16'):
       versions.append(ver)
