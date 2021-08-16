@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "089c0df9_1419ad89",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -14,10 +15,28 @@
       "side": 1,
       "message": "did you whitelist the service account for the chromeos-admin repo?",
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5465f8_2d9ce572",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089c0df9_1419ad89",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "097f1b09_92d4259e",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -31,10 +50,10 @@
       "side": 1,
       "message": "Place the variables at the top for easy reference.",
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fc51a77f_cca3a189",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -49,10 +68,10 @@
       "message": "Done",
       "parentUuid": "097f1b09_92d4259e",
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3a9548d7_e9f72a83",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -72,10 +91,10 @@
         "endChar": 34
       },
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e32b0de8_aae032db",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -96,10 +115,10 @@
         "endChar": 34
       },
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "763e7259_c160ed2a",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -113,10 +132,10 @@
       "side": 1,
       "message": "Maybe extract out the creation of client as a different method?",
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7d7a73a8_6bb2ce9d",
         "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
@@ -131,8 +150,25 @@
       "message": "Probably not required as the latest patchset has less code",
       "parentUuid": "763e7259_c160ed2a",
       "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b53847_274dcaa7",
+        "filename": "go/src/infra/libs/cros/lab_inventory/utils/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-16T18:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7a73a8_6bb2ce9d",
+      "revId": "6224e67a83b73c910b4db6b3ad36f3da8d4cb27d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
