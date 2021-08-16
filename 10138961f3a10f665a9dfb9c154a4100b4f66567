@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "364eb55d_b61d9a0f",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b88994_e132b357",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61580e6f_e630a1ed",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "s/e/conjuncts/ to make the name more useful/self documenting",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f2b52e_26aae4ae",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61580e6f_e630a1ed",
       "range": {
         "startLine": 17,
         "startChar": 41,
@@ -106,6 +148,24 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "Suggest making this a type with an ApplyToQuery() method.",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a38486e_3c7ccac0",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "7e87cd80_6c54d8fe",
       "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +218,24 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "Not testing expected output?",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4626212e_3297a198",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99c7fee_b3c025fb",
       "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -695,6 +773,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14fc6d6_cecc0c3b",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d3e893_efb5cd54",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb4a4d25_ec17ada0",
@@ -753,6 +849,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca872a92_f5205075",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60d89b0_fddb4282",
+      "range": {
+        "startLine": 245,
+        "startChar": 47,
+        "endLine": 245,
+        "endChar": 58
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d260052f_e9d69ea4",
@@ -776,6 +896,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e17dd7_1c65d47d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d260052f_e9d69ea4",
+      "range": {
+        "startLine": 185,
+        "startChar": 5,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d2c362_3998c691",
@@ -789,6 +933,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "nit: prefer New over Make for constructors\n\nDoes this need to be exported?",
+      "range": {
+        "startLine": 192,
+        "startChar": 5,
+        "endLine": 192,
+        "endChar": 9
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8694b1_7b9acabc",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d2c362_3998c691",
       "range": {
         "startLine": 192,
         "startChar": 5,
@@ -847,6 +1015,30 @@
       "writtenOn": "2021-08-13T21:44:01Z",
       "side": 1,
       "message": "suggest actually testing the filtering, change one of these kinds",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78de4078_dddccee9",
+        "filename": "go/src/infra/cros/karte/internal/frontend/list_actions_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-16T21:57:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e2493f_107346a8",
       "range": {
         "startLine": 27,
         "startChar": 10,
