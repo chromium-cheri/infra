@@ -34,6 +34,24 @@
       "parentUuid": "ffb5ad93_35a7aca9",
       "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed91924f_6465581f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-16T16:55:03Z",
+      "side": 1,
+      "message": "Forget the CL link: https://crrev.com/c/3095035",
+      "parentUuid": "4cc06a24_96fd651b",
+      "revId": "f0699cea5f45f9b8a17f918898ceff32e42a1845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
