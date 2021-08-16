@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a15aade_a6dadd4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-16T21:20:46Z",
+      "side": 1,
+      "message": "Fixes:\n1. check on each of the critical actions instead of the actions when starting traversing graph.\n2. Style and comment fix.",
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
