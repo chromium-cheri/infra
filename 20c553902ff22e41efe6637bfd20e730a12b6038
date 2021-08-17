@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94869d2a_c5eaaf02",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-17T18:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bf02dc_236f3791",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04b7a7bc_2fedefa7",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f4bfc1_5ca56379",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-17T18:56:20Z",
+      "side": 1,
+      "message": "The fake data could be re-used between multiple test cases, so I don\u0027t want to make any modifications to it.",
+      "parentUuid": "04b7a7bc_2fedefa7",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556812c5_10008717",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-17T18:41:46Z",
       "side": 1,
       "message": "nit: Since this is used as a cache key in `Client.changeInfo`, I think `project` can be omitted because host+change can uniquely identify a gerrit change already (This is exactly what we did in CV). As it shrinks to only two attributes, consider using a string in the format of \"$host/$change\" as the cache key.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20695c3d_4c972fac",
+        "filename": "go/src/infra/chromium/bootstrapper/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-17T18:56:20Z",
+      "side": 1,
+      "message": "I don\u0027t know that it provides much benefit to rely on the property that a change number is unique on a host and to do so would require enforcing it in the fake.",
+      "parentUuid": "556812c5_10008717",
       "range": {
         "startLine": 18,
         "startChar": 0,
