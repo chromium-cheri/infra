@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94db330_5fde2742",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlw.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T22:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e977a0_9043a05a",
+      "range": {
+        "startLine": 20,
+        "startChar": 61,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "f73e5b0ea1bee36133b26b0ba27450eb41fb8fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26867dc_d9b23c3c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d7857f_0b64324d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T22:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d26867dc_d9b23c3c",
+      "range": {
+        "startLine": 288,
+        "startChar": 53,
+        "endLine": 288,
+        "endChar": 65
+      },
+      "revId": "f73e5b0ea1bee36133b26b0ba27450eb41fb8fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "458febdb_d6f634d4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-17T17:44:19Z",
       "side": 1,
       "message": "Please mark that resourcename is a string.",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "f73e5b0ea1bee36133b26b0ba27450eb41fb8fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b4ce37_1262754c",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T22:53:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "458febdb_d6f634d4",
       "range": {
         "startLine": 53,
         "startChar": 35,
