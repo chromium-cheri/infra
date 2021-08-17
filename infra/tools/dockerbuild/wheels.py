@@ -1352,7 +1352,9 @@ SPECS.update({
                         'windows-x86-py3',
                         'windows-x64',
                         'windows-x64-py3',
+                        'mac-arm64-cp38',
                     ],
+                    arch_map={'mac-arm64-cp38': _NUMPY_MAC_ARM},
                 ),
                 SourceOrPrebuilt(
                     'multiprocess',
@@ -1373,7 +1375,6 @@ SPECS.update({
                 'linux-mips',
                 'linux-mips64',
                 'mac-arm64',
-                'mac-arm64-cp38',
             ],
         ),
         MultiWheel(
