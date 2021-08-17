@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1902261_ef61d4d1",
+        "filename": "go/src/infra/cros/recovery/init_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:55:10Z",
+      "side": 1,
+      "message": "Done, Thank you",
+      "parentUuid": "4a06fa32_8d40c76b",
+      "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d855432a_032f0f31",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-17T02:37:13Z",
       "side": 1,
       "message": "Suggest placing all of these under the execs dir\n\ns/components/execs\n\ngo/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+      "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff6b372_e5d4e6c0",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d855432a_032f0f31",
       "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c85359a_9098c689",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb31354_cccd278a",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb6b725e_b29b0c91",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "babe2d90_343c45db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6b725e_b29b0c91",
+      "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea11c4c9_ef37fbb7",
@@ -88,6 +166,30 @@
       "writtenOn": "2021-08-17T02:37:13Z",
       "side": 1,
       "message": "Name this Register\n\nFor example see https://pkg.go.dev/database/sql#Register",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "801988140b122dbddfb30ac645f93a1ec4af185a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8c0014_2bd92fd2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea11c4c9_ef37fbb7",
       "range": {
         "startLine": 29,
         "startChar": 5,
