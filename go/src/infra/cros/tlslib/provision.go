@@ -111,8 +111,9 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	if err != nil {
 		log.Printf("provision: failed to get pre-provision builder path, %s", err)
 	}
-	// Only provision the OS if the DUT is not on the requested OS.
-	if builderPath != p.targetBuilderPath {
+	// Only provision the OS if the force flag is used or if the DUT is not on the
+	// requested OS.
+	if builderPath != p.targetBuilderPath || p.force {
 		t := time.Now()
 		if err := p.provisionOS(ctx); err != nil {
 			setError(newOperationError(
