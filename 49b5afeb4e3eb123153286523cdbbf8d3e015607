@@ -69,6 +69,29 @@
       },
       "revId": "49b5afeb4e3eb123153286523cdbbf8d3e015607",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9f256c_b5307226",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-17T19:17:26Z",
+      "side": 1,
+      "message": "nit: \"cros reboot: failed, exit code: %d, stderr: %s\", also lower case for \"exit\".",
+      "range": {
+        "startLine": 48,
+        "startChar": 45,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "49b5afeb4e3eb123153286523cdbbf8d3e015607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
