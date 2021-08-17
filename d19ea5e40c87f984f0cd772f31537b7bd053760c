@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08985ba8_7ab2c530",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-17T16:24:10Z",
+      "side": 1,
+      "message": "There is no provisionState anymore (*p).\nThis wouldn\u0027t run.",
+      "range": {
+        "startLine": 441,
+        "startChar": 65,
+        "endLine": 441,
+        "endChar": 72
+      },
+      "revId": "d19ea5e40c87f984f0cd772f31537b7bd053760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee34eb8b_86fd6e31",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-17T16:24:10Z",
+      "side": 1,
+      "message": "There is no provisionState anymore (*p).\nThis wouldn\u0027t run.",
+      "range": {
+        "startLine": 441,
+        "startChar": 65,
+        "endLine": 441,
+        "endChar": 72
+      },
+      "revId": "d19ea5e40c87f984f0cd772f31537b7bd053760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e8d258_c2eb27f4",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-17T16:24:10Z",
+      "side": 1,
+      "message": "Add the || p.force here instead and it should be fine.",
+      "range": {
+        "startLine": 89,
+        "startChar": 29,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "d19ea5e40c87f984f0cd772f31537b7bd053760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
