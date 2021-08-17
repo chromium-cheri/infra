@@ -16,6 +16,253 @@
       "message": "Fixes:\n1. check on each of the critical actions instead of the actions when starting traversing graph.\n2. Style and comment fix.",
       "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4142fa_0ba966de",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "please add period. each sen sentence in commenst has to be finished with dot. :)",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc0d7d6_72ae1e1f",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "verifyPlanAcyclic?",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efb2f91_e13985f0",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "extra space?",
+      "range": {
+        "startLine": 59,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f699c2_78bbbbfb",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "visited? i think it is better then set of unknwon",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929259bc_a0ac753f",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "verifyActions?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e97658_3a019527",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "verifyAction? as it main purpose is verify an action",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35158b4e_f7c14fec",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "actionName? as that is local scope level variable",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d59682_b5ad2cf0",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "please try to use GetCriticalActions() method when working with proto structures",
+      "range": {
+        "startLine": 93,
+        "startChar": 37,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f949678_9066d529",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "i think you need only one `A` name to run the test as it has issue,\nif yes then you can set it inside the test execution and remove from all tests.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 8
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11cc283_7cc7fd9a",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "please add one test where we have cycle in actions but they are not reachable by critical actions",
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eda58ef_46567554",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T02:17:23Z",
+      "side": 1,
+      "message": "try to match the test with method name when testing only the method. Template `Test{method_name}`.",
+      "range": {
+        "startLine": 300,
+        "startChar": 5,
+        "endLine": 300,
+        "endChar": 19
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
