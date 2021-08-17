@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d9f8c5_c19a6815",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-17T03:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcd01d1_b6ffc8bf",
+      "range": {
+        "startLine": 74,
+        "startChar": 111,
+        "endLine": 74,
+        "endChar": 117
+      },
+      "revId": "197cd6627136b944d38f1ec216b0909094125efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e079839_43d90748",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "probably yes, it should but not now yet",
       "parentUuid": "3b1326c6_fdbdab25",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 72
+      },
+      "revId": "197cd6627136b944d38f1ec216b0909094125efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ef5dd4_22b096d4",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-17T03:55:54Z",
+      "side": 1,
+      "message": "We don\u0027t have plans to support csv update here. I don\u0027t see a satlab use case where the user is deploying multiple duts at the same time. Besides, This will be used mainly by the wrapper that gregory is developing. And he isn\u0027t using the csv update option.",
+      "parentUuid": "2a2b1f27_f4b9a45c",
       "range": {
         "startLine": 530,
         "startChar": 1,
