@@ -34,6 +34,24 @@
       "parentUuid": "432a6960_faa2e33b",
       "revId": "325db60732c32b1711b1034f850d6cf38b1a2a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4d760a_a6a33215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1448119
+      },
+      "writtenOn": "2021-08-17T13:51:34Z",
+      "side": 1,
+      "message": "fixed this CL, the proto changes are here https://chromium-review.git.corp.google.com/c/chromiumos/config/+/3078089",
+      "parentUuid": "6cd2155d_8e7fa9df",
+      "revId": "325db60732c32b1711b1034f850d6cf38b1a2a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
