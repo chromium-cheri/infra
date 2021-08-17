@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788072f8_2aaecd80",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T21:13:54Z",
+      "side": 1,
+      "message": "I moved this API to be managed by recoverylib.",
+      "parentUuid": "37772216_d131b6d8",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45943a5_7e72a792",
