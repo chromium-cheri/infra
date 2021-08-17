@@ -4,6 +4,12 @@
 
 package logger
 
+import (
+	"encoding/json"
+
+	"go.chromium.org/luci/common/errors"
+)
+
 // An action is an event performed on a DUT.
 type Action struct {
 	Name           string `json:"name"`
@@ -47,4 +53,33 @@ type Metrics interface {
 	// Search lists all the actions matching a set of constraints, up to
 	// a limit on the number of returned actions.
 	Search(q *Query) ([]*Action, error)
+}
+
+// metrics is a default Metric implementation that logs all events
+// to the logger.
+type metrics struct {
+	logger Logger
+}
+
+// NewMetrics creates a default metric sink.
+func NewMetrics(l Logger) Metrics {
+	return &metrics{
+		logger: l,
+	}
+}
+
+// RecordActions marshals an action as JSON and logs it at the debug level.
+func (m *metrics) Record(action *Action) (*Action, error) {
+	a, err := json.MarshalIndent(action, "", "    ")
+	if err != nil {
+		// TODO(gregorynisbet): Check if action is nil.
+		return nil, errors.Annotate(err, "record action %q", action.Name).Err()
+	}
+	m.logger.Debug("%s\n", string(a))
+	return action, nil
+}
+
+// Search lists the actions matching a given criterion.
+func (m *metrics) Search(q *Query) ([]*Action, error) {
+	return nil, errors.New("list actions matching: not yet implemented")
 }
