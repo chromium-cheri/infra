@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315edcd5_be5ef146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T18:41:46Z",
+      "side": 1,
+      "message": "overall lgtm % nits",
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bf02dc_236f3791",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T18:41:46Z",
+      "side": 1,
+      "message": "gerrit",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b7a7bc_2fedefa7",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T18:41:46Z",
+      "side": 1,
+      "message": "nit: If the requested CL doesn\u0027t exist in fake data, a default change will be created. Shall we save this default change to the fake data?",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556812c5_10008717",
+        "filename": "go/src/infra/chromium/bootstrapper/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T18:41:46Z",
+      "side": 1,
+      "message": "nit: Since this is used as a cache key in `Client.changeInfo`, I think `project` can be omitted because host+change can uniquely identify a gerrit change already (This is exactly what we did in CV). As it shrinks to only two attributes, consider using a string in the format of \"$host/$change\" as the cache key.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
