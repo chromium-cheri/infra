@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94df8e0a_57b43564",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T00:20:32Z",
+      "side": 1,
+      "message": "This is a change from code inherited from shivas. Please add a comment above this line indicating why this value was changed.\n\nAlso, please set the default pool to `\"\"` rather than `\"satlab-\u003cidentifier\u003e\"`. If the default value is computed dynamically, then the default value at flag registration time should be `\"\"`.",
+      "revId": "f4a3042843205decf943833116aabcd820ad9c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
