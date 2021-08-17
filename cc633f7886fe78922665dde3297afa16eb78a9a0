@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b15af1_7997d38e",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T19:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7427f3d_82c37b12",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b0d7f7_c8db8426",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-08-17T18:57:49Z",
       "side": 1,
       "message": "can we make an interface for that to decaple from karte?\n\nif we ok to care out the carte then we ok. or we can move protos out of karte?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37772216_d131b6d8",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T19:17:43Z",
+      "side": 1,
+      "message": "`metricsink.Action` is not the Karte proto. It is a separate type owned by Karte.\n\nI propose that Karte retain ownership of this API.",
+      "parentUuid": "a2b0d7f7_c8db8426",
       "range": {
         "startLine": 18,
         "startChar": 21,
