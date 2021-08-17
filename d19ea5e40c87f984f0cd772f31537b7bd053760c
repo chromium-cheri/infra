@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a5ac0d_44342f3a",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-17T16:38:32Z",
+      "side": 1,
+      "message": "dup",
+      "parentUuid": "ee34eb8b_86fd6e31",
+      "range": {
+        "startLine": 441,
+        "startChar": 65,
+        "endLine": 441,
+        "endChar": 72
+      },
+      "revId": "d19ea5e40c87f984f0cd772f31537b7bd053760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4d340b_84b71b51",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-08-17T16:38:32Z",
+      "side": 1,
+      "message": "Also need to use `force_provision_os`",
+      "parentUuid": "08985ba8_7ab2c530",
+      "range": {
+        "startLine": 441,
+        "startChar": 65,
+        "endLine": 441,
+        "endChar": 72
+      },
+      "revId": "d19ea5e40c87f984f0cd772f31537b7bd053760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0e8d258_c2eb27f4",
