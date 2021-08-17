@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0127875_b4edba9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "sorry missed from previous review. will take a look again later",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76cb6fa8_ae6bff29",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "nit: why program? i think string representation is calling expression, command or something else.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683fc3b9_1d2715d2",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "please print unexpected kind",
+      "range": {
+        "startLine": 146,
+        "startChar": 67,
+        "endLine": 146,
+        "endChar": 69
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de5bc30_1e5a4b35",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "`out` or `in`? i think extraction will confuse",
+      "range": {
+        "startLine": 225,
+        "startChar": 23,
+        "endLine": 225,
+        "endChar": 32
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a0f821_830d6be8",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "please print type.",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fabdc72_5202ac09",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "do we need add versification that we have to have exactly 2 tails?",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059e60df_2d389571",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "please inline it.",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6130ed_da654d65",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T03:14:54Z",
+      "side": 1,
+      "message": "please print type",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
