@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "933e30a7_5341140c",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-08-17T15:12:52Z",
+      "side": 1,
+      "message": "Projects might have numbers in them (a few examples under) https://chrome-internal.googlesource.com/chromeos/project/. I don\u0027t think programs do, but we didn\u0027t put any formal rules on the characters allowed in program / project names.",
+      "range": {
+        "startLine": 39,
+        "startChar": 62,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a39cfb1_781119c4",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-08-17T15:12:52Z",
+      "side": 1,
+      "message": "Nit: Update usage and short desc (e.g. no more program flag, I don\u0027t think it\u0027s for a specific project / progream anymore.",
+      "range": {
+        "startLine": 54,
+        "startChar": 81,
+        "endLine": 55,
+        "endChar": 94
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbb0598_356f3d61",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-08-17T15:12:52Z",
+      "side": 1,
+      "message": "Maybe specify that the subdirs need to have milestone numbers under them, e.g. I couldn\u0027t just specify the root of the repo to watch all buildspecs.",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95bca845_79628cd1",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-08-17T15:12:52Z",
+      "side": 1,
+      "message": "Returning an error if the user specifies watch paths and no buildspecs are found could be nice, as this probably indicates they misspecified the path.",
+      "range": {
+        "startLine": 193,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 4
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
