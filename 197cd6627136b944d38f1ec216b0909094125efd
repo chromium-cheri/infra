@@ -212,6 +212,30 @@
       },
       "revId": "197cd6627136b944d38f1ec216b0909094125efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3daaf9b5_ea106fa4",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-08-17T04:25:18Z",
+      "side": 1,
+      "message": "Let\u0027s cross that bridge when we get to it",
+      "parentUuid": "6d50507a_2afc7183",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 72
+      },
+      "revId": "197cd6627136b944d38f1ec216b0909094125efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
