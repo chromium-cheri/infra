@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f36cd5_ea79aabf",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-17T00:02:45Z",
+      "side": 1,
+      "message": "what if values is empty list?",
+      "range": {
+        "startLine": 24,
+        "startChar": 40,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "8b38e32e455a05d9ed2d7e9638dabfda55b3eeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67537153_4bef3eb4",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-17T00:02:45Z",
+      "side": 1,
+      "message": "I feel this part is redundant and probably incorrect. you\u0027re fetching fieldname one by one in fpArr in bundle and should stop when you fails to get curr.FieldByName(fieldname), so this part should be sth like\n\nwhile i \u003c len(fpArr) (\n    fieldName \u003d fpArr[i]\n    for curr :\u003d each curToCheck {\n        if v :\u003d curr.FieldByName(fieldName); v \u003d\u003d nil {\n           return \"\"\n        } else {\n            switch v.Kind() {\n                case array, slice:\n                    nextToCheck.append(a1, a2, ...)\n                default:\n                    nextToCheck.append(a)\n            }\n        }\n    }\n    i++\n    curToCheck \u003d nextToCheck\n    nextToCheck \u003d {}\n)\n\nyou\u0027re checking fn !\u003d fieldName, let\u0027s say if the path is A.B.C, and in bundle, you have A -\u003e C -\u003e real value. your algorithm will actually return that value right? because\n1) when i \u003d\u003d 0, you find C in A\u0027s fields and add it to fpQueue\n2) when i \u003d\u003d 1, you find nothing\n3) when i \u003d\u003d 2, fn \u003d\u003d C and fieldName \u003d\u003d C, so you will go and fetch the value.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "8b38e32e455a05d9ed2d7e9638dabfda55b3eeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05674ec_633b77bb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-17T00:02:45Z",
+      "side": 1,
+      "message": "you\u0027re getting config bundle for every attr, should pass bundle as a parameter to avoid repeatedly config bundle retrieving.",
+      "range": {
+        "startLine": 937,
+        "startChar": 1,
+        "endLine": 937,
+        "endChar": 56
+      },
+      "revId": "8b38e32e455a05d9ed2d7e9638dabfda55b3eeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df72030a_00b1eb6b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-17T00:02:45Z",
+      "side": 1,
+      "message": "is this a db call? why not pass dutAttr directly here? (also da should be dutAttr as it\u0027s hard to understand, golang encourages short but understandable name)",
+      "range": {
+        "startLine": 942,
+        "startChar": 1,
+        "endLine": 942,
+        "endChar": 38
+      },
+      "revId": "8b38e32e455a05d9ed2d7e9638dabfda55b3eeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4317aa68_5508a405",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-17T00:02:45Z",
+      "side": 1,
+      "message": "Do we have similar function somewhere to generate a device config ID? if not how does the cbid get saved into database?",
+      "range": {
+        "startLine": 969,
+        "startChar": 5,
+        "endLine": 969,
+        "endChar": 32
+      },
+      "revId": "8b38e32e455a05d9ed2d7e9638dabfda55b3eeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
