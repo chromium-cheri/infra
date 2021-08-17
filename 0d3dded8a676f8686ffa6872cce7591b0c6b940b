@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd7755ae_dd7a54ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:39:09Z",
+      "side": 1,
+      "message": "i can do it as i have cycle dependency.\n\nI can do\n\n```\nfunc init() {\nmap :\u003d map[string]execs.Exec\nsubpkg1.Register(execMap)\nsubpkg2.Register(execMap)\nexecs.RegisterAll(map)\n}\n```\nwill it work?",
+      "parentUuid": "6da675d5_722b984a",
+      "revId": "0d3dded8a676f8686ffa6872cce7591b0c6b940b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9986cd5_5ce2faf8",
         "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
         "patchSetId": 4
