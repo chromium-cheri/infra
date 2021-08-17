@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0f7516_5e9d8974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-17T19:34:04Z",
+      "side": 1,
+      "message": "SGTM, please address Gregory\u0027s naming comment before land.",
+      "revId": "1a3fb3d82444b971962c38f60c0e05fdd7d5a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad0e0bcf_790a75ad",
