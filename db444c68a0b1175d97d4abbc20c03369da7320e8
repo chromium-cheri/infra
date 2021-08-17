@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a0fa2a_9e0890ee",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e3575bb_636f2fc9",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84280d13_49ca2a0d",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5d48c0_b23c6a3c",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2c6f440_452eb2f1",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-08-17T01:04:18Z",
       "side": 1,
       "message": "please remove empty line",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39982eee_8cb50707",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c6f440_452eb2f1",
       "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad854f7_4c69218e",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "I\u0027m adding a TODO for this. If we want to consider factoring these symbols into their own package (which seems reasonable, the CEL naming convention for operators is a bit odd), then I want to have the discussion on whether to do it in its own CL.",
+      "parentUuid": "58d64952_3c5c26b7",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ef61692_ff63abfc",
@@ -111,6 +195,30 @@
       "writtenOn": "2021-08-17T01:04:18Z",
       "side": 1,
       "message": "`parse program`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 32
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c31b90d_c1685e47",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef61692_ff63abfc",
       "range": {
         "startLine": 145,
         "startChar": 27,
@@ -161,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fab6f8a_d1921f11",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Yes, a later CL will make `NewAll...` look like the `New...Actions`.",
+      "parentUuid": "87ee3c20_1939e0a9",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baac46f6_c8fca40f",
@@ -174,6 +300,30 @@
       "writtenOn": "2021-08-17T01:04:18Z",
       "side": 1,
       "message": "any test when we provide filter?",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c251e6b7_3741a088",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:33:47Z",
+      "side": 1,
+      "message": "Yes. list_action_filters.go tests a nontrivial filter.",
+      "parentUuid": "baac46f6_c8fca40f",
       "range": {
         "startLine": 70,
         "startChar": 11,
