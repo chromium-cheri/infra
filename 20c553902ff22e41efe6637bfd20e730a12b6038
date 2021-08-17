@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4679a0d_4d7e3483",
+        "filename": "go/src/infra/chromium/bootstrapper/fakes/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T20:23:07Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "13f4bfc1_5ca56379",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556812c5_10008717",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I don\u0027t know that it provides much benefit to rely on the property that a change number is unique on a host and to do so would require enforcing it in the fake.",
       "parentUuid": "556812c5_10008717",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "20c553902ff22e41efe6637bfd20e730a12b6038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8b5ed9_688de2de",
+        "filename": "go/src/infra/chromium/bootstrapper/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-17T20:23:07Z",
+      "side": 1,
+      "message": "that\u0027s why it\u0027s a nit. I don\u0027t insist. The current way looks okay with me and probably makes better sense for folks who are not familiar with Gerrit.",
+      "parentUuid": "20695c3d_4c972fac",
       "range": {
         "startLine": 18,
         "startChar": 0,
