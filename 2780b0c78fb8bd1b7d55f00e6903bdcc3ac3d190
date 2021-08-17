@@ -69,6 +69,29 @@
       },
       "revId": "2780b0c78fb8bd1b7d55f00e6903bdcc3ac3d190",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cd2907_509127f2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T00:21:32Z",
+      "side": 1,
+      "message": "I don\u0027t think the current patch set uses MaybePrepend. Please keep the implementation of this function the same if the CL does not use it.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "2780b0c78fb8bd1b7d55f00e6903bdcc3ac3d190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
