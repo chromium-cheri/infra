@@ -16,6 +16,86 @@
       "message": "Other CL showing alternative approach for context.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3098732",
       "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3abe520_b68c70f6",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T18:57:49Z",
+      "side": 1,
+      "message": "I think we need support for: \n- reading actions with observations\n- find last actions with observations \n- record actions with observations\n\nLet address them first as interface",
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7427f3d_82c37b12",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T18:57:49Z",
+      "side": 1,
+      "message": "just Metrics?",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b0d7f7_c8db8426",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T18:57:49Z",
+      "side": 1,
+      "message": "can we make an interface for that to decaple from karte?\n\nif we ok to care out the carte then we ok. or we can move protos out of karte?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45943a5_7e72a792",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T18:57:49Z",
+      "side": 1,
+      "message": "i think that is not finished yet.",
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
