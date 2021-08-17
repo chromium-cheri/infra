@@ -252,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2a6926_33d296ba",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T02:34:14Z",
+      "side": 1,
+      "message": "The tests have example usage. I think that this is sufficient.",
+      "parentUuid": "b8139b96_325a227a",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 1
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ee3c20_1939e0a9",
