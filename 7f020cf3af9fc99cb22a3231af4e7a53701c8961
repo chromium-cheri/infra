@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c836a599_b5c91229",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "I use \"expression\" for the parsed representation, and the text of a filter query is not a command.\n\nI think program is a reasonable word to describe the textual representation of the filter, since it is essentially a small program in a very limited declarative language.",
+      "parentUuid": "76cb6fa8_ae6bff29",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683fc3b9_1d2715d2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-17T03:14:54Z",
       "side": 1,
       "message": "please print unexpected kind",
+      "range": {
+        "startLine": 146,
+        "startChar": 67,
+        "endLine": 146,
+        "endChar": 69
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a7f227_44d3d7a7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683fc3b9_1d2715d2",
       "range": {
         "startLine": 146,
         "startChar": 67,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed20c2de_115a2e6e",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de5bc30_1e5a4b35",
+      "range": {
+        "startLine": 225,
+        "startChar": 23,
+        "endLine": 225,
+        "endChar": 32
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a0f821_830d6be8",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac7d3f9_1068ef98",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a0f821_830d6be8",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fabdc72_5202ac09",
@@ -117,6 +207,24 @@
       "writtenOn": "2021-08-17T03:14:54Z",
       "side": 1,
       "message": "do we need add versification that we have to have exactly 2 tails?",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbdc1f8_defcbeb7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "I don\u0027t think so. CEL makes it impossible to express provide a function like _\u003c_ with a number of arguments other than two.",
+      "parentUuid": "1fabdc72_5202ac09",
       "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64398f28_57ac3fa5",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059e60df_2d389571",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e6130ed_da654d65",
@@ -157,6 +289,24 @@
       "writtenOn": "2021-08-17T03:14:54Z",
       "side": 1,
       "message": "please print type",
+      "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08928eec_6c87206a",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6130ed_da654d65",
       "revId": "7f020cf3af9fc99cb22a3231af4e7a53701c8961",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
