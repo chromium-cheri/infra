@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934e5696_fef0a0d7",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:42:00Z",
+      "side": 1,
+      "message": "Ack, good catch. Switching from + to * in the project group seemed to fix this.",
+      "parentUuid": "6e19b943_1faea897",
+      "range": {
+        "startLine": 41,
+        "startChar": 58,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ea4921_ce052f10",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-17T16:42:02Z",
       "side": 1,
       "message": "Very nit: This regex doesn\u0027t really make sense in this context, i.e. it matches a string like \"galaxy/////////1\", but not \"galaxy/milkyway\". Probably meant `galaxy/.*` which would match \"galaxy/milkyway\".",
+      "range": {
+        "startLine": 75,
+        "startChar": 36,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ef0bf9_5d7b9281",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:42:00Z",
+      "side": 1,
+      "message": "Oops, thanks",
+      "parentUuid": "61ea4921_ce052f10",
       "range": {
         "startLine": 75,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75086beb_bc03401d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:42:00Z",
+      "side": 1,
+      "message": "Added the buildspec check/error in the previous CL in the chain, added project check/error in this CL.",
+      "parentUuid": "33991265_790e4bb5",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 36
+      },
+      "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59632ed_a8ecda77",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-17T16:42:02Z",
       "side": 1,
       "message": "Sorry, probably had a comment like this on previous CLs: How long does fetching all the projects take? Would it be a lot faster (and possible) to pass the project regexs to Gerrit and let it filter?",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 42
+      },
+      "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6595c6f9_1592ae1c",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:42:00Z",
+      "side": 1,
+      "message": "It\u0027s really slow, like 5-10s. I played around with the Gerrit API using both the Golang client and just `curl` and unfortunately there\u0027s no support for prefixes/other regexs. The tool used to be really snappy and now is at least 5-10s in all cases, which is a shame (although I guess it doesn\u0027t really matter because this tool will be invoked by a builder (either manifest-doctor or project-buildspec) in basically all standard use cases).",
+      "parentUuid": "d59632ed_a8ecda77",
       "range": {
         "startLine": 229,
         "startChar": 34,
