@@ -41,3 +41,32 @@ type Metrics interface {
 	// a limit on the number of returned actions.
 	Search(q *Query) ([]*Action, error)
 }
+
+// metrics is a default Metric implementation that logs all events
+// to the logger.
+type metrics struct {
+	logger Logger
+}
+
+// NewMetrics creates a default metric sink.
+func NewMetrics(l Logger) Metrics {
+	return &metrics{
+		logger: l,
+	}
+}
+
+// RecordActions marshals an action as JSON and logs it at the debug level.
+func (m *metrics) Record(action *Action) error {
+	a, err := json.MarshalIndent(action, "", "    ")
+	if err != nil {
+		// TODO(gregorynisbet): Check if action is nil.
+		return errors.Annotate(err, "record action %q", action.Name).Err()
+	}
+	m.logger.Debug("%s\n", string(a))
+	return nil
+}
+
+// Search lists the actions matching a given criterion.
+func (m *metrics) Search(q *Query) ([]*Action, error) {
+	return nil, errors.New("list actions matching: not yet implemented")
+}
