@@ -188,6 +188,30 @@
       },
       "revId": "197cd6627136b944d38f1ec216b0909094125efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d50507a_2afc7183",
+        "filename": "go/src/infra/cmd/shivas/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T04:01:52Z",
+      "side": 1,
+      "message": "right. for now that is only for satlab and net step will be used for stable lab",
+      "parentUuid": "82ef5dd4_22b096d4",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 530,
+        "endChar": 72
+      },
+      "revId": "197cd6627136b944d38f1ec216b0909094125efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
