@@ -31,7 +31,23 @@ func hasDutBoardActionExec(ctx context.Context, args *RunArgs) error {
 }
 
 // hasDutModelActionExec verifies that DUT provides model name.
-func hasDutModelActionExec(ctx context.Context, args *RunArgs) error {
+func hasDutModelActionExec(ctx context.Context, args *RunArgs) (err error) {
+	defer func() {
+		kclient := GetKarteClient(ctx)
+		_obs, kErr := kclient.CreateAction(
+			ctx,
+			&kartepb.CreateActionRequest{
+				&Action{
+					Kind: "check-model",
+					// TODO(gregorynisbet): is this safe if error is nil?
+					FailReason: err.String(),
+				},
+			},
+		)
+		if kErr != nil {
+			log.Debug(ctx, "karte error: %q", kErr)
+		}
+	}()
 	if args.DUT != nil && args.DUT.Model != "" {
 		log.Debug(ctx, "DUT model name: %q", args.DUT.Model)
 		return nil
