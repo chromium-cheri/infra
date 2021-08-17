@@ -16,6 +16,189 @@
       "message": "friendly ping.",
       "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3575bb_636f2fc9",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "I think we need good example here or in the related test to better understand how to use it.",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5d48c0_b23c6a3c",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "conditions? f you applying them?",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c6f440_452eb2f1",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastore_query.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "please remove empty line",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d64952_3c5c26b7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "can we made them a package constants with names and then use them in side package?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef61692_ff63abfc",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "`parse program`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 32
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8139b96_325a227a",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "I think we need example of usage.probably the test or example file?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 1
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ee3c20_1939e0a9",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "q: is the next CLs will update it?",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baac46f6_c8fca40f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "any test when we provide filter?",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 33
+      },
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52eb4866_4f8f70e1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/list_actions_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "i like this example",
+      "revId": "db444c68a0b1175d97d4abbc20c03369da7320e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

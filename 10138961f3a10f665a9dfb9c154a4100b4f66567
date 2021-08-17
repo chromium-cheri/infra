@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dab0690_bc71573f",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/datastorequery.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:04:18Z",
+      "side": 1,
+      "message": "I think in this way the allocation can be `apply filter conditions` which will make error more readable and still explain the method it annotate.",
+      "parentUuid": "65304d79_2d1ccced",
+      "revId": "10138961f3a10f665a9dfb9c154a4100b4f66567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e87cd80_6c54d8fe",
