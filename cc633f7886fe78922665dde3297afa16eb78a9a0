@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12dc4eb5_403de834",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T19:09:49Z",
+      "side": 1,
+      "message": "This CL is primarily about the ownership model. (In my proposal, Karte owns some simple metricsink types and recoverylib owns the MetricSink interface).\n\nI want to keep this CL as small as possible. I will add more functions to the recoverylib interface in subsequent CLs once we have consensus on the boundary between recovery and karte.",
+      "parentUuid": "f3abe520_b68c70f6",
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2b0d7f7_c8db8426",
         "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
         "patchSetId": 1
@@ -94,6 +112,24 @@
       "writtenOn": "2021-08-17T18:57:49Z",
       "side": 1,
       "message": "i think that is not finished yet.",
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62fdf13_e28c54b0",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T19:09:49Z",
+      "side": 1,
+      "message": "This is a compile-only test. It is just here to make sure that all of the methods are implemented and have the correct type.\n\nLater, when `metric sink` gains more functionality, I will make this test more extensive.",
+      "parentUuid": "e45943a5_7e72a792",
       "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
