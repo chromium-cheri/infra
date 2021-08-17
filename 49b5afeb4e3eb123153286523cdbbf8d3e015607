@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cb648c_559c81ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:34:51Z",
+      "side": 1,
+      "message": "\u003e \"Deafult\" is a possible misspelling of \"Default\".\n\nPlease fix.",
+      "parentUuid": "14f5f2fa_b1126599",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "49b5afeb4e3eb123153286523cdbbf8d3e015607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a48007e_ab531bd2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:34:51Z",
+      "side": 1,
+      "message": "Consider adding an echo after each step. This will allow us to collect data on which command was used to reset the device.\n\nConsider:\n\n```\n(echo begin 1; sync; echo end 1 \"$?\")\u0026 sleep 5;\n(echo begin 2; reboot; echo end 2 \"$?\")\u0026 sleep 60;\n(echo begin 3; reboot -f; echo end 3 \"$?\")\u0026 sleep 10;\n(echo begin 4; reboot -nf; echo end 4 \"$?\")\u0026 sleep 10;\n(echo begin 5; telinit 6; echo end 5 \"$?\")\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "49b5afeb4e3eb123153286523cdbbf8d3e015607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dafdf60_8b77243d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-17T17:34:51Z",
+      "side": 1,
+      "message": "Please add a comment explaining what each of these steps do. I am especially curious about the `telinit 6` command.",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "49b5afeb4e3eb123153286523cdbbf8d3e015607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
