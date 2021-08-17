@@ -23,12 +23,14 @@ type provisionState struct {
 	dutName           string
 	imagePath         string
 	targetBuilderPath string
+	force             bool
 }
 
 func newProvisionState(s *Server, req *tls.ProvisionDutRequest) (*provisionState, error) {
 	p := &provisionState{
 		s:       s,
 		dutName: req.Name,
+		force:   req.force_provision_os,
 	}
 
 	// Verify the incoming request path oneof is valid.
@@ -78,6 +80,7 @@ func (p *provisionState) shouldProvisionOS() bool {
 	// Only provision the OS if any of the following are true:
 	//  - the DUT is not on the requested OS.
 	//  - the force marker exists on the DUT.
+	//  - the force flag was used to provision.
 	shouldProvision := false
 	if builderPath != p.targetBuilderPath {
 		log.Printf("Going to provision DUT from %s to %s", builderPath, p.targetBuilderPath)

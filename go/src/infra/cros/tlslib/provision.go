@@ -438,7 +438,10 @@ func isStatefulCorrupt(c *ssh.Client) bool {
 }
 
 func shouldForceProvision(c *ssh.Client) bool {
-	return fileExists(c, "/mnt/stateful_partition/.force_provision")
+	if fileExists(c, "/mnt/stateful_partition/.force_provision") || p.force {
+		return true
+	}
+	return false
 }
 
 // fileExists finds the file on the DUT, failures are treated as the file missing.
