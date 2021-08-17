@@ -1373,7 +1373,6 @@ SPECS.update({
                 'linux-mips',
                 'linux-mips64',
                 'mac-arm64',
-                'mac-arm64-cp38',
             ],
         ),
         MultiWheel(
@@ -1412,7 +1411,6 @@ SPECS.update({
                 'linux-mips',
                 'linux-mips64',
                 'mac-arm64',
-                'mac-arm64-cp38',
             ],
         ),
         MultiWheel(
@@ -1491,6 +1489,46 @@ SPECS.update({
                 'linux-mips64',
                 'mac-arm64',
                 'mac-arm64-cp38',
+            ],
+        ),
+        MultiWheel(
+            'pathos',
+            '0.2.7.chromium.5',
+            ([
+                Universal('dill', '0.3.3'),
+                Universal('klepto', '0.2.0', default=False),
+                Mpi4py(
+                    'mpi4py',
+                    '3.1.1',
+                    'version:3.4.1.chromium.4',
+                    packaged=[
+                        'windows-x86',
+                        'windows-x86-py3',
+                        'windows-x64',
+                        'windows-x64-py3',
+                        'mac-arm64-cp38',
+                    ],
+                    arch_map={'mac-arm64-cp38': _NUMPY_MAC_ARM},
+                ),
+                SourceOrPrebuilt(
+                    'multiprocess',
+                    '0.70.11.1',
+                    packaged=[],
+                    pyversions=['py2', 'py3'],
+                ),
+                Universal('pathos', '0.2.7'),
+                Universal('pox', '0.2.9'),
+                Universal('ppft', '1.6.6.4', pyversions=['py3']),
+                Universal('pyina', '0.2.4'),
+            ]),
+            pyversions=['py3'],
+            # No 3pp builders for these platforms, so cannot build mpi4py.
+            skip_plat=[
+                'linux-armv6',
+                'linux-mipsel',
+                'linux-mips',
+                'linux-mips64',
+                'mac-arm64',
             ],
         ),
         # List cultivated from "pyobjc-7.3"'s "setup.py" as a superset of
