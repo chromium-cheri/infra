@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "489d64af_9a951b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-17T01:17:06Z",
+      "side": 1,
+      "message": "We need create interface to communicate with karet to avoid cases when partner woul d like to have own client",
+      "revId": "fe858e6d748baba9611bccfab230769b45c27080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
