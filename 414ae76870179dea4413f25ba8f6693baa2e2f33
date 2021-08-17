@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb32f377_0979b732",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-17T19:20:30Z",
+      "side": 1,
+      "message": "480 seems too long here for reboot a ChromeOS device, for reference, BOOT_TIMEOUT is 150 while POWERWASH_BOOT_TIMEOUT is 60 in labpack.",
+      "revId": "414ae76870179dea4413f25ba8f6693baa2e2f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
