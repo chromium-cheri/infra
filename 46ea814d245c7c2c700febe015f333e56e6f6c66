@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a89732b2_12451c86",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:35:57Z",
+      "side": 1,
+      "message": "Yeah, I ran into this problem with galaxy/milkyway2. Thanks for the catch.",
+      "parentUuid": "933e30a7_5341140c",
+      "range": {
+        "startLine": 39,
+        "startChar": 62,
+        "endLine": 39,
+        "endChar": 69
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a39cfb1_781119c4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-17T15:12:52Z",
       "side": 1,
       "message": "Nit: Update usage and short desc (e.g. no more program flag, I don\u0027t think it\u0027s for a specific project / progream anymore.",
+      "range": {
+        "startLine": 54,
+        "startChar": 81,
+        "endLine": 55,
+        "endChar": 94
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2d5d55_234dc269",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a39cfb1_781119c4",
       "range": {
         "startLine": 54,
         "startChar": 81,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2c6742_960fd739",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cbb0598_356f3d61",
+      "range": {
+        "startLine": 65,
+        "startChar": 29,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95bca845_79628cd1",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-17T15:12:52Z",
       "side": 1,
       "message": "Returning an error if the user specifies watch paths and no buildspecs are found could be nice, as this probably indicates they misspecified the path.",
+      "range": {
+        "startLine": 193,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 4
+      },
+      "revId": "46ea814d245c7c2c700febe015f333e56e6f6c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba91a0a_32819840",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-17T22:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95bca845_79628cd1",
       "range": {
         "startLine": 193,
         "startChar": 1,
