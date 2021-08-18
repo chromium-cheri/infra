@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4dc299_0a61275e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-18T22:08:51Z",
+      "side": 1,
+      "message": "Looks like grpc-go has -dev tags as well for development branches, any idea how I can exclude these?",
+      "revId": "b1ceae84f61d5e095e23ead66852183ffa017382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
