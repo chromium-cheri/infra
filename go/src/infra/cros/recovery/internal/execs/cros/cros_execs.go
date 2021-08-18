@@ -6,6 +6,7 @@ package cros
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
@@ -61,8 +62,34 @@ func rebootExec(ctx context.Context, args *execs.RunArgs) error {
 	return nil
 }
 
+// matchOsVersionExec matches cros version from stable-version to version on the device.
+func matchOsVersionExec(ctx context.Context, args *execs.RunArgs) error {
+	image := args.DUT.StableVersion.CrosImage
+	p := strings.Split(image, "/")
+	if len(p) < 2 {
+		return errors.Reason("match os version: incorrect version %q from stable version", image).Err()
+	}
+	expected := p[len(p)-1]
+	log.Debug(ctx, "Expected version: %s", expected)
+	buildPath, err := releaseBuildPath(ctx, args.DUT.Name, args)
+	if err != nil {
+		return errors.Annotate(err, "match os version").Err()
+	}
+	bp := strings.Split(buildPath, "/")
+	if len(bp) < 2 {
+		return errors.Reason("match os version: incorrect version %q from the DUT ", buildPath).Err()
+	}
+	fromDevice := bp[len(bp)-1]
+	log.Debug(ctx, "Version on device: %s", fromDevice)
+	if fromDevice != expected {
+		return errors.Reason("match os version: mismatch, expected %q, found %q", expected, fromDevice).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
+	execs.Register("cros_os_version_match", matchOsVersionExec)
 }
