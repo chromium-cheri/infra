@@ -1,8 +1,7 @@
 create {
   source {
-    git {
-      repo: "https://github.com/grpc/grpc-go"
-      tag_pattern: "v%s"
+    script {
+      name: "source.sh"
     }
   }
 
