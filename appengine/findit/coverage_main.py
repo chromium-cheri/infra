@@ -14,10 +14,6 @@ from handlers import code_coverage
 code_coverage_backend_handler_mappings = [
     ('.*/coverage/task/fetch-source-file', code_coverage.FetchSourceFile),
     ('.*/coverage/task/process-data/.*', code_coverage.ProcessCodeCoverageData),
-    ('.*/coverage/cron/per-cl-coverage',
-     code_coverage.ExportPerClCoverageMetricsCron),
-    ('.*/coverage/task/per-cl-coverage',
-     code_coverage.ExportPerClCoverageMetrics),
     ('.*/coverage/cron/files-absolute-coverage',
      code_coverage.ExportFilesAbsoluteCoverageMetricsCron),
     ('.*/coverage/task/files-absolute-coverage',
@@ -26,6 +22,10 @@ code_coverage_backend_handler_mappings = [
      code_coverage.ExportFeatureCoverageMetricsCron),
     ('.*/coverage/task/feature-coverage',
      code_coverage.ExportFeatureCoverageMetrics),
+    ('.*/coverage/cron/referenced-coverage',
+     code_coverage.CreateReferencedCoverageMetricsCron),
+    ('.*/coverage/task/referenced-coverage',
+     code_coverage.CreateReferencedCoverageMetrics),
     ('.*/coverage/task/postsubmit-report/update',
      code_coverage.UpdatePostsubmitReport),
 ]
