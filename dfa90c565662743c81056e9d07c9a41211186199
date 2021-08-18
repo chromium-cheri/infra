@@ -39,6 +39,30 @@
       },
       "revId": "dfa90c565662743c81056e9d07c9a41211186199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac54ae55_358523d9",
+        "filename": "appengine/findit/services/code_coverage/files_absolute_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-18T20:43:11Z",
+      "side": 1,
+      "message": "modifier_id \u003d 0 is set by default\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/model/code_coverage.py;l\u003d319",
+      "parentUuid": "17f507c2_9ea4ebfe",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "dfa90c565662743c81056e9d07c9a41211186199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
