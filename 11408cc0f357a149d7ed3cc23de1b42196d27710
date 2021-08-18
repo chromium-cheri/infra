@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfcd40b_064fb03b",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd4142fa_0ba966de",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cc0d7d6_72ae1e1f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-17T02:17:23Z",
       "side": 1,
       "message": "verifyPlanAcyclic?",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6f7017_4a66e481",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cc0d7d6_72ae1e1f",
       "range": {
         "startLine": 51,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de438e52_05b7f781",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3efb2f91_e13985f0",
+      "range": {
+        "startLine": 59,
+        "startChar": 47,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36f699c2_78bbbbfb",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ea50e8_a7e51dcc",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f699c2_78bbbbfb",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "929259bc_a0ac753f",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-08-17T02:17:23Z",
       "side": 1,
       "message": "verifyActions?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d246db_9cea3d4b",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "change this verifyActions name to verifyDependActions to avoid confusion between name: \"verifyAction\" and \"verifyActions\"",
+      "parentUuid": "929259bc_a0ac753f",
       "range": {
         "startLine": 65,
         "startChar": 1,
@@ -179,6 +299,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b599540_5ad84fa3",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e97658_3a019527",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427ae45b_262f4e41",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35158b4e_f7c14fec",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d59682_b5ad2cf0",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5633c184_95b124fb",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d59682_b5ad2cf0",
+      "range": {
+        "startLine": 93,
+        "startChar": 37,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f949678_9066d529",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-08-17T02:17:23Z",
       "side": 1,
       "message": "i think you need only one `A` name to run the test as it has issue,\nif yes then you can set it inside the test execution and remove from all tests.",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 8
+      },
+      "revId": "11408cc0f357a149d7ed3cc23de1b42196d27710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b8ce9d_c4c01162",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-18T18:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f949678_9066d529",
       "range": {
         "startLine": 249,
         "startChar": 4,
