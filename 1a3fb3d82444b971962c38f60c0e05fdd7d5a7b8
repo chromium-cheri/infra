@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4002d0fc_3f402e7f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-18T04:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad0e0bcf_790a75ad",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "1a3fb3d82444b971962c38f60c0e05fdd7d5a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f55ba4c_c7063677",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-17T17:41:42Z",
       "side": 1,
       "message": "I think this should be OS.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 12
+      },
+      "revId": "1a3fb3d82444b971962c38f60c0e05fdd7d5a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d41de2_afb4b540",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-18T04:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f55ba4c_c7063677",
       "range": {
         "startLine": 25,
         "startChar": 9,
