@@ -17,6 +17,7 @@ import (
 
 	"infra/chromium/bootstrapper/bootstrap"
 	"infra/chromium/bootstrapper/cipd"
+	"infra/chromium/bootstrapper/gerrit"
 	"infra/chromium/bootstrapper/gitiles"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -89,7 +90,7 @@ func performBootstrap(ctx context.Context, input io.Reader, cipdRoot, buildOutpu
 
 		// Get the input for the command
 		group.Go(func() error {
-			bootstrapper := bootstrap.NewPropertyBootstrapper(gitiles.NewClient(ctx))
+			bootstrapper := bootstrap.NewPropertyBootstrapper(gitiles.NewClient(ctx), gerrit.NewClient(ctx))
 
 			logging.Infof(ctx, "computing bootstrapped properties")
 			properties, err := bootstrapper.ComputeBootstrappedProperties(ctx, bootstrapInput)
@@ -125,7 +126,15 @@ func execute(ctx context.Context) error {
 	cmd.Stderr = os.Stderr
 
 	logging.Infof(ctx, "executing %s", cmd.Args)
-	return cmd.Run()
+	err = cmd.Run()
+	// An ExitError indicates that we were able to bootstrap the executable
+	// and that it failed, as opposed to being unable to launch the
+	// bootstrapped executable
+	var exitErr *exec.ExitError
+	if !stderrors.As(err, &exitErr) {
+		return bootstrap.ExeFailure.Apply(err)
+	}
+	return err
 }
 
 func reportBootstrapFailure(ctx context.Context, summary string) error {
@@ -157,11 +166,11 @@ func main() {
 
 	if err := execute(ctx); err != nil {
 		logging.Errorf(ctx, err.Error())
-		// An ExitError indicates that we were able to bootstrap the
-		// executable and that it failed, so it should have populated
-		// the build proto with steps and a result
-		var exitErr *exec.ExitError
-		if !stderrors.As(err, &exitErr) {
+		// If the error has the ExeFailure tag, then that indicates that
+		// we were able to bootstrap the executable and that it failed.
+		// In that case, it should have populated the build proto with
+		// steps and a result, so we should not modify the build proto.
+		if !bootstrap.ExeFailure.In(err) {
 			err := reportBootstrapFailure(ctx, err.Error())
 			if err != nil {
 				logging.Errorf(ctx, errors.Annotate(err, "failed to report bootstrap failure").Err().Error())
