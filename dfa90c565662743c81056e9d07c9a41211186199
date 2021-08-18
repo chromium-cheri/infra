@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecf45a2_cd10792a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-18T20:27:09Z",
+      "side": 1,
+      "message": "lgtm after the comment is resolved.",
+      "revId": "dfa90c565662743c81056e9d07c9a41211186199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f507c2_9ea4ebfe",
+        "filename": "appengine/findit/services/code_coverage/files_absolute_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-18T20:27:09Z",
+      "side": 1,
+      "message": "Would this work if the latest version report entry doesn\u0027t have |modifier_id| field?",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "dfa90c565662743c81056e9d07c9a41211186199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
