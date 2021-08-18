@@ -1490,7 +1490,6 @@ SPECS.update({
                 'linux-mips',
                 'linux-mips64',
                 'mac-arm64',
-                'mac-arm64-cp38',
             ],
         ),
         # List cultivated from "pyobjc-7.3"'s "setup.py" as a superset of
