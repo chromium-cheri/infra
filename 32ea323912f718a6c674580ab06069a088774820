@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ebbdeb_9b23aad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-18T19:10:34Z",
+      "side": 1,
+      "message": "LGTM with some tiny nits",
+      "revId": "32ea323912f718a6c674580ab06069a088774820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed25bc9_0c21359c",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-18T19:10:34Z",
+      "side": 1,
+      "message": "Nit: For hardcoded strings, you can omit the {} like: \n\n```\ncategory\u003d\u0027UI\u0027\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "32ea323912f718a6c674580ab06069a088774820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364e9f46_98c41877",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/DetailsStep.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-08-18T19:10:34Z",
+      "side": 1,
+      "message": "Nit: extra space",
+      "range": {
+        "startLine": 49,
+        "startChar": 73,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "32ea323912f718a6c674580ab06069a088774820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
