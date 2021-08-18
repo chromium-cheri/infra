@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d864b0_48678006",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/profile/profile.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-18T17:26:27Z",
+      "side": 1,
+      "message": "Can we scope this var to a separate struct e.g Sighandler{} that is instantiated from upload-to-gs.go? Having this as a global var seems more brittle.\n\n```\nsighandler :\u003d profile.Sighandler{}\nsighandler.Register()\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "7fe97aae4a825b41d35b9902ee306014449e8ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
