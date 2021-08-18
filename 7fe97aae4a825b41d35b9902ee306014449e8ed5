@@ -22,6 +22,30 @@
       },
       "revId": "7fe97aae4a825b41d35b9902ee306014449e8ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30551c0_de6fd56f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/profile/profile.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-18T18:38:18Z",
+      "side": 1,
+      "message": "There should only ever be one since it doesn\u0027t make sense to register multiple for this (thus my check down below).  I could make Register() return some closed-on variable but it ends up being the same thing.  (Think singleton pattern)",
+      "parentUuid": "91d864b0_48678006",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "7fe97aae4a825b41d35b9902ee306014449e8ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
