@@ -62,8 +62,8 @@ func rebootExec(ctx context.Context, args *execs.RunArgs) error {
 	return nil
 }
 
-// matchOsVersionExec matches cros version from stable-version to version on the device.
-func matchOsVersionExec(ctx context.Context, args *execs.RunArgs) error {
+// matchOSVersionExec matches cros version from stable-version to version on the device.
+func matchOSVersionExec(ctx context.Context, args *execs.RunArgs) error {
 	p, err := regexp.Compile("([\\w\\W]*)/([\\w\\W]*)")
 	if err != nil {
 		return errors.Annotate(err, "match os version: build regex pattern").Err()
@@ -95,5 +95,5 @@ func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
-	execs.Register("cros_os_version_match", matchOsVersionExec)
+	execs.Register("cros_os_version_match", matchOSVersionExec)
 }
