@@ -187,6 +187,30 @@
       },
       "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4229df_78a53fc5",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-18T17:54:10Z",
+      "side": 1,
+      "message": "OK, came up with a slightly better solution. The regex felt pretty clunky so decided to just support wildcards `*` (internally they\u0027re translated to `.*`). If no projects have wildcards, we use the projects as they\u0027re specified. If one or more project contains a wildcard, we fetch all projects from Gerrit and filter.",
+      "parentUuid": "6595c6f9_1592ae1c",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 42
+      },
+      "revId": "bd45b2273aea8cdd4e5c9ff2acf86ee4354d01f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
