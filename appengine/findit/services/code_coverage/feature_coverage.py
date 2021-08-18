@@ -293,7 +293,8 @@ def _GetActiveFeatureModifers():
   query = CoverageReportModifier.query(
       CoverageReportModifier.server_host == _CHROMIUM_SERVER_HOST,
       CoverageReportModifier.project == _CHROMIUM_PROJECT,
-      CoverageReportModifier.is_active == True)
+      CoverageReportModifier.is_active == True,
+      CoverageReportModifier.gerrit_hashtag != None)
   features = []
   for x in query.fetch():
     features.append({
