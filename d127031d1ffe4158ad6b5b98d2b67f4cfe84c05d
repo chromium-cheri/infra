@@ -33,6 +33,24 @@
       "message": "Does this happen by `git cl format` now?",
       "revId": "d127031d1ffe4158ad6b5b98d2b67f4cfe84c05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53799a1c_0ee72d99",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-08-18T12:58:23Z",
+      "side": 1,
+      "message": "No, my editor.",
+      "parentUuid": "4b712a36_b77f0b62",
+      "revId": "d127031d1ffe4158ad6b5b98d2b67f4cfe84c05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
