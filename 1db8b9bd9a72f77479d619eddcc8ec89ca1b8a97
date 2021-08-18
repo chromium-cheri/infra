@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3a5e9b_dfe93f7e",
+        "filename": "go/src/infra/cros/karte/client/client_context.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-18T22:37:52Z",
+      "side": 1,
+      "message": "Why do we use memory address instead of the string it self as key here? Is it intended?",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "1db8b9bd9a72f77479d619eddcc8ec89ca1b8a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
