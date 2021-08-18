@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07611e09_3182a043",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-18T04:00:21Z",
+      "side": 1,
+      "message": "applied with correction.",
+      "parentUuid": "7079fa44_f6b8bf3d",
+      "revId": "cdec5dc2c81b189142fdc57f50d03cda1af6a4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "426de94a_7a351e05",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-18T03:27:47Z",
       "side": 1,
       "message": "I think we also want compare the build channel, e.g. eve-release/R60-10000.0.0 and eve-kernal-next-release/R60-10000.0.0 are different.",
+      "revId": "cdec5dc2c81b189142fdc57f50d03cda1af6a4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcefc1c5_2a9328c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-18T04:00:21Z",
+      "side": 1,
+      "message": "Right. Done.",
+      "parentUuid": "426de94a_7a351e05",
       "revId": "cdec5dc2c81b189142fdc57f50d03cda1af6a4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
