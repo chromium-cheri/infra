@@ -16,6 +16,24 @@
       "message": "I don\u0027t know what\u0027s the difference between mpich version:2@3.4.1.chromium.4 and mpich version:3.4.1.chromium.4. But only version:2@3.4.1.chromium.4 available for mac-arm64.",
       "revId": "47d838fe4980ed5aa2a0dee61c44d181da9924d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cac79f_16097a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-18T15:52:07Z",
+      "side": 1,
+      "message": "Ahh, right. This is because we added mac-arm64 after the epoch was added in https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/resolved_spec.py;l\u003d13;drc\u003d6d363d7929216ecbfadd8e3ddd7dc0ada661aefc . Good catch.",
+      "parentUuid": "9c621385_2d4365a5",
+      "revId": "47d838fe4980ed5aa2a0dee61c44d181da9924d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
