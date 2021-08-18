@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ba959e_153e837e",
+        "filename": "go/src/infra/cros/recovery/logger/metric_sink.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-18T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12dc4eb5_403de834",
+      "revId": "cc633f7886fe78922665dde3297afa16eb78a9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b0d7f7_c8db8426",

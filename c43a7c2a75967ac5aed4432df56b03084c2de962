@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9796dbf_43c6c44e",
+        "filename": "go/src/infra/cros/recovery/logger/metricsink/metric_sink.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-18T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894cdb07_46105a46",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "c43a7c2a75967ac5aed4432df56b03084c2de962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef9d5b6_9535bbdf",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-18T04:46:31Z",
       "side": 1,
       "message": "does karte has it as proto? maybe good to explor them as public protos and then reuse here?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "c43a7c2a75967ac5aed4432df56b03084c2de962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741d0704_386d513e",
+        "filename": "go/src/infra/cros/recovery/logger/metricsink/metric_sink.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-18T18:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef9d5b6_9535bbdf",
       "range": {
         "startLine": 14,
         "startChar": 5,
