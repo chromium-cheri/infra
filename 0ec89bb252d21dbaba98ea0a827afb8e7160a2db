@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663ad66e_b9b18281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-18T21:40:47Z",
+      "side": 1,
+      "message": "gRPC support has been split out of protoc-gen-go:\n\nhttps://github.com/golang/protobuf/issues/1070",
+      "revId": "0ec89bb252d21dbaba98ea0a827afb8e7160a2db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
