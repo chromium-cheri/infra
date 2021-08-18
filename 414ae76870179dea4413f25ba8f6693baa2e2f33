@@ -16,6 +16,24 @@
       "message": "480 seems too long here for reboot a ChromeOS device, for reference, BOOT_TIMEOUT is 150 while POWERWASH_BOOT_TIMEOUT is 60 in labpack.",
       "revId": "414ae76870179dea4413f25ba8f6693baa2e2f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543c021c_88b62896",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-18T01:32:15Z",
+      "side": 1,
+      "message": "you right. first i set 150 then change to 480. i think i overlooked it.\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_host.py;l\u003d103",
+      "parentUuid": "eb32f377_0979b732",
+      "revId": "414ae76870179dea4413f25ba8f6693baa2e2f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
