@@ -13,6 +13,10 @@ load("//lib/infra.star", "infra")
 
 lucicfg.check_version("1.27.0", "Please update depot_tools")
 
+# Global recipe defaults
+luci.recipe.defaults.cipd_version.set("refs/heads/main")
+luci.recipe.defaults.use_bbagent.set(True)
+
 # Enable LUCI Realms support.
 lucicfg.enable_experiment("crbug.com/1085650")
 
