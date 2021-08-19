@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be68262_7ec91023",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "nit: Weetbix",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3b74ec_5c43ff7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "nit: Do you have a bug for implementing test variant analysis? It might be worth creating one so we can track all the work done on this task.",
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c06e615_41503144",
@@ -14,6 +54,121 @@
       "writtenOn": "2021-08-18T22:50:14Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8c0e4c_04e8da83",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "nit: Buildbucket?",
+      "range": {
+        "startLine": 5,
+        "startChar": 58,
+        "endLine": 5,
+        "endChar": 70
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bb09c9_b666cf94",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "nit: public methods should usually have a comment. It may be instructive to explain in this comment what the \u0027host\u0027 parameter is (is it a fully-qualified domain name? something else?).",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b8ee6d_0cda26c5",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "nit: capitalise (\"Get\")?\n\nhttps://github.com/smartystreets/goconvey#documentation",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b9deab_11dca87a",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "for readability (avoiding indentation confusion), prefer to extract into variable and pass?\nr :\u003d \u0026bbpb.GetBuildRequest{ ... }\n\n....GetBuild(gomock.Any(), proto.MatcherEqual(r), gomock.Any()\n   .DoAndReturn(...)",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f06818_e519b5b6",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-19T01:00:53Z",
+      "side": 1,
+      "message": "for readability, prefer extracting into variable and passing, i.e.\nf :\u003d func( ... )\n...DoAndReturn(f)",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 4
+      },
       "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
