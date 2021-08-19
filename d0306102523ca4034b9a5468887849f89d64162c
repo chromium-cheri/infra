@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbfc7c33_a9c2f1bf",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/patch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-19T23:31:29Z",
+      "side": 1,
+      "message": "That\u0027s a good question, I\u0027m going to set up some windows builders to test it out",
+      "parentUuid": "b5c5c232_d4eca3fa",
+      "revId": "d0306102523ca4034b9a5468887849f89d64162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9344eb8_c82e0ebb",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 2
