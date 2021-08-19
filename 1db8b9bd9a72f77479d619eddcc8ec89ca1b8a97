@@ -46,6 +46,30 @@
       },
       "revId": "1db8b9bd9a72f77479d619eddcc8ec89ca1b8a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ad635a_f514b85b",
+        "filename": "go/src/infra/cros/karte/client/client_context.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-19T00:16:19Z",
+      "side": 1,
+      "message": "nit: follow the guidelines so it\u0027s easier for later reader to understand the context here. E.g.\ntype contextKey string\nvar contextConstant \u003d contextKey(\"karte client\")",
+      "parentUuid": "83c48d10_c446506e",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "1db8b9bd9a72f77479d619eddcc8ec89ca1b8a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
