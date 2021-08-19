@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbcd218_e7e12fad",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a550c222_6082593d",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4af7ee5_8acf3835",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T22:29:17Z",
       "side": 1,
       "message": "Recommend not passing in a waitgroup.  Try to keep waitgroups within the scope of a single function.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf0fc87_68dad008",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4af7ee5_8acf3835",
       "range": {
         "startLine": 25,
         "startChar": 18,
@@ -82,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af11286_ce020580",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2acd70cf_82272c61",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18700093_7879e743",
@@ -105,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aacc919_30d7a677",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18700093_7879e743",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1f052b_47be9682",
@@ -118,6 +208,24 @@
       "writtenOn": "2021-08-12T22:29:17Z",
       "side": 1,
       "message": "I think you want https://pkg.go.dev/golang.org/x/sync/errgroup\n\nYou also want early cancellation probably.  If one provision fails early, we should abort the other provisions since the test is going to fail anyway, rather than waiting an extra 10 minutes.",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cbbaa9_6a3e62f2",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1f052b_47be9682",
       "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +265,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e2623a_70621c75",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74261795_b3bea461",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dcd40c3_bd0f9d38",
@@ -170,6 +296,30 @@
       "writtenOn": "2021-08-12T22:29:17Z",
       "side": 1,
       "message": "Be consistent with capitalization, JSONPb vs Jsonpb.\n\nRecommend JSONPB like https://pkg.go.dev/github.com/golang/protobuf/jsonpb#JSONPBMarshaler\n\nExample is just for the naming style, the package itself is deprecated for other reasons.",
+      "range": {
+        "startLine": 156,
+        "startChar": 10,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ef0e06a_ecea1278",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dcd40c3_bd0f9d38",
       "range": {
         "startLine": 156,
         "startChar": 10,
@@ -203,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07161f6a_dfc7de6c",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "i think we still on old version and not ready to use new version",
+      "parentUuid": "2e1431f8_71fcc8be",
+      "range": {
+        "startLine": 169,
+        "startChar": 14,
+        "endLine": 169,
+        "endChar": 20
+      },
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13522b12_263fa9f7",
@@ -216,6 +390,24 @@
       "writtenOn": "2021-08-12T22:29:17Z",
       "side": 1,
       "message": "Suggest this being a top level function.  Avoid outputting values as a side effect; return output values instead.\n\nYou don\u0027t need ip/awk to get local IP.\n\nhttps://stackoverflow.com/a/23558495",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc6433d_860b0ca4",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T02:15:00Z",
+      "side": 1,
+      "message": "Thank for link.Done. Are we use only IPv4 fro drones?",
+      "parentUuid": "13522b12_263fa9f7",
       "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
