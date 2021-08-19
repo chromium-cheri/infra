@@ -16,6 +16,24 @@
       "message": "I think it would be much better for cases like this if we could specify a match pattern for the tags. Unfortunately, tag_pattern is not quite flexible enough for this at the moment, as it can\u0027t contain an arbitrary regex, and %s always matches (.*).\n\nversion_restriction also almost solves this, but not quite, unless you don\u0027t mind pinning to a fixed version.\n\nI\u0027m thinking it might make sense to add a field like version_re_filter that, if specified, must match the tag before it\u0027s considered. Thoughts?",
       "revId": "6c788175dbbf32a365ea3815440bff0527ff1b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f5db37_26d3ca78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-19T17:22:04Z",
+      "side": 1,
+      "message": "Yeah this was definitely me punting on tag_pattern. Being able to filter with a regex would work though.",
+      "parentUuid": "229fd35a_31d24549",
+      "revId": "6c788175dbbf32a365ea3815440bff0527ff1b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
