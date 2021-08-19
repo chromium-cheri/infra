@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0967a32_1730b4aa",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-19T21:48:55Z",
+      "side": 1,
+      "message": "Can we first move karte protos to the in public repos which is not bind to karte on the first place.",
+      "parentUuid": "4fce3389_145591f4",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "531d42df_7a4664f0",
         "filename": "go/src/infra/cros/recovery/logger/test_helpers.go",
         "patchSetId": 9
