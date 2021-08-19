@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5316871_070e4036",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "nit: Flags",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27679a8c_08c0774e",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "what does this mean?",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f870b5e_d35f588f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "You can also use https://godoc.org/go.chromium.org/luci/common/data/text.Doc() - example at https://source.corp.google.com/chromium_infra/go/src/infra/chromeperf/pinpoint/cli/job_commands.go;rcl\u003d5592a4855c3ce19e716352263da063ecc0afc1ab;l\u003d99.",
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc077c5_b5d8ab96",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "very nit: I think the standard in Golang is to use capitalization and punctuation in comments.",
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9966be4c_97be5672",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "nit: s/Woker/Worker/g",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9de38d_b7688f26",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-08-19T20:22:42Z",
+      "side": 1,
+      "message": "nit: in Google Golang, error strings are typically not capitalized: go/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
