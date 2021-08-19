@@ -16,6 +16,23 @@
       "message": "We don\u0027t need to use wheel_opencv.py to build it. I guess too many things have changed in the past years in opencv-py and I don\u0027t know the context why we use a custom build.",
       "revId": "5dad2c22307ef8e66edbf7452b983c84eae29b32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf086f80_19d98bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-19T16:30:03Z",
+      "side": 1,
+      "message": "+dnj@ who added wheel_opencv.py way back in 2017 and may have some context.\n\nI think my main questions about this CL are:\n\n1) It seems like we\u0027ll end up building opencv without numpy available, since we don\u0027t do anything to install it. Or is pip downloading it when we run \u0027wheel\u0027? (I think we try to disable it downloading dependencies)\n\n2) build-opencv.sh manually defines a huge set of variables and calls cmake with them. I have no idea how that compares to just running \u0027pip wheel\u0027.\n",
+      "revId": "5dad2c22307ef8e66edbf7452b983c84eae29b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
