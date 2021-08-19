@@ -70,6 +70,30 @@
       },
       "revId": "1db8b9bd9a72f77479d619eddcc8ec89ca1b8a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d026beef_6bcb07ec",
+        "filename": "go/src/infra/cros/karte/client/client_context.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T03:54:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ad635a_f514b85b",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "1db8b9bd9a72f77479d619eddcc8ec89ca1b8a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
