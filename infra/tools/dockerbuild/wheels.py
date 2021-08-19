@@ -458,6 +458,12 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'opencv_python',
+            '4.5.3.56',
+            packaged=(),
+            pyversions=['py3']
+        ),
+        SourceOrPrebuilt(
             'pandas',
             '1.1.3',
             packaged=[],
@@ -1261,10 +1267,6 @@ SPECS.update({
             'opencv_python',
             '4.5.3.56',
             '1.21.1',
-            packaged=[
-                'mac-arm64-cp38',
-            ],
-            arch_map={'mac-arm64-cp38': _NUMPY_MAC_ARM},
             only_plat=['mac-arm64-cp38'],
         ),
     )
