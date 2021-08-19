@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "091c6b6e_4cfb06e7",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daaf57d3_762c31b9",
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fccfdced_a8462658",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-19T20:04:53Z",
       "side": 1,
       "message": "comment: IIUC your intent, this would be premature package splitting",
+      "range": {
+        "startLine": 35,
+        "startChar": 24,
+        "endLine": 35,
+        "endChar": 60
+      },
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3576305d_e921e178",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fccfdced_a8462658",
       "range": {
         "startLine": 35,
         "startChar": 24,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d156efb_a4d61745",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2060b6cd_358a922a",
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e365d63a_9e0e97a9",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-08-19T20:04:53Z",
       "side": 1,
       "message": "This is a bit late, but is this method even useful?  Once a caller casts to Application type, it can check len(a.Tail) easily.  Arity is a misnomer since this is the count of arguments provided and not necessarily the parameters accepted by the function.\n\nEven if you keep the method, it doesn\u0027t need to be on the Expression interface since you cast to Application before calling it.",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e395b1_55bf1086",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e365d63a_9e0e97a9",
       "range": {
         "startLine": 111,
         "startChar": 22,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e60442_fbc7167f",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d841afd_4ee4d38b",
+      "range": {
+        "startLine": 212,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d72d7323_99098ada",
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "885ba43a_3b2fe61e",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72d7323_99098ada",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 37
+      },
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0b2066_63709b17",
@@ -140,6 +272,24 @@
       "writtenOn": "2021-08-19T20:04:53Z",
       "side": 1,
       "message": "Test files should end in _test.go.  That ensures that they are only compiled in the test binary.  No need to include them in the normal binary.\n\ne.g. helpers_test.go",
+      "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64761a15_20c8cac4",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/test_helpers.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T20:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df0b2066_63709b17",
       "revId": "e2896463df2b900de7e885cf2d165c69165a45fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
