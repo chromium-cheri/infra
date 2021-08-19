@@ -16,6 +16,74 @@
       "message": "removed go.mod since infra/ isn\u0027t a multi-module repo",
       "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebde44f_b97619fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T02:32:11Z",
+      "side": 1,
+      "message": "Cool, good start on the skel. I didn\u0027t review any logic of course but the outline looks good % a couple of comments.",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ca8ad2_265428ea",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T02:32:11Z",
+      "side": 1,
+      "message": "If we succeeded even with retries i think a ret value of 0 is appropriate, though I am generally in favor of actually using the unix int returns for more than bool values.",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23934cf3_691b3dc9",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T02:32:11Z",
+      "side": 1,
+      "message": "Some parameter for binary backoff or sleep duration as well? Maybe even a constant would be ok.",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28c8888_44ca39ed",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T02:32:11Z",
+      "side": 1,
+      "message": "Generating the configs is likely to not require the trappings of a whole source -\u003e sink channel setup. I\u0027d just start assuming that you can just loop through and generate in a single function.\n\nIf this doesn\u0027t hold up (too slow) we can look into it, but I don\u0027t see immediately how it would be.",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
