@@ -25,6 +25,7 @@ def recipe(name):
         name = name,
         recipe = name,
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/infra",
+        cipd_version = "refs/heads/main",
     )
 
 def console_view(name, title, repo = None):
