@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7031494_6df2a33f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T21:22:58Z",
+      "side": 1,
+      "message": "Added some more text to clarify what was being said.",
+      "parentUuid": "910191bc_a197cba2",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f870b5e_d35f588f",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 3
