@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fce3389_145591f4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T21:21:21Z",
+      "side": 1,
+      "message": "I am adding a TODO here.\n\nAn earlier revision of this CL did have a separate action type that was similar to the Karte protos but wasn\u0027t a hard dependency like this one is.\n\nI am leaning in favor of producing a new, almost identical type just to limit the scope of the dependency, but I would prefer to defer this discussion to a subsequent CL.",
+      "parentUuid": "2ae7debd_2fd579dc",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531d42df_7a4664f0",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c32a6c_20ed2682",
+        "filename": "go/src/infra/cros/recovery/logger/test_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T21:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531d42df_7a4664f0",
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a7d195_0335568f",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-08-19T20:54:49Z",
       "side": 1,
       "message": "What\u0027s this (doc comment), why is it a type alias?",
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798825d0_0a30c75f",
+        "filename": "go/src/infra/cros/recovery/logger/test_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-19T21:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a7d195_0335568f",
       "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
