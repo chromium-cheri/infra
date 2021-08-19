@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6666dff2_59310b80",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5316871_070e4036",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27679a8c_08c0774e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-19T20:22:42Z",
       "side": 1,
       "message": "what does this mean?",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910191bc_a197cba2",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:31:17Z",
+      "side": 1,
+      "message": "The driver is the main loop that is generating and passing information to the worker. I can try adding more information or using more clear terms if that would help out.",
+      "parentUuid": "27679a8c_08c0774e",
       "range": {
         "startLine": 41,
         "startChar": 36,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcead46c_19f8998e",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc077c5_b5d8ab96",
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9966be4c_97be5672",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49af07e9_1e4c781d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9966be4c_97be5672",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a9de38d_b7688f26",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-08-19T20:22:42Z",
       "side": 1,
       "message": "nit: in Google Golang, error strings are typically not capitalized: go/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "6261ea1a6da9f3c81303e48077fdd6d8d2ca2aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d159c9e_1756892f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9de38d_b7688f26",
       "range": {
         "startLine": 29,
         "startChar": 11,
