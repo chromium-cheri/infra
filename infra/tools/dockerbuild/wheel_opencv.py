@@ -10,9 +10,10 @@ from . import wheel_wheel
 from .build_types import Spec
 from .builder import (Builder, StageWheelForPackage, BuildPackageFromPyPiWheel,
                       SetupPythonPackages)
+from .wheel_wheel import SourceOrPrebuilt
 
 
-class OpenCV(Builder):
+class OpenCV(SourceOrPrebuilt):
 
   def __init__(self,
                name,
@@ -63,9 +64,9 @@ class OpenCV(Builder):
       return BuildPackageFromPyPiWheel(system, wheel)
 
     # See "resources/build-opencv.sh" for more information.
-    opencv_python = (
-        'infra/third_party/source/opencv_python_repo',
-        'git_revision:83b0ac8a200195d466bd7b4b5ac26923c98f0a64')
+    # opencv_python = (
+    #     'infra/third_party/source/opencv_python_repo',
+    #     'git_revision:83b0ac8a200195d466bd7b4b5ac26923c98f0a64')
     virtualenv = (
           'infra/python/virtualenv',
           'version:15.1.0')
@@ -83,10 +84,10 @@ class OpenCV(Builder):
       numpy_path = util.copy_to(numpy_path, tdir)
 
       # Get OpenCV source and check out the correct version.
-      opencv_path = os.path.join(tdir, 'opencv_cipd')
-      system.cipd.init(opencv_path)
-      system.cipd.install(opencv_python[0], opencv_python[1], opencv_path)
-      opencv_path = util.copy_to(opencv_path, os.path.join(tdir, 'opencv'))
+      # opencv_path = os.path.join(tdir, 'opencv_cipd')
+      # system.cipd.init(opencv_path)
+      # system.cipd.install(opencv_python[0], opencv_python[1], opencv_path)
+      # opencv_path = util.copy_to(opencv_path, os.path.join(tdir, 'opencv'))
 
       # Get VirtualEnv source.
       venv_root = os.path.join(tdir, 'virtualenv')
