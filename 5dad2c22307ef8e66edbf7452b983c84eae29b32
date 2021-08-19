@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccb34ea_4efd2a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-19T15:56:17Z",
+      "side": 1,
+      "message": "We don\u0027t need to use wheel_opencv.py to build it. I guess too many things have changed in the past years in opencv-py and I don\u0027t know the context why we use a custom build.",
+      "revId": "5dad2c22307ef8e66edbf7452b983c84eae29b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
