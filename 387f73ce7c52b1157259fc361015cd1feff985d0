@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43e3c962_d6da6c7b",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-19T02:04:55Z",
+      "side": 1,
+      "message": "It is probably more accurate to say:\n\nIf the task is not for a CV managed CQ run this field will be empty",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4787997_9384fe7c",
         "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
         "patchSetId": 2
