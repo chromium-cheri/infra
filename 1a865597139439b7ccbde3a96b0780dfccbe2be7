@@ -169,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d741216c_09f1128a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T22:54:01Z",
+      "side": 1,
+      "message": "That\u0027s fair, so after a quick chat with some luci folks it seemed like logging here is going to be pretty roundabout. For the MVP it\u0027s definitely not in scope, not sure how important this metric will be to the MVP. If it\u0027s fairly important I can start looking into some other methods.",
+      "parentUuid": "28c71054_a280f0e4",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23934cf3_691b3dc9",
@@ -218,6 +236,24 @@
       "side": 1,
       "message": "I think we\u0027ll want some sort of delay, imagine the scenario where the the last element needs a retry, in that case we\u0027ll try immediately. Said another way, the back of the queue approach doesn\u0027t give a guarantee on real time durations between tries.",
       "parentUuid": "a09315ad_57034622",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5e91ff_1ecac49f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T22:54:01Z",
+      "side": 1,
+      "message": "Added a global constant to be used for the delay. We can change this to a flag if needed.",
+      "parentUuid": "a15b1534_28aeb259",
       "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
