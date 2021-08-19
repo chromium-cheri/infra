@@ -16,6 +16,63 @@
       "message": "flake, performing dry run again.",
       "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae7debd_2fd579dc",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-19T20:54:49Z",
+      "side": 1,
+      "message": "Using karte proto here?  Ideal is to have an internally owned datatype also so the interface is fully decoupled from a particular impl (Karte).  Of course the karte backend is going to have a hard dependency on the karte proto, but other backends do not.\n\nIt\u0027s a tradeoff between more decoupling vs tedium translating an almost identical datatype to karte protos.  Don\u0027t have preference at the moment.",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531d42df_7a4664f0",
+        "filename": "go/src/infra/cros/recovery/logger/test_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-19T20:54:49Z",
+      "side": 1,
+      "message": "File should end in _test.go",
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a7d195_0335568f",
+        "filename": "go/src/infra/cros/recovery/logger/test_helpers.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-19T20:54:49Z",
+      "side": 1,
+      "message": "What\u0027s this (doc comment), why is it a type alias?",
+      "revId": "2b42f5672b0714ec83936d59f94c9d340c29fb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
