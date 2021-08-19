@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2fc4d2_e9080709",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-08-19T22:57:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8e6ee8c6_421ef85f",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "09124df30fd20a7d3244568541e837f81104cab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e2b01d_a3e9f583",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccf5a11_0ec03d67",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-08-19T22:57:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "15e2b01d_a3e9f583",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "09124df30fd20a7d3244568541e837f81104cab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c5326c_2a92c932",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-19T22:50:18Z",
       "side": 0,
       "message": "and this",
+      "range": {
+        "startLine": 186,
+        "startChar": 8,
+        "endLine": 186,
+        "endChar": 27
+      },
+      "revId": "09124df30fd20a7d3244568541e837f81104cab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de7a423_8d993ae9",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-08-19T22:57:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "84c5326c_2a92c932",
       "range": {
         "startLine": 186,
         "startChar": 8,
