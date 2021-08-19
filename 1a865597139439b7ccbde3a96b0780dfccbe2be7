@@ -153,6 +153,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c71054_a280f0e4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T21:29:54Z",
+      "side": 1,
+      "message": "Convention dictates unfortunately that 0 is success and all others are failure, so I think even with _some_ retries we should ret 0. Perhaps if the metrics portion is implemented that\u0027s where we could monitor retries?",
+      "parentUuid": "19616b57_7b5d06d1",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23934cf3_691b3dc9",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
         "patchSetId": 2
@@ -182,6 +200,24 @@
       "side": 1,
       "message": "With the current plan in mind i was going to forgo sleeping the process on retry but just sending it to the back of the buffer. If you think adding a sleep in is the way to go then I can try adding that into the logical structure.",
       "parentUuid": "23934cf3_691b3dc9",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15b1534_28aeb259",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-08-19T21:29:54Z",
+      "side": 1,
+      "message": "I think we\u0027ll want some sort of delay, imagine the scenario where the the last element needs a retry, in that case we\u0027ll try immediately. Said another way, the back of the queue approach doesn\u0027t give a guarantee on real time durations between tries.",
+      "parentUuid": "a09315ad_57034622",
       "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
