@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47af99af_c2094e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-08-19T20:00:15Z",
+      "side": 1,
+      "message": "I\u0027m going to submit this to get the CIPD ball rolling but will continue to address the unresolved comments. This is currently a basic skeleton so the resolution to the finer details will get included in the builder logic CLs.",
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ca8ad2_265428ea",
