@@ -71,6 +71,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd8399e3_27c33576",
+        "filename": "build/packages/upload_debug_symbols.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-19T20:09:01Z",
+      "side": 1,
+      "message": "is this correct?",
+      "range": {
+        "startLine": 1,
+        "startChar": 26,
+        "endLine": 1,
+        "endChar": 37
+      },
+      "revId": "1a865597139439b7ccbde3a96b0780dfccbe2be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8ca8ad2_265428ea",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 2
