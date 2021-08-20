@@ -1,0 +1,7 @@
+python_version: "3.8"
+
+# Standalone wheels
+wheel: <
+  name: "infra/python/wheels/numpy"
+  version: "1.21.1"
+>
