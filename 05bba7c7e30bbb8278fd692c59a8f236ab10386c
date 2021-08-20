@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "664883d5_cce198fc",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-20T00:42:32Z",
+      "side": 1,
+      "message": "I\u0027d argue the early cancellation here as it may leave the DUT in an unpredictable state if we forcibly interrupt a provision.(Which may cause repair failure or spend more time in later repair task).",
+      "parentUuid": "a0cbbaa9_6a3e62f2",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b788a81e_94e5a1df",
         "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
         "patchSetId": 6
