@@ -1230,6 +1230,24 @@ SPECS.update({
 # The following packages all require specialized compilation, and so have their
 # own custom builder types.
 
+from .wheel_opencv_py3 import OpenCVPy3
+SPECS.update({
+    s.spec.tag: s for s in assert_sorted(
+        'OpenCVPy3',
+        OpenCVPy3(
+            'opencv_python',
+            '4.5.3.56',
+            packaged=[],
+            skip_plat=[
+                'linux-arm64-py3',
+                'windows-x86-py3',
+                'windows-x64-py3',
+            ],
+            pyversions=['py3'],
+        ),
+    )
+})
+
 from .wheel_opencv import OpenCV
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
@@ -1261,10 +1279,6 @@ SPECS.update({
             'opencv_python',
             '4.5.3.56',
             '1.21.1',
-            packaged=[
-                'mac-arm64-cp38',
-            ],
-            arch_map={'mac-arm64-cp38': _NUMPY_MAC_ARM},
             only_plat=['mac-arm64-cp38'],
         ),
     )
