@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cc2551_8f4f4ed4",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-20T19:02:48Z",
+      "side": 1,
+      "message": "nit: Do we care that a |x.key.id| might be ignored if multiple |modifier_id|s are associated to the same reference_commit? We might need to somehow enforce only one |modifier_id| is associated with a |reference_commit|, so we can guarantee there will always be |FileCoverageData| for a |modifier_id|. (Not necessary in this CL.)",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "4aa983149b6ab1a3a2b58576a44af28d6553acad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
