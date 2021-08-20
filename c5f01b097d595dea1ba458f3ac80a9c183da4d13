@@ -16,6 +16,24 @@
       "message": "Thank you for working on this!\n\nSoM gets its alert data from the sheriffable_failures table (the step_status_transitions table is just an intermediate table), so I think you need to propagate the data to the sheriffable_failures table https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql;l\u003d108",
       "revId": "c5f01b097d595dea1ba458f3ac80a9c183da4d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c2bfd4_b4e1b9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-20T01:04:21Z",
+      "side": 1,
+      "message": "Also, FYI, you can test the new schema on staging, following https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/README.md;l\u003d227, and check the table sheriff-o-matic-staging.chrome.sheriffable_failures https://screenshot.googleplex.com/5tM9MYqkij3zQMA",
+      "parentUuid": "3df485f0_79d2ef5a",
+      "revId": "c5f01b097d595dea1ba458f3ac80a9c183da4d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
