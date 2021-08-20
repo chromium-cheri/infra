@@ -34,6 +34,29 @@
       "parentUuid": "3df485f0_79d2ef5a",
       "revId": "c5f01b097d595dea1ba458f3ac80a9c183da4d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667cc39e_ca113925",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/step_status_transitions_chrome.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-20T02:12:28Z",
+      "side": 1,
+      "message": "technically this will reject chromium-m91-something where the old expression would accept it.  Is this intentional?",
+      "range": {
+        "startLine": 35,
+        "startChar": 75,
+        "endLine": 35,
+        "endChar": 76
+      },
+      "revId": "c5f01b097d595dea1ba458f3ac80a9c183da4d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
