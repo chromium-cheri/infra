@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1861a761_b7f64693",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-20T18:15:17Z",
+      "side": 1,
+      "message": "please add then to action. as we always just create action with observations.",
+      "revId": "24bf461ffba78b296b0a68eb1ea945bf341be1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59f5037_6322cbd7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-20T18:15:17Z",
+      "side": 1,
+      "message": "ListActions?\n\n\nmaybe just create list of case which we want to get and then clinet can inerparate how it likes?\nfor example \nActionById(name, timeStart)\nFindLastAction(name, timeStart)\nListActionsIds(name, timeStart)\n\ni do not think we should have more cases here. your thought?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "24bf461ffba78b296b0a68eb1ea945bf341be1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
