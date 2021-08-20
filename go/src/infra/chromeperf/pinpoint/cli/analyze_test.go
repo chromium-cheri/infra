@@ -83,6 +83,7 @@ func TestAnalyzeTelemetryExperiment(t *testing.T) {
 			}
 			wd, err := filepath.Abs("testdata")
 			So(err, ShouldBeNil)
+
 			r, err := m.doAnalyzeExperiment(ctx, wd, j)
 			So(err, ShouldBeNil)
 			So(r, ShouldNotBeNil)
