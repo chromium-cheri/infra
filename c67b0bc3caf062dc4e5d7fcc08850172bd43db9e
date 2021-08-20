@@ -16,6 +16,24 @@
       "message": "Let first set the proper interface and then we will create any implementations. \n\nI am ok if we will describe all required methods and not implement them but have clear view what we want to have and then we will bind something to it.",
       "revId": "c67b0bc3caf062dc4e5d7fcc08850172bd43db9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026c439e_fe460d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-20T18:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4a21d9_6d68ea84",
+      "revId": "c67b0bc3caf062dc4e5d7fcc08850172bd43db9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
