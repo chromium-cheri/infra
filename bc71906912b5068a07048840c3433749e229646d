@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20765ec_2359cba2",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-20T18:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c6b0535_74b46e63",
+      "range": {
+        "startLine": 71,
+        "startChar": 79,
+        "endLine": 71,
+        "endChar": 80
+      },
+      "revId": "bc71906912b5068a07048840c3433749e229646d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038f8963_190f374f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "768802e8_ae299bd2",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-20T18:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038f8963_190f374f",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "bc71906912b5068a07048840c3433749e229646d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae4dfdc_374ff32f",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-18T22:53:39Z",
       "side": 1,
       "message": "nit: It seems this could return multiple same commits. Do we need to ensure it can still work?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 42
+      },
+      "revId": "bc71906912b5068a07048840c3433749e229646d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46bdd97_3f018123",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-20T18:53:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae4dfdc_374ff32f",
       "range": {
         "startLine": 158,
         "startChar": 16,
