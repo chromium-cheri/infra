@@ -26,7 +26,11 @@ const useStyles = makeStyles({
  *
  *  @return ReactElement.
  */
-export default function DotsMobileStepper({nextEnabled, activeStep, setActiveStep} : {nextEnabled: boolean, activeStep: number, setActiveStep: Function}) : React.ReactElement {
+export default function DotsMobileStepper({nextEnabled, activeStep, setActiveStep, handleSubmit} :
+                                          {nextEnabled: boolean,
+                                          activeStep: number,
+                                          setActiveStep: Function,
+                                          handleSubmit: Function}) : React.ReactElement {
   const classes = useStyles();
 
   const handleNext = () => {
@@ -56,7 +60,7 @@ export default function DotsMobileStepper({nextEnabled, activeStep, setActiveSte
       activeStep={activeStep}
       className={classes.root}
       nextButton={
-        <Button aria-label="nextButton" size="medium" onClick={handleNext} disabled={activeStep === 2 || !nextEnabled}>
+        <Button aria-label="nextButton" size="medium" onClick={activeStep === 2 ? handleSubmit : handleNext} disabled={!nextEnabled}>
           {label}
           {icon}
         </Button>
