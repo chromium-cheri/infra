@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05492a20_fc0b0c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-21T00:53:08Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "64a6d002d8cd647f17c2c7d927ca881389b18aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd86b6be_0626c77f",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/print_plan_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-21T00:53:08Z",
+      "side": 1,
+      "message": "Please capitalize JSON.",
+      "range": {
+        "startLine": 21,
+        "startChar": 24,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "64a6d002d8cd647f17c2c7d927ca881389b18aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393aa798_1bbcc38e",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/print_plan_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-21T00:53:08Z",
+      "side": 1,
+      "message": "Please capitalize JSON.",
+      "range": {
+        "startLine": 22,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "64a6d002d8cd647f17c2c7d927ca881389b18aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188a6f09_b4dbf175",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/print_plan_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-21T00:53:08Z",
+      "side": 1,
+      "message": "Please annotate this error.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "64a6d002d8cd647f17c2c7d927ca881389b18aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
