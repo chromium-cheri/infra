@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebad1e45_ef1aa361",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "what do you think to name it metrics? just idea",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cf9541_78ea70a8",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "please add description for each field.",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9746a565_d389f460",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "what for it?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb04fc76_40e4c671",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "i think we can ignore it for recovery as stopTime and created time for us.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392e7e73_1019c0f2",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "is this suppose to be enum? then we need create local type",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb41888_34df9b40",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "we do not need it here as Observation is always under action and we do not work with it independent.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655fc132_6cfc9482",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "let make it as enum here to avoid any confusions.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e23d3a_e926b9e3",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "need more details about how to use it. good to address a few questions about how to get:\n1) last record\n2) last record not later particular time\n3) list for period (work with paging)",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5539b8ae_aba06183",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-22T18:03:16Z",
+      "side": 1,
+      "message": "AddRecord(ctx context.Context, action *Action) error",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
