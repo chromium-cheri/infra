@@ -16,6 +16,8 @@ import (
 	"sort"
 	"time"
 
+	"infra/cmd/cros_test_platform/internal/execution/types"
+
 	"github.com/golang/protobuf/proto"
 	"github.com/google/uuid"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -28,7 +30,6 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/genproto/protobuf/field_mask"
-	"infra/cmd/cros_test_platform/internal/execution/types"
 
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/swarming"
@@ -260,7 +261,10 @@ func (c *clientImpl) FetchResults(ctx context.Context, t TaskReference) (*FetchR
 	}
 
 	res, err := extractResult(b)
+	// If we got the result but were unable to extract the result we must assume there is an
+	// issue with test infra. This used to raise an error, causing ctp to fail unrelated tasks.
 	if err != nil {
+		return &FetchResultsResponse{}, nil
 		return nil, errors.Annotate(err, "fetch results for build %d", task.bbID).Err()
 	}
 
