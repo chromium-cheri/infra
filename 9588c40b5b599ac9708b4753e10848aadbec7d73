@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebe8c8b_833e38e8",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "ebad1e45_ef1aa361",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65cf9541_78ea70a8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7823e857_58f42ddc",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cf9541_78ea70a8",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9746a565_d389f460",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-08-22T18:03:16Z",
       "side": 1,
       "message": "what for it?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a88b7d6_92b56300",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "I removed the name. Karte manages the names itself. I added a comment for the kind.",
+      "parentUuid": "9746a565_d389f460",
       "range": {
         "startLine": 10,
         "startChar": 1,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da03fa59_fc4bb44e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb04fc76_40e4c671",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "392e7e73_1019c0f2",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-08-22T18:03:16Z",
       "side": 1,
       "message": "is this suppose to be enum? then we need create local type",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52cad65_1e4704f3",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392e7e73_1019c0f2",
       "range": {
         "startLine": 17,
         "startChar": 1,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee5fdff_f2e84925",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb41888_34df9b40",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "655fc132_6cfc9482",
@@ -140,6 +272,30 @@
       "writtenOn": "2021-08-22T18:03:16Z",
       "side": 1,
       "message": "let make it as enum here to avoid any confusions.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 37
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553d8397_a09c4701",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "655fc132_6cfc9482",
       "range": {
         "startLine": 29,
         "startChar": 1,
@@ -167,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d259a15b_4416bb74",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "I added helper functions for these use cases.",
+      "parentUuid": "58e23d3a_e926b9e3",
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5539b8ae_aba06183",
@@ -180,6 +354,30 @@
       "writtenOn": "2021-08-22T18:03:16Z",
       "side": 1,
       "message": "AddRecord(ctx context.Context, action *Action) error",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "9588c40b5b599ac9708b4753e10848aadbec7d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbabcffb_be9d8875",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T19:32:55Z",
+      "side": 1,
+      "message": "I will add the context parameter. However, I still want to return a pointer to the action because a) that\u0027s how the Karte API works and b) Karte will modify some output-only fields. If we do not return the action at all, then those output-only fields are not accessible through the API.",
+      "parentUuid": "5539b8ae_aba06183",
       "range": {
         "startLine": 46,
         "startChar": 1,
