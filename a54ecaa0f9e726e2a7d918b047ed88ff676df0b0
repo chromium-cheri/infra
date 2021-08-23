@@ -16,6 +16,23 @@
       "message": "Had to make these changes in order to get Report structs to load into this table:\n\nhttps://pantheon.corp.google.com/bigquery?project\u003dchromeperf\u0026d\u003dscratch\u0026p\u003dchromeperf\u0026t\u003dreport\u0026page\u003dtable\u0026ws\u003d!1m5!1m4!4m3!1schromeperf!2sscratch!3sreport\n\nSteps to populate that table (should only be one row in it right now):\n-  I ran `go run cmd/pinpoint/main.go get-job -name\u003d11dc1a1d320000 -download-artifacts -download-results -analyze-experiment -json -json-indent\u003d\"  \" \u003e test.out`\n- then edited `test.out` to trim the non-Report preamble json (various debug info I didn\u0027t want to import)\n- `gsutil cp`\u0027d `test.out` to a gcs bucket\n- then finally, ran `bq load --autodetect --source_format\u003dNEWLINE_DELIMITED_JSON --project_id chromeperf scratch.report gs://chromeperf-scratch/test.out.json` to actually import the json.\n\nAll of which could probably be automated.",
       "revId": "a54ecaa0f9e726e2a7d918b047ed88ff676df0b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ff2cbf_8cd6e497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-08-23T16:41:45Z",
+      "side": 1,
+      "message": "Add/modify a test?",
+      "revId": "a54ecaa0f9e726e2a7d918b047ed88ff676df0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
