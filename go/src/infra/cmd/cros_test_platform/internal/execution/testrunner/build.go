@@ -154,8 +154,15 @@ func (b *Build) verdict() test_platform.TaskState_Verdict {
 func (b *Build) Refresh(ctx context.Context, c trservice.Client) error {
 	resp, err := c.FetchResults(ctx, b.taskReference)
 
+	// If we can't fetch the build's results, treat it as incomplete.
 	if err != nil {
-		return errors.Annotate(err, "refresh task").Err()
+		logging.Errorf(ctx, "Error fetching build results, setting test as incomplete: %s.", err)
+		b.result = &skylab_test_runner.Result{
+			Harness: &skylab_test_runner.Result_AutotestResult{
+				AutotestResult: &skylab_test_runner.Result_Autotest{Incomplete: true},
+			},
+		}
+		return nil
 	}
 
 	b.swarmingTaskID = c.SwarmingTaskID(b.taskReference)
