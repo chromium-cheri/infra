@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de29eb7_af100479",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "162609d0_0588b005",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bd4743_7c5abd3c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "162609d0_0588b005",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1209a867_83987d4a",
@@ -37,6 +85,54 @@
       "writtenOn": "2021-08-23T19:56:21Z",
       "side": 1,
       "message": "ValueTypeString?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1485af_897d3773",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1209a867_83987d4a",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71a3fac_64fed2ae",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1209a867_83987d4a",
       "range": {
         "startLine": 30,
         "startChar": 1,
@@ -64,6 +160,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "374ebf6f_7224163e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34db83da_1af010f8",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1923f484_5348a4d4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34db83da_1af010f8",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd7fac44_ad5a19e5",
@@ -77,6 +209,42 @@
       "writtenOn": "2021-08-23T19:56:21Z",
       "side": 1,
       "message": "please add detail how to put int, double and other types as example.\n\nquestion like dot, commas usage.",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf19d9f_267516c6",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7fac44_ad5a19e5",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205bb318_9740ae65",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd7fac44_ad5a19e5",
       "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +266,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a34113_8a8d32ce",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3615c049_d03f4e84",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98021b38_80dfbbb1",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3615c049_d03f4e84",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26649545_62c523a2",
@@ -111,6 +315,54 @@
       "writtenOn": "2021-08-23T19:56:21Z",
       "side": 1,
       "message": "pageToken? more details of usage",
+      "range": {
+        "startLine": 112,
+        "startChar": 92,
+        "endLine": 112,
+        "endChar": 97
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1044419a_51915edb",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26649545_62c523a2",
+      "range": {
+        "startLine": 112,
+        "startChar": 92,
+        "endLine": 112,
+        "endChar": 97
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0981e_508b2ab4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-23T21:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26649545_62c523a2",
       "range": {
         "startLine": 112,
         "startChar": 92,
