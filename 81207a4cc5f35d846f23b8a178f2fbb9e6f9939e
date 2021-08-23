@@ -16,6 +16,40 @@
       "message": "friendly ping.",
       "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b749e7b6_f87370ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-23T23:39:20Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2175fb60_3595c5c1",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-23T23:39:20Z",
+      "side": 1,
+      "message": "You can include an unexported method if you want a bit more type safety\n\n type Blah interface {\n   isBlah()\n }\n \n type RealBlah struct{}\n \n func (RealBlah) isBlah() {}\n \nI would recommend it both for the type safety and implicit documentation of what the expected Expression types are.",
+      "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
