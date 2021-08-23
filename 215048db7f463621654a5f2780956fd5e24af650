@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2c37a3_1e90e7e4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-23T23:25:45Z",
+      "side": 1,
+      "message": "defer to otabek, but I think you\u0027re overcomplicating the test.  Just have the impl write to a Writer, and if you must test it, compare equality on the text output directly.\n\nThe problem with testing this is that it\u0027s dangerously close to a change detector.",
+      "revId": "215048db7f463621654a5f2780956fd5e24af650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
