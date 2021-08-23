@@ -45,6 +45,7 @@ from model.code_coverage import SummaryCoverageData
 from services.code_coverage import code_coverage_util
 from services.code_coverage import feature_coverage
 from services.code_coverage import files_absolute_coverage
+from services.code_coverage import referenced_coverage
 from services import bigquery_helper as bq
 from services import test_tag_util
 from waterfall import waterfall_config
@@ -1640,7 +1641,7 @@ class ExportFilesAbsoluteCoverageMetricsCron(BaseHandler):
     # Cron jobs run independently of each other. Therefore, there is no
     # guarantee that they will run either sequentially or simultaneously.
     #
-    # Executing per CL metrics concurrently doesn't bring much
+    # Executing this job concurrently doesn't bring much
     # benefits, so use task queue to enforce that at most one  task
     # can be executed at any time.
     taskqueue.add(
@@ -1666,7 +1667,7 @@ class ExportFeatureCoverageMetricsCron(BaseHandler):
     # Cron jobs run independently of each other. Therefore, there is no
     # guarantee that they will run either sequentially or simultaneously.
     #
-    # Executing per CL metrics concurrently doesn't bring much
+    # Executing this job concurrently doesn't bring much
     # benefits, so use task queue to enforce that at most one task
     # can be executed at any time.
     taskqueue.add(
@@ -1682,6 +1683,32 @@ class ExportFeatureCoverageMetrics(BaseHandler):
 
   def HandleGet(self):
     feature_coverage.ExportFeatureCoverage()
+    return {'return_code': 200}
+
+
+class CreateReferencedCoverageMetrics(BaseHandler):
+  PERMISSION_LEVEL = Permission.APP_SELF
+
+  def HandleGet(self):
+    referenced_coverage.CreateReferencedCoverage()
+    return {'return_code': 200}
+
+
+class CreateReferencedCoverageMetricsCron(BaseHandler):
+  PERMISSION_LEVEL = Permission.APP_SELF
+
+  def HandleGet(self):
+    # Cron jobs run independently of each other. Therefore, there is no
+    # guarantee that they will run either sequentially or simultaneously.
+    #
+    # Executing this job concurrently doesn't bring much
+    # benefits, so use task queue to enforce that at most one task
+    # can be executed at any time.
+    taskqueue.add(
+        method='GET',
+        queue_name=constants.REFERENCED_COVERAGE_METRICS_QUEUE,
+        target=constants.CODE_COVERAGE_BACKEND,
+        url='/coverage/task/referenced-coverage')
     return {'return_code': 200}
 
 

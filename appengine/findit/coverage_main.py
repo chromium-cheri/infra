@@ -22,6 +22,10 @@ code_coverage_backend_handler_mappings = [
      code_coverage.ExportFeatureCoverageMetricsCron),
     ('.*/coverage/task/feature-coverage',
      code_coverage.ExportFeatureCoverageMetrics),
+    ('.*/coverage/cron/referenced-coverage',
+     code_coverage.CreateReferencedCoverageMetricsCron),
+    ('.*/coverage/task/referenced-coverage',
+     code_coverage.CreateReferencedCoverageMetrics),
     ('.*/coverage/task/postsubmit-report/update',
      code_coverage.UpdatePostsubmitReport),
 ]
