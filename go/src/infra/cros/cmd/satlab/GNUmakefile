@@ -29,3 +29,9 @@ vet:
 .PHONY: fmt
 fmt:
 	env CGO_ENABLED=0 go fmt ./...
+
+.PHONY: deploy-to-prod
+deploy-to-prod:
+	@echo 'WARNING: This deploys to prod. Deploying in ten seconds. Press Ctrl-C to Cancel'
+	@sleep 10.
+	cipd set-ref 'infra/cros/cmd/satlab/' -ref prod -version latest
