@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162609d0_0588b005",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "let make it as string. so it will be easier in json print more visual when we use for print.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1209a867_83987d4a",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "ValueTypeString?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34db83da_1af010f8",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "the same",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7fac44_ad5a19e5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "please add detail how to put int, double and other types as example.\n\nquestion like dot, commas usage.",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3615c049_d03f4e84",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "docs?",
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26649545_62c523a2",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-23T19:56:21Z",
+      "side": 1,
+      "message": "pageToken? more details of usage",
+      "range": {
+        "startLine": 112,
+        "startChar": 92,
+        "endLine": 112,
+        "endChar": 97
+      },
+      "revId": "825d32ac72df899c40b1bb957a688bc4c961af15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
