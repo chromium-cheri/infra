@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432d629b_d33b7843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "Sorry for missing this on previous review",
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0051af6_00fb8827",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "recovery will only have interface for metrics but not implementation.\nimplementation will be in labpack (cipd)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66c545a_d4db9ce7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "please set ActionStatus?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893be6ac_d52a738d",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "nit: i think it has to have value \u0027unspecified\u0027",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b434695_a27e07b0",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "StatusSuccess Status \u003d \"success\"? i think i missed from previous time",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77b4634_b0957848",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "the same",
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426ddcdd_8000d7ab",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "nit: the same",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dced185a_1d7c366d",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "i think there is no undefined as it will pick only default sorting. if there is no idea about how it can be sorted then we can just set it as bool order_desc or not include sorting on the fist place as I think none will do searching in revert from history.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab906199_a125bdda",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "probably all time fields is good to convert to the time as it each easy to collect and then compare with anything else.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9106c1_5938e2d6",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "NewFloat64Observation(kind, value)?",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00589aad_35786241",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "the same?",
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df986bd9_364d476c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "NewLastActionBeforeTimeQuery?",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59680885_c9a14c38",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-24T04:59:47Z",
+      "side": 1,
+      "message": "NewListActionsInRangeQuery?",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
