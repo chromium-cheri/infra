@@ -22,6 +22,30 @@
       },
       "revId": "06f289b5c0e93822a9094862bd467753c1e08bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3011cd4_347a754d",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-08-24T16:11:21Z",
+      "side": 1,
+      "message": "Yeah let me take a look, the flat config bundles are basically all the design configs flattened and then joined with the other information (program, etc).  I\u0027ll dig through what we have and see if we\u0027re missing anything or I\u0027m misunderstanding",
+      "parentUuid": "dd09e3df_f9b3d15a",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "06f289b5c0e93822a9094862bd467753c1e08bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
