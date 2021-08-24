@@ -77,6 +77,7 @@ WITH
     s.bucket,
     s.builder,
     s.buildergroup,
+    sheriff_rotation,
     s.step_name,
     s.critical,
     # Latest, meaning sort by commit position if it exists, then by build ID (ascending), otherwise by the build number.
@@ -89,6 +90,7 @@ WITH
     (0)] latest
   FROM
     `APP_ID.PROJECT_NAME.step_status_transitions` s
+    LEFT JOIN UNNEST(s.sheriff_rotations) sheriff_rotation
   WHERE
       (s.step_status = 'FAILURE'
         OR (s.step_status = 'CANCELED' AND s.status = 'INFRA_FAILURE')
@@ -99,6 +101,7 @@ WITH
     bucket,
     builder,
     buildergroup,
+    sheriff_rotation,
     step_name,
     critical)
 SELECT
@@ -106,6 +109,7 @@ SELECT
   s.bucket AS Bucket,
   s.builder AS Builder,
   s.buildergroup AS BuilderGroup,
+  t.sheriff_rotation AS SheriffRotation,
   s.critical AS Critical,
   s.step AS StepName,
   s.test_names_fp as TestNamesFingerprint,
