@@ -53,21 +53,23 @@ func (c *updateRun) Run(a subcommands.Application, args []string, env subcommand
 }
 
 func (c *updateRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	d, err := executableDir()
-	if err != nil {
-		return err
-	}
-	root, err := findCIPDRootDir(d)
-	if err != nil {
-		return err
-	}
+	return errors.New("This function is disabled. See 197679760 for details.")
+	//
+	// d, err := executableDir()
+	// if err != nil {
+	// 	return err
+	// }
+	// root, err := findCIPDRootDir(d)
+	// if err != nil {
+	// 	return err
+	// }
 
-	if err := cipdEnsureLatest(a, root); err != nil {
-		return err
-	}
-	fmt.Fprintf(a.GetErr(), "%s: You may need to run skylab login again after the update\n", a.GetName())
-	fmt.Fprintf(a.GetErr(), "%s: Run skylab whoami to check login status\n", a.GetName())
-	return nil
+	// if err := cipdEnsureLatest(a, root); err != nil {
+	// 	return err
+	// }
+	// fmt.Fprintf(a.GetErr(), "%s: You may need to run skylab login again after the update\n", a.GetName())
+	// fmt.Fprintf(a.GetErr(), "%s: Run skylab whoami to check login status\n", a.GetName())
+	// return nil
 }
 
 // executableDir returns the directory the current executable came
