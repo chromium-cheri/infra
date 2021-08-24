@@ -405,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21228846_c78db8c7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:43Z",
+      "side": 1,
+      "message": "This is a method that modifies the observation, not a factory function.\n\nIf we use a factory function, that will mean that we have to use positional parameters for all of its arguments, which is harder to read IMHO than calling Set....",
+      "parentUuid": "4b9106c1_5938e2d6",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00589aad_35786241",
@@ -418,6 +442,24 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "the same?",
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0926ca_b467be71",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:43Z",
+      "side": 1,
+      "message": "This is a method that modifies the observation, not a factory function.\n\nIf we use a factory function, that will mean that we have to use positional parameters for all of its arguments, which is harder to read IMHO than calling Set....",
+      "parentUuid": "00589aad_35786241",
       "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
