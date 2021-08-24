@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e87324_10a6f225",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0051af6_00fb8827",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c66c545a_d4db9ce7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "please set ActionStatus?",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1855d717_6447ddc5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c66c545a_d4db9ce7",
       "range": {
         "startLine": 15,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5696351_bbf4c193",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "This is intentional. Unspecified is the default, so I need to make sure that it has the zero value.",
+      "parentUuid": "893be6ac_d52a738d",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b434695_a27e07b0",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "StatusSuccess Status \u003d \"success\"? i think i missed from previous time",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fedfbc_a41c06ae",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b434695_a27e07b0",
       "range": {
         "startLine": 21,
         "startChar": 1,
@@ -127,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d699fde9_4a78d15f",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c77b4634_b0957848",
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "426ddcdd_8000d7ab",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "nit: the same",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "841200ee_ed0cc78f",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "This is intentional. `\"\"` is the zero value of the string type, I want to make sure that unspecified is the default.",
+      "parentUuid": "426ddcdd_8000d7ab",
       "range": {
         "startLine": 31,
         "startChar": 34,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d4e432_abefabe5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "I want the default ordering to mean \"whatever is easiest for the implementation to do\". The idea is that the default ordering means that the user of this library is not imposing any constraints on the ordering.",
+      "parentUuid": "dced185a_1d7c366d",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab906199_a125bdda",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "probably all time fields is good to convert to the time as it each easy to collect and then compare with anything else.",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac34d0b0_2291ebee",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab906199_a125bdda",
       "range": {
         "startLine": 59,
         "startChar": 11,
@@ -259,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e100a5b6_2344a8d8",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df986bd9_364d476c",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59680885_c9a14c38",
@@ -272,6 +482,30 @@
       "writtenOn": "2021-08-24T04:59:47Z",
       "side": 1,
       "message": "NewListActionsInRangeQuery?",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "915c55b5_0ab6b4b8",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T17:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59680885_c9a14c38",
       "range": {
         "startLine": 147,
         "startChar": 5,
