@@ -34,6 +34,46 @@
       "parentUuid": "379c4676_6fd49a61",
       "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7b0b34_fde1ac92",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir/resultsdir.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-24T23:37:42Z",
+      "side": 1,
+      "message": "keep a consistent name, e.g. .admin_task_ready_for_offload\n\nor treat it simply as a task marker rather than offload marker, e.g., .admin_task_marker",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f0ede0_d4f30285",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir/resultsdir.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-24T23:37:42Z",
+      "side": 1,
+      "message": "Add some more context comment, e.g., ssw is only used for admin tasks now, so all results handled here are for admin tasks.",
+      "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
