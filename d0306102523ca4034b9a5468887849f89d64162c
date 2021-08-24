@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6897254_c3837259",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/patch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-24T17:21:10Z",
+      "side": 1,
+      "message": "It did not, but using \"git apply --unsafe-paths\" does.",
+      "parentUuid": "fbfc7c33_a9c2f1bf",
+      "revId": "d0306102523ca4034b9a5468887849f89d64162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9344eb8_c82e0ebb",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-08-19T18:28:45Z",
       "side": 1,
       "message": "bootstrapErr",
+      "range": {
+        "startLine": 164,
+        "startChar": 54,
+        "endLine": 164,
+        "endChar": 57
+      },
+      "revId": "d0306102523ca4034b9a5468887849f89d64162c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933d9642_a03ab3b3",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-24T17:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9344eb8_c82e0ebb",
       "range": {
         "startLine": 164,
         "startChar": 54,
