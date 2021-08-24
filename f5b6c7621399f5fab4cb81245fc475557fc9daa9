@@ -16,6 +16,24 @@
       "message": "We probably can just replace the existing marker? Assuming we have control of when to land change on autotest-drone side of GS offloader, so we can keep it sync on drone roll out.",
       "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a7b982_2fa1dc1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-24T20:30:09Z",
+      "side": 1,
+      "message": "Just want to ensure no outage during the roll out.",
+      "parentUuid": "379c4676_6fd49a61",
+      "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
