@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce20be47_e7fa1ec5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir/resultsdir.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-24T23:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c7b0b34_fde1ac92",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 57
+      },
+      "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f0ede0_d4f30285",
@@ -72,6 +96,24 @@
       "writtenOn": "2021-08-24T23:37:42Z",
       "side": 1,
       "message": "Add some more context comment, e.g., ssw is only used for admin tasks now, so all results handled here are for admin tasks.",
+      "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4bb4480_916c8d01",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir/resultsdir.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-24T23:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f0ede0_d4f30285",
       "revId": "f5b6c7621399f5fab4cb81245fc475557fc9daa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
