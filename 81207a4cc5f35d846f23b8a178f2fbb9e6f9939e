@@ -50,6 +50,24 @@
       "message": "You can include an unexported method if you want a bit more type safety\n\n type Blah interface {\n   isBlah()\n }\n \n type RealBlah struct{}\n \n func (RealBlah) isBlah() {}\n \nI would recommend it both for the type safety and implicit documentation of what the expected Expression types are.",
       "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f1497b_36982bf0",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-24T01:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2175fb60_3595c5c1",
+      "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
