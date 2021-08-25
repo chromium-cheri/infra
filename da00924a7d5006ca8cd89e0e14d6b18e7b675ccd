@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d7432b4_bebad2e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:33:10Z",
+      "side": 1,
+      "message": "should be two CLs",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f84457_3840cb19",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:33:10Z",
+      "side": 1,
+      "message": "Should be a separate CL",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d052b0c_a4015217",
         "filename": "go/src/infra/cros/karte/client/client.go",
         "patchSetId": 3
@@ -20,6 +60,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c75a2f3_9b811309",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:33:10Z",
+      "side": 1,
+      "message": "nit: does this need to be two lines?",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a559fbc_9b486542",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:33:10Z",
+      "side": 1,
+      "message": "driveby comment: this sounds like it should be an internal package, e.g. karte/internal/site",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74c07506_83090453",
         "filename": "go/src/infra/cros/karte/site/site.go",
         "patchSetId": 3
@@ -31,6 +105,24 @@
       "writtenOn": "2021-08-24T23:50:07Z",
       "side": 1,
       "message": "i think that has to be part of CLI not service.",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80604ecb_1f98df3b",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:33:10Z",
+      "side": 1,
+      "message": "+0.5, if everything here is only used by the CLI, the package name/path should reflect that in some way.  It\u0027s less of an issue if it\u0027s an internal package since that restricts the blast radius for refactoring, etc.",
+      "parentUuid": "74c07506_83090453",
       "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
