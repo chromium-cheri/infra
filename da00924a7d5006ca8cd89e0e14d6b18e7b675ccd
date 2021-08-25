@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0d684d_0591f056",
+        "filename": "go/src/infra/cros/karte/client/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T20:53:31Z",
+      "side": 1,
+      "message": "This option is publicly visible within Karte and it\u0027s logically part of the client package.\n\nThe client package, right now, has a few sensible default configurations that anyone can use.\n\nThe only user right now is the karte CLI tool. When Karte becomes more integrated with recoverylib, we can consider moving this, but I\u0027m not sure that there\u0027s a better home for it than here.",
+      "parentUuid": "9d052b0c_a4015217",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c75a2f3_9b811309",
