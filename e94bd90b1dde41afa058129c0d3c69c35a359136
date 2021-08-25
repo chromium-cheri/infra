@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d331497f_57e86628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-25T16:09:38Z",
+      "side": 1,
+      "message": "Chicken and egg problem: most users will only get this change locally after they run `{tool name} update`.\n\nSince b/197679760#comment10 implies this bug has been fixed on the CIPD side, do we still need to disable this code anyway?",
+      "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
