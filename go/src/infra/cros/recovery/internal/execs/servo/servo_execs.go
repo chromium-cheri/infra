@@ -25,7 +25,7 @@ func pingServoHostActionExec(ctx context.Context, args *execs.RunArgs) error {
 	}, "ping servo-host")
 }
 
-func sshServoHostActionExec(ctx context.Context, args *execs.RunArgs) error {
+func SSHServoHostActionExec(ctx context.Context, args *execs.RunArgs) error {
 	return retry.LimitCount(ctx, 3, time.Second, func() error {
 		if r := args.Access.Run(ctx, args.DUT.ServoHost.Name, "true"); r.ExitCode != 0 {
 			return errors.Reason("check ssh access, code: %d, %s", r.ExitCode, r.Stderr).Err()
@@ -64,7 +64,7 @@ func servodRestartActionExec(ctx context.Context, args *execs.RunArgs) error {
 
 func init() {
 	execs.Register("servo_host_ping", pingServoHostActionExec)
-	execs.Register("servo_host_ssh", sshServoHostActionExec)
+	execs.Register("servo_host_ssh", SSHServoHostActionExec)
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_host_servod_restart", servodRestartActionExec)
