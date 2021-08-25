@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d50b58_fdfd9ecf",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T22:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f68106_82497add",
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d497fdf_986e0e7e",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f0ca4a_0d4e2b00",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T22:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d497fdf_986e0e7e",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86db0672_680576d5",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-25T22:12:07Z",
       "side": 1,
       "message": "the same",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58591359_d5bd3093",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T22:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86db0672_680576d5",
       "range": {
         "startLine": 129,
         "startChar": 2,
