@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0c076f_415de30a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T20:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7432b4_bebad2e9",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3f84457_3840cb19",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-25T00:33:10Z",
       "side": 1,
       "message": "Should be a separate CL",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1542467_70323b55",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T20:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f84457_3840cb19",
       "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2021-08-25T00:33:10Z",
       "side": 1,
       "message": "nit: does this need to be two lines?",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba99f76e_8736efd1",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T20:49:16Z",
+      "side": 1,
+      "message": "Done. See https://chromium-review.googlesource.com/c/infra/infra/+/3119640",
+      "parentUuid": "2c75a2f3_9b811309",
       "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
