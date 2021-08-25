@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aea81d8c_633c55ae",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-25T16:58:40Z",
+      "side": 1,
+      "message": "Solutions like this might be helpful: https://stackoverflow.com/questions/1886090/return-value-from-thread",
+      "parentUuid": "c5e4ad63_539363c3",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33a25a42_cb1f97ec",
         "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
         "patchSetId": 4
