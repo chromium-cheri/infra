@@ -337,6 +337,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8804759_4bb30f5a",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-25T20:50:10Z",
+      "side": 1,
+      "message": "if there is only two option and one is default then let set bool where default is false value.",
+      "parentUuid": "84d4e432_abefabe5",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab906199_a125bdda",
         "filename": "go/src/infra/cros/recovery/logger/metrics.go",
         "patchSetId": 9
@@ -419,6 +443,30 @@
       "side": 1,
       "message": "This is a method that modifies the observation, not a factory function.\n\nIf we use a factory function, that will mean that we have to use positional parameters for all of its arguments, which is harder to read IMHO than calling Set....",
       "parentUuid": "4b9106c1_5938e2d6",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf00339_88a9b8d2",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-25T20:50:10Z",
+      "side": 1,
+      "message": "sorry. i mean we can just convert to factory as not need to create observation and then call method as it is primitive instance to keep only value and name",
+      "parentUuid": "21228846_c78db8c7",
       "range": {
         "startLine": 81,
         "startChar": 22,
