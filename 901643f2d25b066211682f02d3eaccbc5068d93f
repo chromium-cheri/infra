@@ -22,6 +22,30 @@
       },
       "revId": "901643f2d25b066211682f02d3eaccbc5068d93f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d7a978_59eab73e",
+        "filename": "go/src/infra/appengine/statsui/ROADMAP.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-08-25T21:47:11Z",
+      "side": 1,
+      "message": "Yeah it\u0027s a checkmark. This is how it looks in gitiles: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/appengine/statsui/ROADMAP.md\n\nCL here: https://crrev.com/c/3119644",
+      "parentUuid": "42381d1c_d499e926",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "901643f2d25b066211682f02d3eaccbc5068d93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
