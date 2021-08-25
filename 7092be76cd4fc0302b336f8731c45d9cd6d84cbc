@@ -359,6 +359,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b5bba3_d88b9066",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T21:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8804759_4bb30f5a",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab906199_a125bdda",
@@ -467,6 +491,30 @@
       "side": 1,
       "message": "sorry. i mean we can just convert to factory as not need to create observation and then call method as it is primitive instance to keep only value and name",
       "parentUuid": "21228846_c78db8c7",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7092be76cd4fc0302b336f8731c45d9cd6d84cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115ce42c_93ba0abc",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T21:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf00339_88a9b8d2",
       "range": {
         "startLine": 81,
         "startChar": 22,
