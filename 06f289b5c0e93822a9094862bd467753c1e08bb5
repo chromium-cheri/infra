@@ -46,6 +46,30 @@
       },
       "revId": "06f289b5c0e93822a9094862bd467753c1e08bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e1364f_581c5545",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/config_bundle.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-25T18:16:05Z",
+      "side": 1,
+      "message": "Updated to return ${programId}-${designId} in case SKU not found. There are a good number of FlatConfigs missing DesignConfigId at least based on where I\u0027m pulling them from: https://screenshot.googleplex.com/9b7t59LqWqExQhd.\n\nThe path I\u0027m using is bundle.hw_design_config.id.value.",
+      "parentUuid": "b3011cd4_347a754d",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "06f289b5c0e93822a9094862bd467753c1e08bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
