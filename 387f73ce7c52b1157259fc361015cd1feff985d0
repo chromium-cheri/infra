@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ab6884_316cc629",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-25T23:30:21Z",
+      "side": 1,
+      "message": "Done. Used \"CV managed CQ run\" instead.",
+      "parentUuid": "75d02997_7a5e74ed",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43e3c962_d6da6c7b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb887d6b_2e5a3ba0",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-25T23:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e3c962_d6da6c7b",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4787997_9384fe7c",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-19T01:16:16Z",
       "side": 1,
       "message": "For clustering, we may prefer to deal with all of a CV run in one task. This gives more flexibility with respect to how we chunk and process the test results, as well as how we assign a partition time. To support this, the task may be better made a one-of, e.g.\n\noneof ingestion_oneof {\n  CVRun\n  Build\n}\n\nWDYT?\n\nThough in terms of immediate actions, we could also just drop the cv_run as we don\u0027t have a CV pubsub for the time being.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65216ff1_8235d8b9",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-25T23:30:21Z",
+      "side": 1,
+      "message": "What kind of flexibility for chunking is in your mind?\n\nTo me it seems the only benefit will possibly be less chunks per CV RUN (because potentially test results from different builds can be saved in the same chunk), but I\u0027m not sure that benefit is big enough to justify the added complexity in implementation.",
+      "parentUuid": "f4787997_9384fe7c",
       "range": {
         "startLine": 26,
         "startChar": 0,
