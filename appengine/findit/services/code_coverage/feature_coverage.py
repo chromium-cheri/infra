@@ -2,11 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import gc
 import collections
 import json
 import logging
 import difflib
+from threading import Thread
 
 from google.appengine.ext import ndb
 
@@ -50,6 +50,13 @@ _CHROMIUM_PROJECT = 'chromium/src'
 _CHROMIUM_REPO = GitilesRepository(
     FinditHttpClient(),
     'https://%s/%s.git' % (_CHROMIUM_SERVER_HOST, _CHROMIUM_PROJECT))
+
+
+# Global dict which facilitates fetching content of a file at multiple
+# commits in parallel. We do not use Lock() to ensure consistency of the data,
+# but rather use it in a thread safe way. See _GetFileContentAtCommit() and
+# _ExportFeatureCoverage() to see its usage.
+_COMMIT_LINES = {}
 
 
 def _GetFeatureCommits(hashtag):
@@ -323,21 +330,24 @@ def _GetActiveFeatureModifers():
         yield x.gerrit_hashtag, x.key.id()
 
 
-def _GetFileContentAtCommit(file_path, revision):
+def _GetFileContentAtCommit(file_path, revision, commit_type):
   """Returns lines in a file at the specified revision.
 
   Args:
     file_path (string): chromium/src relative path to file whose content is to
       be fetched. Must start with '//'.
     revision (string): commit hash of the revision.
+    commit_type (string): Type of the commit. Allowed values are
+                      latest/feature/parent. This will be used to store return
+                      value from this function in global dict _COMMIT_LINES.
 
-  Returns:
-    A list of strings representing the lines in the file. If file is not found
-    at the specified revision, an empty list is returned.
+  This function adds an item in _COMMIT_LINES where key to commit_type and
+  value is the content at revision.
   """
+  assert commit_type in ['latest', 'feature', 'parent']
   assert file_path.startswith('//'), 'All file path should start with "//".'
   content = _CHROMIUM_REPO.GetSource(file_path[2:], revision)
-  return content.split('\n') if content else []
+  _COMMIT_LINES[commit_type] = content.split('\n') if content else []
 
 
 def _ExportFeatureCoverage(postsubmit_report):
@@ -347,6 +357,7 @@ def _ExportFeatureCoverage(postsubmit_report):
     postsubmit_report(PostsubmitReport): Full codebase report which acts as
                         input to the algorithm for finding coverage per feature.
   """
+  global _COMMIT_LINES
   files_deleted_at_latest = set()
 
   for gerrit_hashtag, modifier_id in _GetActiveFeatureModifers():
@@ -362,32 +373,42 @@ def _ExportFeatureCoverage(postsubmit_report):
         file_path = '//' + file_path
         if file_path in files_deleted_at_latest:
           continue
-        latest_lines = _GetFileContentAtCommit(
-            file_path, postsubmit_report.gitiles_commit.revision)
-        if not latest_lines:
+
+        latest_commit_thread = Thread(
+            target=_GetFileContentAtCommit,
+            args=(file_path, postsubmit_report.gitiles_commit.revision,
+                  'latest'))
+        feature_commit_thread = Thread(
+            target=_GetFileContentAtCommit,
+            args=(file_path, commit['feature_commit'], 'feature'))
+        parent_commit_thread = Thread(
+            target=_GetFileContentAtCommit,
+            args=(file_path, commit['parent_commit'], 'parent'))
+
+        latest_commit_thread.start()
+        feature_commit_thread.start()
+        parent_commit_thread.start()
+        latest_commit_thread.join()
+        feature_commit_thread.join()
+        parent_commit_thread.join()
+
+        if not _COMMIT_LINES['latest']:
           files_deleted_at_latest.add(file_path)
+          # Reset _COMMIT_LINES for next iteration
+          _COMMIT_LINES = {}
           continue
 
-        feature_commit_lines = _GetFileContentAtCommit(file_path,
-                                                       commit['feature_commit'])
-        assert feature_commit_lines, (
+        assert _COMMIT_LINES['feature'], (
             "File Content not found for path %s at commit %s (CL: %s)" %
             (file_path, commit['feature_commit'], commit['cl_number']))
 
-        parent_commit_lines = _GetFileContentAtCommit(file_path,
-                                                      commit['parent_commit'])
-
-        interesting_lines = _GetInterestingLines(latest_lines,
-                                                 feature_commit_lines,
-                                                 parent_commit_lines)
+        interesting_lines = _GetInterestingLines(_COMMIT_LINES['latest'],
+                                                 _COMMIT_LINES['feature'],
+                                                 _COMMIT_LINES['parent'])
         interesting_lines_per_file[file_path] = interesting_lines_per_file.get(
             file_path, set()) | interesting_lines
-        # explicitly release memory
-        del latest_lines
-        del feature_commit_lines
-        del parent_commit_lines
-        del interesting_lines
-        gc.collect()
+        # Reset _COMMIT_LINES for next iteration
+        _COMMIT_LINES = {}
 
     coverage_per_file, files_with_missing_coverage = _GetFeatureCoveragePerFile(
         postsubmit_report, interesting_lines_per_file)
