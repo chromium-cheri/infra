@@ -125,6 +125,9 @@ licenses: {
   type: 1
   identifier: ""
 }
+modeminfo {
+
+}
 `
 
 // revertedFullTextProto does not contain servo_topology as we only use it to

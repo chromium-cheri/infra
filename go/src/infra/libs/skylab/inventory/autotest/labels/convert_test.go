@@ -135,6 +135,8 @@ licenses: {
   type: 1
   identifier: ""
 }
+modeminfo {
+}
 `
 
 var fullLabels = []string{

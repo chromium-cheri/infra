@@ -143,7 +143,7 @@ message Shard {
 //
 // Keep sorted by field name.
 //
-// NEXT TAG: 35
+// NEXT TAG: 36
 message SchedulableLabels {
   // Whether this device supports ARC execution environment.
   optional bool arc = 20;
@@ -229,6 +229,9 @@ message SchedulableLabels {
 
   // The set of software licenses assigned to the device.
   repeated License licenses = 34;
+
+  // Modem and SIM info of the device.
+  optional ModemInfo modeminfo = 35;
 
   optional string model = 13;
 
@@ -609,3 +612,57 @@ enum LicenseType {
   // Contact the Chrome OS Parallels team for license specifics.
   LICENSE_TYPE_MS_OFFICE_STANDARD = 2;
 }
+
+// NEXT Tag: 3
+message ModemInfo {
+  Modem modem = 1;
+  repeated SIMInfo siminfo = 2;
+ }
+
+// Modem present in a device.
+// Next Tag: 4
+message Modem {
+  ModemType type = 1;
+  // Equipment Identifier
+  string imei = 2;
+  // should be comma separated band numbers
+  string supported_bands = 3;
+}
+
+// Next Tag: 7
+enum ModemType {
+  MODEM_TYPE_UNSPECIFIED = 0;
+  // Qualcomm modem
+  MODEM_TYPE_QUALCOMM_SC7180 = 1;
+  // Fibocomm modem
+  MODEM_TYPE_FIBOCOMM_L850GL = 2;
+  // NL668
+  MODEM_TYPE_NL668_ATT = 3;
+  MODEM_TYPE_NL668_TMOBILE = 4;
+  MODEM_TYPE_NL668_VERIZON = 5;
+  MODEM_TYPE_NL668_GL = 6;
+}
+
+// Next Tag: 5
+message SIMInfo {
+  SIMType type = 1;
+  string sim_pin = 2;
+  string sim_puk = 3;
+  NetworkProvider carrier_name = 4;
+}
+
+// Next Tag: 5
+enum NetworkProvider {
+  NETWORK_TEST = 0;
+  NETWORK_ATT = 1;
+  NETWORK_TMOBILE = 2;
+  NETWORK_VERIZON = 3;
+  NETWORK_OTHER = 4;
+}
+
+// Next Tag: 2
+enum SIMType {
+  SIM_PHYSICAL = 0;
+  SIM_DIGITAL = 1;
+}
+
