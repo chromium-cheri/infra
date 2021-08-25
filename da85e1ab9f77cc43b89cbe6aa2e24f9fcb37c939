@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2192c07c_a5a1d671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-25T16:56:13Z",
+      "side": 1,
+      "message": "logic lgtm, but could you evaluate if the change confirms to styleguide?",
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e4ad63_539363c3",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-25T16:56:13Z",
+      "side": 1,
+      "message": "Style guide says `Avoid global variables.` unless it\u0027s constant. go/pystyle#global-variables-decision\n\nCould you evaluate if a local var in |_ExportFeatureCoverage| passed to |_GetFileContentAtCommit| would work?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a25a42_cb1f97ec",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-25T16:56:13Z",
+      "side": 1,
+      "message": "Would we also need `global _COMMIT_LINES` here? (If we do choose to use global var)",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 5
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
