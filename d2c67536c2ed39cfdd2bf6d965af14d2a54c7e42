@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fde01a3_a4362664",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/resultsdir/resultsdir.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-25T00:57:08Z",
+      "side": 1,
+      "message": "May want to point out that it\u0027s important we drop the admin task marker before the other marker (based on comment in other CL).",
+      "revId": "d2c67536c2ed39cfdd2bf6d965af14d2a54c7e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
