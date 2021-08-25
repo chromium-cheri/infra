@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d5b14bf_c6c39f1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T19:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d54a7d_c20a831e",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d331497f_57e86628",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -96,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1297eab7_85648ecb",
+        "filename": "go/src/infra/cmd/crosfleet/internal/meta/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T19:44:23Z",
+      "side": 1,
+      "message": "So, I was considering copying what shvias does.\n\nHowever, go/src/infra/libs/cipd/cipd.go uses the same implementation.",
+      "parentUuid": "d170c2d0_ce505db5",
+      "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd99425c_9a5cde75",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
         "patchSetId": 1
@@ -107,6 +149,24 @@
       "writtenOn": "2021-08-25T18:28:35Z",
       "side": 1,
       "message": "ok as we do not support it",
+      "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdeb9132_afd28d1c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T19:44:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd99425c_9a5cde75",
       "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
