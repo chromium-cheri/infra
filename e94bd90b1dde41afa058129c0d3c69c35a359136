@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d170c2d0_ce505db5",
+        "filename": "go/src/infra/cmd/crosfleet/internal/meta/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-25T18:35:58Z",
+      "side": 1,
+      "message": "Yeah this is the other half of the chicken-and-egg problem. If we push an update removing the update ability, users are stuck at that version forever.",
+      "parentUuid": "282b4631_23bedb93",
+      "revId": "e94bd90b1dde41afa058129c0d3c69c35a359136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd99425c_9a5cde75",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/meta/update.go",
         "patchSetId": 1
