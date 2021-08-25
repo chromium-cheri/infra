@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584fc550_60812a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-08-25T18:36:58Z",
+      "side": 1,
+      "message": "If you want to see how the cq_builders table is used you can look at: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/statsui/sql/cq_builder_metrics/cq_builder_metrics_day.sql?q\u003dcq_builders",
+      "revId": "f2901ec67623cbcf1667bbca2baa12b012085369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
