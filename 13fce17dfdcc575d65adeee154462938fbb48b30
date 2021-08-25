@@ -16,6 +16,23 @@
       "message": "lgtm to me but deferring to Tuan who understamds SOM a lot more than I do",
       "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4cfaf3_27a0184c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-25T23:46:36Z",
+      "side": 1,
+      "message": "Sorry for the late reply. I was OOO yesterday.\n\nI think that a better way would be adding the sheriff_rotation info into the failing_steps view, like the way we do with builder_group https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_chrome.sql;l\u003d16 and https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_without_test_results.sql;l\u003d16. So we can save a left join on line 93.",
+      "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
