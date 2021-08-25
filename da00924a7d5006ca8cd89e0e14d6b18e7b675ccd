@@ -203,6 +203,24 @@
       "parentUuid": "74c07506_83090453",
       "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b700db_2facba71",
+        "filename": "go/src/infra/cros/karte/site/site.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-25T20:50:25Z",
+      "side": 1,
+      "message": "Done. This package is now internal.",
+      "parentUuid": "80604ecb_1f98df3b",
+      "revId": "da00924a7d5006ca8cd89e0e14d6b18e7b675ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
