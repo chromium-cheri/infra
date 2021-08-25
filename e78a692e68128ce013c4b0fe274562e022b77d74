@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f68106_82497add",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-25T22:12:07Z",
+      "side": 1,
+      "message": "move close to the usage, actually i do not see the needs of it. just add docs what means what if you want.",
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d497fdf_986e0e7e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-25T22:12:07Z",
+      "side": 1,
+      "message": "it is default is false so not need to set.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86db0672_680576d5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-25T22:12:07Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "e78a692e68128ce013c4b0fe274562e022b77d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
