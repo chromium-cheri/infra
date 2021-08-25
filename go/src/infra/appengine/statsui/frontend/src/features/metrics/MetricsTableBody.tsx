@@ -51,6 +51,7 @@ const MetricsTableBody: React.FunctionComponent<Props> = (props: Props) => {
           rank={section.rank}
           dates={props.dates}
           section={section}
+          isSubsection={false}
         />
       ))}
     </TableBody>
