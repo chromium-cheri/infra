@@ -5,12 +5,28 @@
 package tasks
 
 import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io/ioutil"
+	"log"
+	"net"
+	"os"
+	"path/filepath"
+
+	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/lucictx"
+	"golang.org/x/sync/errgroup"
 
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/provisioning/internal/provision"
 )
 
 // Run executes the provisioning for requested devices.
@@ -22,6 +38,8 @@ func Run(authOpts auth.Options) *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			c := &runCmd{}
 			c.authFlags.Register(&c.Flags, authOpts)
+			c.Flags.StringVar(&c.inputPath, "in-json", "", "Path that contains JSON file")
+			c.Flags.StringVar(&c.outputPath, "out-json", "", "Path that will contain JSON file")
 			return c
 		},
 	}
@@ -30,17 +48,170 @@ func Run(authOpts auth.Options) *subcommands.Command {
 type runCmd struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
+
+	inputPath  string
+	outputPath string
 }
 
 // Run executes the tool.
 func (c *runCmd) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	if err := c.innerRun(a, args, env); err != nil {
+	ctx := cli.GetContext(a, c, env)
+	var out *api.ProvisionCliOutput
+	var err error
+	defer c.saveOutput(out)
+	if out, err = c.innerRun(ctx, a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
 	}
 	return 0
 }
 
-func (c *runCmd) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	return errors.Reason("run is not implemented").Err()
+func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) (*api.ProvisionCliOutput, error) {
+	var out *api.ProvisionCliOutput
+	ctx, err := useSystemAuth(ctx, &c.authFlags)
+	if err != nil {
+		return out, errors.Annotate(err, "inner run: read system auth").Err()
+	}
+	localAddr, err := c.readLocalAddress()
+	if err != nil {
+		return out, errors.Annotate(err, "inner run: read local addr").Err()
+	}
+	req := &api.ProvisionCliInput{}
+	if c.inputPath == "" {
+		if err := c.createInputFromParams(req); err != nil {
+			return out, errors.Annotate(err, "inner run: read local addr").Err()
+		}
+	} else {
+		if err := c.readInput(req); err != nil {
+			return out, errors.Annotate(err, "inner run").Err()
+		}
+	}
+	// TODO(otabek@): Listen signal to cancel execution by client.
+
+	out = &api.ProvisionCliOutput{}
+	g, ctx := errgroup.WithContext(ctx)
+	provisionResults := make([]*api.DutOutput, len(req.GetDutInputs()))
+	// Each DUT will run in parallel execution.
+	for i, dutInfo := range req.GetDutInputs() {
+		// Creating local variable to scope the data.
+		// https://golang.org/doc/faq#closures_and_goroutines
+		i, dutInfo := i, dutInfo
+		g.Go(func() error {
+			result := provision.Run(ctx, dutInfo, localAddr)
+			provisionResults[i] = result.Out
+			return result.Err
+		})
+	}
+	err = g.Wait()
+	// Read all generated results for the output.
+	for _, result := range provisionResults {
+		out.DutOutputs = append(out.DutOutputs, result)
+	}
+	logOutput(out)
+	return out, errors.Annotate(err, "inner run").Err()
+}
+
+func (c *runCmd) createInputFromParams(in *api.ProvisionCliInput) error {
+	// TODO(otabek@): Add support by other params.
+	return errors.Reason("create input from params: not implemented yet :)").Err()
+}
+
+// readInput reads the json at path input data.
+func (c *runCmd) readInput(in *api.ProvisionCliInput) error {
+	b, err := ioutil.ReadFile(c.inputPath)
+	if err != nil {
+		return errors.Annotate(err, "read input").Err()
+	}
+	err = jsonpb.Unmarshal(bytes.NewReader(b), in)
+	return errors.Annotate(err, "read input").Err()
+}
+
+// saveOutput saves output data to the file.
+func (c *runCmd) saveOutput(out *api.ProvisionCliOutput) error {
+	if c.outputPath != "" && out != nil {
+		if err := writeJSONPB(c.outputPath, out); err != nil {
+			return errors.Annotate(err, "save output").Err()
+		}
+	}
+	return nil
+}
+
+func writeJSONPB(outFile string, payload proto.Message) error {
+	dir := filepath.Dir(outFile)
+	// Create the directory if it doesn't exist.
+	if err := os.MkdirAll(dir, 0777); err != nil {
+		return errors.Annotate(err, "write json pb").Err()
+	}
+
+	w, err := os.Create(outFile)
+	if err != nil {
+		return errors.Annotate(err, "write json pb").Err()
+	}
+	defer w.Close()
+
+	marshaler := jsonpb.Marshaler{}
+	if err := marshaler.Marshal(w, payload); err != nil {
+		return errors.Annotate(err, "write json pb").Err()
+	}
+	return nil
+}
+
+// readLocalAddress read local IP of the host.
+func (c *runCmd) readLocalAddress() (string, error) {
+	faces, err := net.Interfaces()
+	if err != nil {
+		return "", errors.Annotate(err, "read local address").Err()
+	}
+	for _, i := range faces {
+		addrs, err := i.Addrs()
+		if err != nil {
+			return "", errors.Annotate(err, "read local address").Err()
+		}
+		for _, addr := range addrs {
+			var ip net.IP
+			switch v := addr.(type) {
+			case *net.IPNet:
+				ip = v.IP
+			case *net.IPAddr:
+				ip = v.IP
+			}
+			if ip == nil || ip.IsLoopback() {
+				continue
+			}
+			// TODO(otabek@): Add option to ork with IPv6 if we switched to it.
+			ip = ip.To4()
+			if ip == nil {
+				continue // not an ipv4 address
+			}
+			log.Printf("Local IP address: %s", ip.String())
+			return ip.String(), nil
+		}
+	}
+	return "", errors.Reason("read local address: fail to find").Err()
+}
+
+func useSystemAuth(ctx context.Context, authFlags *authcli.Flags) (context.Context, error) {
+	authOpts, err := authFlags.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "switching to system auth").Err()
+	}
+
+	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
+	if err == nil {
+		// If there's a system account use it (the case of running on Swarming).
+		// Otherwise default to user credentials (the local development case).
+		authOpts.Method = auth.LUCIContextMethod
+		return authCtx, nil
+	}
+	log.Printf("System account not found, err %s.\nFalling back to user credentials for auth.\n", err)
+	return ctx, nil
+}
+
+func logOutput(out *api.ProvisionCliOutput) {
+	s, err := json.MarshalIndent(out, "", "\t")
+	if err != nil {
+		log.Printf("Output: fail to print info. Error: %s", err)
+	} else {
+		log.Printf("Output:\n%s", s)
+	}
 }
