@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc64928d_123df5d8",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-26T16:45:41Z",
+      "side": 1,
+      "message": "Not sure why this change is needed -- is it because you wanted to import concurrency in util.py, causing a circular dependency? I don\u0027t actually see why the import of concurrency in util is needed.",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef61f56_eda79212",
+        "filename": "infra/tools/dockerbuild/resources/generate_pyproject.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-26T16:45:41Z",
+      "side": 1,
+      "message": "This file definitely needs some comments explaining how it\u0027s used and why.",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e55ff6_e6a2afa3",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-26T16:45:41Z",
+      "side": 1,
+      "message": "Does this take a long time? Would it be better to fetch the numpy CIPD package?",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98133909_0ff7600e",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-26T16:45:41Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about pyproject.toml -- what happens to the dependencies listed here? Are they fetched from pypi.org at build time?",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2eac4c_e70b70e1",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-26T16:45:41Z",
+      "side": 1,
+      "message": "We\u0027ll need a working windows wheel at the same version in order to adopt this for chromium/src. Previously we were using packaged wheels for windows; that\u0027s ok if it\u0027s too hard to get it building from source.",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
