@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2998e0d1_81fdbcad",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-08-26T22:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3430b50_64aee978",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1750bda9_619efdd8",
@@ -147,6 +171,30 @@
       "writtenOn": "2021-08-26T21:42:37Z",
       "side": 1,
       "message": "c",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9260e97_e699f86a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-08-26T22:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb7db7a_b663669e",
       "range": {
         "startLine": 37,
         "startChar": 1,
@@ -220,6 +268,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c901f29_8203501b",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-08-26T22:24:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e36019e_78637b0b",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf10efd_3990900d",
@@ -233,6 +305,30 @@
       "writtenOn": "2021-08-26T21:42:37Z",
       "side": 1,
       "message": "Del",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8cbda5_c03872d7",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-08-26T22:24:26Z",
+      "side": 1,
+      "message": "why delete?",
+      "parentUuid": "4bf10efd_3990900d",
       "range": {
         "startLine": 82,
         "startChar": 0,
