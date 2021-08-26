@@ -1,0 +1,411 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cad3d43_fa3edf61",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "I think this import path has been deprecated. Please use: https://pkg.go.dev/google.golang.org/protobuf/types/known/fieldmaskpb",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5693c624_ba26bb6c",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "1. It doesn\u0027t really do what comment says (i.e. BUILD_TIME is not available anywhere). Please modify the comment accordingly.\n2. Why does Version Number starts with 2.1.2? not 1.0.0?\n\nI think my meta question really is that is there any intended use case you have in mind that you need to include version number into the user agent field to Buildbucket?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e0a6bd_85b36089",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "Del, not used.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3430b50_64aee978",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "Blank line, del.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1750bda9_619efdd8",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit: you may want to set the start time as well",
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb7db7a_b663669e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "c",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a2891b_ed21f307",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "I think this should be done at the beginning of this function or in main func.",
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dd1992_598a12c3",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "hmmm, does errors.Log not direct to stderr?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e36019e_78637b0b",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit: I would use named variable here to increase readability. (i.e. (buildID int64, phase string, err error))",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf10efd_3990900d",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4777c0_01ef80b9",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit-nit: \n\n```\nphase \u003d localTestPhase\nif *getSwarmingTriggerProps {\n    phase \u003d swarmingPhase\n}\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77603d90_fb3a0a95",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "consider using https://pkg.go.dev/go.chromium.org/luci/common/data/stringset",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6676fd43_0f78c6ae",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "Will any step in in hideCompSteps has child steps? If so, those should be filtered out as well.",
+      "range": {
+        "startLine": 149,
+        "startChar": 14,
+        "endLine": 149,
+        "endChar": 33
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f33c5a6_30f97a06",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit: foundSwarmingTriggerPropsStep :\u003d false",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 42
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c38ffb6_d457ae84",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit: conventionally, ctx is always the first arg for a function.",
+      "range": {
+        "startLine": 194,
+        "startChar": 82,
+        "endLine": 194,
+        "endChar": 101
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099a2c3c_fbe40b87",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "set the end time as well",
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20725b33_24c95b33",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "c",
+      "range": {
+        "startLine": 204,
+        "startChar": 69,
+        "endLine": 204,
+        "endChar": 70
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d4fa3f_3af5fff8",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "I would leverage the clock library: https://pkg.go.dev/go.chromium.org/luci/common/clock for better readibility and testibility (i.e. L258 will really sleep for 10s in test which is not ideal). I would refactor to something like.\n\n\n```\ncctx :\u003d clock.WithTimeout(ctx, maxDuration)\n\nfor timer :\u003d range clock.After(cctx, waitIntervalSec) {\n  if timer.Err !\u003d nil {\n    return processErr(timer.Err) \n  }\n  // rest of your logic\n}\n```\n\nIn processErr func, you\u0027ll also need to check whether the error is due to timeout by `errors.Unwrap(err) \u003d\u003d context.DeadlineExceeded` and then set the summary markdown accordingly. Note that errors here is https://pkg.go.dev/go.chromium.org/luci/common/errors instead of the built-in package.\n\nIn the test, you can use https://pkg.go.dev/go.chromium.org/luci/common/clock/testclock#TestClock to move the clock freely. See example here: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/common/clock/testclock/testclock_test.go",
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3e7ba0_2fbee139",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-08-26T21:42:37Z",
+      "side": 1,
+      "message": "nit: set the end time",
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
