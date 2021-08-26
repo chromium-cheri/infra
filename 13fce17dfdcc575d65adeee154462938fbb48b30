@@ -69,6 +69,24 @@
       "parentUuid": "d0412107_09a0f643",
       "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690224bb_0105b663",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-26T16:46:06Z",
+      "side": 1,
+      "message": "I understand what you were suggesting, but the problem is that sheriff_rotations is a list in the properties json, so I can\u0027t do JSON_EXTRACT_SCALAR. That\u0027s why I was using JSON_EXTRACT_STRING_ARRAY. That creates an SQL array which can\u0027t be grouped by which is why I was doing the LEFT JOIN with the UNNEST. If it\u0027s okay to put the LEFT JOIN in the failing steps SQL, then I can do this no problem, but otherwise I don\u0027t know what the best way is to get the sheriff rotations information available at the top level. Hit me up if you want to chat about it.",
+      "parentUuid": "be90e491_bf3829ba",
+      "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
