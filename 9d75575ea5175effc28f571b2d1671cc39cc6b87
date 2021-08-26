@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bf770a9d_42836e77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "You can theoretically test it locally by pointing `cfgmodule` to a directory with config files. See https://chromium.googlesource.com/infra/luci/luci-go/+/0d9279762385/config/server/cfgmodule/module.go#83. \n\n  go run main.go \\\n    -cloud-project dummy \\\n    -config-local-dir ./configs\n\nIt will have to have \"services/dummy/config.cfg\" in it. To hit the cron handler, go to http://127.0.0.1:8900/admin/portal/cron and click the button there.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0bc33967_7fb59a3c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,161 @@
       "writtenOn": "2021-08-26T06:04:28Z",
       "side": 1,
       "message": "Testing of this CL also depends on crbug.com/1243570 being closed out.",
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f5a133_57c25c7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8224cedd_78def083",
+        "filename": "go/src/infra/appengine/weetbix/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "This would require adding Weetbix service account to an appropriate ACL. I just did that.",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 106
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b1eea9_61f0b18c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "nit: this can be just `nil`",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0d80af_e679ca60",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "nit: \n\n  cron.RegisterHandler(\"read-config\", config.Update)",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b1b0dc_c856f045",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "copy-paste error",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 15,
+        "endChar": 73
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8aae5a_cdde1ce5",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "nit: prefer `ctx` \nsome linters (and people) are very vocal about that",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4809cfc4_71c695a7",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-26T20:06:10Z",
+      "side": 1,
+      "message": "please use \"google.golang.org/protobuf/proto\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 35
+      },
       "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
