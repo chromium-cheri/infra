@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "285ecde5_6007b868",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-26T23:49:44Z",
+      "side": 1,
+      "message": "you need do `strings.TrimSuffix(fromDevice, \"\\n\")` please look to example in other execs.",
+      "parentUuid": "0b38b898_4fae15ed",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdd7ee29_071cddb3",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 3
