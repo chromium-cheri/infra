@@ -51,6 +51,24 @@
       "parentUuid": "8a4cfaf3_27a0184c",
       "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be90e491_bf3829ba",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-26T00:59:01Z",
+      "side": 1,
+      "message": "Sorry, I am a bit confused. I am not sure what you meant by \" I can\u0027t do it the same way as builder_group\".\n\nWhat I meant is instead of passing the sheriff_rotation through the step_status_transitions view, we will pass it through the failing_steps_* views. I guess what it means is that we will need to extract the properties out like https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_chrome.sql;l\u003d59, and in https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql;l\u003d108 we will get the property into the sheriffable_failures view. Maybe I misunderstand the problem and am missing something here?\n\nIf it helps, I\u0027m happy to chat about it offline.",
+      "parentUuid": "d0412107_09a0f643",
+      "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
