@@ -53,6 +53,32 @@ missing suite arg`,
 		[]string{"sample-suite-name"},
 		"total number of CTP runs launched (# models specified * repeats) cannot exceed 12",
 	},
+	{ // One error raised
+		testCommonFlags{
+			board:            "sample-board",
+			models:           []string{},
+			repeats:          1,
+			pool:             "sample-pool",
+			image:            "sample-image",
+			secondary_boards: []string{"coral", "eve"},
+			priority:         255,
+		},
+		[]string{"sample-suite-name"},
+		"number of requested secondary_boards: 2 doesn not match with number of provided secondary_images: 0",
+	},
+	{ // One error raised
+		testCommonFlags{
+			board:            "sample-board",
+			models:           []string{},
+			repeats:          1,
+			pool:             "sample-pool",
+			image:            "sample-image",
+			secondary_models: []string{"babytiger", "eve"},
+			priority:         255,
+		},
+		[]string{"sample-suite-name"},
+		"number of requested secondary_boards: 0 doesn not match with number of requested secondary_models: 2",
+	},
 	{ // No errors raised
 		testCommonFlags{
 			board:    "sample-board",
