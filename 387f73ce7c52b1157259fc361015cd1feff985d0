@@ -164,6 +164,30 @@
       },
       "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39832739_dcd7d656",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T01:26:28Z",
+      "side": 1,
+      "message": "\u003e The short answer is that we get the benefit of having all the data for the CV run in one task. This provides flexibility for any sort of processing we want to do at the CV-run level, including:\n\u003e 1. Assigning a PartitionTime for all test results in the CV Run\n\u003e 2. Recording metadata for the CV Run, so we can show details of CLs for ingested test results.\n\nTime and metadata should be already be retrieved in the pub/sub handler, so there\u0027s no actual difference in either implementation.\n\n\u003e 3. Any kind of analysis that requires data from multiple builds.\nWhy do we want to do any analysis in the ingestion stage?\n\n\u003e 4. Putting test results with similiar failure reasons together in the same chunks\n\u003e 5. Using less chunks.\n\u003e \nAgreed with 4\u00265.\n\n\u003e Having everything in one task simplifies things w.r.t. having to coordinate them across a distributed system.\n\u003e \n\u003e As far as I can see, we either enumerate the builds in a CV run in the pub/sub handler or in the task; the change in complexity is minimal, the code just moves. The design intent (I believe) is for the pub/sub handler to do as little work as possible, so moving this enumeration of builds in a CV run out to the task also makes sense to me from that perspective.\n\nThat\u0027s not the only difference. For example, if the task is for a ci build, we don\u0027t need to query CQ to get the metadata of the CQ run and the builds. I think that should be the responsibility of the pubsub handler.\n\nAlso I\u0027m a little concerned about the performance and memory usage if we use one task to query test results from all the try builds of a CQ run.",
+      "parentUuid": "b77ce64e_c22419c3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
