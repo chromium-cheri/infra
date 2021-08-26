@@ -13,6 +13,35 @@ import "go.chromium.org/luci/buildbucket/proto/common.proto";
 
 option go_package = "infra/chromium/bootstrapper/bootstrap";
 
+// A CIPD location.
+message Cipd {
+  string server = 1;
+  string package = 2;
+  string requested_version = 3;
+  string actual_version = 4;
+}
+
+// An RBE-CAS location
+message Cas {
+  string cas_instance = 1;
+  message Digest {
+    string hash = 1;
+    int64 size_bytes = 2;
+  }
+  Digest digest = 2;
+}
+
+// Information about the executable being bootstrapped.
+message BootstrappedExe {
+  // The location that the bootstrapped executable is retrieved from.
+  oneof source {
+    Cipd cipd = 1;
+    Cas cas = 2;
+  }
+
+  repeated string cmd = 3;
+}
+
 // The input properties consumed by the chromium_bootstrap recipe module
 //
 // These will be set by the bootstrapper binary to communicate information about
@@ -34,4 +63,9 @@ message ChromiumBootstrapModuleProperties {
   // builder should skip performing analysis and instead build all targets and
   // run all tests.
   repeated string skip_analysis_reasons = 2;
+
+  // The bootstrapped executable being executed.
+  //
+  // This will allow the builder to report the source of the executable.
+  BootstrappedExe exe = 3;
 }
