@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e342d87_385fb3a8",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-26T18:45:37Z",
+      "side": 1,
+      "message": "NVM. I realized that the changes I made won\u0027t result in any speed bump due to Global Interpreter Lock. Revisting the logic",
+      "parentUuid": "3e12983c_7ec14687",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33a25a42_cb1f97ec",
         "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
         "patchSetId": 4
