@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "211484f4_fcfdf7e1",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dccb00c_cba58328",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ffea0a_766cf378",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3a6c2c_fdc5161d",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40616e5e_004f7565",
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f24fa74_1c938f00",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40616e5e_004f7565",
+      "range": {
+        "startLine": 45,
+        "startChar": 65,
+        "endLine": 45,
+        "endChar": 66
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24a50df_d6192d37",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Do you mean attributes? FYI I found that we don\u0027t really need version so maybe here is fine.",
+      "parentUuid": "4702d171_8d6f8603",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f67a28ae_55afe0e8",
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e2f772_c716eaed",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Turns out this check is not needed. Removed.",
+      "parentUuid": "f67a28ae_55afe0e8",
+      "range": {
+        "startLine": 56,
+        "startChar": 49,
+        "endLine": 56,
+        "endChar": 54
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e17df82e_36fcd60e",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-19T00:50:06Z",
       "side": 1,
       "message": "Should this be logged?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf54a20f_3df2a861",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "not needed.",
+      "parentUuid": "e17df82e_36fcd60e",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -192,6 +336,54 @@
       "writtenOn": "2021-08-20T03:36:45Z",
       "side": 1,
       "message": "This could be a lot of logging.  Is it actually interesting, or should we drop it?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42db4fd0_4d13e1d8",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5f1bca_1f0c3594",
+      "range": {
+        "startLine": 69,
+        "startChar": 64,
+        "endLine": 69,
+        "endChar": 67
+      },
+      "revId": "6a8f697b34526468193da490ac69237b3344bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48642a8_4747873f",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T02:05:36Z",
+      "side": 1,
+      "message": "yeah I\u0027m fine with dropping it.",
+      "parentUuid": "11bd65de_ec87eeb2",
       "range": {
         "startLine": 69,
         "startChar": 2,
