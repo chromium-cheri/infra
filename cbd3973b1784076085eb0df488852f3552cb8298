@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3557465_3858fa24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-26T21:56:06Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "cbd3973b1784076085eb0df488852f3552cb8298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2def185_ddc5a972",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-26T21:56:06Z",
+      "side": 1,
+      "message": "nit: Might |changes| be empty? We could check len(changes) before accessing index -1.",
+      "range": {
+        "startLine": 194,
+        "startChar": 11,
+        "endLine": 194,
+        "endChar": 50
+      },
+      "revId": "cbd3973b1784076085eb0df488852f3552cb8298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
