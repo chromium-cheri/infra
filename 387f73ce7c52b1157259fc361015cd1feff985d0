@@ -140,6 +140,30 @@
       },
       "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77ce64e_c22419c3",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-26T00:02:23Z",
+      "side": 1,
+      "message": "The short answer is that we get the benefit of having all the data for the CV run in one task. This provides flexibility for any sort of processing we want to do at the CV-run level, including:\n1. Assigning a PartitionTime for all test results in the CV Run\n2. Recording metadata for the CV Run, so we can show details of CLs for ingested test results.\n3. Any kind of analysis that requires data from multiple builds.\n4. Putting test results with similiar failure reasons together in the same chunks\n5. Using less chunks.\n\nHaving everything in one task simplifies things w.r.t. having to coordinate them across a distributed system.\n\nAs far as I can see, we either enumerate the builds in a CV run in the pub/sub handler or in the task; the change in complexity is minimal, the code just moves. The design intent (I believe) is for the pub/sub handler to do as little work as possible, so moving this enumeration of builds in a CV run out to the task also makes sense to me from that perspective.",
+      "parentUuid": "65216ff1_8235d8b9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
