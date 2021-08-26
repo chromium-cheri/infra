@@ -50,6 +50,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -152,6 +154,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -237,6 +241,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -309,6 +315,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -380,6 +388,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -436,6 +446,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -481,6 +493,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
@@ -557,6 +571,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
   @mock.patch.object(GitilesRepository, 'GetSource')
@@ -606,6 +622,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
   @mock.patch.object(code_coverage_util, 'FetchMergedChangesWithHashtag')
@@ -641,6 +659,8 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
       feature_coverage,
       '_GetAllowedBuilders',
       return_value={'linux-code-coverage': ['.cc']})
+  @mock.patch.object(
+      feature_coverage, '_GetThreadTimeoutSeconds', return_value=2)
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2020, 9, 21))
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(bigquery_helper, 'ReportRowsToBigquery', return_value={})
