@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc33967_7fb59a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-26T06:04:28Z",
+      "side": 1,
+      "message": "Testing of this CL also depends on crbug.com/1243570 being closed out.",
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
