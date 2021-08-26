@@ -78,9 +78,53 @@ func matchStableOSVersionToDeviceExec(ctx context.Context, args *execs.RunArgs) 
 	return nil
 }
 
+// verify that the host is set to boot the internal disk by default.
+func matchDevDefaultBootToDiskExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "crossystem dev_default_boot")
+	defaultBoot := r.Stdout
+	if defaultBoot != "disk" {
+		return errors.Reason("The host has incorrect dev_default_boot value: %s", defaultBoot).Err()
+	}
+	return nil
+}
+
+// verify that the host is not in dev mode.
+func checkNotInDevModeExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "crossystem devsw_boot")
+	result := r.Stdout
+	if result != "0" {
+		return errors.Reason("The host is in dev mode").Err()
+	}
+	return nil
+}
+
+// verify that the host has HWID.
+func matchHWIDExec(ctx context.Context, args *execs.RunArgs) error {
+	dutHWID := args.DUT.Hwid
+	actualDutHWID := args.Access.Run(ctx, args.DUT.Name, "crossystem hwid").Stdout
+	if dutHWID != actualDutHWID {
+		return errors.Reason("Failure to match dut HWID: %q != %q", dutHWID, actualDutHWID).Err()
+	}
+	return nil
+}
+
+// verify that the host has serial number.
+func matchSerialNumberExec(ctx context.Context, args *execs.RunArgs) error {
+	dutSerialNumber := args.DUT.SerialNumber
+	actualDutSerialNumber := args.Access.Run(ctx, args.DUT.Name, "vpd -g serial_number").Stdout
+	if dutSerialNumber != actualDutSerialNumber {
+		return errors.Reason("Failure to match dut serial number: %q != %q", dutSerialNumber, actualDutSerialNumber).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
 	execs.Register("cros_match_stable_os_version_to_device", matchStableOSVersionToDeviceExec)
+	execs.Register("cros_dev_match_default_boot_to_disk", matchDevDefaultBootToDiskExec)
+	execs.Register("check_not_in_dev_mode", checkNotInDevModeExec)
+	execs.Register("match_hwid", matchHWIDExec)
+	execs.Register("match_serial_number", matchSerialNumberExec)
 }
