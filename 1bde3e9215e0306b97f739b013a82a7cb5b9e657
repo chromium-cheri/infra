@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8441bc02_6c859575",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-08-26T23:07:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33eced3b_8393abfa",
+      "range": {
+        "startLine": 616,
+        "startChar": 12,
+        "endLine": 616,
+        "endChar": 13
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97c2ed4d_b9614ecd",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0874faf8_65d161df",
+        "filename": "go/src/infra/libs/skylab/inventory/lab.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-08-26T23:07:30Z",
+      "side": 1,
+      "message": "Let me check on how to move these to a separate CL.",
+      "parentUuid": "97c2ed4d_b9614ecd",
+      "range": {
+        "startLine": 8,
+        "startChar": 11,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f374853b_934d42f8",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-26T22:34:33Z",
       "side": 1,
       "message": "do you schedule tests based on these labels? Based on the last meeting I thought no? if not you don\u0027t need to add converter/reverter in inventory/swarming",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046d5c84_42492441",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-08-26T23:07:30Z",
+      "side": 1,
+      "message": "I totally forgot about this. Let me remove it.",
+      "parentUuid": "f374853b_934d42f8",
       "range": {
         "startLine": 280,
         "startChar": 0,
