@@ -78,6 +78,9 @@ peripherals: {
 }
 os_type: 2
 model: "modelval"
+modeminfo_type: 1
+modeminfo_imei: "imei"
+modeminfo_bands: "bands"
 sku: "skuval"
 hwid_sku: "eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"
 brand: "HOMH"
@@ -182,6 +185,9 @@ peripherals: {
 }
 os_type: 2
 model: "modelval"
+modeminfo_type: 1
+modeminfo_imei: "imei"
+modeminfo_bands: "bands"
 sku: "skuval"
 hwid_sku: "eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"
 brand: "HOMH"
@@ -271,6 +277,9 @@ var fullDimensions = Dimensions{
 	"label-mimo":             {"True"},
 	"label-model":            {"modelval"},
 	"label-modem":            {"modemval"},
+	"label-modeminfo_type":   {"1"},
+	"label-modeminfo_imei":   {"imei"},
+	"label-modeminfo_bands":  {"bands"},
 	"label-license":          {"LICENSE_TYPE_MS_OFFICE_STANDARD", "LICENSE_TYPE_WINDOWS_10_PRO"},
 	"label-lucidsleep":       {"True"},
 	"label-os_type":          {"OS_TYPE_CROS"},
