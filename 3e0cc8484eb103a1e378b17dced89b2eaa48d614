@@ -222,6 +222,30 @@
       },
       "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6416d04e_d570c9c7",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T23:14:34Z",
+      "side": 1,
+      "message": "Ah yeah I missed the continue at L86. NVM.",
+      "parentUuid": "b17c7d4b_e6aa4421",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
