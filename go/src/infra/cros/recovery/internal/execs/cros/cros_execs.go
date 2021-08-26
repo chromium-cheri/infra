@@ -78,9 +78,51 @@ func matchStableOSVersionToDeviceExec(ctx context.Context, args *execs.RunArgs) 
 	return nil
 }
 
+// verify that the host is set to boot the internal disk by default.
+func matchDevDefaultBootToDiskExec(ctx context.Context, args *execs.RunArgs) error {
+	defaultBoot := strings.TrimSpace(args.Access.Run(ctx, args.DUT.Name, "crossystem dev_default_boot").Stdout)
+	if defaultBoot != "disk" {
+		return errors.Reason("The host has incorrect dev_default_boot value: %q", defaultBoot).Err()
+	}
+	return nil
+}
+
+// verify that the host is not in dev mode.
+func checkNotInDevModeExec(ctx context.Context, args *execs.RunArgs) error {
+	devModeResult := strings.TrimSpace(args.Access.Run(ctx, args.DUT.Name, "crossystem devsw_boot").Stdout)
+	if devModeResult != "0" {
+		return errors.Reason("The host is in dev mode").Err()
+	}
+	return nil
+}
+
+// verify that the host has HWID.
+func matchHWIDExec(ctx context.Context, args *execs.RunArgs) error {
+	expectedDUTHWID := args.DUT.Hwid
+	actualDUTHWID := strings.TrimSpace(args.Access.Run(ctx, args.DUT.Name, "crossystem hwid").Stdout)
+	if actualDUTHWID != expectedDUTHWID {
+		return errors.Reason("Failure to match dut HWID: %q != %q", expectedDUTHWID, actualDUTHWID).Err()
+	}
+	return nil
+}
+
+// verify that the host has serial number.
+func matchSerialNumberExec(ctx context.Context, args *execs.RunArgs) error {
+	expectedDUTSerialNumber := args.DUT.SerialNumber
+	actualDUTSerialNumber := strings.TrimSpace(args.Access.Run(ctx, args.DUT.Name, "vpd -g serial_number").Stdout)
+	if actualDUTSerialNumber != expectedDUTSerialNumber {
+		return errors.Reason("Failure to match dut serial number: %q != %q", expectedDUTSerialNumber, expectedDUTSerialNumber).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
 	execs.Register("cros_match_stable_os_version_to_device", matchStableOSVersionToDeviceExec)
+	execs.Register("cros_dev_match_default_boot_to_disk", matchDevDefaultBootToDiskExec)
+	execs.Register("cros_check_not_in_dev_mode", checkNotInDevModeExec)
+	execs.Register("cros_match_hwid", matchHWIDExec)
+	execs.Register("cros_match_serial_number", matchSerialNumberExec)
 }
