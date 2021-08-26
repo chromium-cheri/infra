@@ -33,6 +33,24 @@
       "message": "+dnj@ who added wheel_opencv.py way back in 2017 and may have some context.\n\nI think my main questions about this CL are:\n\n1) It seems like we\u0027ll end up building opencv without numpy available, since we don\u0027t do anything to install it. Or is pip downloading it when we run \u0027wheel\u0027? (I think we try to disable it downloading dependencies)\n\n2) build-opencv.sh manually defines a huge set of variables and calls cmake with them. I have no idea how that compares to just running \u0027pip wheel\u0027.\n",
       "revId": "5dad2c22307ef8e66edbf7452b983c84eae29b32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e49aa4_0b35dc96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-26T11:14:15Z",
+      "side": 1,
+      "message": "1. Now we override the pyproject.toml (PEP 518) to use our local numpy.\n2. opencv-python has its own cmake arguments https://github.com/opencv/opencv-python/blob/c1cc7e5652d2a55e0bf603a9e021f5300a99caee/setup.py#L127. Looks fine to me and we can patch this file if we need to.",
+      "parentUuid": "bf086f80_19d98bc0",
+      "revId": "5dad2c22307ef8e66edbf7452b983c84eae29b32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
