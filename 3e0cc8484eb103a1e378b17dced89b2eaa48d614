@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31b6928_9573d932",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T21:41:45Z",
+      "side": 1,
+      "message": "nit: C",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69412cb3_13b14cf6",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T21:41:45Z",
+      "side": 1,
+      "message": "Nit: period at the end?",
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fef2cf_6b53841f",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T21:41:45Z",
+      "side": 1,
+      "message": "Based on L109~L124, only failed test results have the \"Test Log\" artifact, right?\n\nIf so summaryHtml will be broken for the passed or skipped test results",
+      "range": {
+        "startLine": 77,
+        "startChar": 18,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb865431_f512dca0",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T21:41:45Z",
+      "side": 1,
+      "message": "Should Skip Reason be part of skipped test results\u0027 summaryHtml?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa64a5b_15af7ac4",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-26T21:41:45Z",
+      "side": 1,
+      "message": "This will override L80, is it expected?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
