@@ -2,11 +2,12 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import gc
 import collections
 import json
 import logging
 import difflib
+import Queue
+import threading
 
 from google.appengine.ext import ndb
 
@@ -21,6 +22,8 @@ from services.code_coverage import code_coverage_util
 from services.code_coverage import diff_util
 
 _PAGE_SIZE = 100
+
+_NUM_THREADS = 10
 
 # This should be in sync with allowed file types during code generation
 # See https://bit.ly/37aP7Vg
@@ -52,49 +55,44 @@ _CHROMIUM_REPO = GitilesRepository(
     'https://%s/%s.git' % (_CHROMIUM_SERVER_HOST, _CHROMIUM_PROJECT))
 
 
-def _GetFeatureCommits(hashtag):
+def _GetFileToCommits(hashtag):
   """Returns merged commits corresponding to a feature.
 
   Args:
     hashtag (string): Gerrit hashtag corresponding to the feature.
 
   Returns:
-    A list of dict which looks like
+    A mapping from files to a list of mappings, where each element in later
+    mapping looks like 
     {
       'feature_commit' : c1
       'parent_commit': c2
-      'files': list of files affected as part of the commit
-      'cl_number': Change num of the gerrit CL
     }
-    where c1 is the commit_hash corresponding to a feature CL
-    submitted as part of the feature and c2 is the hash of the parent commit of
+    where c1 is the commit_hash corresponding to a feature CL in which 
+    file was modified/added and c2 is the hash of the parent commit of
     c1.
   """
   changes = code_coverage_util.FetchMergedChangesWithHashtag(
       _CHROMIUM_GERRIT_HOST, _CHROMIUM_PROJECT, hashtag)
-  commits = []
+  file_to_commits = collections.defaultdict(list)
   for change in changes:
     commit = change['current_revision']
     parent_commit = change['revisions'][commit]['commit']['parents'][0][
         'commit']
-    files = []
     for file_name, properties in change['revisions'][commit]['files'].items():
       if properties.get('status', '') == 'D':
         # file was deleted at the CL
         continue
-      files.append(file_name)
-    cl_number = change['_number']
-    commits.append({
-        'feature_commit': commit,
-        'parent_commit': parent_commit,
-        'files': files,
-        'cl_number': cl_number
-    })
-  return commits
+      commits = {
+          'feature_commit': commit,
+          'parent_commit': parent_commit,
+      }
+      file_to_commits[file_name].append(commits)
+  return file_to_commits
 
 
-def _GetInterestingLines(latest_lines, feature_commit_lines,
-                         parent_commit_lines):
+def _CalculateInterestingLines(latest_lines, feature_commit_lines,
+                               parent_commit_lines):
   """Returns interesting_lines in latest_lines corresponding to a feature commit
 
   interesting_lines are defined as lines, which were modified/added at feature
@@ -139,7 +137,8 @@ def _GetInterestingLines(latest_lines, feature_commit_lines,
   return set(interesting_lines)
 
 
-def _GetFeatureCoveragePerFile(postsubmit_report, interesting_lines_per_file):
+def _CalculateFeatureCoverageForFile(postsubmit_report, file_path,
+                                     interesting_lines):
   """Returns line coverage metrics for interesting lines in a file.
 
   Args:
@@ -149,155 +148,47 @@ def _GetFeatureCoveragePerFile(postsubmit_report, interesting_lines_per_file):
     interesting lines.
 
   Returns:
-    A tuple of dict and a set. The dict has filepath as key and value
-    representing File proto at https://bit.ly/3yry0KR, which contains line
-    coverage metric limited to only interesting lines.
-    The set contains file names for which no coverage was found.
+    A dict representing File proto at https://bit.ly/3yry0KR, which contains
+    line coverage metric limited to only interesting lines. Returns None,
+    if file coverage corresponding to postsubmit_report is not found.
   """
-  coverage_per_file = {}
-  files_with_missing_coverage = set()
-  for file_path in interesting_lines_per_file.keys():
-    file_coverage = FileCoverageData.Get(
-        postsubmit_report.gitiles_commit.server_host,
-        postsubmit_report.gitiles_commit.project,
-        postsubmit_report.gitiles_commit.ref,
-        postsubmit_report.gitiles_commit.revision, file_path,
-        postsubmit_report.bucket, postsubmit_report.builder)
-    if not file_coverage:
-      files_with_missing_coverage.add(file_path)
-      continue
-    total = 0
-    covered = 0
-    # add a dummy range to simplify logic
-    interesting_line_ranges = [{'first': -1, 'last': -1}]
-    for line_range in file_coverage.data['lines']:
-      for line_num in range(line_range['first'], line_range['last'] + 1):
-        if line_num in interesting_lines_per_file[file_path]:
-          total += 1
-          if line_num == interesting_line_ranges[-1]['last'] + 1:
-            interesting_line_ranges[-1]['last'] += 1
-          else:
-            # Line range gets broken by an uninteresting line
-            interesting_line_ranges.append({
-                'first': line_num,
-                'last': line_num,
-                'count': line_range['count']
-            })
-          if line_range['count'] != 0:
-            covered += 1
-    if total > 0:
-      coverage_per_file[file_path] = {
-          'path': file_path,
-          'lines': interesting_line_ranges[1:],
-          'summaries': [{
-              'name': 'line',
-              'total': total,
-              'covered': covered
-          }],
-          'revision': postsubmit_report.gitiles_commit.revision
-      }
-  return coverage_per_file, files_with_missing_coverage
-
-
-def _CreateModifiedFileCoverage(coverage_per_file, postsubmit_report,
-                                gerrit_hashtag, modifier_id):
-  """Creates file coverage entities corresponding to a modifier.
-
-  Args:
-    coverage_per_file (dict): The dict has filepath as key and value
-          representing File proto at https://bit.ly/3yry0KR.
-    postsubmit_report (PostsubmitReport): Full codebase coverage report from
-          which modified reports are derived.
-    gerrit_hashtag (string): Gerrit hashtag corresponding to the feature.
-    modifier_id (int): Id of the CoverageReportModifier corresponding to
-                          the gerrit hashtag.
-  """
-
-  def FlushEntities(entries, total, last=False):
-    # Flush the data in a batch and release memory.
-    if len(entries) < 100 and not (last and entries):
-      return entries, total
-    ndb.put_multi(entries)
-    total += len(entries)
-    logging.info('Dumped %d coverage data entries for feature %s', total,
-                 gerrit_hashtag)
-    return [], total
-
-  entities = []
+  file_coverage = FileCoverageData.Get(
+      postsubmit_report.gitiles_commit.server_host,
+      postsubmit_report.gitiles_commit.project,
+      postsubmit_report.gitiles_commit.ref,
+      postsubmit_report.gitiles_commit.revision, file_path,
+      postsubmit_report.bucket, postsubmit_report.builder)
+  if not file_coverage:
+    return None
   total = 0
-  for file_path in coverage_per_file:
-    entities.append(
-        FileCoverageData.Create(
-            server_host=postsubmit_report.gitiles_commit.server_host,
-            project=postsubmit_report.gitiles_commit.project,
-            ref=postsubmit_report.gitiles_commit.ref,
-            revision=postsubmit_report.gitiles_commit.revision,
-            path=file_path,
-            bucket=postsubmit_report.bucket,
-            builder=postsubmit_report.builder,
-            data=coverage_per_file[file_path],
-            modifier_id=modifier_id))
-    entities, total = FlushEntities(entities, total, last=False)
-  FlushEntities(entities, total, last=True)
-
-
-def _CreateBigqueryRows(postsubmit_report, gerrit_hashtag, modifier_id,
-                        coverage_per_file, files_with_missing_coverage):
-  """Create bigquery rows for files modified as part of a feature.
-
-  Args:
-    postsubmit_report (PostsubmitReport): Full codebase report object containing
-      metadata corresponding to the report e.g. builder, revision etc.
-      gerrit_hashtag (string): Gerrit hashtag corresponding to the feature.
-      modifier_id (int): Id of the CoverageReportModifier corresponding to
-                          the gerrit hashtag.
-      coverage_per_file (dict): Mapping from file_path to the coverage data
-                              corresponding to interesting lines in the file.
-      files_with_missing_coverage(set): A set of files for which coverage info
-                                        was not found.
-
-  Returns:
-    A list of dict objects whose keys are column names and values are column
-    values corresponding to the schema of the bigquery table.
-  """
-  bq_rows = []
-  for file_path in coverage_per_file.keys():
-    bq_rows.append({
-        'project':
-            postsubmit_report.gitiles_commit.project,
-        'revision':
-            postsubmit_report.gitiles_commit.revision,
-        'builder':
-            postsubmit_report.builder,
-        'gerrit_hashtag':
-            gerrit_hashtag,
-        'modifier_id':
-            modifier_id,
-        'path':
-            file_path[2:],
-        'total_lines':
-            coverage_per_file[file_path]['summaries'][0]['total'],
-        'covered_lines':
-            coverage_per_file[file_path]['summaries'][0]['covered'],
-        'commit_timestamp':
-            postsubmit_report.commit_timestamp.isoformat(),
-        'insert_timestamp':
-            time_util.GetUTCNow().isoformat()
-    })
-  for file_path in files_with_missing_coverage:
-    bq_rows.append({
-        'project': postsubmit_report.gitiles_commit.project,
-        'revision': postsubmit_report.gitiles_commit.revision,
-        'builder': postsubmit_report.builder,
-        'gerrit_hashtag': gerrit_hashtag,
-        'modifier_id': modifier_id,
-        'path': file_path[2:],
-        'total_lines': None,
-        'covered_lines': None,
-        'commit_timestamp': postsubmit_report.commit_timestamp.isoformat(),
-        'insert_timestamp': time_util.GetUTCNow().isoformat()
-    })
-  return bq_rows
+  covered = 0
+  # add a dummy range to simplify logic
+  interesting_line_ranges = [{'first': -1, 'last': -1}]
+  for line_range in file_coverage.data['lines']:
+    for line_num in range(line_range['first'], line_range['last'] + 1):
+      if line_num in interesting_lines:
+        total += 1
+        if line_num == interesting_line_ranges[-1]['last'] + 1:
+          interesting_line_ranges[-1]['last'] += 1
+        else:
+          # Line range gets broken by an uninteresting line
+          interesting_line_ranges.append({
+              'first': line_num,
+              'last': line_num,
+              'count': line_range['count']
+          })
+        if line_range['count'] != 0:
+          covered += 1
+  return {
+      'path': file_path,
+      'lines': interesting_line_ranges[1:],
+      'summaries': [{
+          'name': 'line',
+          'total': total,
+          'covered': covered
+      }],
+      'revision': postsubmit_report.gitiles_commit.revision
+  }
 
 
 def _GetActiveFeatureModifers():
@@ -340,68 +231,163 @@ def _GetFileContentAtCommit(file_path, revision):
   return content.split('\n') if content else []
 
 
+def _GetThreadTimeoutSeconds():
+  return 120
+
+
+def _GetFeatureCoverageForFile(file_coverage_task_queue,
+                               file_coverage_output_queue):
+  """Derives coverage of file limited to a feature.
+  
+  This function is supposed to be invoked by a worked thread. The thread takes
+  input from file_coverage_task_queue.get() in a blocking manner and puts the
+  output in file_coverage_output_queue. If no input is found within stipulated
+  time, the thread dies out silently.
+  """
+  while True:
+    try:
+      file_path, commits_list, postsubmit_report = file_coverage_task_queue.get(
+          timeout=_GetThreadTimeoutSeconds())
+      file_path = '//' + file_path
+      interesting_lines_overall = set()
+      for commits in commits_list:
+        feature_commit = commits['feature_commit']
+        parent_commit = commits['parent_commit']
+        latest_lines = _GetFileContentAtCommit(
+            file_path, postsubmit_report.gitiles_commit.revision)
+        feature_commit_lines = _GetFileContentAtCommit(file_path,
+                                                       feature_commit)
+        assert feature_commit_lines, (
+            "File Content not found for path %s at commit %s (CL: %s)" %
+            (file_path, commit['feature_commit'], commit['cl_number']))
+
+        parent_commit_lines = _GetFileContentAtCommit(file_path, parent_commit)
+
+        interesting_lines = _CalculateInterestingLines(latest_lines,
+                                                       feature_commit_lines,
+                                                       parent_commit_lines)
+        interesting_lines_overall = (
+            interesting_lines_overall | interesting_lines)
+
+      coverage = _CalculateFeatureCoverageForFile(postsubmit_report, file_path,
+                                                  interesting_lines_overall)
+      if not coverage or coverage['summaries'][0]['total'] > 0:
+        # We want to export coverage data only in two cases
+        #
+        # 1. If the file coverage could not be calculated. This could happen
+        # because the latest postsubmit report didn't have the coverage
+        # of the desired file. This is important because we want to know what
+        # percentage of files have coverage info unknown
+        #
+        # 2. If coverage['total'] > 0. This is the normal use case.
+        # If coverage['total'] = 0, it means that coverage for no interesting
+        # line in the file was available. This could happen in the case
+        # when all interesting line changes were commits/blankspaces etc.
+        file_coverage_output_queue.put((file_path, coverage))
+    except Queue.Empty:
+      return
+
+
 def _ExportFeatureCoverage(postsubmit_report):
-  """Exports coverage metrics to Bigquery for 'watched' features.
+  """Exports coverage metrics to Bigquery for 'active' features.
 
   Args:
     postsubmit_report(PostsubmitReport): Full codebase report which acts as
                         input to the algorithm for finding coverage per feature.
   """
-  files_deleted_at_latest = set()
+
+  def _FlushCoverage(entities,
+                     bqrows,
+                     total_entities,
+                     total_bqrows,
+                     gerrit_hashtag,
+                     last=False):
+    # Flush the data in a batch and release memory.
+    if len(bqrows) < 100 and not (last and bqrows):
+      return entities, bqrows, total_entities, total_bqrows
+    ndb.put_multi(entities)
+    total_entities += len(entities)
+    logging.info('Dumped %d coverage data entries for feature %s', total,
+                 gerrit_hashtag)
+    bigquery_helper.ReportRowsToBigquery(bqrows, 'findit-for-me',
+                                         'code_coverage_summaries',
+                                         'feature_coverage')
+    total_bqrows += len(bqrows)
+    logging.info('Added %d rows added for feature %s', total_bqrows,
+                 gerrit_hashtag)
+    return [], [], total_entities, total_bqrows
 
   for gerrit_hashtag, modifier_id in _GetActiveFeatureModifers():
-    interesting_lines_per_file = {}
-    commits = _GetFeatureCommits(gerrit_hashtag)
-    for commit in commits:
-      for file_path in commit['files']:
-        if not any([
-            file_path.endswith(extension)
-            for extension in _SOURCE_BUILDERS[postsubmit_report.builder]
-        ]):
-          continue
-        file_path = '//' + file_path
-        if file_path in files_deleted_at_latest:
-          continue
-        latest_lines = _GetFileContentAtCommit(
-            file_path, postsubmit_report.gitiles_commit.revision)
-        if not latest_lines:
-          files_deleted_at_latest.add(file_path)
-          continue
+    file_coverage_task_queue = Queue.Queue()
+    file_coverage_output_queue = Queue.Queue()
+    file_to_commits = _GetFileToCommits(gerrit_hashtag)
+    workers = []
+    try:
+      # Prepare threads
+      for _ in range(_NUM_THREADS):
+        worker = threading.Thread(
+            target=_GetFeatureCoverageForFile,
+            args=(file_coverage_task_queue, file_coverage_output_queue))
+        worker.daemon = True
+        worker.start()
+        workers.append(worker)
 
-        feature_commit_lines = _GetFileContentAtCommit(file_path,
-                                                       commit['feature_commit'])
-        assert feature_commit_lines, (
-            "File Content not found for path %s at commit %s (CL: %s)" %
-            (file_path, commit['feature_commit'], commit['cl_number']))
+      # Populate Task Queue
+      for file_path, commits_list in file_to_commits.items():
+        file_coverage_task_queue.put(
+            (file_path, commits_list, postsubmit_report))
 
-        parent_commit_lines = _GetFileContentAtCommit(file_path,
-                                                      commit['parent_commit'])
-
-        interesting_lines = _GetInterestingLines(latest_lines,
-                                                 feature_commit_lines,
-                                                 parent_commit_lines)
-        interesting_lines_per_file[file_path] = interesting_lines_per_file.get(
-            file_path, set()) | interesting_lines
-        # explicitly release memory
-        del latest_lines
-        del feature_commit_lines
-        del parent_commit_lines
-        del interesting_lines
-        gc.collect()
-
-    coverage_per_file, files_with_missing_coverage = _GetFeatureCoveragePerFile(
-        postsubmit_report, interesting_lines_per_file)
-    _CreateModifiedFileCoverage(coverage_per_file, postsubmit_report,
-                                gerrit_hashtag, modifier_id)
-    bq_rows = _CreateBigqueryRows(postsubmit_report, gerrit_hashtag,
-                                  modifier_id, coverage_per_file,
-                                  files_with_missing_coverage)
-    if bq_rows:
-      bigquery_helper.ReportRowsToBigquery(bq_rows, 'findit-for-me',
-                                           'code_coverage_summaries',
-                                           'feature_coverage')
-      logging.info('Rows added for feature %s = %d', gerrit_hashtag,
-                   len(bq_rows))
+      # Process outputs
+      entities = []
+      bqrows = []
+      total_entities = 0
+      total_bqrows = 0
+      while True:
+        file_path, coverage = file_coverage_output_queue.get(
+            timeout=_GetThreadTimeoutSeconds())
+        total = None
+        covered = None
+        if coverage:
+          entities.append(
+              FileCoverageData.Create(
+                  server_host=postsubmit_report.gitiles_commit.server_host,
+                  project=postsubmit_report.gitiles_commit.project,
+                  ref=postsubmit_report.gitiles_commit.ref,
+                  revision=postsubmit_report.gitiles_commit.revision,
+                  path=file_path,
+                  bucket=postsubmit_report.bucket,
+                  builder=postsubmit_report.builder,
+                  data=coverage,
+                  modifier_id=modifier_id))
+          total = coverage['summaries'][0]['total']
+          covered = coverage['summaries'][0]['covered']
+        bqrows.append({
+            'project': postsubmit_report.gitiles_commit.project,
+            'revision': postsubmit_report.gitiles_commit.revision,
+            'builder': postsubmit_report.builder,
+            'gerrit_hashtag': gerrit_hashtag,
+            'modifier_id': modifier_id,
+            'path': file_path[2:],
+            'total_lines': total,
+            'covered_lines': covered,
+            'commit_timestamp': postsubmit_report.commit_timestamp.isoformat(),
+            'insert_timestamp': time_util.GetUTCNow().isoformat()
+        })
+        _FlushCoverage(entities, bqrows, total_entities, total_bqrows,
+                       gerrit_hashtag)
+    except Queue.Empty:
+      pass
+    finally:
+      # Flush remaining data and close threads
+      _FlushCoverage(
+          entities,
+          bqrows,
+          total_entities,
+          total_bqrows,
+          gerrit_hashtag,
+          last=True)
+      for worker in workers:
+        worker.join()
 
 
 def _GetAllowedBuilders():
