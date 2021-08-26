@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e12983c_7ec14687",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-26T18:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea81d8c_633c55ae",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33a25a42_cb1f97ec",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-08-25T16:56:13Z",
       "side": 1,
       "message": "Would we also need `global _COMMIT_LINES` here? (If we do choose to use global var)",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 5
+      },
+      "revId": "da85e1ab9f77cc43b89cbe6aa2e24f9fcb37c939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8716d2_96ee4f6b",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-26T18:19:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33a25a42_cb1f97ec",
       "range": {
         "startLine": 345,
         "startChar": 4,
