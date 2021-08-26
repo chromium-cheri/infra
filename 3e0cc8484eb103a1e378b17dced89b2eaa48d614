@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075f52c8_cdf48bb6",
+        "filename": "go/src/infra/tools/result_adapter/cmd_tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-26T22:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f31b6928_9573d932",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69412cb3_13b14cf6",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6713d2ce_1f69b122",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-26T22:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69412cb3_13b14cf6",
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fef2cf_6b53841f",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-26T21:41:45Z",
       "side": 1,
       "message": "Based on L109~L124, only failed test results have the \"Test Log\" artifact, right?\n\nIf so summaryHtml will be broken for the passed or skipped test results",
+      "range": {
+        "startLine": 77,
+        "startChar": 18,
+        "endLine": 77,
+        "endChar": 60
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87c1c2e_13cb003b",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-26T22:30:07Z",
+      "side": 1,
+      "message": "Understood, move SummaryHtml into the `if` block.\n\nFor now, we use TestLog to upload error logs[1]. If no error, it is just a constant string. I don\u0027t think it is helpful.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:build/chromeos/test_runner.py;l\u003d446",
+      "parentUuid": "85fef2cf_6b53841f",
       "range": {
         "startLine": 77,
         "startChar": 18,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f6e0f7_f3ba4c27",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-26T22:30:07Z",
+      "side": 1,
+      "message": "Currently, we do not upload skipReason to RDB. But I think it may be helpful for some lacros tests.\nThanks for sharing it. I will update summaryHtml.",
+      "parentUuid": "cb865431_f512dca0",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa64a5b_15af7ac4",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-08-26T21:41:45Z",
       "side": 1,
       "message": "This will override L80, is it expected?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 18
+      },
+      "revId": "3e0cc8484eb103a1e378b17dced89b2eaa48d614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17c7d4b_e6aa4421",
+        "filename": "go/src/infra/tools/result_adapter/tast.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-08-26T22:30:07Z",
+      "side": 1,
+      "message": "Yes. If test is not skipped, it should have different artifacts. Removed m and just tr.Artifacsts, to improve readability.",
+      "parentUuid": "9fa64a5b_15af7ac4",
       "range": {
         "startLine": 106,
         "startChar": 2,
