@@ -1,18 +1,8 @@
-create {
-  platform_re: "linux-armv6l|linux-mips.*"
-  unsupported: true
-}
 
-create {
-  # mac, windows, linux 64bit, linux arm 32/64
-  platform_re: ".*amd64|.*arm.*"
-  source {
-    script { name: "fetch.py" }
-    unpack_archive: true
-  }
-}
+5
+linux-armv6l|linux-mips.*"Rcpe:/a:nodejs:nodejs
+7
+.*amd64|.*arm.*"$
 
-upload {
-  pkg_prefix: "tools"
-}
-
+fetch.py0Rcpe:/a:nodejs:nodejs
+tools
