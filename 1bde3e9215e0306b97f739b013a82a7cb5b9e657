@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33eced3b_8393abfa",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-26T22:34:33Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 616,
+        "startChar": 12,
+        "endLine": 616,
+        "endChar": 13
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c2ed4d_b9614ecd",
+        "filename": "go/src/infra/libs/skylab/inventory/lab.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-26T22:34:33Z",
+      "side": 1,
+      "message": "could we separate these protoc changes to another CL?",
+      "range": {
+        "startLine": 8,
+        "startChar": 11,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f374853b_934d42f8",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-26T22:34:33Z",
+      "side": 1,
+      "message": "do you schedule tests based on these labels? Based on the last meeting I thought no? if not you don\u0027t need to add converter/reverter in inventory/swarming",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
