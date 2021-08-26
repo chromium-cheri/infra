@@ -188,6 +188,30 @@
       },
       "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757e300c_bb35c52c",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-26T05:58:58Z",
+      "side": 1,
+      "message": "\u003e Time and metadata should be already be retrieved in the pub/sub handler, so there\u0027s no actual difference in either implementation.\n\nI\u0027d just note if we collected that data in the pub/sub, we\u0027d need to plumb it through this proto if we wanted it downstream. Since the proto is sent externally, we will technically need to support people sending us the old proto (without the extra fields?). (E.g. from old tasks enqueued?). This seems like another argument for keeping the proto as simple as possible.\n\n\u003e Why do we want to do any analysis in the ingestion stage?\nIn the existing analyses proposed we require e.g. marking which test result is  first test result for a variant so that we can attribute a CQ or shard rejection to a particular test result. Doing this in the ingestion simplifies downstream analysis. (Avoiding in the worst case, a join of test result back to themselves.)\n\n\u003e That\u0027s not the only difference. For example, if the task is for a ci build, we don\u0027t need to query CQ to get the metadata of the CQ run and the builds. I think that should be the responsibility of the pubsub handler.\nI think this is an if-statement in the handler. It seems like the handler would already need ​to switch based on this case, as the cv_run details could be empty.\n\n\u003e Also I\u0027m a little concerned about the performance and memory usage if we use one task to query test results from all the try builds of a CQ run.\nThis is a valid point, though as yet this seems somewhat speculative. Even within one build, we could have too many failures so we might have to manage how many we keep in memory. I\u0027m not sure this should drive the architecture.\n\nI don\u0027t want to block your work further, I think my view has been put. My preferences are:\n1. One-of CV or build.\n2. Drop the cv_run field for now as we don\u0027t need it (yet).\n3. Leave as-is. (I\u0027ll disagree and commit.)\n\nI\u0027ll let you decide how to proceed.",
+      "parentUuid": "39832739_dcd7d656",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
