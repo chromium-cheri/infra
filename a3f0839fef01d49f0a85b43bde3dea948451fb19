@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6444ca2d_dd29fae1",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-08-26T21:50:23Z",
+      "side": 1,
+      "message": "This was just copied and pasted over from another site.go file. There\u0027s no reason to have a version so I\u0027ll delete this.",
+      "parentUuid": "5693c624_ba26bb6c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "a3f0839fef01d49f0a85b43bde3dea948451fb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8e0a6bd_85b36089",
         "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
         "patchSetId": 13
