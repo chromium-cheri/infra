@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0833f5b_59ecd6b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "Please include the bug number and information on how this CL was tested.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0df8f9_de4868b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "Does args.Access.Run remove trailing newlines? The output of `crossystem dev_default_boot` might be `\"disk\\n\"` rather than `\"disk\"`.",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd7ee29_071cddb3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "same comment about the newlines.",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a90846_33a0fe46",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "Can we name this variable expectedDUTHWID?",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c860b945_d2832f01",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "I think DUT needs to be capitalized.",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15d524e_6efd253a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "same comment about the newlines",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4579ab21_c0dc84a7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-26T19:37:10Z",
+      "side": 1,
+      "message": "Same comment about the newlines.",
+      "range": {
+        "startLine": 114,
+        "startChar": 26,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
