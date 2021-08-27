@@ -49,6 +49,24 @@ type RunArgs struct {
 	StepHandler logger.StepHandler
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
+	// Action extra arguments provided to the exec function from action.
+	ActionExtraArgs []string
+}
+
+// Copy create a copy of RunArgs.
+func (r *RunArgs) Copy() *RunArgs {
+	if r == nil {
+		return &RunArgs{}
+	}
+	return &RunArgs{
+		ResourceName:    r.ResourceName,
+		DUT:             r.DUT,
+		Access:          r.Access,
+		Logger:          r.Logger,
+		StepHandler:     r.StepHandler,
+		EnableRecovery:  r.EnableRecovery,
+		ActionExtraArgs: r.ActionExtraArgs,
+	}
 }
 
 // Run runs exec function provided by this package by name.

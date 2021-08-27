@@ -198,7 +198,9 @@ func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, a *planpb
 	defer cancel()
 	cw := make(chan error, 1)
 	go func() {
-		err := execs.Run(newCtx, a.ExecName, r.args)
+		args := r.args.Copy()
+		args.ActionExtraArgs = a.ExecExtraArgs
+		err := execs.Run(newCtx, a.ExecName, args)
 		cw <- err
 	}()
 	select {
