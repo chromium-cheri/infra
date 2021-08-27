@@ -71,7 +71,10 @@ export class MrPrefToggle extends connectStore(LitElement) {
 
   get _checked() {
     const {prefs, initialValue} = this;
-    if (!prefs) return initialValue;
+    if (!prefs || !prefs[this.prefName]){
+      
+      return initialValue;
+    } 
     return prefs.get(this.prefName);
   }
 
