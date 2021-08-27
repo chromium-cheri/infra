@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f6ccc35_c4d65ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T00:29:18Z",
+      "side": 1,
+      "message": "Launched a suite with `crosfleet run suite -board coral -pool cross_device_multi_cb -image coral-release/R94-14150.13.0 -secondary_boards sarien -secondary_images sarien-release/R94-14150.13.0 nearby-share-remote`.\n\nbuild link: https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8837789794746489937/overview",
+      "parentUuid": "d5467bac_d54e2830",
+      "revId": "49426731b5db76462ee9a3e2979cafb10904fe8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f906ef83_88a57859",
         "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-26T22:11:06Z",
       "side": 1,
       "message": "This function is already quite long. This additional block should be performed in a helper function similar to schedulingParams(), softwareDependencies(), retryParams().\n\nThe helper function should also have a unit test to catch regressions.",
+      "range": {
+        "startLine": 458,
+        "startChar": 1,
+        "endLine": 481,
+        "endChar": 2
+      },
+      "revId": "49426731b5db76462ee9a3e2979cafb10904fe8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3776e4d2_aac4b11f",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T00:29:18Z",
+      "side": 1,
+      "message": "Make sense, done.",
+      "parentUuid": "f906ef83_88a57859",
       "range": {
         "startLine": 458,
         "startChar": 1,
