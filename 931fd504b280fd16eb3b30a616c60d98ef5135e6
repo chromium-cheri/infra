@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "498c947b_c759252f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d47be5ad_bd39778d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0df8f9_de4868b7",
@@ -97,6 +121,24 @@
       "side": 1,
       "message": "you need do `strings.TrimSuffix(fromDevice, \"\\n\")` please look to example in other execs.",
       "parentUuid": "0b38b898_4fae15ed",
+      "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae6c4ec_6f85fbe2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "As what we discussed, the strings.TrimSpace will do the trick",
+      "parentUuid": "285ecde5_6007b868",
       "revId": "931fd504b280fd16eb3b30a616c60d98ef5135e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

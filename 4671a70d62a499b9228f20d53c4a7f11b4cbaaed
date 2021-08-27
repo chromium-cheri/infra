@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d9ab24_d331087c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e480e2c_a92281f2",
+      "range": {
+        "startLine": 85,
+        "startChar": 24,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bb0d99_1501acf6",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbb2d04_477f0c24",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bb0d99_1501acf6",
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9acaa4aa_f0c53817",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-08-26T23:49:44Z",
       "side": 1,
       "message": "`booted not in dev mode: booted in dev mode`\n\nplease add check for exec code",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 47
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e67144_30fb6853",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9acaa4aa_f0c53817",
       "range": {
         "startLine": 94,
         "startChar": 24,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77e09eb_c4f093bd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12957d3_df481216",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 60
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651f0293_aabf691f",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-08-26T23:49:44Z",
       "side": 1,
       "message": "`match host serial_number: received from host %q and provided by inventory %q`\n\nplease add case for exit code",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 68
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a554fec_dfa7b9b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "651f0293_aabf691f",
       "range": {
         "startLine": 114,
         "startChar": 24,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72498de_b5897f41",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a402b340_5a552a4f",
+      "range": {
+        "startLine": 124,
+        "startChar": 17,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "689149eb_7005fae2",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-08-26T23:49:44Z",
       "side": 1,
       "message": "cros_has_not_boot_in_dev_mode?",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "4671a70d62a499b9228f20d53c4a7f11b4cbaaed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba02333c_95adc858",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-08-27T00:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689149eb_7005fae2",
       "range": {
         "startLine": 125,
         "startChar": 17,
