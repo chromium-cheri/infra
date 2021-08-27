@@ -1,11 +1,5 @@
-create {
-  source {
-    script { name: "fetch.py" }
-    unpack_archive: true
-  }
-}
 
-upload {
-  pkg_prefix: "tools"
-  universal: true
-}
+.",
+
+fetch.py0Rcpe:/a:psutil_project:psutil	
+tools
