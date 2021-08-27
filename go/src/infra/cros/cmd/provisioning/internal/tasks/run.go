@@ -15,9 +15,10 @@ import (
 	"path/filepath"
 
 	"github.com/golang/protobuf/jsonpb"
-	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
+	config_go "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	lab_api "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -58,7 +59,7 @@ func (c *runCmd) Run(a subcommands.Application, args []string, env subcommands.E
 	ctx := cli.GetContext(a, c, env)
 	var out *api.ProvisionCliOutput
 	var err error
-	defer c.saveOutput(out)
+	defer saveOutput(c.outputPath, out)
 	if out, err = c.innerRun(ctx, a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
 		return 1
@@ -82,7 +83,7 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 			return out, errors.Annotate(err, "inner run: read local addr").Err()
 		}
 	} else {
-		if err := c.readInput(req); err != nil {
+		if err := readInput(c.inputPath, req); err != nil {
 			return out, errors.Annotate(err, "inner run").Err()
 		}
 	}
@@ -112,13 +113,32 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 }
 
 func (c *runCmd) createInputFromParams(in *api.ProvisionCliInput) error {
+	// TODO(otabek@): Replace with proper input generation.
+	in.DutInputs = []*api.DutInput{
+		{
+			Id: &lab_api.Dut_Id{
+				Value: "chromeos1-row4-rack1-host4",
+			},
+			ProvisionState: &api.ProvisionState{
+				SystemImage: &api.ProvisionState_SystemImage{
+					Version: "someversion",
+					SystemImagePath: &config_go.StoragePath{
+						HostType: config_go.StoragePath_GS,
+						Path:     "gs://chromeos-image-archive/lars-release/R93-14092.3.0",
+					},
+				},
+				PreventReboot: false,
+			},
+		},
+	}
+	return nil
 	// TODO(otabek@): Add support by other params.
-	return errors.Reason("create input from params: not implemented yet :)").Err()
+	// return errors.Reason("create input from params: not implemented yet :)").Err()
 }
 
 // readInput reads the json at path input data.
-func (c *runCmd) readInput(in *api.ProvisionCliInput) error {
-	b, err := ioutil.ReadFile(c.inputPath)
+func readInput(inputPath string, in *api.ProvisionCliInput) error {
+	b, err := ioutil.ReadFile(inputPath)
 	if err != nil {
 		return errors.Annotate(err, "read input").Err()
 	}
@@ -127,31 +147,23 @@ func (c *runCmd) readInput(in *api.ProvisionCliInput) error {
 }
 
 // saveOutput saves output data to the file.
-func (c *runCmd) saveOutput(out *api.ProvisionCliOutput) error {
-	if c.outputPath != "" && out != nil {
-		if err := writeJSONPB(c.outputPath, out); err != nil {
+func saveOutput(outputPath string, out *api.ProvisionCliOutput) error {
+	if outputPath != "" && out != nil {
+		dir := filepath.Dir(outputPath)
+		// Create the directory if it doesn't exist.
+		if err := os.MkdirAll(dir, 0777); err != nil {
 			return errors.Annotate(err, "save output").Err()
 		}
-	}
-	return nil
-}
+		w, err := os.Create(outputPath)
+		if err != nil {
+			return errors.Annotate(err, "save output").Err()
+		}
+		defer w.Close()
 
-func writeJSONPB(outFile string, payload proto.Message) error {
-	dir := filepath.Dir(outFile)
-	// Create the directory if it doesn't exist.
-	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Annotate(err, "write json pb").Err()
-	}
-
-	w, err := os.Create(outFile)
-	if err != nil {
-		return errors.Annotate(err, "write json pb").Err()
-	}
-	defer w.Close()
-
-	marshaler := jsonpb.Marshaler{}
-	if err := marshaler.Marshal(w, payload); err != nil {
-		return errors.Annotate(err, "write json pb").Err()
+		marshaler := jsonpb.Marshaler{}
+		if err := marshaler.Marshal(w, out); err != nil {
+			return errors.Annotate(err, "save output").Err()
+		}
 	}
 	return nil
 }
