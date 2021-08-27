@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59f7a1a_993ea4fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-27T23:37:43Z",
+      "side": 1,
+      "message": "Thanks! LGTM other than board \u003e secondary_board question.",
+      "revId": "937716275983bc2af5b7bcd221eb9ed0f06720ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953edf5d_c72dc8d2",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-08-27T23:37:43Z",
+      "side": 1,
+      "message": "should this be secondary_board?",
+      "range": {
+        "startLine": 458,
+        "startChar": 9,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "937716275983bc2af5b7bcd221eb9ed0f06720ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
