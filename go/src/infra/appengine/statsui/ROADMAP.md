@@ -9,12 +9,12 @@
 
 ### Features to add (Prioritized)
 
-* Show deltas
-  * vs baseline
+* Show deltas vs previous period
+* Make CQ builders links
 * Add Google Analytics
 * External linking for metrics
 * Add day of week to day aggregation display
-* Add support for percentile (distribution) metrics
+* Add support for percentile metrics
 * Charting
   * Show trends
   * Show distributions
@@ -22,27 +22,27 @@
 * Table row virtualization
 * Add retry and no patch phases into phase metric
 
-### Milestone 4 (Done)
+### &#x2705; Milestone 4
 
 Productionization
 * Frontend tests
 * Backend tests
 * Move repo
 
-### Milestone 3 (Done)
+### &#x2705; Milestone 3
 
 Ability to show multiple datasets
 * Catalog to show multiple datasets
 * Router
 * URL updating for easy copy & paste
 
-### Milestone 2 (Done)
+### &#x2705; Milestone 2
 
 Show more detail
 * Drilldowns
 * Period selector
 
-### Milestone 1 (Done)
+### &#x2705; Milestone 1
 
 Functioning UI to show builders & their runtimes on a weekly basis
 * Display metrics
