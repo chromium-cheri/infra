@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fc1252_5e14f0d0",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T05:36:57Z",
+      "side": 1,
+      "message": "It seems a bit hacky here as Copy() may de-sync if someone updates RunArgs struct but forget to update Copy(). It looks like all you want to do here is overwrite ActionExtraArgs, so:\n    1. What\u0027s different between ActionExtraArgs and ExecExtraArgs from *planpb.Action?\n    2. Can we just overwrite the r.args?",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
