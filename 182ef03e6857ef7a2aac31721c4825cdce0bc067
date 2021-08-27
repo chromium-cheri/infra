@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef552f1d_9b14a7b7",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-27T16:16:11Z",
+      "side": 1,
+      "message": "I see. I wonder how this ever worked before without the import?",
+      "parentUuid": "ca21652c_13da542c",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cef61f56_eda79212",
         "filename": "infra/tools/dockerbuild/resources/generate_pyproject.py",
         "patchSetId": 22
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Added some documents.",
       "parentUuid": "cef61f56_eda79212",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8056fa39_3aba1a22",
+        "filename": "infra/tools/dockerbuild/resources/generate_pyproject.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-27T16:16:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "e2b24391_ceb79051",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Less than 1 min in my local test. I have tried fetch numpy CIPD package but that means it may failed if we don\u0027t upload numpy package before build opencv. Maybe we should add a function later that includes CIPD as a prebuilt source?",
       "parentUuid": "e9e55ff6_e6a2afa3",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e5b4b9_d43dc8c6",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-27T16:16:11Z",
+      "side": 1,
+      "message": "Yes, maybe. I\u0027m just wary of things that might significantly slow down the wheel try jobs, after all the work Owen did to optimize that. But let\u0027s wait until we are sure the numpy CIPD packages will exist.",
+      "parentUuid": "8222949e_b028ce7b",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ea2cbf7_00d93496",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-27T16:16:11Z",
+      "side": 1,
+      "message": "Just to be clear, for \u0027remotes\u0027 will it just fetch the source from pypi.org, or fetch prebuilt wheels?\n\nIf the latter, this is something we should plan to change eventually, but I don\u0027t think we need to block this CL on it.",
+      "parentUuid": "5a1cd868_bbc81fbc",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2eac4c_e70b70e1",
         "filename": "infra/tools/dockerbuild/wheels.py",
         "patchSetId": 22
@@ -154,6 +226,24 @@
       "writtenOn": "2021-08-26T16:45:41Z",
       "side": 1,
       "message": "We\u0027ll need a working windows wheel at the same version in order to adopt this for chromium/src. Previously we were using packaged wheels for windows; that\u0027s ok if it\u0027s too hard to get it building from source.",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdbec93_62bd1342",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-08-27T16:16:11Z",
+      "side": 1,
+      "message": "It looks like this still needs to be addressed? We can\u0027t skip windows altogether.",
+      "parentUuid": "8f2eac4c_e70b70e1",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
