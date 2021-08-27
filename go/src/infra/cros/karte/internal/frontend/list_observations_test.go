@@ -9,6 +9,9 @@ import (
 
 	"go.chromium.org/luci/appengine/gaetesting"
 	"go.chromium.org/luci/gae/service/datastore"
+
+	// See https://bugs.chromium.org/p/chromium/issues/detail?id=1242998 for details.
+	_ "go.chromium.org/luci/gae/service/datastore/crbug1242998safeget"
 )
 
 // TestListObservationsWithFilter tests listing observations with a simple filter.
