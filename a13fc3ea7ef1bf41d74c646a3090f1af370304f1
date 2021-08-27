@@ -16,6 +16,23 @@
       "message": "Xixuan/Justin, How do I convert back to array, basically do I need to add an array index in simInfoConverter function? Please advice",
       "revId": "a13fc3ea7ef1bf41d74c646a3090f1af370304f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75af8690_ec89606d",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2021-08-27T17:01:06Z",
+      "side": 1,
+      "message": "To account for eSIMs, I would modify this to\n\nenum SimCard // can represent physical sim or esim\n{\noptional string eid \nrequired SIMType // redundant if we can guarantee that the eid will be populated for all eSIMs.\nrepeated SimInfo sim_info // exactly one for pSIM, any number for eSIM\n}",
+      "revId": "a13fc3ea7ef1bf41d74c646a3090f1af370304f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
