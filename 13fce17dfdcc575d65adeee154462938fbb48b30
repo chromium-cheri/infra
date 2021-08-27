@@ -87,6 +87,24 @@
       "parentUuid": "be90e491_bf3829ba",
       "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53fbcd1_dccebefc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-27T00:04:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to group the sheriff rotations, for example in https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_chrome.sql;l\u003d61 we can add\n\n```\nANY_VALUE(JSON_EXTRACT_STRING_ARRAY(b.latest.input.properties, \"$.sheriff_rotations\")) as sheriff_rotations,\n```\n\nIt should get the sheriff_rotations data to failing_steps views\n\nAnd in https://source.corp.google.com/chromium_infra/go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql;l\u003d111, we can add like\n\n```\ns.sheriff_rotations as SheriffRotations\n```\n\nTo propagate the info to sheriffable_failures table",
+      "parentUuid": "690224bb_0105b663",
+      "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
