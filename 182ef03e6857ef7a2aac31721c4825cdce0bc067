@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca21652c_13da542c",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-27T05:31:53Z",
+      "side": 1,
+      "message": "Yes, it\u0027s causing circular dependency.\nIt\u0027s used in util.copy_to. I have tried removing the lock in it and all wheels were built fine. But I\u0027m not sure the reason we have a lock in copy_to at the first place so removing lock may be risky.",
+      "parentUuid": "dc64928d_123df5d8",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cef61f56_eda79212",
         "filename": "infra/tools/dockerbuild/resources/generate_pyproject.py",
         "patchSetId": 22
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-26T16:45:41Z",
       "side": 1,
       "message": "This file definitely needs some comments explaining how it\u0027s used and why.",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b24391_ceb79051",
+        "filename": "infra/tools/dockerbuild/resources/generate_pyproject.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-27T05:31:53Z",
+      "side": 1,
+      "message": "Added some documents.",
+      "parentUuid": "cef61f56_eda79212",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8222949e_b028ce7b",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-27T05:31:53Z",
+      "side": 1,
+      "message": "Less than 1 min in my local test. I have tried fetch numpy CIPD package but that means it may failed if we don\u0027t upload numpy package before build opencv. Maybe we should add a function later that includes CIPD as a prebuilt source?",
+      "parentUuid": "e9e55ff6_e6a2afa3",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98133909_0ff7600e",
         "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
         "patchSetId": 22
@@ -65,6 +119,24 @@
       "writtenOn": "2021-08-26T16:45:41Z",
       "side": 1,
       "message": "I don\u0027t know anything about pyproject.toml -- what happens to the dependencies listed here? Are they fetched from pypi.org at build time?",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1cd868_bbc81fbc",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-27T05:31:53Z",
+      "side": 1,
+      "message": "Yes. We can only override this behaviour by having all these packages locally.",
+      "parentUuid": "98133909_0ff7600e",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
