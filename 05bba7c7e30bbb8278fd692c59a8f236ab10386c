@@ -248,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ce6829_96b7e26d",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-27T22:53:06Z",
+      "side": 1,
+      "message": "errgroup is accepting only first error but not stop another executions.",
+      "parentUuid": "664883d5_cce198fc",
+      "revId": "05bba7c7e30bbb8278fd692c59a8f236ab10386c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b788a81e_94e5a1df",
