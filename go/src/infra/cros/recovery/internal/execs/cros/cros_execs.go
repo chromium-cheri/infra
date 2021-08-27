@@ -78,9 +78,67 @@ func matchStableOSVersionToDeviceExec(ctx context.Context, args *execs.RunArgs) 
 	return nil
 }
 
+// verify that the host is set to boot the internal disk by default.
+func isDevBootDefaultToDiskExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "crossystem dev_default_boot")
+	if r.ExitCode != 0 {
+		return errors.Reason("cros is default boot to disk failed, code: %d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	defaultBoot := strings.TrimSpace(r.Stdout)
+	if defaultBoot != "disk" {
+		return errors.Reason("dev boot is default to disk failed, expected:disk, but got: %q", defaultBoot).Err()
+	}
+	return nil
+}
+
+// verify that the host is not in dev mode.
+func isNotInDevModeExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "crossystem devsw_boot")
+	if r.ExitCode != 0 {
+		return errors.Reason("cros is not boot in dev mode failed, code: %d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	devModeResult := strings.TrimSpace(r.Stdout)
+	if devModeResult != "0" {
+		return errors.Reason("is not in dev mode failed").Err()
+	}
+	return nil
+}
+
+// verify that the host has the same HWID as in the inventory.
+func matchHWIDToInvExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "crossystem hwid")
+	if r.ExitCode != 0 {
+		return errors.Reason("cros match hwid failed, code: %d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	expectedDUTHWID := args.DUT.Hwid
+	actualDUTHWID := strings.TrimSpace(r.Stdout)
+	if actualDUTHWID != expectedDUTHWID {
+		return errors.Reason("match HWID to Inventory's failed, expected: %q, but got %q", expectedDUTHWID, actualDUTHWID).Err()
+	}
+	return nil
+}
+
+// verify that the host has the same serial number as in the inventory.
+func matchSerialNumberToInvExec(ctx context.Context, args *execs.RunArgs) error {
+	r := args.Access.Run(ctx, args.DUT.Name, "vpd -g serial_number")
+	if r.ExitCode != 0 {
+		return errors.Reason("cros match serial number failed, code: %d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	expectedDUTSerialNumber := args.DUT.SerialNumber
+	actualDUTSerialNumber := strings.TrimSpace(r.Stdout)
+	if actualDUTSerialNumber != expectedDUTSerialNumber {
+		return errors.Reason("match Serial Number to Inventory's failed, expected: %q, but got %q", expectedDUTSerialNumber, expectedDUTSerialNumber).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
 	execs.Register("cros_match_stable_os_version_to_device", matchStableOSVersionToDeviceExec)
+	execs.Register("cros_is_default_boot_to_disk", isDevBootDefaultToDiskExec)
+	execs.Register("cros_is_not_boot_in_dev_mode", isNotInDevModeExec)
+	execs.Register("cros_match_hwid_to_inventory", matchHWIDToInvExec)
+	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 }
