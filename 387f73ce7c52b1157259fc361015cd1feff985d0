@@ -212,6 +212,30 @@
       },
       "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98a1c35_0027e023",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-27T18:27:40Z",
+      "side": 1,
+      "message": "Thanks Patrick.\n\nI\u0027ll leave it as is ATM.",
+      "parentUuid": "757e300c_bb35c52c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "387f73ce7c52b1157259fc361015cd1feff985d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
