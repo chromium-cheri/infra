@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2342160e_fb94e6aa",
+        "filename": "go/src/infra/libs/skylab/inventory/lab.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-08-27T03:52:12Z",
+      "side": 1,
+      "message": "Can you rebase this CL onto your other one?",
+      "parentUuid": "0874faf8_65d161df",
+      "range": {
+        "startLine": 8,
+        "startChar": 11,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f374853b_934d42f8",
         "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
         "patchSetId": 1
