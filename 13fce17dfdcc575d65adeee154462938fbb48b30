@@ -105,6 +105,24 @@
       "parentUuid": "690224bb_0105b663",
       "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52670d60_5c56d1cf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-27T00:27:51Z",
+      "side": 1,
+      "message": "Thank you. I was adding it up in the latest_builds portion up top, but of course it makes sense that it wouldn\u0027t be there since it\u0027s not necessary to determine what builder the build belongs to.",
+      "parentUuid": "f53fbcd1_dccebefc",
+      "revId": "13fce17dfdcc575d65adeee154462938fbb48b30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
