@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce964b6_293640af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-27T01:32:59Z",
+      "side": 1,
+      "message": "Thank you again for working on this!\n\nLGTM, % a small comments.\n\nAs today is Friday, I\u0027ll deploy it next Tuesday after you land this CL (I\u0027ll be away Monday).",
+      "revId": "8a49b6cc06811f31fdba42c8a5125756ae9aa6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60ee94b_45115096",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/step_status_transitions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-08-27T01:32:59Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this now?",
+      "revId": "8a49b6cc06811f31fdba42c8a5125756ae9aa6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
