@@ -70,6 +70,30 @@
       },
       "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e5d527_03c9c91d",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-27T21:02:45Z",
+      "side": 1,
+      "message": "i tried to avoid re shape the Exec function or you mean to move this change to down in exec package so we can set it there?",
+      "parentUuid": "995d9a06_fe71299a",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
