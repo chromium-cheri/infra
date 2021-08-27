@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466a7aaf_78687b62",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T21:42:33Z",
+      "side": 1,
+      "message": "postfix or suffix",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dc18b0_5c92a1db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T21:42:33Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe4396e_686b92ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T21:42:33Z",
+      "side": 1,
+      "message": "Is this used for labstations?",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c858d9b2_1677e3e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T21:42:33Z",
+      "side": 1,
+      "message": "Recommend to rename it to something like validateUptime, so we don\u0027t have to change the func name in the future if the threshold(6 hours changes). You can put 6 hours in doc-string though.",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c55ccb_47b7ad26",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T21:42:33Z",
+      "side": 1,
+      "message": "This comment applies to all exec here, we should return a boolean instead depends on error to determine a true/false condition, and it also make it hard to differentiate a false condition and a actual error.",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
