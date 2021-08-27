@@ -94,6 +94,30 @@
       },
       "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574c50a3_286416fe",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-27T22:47:10Z",
+      "side": 1,
+      "message": "Took a closer look, IIUC RunArgs is served like a global config that applies to all actions, while ExtraArgs is targeting individual action. So I feel writing this local config into the global config struct may hurt readability.\n\nWhat do you mean move this change down in exec package? Could you give an example?",
+      "parentUuid": "d5e5d527_03c9c91d",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
