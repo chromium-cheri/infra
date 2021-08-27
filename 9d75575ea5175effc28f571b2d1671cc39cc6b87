@@ -98,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84df9ec_ef3dd978",
+        "filename": "go/src/infra/appengine/weetbix/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "8224cedd_78def083",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 106
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b1eea9_61f0b18c",
@@ -111,6 +135,30 @@
       "writtenOn": "2021-08-26T20:06:10Z",
       "side": 1,
       "message": "nit: this can be just `nil`",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7639d3_dce0907a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b1eea9_61f0b18c",
       "range": {
         "startLine": 28,
         "startChar": 22,
@@ -144,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ce9d4a_43d739b5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0d80af_e679ca60",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37b1b0dc_c856f045",
@@ -157,6 +229,30 @@
       "writtenOn": "2021-08-26T20:06:10Z",
       "side": 1,
       "message": "copy-paste error",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 15,
+        "endChar": 73
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca93b0d8_27e950b4",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b1b0dc_c856f045",
       "range": {
         "startLine": 15,
         "startChar": 65,
@@ -190,6 +286,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9a66c6_fb1a422a",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc8aae5a_cdde1ce5",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4809cfc4_71c695a7",
@@ -203,6 +323,30 @@
       "writtenOn": "2021-08-26T20:06:10Z",
       "side": 1,
       "message": "please use \"google.golang.org/protobuf/proto\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6963c28_b5c41170",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/validate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-27T00:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4809cfc4_71c695a7",
       "range": {
         "startLine": 12,
         "startChar": 1,
