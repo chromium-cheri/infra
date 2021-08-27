@@ -135,6 +135,18 @@ licenses: {
   type: 1
   identifier: ""
 }
+modeminfo: {
+  type: 1
+  imei: "imei"
+  supported_bands: "bands"
+}
+sim_info: {
+  type: 1
+  iccid: "iccid"
+  sim_pin: "simpin"
+  sim_pik: "simpuk"
+  carrier_name: 1
+}
 `
 
 var fullLabels = []string{
@@ -190,6 +202,9 @@ var fullLabels = []string{
 	"mimo",
 	"model:modelval",
 	"modem:modemval",
+	"modem_type:qualcomm_sc7180",
+	"modem_imei:imei",
+	"modem_supported_bands:bands",
 	"os:cros",
 	"phase:DVT2",
 	"platform:platformval",
@@ -208,6 +223,11 @@ var fullLabels = []string{
 	"servo_topology:eyJtYWluIjp7InR5cGUiOiJzZXJ2b192NCIsInN5c2ZzX3Byb2R1Y3QiOiJTZXJ2byBWNCIsInNlcmlhbCI6IkMxOTAzMTQ1NTkxIiwidXNiX2h1Yl9wb3J0IjoiNi40LjEifSwiY2hpbGRyZW4iOlt7InR5cGUiOiJjY2RfY3I1MCIsInN5c2ZzX3Byb2R1Y3QiOiJDcjUwIiwic2VyaWFsIjoiMDY4MUQwM0EtOTJEQ0NENjQiLCJ1c2JfaHViX3BvcnQiOiI2LjQuMiJ9XX0=",
 	"servo_type:servo_v3",
 	"servo_usb_state:NEED_REPLACEMENT",
+	"sim_type:digital",
+	"sim_iccid:iccid",
+	"sim_pin:simpin",
+	"sim_puk:simpuk",
+	"sim_carrier_name:att",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
 	"smart_usbhub",
 	"storage:storageval",
@@ -576,6 +596,18 @@ licenses: {
   type : 1
   identifier: ""
 }
+modeminfo: {
+  type: 1
+  imei: "imei"
+  supported_bands: "bands"
+}
+sim_info: {
+  type: 1
+  iccid: "iccid"
+  sim_pin: "simpin"
+  sim_pik: "simpuk"
+  carrier_name: 1
+}
 `
 
 var fullLabelsSpecial = []string{
@@ -631,6 +663,9 @@ var fullLabelsSpecial = []string{
 	"mimo",
 	"model:modelval",
 	"modem:modemval",
+	"modem_type:qualcomm_sc7180",
+	"modem_imei:imei",
+	"modem_supported_bands:bands",
 	"os:cros",
 	"phase:DVT2",
 	"platform:platformval",
@@ -645,6 +680,11 @@ var fullLabelsSpecial = []string{
 	"servo_state:broken",
 	"servo_type:servo_v4",
 	"servo_usb_state:NEED_REPLACEMENT",
+	"sim_type:digital",
+	"sim_iccid:iccid",
+	"sim_pin:simpin",
+	"sim_puk:simpuk",
+	"sim_carrier_name:att",
 	"sku:eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB",
 	"smart_usbhub",
 	"storage:storageval",
