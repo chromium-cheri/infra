@@ -22,6 +22,30 @@
       },
       "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e71a85_e4cf5375",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-27T16:25:18Z",
+      "side": 1,
+      "message": "I think I got you. I will not copy and just override for execution.\n1) Each action can have additional args for action and for Exec it is just extra arguments. like params to execute command or setting for execs.\n2) Yes, i think we can just override target field and keep safe that it is clean.",
+      "parentUuid": "d2fc1252_5e14f0d0",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
