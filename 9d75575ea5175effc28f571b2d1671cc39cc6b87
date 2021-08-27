@@ -60,6 +60,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd09bce5_0cb12c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-27T00:31:24Z",
+      "side": 1,
+      "message": "lgtm, but need Vadims ok on the details",
+      "revId": "9d75575ea5175effc28f571b2d1671cc39cc6b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8224cedd_78def083",
         "filename": "go/src/infra/appengine/weetbix/frontend/app.yaml",
         "patchSetId": 1
