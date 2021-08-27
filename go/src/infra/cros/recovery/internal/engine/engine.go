@@ -198,6 +198,13 @@ func (r *recoveryEngine) runActionExecWithTimeout(ctx context.Context, a *planpb
 	defer cancel()
 	cw := make(chan error, 1)
 	go func() {
+		if r.args != nil {
+			defer func() {
+				// Always reset extra args to keep them clean.
+				r.args.ExtraArgs = nil
+			}()
+			r.args.ExtraArgs = a.ExecExtraArgs
+		}
 		err := execs.Run(newCtx, a.ExecName, r.args)
 		cw <- err
 	}()
