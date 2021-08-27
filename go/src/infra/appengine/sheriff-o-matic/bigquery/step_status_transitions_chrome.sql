@@ -14,6 +14,7 @@ WITH
     b.builder.bucket AS bucket,
     b.builder.builder AS builder,
     JSON_EXTRACT_SCALAR(b.input.properties, "$.builder_group") as buildergroup,
+    JSON_EXTRACT_STRING_ARRAY(b.input.properties, "$.sheriff_rotations") as sheriff_rotations,
     b.id,
     b.number,
     b.critical as critical,
@@ -31,7 +32,7 @@ WITH
     UNNEST(steps) AS step
   WHERE
     create_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
-    AND (b.builder.project = "chrome" or b.builder.project="chromium" or b.builder.project LIKE "chromium-m%")
+    AND REGEXP_CONTAINS(b.builder.project, "^((chrome|chromium)(-m[0-9]+(-.*)?)?)$")
 )
 SELECT
   end_time,
@@ -39,6 +40,7 @@ SELECT
   bucket,
   builder,
   buildergroup,
+  sheriff_rotations,
   number,
   id,
   critical,
