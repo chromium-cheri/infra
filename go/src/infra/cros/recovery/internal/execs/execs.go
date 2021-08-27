@@ -49,6 +49,8 @@ type RunArgs struct {
 	StepHandler logger.StepHandler
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
+	// Extra arguments provided to the exec function from action.
+	ExtraArgs []string
 }
 
 // Run runs exec function provided by this package by name.
