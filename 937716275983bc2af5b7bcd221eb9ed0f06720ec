@@ -39,6 +39,30 @@
       },
       "revId": "937716275983bc2af5b7bcd221eb9ed0f06720ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8f7a89_2552d26d",
+        "filename": "go/src/infra/cmd/crosfleet/internal/run/testcommon.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-28T00:04:02Z",
+      "side": 1,
+      "message": "Uh, good catch, also rebuilt binary after fix and launched a new build to ensure it still working as expected.",
+      "parentUuid": "953edf5d_c72dc8d2",
+      "range": {
+        "startLine": 458,
+        "startChar": 9,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "937716275983bc2af5b7bcd221eb9ed0f06720ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
