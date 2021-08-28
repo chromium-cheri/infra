@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df12fd6a_9a9b3839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-28T00:05:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d4770132e0a41b0363b599e4fb011f17eaf08ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75488bff_1c28941c",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-08-28T00:05:56Z",
+      "side": 1,
+      "message": "nit: could add brackets so maybe formatter can format it better `interesting_lines_per_builder_per_file[builder][file_path] \u003d (interesting_lines_per_builder_per_file[builder][file_path] | interesting_lines)`",
+      "range": {
+        "startLine": 416,
+        "startChar": 10,
+        "endLine": 418,
+        "endChar": 48
+      },
+      "revId": "d4770132e0a41b0363b599e4fb011f17eaf08ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
