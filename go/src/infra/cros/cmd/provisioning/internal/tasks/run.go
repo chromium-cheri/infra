@@ -16,7 +16,9 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
+	config_go "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	lab_api "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
@@ -113,8 +115,33 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 }
 
 func (c *runCmd) createInputFromParams(in *api.ProvisionCliInput) error {
+	// TODO(otabek@): Replace with proper input generation.
+	in.DutInputs = []*api.DutInput{
+		{
+			Id: &lab_api.Dut_Id{
+				Value: "chromeos1-row4-rack1-host4",
+			},
+			DutService: &api.DutInput_DockerImage{
+				Tag: "local-otabek",
+			},
+			ProvisionService: &api.DutInput_DockerImage{
+				Tag: "local-otabek",
+			},
+			ProvisionState: &api.ProvisionState{
+				SystemImage: &api.ProvisionState_SystemImage{
+					Version: "R90-13816.25.0",
+					SystemImagePath: &config_go.StoragePath{
+						HostType: config_go.StoragePath_GS,
+						Path:     "gs://chromeos-image-archive/lars-release/R90-13816.25.0",
+					},
+				},
+				PreventReboot: false,
+			},
+		},
+	}
+	return nil
 	// TODO(otabek@): Add support by other params.
-	return errors.Reason("create input from params: not implemented yet :)").Err()
+	// return errors.Reason("create input from params: not implemented yet :)").Err()
 }
 
 // readInput reads the json at path input data.
