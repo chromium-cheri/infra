@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54d55c71_46a9fd58",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-30T20:33:21Z",
+      "side": 1,
+      "message": "I use the google/subcommands because it\u0027s recommended in go/go-style/best-practices#complex-clis. Also I think it\u0027s simpler than maruel/subcommands.",
+      "parentUuid": "460b6b5e_1f600403",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "cea0416c8c60fa324c3e83c3ed2ec15bb96cf751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a43fb3_ce4ddf31",
         "filename": "go/src/infra/cros/cmd/k8s-management/metrics/main.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-30T19:52:33Z",
       "side": 1,
       "message": "Recommend s/Set/Register/ since Set is used for setters.",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "cea0416c8c60fa324c3e83c3ed2ec15bb96cf751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029bc63a_93c3ed84",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-30T20:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a43fb3_ce4ddf31",
       "range": {
         "startLine": 34,
         "startChar": 21,
