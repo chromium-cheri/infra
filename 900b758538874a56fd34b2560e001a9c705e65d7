@@ -16,6 +16,63 @@
       "message": "go.mod lgtm",
       "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3e922d_78e72eaa",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T20:08:27Z",
+      "side": 1,
+      "message": "Suggest inlining this function, it\u0027s only a few lines",
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04991cc3_72aebceb",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T20:08:27Z",
+      "side": 1,
+      "message": "You should pull this out to startPodPerf.  You pass in p and filter through multiple functions to get the podMetricsList, you can get podMetricsList in startPodPerf and pass that single arg through instead.",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4c1851_749ee025",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T20:08:27Z",
+      "side": 1,
+      "message": "nit: conventional to declare slice like\n\n var items []blah",
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
