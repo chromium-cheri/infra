@@ -6,7 +6,9 @@ package cros
 
 import (
 	"context"
+	"fmt"
 	"regexp"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -37,4 +39,25 @@ func releaseBuildPath(ctx context.Context, resource string, args *execs.RunArgs)
 		return "", errors.Reason("release build path: fail to read value from %s", r.Stdout).Err()
 	}
 	return parts[1], nil
+}
+
+// Uptime returns uptime of resource.
+func Uptime(ctx context.Context, resource string, args *execs.RunArgs) (*time.Duration, error) {
+	// Received value represent two parts where we interested in the first part.
+	//  E.g.: 683503.88 1003324.85
+	r := args.Access.Run(ctx, resource, "cat /proc/uptime")
+	if r.ExitCode != 0 {
+		return nil, errors.Reason("uptime: fail. exit:%d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	log.Debug(ctx, "Read value: %q.", r.Stdout)
+	p, err := regexp.Compile("([\\d.]{6,})[ ]{1,}([\\d.]{6,})")
+	if err != nil {
+		return nil, errors.Annotate(err, "uptime").Err()
+	}
+	parts := p.FindStringSubmatch(r.Stdout)
+	if len(parts) < 3 || parts[1] == "" {
+		return nil, errors.Reason("uptime: fail to read value from %s", r.Stdout).Err()
+	}
+	dur, err := time.ParseDuration(fmt.Sprintf("%ss", parts[1]))
+	return &dur, errors.Annotate(err, "get uptime").Err()
 }
