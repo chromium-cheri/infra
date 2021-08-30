@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ec1c3e_c32302f9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T19:44:30Z",
+      "side": 1,
+      "message": "nit: errors are logged as \n\n  `... %s\", err)`",
+      "range": {
+        "startLine": 85,
+        "startChar": 57,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "08a397500255e47bc7ad34bc3518ab007c81b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f666da35_bb173e53",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T19:44:30Z",
+      "side": 1,
+      "message": "please drop:\n1. It makes little sense to use it for regular HTML pages (unless you plan to fetch them using AJAX: the browser by itself would never send Authorization header checked by GoogleOAuth2Method).\n2. auth.GoogleOAuth2Method is generally \"deprecated\" in favor of openid.GoogleIDTokenAuthMethod (OAuth2 access tokens themselves are not deprecated, but they are intended to call Google APIs only, there\u0027s no production-grade way to check OAuth2 access tokens using public APIs, GoogleOAuth2Method depends on a non-production-grade API that may break at some point).",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 96
+      },
+      "revId": "08a397500255e47bc7ad34bc3518ab007c81b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3365c515_6c0d7a4c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-08-30T19:44:30Z",
+      "side": 1,
+      "message": "nit:\n\n  return router.NewMiddlewareChain(\n     auth.Authenticate(...),\n     templates.WithTemplates(...),\n     requireAuth,\n  )",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 94
+      },
+      "revId": "08a397500255e47bc7ad34bc3518ab007c81b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
