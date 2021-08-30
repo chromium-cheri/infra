@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7a8c7aa_73bb177c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:48:42Z",
+      "side": 1,
+      "message": "i think if you want it to make the type and drive by it",
+      "parentUuid": "d883d3de_de75bb07",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92e58516_6d9dad6a",
         "filename": "go/src/infra/cros/recovery/logger/metrics.go",
         "patchSetId": 15
@@ -137,6 +161,30 @@
       "side": 1,
       "message": "The field is called `FailReason` in Karte, and I am planning to use it to include more detailed messages for failures specifically. I am imagining that it will be used for things like error messages, stack traces, or include some other information blaming the component responsible for the failure.\n\nIf we want to include additional diagnostic information and track it at the action level, I think it would be best to add another field to the action proto in Karte.",
       "parentUuid": "92e58516_6d9dad6a",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b509fa8d_b6ae22e4",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:48:42Z",
+      "side": 1,
+      "message": "ok. i see. let hold on adding this field for now",
+      "parentUuid": "5be6b3ae_235ce2a3",
       "range": {
         "startLine": 58,
         "startChar": 0,

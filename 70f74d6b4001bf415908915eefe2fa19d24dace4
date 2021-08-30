@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037ae82d_e27385df",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:48:42Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "70f74d6b4001bf415908915eefe2fa19d24dace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dd7190_cb842cc1",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:48:42Z",
+      "side": 1,
+      "message": "i though we changed it to time.Time when changes for action?",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "70f74d6b4001bf415908915eefe2fa19d24dace4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
