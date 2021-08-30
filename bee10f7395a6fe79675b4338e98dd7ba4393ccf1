@@ -118,6 +118,30 @@
       },
       "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44ee824_69146b05",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T02:52:54Z",
+      "side": 1,
+      "message": "The idea is generate copy right before call exec functions.\n\nI am looking to the way to make it as separate param to the Exec to avoid extra manipulation of common context.",
+      "parentUuid": "574c50a3_286416fe",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "bee10f7395a6fe79675b4338e98dd7ba4393ccf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
