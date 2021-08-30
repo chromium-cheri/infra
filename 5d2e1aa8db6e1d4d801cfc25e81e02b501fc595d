@@ -16,6 +16,236 @@
       "message": "Moved to cros package to keep all ChromeOS related action under cros. ",
       "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bb4fae_797342d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Please say what the different parts are. Is it seconds and nanoseconds?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 77
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be93fb2e_1c511bf2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "To process the numbers, consider trimming the output to remove trailing whitespace, splitting on whitespace, taking the 0th entry, and then using Scanf to get an integer.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9e7034_51690a11",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Consider making this two cases so that it is more obvious that `part[1]` cannot panic.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf21227_68bc27a7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Please create a duration directly from the integer you parsed rather than creating a new duration string like \"10s\" and then parsing that.\n\nIf you want to keep this approach, please add a comment explaining it.",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae7848c_46f240a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Consider calling this \"path\". Also, it is kind of strange having a path constant that must end in `/`.\n\nConsider making this \"/var/lib/servod\" and adding in \"/\" as appropriate when concatenating.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57e1f2a_d7aacbd0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Discussion item (does not block this CL):\n\nI think we should think about a safe way to build shell fragments and possibly make a small library for it.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 111
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5241e1_994e482f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Please document that you are relying on shell glob expansion here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f558d191_72cfb039",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Same comment.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc4bd85_2a10ba02",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "This command is dangerous. Please extract it into a helper function and validate all the arguments.\n\nAlso, please add `-f` so that the command doesn\u0027t fail if there\u0027s nothing to do.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9e65c7_7bfde504",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T19:16:09Z",
+      "side": 1,
+      "message": "Why is this file in `/tmp` rather than somewhere in `/var`? Is it supposed to be cleared between reboots?",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
