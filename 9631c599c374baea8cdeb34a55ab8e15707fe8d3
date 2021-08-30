@@ -39,6 +39,30 @@
       },
       "revId": "9631c599c374baea8cdeb34a55ab8e15707fe8d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c6c71b_9a23a583",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-08-30T21:13:47Z",
+      "side": 1,
+      "message": "The permission to invoke handlers is set to APP.SELF so it is not possible to invoke it with any arbitrary modifier_id",
+      "parentUuid": "21c04a3e_547872b5",
+      "range": {
+        "startLine": 336,
+        "startChar": 46,
+        "endLine": 336,
+        "endChar": 57
+      },
+      "revId": "9631c599c374baea8cdeb34a55ab8e15707fe8d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
