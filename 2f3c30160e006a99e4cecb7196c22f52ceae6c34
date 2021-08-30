@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f98189_7811267b",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2455bdbc_4b7a1fc2",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cf5b75_c5e39b03",
@@ -169,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e412d63_17402479",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cf5b75_c5e39b03",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 5
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c8e507_ab4d168c",
@@ -182,6 +230,30 @@
       "writtenOn": "2021-08-30T16:44:02Z",
       "side": 1,
       "message": "Actions as we don\u0027t expect any other types here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08f49f3_c994951e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c8e507_ab4d168c",
       "range": {
         "startLine": 156,
         "startChar": 1,
