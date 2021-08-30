@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f835448_a29616f4",
+        "filename": "infra/tools/dockerbuild/concurrency.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-30T03:56:01Z",
+      "side": 1,
+      "message": "Yes...It\u0027s really weird and when I tried run it again it just failed.",
+      "parentUuid": "ef552f1d_9b14a7b7",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef61f56_eda79212",
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "Just to be clear, for \u0027remotes\u0027 will it just fetch the source from pypi.org, or fetch prebuilt wheels?\n\nIf the latter, this is something we should plan to change eventually, but I don\u0027t think we need to block this CL on it.",
       "parentUuid": "5a1cd868_bbc81fbc",
+      "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600fc60c_6fe8f323",
+        "filename": "infra/tools/dockerbuild/wheel_opencv_py3.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-08-30T03:56:01Z",
+      "side": 1,
+      "message": "For \u0027remotes\u0027, it will fetch the source from pypi.org. I agree we should fix it later. Add TODO in the generate_pyproject.py.",
+      "parentUuid": "0ea2cbf7_00d93496",
       "revId": "182ef03e6857ef7a2aac31721c4825cdce0bc067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
