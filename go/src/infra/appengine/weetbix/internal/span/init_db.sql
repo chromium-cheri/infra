@@ -112,3 +112,17 @@ INTERLEAVE IN PARENT AnalyzedTestVariants ON DELETE CASCADE;
 -- Used by finding most recent verdicts to calculate flakiness statistics.
 CREATE NULL_FILTERED INDEX VerdictsByTInvocationCreationTime
  ON Verdicts (Realm, TestId, VariantHash, InvocationCreationTime DESC);
+
+-- Bugs contains the bugs tracked by Weetbix, and the failures they
+-- are associated with.
+CREATE TABLE Bugs (
+    -- The LUCI Project this bug belongs to.
+    Project STRING(40) NOT NULL,
+    -- The bug. For monorail, the scheme is monorail/{project}/{numeric id}.
+    Bug STRING(255) NOT NULL,
+    -- The associated failure cluster. In future, the intent is to replace
+    -- this in favour of a failure association rule.
+    AssociatedClusterId STRING(MAX) NOT NULL,
+    -- The time the bug was last updated.
+    BugLastUpdated TIMESTAMP NOT NULL OPTIONS (allow_commit_timestamp=true)
+) PRIMARY KEY (Project, Bug);
