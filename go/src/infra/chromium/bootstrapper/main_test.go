@@ -137,6 +137,7 @@ func TestPerformBootstrap(t *testing.T) {
 					}`),
 				},
 			}
+			pkg.Refs["fake-version"] = "fake-instance-id"
 
 			cmd, err := performBootstrap(ctx, input, cipdRoot, "fake-output-path")
 
@@ -161,7 +162,16 @@ func TestPerformBootstrap(t *testing.T) {
 									"ref": "fake-ref",
 									"id": "fake-revision"
 								}
-							]
+							],
+							"exe": {
+								"cipd": {
+									"server": "https://chrome-infra-packages.appspot.com",
+									"package": "fake-package",
+									"requested_version": "fake-version",
+									"actual_version": "fake-instance-id"
+								},
+								"cmd": ["fake-exe"]
+							}
 						},
 						"foo": "bar"
 					}
