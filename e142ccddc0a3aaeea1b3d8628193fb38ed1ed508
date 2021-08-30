@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b49484c4_6f7e15e8",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-header.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-08-30T22:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5234254e_e4abbcc4",
+      "revId": "e142ccddc0a3aaeea1b3d8628193fb38ed1ed508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39096e33_2d847b1b",
         "filename": "appengine/monorail/static_src/reducers/userV0.js",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-30T22:12:44Z",
       "side": 1,
       "message": "Ooh, subtle thing that was missed, great job debugging this!",
+      "revId": "e142ccddc0a3aaeea1b3d8628193fb38ed1ed508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0be9fa8_281c625c",
+        "filename": "appengine/monorail/static_src/reducers/userV0.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1429713
+      },
+      "writtenOn": "2021-08-30T22:47:45Z",
+      "side": 1,
+      "message": "I can\u0027t take full credit for this, Andrew and Dave helped me a lot!",
+      "parentUuid": "39096e33_2d847b1b",
       "revId": "e142ccddc0a3aaeea1b3d8628193fb38ed1ed508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
