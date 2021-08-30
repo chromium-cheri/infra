@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07759408_87e78cd7",
+        "filename": "go/src/infra/cros/recovery/logger/helpers_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T22:48:38Z",
+      "side": 1,
+      "message": "This callback is overkill, KISS, YAGNI, etc.\n\nLooks like all you need is a fake that accumulates into a map[level string][]string",
+      "revId": "f31cf1b63e1cd60f39daf3d155d94d4468d30535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c55a2bb_fb96dc3c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T22:48:38Z",
+      "side": 1,
+      "message": "fix",
+      "range": {
+        "startLine": 184,
+        "startChar": 3,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "f31cf1b63e1cd60f39daf3d155d94d4468d30535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640e1e15_32f823d6",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T22:48:38Z",
+      "side": 1,
+      "message": "This is unnecessary I think, as you already have paren+newline",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "f31cf1b63e1cd60f39daf3d155d94d4468d30535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5caf32_d8ff6aa7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T22:48:38Z",
+      "side": 1,
+      "message": "You can put newlines in raw strings.",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "f31cf1b63e1cd60f39daf3d155d94d4468d30535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97457d4_621cb5c9",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T22:48:38Z",
+      "side": 1,
+      "message": "closing paren should be at same level as opening.",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "f31cf1b63e1cd60f39daf3d155d94d4468d30535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
