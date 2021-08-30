@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc47b2ff_53d8009e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-30T23:07:30Z",
+      "side": 1,
+      "message": "discard this change?\n\nwe actually follows the order of:\n\ndefault go packages\nluci/google go packages\ninfra own packages",
+      "revId": "eff89cb5b1a67e7a3db2047ec12d3b00b1c721ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ca6ead_e44f8602",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-08-30T23:07:30Z",
+      "side": 1,
+      "message": "could we return the config also in GetChromeOSDeviceDataResponse?\n\nGetChromeOSDeviceData {\n...\nbool respect_automated_schedulable_labels \u003d x\n}\n\nso caller read this config instead of checking whether schedulalabels is empty.\n\nIt\u0027s recommended to have a clear bool indicator than checking whether a string is empty or not.",
+      "range": {
+        "startLine": 840,
+        "startChar": 16,
+        "endLine": 840,
+        "endChar": 34
+      },
+      "revId": "eff89cb5b1a67e7a3db2047ec12d3b00b1c721ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
