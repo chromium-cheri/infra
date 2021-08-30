@@ -6,8 +6,11 @@ create {
       version: "1.2.11"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:zlib:zlib"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
