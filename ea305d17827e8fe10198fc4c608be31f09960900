@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3ebe35_8d9b0e5a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-30T04:09:59Z",
+      "side": 1,
+      "message": "Good point! Thanks. Let me reorder...",
+      "parentUuid": "edc67047_a8564e2d",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 15
+      },
+      "revId": "ea305d17827e8fe10198fc4c608be31f09960900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "703c8c3a_72ed9c09",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-27T18:08:48Z",
       "side": 1,
       "message": "what does double mean here?",
+      "range": {
+        "startLine": 15,
+        "startChar": 85,
+        "endLine": 15,
+        "endChar": 91
+      },
+      "revId": "ea305d17827e8fe10198fc4c608be31f09960900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65d0898_05b2330b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-30T04:09:59Z",
+      "side": 1,
+      "message": "An object to stand in for a real object in a test. See go/tott/296 for more.",
+      "parentUuid": "703c8c3a_72ed9c09",
       "range": {
         "startLine": 15,
         "startChar": 85,
