@@ -33,6 +33,24 @@
       "message": "I guess we don\u0027t need this now?",
       "revId": "8a49b6cc06811f31fdba42c8a5125756ae9aa6d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438d725b_f207af85",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/step_status_transitions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-08-30T15:46:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60ee94b_45115096",
+      "revId": "8a49b6cc06811f31fdba42c8a5125756ae9aa6d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
