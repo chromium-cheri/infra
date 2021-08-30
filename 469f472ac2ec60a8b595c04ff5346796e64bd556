@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33c6f6d_e0635424",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608ac1cf_0dbd82a3",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Avoid naked returns\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#named-result-parameters",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d1668f_97a62049",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Usage line should contain flags and arguments",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a91b19_a386bc5a",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Better to print to stdout?",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a7b472_d6bb1008",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Avoid putting important logic in defer since it makes the function read backwards (use defer for cleaning up resources). Exaggerated example:\n\n func foo() {\n  doThing1()\n  doThing2()\n  doThing3()\n  doThing4()\n }\n\n func bar() {\n  defer doThing4() // bad\n  defer doThing3()\n  defer doThing2()\n  defer doThing1()\n }",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7b516c_9ec91288",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Suggest moving the creation of req into a helper function.\n\n req, err :\u003d makeProvisionInput(c.inputPath)",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c332d4_5750abc0",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "reword\n\nerrgroup returns the first error but doesn\u0027t stop execution of other goroutines.",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d03e8e_4f435641",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Don\u0027t need comment for this.",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea73d40c_0fa4db2e",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Since Unmarshal takes a file/reader, you should open a file and pass it in, rather than open file as reader, read to bytes, wrap bytes in reader, and then unmarshal.",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d409a39_eec12537",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "You also need to explicitly Close() and handle the error.\n\ngo/ayacrc#closing-write",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5040b8f_1a77edea",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Should be a function not a method.  This doesn\u0027t use c at all.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee642c1_e2ac5e9b",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Suggest ifaces, just faces is weird.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 6
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0995c581_b6cd528d",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "no @",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575b6016_42fcfc0f",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "s/ork/work",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbd242d_91fecba7",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-08-30T21:51:38Z",
+      "side": 1,
+      "message": "Recommend moving the logging to the caller.  Adding logging to low level helpers often pollutes the log with messages that are hard to track down where they get called.",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
