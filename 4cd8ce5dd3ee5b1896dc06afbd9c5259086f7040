@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb9dde9_727207db",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T00:20:24Z",
+      "side": 1,
+      "message": "please rollback changes. \ngolang is allow to have single typr for list of incoming params",
+      "range": {
+        "startLine": 26,
+        "startChar": 39,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "4cd8ce5dd3ee5b1896dc06afbd9c5259086f7040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
