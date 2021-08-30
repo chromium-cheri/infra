@@ -1,29 +1,8 @@
-create {
-  platform_re: "linux-.*|mac-.*"
 
-  source {
-    url {
-      download_url: "https://curl.se/download/curl-7.59.0.tar.gz"
-      version: "7.59.0"
-    }
-    patch_version: "chromium.3"
-    unpack_archive: true
-  }
-
-  build {
-    dep: "static_libs/libidn2"
-    dep: "static_libs/zlib"
-  }
-}
-
-create {
-  platform_re: "linux-.*"
-
-  build {
-    dep: "static_libs/libidn2"
-    dep: "static_libs/openssl"
-    dep: "static_libs/zlib"
-  }
-}
-
-upload { pkg_prefix: "static_libs" }
+›
+linux-.*|mac-.*"_"5
++https://curl.se/download/curl-7.59.0.tar.gz7.59.00J
+chromium.3Rcpe:/a:curl_project:curl*'static_libs/libidn2static_libs/zlib
+d
+linux-.*"Rcpe:/a:curl_project:curl*<static_libs/libidn2static_libs/opensslstatic_libs/zlib
+static_libs
