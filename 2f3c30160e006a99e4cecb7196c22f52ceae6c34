@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c573aa_31b1e64c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df03ca4d_16e85290",
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a7cf4c_7b94fff8",
@@ -71,6 +89,30 @@
       "writtenOn": "2021-08-30T16:44:02Z",
       "side": 1,
       "message": "nit: can we make it just reason/details or add another field to tell why action created aor if the action status is skipped? we can talk about it separate",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be6b3ae_235ce2a3",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:20:22Z",
+      "side": 1,
+      "message": "The field is called `FailReason` in Karte, and I am planning to use it to include more detailed messages for failures specifically. I am imagining that it will be used for things like error messages, stack traces, or include some other information blaming the component responsible for the failure.\n\nIf we want to include additional diagnostic information and track it at the action level, I think it would be best to add another field to the action proto in Karte.",
+      "parentUuid": "92e58516_6d9dad6a",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -163,6 +205,30 @@
       "writtenOn": "2021-08-30T16:44:02Z",
       "side": 1,
       "message": "Create based on http://go/aip/133",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 7
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bf6692_ae8c6dab",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:20:22Z",
+      "side": 1,
+      "message": "AIP doesn\u0027t really apply here, this isn\u0027t an RPC interface. Fixed.",
+      "parentUuid": "e342db72_8c9f4b1f",
       "range": {
         "startLine": 165,
         "startChar": 1,
