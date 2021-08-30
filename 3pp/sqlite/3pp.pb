@@ -6,8 +6,11 @@ create {
       version: "3.19.3"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:sqlite:sqlite"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
