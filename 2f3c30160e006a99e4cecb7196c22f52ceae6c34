@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d883d3de_de75bb07",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-08-30T17:22:19Z",
+      "side": 1,
+      "message": "I want to keep the names of the constants \"time ascending\" and \"time descending\". I think having a boolean that controls whether the order is \"normal\" or \"reversed\" is sort of confusing, and is likely to lead to mistakes in code using this interface. What do you think?",
+      "parentUuid": "d0a7cf4c_7b94fff8",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "2f3c30160e006a99e4cecb7196c22f52ceae6c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e58516_6d9dad6a",
