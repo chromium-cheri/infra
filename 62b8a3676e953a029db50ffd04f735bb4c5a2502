@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52759325_e90d2741",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466a7aaf_78687b62",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7dc18b0_5c92a1db",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-27T21:42:33Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a50e9dd_056c4367",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7dc18b0_5c92a1db",
       "range": {
         "startLine": 43,
         "startChar": 10,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a9243e9_21187cb0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:34:26Z",
+      "side": 1,
+      "message": "yes, that is from labstation repair. Keeping in cros as if we will need it for any other devices from ChromeOS devices we can reuse.",
+      "parentUuid": "9fe4396e_686b92ce",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c858d9b2_1677e3e1",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
         "patchSetId": 7
@@ -77,6 +143,24 @@
       "writtenOn": "2021-08-27T21:42:33Z",
       "side": 1,
       "message": "Recommend to rename it to something like validateUptime, so we don\u0027t have to change the func name in the future if the threshold(6 hours changes). You can put 6 hours in doc-string though.",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59011253_7b7fa74b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:34:26Z",
+      "side": 1,
+      "message": "done. Add todo to extract 6 hour to arguments. so we can keep it by default and later manage it by plan.",
+      "parentUuid": "c858d9b2_1677e3e1",
       "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +178,24 @@
       "writtenOn": "2021-08-27T21:42:33Z",
       "side": 1,
       "message": "This comment applies to all exec here, we should return a boolean instead depends on error to determine a true/false condition, and it also make it hard to differentiate a false condition and a actual error.",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a29cffc_56388795",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T18:34:26Z",
+      "side": 1,
+      "message": "That is normal approach to determine if we fail or not. If fail then we have error, if not then we do not have error which mean we succeed.\n\nIf we have some but it not related to the answer then just log it and process with no error for the case.",
+      "parentUuid": "e8c55ccb_47b7ad26",
       "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
