@@ -1,69 +1,18 @@
-create {
-  verify { test: "python_test.py" }
-  source { patch_version: "chromium.39" }
-}
 
-create {
-  platform_re: "linux-.*|mac-.*"
-  source {
-    # Python 2 is officially done, and 2.7.18 is the last official release.
-    url {
-      download_url: "https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz"
-      version: "2.7.18",
-      extension: ".tgz"
-    }
-    unpack_archive: true
-    patch_dir: "patches"
-  }
-  build {
-    tool: "build_support/pip_bootstrap"
-    tool: "tools/autoconf"
-    tool: "tools/sed"            # Used by python's makefiles
-  }
-}
+7"#Jchromium.39Rcpe:/a:python:python:
+python_test.py
+º
+linux-.*|mac-.*"m"J
+:https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz2.7.18.tgz0BpatchesRcpe:/a:python:python*8build_support/pip_bootstraptools/autoconf	tools/sed
+±
+mac-.*",BpatchesBmac_patchesRcpe:/a:python:python*ystatic_libs/bzip2static_libs/ncursesstatic_libs/opensslstatic_libs/readlinestatic_libs/sqlitestatic_libs/zlib
+¯
+linux-.*"Rcpe:/a:python:python*Šstatic_libs/bzip2static_libs/ncursesstatic_libs/opensslstatic_libs/readlinestatic_libs/sqlitestatic_libs/zlibstatic_libs/nsl
+€
 
-create {
-  platform_re: "mac-.*"
-  source {
-    patch_dir: "patches"
-    patch_dir: "mac_patches"
-  }
-  build {
-    dep: "static_libs/bzip2"
-    dep: "static_libs/ncurses"
-    dep: "static_libs/openssl"
-    dep: "static_libs/readline"
-    dep: "static_libs/sqlite"
-    dep: "static_libs/zlib"
-  }
-}
+windows-.*""
 
-create {
-  platform_re: "linux-.*"
-  build {
-    dep: "static_libs/bzip2"
-    dep: "static_libs/ncurses"
-    dep: "static_libs/openssl"
-    dep: "static_libs/readline"
-    dep: "static_libs/sqlite"
-    dep: "static_libs/zlib"
-
-    # On Linux, we need to explicitly build libnsl; on other platforms, it is
-    # part of 'libc'.
-    dep: "static_libs/nsl"
-  }
-}
-
-create {
-  platform_re: "windows-.*"
-  source { script { name: "fetch.py" } }
-  build {
-    tool: "build_support/pip_bootstrap"
-    tool: "tools/lessmsi"
-
-    install: "install_win.sh"
-  }
-  verify { test: "python_test.py" }
-}
-
-upload { pkg_prefix: "tools" }
+fetch.pyRcpe:/a:python:python*<
+install_win.shbuild_support/pip_bootstraptools/lessmsi:
+python_test.py
+tools
