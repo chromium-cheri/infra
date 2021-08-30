@@ -1,0 +1,10 @@
+package: chromiumos/infra/cros-provisioning/${platform}
+description: Cros-provisioning manage provision of the DUT fro ChromeOS devices.
+platforms:
+  - linux-amd64
+go_packages:
+  - infra/cros/cmd/provisioning
+root: ../../go/bin
+data:
+  - file: cros-provisioning${exe_suffix}
+  - version_file: .versions/cros-provisioning${exe_suffix}.cipd_version
