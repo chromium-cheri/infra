@@ -16,6 +16,459 @@
       "message": "Otabek, this is the CL for servo USB verifier. Sending this WIP update to you. This is almost ready for review. ",
       "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa68092_3ef8d92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please rebase",
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de892150_b6cb03cd",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please rollback it as not related to your task",
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d2e25e_93f2e8d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "Let first extract al audit verifiers to the separate section audit and import only single function in exec only. (like i created file cros.go)",
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d97023_68b6514c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please incline code like \n```\nif _, err :\u003d servo.ServodCallSet(ctx, args, \"image_usbkey_direction\", \"dut_sees_usbkey\"); err !\u003d nil {\n...\n}\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 16
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49870742_5ecf9090",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please use usb-key or usb-drive to tell clean that you talking about device connected and not bout connection",
+      "range": {
+        "startLine": 90,
+        "startChar": 39,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc579a2d_8700c23e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please inline code \n```\nr :\u003d args.Access.Run(ctx, args.DUT.Name, \"ls /dev/sd[a-z]\")\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f243f5d6_8c0846f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "did not  find any USB-keys connected to the DUT as we checked that DUT is up",
+      "range": {
+        "startLine": 97,
+        "startChar": 49,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f61725_475c86b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "r.Stdout mostly return with last new line char so we need check if p is empty to reduce possibility of errors.\n\nof we can trim Stdout before split",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 9
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c229e07_d73031ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "//TODO(user or but): ....\n\nexample \n//TODO(otabek@): ....\n//TODO(b:9999999): ....",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 11
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef604ac_f9108c42",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please print if fail to tell that usb-path checked and it was wrong.",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 4
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6dcca3_1a7af258",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please use resourceName as standard",
+      "range": {
+        "startLine": 117,
+        "startChar": 62,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ea626f_055977b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please extract as constant",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 66
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775eebdc_c6dace2b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "not related to this CL: but we have limitation of running command to 1 hour. so probaly we need to sync about that here. maybe create additional Api for long running tasks and set default to 1 minute. we can talk separate and file separate bug for that.",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b050be0_131bd5cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "not sure but i see that mostly we use usb-key (with dash)",
+      "range": {
+        "startLine": 132,
+        "startChar": 24,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946e4f72_d9cd13c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "servo-host",
+      "range": {
+        "startLine": 137,
+        "startChar": 53,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd2ed51_dc61a1f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "Upper case",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 5
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963f0c39_b903df12",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "probably we need make some method to check is_up and provisde the name of resource there",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1032ea0_000b7704",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "please print the er from checkin the DUT is up",
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac64514b_4903bba6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "i think it has to be servo-host",
+      "range": {
+        "startLine": 164,
+        "startChar": 42,
+        "endLine": 164,
+        "endChar": 55
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11599a73_7d9072d9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "i think if we fail because timeout we need set needs_replacement which will not work in this case? maybe set state before react to the error?\n\nneed re-think it",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 40
+      },
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68703de6_6fb1863c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-30T16:30:48Z",
+      "side": 1,
+      "message": "let use cros-exec functions",
+      "revId": "73615b79a47b782fd5b38774f3b7b1c86edda1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
