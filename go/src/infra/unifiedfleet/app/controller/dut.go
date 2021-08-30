@@ -9,15 +9,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/golang/protobuf/proto"
-	"go.chromium.org/chromiumos/infra/proto/go/device"
-	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/gae/service/datastore"
-	"google.golang.org/genproto/protobuf/field_mask"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-
 	iv2api "infra/appengine/cros/lab_inventory/api/v1"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
@@ -31,6 +22,15 @@ import (
 	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
 	"infra/unifiedfleet/app/util/osutil"
+
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/infra/proto/go/device"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/genproto/protobuf/field_mask"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 const (
@@ -833,6 +833,10 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
+	schedulableLabels, err := getSchedulableLabels(ctx, machine)
+	if err != nil {
+		logging.Warningf(ctx, "SchedulableLabels not found. Error: %s", err)
+	}
 	data := &ufspb.ChromeOSDeviceData{
 		LabConfig:           lse,
 		Machine:             machine,
@@ -840,6 +844,7 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 		ManufacturingConfig: mfgConfig,
 		HwidData:            hwidData,
 		DutState:            dutState,
+		SchedulableLabels:   schedulableLabels,
 	}
 	dutV1, err := osutil.AdaptToV1DutSpec(data)
 	if err != nil {
@@ -896,6 +901,17 @@ func getHwidData(ctx context.Context, inv2Client external.CrosInventoryClient, i
 	proto.UnmarshalText(s, &hwidData)
 	logging.Debugf(ctx, "InvV2 hwid data:\n %+v\nUFS hwid data:\n %+v ", resp, &hwidData)
 	return &hwidData, err
+}
+
+// getSchedulableLabels gets Swarming schedulable labels based on DutAttributes
+// from UFS datastore. The feature will be turned off by default based on
+// the enable_boxster_label flag.
+func getSchedulableLabels(ctx context.Context, machine *ufspb.Machine) ([]string, error) {
+	boxsterLabelCfg := config.Get(ctx).GetEnableBoxsterLabels()
+	if !boxsterLabelCfg {
+		return nil, nil
+	}
+	return nil, status.Errorf(codes.Unimplemented, "getSchedulableLabels not yet implemented")
 }
 
 func getInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {
