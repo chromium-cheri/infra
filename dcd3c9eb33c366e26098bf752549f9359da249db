@@ -92,6 +92,30 @@
       },
       "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c08cc3_0f1d2b1b",
+        "filename": "recipes/recipe_modules/infra_checkout/examples/try.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-08-31T22:14:19Z",
+      "side": 1,
+      "message": "git cl format really wants to use this styling. I tried to reformat it by hand, but git cl format would override it. Only other option is not to run git cl format",
+      "parentUuid": "1c5a188c_b80d2b10",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 79
+      },
+      "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
