@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89ad0a5f_95547a1c",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-31T23:26:17Z",
+      "side": 1,
+      "message": "Agree with Patrick, lets start with what we absolutely require for MVP.\n\nWhether this table evolves into the other, or a different table is needed at some point doesn\u0027t seem too important to me.",
+      "parentUuid": "4d60a3fa_bfc3f3db",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b538dfc3_3f959123",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 1
@@ -67,6 +85,30 @@
       "writtenOn": "2021-08-31T06:11:40Z",
       "side": 1,
       "message": "Not sure if we need this, we should discuss the bug update logic we want to implement for the MVP. I\u0027m thinking of only providing bug updates when we file or change priority, rather than on a time-based interval.\n\nIn this case, we might want:\n\n-- True if user overrode priority. Prevents further bug priority updates by Weetbix.\nIsPriorityOverridden BOOL NOT NULL,\n-- Last priority set by Weetbix. Used to detect if priority updates need to be applied.\nPriority INT64 NOT NULL,",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 75
+      },
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb22b5f_5f0e4eff",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-08-31T23:26:17Z",
+      "side": 1,
+      "message": "For MVP I want to avoid duplicating any state from monorail into the database.  Let\u0027s just plan on scanning all of the bugs every hour or so and not try to optimize that.\n\nI suspect this will perform well enough for the final system as well, it would be better if we don\u0027t have any state that can get out of sync with Monorail.",
+      "parentUuid": "b538dfc3_3f959123",
       "range": {
         "startLine": 126,
         "startChar": 0,
