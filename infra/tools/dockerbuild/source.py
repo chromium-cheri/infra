@@ -301,6 +301,7 @@ Repository._DOWNLOAD_MAP['url'] = _download_url
 
 def _download_pypi_archive(fd, meta):
   name, version = meta
+  return ""
 
   url = 'https://pypi.org/pypi/%s/%s/json' % (name, version)
   content = util.download_json(url)
