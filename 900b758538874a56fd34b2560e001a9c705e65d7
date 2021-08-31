@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c88d966_2af7f9e0",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-31T00:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3e922d_78e72eaa",
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04991cc3_72aebceb",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "558b3899_a701ce67",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-31T00:23:15Z",
+      "side": 1,
+      "message": "But we need to call `p.List(...)` in each of the loop to refresh the list. Seems we cannot move it out of the loop.",
+      "parentUuid": "04991cc3_72aebceb",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f4c1851_749ee025",
         "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
         "patchSetId": 1
@@ -71,6 +113,24 @@
       "writtenOn": "2021-08-30T20:08:27Z",
       "side": 1,
       "message": "nit: conventional to declare slice like\n\n var items []blah",
+      "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19318f5e_2945301e",
+        "filename": "go/src/infra/cros/cmd/k8s-management/metrics/pod_perf_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-08-31T00:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f4c1851_749ee025",
       "revId": "900b758538874a56fd34b2560e001a9c705e65d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
