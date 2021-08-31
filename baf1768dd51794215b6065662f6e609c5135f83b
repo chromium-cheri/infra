@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73da64e3_55adbcc3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "If we return nil here, does that means it will require a reboot?",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5205b378_25836333",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "The message seems confusing here, assuming you want \"no kernel boot priority change: reboot does not required\"",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e09096_3fae75f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "nit: IsKernelPriorityChanged check if kernel priority changed and is waiting for reboot to apply the change.",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03e1c36_6a1844db",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "Annotate?",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0c6828_87fbe457",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "nit: use term \"is kernel priority changed\"",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eac622e_5b33dc3c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-08-31T19:06:37Z",
+      "side": 1,
+      "message": "nit: use term \"is kernel priority changed\"",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
