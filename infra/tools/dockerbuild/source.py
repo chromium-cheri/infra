@@ -243,6 +243,7 @@ class Repository(object):
       util.LOGGER.debug('Downloading source to: [%s]', path)
       with open(path, 'wb') as fd:
         filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
+        fd.close()
 
       # Move the downloaded "file" into the package under its download name and
       # package it.
