@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e219196_f0ed9e85",
+        "filename": "go/src/infra/appengine/weetbix/frontend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T04:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad8e396_2399ebcb",
+      "revId": "08a397500255e47bc7ad34bc3518ab007c81b3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99ec1c3e_c32302f9",

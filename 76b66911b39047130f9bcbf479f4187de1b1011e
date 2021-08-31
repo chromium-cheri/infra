@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75766dfd_60121658",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T04:52:59Z",
+      "side": 1,
+      "message": "Yeah, both the LUCI config module (to cache the config) and the encryptedcookies module (to store the auth sessions, see line 26) require it.",
+      "parentUuid": "7682d6ac_0e6b3441",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "76b66911b39047130f9bcbf479f4187de1b1011e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1deb3e68_7ab481b7",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-31T04:41:27Z",
       "side": 1,
       "message": "Looks like this code is temporary. So probably add a TODO for removing it eventually?",
+      "revId": "76b66911b39047130f9bcbf479f4187de1b1011e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f088a93a_6c8a8c92",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T04:52:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1deb3e68_7ab481b7",
       "revId": "76b66911b39047130f9bcbf479f4187de1b1011e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
