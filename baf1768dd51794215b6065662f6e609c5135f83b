@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2a95c6_c56c7f8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "right i need just return error here to prevent reboot by this reason.\nGood catch.",
+      "parentUuid": "73da64e3_55adbcc3",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5205b378_25836333",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-31T19:06:37Z",
       "side": 1,
       "message": "The message seems confusing here, assuming you want \"no kernel boot priority change: reboot does not required\"",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1390e13_d370da8a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5205b378_25836333",
       "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07f273f_c0e922c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e09096_3fae75f4",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f03e1c36_6a1844db",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-08-31T19:06:37Z",
       "side": 1,
       "message": "Annotate?",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3e961e_16b38c5c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f03e1c36_6a1844db",
       "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb316d21_9ab0d9b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0c6828_87fbe457",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eac622e_5b33dc3c",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-08-31T19:06:37Z",
       "side": 1,
       "message": "nit: use term \"is kernel priority changed\"",
+      "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e000b_5b7a7e58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/kernel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eac622e_5b33dc3c",
       "revId": "baf1768dd51794215b6065662f6e609c5135f83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
