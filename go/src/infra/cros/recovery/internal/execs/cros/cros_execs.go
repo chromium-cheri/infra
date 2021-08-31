@@ -132,6 +132,20 @@ func matchSerialNumberToInvExec(ctx context.Context, args *execs.RunArgs, action
 	return nil
 }
 
+// hasKernelBootPriorityChangeExec checks if kernel priority changed and waiting for reboot.
+func hasKernelBootPriorityChangeExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	yes, err := IsKernelPriorityChanged(ctx, args.DUT.Name, args.Access)
+	if err != nil {
+		// If we cannot read priorities the just print and we cannot say that we have kernel updates.
+		log.Debug(ctx, "Kernel boot priority changed: failed %s.", err)
+		return nil
+	}
+	if !yes {
+		return errors.Reason("kernel boot priority changed: does not required reboot").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -141,4 +155,5 @@ func init() {
 	execs.Register("cros_is_not_in_dev_mode", isNotInDevModeExec)
 	execs.Register("cros_match_hwid_to_inventory", matchHWIDToInvExec)
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
+	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 }
