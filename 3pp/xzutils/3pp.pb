@@ -6,8 +6,11 @@ create {
       version: "5.2.4"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:t1utils_project:t1utils"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
