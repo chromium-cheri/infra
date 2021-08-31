@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be7e3a56_8f500a8b",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T06:11:40Z",
+      "side": 1,
+      "message": "I think of this as the minimal version of that table.\n\nThe differences are:\n- We substitute the UUID with the bug ID. I was considering doing that in the main design anyway as having a meaningful ID is more useful than having some random value^.\n- Instead of the failure association rules, we just include AssociatedClusterId for now. I was considering adding such a field to the design anyway (it would allow the speed of matching to be improved if the failure association rule exactly matched the cluster definition, by skipping evaluation of the failure association rules if an equivalent AssociatedClusterId was present and its corresponding algorithm was supported). In this minimal version, we start by only supporting that special case and can expand to the general case over time.\n- We drop the index, as we don\u0027t need it for now.\n\n^ While this ID (30+ bytes?) is longer than the proposed UUID (16 bytes), in theory it is easy to compress in the Clustering State table if we care about size because of the repeated monorail/{monorail_project}/ components. Also, we aren\u0027t implementing that part of the clustering system yet so I don\u0027t want to overcomplicate things.",
+      "parentUuid": "c83da469_b0061671",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b538dfc3_3f959123",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T06:11:40Z",
+      "side": 1,
+      "message": "Not sure if we need this, we should discuss the bug update logic we want to implement for the MVP. I\u0027m thinking of only providing bug updates when we file or change priority, rather than on a time-based interval.\n\nIn this case, we might want:\n\n-- True if user overrode priority. Prevents further bug priority updates by Weetbix.\nIsPriorityOverridden BOOL NOT NULL,\n-- Last priority set by Weetbix. Used to detect if priority updates need to be applied.\nPriority INT64 NOT NULL,",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 75
+      },
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3bffe1d_3cba525f",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 1
