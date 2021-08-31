@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513fbf0f_e67a2064",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2bb4fae_797342d3",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 77
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be93fb2e_1c511bf2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-30T19:16:09Z",
       "side": 1,
       "message": "To process the numbers, consider trimming the output to remove trailing whitespace, splitting on whitespace, taking the 0th entry, and then using Scanf to get an integer.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69d9499_328ddeef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "not follow you. why not just read and get your part from result?",
+      "parentUuid": "be93fb2e_1c511bf2",
       "range": {
         "startLine": 53,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd029093_9210ac07",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "dropping part[1] as over check. if we have lest with two elements that mean we have value.",
+      "parentUuid": "4a9e7034_51690a11",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf21227_68bc27a7",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4df001_8ad0e629",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "the time is in float format and time can parse it on fly. so why do i need to parse it to convert again.\n\nAdded comment",
+      "parentUuid": "dcf21227_68bc27a7",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 61
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae7848c_46f240a5",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-08-30T19:16:09Z",
       "side": 1,
       "message": "Consider calling this \"path\". Also, it is kind of strange having a path constant that must end in `/`.\n\nConsider making this \"/var/lib/servod\" and adding in \"/\" as appropriate when concatenating.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53f9001_88e610aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae7848c_46f240a5",
       "range": {
         "startLine": 22,
         "startChar": 1,
@@ -179,6 +299,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e0a5c7_65c7a6fd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "I think that is redundant. As any reading from remote host is but execute remove command and read the values. We always relay to remote tool and execution and read values.",
+      "parentUuid": "ec5241e1_994e482f",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4d892a_e22ce515",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "For that we are doing actions and then will self safe to use.",
+      "parentUuid": "f57e1f2a_d7aacbd0",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 111
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f558d191_72cfb039",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-08-30T19:16:09Z",
       "side": 1,
       "message": "Same comment.",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbd3c3d_b9bf354d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f558d191_72cfb039",
       "range": {
         "startLine": 45,
         "startChar": 24,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9769c3_92ead139",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "If there nothing to remove then it should not called or action will be marked as allow to fail.",
+      "parentUuid": "5fc4bd85_2a10ba02",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9e65c7_7bfde504",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-08-30T19:16:09Z",
       "side": 1,
       "message": "Why is this file in `/tmp` rather than somewhere in `/var`? Is it supposed to be cleared between reboots?",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 36
+      },
+      "revId": "5d2e1aa8db6e1d4d801cfc25e81e02b501fc595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc090d45_f909883c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labstation_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T02:56:29Z",
+      "side": 1,
+      "message": "That is what we have, i just follow the exieting logic. after migrating we can adjust it.",
+      "parentUuid": "dc9e65c7_7bfde504",
       "range": {
         "startLine": 97,
         "startChar": 21,
