@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d60a3fa_bfc3f3db",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-08-31T06:22:50Z",
+      "side": 1,
+      "message": "For clarity, with\n\u003e corresponding algorithm was supported\nI mean that the version of the clustering algorithm used to generate the cluster ID for the bug still exists in the system, so can be run against incoming test results to identify the cluster IDs of those test results as well.\n\nThen finding the bug cluster(s) for a test result is a simple (hash-table) lookup. We only need to evaluate failure association rules for bug where the rule does not have a corresponding (algorithm-defined) cluster ID. E.g. because the bug was manually created or the failure association rule were widened or narrowed from its original definition.",
+      "parentUuid": "be7e3a56_8f500a8b",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b538dfc3_3f959123",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 1
