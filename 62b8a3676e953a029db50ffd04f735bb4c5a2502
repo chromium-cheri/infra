@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff4abf29_dc54eaec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T15:58:02Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/base_servohost.py;l\u003d388",
+      "parentUuid": "c93b74ec_df0386ef",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c858d9b2_1677e3e1",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
         "patchSetId": 7
@@ -232,6 +250,24 @@
       "side": 1,
       "message": "Right, but in here you may have a real error when calling uptime() (e.g. the uptime on OS is broken), which is different than the expected error(uptime is less than 6 hours). Or we don\u0027t care here because in either case we will not reboot?",
       "parentUuid": "3a29cffc_56388795",
+      "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de9c211_3d48661d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/labstation_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-08-31T15:58:02Z",
+      "side": 1,
+      "message": "if we have real error then we fail which mean we will not reboot. Right.",
+      "parentUuid": "2314fb99_5ad2b980",
       "revId": "62b8a3676e953a029db50ffd04f735bb4c5a2502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
