@@ -9,10 +9,11 @@ create {
     }
     patch_dir: "patches"
     patch_version: "chromium.3"
+    cpe_base_address: "cpe:/a:virtualenv:virtualenv"
   }
-  build {}
+  build {
+  }
 }
-
 upload {
   pkg_prefix: "tools"
   universal: true
