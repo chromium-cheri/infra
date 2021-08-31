@@ -339,8 +339,8 @@ Repository._DOWNLOAD_MAP['pypi_archive'] = _download_pypi_archive
 
 def _download_local(fd, meta):
   basename = os.path.basename(meta)
-  with tarfile.open(mode='w:bz2', fileobj=fd) as tf:
-    tf.add(meta, arcname=basename)
+  #with tarfile.open(mode='w:bz2', fileobj=fd) as tf:
+  #  tf.add(meta, arcname=basename)
   return '%s.tar.bz2' % (basename,)
 
 
