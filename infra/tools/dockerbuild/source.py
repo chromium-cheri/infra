@@ -325,7 +325,8 @@ def _download_pypi_archive(fd, meta):
   url = entry['url']
   util.LOGGER.debug('Downloading package %r @ %r from PyPi: %s',
                     name, version, url)
-  filename = util.download_to(url, fd, hash_obj=hash_obj)
+  #filename = util.download_to(url, fd, hash_obj=hash_obj)
+  filename = ""
 
   if hash_obj:
     download_hash = hash_obj.hexdigest().lower()
