@@ -6,6 +6,8 @@ package dut
 
 import (
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/satlab/internal/components/dut/shivas"
+	"infra/cros/cmd/satlab/internal/site"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/errors"
@@ -25,6 +27,9 @@ var UpdateDUTCmd = &subcommands.Command{
 // UpdateDUT is the 'satlab update dut' command. Its fields are the command line arguments.
 type updateDUT struct {
 	shivasUpdateDUT
+
+	// QualifiedHostname is the hostname with the satlab ID prepended.
+	qualifiedHostname string
 }
 
 // Run is the main entrypoint to 'satlab update dut'.
@@ -38,5 +43,16 @@ func (c *updateDUT) Run(a subcommands.Application, args []string, env subcommand
 
 // InnerRun is the implementation of 'satlab update dut'.
 func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	return errors.New("not implemented")
+
+	dockerHostBoxIdentifier, err := getDockerHostBoxIdentifier(c.commonFlags)
+	if err != nil {
+		return errors.Annotate(err, "update dut").Err()
+	}
+
+	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
+
+	return (&shivas.DUTUpdater{
+		Name:       c.qualifiedHostname,
+		ShivasArgs: makeUpdateShivasFlags(c),
+	}).Update()
 }
