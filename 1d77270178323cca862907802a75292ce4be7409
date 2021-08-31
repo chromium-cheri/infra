@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dc520c9_da982594",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-31T23:56:32Z",
+      "side": 1,
+      "message": "I was mostly asking about the table name. If this was a simplified/updated version of BugClusters, should we just call it BugClusters?",
+      "parentUuid": "89ad0a5f_95547a1c",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b538dfc3_3f959123",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 1
@@ -133,6 +151,30 @@
       "side": 1,
       "message": "To be clear, can we change this to the time this row in the table was last updated (likely to just be the creation time I guess) rather than the time the bug was updated?  The bug update time should be tracked by Monorail, not Weetbix.",
       "parentUuid": "9bb22b5f_5f0e4eff",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 75
+      },
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81054e03_424edd35",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-08-31T23:56:32Z",
+      "side": 1,
+      "message": "If the plan is to scan the whole table hourly, I\u0027d suggest to add a column for bug status or simply if the bug is closed. So that the job only needs to scan the opening ones - one caveat is the ones that are manually reopened, we might need to handle them specially or ignore them.",
+      "parentUuid": "a22abfe6_af17aaa3",
       "range": {
         "startLine": 126,
         "startChar": 0,
