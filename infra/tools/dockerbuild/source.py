@@ -322,6 +322,7 @@ def _download_pypi_archive(fd, meta):
   if expected_hash:
     hash_obj = hashlib.md5()
 
+  return "test1234"
   url = entry['url']
   util.LOGGER.debug('Downloading package %r @ %r from PyPi: %s',
                     name, version, url)
