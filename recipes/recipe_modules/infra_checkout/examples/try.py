@@ -25,15 +25,11 @@ def GenTests(api):
         'get change list', api.raw_io.stream_output('\n'.join(files)))
 
   for plat in ('linux', 'mac', 'win'):
-    yield (
-        api.test(plat) +
-        api.platform(plat, 64) +
-        api.buildbucket.try_build(
-            project='infra',
-            bucket='try',
-            builder='presubmit',
-            git_repo='https://chromium.googlesource.com/infra/infra',
-        ) +
-        # Simulate too many files on Mac.
-        diff(*['file_%d' % i for i in xrange(1000 if plat == 'mac' else 2)])
-    )
+    yield (api.test(plat) + api.platform(plat, 64) + api.buildbucket.try_build(
+        project='infra',
+        bucket='try',
+        builder='presubmit',
+        git_repo='https://chromium.googlesource.com/infra/infra',
+    ) +
+           # Simulate too many files on Mac.
+           diff(*['file_%d' % i for i in range(1000 if plat == 'mac' else 2)]))
