@@ -33,6 +33,65 @@
       "message": "Let\u0027s wait for recipe roller to ship everything first",
       "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e9c8a1_90c1a2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-08-31T21:47:47Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "9069a37e_15c9a5cd",
+      "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2748b5dd_419c321a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-08-31T21:47:47Z",
+      "side": 1,
+      "message": "From the recipe migration PSA:\n\nSwitch your builder(s) to actually run the recipes in py3 mode\nYou can achieve this with the luci.recipes.use_python3 Buildbucket experiment[1]. Note that this will also allow you to do low-traffic (e.g. 1%) canaries for Python 3 mode.\n\nNot sure, but I\u0027d guess we\u0027d need to edit the recipe or led for that\n\n[1]https://crrev.com/147fe2cf705b8cd4e634a2d26564c477ac6be9e5/buildbucket/proto/project_config.proto#553",
+      "parentUuid": "4a86ad3d_04f9ccd2",
+      "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5a188c_b80d2b10",
+        "filename": "recipes/recipe_modules/infra_checkout/examples/try.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-08-31T21:47:47Z",
+      "side": 1,
+      "message": "I find this hard to read. Is there a reason this is styled differently from before?",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 35,
+        "endChar": 79
+      },
+      "revId": "dcd3c9eb33c366e26098bf752549f9359da249db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
