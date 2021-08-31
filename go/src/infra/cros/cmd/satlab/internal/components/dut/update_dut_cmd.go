@@ -6,9 +6,9 @@ package dut
 
 import (
 	"infra/cmdsupport/cmdlib"
+	"infra/cros/cmd/satlab/internal/components/dut/shivas"
 
 	"github.com/maruel/subcommands"
-	"go.chromium.org/luci/common/errors"
 )
 
 // UpdateDUTCmd is the command that updates fields for a satlab DUT.
@@ -24,6 +24,9 @@ var UpdateDUTCmd = &subcommands.Command{
 
 type updateDUT struct {
 	shivasUpdateDUT
+
+	// QualifiedHostname is the hostname with the satlab ID prepended.
+	qualifiedHostname string
 }
 
 func (c *updateDUT) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -35,5 +38,8 @@ func (c *updateDUT) Run(a subcommands.Application, args []string, env subcommand
 }
 
 func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
-	return errors.New("not implemented")
+	return (&shivas.DUTUpdater{
+		Name:       c.qualifiedHostname,
+		ShivasArgs: makeUpdateShivasFlags(c),
+	}).Update()
 }
