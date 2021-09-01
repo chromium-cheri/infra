@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04a296a_fddec093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-01T16:47:25Z",
+      "side": 1,
+      "message": "woohoo, thanks!\n\nbefore:\n  du -hs chromeperf/\n  181M\nafter:\n  du -hs chromeperf/\n  21M\n\nstill huge, but 9x better!",
+      "revId": "981107a5530793ab5f1ffa832a114db87e383fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
