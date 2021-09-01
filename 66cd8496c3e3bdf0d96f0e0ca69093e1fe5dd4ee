@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b64879_57aafb34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T21:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e51e79c3_de08e76b",
+      "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031e41d3_845e3fd3",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "That is to run some command and device. that is not answer for all cases. probably later we can extend to support expeceted exit codes and compare result output.\n\nThat is just first version.And yes for now it just run scripts to avoid creating simple action to execute simple commands",
       "parentUuid": "031e41d3_845e3fd3",
+      "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3c5cc5_b3eda2b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T21:39:15Z",
+      "side": 1,
+      "message": "updated doc. we has action to not check if it run successful, run to execute something and has something in the logs.",
+      "parentUuid": "8e3d843b_c394fc55",
       "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
