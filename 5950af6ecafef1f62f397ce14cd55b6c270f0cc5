@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a06b4ed_e5e888b4",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-01T17:59:24Z",
+      "side": 1,
+      "message": "It\u0027s the same pattern -- I found the suggestion somewhere on the Go blog. The standard Is function checks that the error matches exactly, for this specific error I just want to check the type.",
+      "parentUuid": "8f068e40_f272cba9",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "5950af6ecafef1f62f397ce14cd55b6c270f0cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f11ca247_338a449d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-31T21:09:01Z",
       "side": 1,
       "message": "Nit: Add a description of what the bool is, non-obvious from this comment / signature.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 21
+      },
+      "revId": "5950af6ecafef1f62f397ce14cd55b6c270f0cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30ac875_9db2086e",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-01T17:59:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11ca247_338a449d",
       "range": {
         "startLine": 181,
         "startChar": 0,
