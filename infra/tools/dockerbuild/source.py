@@ -265,14 +265,16 @@ class Repository(object):
     return dest
 
   @staticmethod
-  def _unpack_tar_generic(path, dest_dir):
+  def _unpack_tar_generic(path, dest_dir, file_filter=None):
     with tarfile.open(path, 'r') as tf:
-      tf.extractall(dest_dir)
+      file_filter = lambda x: not x.name.startswith(
+          'opencv-python-4.5.3.56/opencv/samples/')
+      tf.extractall(dest_dir, members=filter(file_filter, tf.getmembers()))
 
   @staticmethod
-  def _unpack_zip_generic(path, dest_dir):
+  def _unpack_zip_generic(path, dest_dir, file_filter=None):
     with zipfile.ZipFile(path, 'r') as zf:
-      zf.extractall(dest_dir)
+      zf.extractall(dest_dir, members=filter(file_filter, zf.getmembers()))
 
 
 def remote_file(name, version, url):
