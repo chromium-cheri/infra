@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f5d51d_1cf72a2b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-01T22:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc47b2ff_53d8009e",
+      "revId": "eff89cb5b1a67e7a3db2047ec12d3b00b1c721ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ca6ead_e44f8602",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-30T23:07:30Z",
       "side": 1,
       "message": "could we return the config also in GetChromeOSDeviceDataResponse?\n\nGetChromeOSDeviceData {\n...\nbool respect_automated_schedulable_labels \u003d x\n}\n\nso caller read this config instead of checking whether schedulalabels is empty.\n\nIt\u0027s recommended to have a clear bool indicator than checking whether a string is empty or not.",
+      "range": {
+        "startLine": 840,
+        "startChar": 16,
+        "endLine": 840,
+        "endChar": 34
+      },
+      "revId": "eff89cb5b1a67e7a3db2047ec12d3b00b1c721ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752b2008_6b826c33",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-01T22:38:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ca6ead_e44f8602",
       "range": {
         "startLine": 840,
         "startChar": 16,
