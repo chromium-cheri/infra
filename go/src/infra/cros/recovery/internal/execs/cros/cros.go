@@ -66,3 +66,19 @@ func uptime(ctx context.Context, resource string, args *execs.RunArgs) (*time.Du
 	dur, err := time.ParseDuration(fmt.Sprintf("%ss", parts[1]))
 	return &dur, errors.Annotate(err, "get uptime").Err()
 }
+
+// IsProvisioning check if a provision process is running on a resource.
+func IsProvisioning(ctx context.Context, resource string, args *execs.RunArgs) bool {
+	// If provisioning is running it will have result will success, if not then it is not running.
+	// E.g.:
+	//       localhost ~ # pgrep -f quick-provision |grep -v $$
+	//       7754
+	//       7756
+	r := args.Access.Run(ctx, resource, "pgrep -f quick-provision | grep -v $$")
+	if r.ExitCode == 0 {
+		log.Debug(ctx, "Provisioning is running.")
+		return true
+	}
+	log.Debug(ctx, "Provisioning is not running.")
+	return true
+}

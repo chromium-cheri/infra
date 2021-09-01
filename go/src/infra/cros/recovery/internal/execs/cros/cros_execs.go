@@ -159,6 +159,14 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// hasNoRunningProvisioningExec fails if provisioning is running on resource.
+func hasNoRunningProvisioningExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if !IsProvisioning(ctx, args.ResourceName, args) {
+		return errors.Reason("has no running provisioning: is running now").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +178,5 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_has_no_running_provision", hasNoRunningProvisioningExec)
 }
