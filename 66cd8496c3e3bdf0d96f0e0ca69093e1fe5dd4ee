@@ -87,6 +87,24 @@
       "parentUuid": "8e3d843b_c394fc55",
       "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aff95f5_8df3af17",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T22:03:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e3c5cc5_b3eda2b8",
+      "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
