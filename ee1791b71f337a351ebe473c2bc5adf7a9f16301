@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b56fd5d_ec80d87a",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2021-09-01T19:45:31Z",
+      "side": 1,
+      "message": "I\u0027m assuming you\u0027re going to include updates for satlab specific attributes, like appending host with satlabid, updating ip address, servodhost etc",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "ee1791b71f337a351ebe473c2bc5adf7a9f16301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
