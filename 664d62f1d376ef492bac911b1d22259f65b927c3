@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497a7ae0_1bdde906",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:23:09Z",
+      "side": 1,
+      "message": ":) it was sure.",
+      "parentUuid": "3cff59f0_a80e78b7",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eaa53b1_4da1bb85",
@@ -107,6 +131,24 @@
       "writtenOn": "2021-09-01T21:25:47Z",
       "side": 1,
       "message": "labsattion -\u003e labstation\nis -\u003e if",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ee6fae_74e76487",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ab9141_ce0339a2",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
