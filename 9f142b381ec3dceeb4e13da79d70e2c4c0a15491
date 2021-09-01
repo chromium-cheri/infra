@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8719ffde_de523312",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-01T04:21:05Z",
+      "side": 1,
+      "message": "Agree with Chan here.",
+      "parentUuid": "82472a00_c71dcfb8",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "9f142b381ec3dceeb4e13da79d70e2c4c0a15491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c287917_daf12af4",
@@ -82,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ff0054_d2cbdb91",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/bugs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-01T04:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c287917_daf12af4",
+      "revId": "9f142b381ec3dceeb4e13da79d70e2c4c0a15491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16026209_6728d760",
@@ -95,6 +137,30 @@
       "writtenOn": "2021-09-01T03:35:35Z",
       "side": 1,
       "message": "BugClusters?",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "9f142b381ec3dceeb4e13da79d70e2c4c0a15491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba68419_9597f5c2",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/bugs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-01T04:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16026209_6728d760",
       "range": {
         "startLine": 12,
         "startChar": 23,
