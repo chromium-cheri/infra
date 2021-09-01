@@ -22,6 +22,30 @@
       },
       "revId": "ee1791b71f337a351ebe473c2bc5adf7a9f16301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27179e24_3878a8b2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_dut_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-01T21:54:22Z",
+      "side": 1,
+      "message": "Yes, that is the desired end state, it may take multiple CLs to get there though.",
+      "parentUuid": "3b56fd5d_ec80d87a",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "ee1791b71f337a351ebe473c2bc5adf7a9f16301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
