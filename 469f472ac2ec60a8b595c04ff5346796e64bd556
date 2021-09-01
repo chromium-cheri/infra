@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588cec23_0f38775b",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33c6f6d_e0635424",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608ac1cf_0dbd82a3",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Avoid naked returns\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#named-result-parameters",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94c734c_cdc013a6",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "608ac1cf_0dbd82a3",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a87d23_43d577da",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15d1668f_97a62049",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a91b19_a386bc5a",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Better to print to stdout?",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f8a8cc_13799570",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "i am doing both",
+      "parentUuid": "67a91b19_a386bc5a",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5d1116_434dc89b",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a7b472_d6bb1008",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e7b516c_9ec91288",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Suggest moving the creation of req into a helper function.\n\n req, err :\u003d makeProvisionInput(c.inputPath)",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c9b768_ce8b7b89",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7b516c_9ec91288",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f808eadb_46b4ed85",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2c332d4_5750abc0",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d03e8e_4f435641",
@@ -151,6 +295,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Don\u0027t need comment for this.",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b09c8ff_04f9661c",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d03e8e_4f435641",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b204f7e9_519f759e",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea73d40c_0fa4db2e",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d409a39_eec12537",
@@ -185,6 +365,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "You also need to explicitly Close() and handle the error.\n\ngo/ayacrc#closing-write",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26aea240_e20c7cc8",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9d409a39_eec12537",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6beed9d3_d5b9172f",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5040b8f_1a77edea",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee642c1_e2ac5e9b",
@@ -225,6 +447,30 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Suggest ifaces, just faces is weird.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 6
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d238712d_715904f7",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee642c1_e2ac5e9b",
       "range": {
         "startLine": 154,
         "startChar": 1,
@@ -281,6 +527,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a338843_37181511",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0995c581_b6cd528d",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 18
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3c96a3_5df3d847",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575b6016_42fcfc0f",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbd242d_91fecba7",
@@ -294,6 +588,24 @@
       "writtenOn": "2021-08-30T21:51:38Z",
       "side": 1,
       "message": "Recommend moving the logging to the caller.  Adding logging to low level helpers often pollutes the log with messages that are hard to track down where they get called.",
+      "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad859bb_1070f608",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/tasks/run.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:01:28Z",
+      "side": 1,
+      "message": "Dropped",
+      "parentUuid": "6bbd242d_91fecba7",
       "revId": "469f472ac2ec60a8b595c04ff5346796e64bd556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
