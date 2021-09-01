@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48b1578_6e9e174b",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-01T01:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc520c9_da982594",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b538dfc3_3f959123",
@@ -175,6 +193,30 @@
       "side": 1,
       "message": "If the plan is to scan the whole table hourly, I\u0027d suggest to add a column for bug status or simply if the bug is closed. So that the job only needs to scan the opening ones - one caveat is the ones that are manually reopened, we might need to handle them specially or ignore them.",
       "parentUuid": "a22abfe6_af17aaa3",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 75
+      },
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7e5d8c_cacf2096",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-01T01:43:57Z",
+      "side": 1,
+      "message": "Done. I added the IsActive column we have in the design.",
+      "parentUuid": "81054e03_424edd35",
       "range": {
         "startLine": 126,
         "startChar": 0,
