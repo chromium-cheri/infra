@@ -16,6 +16,29 @@
       "message": "Screenshot: https://screenshot.googleplex.com/79yEDFakVuiRbRW.png.",
       "revId": "9f142b381ec3dceeb4e13da79d70e2c4c0a15491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2fe1e5_e232bb93",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-01T01:59:41Z",
+      "side": 1,
+      "message": "nit: \"Error: reading bugs: %s\"",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "9f142b381ec3dceeb4e13da79d70e2c4c0a15491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
