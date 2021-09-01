@@ -33,6 +33,23 @@
       "message": "Vadim, could you take a look at the change on go.mod?",
       "revId": "31ead178dcb8dc1f543d3bede4e94b878113b1af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad503f93_41a087bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-01T18:55:43Z",
+      "side": 1,
+      "message": "go.mod lgtm",
+      "revId": "31ead178dcb8dc1f543d3bede4e94b878113b1af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
