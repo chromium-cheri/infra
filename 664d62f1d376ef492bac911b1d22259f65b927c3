@@ -22,6 +22,74 @@
       },
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaa53b1_4da1bb85",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T21:25:47Z",
+      "side": 1,
+      "message": "Do these exec dependencies of has_dut_name in the fact? From the name it sounds they are doing the same level of checks.",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37328c06_18cf3b6d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T21:25:47Z",
+      "side": 1,
+      "message": "if no recovery associated with this action, assuming this means allow fail then?",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ab9141_ce0339a2",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T21:25:47Z",
+      "side": 1,
+      "message": "labsattion -\u003e labstation\nis -\u003e if",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9521766_f815e633",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T21:25:47Z",
+      "side": 1,
+      "message": "I know labstation_reboot is not implemented yet, but reboot in a update OS image purpose is different than regular reboot, e.g. preserve some files. How do we plan to handle it here?",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
