@@ -33,6 +33,24 @@
       "message": "IIUC the exec checks only if an given command can run without error(exit code 0),\nso make function doc string to \"runShellCommandExec checks if a given shell command can run without error.\"?",
       "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3d843b_c394fc55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T18:41:35Z",
+      "side": 1,
+      "message": "That is to run some command and device. that is not answer for all cases. probably later we can extend to support expeceted exit codes and compare result output.\n\nThat is just first version.And yes for now it just run scripts to avoid creating simple action to execute simple commands",
+      "parentUuid": "031e41d3_845e3fd3",
+      "revId": "66cd8496c3e3bdf0d96f0e0ca69093e1fe5dd4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
