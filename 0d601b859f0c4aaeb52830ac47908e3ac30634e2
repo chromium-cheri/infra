@@ -16,6 +16,24 @@
       "message": "nit: UpdateProvisionedCrosVersionExec",
       "revId": "0d601b859f0c4aaeb52830ac47908e3ac30634e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913313e5_df48ccf0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T22:12:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9e72cfe_964df409",
+      "revId": "0d601b859f0c4aaeb52830ac47908e3ac30634e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
