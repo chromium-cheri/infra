@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c182c2_bc27f5c3",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-01T03:23:16Z",
+      "side": 1,
+      "message": "The value should be either NULL or True, so that we could add a null filter index on the active bugs. Similar to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/spanutil/init_db.sql;l\u003d181;drc\u003d4618a65a942be19211554938cb0e9fb676fee27c",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "939c18fb1532adb22fc5dfbe502a630b22c6e3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

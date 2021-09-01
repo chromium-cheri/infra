@@ -242,6 +242,24 @@
       "message": "Nit: new line",
       "revId": "1d77270178323cca862907802a75292ce4be7409",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c801936_fa9f3eb3",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-01T03:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bffe1d_3cba525f",
+      "revId": "1d77270178323cca862907802a75292ce4be7409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
