@@ -33,6 +33,24 @@
       "message": "Add a TODO to remove it once it become default.",
       "revId": "e6959f1fa7ebe9a54212bd118b551bed37086d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3b2765_baf6ef55",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T19:43:59Z",
+      "side": 1,
+      "message": "Same applies to one liners in tests.",
+      "parentUuid": "4ee0d736_8ef035b3",
+      "revId": "e6959f1fa7ebe9a54212bd118b551bed37086d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
