@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55299ba_1d36c103",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T17:29:55Z",
+      "side": 1,
+      "message": "nit: IsProvisioning should be good enough.\n\nAnd doc string can be:\n// IsProvisioning check if a provision process is running on a resource.",
+      "revId": "ccf320e5e50cd17facb0a05e401882bcbb43ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ec03f8_42f7e34d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T17:29:55Z",
+      "side": 1,
+      "message": "Need to check if this still valid if we\u0027re using new provision lib.",
+      "revId": "ccf320e5e50cd17facb0a05e401882bcbb43ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1a1abf_b5a16d31",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-01T17:29:55Z",
+      "side": 1,
+      "message": "return false",
+      "revId": "ccf320e5e50cd17facb0a05e401882bcbb43ac2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
