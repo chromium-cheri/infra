@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14388ea5_073a2051",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-09-01T18:34:18Z",
+      "side": 1,
+      "message": "I think As checks the type (and the benefit is that it will check the chain of errors if they\u0027re wrapped), from the link:\n\n```\n// Similar to:\n//   if e, ok :\u003d err.(*QueryError); ok { … }\nvar e *QueryError\n// Note: *QueryError is the type of the error.\nif errors.As(err, \u0026e) {\n    // err is a *QueryError, and e is set to the error\u0027s value\n}\n```",
+      "parentUuid": "1a06b4ed_e5e888b4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "5950af6ecafef1f62f397ce14cd55b6c270f0cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f11ca247_338a449d",
