@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a38a5dc5_f65b56e9",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T21:34:27Z",
+      "side": 1,
+      "message": "has_dut_board_name check if DUT has board name\nhas_dut_name check if DUT has name (hostname)",
+      "parentUuid": "9eaa53b1_4da1bb85",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37328c06_18cf3b6d",
         "filename": "go/src/infra/cros/recovery/config.go",
         "patchSetId": 2
@@ -54,6 +72,24 @@
       "writtenOn": "2021-09-01T21:25:47Z",
       "side": 1,
       "message": "if no recovery associated with this action, assuming this means allow fail then?",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f0e044_beb475d9",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T21:34:27Z",
+      "side": 1,
+      "message": "right. if no recoveries then it just allow fail.",
+      "parentUuid": "37328c06_18cf3b6d",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
       "writtenOn": "2021-09-01T21:25:47Z",
       "side": 1,
       "message": "I know labstation_reboot is not implemented yet, but reboot in a update OS image purpose is different than regular reboot, e.g. preserve some files. How do we plan to handle it here?",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d746f3d1_e9d47f27",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-01T21:34:27Z",
+      "side": 1,
+      "message": "labstation_reboot is line 131. it used cros_reboot but has some dependencies to perform before reboot",
+      "parentUuid": "a9521766_f815e633",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
