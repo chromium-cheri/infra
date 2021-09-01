@@ -243,6 +243,7 @@ message ChromeOSDeviceData {
   // Schedulable configs parsed from design-project configs (Boxster
   // ConfigBundle).
   repeated string schedulable_labels = 8;
+  bool respect_automated_schedulable_labels = 9;
 }
 
 message HwidData {
