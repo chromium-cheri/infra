@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa637aa9_6d31ab0e",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/exe.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-01T15:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e8ffe4_ca3a9366",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "d8dc924d30c9da275b26ab1a30f97227ca06006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50da536_f62c4783",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-09-01T00:51:22Z",
       "side": 1,
       "message": "Maybe add a simple doc since this is exported function.",
+      "revId": "d8dc924d30c9da275b26ab1a30f97227ca06006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83bef28_9d56a84f",
+        "filename": "go/src/infra/chromium/bootstrapper/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-01T15:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50da536_f62c4783",
       "revId": "d8dc924d30c9da275b26ab1a30f97227ca06006c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6452d387_48863c8b",
+        "filename": "go/src/infra/chromium/bootstrapper/cipd/cipd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-01T15:30:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a453e57f_e0c72697",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "d8dc924d30c9da275b26ab1a30f97227ca06006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f87464_d17328fb",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-09-01T00:51:22Z",
       "side": 1,
       "message": "```\nselect {\ncase exe :\u003d \u003c-exeCh:\n  logging.Infof(ctx, \"getting bootstrapped properties\")\n  // rest\ncase \u003c-ctx.Done():\n  return errors.New(\"....\")\n}\n```\nto avoid blocked on channel forever when previous goroutine fails before sending the result to the channel.",
+      "range": {
+        "startLine": 111,
+        "startChar": 3,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "d8dc924d30c9da275b26ab1a30f97227ca06006c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ebac41_4c180ed6",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-01T15:30:14Z",
+      "side": 1,
+      "message": "Thanks, I had a feeling that I hadn\u0027t handled everything about the channel.",
+      "parentUuid": "40f87464_d17328fb",
       "range": {
         "startLine": 111,
         "startChar": 3,
