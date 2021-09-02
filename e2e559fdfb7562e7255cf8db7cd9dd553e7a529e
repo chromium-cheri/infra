@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e4109a_04b3c1e9",
+        "filename": "build/packages/compilator_watcher.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6398c073_a5fb2e21",
+      "range": {
+        "startLine": 2,
+        "startChar": 97,
+        "endLine": 2,
+        "endChar": 98
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d39d1a7_d65f6971",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "This needs to be updated, it is the key for fake builds now.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa930047_11353c04",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d39d1a7_d65f6971",
       "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fa0620d_10ff2b0c",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Ya I don\u0027t think we ever use the dev buildbucket, so it\u0027s probably okay to leave as is without a TODO?",
+      "parentUuid": "d495c81e_c0daab19",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d34529_351ac233",
         "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
         "patchSetId": 19
@@ -88,6 +148,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "hmm.. I don\u0027t really see that. I would just put it into bb.go",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc1c1f0_565dd8d7",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Moved to bb.go and removed site.go file",
+      "parentUuid": "12d34529_351ac233",
       "range": {
         "startLine": 17,
         "startChar": 3,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f654af2e_b17a7850",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21828122_8f60b9ad",
+      "range": {
+        "startLine": 34,
+        "startChar": 109,
+        "endLine": 34,
+        "endChar": 113
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caedf264_f1a1cb0a",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d4c16c_f39284bd",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caedf264_f1a1cb0a",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0441b9b0_ae363a84",
@@ -151,6 +277,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "Can we just move this into processErr and call processErr once here instead of calling processErr on every error returned? All other places can return err as usual to prevent ppl accidentally forget to call processErr before return err in the future.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db38b246_f284cc31",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0441b9b0_ae363a84",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -231,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78804c7_c53f06e5",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff17659_7e6720b6",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dde6316_d21aef13",
@@ -254,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf226b73_9e88832e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dde6316_d21aef13",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "957a720c_d4b73650",
@@ -267,6 +465,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "nit: \n\n```\nfor _, compBuildStep:\u003d range compBuild.GetSteps(){\n  name :\u003d compBuildStep.GetName()\n  // ...\n}\n```\n is more idiomatic in golang.",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 43
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39804a6a_fd6c9d77",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957a720c_d4b73650",
       "range": {
         "startLine": 140,
         "startChar": 1,
@@ -341,6 +563,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db7a0a0_607e5d22",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c1919b_6bd71965",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecae43e4_61a7fa41",
@@ -354,6 +594,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "accessing nil map is okay. i.e. \n\n```\nif _,ok :\u003d build.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]; ok {\n  return true\n}\n```\n\nwill just work",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dadcfed_e492d910",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecae43e4_61a7fa41",
       "range": {
         "startLine": 261,
         "startChar": 0,
@@ -381,6 +645,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5b8fd7_ccb8e54a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c316c2_d3b9ebb6",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "185ce5c0_0a919ad0",
@@ -394,6 +676,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "nit: return \u0026buildbucket_pb.Build{\n  Output: \u0026buildbucket_pb.Build_Output{\n    Properties: \u0026structpb.Struct{},\n  }\n}\n\nWhy not inline it at L62 since, imo, it\u0027s too simple to have a helper function.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63614e59_67c2405e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185ce5c0_0a919ad0",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -427,6 +733,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "506359c0_5418acb4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7047a269_7f280f1a",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad1dd2f7_06551273",
@@ -440,6 +770,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "nit: you can use ShouldErrLike to assert the error message. E.g.\n\nSo(err, ShouldErrLike, \"compilator-id is required\")",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d481f60_ac4b06ec",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1dd2f7_06551273",
       "range": {
         "startLine": 92,
         "startChar": 3,
@@ -473,6 +827,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b889dd28_b69ed86c",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005c10b1_ced2fa86",
+      "range": {
+        "startLine": 125,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e781cb8_03a1e645",
@@ -486,6 +864,30 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "move this before L261, You do want to make sure you function run successfully before you start to compare the result.",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662e5e70_1946563a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e781cb8_03a1e645",
       "range": {
         "startLine": 268,
         "startChar": 4,
@@ -513,6 +915,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43132732_aab12561",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232e6de0_c69d2dfb",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53144665_b7d3391f",
@@ -530,6 +950,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac42bde_f926e50e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53144665_b7d3391f",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4dae35_26248821",
@@ -543,6 +981,24 @@
       "writtenOn": "2021-09-02T01:19:41Z",
       "side": 1,
       "message": "Assert the summary markdown of the build has timeout message.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2627da90_0ff434a4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T22:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4dae35_26248821",
       "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
