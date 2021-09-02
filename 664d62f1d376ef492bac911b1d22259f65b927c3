@@ -155,6 +155,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a2270b_c2d88138",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-02T16:19:21Z",
+      "side": 1,
+      "message": "Ack, sounds good to me",
+      "parentUuid": "30d677bc_ff03b0c6",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37328c06_18cf3b6d",
