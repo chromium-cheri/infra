@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25c1730_d18e2ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T02:42:50Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "f4400c9ca53e5dab894006488b9d06b48e37d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c985169_15143ef2",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut_updater.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T02:42:50Z",
+      "side": 1,
+      "message": "doc for public struct",
+      "revId": "f4400c9ca53e5dab894006488b9d06b48e37d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ff39fc_39203c06",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/dut_updater.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T02:42:50Z",
+      "side": 1,
+      "message": "doc for public method",
+      "revId": "f4400c9ca53e5dab894006488b9d06b48e37d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c76115b_49a43df9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/update_dut_cmd.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T02:42:50Z",
+      "side": 1,
+      "message": "why do you need it if you use only in one place?\n\nplease drop till you start share it somewhere.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "f4400c9ca53e5dab894006488b9d06b48e37d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed4003a_8f184f2e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/utils.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T02:42:50Z",
+      "side": 1,
+      "message": "nit: \n```\nif common.SatlabID !\u003d \"\" {\n      return strings.ToLower(common.SatlabID), nil\n}\ni, err :\u003d commands.GetDockerHostBoxIdentifier()\nif err !\u003d nil {\n      fmt.Fprintf(os.Stderr, \"Unable to determine -satlab prefix, use %s to pass explicitly\\n\", common.SatlabID)\n}\nreturn i, errors.Annotate(err, \"get docker host box identifier\").Err()\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "f4400c9ca53e5dab894006488b9d06b48e37d044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
