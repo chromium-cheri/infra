@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b07f4063_de0f6e8e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-02T18:30:43Z",
+      "side": 1,
+      "message": "The context isn\u0027t explicitly canceled anywhere but with \n```\ncctx, cancel :\u003d clock.WithTimeout(ctx, maxWaitDuration)\ndefer cancel()\n```\ninside copySteps() I assumed that cancel() is called when copySteps() is exiting. Is that not how it works?",
+      "parentUuid": "7ce13936_f8335a19",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff17659_7e6720b6",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 19
