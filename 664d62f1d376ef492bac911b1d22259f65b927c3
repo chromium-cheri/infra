@@ -137,6 +137,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d677bc_ff03b0c6",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T15:51:19Z",
+      "side": 1,
+      "message": "for now i am putting all of them in critical_actions. i thought about create empty action with dependencies but still was not sure it will bring confusion or not. let keep them there.I will think about all cases or update plan later when we will bring deploy and provision",
+      "parentUuid": "702e9475_317756b5",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37328c06_18cf3b6d",
@@ -328,6 +346,24 @@
       "side": 1,
       "message": "Ack, as long as we have an different post-update reboot can take care these concerns we are good.",
       "parentUuid": "8b418c97_5fe8872e",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8635d1_5d34ae96",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T15:51:19Z",
+      "side": 1,
+      "message": "I will look to way how to save the data and copy them back. but it will be temporarily only till end of year. i we expecting to have karte and then we do no need the profile",
+      "parentUuid": "b03ba128_5bf0e20c",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
