@@ -25,7 +25,8 @@ const defaultConfig = `
 		},
 		"servo_repair":{
 			"critical_actions": [
-				"sample_pass"
+				"sample_pass",
+				"servo_host_servod_init"
 			],
 			"actions": {},
 			"allow_fail": true
@@ -46,9 +47,16 @@ const defaultConfig = `
 		},
 		"cros_repair":{
 			"critical_actions": [
-				"sample_pass"
+				"sample_pass",
+				"cros_detect_servo_usbkey"
 			],
-			"actions": {}
+			"actions": {
+				"cros_detect_servo_usbkey": {
+					"exec_timeout": {
+						"seconds": 360
+					}
+				}
+			}
 		},
 		"labstation_deploy":{
 			"critical_actions": [
