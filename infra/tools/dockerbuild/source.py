@@ -241,8 +241,9 @@ class Repository(object):
 
       path = os.path.join(download_dir, 'file')
       util.LOGGER.debug('Downloading source to: [%s]', path)
-      with open(path, 'wb') as fd:
-        filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
+      with concurrency.PROCESS_SPAWN_LOCK.shared():
+        with open(path, 'wb') as fd:
+          filename = self._DOWNLOAD_MAP[src.download_type](fd, src.download_meta)
 
       # Move the downloaded "file" into the package under its download name and
       # package it.
@@ -265,14 +266,18 @@ class Repository(object):
     return dest
 
   @staticmethod
-  def _unpack_tar_generic(path, dest_dir):
+  def _unpack_tar_generic(path, dest_dir, file_filter=None):
     with tarfile.open(path, 'r') as tf:
-      tf.extractall(dest_dir)
+      file_filter = lambda x: not x.startswith(
+          'opencv-python-4.5.3.56/opencv/samples/')
+      tf.extractall(
+          dest_dir,
+          members=filter(lambda m: file_filter(m.name), tf.getmembers()))
 
   @staticmethod
-  def _unpack_zip_generic(path, dest_dir):
+  def _unpack_zip_generic(path, dest_dir, file_filter=None):
     with zipfile.ZipFile(path, 'r') as zf:
-      zf.extractall(dest_dir)
+      zf.extractall(dest_dir, members=filter(file_filter, zf.namelist()))
 
 
 def remote_file(name, version, url):
