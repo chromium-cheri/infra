@@ -1,0 +1,502 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65dc2c9d_dcb65c79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Overall lgtm. Sorry for excessive amount of comments. Most of them are actually just nits or golang styling issue.\n\nAlso, I\u0027d definitely get a CR+1 from people who are familiar with the design (probably Ben since you add him as reviewer), especially on what data to copy from compilitor build to this luciexe build.\n\n\n",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6398c073_a5fb2e21",
+        "filename": "build/packages/compilator_watcher.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 2,
+        "startChar": 97,
+        "endLine": 2,
+        "endChar": 98
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d39d1a7_d65f6971",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "This needs to be updated, it is the key for fake builds now.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d495c81e_c0daab19",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "I think the bb host should be dynamic (maybe passed in as an command line argument) because it should also work for buildbucket dev. But I\u0027m okay to leave a TODO here and follow up later because I think all of your use cases are on prod buildbucket.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d34529_351ac233",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/site/site.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "hmm.. I don\u0027t really see that. I would just put it into bb.go",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21828122_8f60b9ad",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "just `err`. there\u0027s no implication that this is an multi-error.",
+      "range": {
+        "startLine": 34,
+        "startChar": 109,
+        "endLine": 34,
+        "endChar": 113
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caedf264_f1a1cb0a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: I would just inline it(i.e. ctx\u003dlogging.SetLevel(ctx, logging.Info)), since it\u0027s not reused anywhere.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0441b9b0_ae363a84",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Can we just move this into processErr and call processErr once here instead of calling processErr on every error returned? All other places can return err as usual to prevent ppl accidentally forget to call processErr before return err in the future.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce13936_f8335a19",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "hmmm.. will this ever happen?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff17659_7e6720b6",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: we already provide this utility func https://pkg.go.dev/go.chromium.org/luci/buildbucket/protoutil#IsEnded",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dde6316_d21aef13",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think extra filteredSteps var is need. just\n```\n\tif phase \u003d\u003d swarmingPhase {\n\t\tluciBuild.Steps \u003d getStepsUntilSwarmingTriggerProps(compBuild)\n\t} else {\n\t\tluciBuild.Steps \u003d getStepsAfterSwarmingTriggerProps(compBuild)\n\t}\n```",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957a720c_d4b73650",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: \n\n```\nfor _, compBuildStep:\u003d range compBuild.GetSteps(){\n  name :\u003d compBuildStep.GetName()\n  // ...\n}\n```\n is more idiomatic in golang.",
+      "range": {
+        "startLine": 140,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 43
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2074aae_1b85e430",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Is this by design? imo, should the compBuild status/summary just be the status/summary of luciBuild? which will in turn be the status/summary of the step to launch this luciexe.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c1919b_6bd71965",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit-nit: I would just inline foundSwarmingProps. There\u0027s no real advantage to access the map twice. i.e.\n\n```\nif phase \u003d\u003d swarmingPhase {\n  if props ,ok :\u003d build.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]; ok {\n    err :\u003d exe.WriteProperties(...)\n    if err !\u003d nil {\n      return err\n    }\n  }\n}\n```",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecae43e4_61a7fa41",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "accessing nil map is okay. i.e. \n\n```\nif _,ok :\u003d build.GetOutput().GetProperties().GetFields()[swarmingOutputPropKey]; ok {\n  return true\n}\n```\n\nwill just work",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c316c2_d3b9ebb6",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "del, not used.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185ce5c0_0a919ad0",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: return \u0026buildbucket_pb.Build{\n  Output: \u0026buildbucket_pb.Build_Output{\n    Properties: \u0026structpb.Struct{},\n  }\n}\n\nWhy not inline it at L62 since, imo, it\u0027s too simple to have a helper function.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7047a269_7f280f1a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit-nit:in idiomatic golang, It should be\n\n```\nsteps :\u003d make([]*buildbucket_pb.Step, len(step_names))\nfor i, name :\u003d range step_names {\n  steps[i] \u003d \u0026buildbucket_pb.Step{Name: name}\n}\nreturn steps\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1dd2f7_06551273",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "nit: you can use ShouldErrLike to assert the error message. E.g.\n\nSo(err, ShouldErrLike, \"compilator-id is required\")",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005c10b1_ced2fa86",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "This is not sustainable (e.g. we may deprecate this status in the future). Change to float64(buildbucket_pb.Status_FAILURE).\n\nSame comment applies for all other occurrences in this test.",
+      "range": {
+        "startLine": 125,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 21
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e781cb8_03a1e645",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "move this before L261, You do want to make sure you function run successfully before you start to compare the result.",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 24
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232e6de0_c69d2dfb",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53144665_b7d3391f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Add a comment like // force the luciexe to timeout right after getting the first build back from bb.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4dae35_26248821",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-02T01:19:41Z",
+      "side": 1,
+      "message": "Assert the summary markdown of the build has timeout message.",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
