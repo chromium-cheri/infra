@@ -186,6 +186,24 @@
       "parentUuid": "a9521766_f815e633",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f483d752_9dba8998",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T00:44:56Z",
+      "side": 1,
+      "message": "i thinks servod configs we need to re-create. only question with profiles. i think i need to address it when provision will be ready for integration.\n\ncould i ask you to point me how we doing it now?",
+      "parentUuid": "d746f3d1_e9d47f27",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
