@@ -10,8 +10,11 @@ Managed by Chrome Fleet Software (go/chrome-fleet-software).
 package main
 
 import (
+	"bytes"
 	"context"
+	b64 "encoding/base64"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -77,6 +80,10 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 	if !in.GetNoStepper() {
 		sh = tlw.NewStepHandler(lg)
 	}
+	cr, err := getConfiguration(in.GetConfiguration())
+	if err != nil {
+		return errors.Annotate(err, "internal run").Err()
+	}
 	runArgs := &recovery.RunArgs{
 		UnitName:              in.GetUnitName(),
 		TaskName:              task,
@@ -84,12 +91,25 @@ func internalRun(ctx context.Context, in *steps.LabpackInput, state *build.State
 		Logger:                lg,
 		StepHandler:           sh,
 		EnableRecovery:        in.GetEnableRecovery(),
-		EnableUpdateInventory: in.GetUpdateInventory(),
+		EnableUpdateInventory: in.GetUpdateInventory() && cr == nil,
+		ConfigReader:          cr,
 	}
 	if err := recovery.Run(ctx, runArgs); err != nil {
 		return errors.Annotate(err, "internal run").Err()
 	}
 	return nil
+}
+
+func getConfiguration(config string) (io.Reader, error) {
+	if config == "" {
+		return nil, nil
+	}
+	dc, err := b64.StdEncoding.DecodeString(config)
+	if err != nil {
+		return nil, errors.Annotate(err, "get configuration: decode configuration").Err()
+	}
+	log.Printf("Received configuration: %s", string(dc))
+	return bytes.NewReader(dc), nil
 }
 
 // Mapping of all supported tasks.
