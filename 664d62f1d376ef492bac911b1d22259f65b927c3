@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e242854_c0347bcf",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T03:37:17Z",
+      "side": 1,
+      "message": "that is just to group them and minimize the count of actions.",
+      "parentUuid": "d9098837_2325b48e",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37328c06_18cf3b6d",
         "filename": "go/src/infra/cros/recovery/config.go",
         "patchSetId": 2
@@ -256,6 +274,24 @@
       "side": 1,
       "message": "Here is it, https://chromium.googlesource.com/chromiumos/third_party/labpack/+/HEAD/server/hosts/labstation_host.py#119, it actually not directly related to provision(as long as you have a way to determine if a labstation is pending update reboot) since we don\u0027t reboot right away after provision.",
       "parentUuid": "f483d752_9dba8998",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b418c97_5fe8872e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T03:37:17Z",
+      "side": 1,
+      "message": "i think i will address them by separate CLs. \n\nHow to do so\n1) Copy them local and the copy them back \n2) do not provision stateful partition and keep them there and copy back if detected it.",
+      "parentUuid": "8555c0b3_5a8c49c8",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
