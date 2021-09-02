@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8550fa2a_1095f10d",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T20:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4706376a_9058f779",
+      "revId": "3003800a321f0be9753cb06e4cf56ac3a6cffac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e3f2a2_659affb8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f5b8fe_a82f2bd5",
+        "filename": "go/src/infra/cros/cmd/labpack/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T20:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e3f2a2_659affb8",
+      "revId": "3003800a321f0be9753cb06e4cf56ac3a6cffac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99991938_0f35ab9c",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-02T17:27:48Z",
       "side": 1,
       "message": "In the future, can we put proto changes in their own CL?",
+      "revId": "3003800a321f0be9753cb06e4cf56ac3a6cffac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7821bb_4baf58fe",
+        "filename": "go/src/infra/cros/cmd/labpack/steps/steps.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-02T20:50:22Z",
+      "side": 1,
+      "message": "will do next time.",
+      "parentUuid": "99991938_0f35ab9c",
       "revId": "3003800a321f0be9753cb06e4cf56ac3a6cffac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
