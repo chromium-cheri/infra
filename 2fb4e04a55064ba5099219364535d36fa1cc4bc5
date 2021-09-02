@@ -16,6 +16,46 @@
       "message": "Requesting another review on this now the tests have been added.",
       "revId": "2fb4e04a55064ba5099219364535d36fa1cc4bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723faca5_91eb4324",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-02T22:35:38Z",
+      "side": 1,
+      "message": "Suggestion for a small optimization:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3127393/comments/c0c182c2_bc27f5c3\n\nYou could do that in a follow-up CL.",
+      "revId": "2fb4e04a55064ba5099219364535d36fa1cc4bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6433adac_12803172",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-02T22:35:38Z",
+      "side": 1,
+      "message": "nit: bug cluster",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "2fb4e04a55064ba5099219364535d36fa1cc4bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
