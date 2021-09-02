@@ -118,7 +118,12 @@ def initialize(
     runtime.set_shutdown_hook(_shutdown_hook)
 
   interface.state.target = targets.TaskTarget(
-      service_name, job_name, shared.REGION, hostname, task_num=-1)
+      service_name,
+      job_name,
+      shared.REGION,
+      hostname,
+      task_num=-1,
+      proxy_zone='atl')
   interface.state.flush_mode = 'manual'
   interface.state.last_flushed = datetime.datetime.utcnow()
 
