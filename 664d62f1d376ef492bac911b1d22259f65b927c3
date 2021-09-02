@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9098837_2325b48e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-02T02:49:44Z",
+      "side": 1,
+      "message": "Gotcha, but then should they be the same level of actions? Like if has_dut_name is critical actions, has_dut_board_name and has_dut_model_name should be as well?(since they don\u0027t really depends on has_dut_name IIUC).",
+      "parentUuid": "a38a5dc5_f65b56e9",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37328c06_18cf3b6d",
         "filename": "go/src/infra/cros/recovery/config.go",
         "patchSetId": 2
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "right. if no recoveries then it just allow fail.",
       "parentUuid": "37328c06_18cf3b6d",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f64bec_90f8af43",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-02T02:49:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4f0e044_beb475d9",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +238,24 @@
       "side": 1,
       "message": "i thinks servod configs we need to re-create. only question with profiles. i think i need to address it when provision will be ready for integration.\n\ncould i ask you to point me how we doing it now?",
       "parentUuid": "d746f3d1_e9d47f27",
+      "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8555c0b3_5a8c49c8",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-02T02:49:44Z",
+      "side": 1,
+      "message": "Here is it, https://chromium.googlesource.com/chromiumos/third_party/labpack/+/HEAD/server/hosts/labstation_host.py#119, it actually not directly related to provision(as long as you have a way to determine if a labstation is pending update reboot) since we don\u0027t reboot right away after provision.",
+      "parentUuid": "f483d752_9dba8998",
       "revId": "664d62f1d376ef492bac911b1d22259f65b927c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
