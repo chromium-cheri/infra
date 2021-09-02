@@ -16,6 +16,24 @@
       "message": "I ran `bb ls -ex +luci.buildbucket.bbagent_getbuild` but I didn\u0027t see any builds... is there some builder this is enabled on already before enabling it at 10% globally?",
       "revId": "5410009601c4f9a79569fb34e82b9d7c0b468772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0c9be5_60e7a939",
+        "filename": "appengine/cr-buildbucket/config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-02T20:42:40Z",
+      "side": 1,
+      "message": "No but I tried it at 100% on dev. Any suitable/recommended prod builder for this?",
+      "parentUuid": "2b2b9b1a_c2ec33bb",
+      "revId": "5410009601c4f9a79569fb34e82b9d7c0b468772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
