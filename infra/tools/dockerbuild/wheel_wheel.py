@@ -133,7 +133,13 @@ class Prebuilt(Builder):
     kwargs: Keyword arguments forwarded to Builder.
   """
 
-  def __init__(self, name, version, only_plat, pyversions=None, **kwargs):
+  def __init__(self,
+               name,
+               version,
+               only_plat,
+               pyversions=None,
+               default=True,
+               **kwargs):
     kwargs['only_plat'] = only_plat
     super(Prebuilt, self).__init__(
         Spec(
@@ -141,7 +147,7 @@ class Prebuilt(Builder):
             version,
             universal=False,
             pyversions=pyversions,
-            default=True,
+            default=default,
             version_suffix=None), **kwargs)
 
   def build_fn(self, system, wheel):
