@@ -6,6 +6,8 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -159,6 +161,138 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// isFileSystemWritable confirms each of the file system is writable.
+func isFileSystemWritable(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	testDirs := []string{"/mnt/stateful_partition", "/var/tmp"}
+	for _, testdir := range testDirs {
+		filename := filepath.Join(testdir, "writable_my_test_file")
+		command := fmt.Sprintf("touch %s && rm %s", filename, filename)
+		r := args.Access.Run(ctx, args.ResourceName, command)
+		if r.ExitCode != 0 {
+			log.Debug(ctx, "Cannot create a file in %s! \n Probably the FS is read-only", testdir)
+			return errors.Reason("is file system writtable: failed with code: %d and %q", r.ExitCode, r.Stderr).Err()
+		}
+	}
+	return nil
+}
+
+// isPythonWorking confirm the presence of a working Python interpreter.
+func isPythonWorking(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, `python -c "import json"`)
+	if r.ExitCode != 0 {
+		if r.ExitCode == 127 {
+			rNew := args.Access.Run(ctx, args.ResourceName, "which python")
+			if rNew.ExitCode != 0 && rNew.Stdout == "" {
+				return errors.Reason("is python working: failed, Python is missing; may be caused by powerwash").Err()
+			}
+		}
+		return errors.Reason("is python working: failed, The python interpreter is broken").Err()
+	}
+	return nil
+}
+
+// hasEXT4fsErrorNotOccurred confirms we have not seen critical file system kernel errors
+func hasEXT4fsErrorNotOccurred(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// grep for stateful FS errors of the type "EXT4-fs error (device sda1):"
+	command := `dmesg | grep -E "EXT4-fs error \(device $(cut -d ' ' -f 5,9 /proc/$$/mountinfo | grep -e '^/mnt/stateful_partition ' | cut -d ' ' -f 2 | cut -d '/' -f 3)\):"`
+	r := args.Access.Run(ctx, args.ResourceName, command)
+	if r.Stdout != "" {
+		sample := strings.Split(r.Stdout, `\n`)[0]
+		return errors.Reason("hasEXT4fsErrorNotOccurred: failed, Saw file system error: %s", sample).Err()
+	}
+	// Check for other critical FS errors.
+	command = `dmesg | grep "This should not happen!!  Data will be lost"`
+	r = args.Access.Run(ctx, args.ResourceName, command)
+	if r.Stdout != "" {
+		return errors.Reason("hasEXT4fsErrorNotOccurred: failed, Saw file system error: Data will be lost").Err()
+	} else {
+		log.Debug(ctx, "Could not determine stateful mount.")
+	}
+	return nil
+}
+
+// isEnrollmentInCleanState confirms that the device's enrollment state is clean
+func isEnrollmentInCleanState(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	log.Debug(ctx, "checking enrollment state from VPD cache...")
+	VPD_CACHE := `/mnt/stateful_partition/unencrypted/cache/vpd/full-v2.txt`
+	command := fmt.Sprintf(`grep "check_enrollment" %s`, VPD_CACHE)
+	r := args.Access.Run(ctx, args.ResourceName, command)
+	if r.ExitCode == 0 {
+		result := strings.TrimSpace(r.Stdout)
+		log.Debug(ctx, "Enrollment state in VPD cache: %s", result)
+		if result == `"check_enrollment"="1"` {
+			return errors.Reason("isEnrollmentInCleanState: failed, The device is enrolled, it may interfere with some tests").Err()
+		} else {
+			return nil
+		}
+	}
+	log.Debug(ctx, "Unexpected error occured during verify enrollment state in VPD cache, skipping verify process.")
+	return nil
+}
+
+// isPowerACPlugged confirms whether the DUT is powered by AC.
+func isPowerACPlugged(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "power_supply_info")
+	info := getPowerSupplyInfoInMap(strings.TrimSpace(r.Stdout))
+	if info["Line Power"]["online"] != "yes'" {
+		return errors.Reason("isPowerACPlugged: failed, AC power is not plugged in").Err()
+	}
+	return nil
+}
+
+// isPowerBatteryPlugged confirms whether the DUT is powered by Bbttery.
+func isPowerBatteryPlugged(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "power_supply_info")
+	info := getPowerSupplyInfoInMap(strings.TrimSpace(r.Stdout))
+	if args.DUT.PowerSupplyType == "BATTERY" {
+		if _, ok := info["Batter"]; !ok {
+			log.Debug(ctx, "Battery is not presented but expected! Probably hardware issue.")
+		}
+		return nil
+	} else {
+		return errors.Reason("isPowerBatteryPlugged: failed, Primary power source of the devices is not battery.").Err()
+	}
+}
+
+// getPowerSupplyInfoInMap is a helper function to get power supply information for isPowerBatteryPlugged and isPowerACPlugged.
+func getPowerSupplyInfoInMap(rawOutput string) map[string]map[string]string {
+	info := map[string]map[string]string{}
+	device_name := ""
+	device_info := map[string]string{}
+	temp_result := strings.Split(rawOutput, "\n")
+	for _, eachLine := range temp_result {
+		pair := []string{}
+		for _, value := range strings.Split(eachLine, ":") {
+			pair = append(pair, strings.TrimSpace(value))
+		}
+		if len(pair) != 2 {
+			continue
+		}
+		if pair[0] == "Device" {
+			if device_name != "" {
+				info[device_name] = device_info
+			}
+			device_name = pair[1]
+			device_info = map[string]string{}
+		} else {
+			device_info[pair[0]] = pair[1]
+		}
+	}
+	if _, ok := info[device_name]; !ok && device_name != "" {
+		info[device_name] = device_info
+	}
+	return info
+}
+
+// isFileProvisionFailNotPresent confirms that the DUT successfully finished its last provision job.
+func isFileProvisionFailNotPresent(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "test -f /var/tmp/provision_failed")
+	if r.ExitCode == 0 {
+		return errors.Reason("isFileProvisionFailNotPresent: failed, Last provision on this DUT failed").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +304,11 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_is_file_system_writable", isFileSystemWritable)
+	execs.Register("cros_is_python_working", isPythonWorking)
+	execs.Register("cros_has_EXT4fs_not_occurred", hasEXT4fsErrorNotOccurred)
+	execs.Register("is_enrollment_in_clean_state", isEnrollmentInCleanState)
+	execs.Register("is_power_battery_plugged", isPowerBatteryPlugged)
+	execs.Register("is_power_ac_plugged", isPowerACPlugged)
+	execs.Register("is_file__provision_fail_not_present", isFileProvisionFailNotPresent)
 }

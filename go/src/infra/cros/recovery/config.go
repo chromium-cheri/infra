@@ -19,13 +19,13 @@ const defaultConfig = `
 	"plans":{
 		"labstation_repair":{
 			"critical_actions": [
-				"sample_pass"
+				"is_enrollment_in_clean_state"
 			],
 			"actions": {}
 		},
 		"servo_repair":{
 			"critical_actions": [
-				"sample_pass"
+				
 			],
 			"actions": {},
 			"allow_fail": true
@@ -46,7 +46,20 @@ const defaultConfig = `
 		},
 		"cros_repair":{
 			"critical_actions": [
-				"sample_pass"
+				"cros_ssh",
+				"cros_reboot", 
+				"cros_match_stable_os_version_to_device", 
+				"cros_is_default_boot_from_disk", 
+				"cros_is_not_in_dev_mode", 
+				"cros_match_hwid_to_inventory", 
+				"cros_match_serial_number_inventory", 
+				"cros_is_file_system_writable", 
+				"cros_is_python_working", 
+				"cros_has_EXT4fs_not_occurred", 
+				"is_enrollment_in_clean_state", 
+				"is_power_battery_plugged", 
+				"is_power_ac_plugged", 
+				"is_file__provision_fail_not_present"
 			],
 			"actions": {}
 		},
