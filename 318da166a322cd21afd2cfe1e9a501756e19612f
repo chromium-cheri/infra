@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddf0fcf_c9c0384f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "lgtm % the open question on should the status \u0026 summary of this build same as compilator build vs put the compilator build status \u0026 summary in the output properties.",
+      "revId": "318da166a322cd21afd2cfe1e9a501756e19612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ce5297_20b02fc3",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "Builds",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "318da166a322cd21afd2cfe1e9a501756e19612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc88a9f_9fd65bce",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "I think this can be private",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "318da166a322cd21afd2cfe1e9a501756e19612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fca5de4_696dbee0",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "I would add \n\n```\nif err \u003d\u003d nil {\n  return nil\n}\n```\nat the beginning for early termination.",
+      "revId": "318da166a322cd21afd2cfe1e9a501756e19612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948dd5b8_1ecdc0ed",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "I would also recommend to add the err info to the summary markdown even if it\u0027s not timeout error. i.e. \n\n```\nluciBuild.SummaryMarkdown \u003d fmt.Sprintf(\"error while running compilator watcher:%s\", err)\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 1,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "318da166a322cd21afd2cfe1e9a501756e19612f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

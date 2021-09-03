@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13ed73a_4fc94a5e",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "TODO sgtm",
+      "parentUuid": "6fa0620d_10ff2b0c",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d34529_351ac233",
@@ -360,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc493b6a_782e8dc1",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "You are right about \n\n\u003e cancel() is called when copySteps() is exiting\n\nHowever, at this time point error is already returned (if any) and most likely, it will be context.DeadlineExceeded error because context will timeout first and then cancelled. Cancelling context at that time point won\u0027t change any return value, I think the purpose is to tell the goroutine to release the resource it holds.",
+      "parentUuid": "b07f4063_de0f6e8e",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff17659_7e6720b6",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 19
@@ -536,6 +578,30 @@
       "side": 1,
       "message": "Yes it is by design. When the compBuild status is FAILURE (like when the Compilator build fails on the compile step), we want to bubble up the entire compile failure summary markdown and have it displayed for the Orchestator\u0027s summary too (like this: https://ci.chromium.org/raw/build/logs.chromium.org/chromium/led/kimstephanie_google.com/12235a5930a1c4a932608c7bde78505e2ff6e7165b61b7c5b55f002714f9b0eb/+/build.proto?server\u003dchromium-swarm.appspot.com) (The \u0027compilator steps\u0027 nested step\u0027s presentation is also set to FAILURE so it\u0027s red and remains open, but isn\u0027t shown by this LED build)\n\nI think when I simply set the luciBuild\u0027s summary to the compile failure summary from the compilator, the step did display the compile failure text but didn\u0027t automatically bubble it up to the Orchestrator summary. The Orchestrator build\u0027s summary was something like \"Step(\u0027compilator steps\u0027) (retcode: 1)\". Example of Orchestrator\u0027s summary markdown for when luciexe times out https://ci.chromium.org/raw/build/logs.chromium.org/chromium/led/kimstephanie_google.com/0a5c882bd58f43323c81cc475f9084d9ad67bda517fe52c9d18b2e9969c73c04/+/build.proto?server\u003dchromium-swarm.appspot.com. I think I also tried to catch the StepFailure raised by the step/sub_build() call to retrieve the summary markdown stored in the step\u0027s text, but wasn\u0027t able to access it. At that point, I figured since I was already trying to catch raised exceptions, I might as well reserve actual StepFailures or InfraFailures raised from step/sub_build() for actual issues when running the luciexe (like parseArgs errors or timing out polling the compilator build) and have the luciBuild Status to always be SUCCESS even for compilator compile issues, since the luciexe binary ran fine in that case.\n\nSee process_sub_build() for how the Orchestrator handles the compBuild statuses: https://chromium-review.googlesource.com/c/chromium/tools/build/+/3053102/12/recipes/recipes/chromium/orchestrator.py",
       "parentUuid": "c2074aae_1b85e430",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da29f26_2b9a5a07",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-09-03T06:55:40Z",
+      "side": 1,
+      "message": "I see. It is tricky to get the result build during exception, but I think it\u0027s still doable. The recipe code will look like:\n\n```\ntry:\n  # launch the luciexe\n  launch_compilator_watcher(...)\nexcept api.step.StepFailure:\n  sub_build \u003d api.step.active_result.step.sub_build\n  if not sub_build:\n    return result_pb2.RawResult(status\u003dcommon_pb.INFRA_FAILURE, summary_markdown\u003d\"sub build is missing, maybe luciexe is not launched??\")\n  final_status \u003d some_func(sub_build.status)  \n  return result_pb2.RawResult(status\u003dfinal_status, summary_markdown \u003d \u0027luciexe error: \u0027+ sub_build.summary_markdown) \n```\n\nThis should handle both compilator build failure and actual issues when running the luciexe (e.g. invalid args) because all the error info should be in summary markdown.",
+      "parentUuid": "4f9b1a27_65fb3a65",
       "range": {
         "startLine": 176,
         "startChar": 0,
