@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82aef98c_3d27b780",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3777e32_4d0ece04",
+      "revId": "b5cba3b16f46c3ccd4033c4ffc408a4e0eecbd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ed18f6_21403a4b",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-02T22:22:37Z",
       "side": 1,
       "message": "This should be in a separate import group",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "b5cba3b16f46c3ccd4033c4ffc408a4e0eecbd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f346bbe2_5be4e52d",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ed18f6_21403a4b",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae80b632_ddff6a5a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:14:16Z",
+      "side": 1,
+      "message": "Acknowledged but did not follow. This is the clustering package, so I prefer to keep things to clustering.",
+      "parentUuid": "69c1ce3d_44b5e188",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "b5cba3b16f46c3ccd4033c4ffc408a4e0eecbd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6aa1c6f_67583b3b",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-09-02T22:22:37Z",
       "side": 1,
       "message": "Nit: BQClient?\n\nThis is clustering package, so I think it\u0027ll be clearer for the callers to know what client they are using.\n\nSame for NewClient above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "b5cba3b16f46c3ccd4033c4ffc408a4e0eecbd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dfd77b_20cf6c76",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:14:16Z",
+      "side": 1,
+      "message": "Do not agree... from the perspective of the consumer of this type, the implementation details shouldn\u0027t matter. The client encapsulates access to clusters.",
+      "parentUuid": "d6aa1c6f_67583b3b",
       "range": {
         "startLine": 54,
         "startChar": 5,
