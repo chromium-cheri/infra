@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cab6ccf3_acac057f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "Agree. This should probably be more of a \"hide if successful\"",
+      "parentUuid": "8e3243d9_14de045b",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ad95532_b5a64ac5",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 26

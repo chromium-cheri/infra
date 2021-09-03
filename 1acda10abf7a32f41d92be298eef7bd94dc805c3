@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0dfa090_08775dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "Some initial thoughts. Biggest thing here is that I could see this being made much more generic. On the one hand it might be pre-mature optimization, but on the other hand it might be better to parameterize everything so that the recipe is responsible for passing in the step names.",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d01b8a6_72544960",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "I don\u0027t think you need the interface here. Just return the client struct.",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d35441_be4b587f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "It\u0027s a bummer that we need to rely on step names so heavily. I don\u0027t suppose we can do anything about this?\n\nMaybe this is overkill and unnecessary, but it seems like this binary could be made fairly generic by moving most of the logic out to command-line parameters. Something like:\n\n  -stop-at-step\u003dgetSwarmingTriggerProps\n  -start-at-step\u003dgetLocalTests\n  -hide-step\u003dsetup_build\n  -hide-step\u003d\"report builders\"\n\nIf you were to do it this way though, I\u0027d suggest structuring the program something like:\n\n  type runCommand struct {\n    subBuildId int64\n    stopStep string\n    startStep string\n    hideSteps map[string]struct{}\n    ...\n  }\n\n  func newRunCommand(args []string) (*runCommand, error) {\n    cmd :\u003d \u0026runCommand{}\n    fs :\u003d flag.NewFlagSet(\"f1\", flag.ContinueOnError)\n    fs.StringVar(\u0026cmd.stopStep, ...)\n  }\n\n  func (cmd *runCommand) run(...) {\n    // The body of your copySteps would go here\n    ...\n  }\n\nThis way, you don\u0027t have to keep on passing your args everywhere. An example of this kind of approach is: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/rts/cmd/rts-chromium/select.go",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4137056b_4fed2194",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "I don\u0027t think you want named return values (https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#named-result-parameters). Just\n\n  func luciEXECMain(...) error {\n\nshould be fine. Named return values are generally not recommended as they can mess with readability and lead to strange variable shadowing bugs.",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3dd26e0_354dc3eb",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "Same here. No named return values.",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda7d401_55a05697",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "Maybe I\u0027m reading this wrong, but it seems like this function could be:\n\n  for i, step :\u003d range compBuild.GetSteps() {\n    if step.GetName() \u003d\u003d swarmingTriggerPropsStepName {\n      return compBuild.GetSteps()[i+1:]\n    }\n  }\n  return []*buildbucket_pb.Step{}",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917ae00f_ca457155",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-03T23:36:02Z",
+      "side": 1,
+      "message": "Should these be params (with defaults)?",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
