@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf7a573_6dda3a7f",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-03T19:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13ed73a_4fc94a5e",
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d34529_351ac233",
@@ -400,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679e6cbe_0ebfd7a2",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-03T19:21:29Z",
+      "side": 1,
+      "message": "Ack, removed",
+      "parentUuid": "dc493b6a_782e8dc1",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff17659_7e6720b6",
@@ -626,6 +668,30 @@
       "side": 1,
       "message": "Ah that worked thanks! I\u0027ll update now",
       "parentUuid": "7da29f26_2b9a5a07",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b171b70c_de25e6fa",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-03T19:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b667963_f819f265",
       "range": {
         "startLine": 176,
         "startChar": 0,
