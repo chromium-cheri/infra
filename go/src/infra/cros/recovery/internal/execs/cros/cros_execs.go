@@ -6,14 +6,17 @@ package cros
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/servo"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -159,6 +162,27 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+func detectServoUSBKey(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// We set the default value for UsbkeyState here. This state will
+	// be the final state if the USB key is not detected on
+	// servo. However, if the USB key is found, the downstream jobs to
+	// verify servo will update this state later.
+	args.DUT.ServoHost.UsbkeyState = tlw.HardwareStateNotDetected
+	res, err := servo.ServodCallGet(ctx, args, "image_usbkey_dev")
+	if err != nil {
+		return errors.Annotate(err, "detect servo usb key: could not obtain usb path on servo: %q", err).Err()
+	} else if res.Value.GetString_() == "" {
+		return errors.Reason("detect servo usb key: the path to usb drive is empty: %q", err).Err()
+	}
+	servoUsbPath := res.Value.GetString_()
+	log.Debug(ctx, "Detect Servo USB Key: USB-key path: %s.", servoUsbPath)
+	r := args.Access.Run(ctx, args.DUT.ServoHost.Name, fmt.Sprintf("fdisk -l %s", servoUsbPath))
+	if r.ExitCode != 0 {
+		return errors.Reason("detect servo usb key: could not determine whether %q is a valid usb path", servoUsbPath).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +194,5 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_detect_servo_usbkey", detectServoUSBKey)
 }
