@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4268e0fd_8dc8e969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5be68262_7ec91023",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d3b74ec_5c43ff7c",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-08-19T01:00:53Z",
       "side": 1,
       "message": "nit: Do you have a bug for implementing test variant analysis? It might be worth creating one so we can track all the work done on this task.",
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7c5e2f_8f5ddb4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d3b74ec_5c43ff7c",
       "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "600505dc_c4f5a55b",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e8c0e4c_04e8da83",
+      "range": {
+        "startLine": 5,
+        "startChar": 58,
+        "endLine": 5,
+        "endChar": 70
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46bb09c9_b666cf94",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-08-19T01:00:53Z",
       "side": 1,
       "message": "nit: public methods should usually have a comment. It may be instructive to explain in this comment what the \u0027host\u0027 parameter is (is it a fully-qualified domain name? something else?).",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0611a024_2d066bf1",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bb09c9_b666cf94",
       "range": {
         "startLine": 43,
         "startChar": 5,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb7e4d3_586c8718",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b8ee6d_0cda26c5",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b9deab_11dca87a",
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccd98fb_1509a18b",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b9deab_11dca87a",
+      "range": {
+        "startLine": 33,
+        "startChar": 45,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f06818_e519b5b6",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-08-19T01:00:53Z",
       "side": 1,
       "message": "for readability, prefer extracting into variable and passing, i.e.\nf :\u003d func( ... )\n...DoAndReturn(f)",
+      "range": {
+        "startLine": 40,
+        "startChar": 29,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "afb46a3a14c283736e1672a515d1b10fe003a89d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7066c6b_83e5690e",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-03T05:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f06818_e519b5b6",
       "range": {
         "startLine": 40,
         "startChar": 29,
