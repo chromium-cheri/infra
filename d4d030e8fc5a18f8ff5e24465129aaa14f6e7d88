@@ -16,6 +16,115 @@
       "message": "Otabek, this CL has been locally tested. Kindly review this. ",
       "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493edb26_2402d1f1",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-03T15:52:26Z",
+      "side": 1,
+      "message": "please move it to the servo_repair",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499404a9_60e8b8e8",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-03T15:52:26Z",
+      "side": 1,
+      "message": "this action does not need more than 1 minute. please remove it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dab6b9_645798b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-03T15:52:26Z",
+      "side": 1,
+      "message": "I think we need move it to servo actions. we still can use it anywhere but i think it belong to servo.",
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483f632a_1eb67d97",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-03T15:52:26Z",
+      "side": 1,
+      "message": "let set some rules when we set state\n\nset Normal state when\n- usb-key detected and previous state unknown\n- usb-key detected and previous state not_detected\n\nset not_detected state when\n- usb-key not_detected\n\nset need_replacement state when\n- device fail badblocks check\n\n\nwe should try to run badblcoks if usb-key is not_detected (dependency)",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2677f99c_056d6635",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-03T15:52:26Z",
+      "side": 1,
+      "message": "i think that is extra.",
+      "range": {
+        "startLine": 175,
+        "startChar": 76,
+        "endLine": 175,
+        "endChar": 86
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
