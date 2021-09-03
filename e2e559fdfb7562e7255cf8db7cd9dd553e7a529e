@@ -614,6 +614,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b667963_f819f265",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-03T18:23:13Z",
+      "side": 1,
+      "message": "Ah that worked thanks! I\u0027ll update now",
+      "parentUuid": "7da29f26_2b9a5a07",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "e2e559fdfb7562e7255cf8db7cd9dd553e7a529e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c1919b_6bd71965",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 19
