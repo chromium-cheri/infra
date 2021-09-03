@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36cab465_60f0b0b1",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-09-03T21:11:00Z",
+      "side": 1,
+      "message": "I\u0027d add a comment linking to where in the recipe we set this prop in case its name changes. (Wouldn\u0027t then hurt to add a reverse link to that same location when this lands.)",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb1a817_6345281f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-09-03T21:11:00Z",
+      "side": 1,
+      "message": "if (*getSwarmingTriggerProps \u003d\u003d *getLocalTests) {\n\ninstead?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5477ae76_0aaf9749",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-09-03T21:11:00Z",
+      "side": 1,
+      "message": "These steps will automatically be hidden? I don\u0027t know if we want another mechanism of hiding steps. But I guess we can still click through into the compilator build to find these steps if we need to see them?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3243d9_14de045b",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-09-03T21:11:00Z",
+      "side": 1,
+      "message": "What if it\u0027s a hideCompSteps step, but its status is FAILURE or WARNING?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad95532_b5a64ac5",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-09-03T21:11:00Z",
+      "side": 1,
+      "message": "I think this func warrants a docstring summarizing what it does since it\u0027s a little more nuanced than just \"copying steps\". ie: \"Poll the sub build until its complete, printing a filtered set of steps depending on the given phase.\" or something like that?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
