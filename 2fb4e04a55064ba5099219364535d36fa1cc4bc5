@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b8e96e_e398196a",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:05:47Z",
+      "side": 1,
+      "message": "Yes, sorry... should have changed that other CL before I submitted it. I think I was too eager to submit :). We can address in a follow-up as I need to change the schema too.",
+      "parentUuid": "723faca5_91eb4324",
+      "revId": "2fb4e04a55064ba5099219364535d36fa1cc4bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6433adac_12803172",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-02T22:35:38Z",
       "side": 1,
       "message": "nit: bug cluster",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 40
+      },
+      "revId": "2fb4e04a55064ba5099219364535d36fa1cc4bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9939679_85cf051b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-03T00:05:47Z",
+      "side": 1,
+      "message": "Good spot. Done",
+      "parentUuid": "6433adac_12803172",
       "range": {
         "startLine": 41,
         "startChar": 37,
