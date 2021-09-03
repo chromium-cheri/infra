@@ -23,6 +23,30 @@
       },
       "revId": "884ff1dcc30d731098dc203ebb1aeae9ddeb6284",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba927065_7ca927dd",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-03T19:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be5e081_a81d4dfc",
+      "range": {
+        "startLine": 86,
+        "startChar": 57,
+        "endLine": 86,
+        "endChar": 65
+      },
+      "revId": "884ff1dcc30d731098dc203ebb1aeae9ddeb6284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
