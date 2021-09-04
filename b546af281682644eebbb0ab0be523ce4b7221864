@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f6f11a6_27ca7bec",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-04T00:31:56Z",
+      "side": 1,
+      "message": "I thought it would be confusing to the user to see two of each of these steps (one in the orchestrator build and the other nested inside the sub build steps) and wanted to only display the steps that would be missing from moving over to the orchestrator (like compile, isolate, etc). However, since we should show failed compilator steps, maybe it\u0027s more confusing to only sometimes see a failed bot_update step from the compilator.",
+      "parentUuid": "5477ae76_0aaf9749",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e3243d9_14de045b",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 26
