@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6fb113_e837d20e",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "i will keep it for now by expectation that docker cli is present and after tetsing in the drone will try to migrate to the docker sdk. as it i do not think it usable to share it.",
+      "parentUuid": "5b31d5b4_5df63b62",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8368261b_bead3dbe",
@@ -135,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "861e08d3_f685b6dc",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "will work on migration to sdk as soon we will test out execution by docker CLI.",
+      "parentUuid": "8368261b_bead3dbe",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab33ac06_a7eeb212",
         "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
         "patchSetId": 3
@@ -146,6 +188,24 @@
       "writtenOn": "2021-08-13T18:43:45Z",
       "side": 1,
       "message": "Where does the log go? stdout?",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a6ba93_29041d8f",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "it is stderr (https://cs.opensource.google/go/go/+/refs/tags/go1.17:src/log/log.go;drc\u003drefs%2Ftags%2Fgo1.17;l\u003d76)",
+      "parentUuid": "ab33ac06_a7eeb212",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -197,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab65ab4_43b44c82",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5d1a28_c1132fa1",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150426c3_3923b22d",
@@ -210,6 +294,30 @@
       "writtenOn": "2021-08-13T17:21:27Z",
       "side": 1,
       "message": "nit: space",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 6
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ccab9e_5fdaea71",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150426c3_3923b22d",
       "range": {
         "startLine": 84,
         "startChar": 3,
@@ -255,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002a11d_8df3971f",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d709a08_20c69493",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9721d65_46f97b39",
@@ -268,6 +394,30 @@
       "writtenOn": "2021-08-13T17:21:27Z",
       "side": 1,
       "message": "binds",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 134,
+        "endChar": 29
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f6e727_f29d4e9e",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9721d65_46f97b39",
       "range": {
         "startLine": 134,
         "startChar": 25,
@@ -313,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec84f50_5547ab98",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca3c616_d917f147",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91754e41_6d657631",
@@ -344,6 +512,24 @@
       "side": 1,
       "message": "I will add timeout todo",
       "parentUuid": "91754e41_6d657631",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b53867_da7f4ece",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7707b6_392308ac",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -383,6 +569,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d910ebb_a113fb21",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d91b261_82d1cee1",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b3d495_987bcc67",
@@ -396,6 +600,30 @@
       "writtenOn": "2021-08-13T17:21:27Z",
       "side": 1,
       "message": "used",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99c4289_2037559c",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b3d495_987bcc67",
       "range": {
         "startLine": 23,
         "startChar": 17,
@@ -453,6 +681,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee590ca_44611049",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04929c27_7353e10f",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2170c02_e0a51aef",
@@ -470,6 +722,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1afcd57_914bdef0",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2170c02_e0a51aef",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44eee60c_0e6251a8",
@@ -483,6 +753,24 @@
       "writtenOn": "2021-08-13T18:43:45Z",
       "side": 1,
       "message": "Log it instead of printing to standout.",
+      "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c228ed14_b99e048c",
+        "filename": "go/src/infra/cros/cmd/provisioning/internal/provision/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eee60c_0e6251a8",
       "revId": "21a1455c83b38ce65869f1cd4030f9ae78b496e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
