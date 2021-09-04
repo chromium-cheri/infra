@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1685ebb1_1055f70b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-04T02:47:52Z",
+      "side": 1,
+      "message": "Ready for review with network. \n\nTested with provision system image. Full testing of provision not done but testing of CLI is done. ",
+      "revId": "a6700f67c1b732a949b32543d9d460b84ae110e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
