@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d950f692_05a7d7b4",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-04T00:48:24Z",
+      "side": 1,
+      "message": "I think this was necessary in order for NewClient() to return fakeBuildClient with only GetBuild() implemented. Otherwise, if I set the return value type of NewClient to be Client or buildbucket_pb.BuildsClient, it would complain that fakeBuildClient does have all the other methods from buildbucket_pb.BuildsClient implemented.",
+      "parentUuid": "3d01b8a6_72544960",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d35441_be4b587f",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
