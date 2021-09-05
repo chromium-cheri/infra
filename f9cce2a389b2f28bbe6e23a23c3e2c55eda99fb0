@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba16561_644bfa14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-05T23:44:13Z",
+      "side": 1,
+      "message": "Nicely done!",
+      "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3c33c2_57e5dd34",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 48
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-05T23:44:13Z",
+      "side": 1,
+      "message": "Is this needed to prevent \u0027fd\u0027 from being cloned into subprocesses?",
+      "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009a5e57_3c346b00",
+        "filename": "infra/tools/dockerbuild/wheel_wheel.py",
+        "patchSetId": 48
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-05T23:44:13Z",
+      "side": 1,
+      "message": "Add \u0027default\u0027 to the args list in the function comment above.",
+      "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
