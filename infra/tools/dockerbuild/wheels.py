@@ -268,7 +268,7 @@ SPECS.update({
                 'manylinux-x64-py3.9',
                 'windows-x64-py3',
                 'mac-x64-cp38',
-                # 'mac-arm64-cp38',  Needs cffi to build
+                'mac-arm64-cp38',
             ],
             pyversions=['py3'],
         ),
