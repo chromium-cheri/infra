@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7348f25d_51854ea9",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 48
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-06T14:35:49Z",
+      "side": 1,
+      "message": "Yes. Or the path will be opened by multiple processes and os.rename will fail with error on windows.",
+      "parentUuid": "9e3c33c2_57e5dd34",
+      "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "009a5e57_3c346b00",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-05T23:44:13Z",
       "side": 1,
       "message": "Add \u0027default\u0027 to the args list in the function comment above.",
+      "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9041bb62_07b45501",
+        "filename": "infra/tools/dockerbuild/wheel_wheel.py",
+        "patchSetId": 48
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-06T14:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009a5e57_3c346b00",
       "revId": "f9cce2a389b2f28bbe6e23a23c3e2c55eda99fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
