@@ -22,6 +22,30 @@
       },
       "revId": "98257c28384aab1ff13d95d6481650cd4a11264e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd59ddd_7d3d3d15",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-06T22:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c8537e_55465706",
+      "range": {
+        "startLine": 35,
+        "startChar": 33,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "98257c28384aab1ff13d95d6481650cd4a11264e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
