@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92077f1_bbe2ca37",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493edb26_2402d1f1",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "499404a9_60e8b8e8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-03T15:52:26Z",
       "side": 1,
       "message": "this action does not need more than 1 minute. please remove it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 6
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4204801b_739eafa5",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "499404a9_60e8b8e8",
       "range": {
         "startLine": 54,
         "startChar": 5,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccb51b4_1793b095",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68dab6b9_645798b0",
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483f632a_1eb67d97",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb60bfdb_83249e1c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:07Z",
+      "side": 1,
+      "message": "Otabek, please consider this:\n--\n\n1. The initial value of usb state can start-off as \"NORMAL\" after it is fetched from UFS. This needs to be emptied-out at the beginning of new  run of USB verification. \n\n2. Now, when the verification starts, we check whether the path to USB drive can be determined. If it cannot be determined, the state is set to \"NOT_DETECTED\" and verification terminates. In this case, if there is no valid path to USB, we cannot run badblocks.\n\n3. However, if the path to USB is determined, the state remains as empty string, and the next action for running badblocks will be run. The state will again be updated to \"NORMAL\" or \"NEED_REPLACEMENT\" based on the result of badblocks.\n\nThe difference between this and your original review comment is that we do not run badblocks if usb-key is not detected.\n\nPlease let me know if this does not make sense and I will be happy to revisit this.",
+      "parentUuid": "483f632a_1eb67d97",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2677f99c_056d6635",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-09-03T15:52:26Z",
       "side": 1,
       "message": "i think that is extra.",
+      "range": {
+        "startLine": 175,
+        "startChar": 76,
+        "endLine": 175,
+        "endChar": 86
+      },
+      "revId": "d4d030e8fc5a18f8ff5e24465129aaa14f6e7d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1968618_0c078b58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2677f99c_056d6635",
       "range": {
         "startLine": 175,
         "startChar": 76,
