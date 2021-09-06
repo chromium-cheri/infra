@@ -16,6 +16,23 @@
       "message": "Otabek, I have handled the review comments. \n\nI have added detailed answer about the logic of setting the states. Please let me know if you do not agree with this and I will be happy to revisit this. ",
       "revId": "d573f89ea6cfc318f8656258507fbe9e9948aaeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786cb1e0_e6b47fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-06T22:10:54Z",
+      "side": 1,
+      "message": "\u003e Patch Set 4:\n\u003e \n\u003e (6 comments)\n\u003e \n\u003e This change is ready for review.\n\nJust wanted to add that the local (mallet) testing of these changes is working fine now. ",
+      "revId": "d573f89ea6cfc318f8656258507fbe9e9948aaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
