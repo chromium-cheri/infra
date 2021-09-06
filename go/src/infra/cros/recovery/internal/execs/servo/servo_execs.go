@@ -6,6 +6,7 @@ package servo
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -45,8 +46,37 @@ func servodRestartActionExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+func detectServoUSBKey(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// We empty-out any initial state of the UsbkeyState since we are
+	// beginning a new verification process and will determine the
+	// state afresh here.
+	args.DUT.ServoHost.UsbkeyState = ""
+	res, err := ServodCallGet(ctx, args, "image_usbkey_dev")
+	if err != nil {
+		args.DUT.ServoHost.UsbkeyState = tlw.HardwareStateNotDetected
+		return errors.Annotate(err, "detect servo usb key: could not obtain usb path on servo: %q", err).Err()
+	} else if res.Value.GetString_() == "" {
+		return errors.Reason("detect servo usb key: the path to usb drive is empty").Err()
+	}
+	servoUsbPath := res.Value.GetString_()
+	log.Debug(ctx, "Detect Servo USB Key: USB-key path: %s.", servoUsbPath)
+	r := args.Access.Run(ctx, args.DUT.ServoHost.Name, fmt.Sprintf("fdisk -l %s", servoUsbPath))
+	if r.ExitCode != 0 {
+		args.DUT.ServoHost.UsbkeyState = tlw.HardwareStateNotDetected
+		return errors.Reason("detect servo usb key: could not determine whether %q is a valid usb path", servoUsbPath).Err()
+	}
+	// We were able to detect the path of the USB drive. However, we
+	// don't yet know whether this drive is in working condition or
+	// not. A subsequent action will determine this. So at this time,
+	// we continue with the empty value of the UsbkeyState, because
+	// the appropriate state is yet to be determined.
+	log.Debug(ctx, "Detect Servo USB Key: vkj: returning, the state is default %q", args.DUT.ServoHost.UsbkeyState)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_host_servod_restart", servodRestartActionExec)
+	execs.Register("servo_detect_usbkey", detectServoUSBKey)
 }
