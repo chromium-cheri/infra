@@ -20,6 +20,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4fd1f4b_49c36045",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-07T21:39:13Z",
+      "side": 1,
+      "message": "Should we just replace them with regex?",
+      "range": {
+        "startLine": 13,
+        "startChar": 120,
+        "endLine": 13,
+        "endChar": 162
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dad4ff2_b60e3883",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-07T21:39:13Z",
+      "side": 1,
+      "message": "name?",
+      "range": {
+        "startLine": 18,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7286383_c685bc9c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-07T21:39:13Z",
+      "side": 1,
+      "message": "Add a comment?",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b1e47c8_2a147c3a",
         "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
         "patchSetId": 2
@@ -31,6 +94,52 @@
       "writtenOn": "2021-09-07T07:48:01Z",
       "side": 1,
       "message": "Lets add a Weetbix-Filed or something label as well so we can track them all.",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ba46f2_1156e200",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-07T21:39:13Z",
+      "side": 1,
+      "message": "nit: sanitiseTitle?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c07333_73e68d02",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-07T21:39:13Z",
+      "side": 1,
+      "message": "Why not just read lines?\n\nyou could use regex to remove consecutive white spaces from each line and truncate the last line.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 24
+      },
       "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
