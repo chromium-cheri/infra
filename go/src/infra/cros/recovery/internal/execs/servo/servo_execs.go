@@ -45,8 +45,19 @@ func servodRestartActionExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+// servoSshExec verifies ssh access to the servo-host
+func servoSshExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// The goal is to just check once whether servo-host is accessible
+	// through ssh. We don't worry about retrying the ssh attempt.
+	if r := args.Access.Run(ctx, args.DUT.ServoHost.Name, "true"); r.ExitCode != 0 {
+		return errors.Reason("servo ssh access, code: %d, %s", r.ExitCode, r.Stderr).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_host_servod_restart", servodRestartActionExec)
+	execs.Register("servo_host_ssh", servoSshExec)
 }
