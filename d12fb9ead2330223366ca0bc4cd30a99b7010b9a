@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4dda95_44fabd3b",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-07T19:34:26Z",
+      "side": 1,
+      "message": "```\nif _, port2, err :\u003d net.SplitHostPort(name); err !\u003d nil {\n  port \u003d port2\n}\n```\nIs all you need?",
+      "parentUuid": "5072e71f_fffefab5",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f896bb_c13c1052",
