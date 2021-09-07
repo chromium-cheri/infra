@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af757ddc_721985d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-07T18:43:32Z",
+      "side": 1,
+      "message": "CC\u0027ing congbin as well since he\u0027s the originator.",
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe55af0_0cc35152",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-07T18:43:32Z",
+      "side": 1,
+      "message": "No need to manually do this.\nUse net/url to get the Port.\n\nhttps://pkg.go.dev/net/url#URL.Port",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f896bb_c13c1052",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-07T18:43:32Z",
+      "side": 1,
+      "message": "remove log",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
