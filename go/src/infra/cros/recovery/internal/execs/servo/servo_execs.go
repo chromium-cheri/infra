@@ -7,12 +7,25 @@ package servo
 import (
 	"context"
 	"fmt"
+	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
+)
+
+const (
+	// Time between an usb disk plugged-in and detected in the system.
+	usbDetectionDelay = 5
+
+	// The maximum duration for badblocks command
+	badBlocksTimeout = 7200
+
+	// The maximum duration for fdisk command
+	fdiskTimeout = 30
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -42,6 +55,83 @@ func servodRestartActionExec(ctx context.Context, args *execs.RunArgs, actionArg
 	}
 	if err := servodInitActionExec(ctx, args, actionArgs); err != nil {
 		return errors.Annotate(err, "restart servod").Err()
+	}
+	return nil
+}
+
+func getUSBPathOnDut(ctx context.Context, args *execs.RunArgs) (string, error) {
+	// switch USB on servo multiplexer to the DUT-side
+	_, err := ServodCallSet(ctx, args, "image_usbkey_direction", "dut_sees_usbkey")
+	if err != nil {
+		return "", errors.Annotate(err, "get usb path on dut: could not switch USB to DUT").Err()
+	}
+	// A detection delay is required when attaching this USB drive to DUT
+	time.Sleep(usbDetectionDelay * time.Second)
+	cmd := fmt.Sprintf("ls /dev/sd[a-z]")
+	r := args.Access.Run(ctx, args.DUT.Name, cmd)
+	if r.ExitCode != 0 {
+		return "", errors.Reason("get usb path on dut: could not determine the path").Err()
+	}
+	for _, p := range strings.Split(r.Stdout, "\n") {
+		cmd := fmt.Sprintf(". /usr/share/misc/chromeos-common.sh; get_device_type %s", p)
+		newResult := args.Access.Run(ctx, args.DUT.Name, cmd)
+		if newResult.ExitCode != 0 {
+			return "", errors.Reason("get usb path on dut: could not check %q", p).Err()
+		}
+		if strings.TrimSpace(newResult.Stdout) == "USB" {
+			newCtx, cancel := context.WithTimeout(ctx, fdiskTimeout)
+			defer cancel()
+			fdiskResult := args.Access.Run(newCtx, args.DUT.Name, fmt.Sprintf("fdisk -l %s", p))
+			if fdiskResult.ExitCode == 0 {
+				return p, nil
+			}
+		}
+	}
+	// no USB path was found on this DUT
+	return "", nil
+}
+
+func runCheckOnHost(ctx context.Context, args *execs.RunArgs, host string, usbPath string) (tlw.HardwareState, error) {
+	command := fmt.Sprintf("badblocks -w -e 100 -b 4096 -t random %s", usbPath)
+	log.Debug(ctx, "Executing %q", command)
+	newCtx, cancel := context.WithTimeout(ctx, badBlocksTimeout)
+	defer cancel()
+	r := args.Access.Run(newCtx, host, command)
+	if r.ExitCode != 0 {
+		return "", errors.Reason("run check on host: could not successfully complete check").Err()
+	}
+	if len(strings.TrimSpace(r.Stdout)) > 0 {
+		return tlw.HardwareStateNeedReplacement, nil
+	}
+	return tlw.HardwareStateNormal, nil
+}
+
+func auditUSBKey(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	dutUsb, _ := getUSBPathOnDut(ctx, args)
+	if dutUsb != "" {
+		state, err := runCheckOnHost(ctx, args, args.DUT.Name, dutUsb)
+		if err != nil {
+			return errors.Reason("audit usb key: could not check DUT usb path %q", dutUsb).Err()
+		}
+		args.DUT.ServoHost.UsbkeyState = state
+	} else {
+		result, err := ServodCallGet(ctx, args, "image_usbkey_dev")
+		if err != nil {
+			// A dependency has already checked that the Servo USB is
+			// available. But here we again check that no errors occured
+			// while determining USB path, in case something changed
+			// between execution of dependency, and this operation.
+			return errors.Annotate(err, "audit usb key: could not obtain usb path on servo: %q", err).Err()
+		}
+		servoUsbPath := result.Value.GetString_()
+		if servoUsbPath == "" {
+			return errors.Reason("audit usb key: the path to usb drive is empty").Err()
+		}
+		state, err := runCheckOnHost(ctx, args, args.DUT.ServoHost.Name, servoUsbPath)
+		if err != nil {
+			return errors.Annotate(err, "audit usb key: could not check DUT usb path %q on servo", servoUsbPath).Err()
+		}
+		args.DUT.ServoHost.UsbkeyState = state
 	}
 	return nil
 }
@@ -78,4 +168,5 @@ func init() {
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_host_servod_restart", servodRestartActionExec)
 	execs.Register("servo_detect_usbkey", detectServoUSBKey)
+	execs.Register("servo_audit_usbkey", auditUSBKey)
 }
