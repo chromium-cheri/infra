@@ -26,9 +26,17 @@ const defaultConfig = `
 		"servo_repair":{
 			"critical_actions": [
 				"sample_pass",
-				"servo_detect_usbkey"
+				"servo_detect_usbkey",
+				"servo_audit_usbkey"
 			],
-			"actions": {},
+			"actions": {
+				"servo_audit_usbkey": {
+					"docs": ["Will detect whether or not the USB drive is in working condition."],
+					"allow_fail_after_recovery": true,
+					"dependencies" : ["servo_detect_usbkey", "cros_ssh"],
+					"exec_timeout": "7300"
+				}
+			},
 			"allow_fail": true
 		},
 		"chameleon_repair":{
