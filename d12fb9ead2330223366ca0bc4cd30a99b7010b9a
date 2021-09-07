@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5072e71f_fffefab5",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-07T19:14:05Z",
+      "side": 1,
+      "message": "By the way, I have seen using net/url here needs extra code, which I thought could be avoided.\n\n1. https://pkg.go.dev/net/url#URL expects extra double slash for URL with port and without scheme to parse. Example, \"//127.0.0.1:2222\" should be passed in\n\n2. https://pkg.go.dev/net#SplitHostPort always expect host and port in the address. If port is missing, it would return error that needs extra code to handle it.\n\nI almost feel this little snippet can serve well for our need where the address is simply either \"host\" or \"host:port\", but I\u0027m open to any suggestion. Thanks,",
+      "parentUuid": "ebe55af0_0cc35152",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f896bb_c13c1052",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-07T18:43:32Z",
       "side": 1,
       "message": "remove log",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d5067b_8d3e520c",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-07T19:14:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f896bb_c13c1052",
       "range": {
         "startLine": 287,
         "startChar": 0,
