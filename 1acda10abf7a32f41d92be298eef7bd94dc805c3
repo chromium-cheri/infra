@@ -55,6 +55,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8f8ea0c_1110000b",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "You could instead have a private interface with GetBuild that matches the buildbucket_pb.BuildsClient method, then Client\u0027s client field would have that interface type. So instead of returning a fake client, you would return a Client that has a fake RPC client.\n\nThis limits the scope of the fake code to just the actual RPC, so if the implementation of Client.GetBuild gets more complicated, it continues to use that code even with a fake for buildbucket.",
+      "parentUuid": "d950f692_05a7d7b4",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff7bb23_154234ac",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "I would make the fakeBuilds a part of the fakeBuildClient struct and initialize it when creating the fakeBuildClient struct. There\u0027s no guarantee that the ctx passed to GetBuild is the same one used for NewClient, so this could produce some unexpected results if someone gets the context wrong. Unless that was an intentional choice, in which case, please add a comment to indicate that.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 96
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115885c3_956c7d7b",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "super nit: could you move this above the GetBuild methods?\n\nI think it\u0027s helpful to have the factory functions to be close to the type definition.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3d35441_be4b587f",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
@@ -124,6 +188,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff540b3d_295d2d79",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "This should be \"Exactly one\" since it will error if neither is set.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dda7d401_55a05697",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
@@ -152,6 +239,98 @@
       "writtenOn": "2021-09-03T23:36:02Z",
       "side": 1,
       "message": "Should these be params (with defaults)?",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23100d9_ea661826",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "Can this not just be for \"tag :\u003d range tags {\"?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64242e6a_1f7a16e4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be -get-swarming-trigger-props (just one -)? Here and elsewhere.",
+      "range": {
+        "startLine": 71,
+        "startChar": 51,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328fe0ab_84bb5b46",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "Can you add a test case for if both -get-swarming-trigger-properties and -get-local-tests is set",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f7a6bf_206d70a6",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T16:21:24Z",
+      "side": 1,
+      "message": "Rather than a loop with conditional logic, I think it would be clearer if there was a helper method that produces the *buildbucketpb.Build given a slice of step names, a build status and a pointer to a structpb.Struct with the swarming_trigger_properties.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 5
+      },
       "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
