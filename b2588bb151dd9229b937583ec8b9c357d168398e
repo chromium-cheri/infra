@@ -16,6 +16,121 @@
       "message": "Hi Vadim, would you mind taking a look at this CL? Thank you.",
       "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec6b958_288ee18c",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:09:31Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145b443c_0cbc8449",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:09:31Z",
+      "side": 1,
+      "message": "it must use `state` parameter to prevent CSRF, see https://developers.google.com/identity/protocols/oauth2/openid-connect#createxsrftoken",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308f1def_623c0cc4",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:09:31Z",
+      "side": 1,
+      "message": "Note that this approach has a big flaw (which is probably tolerable for this particular service?): once a user logs in, the session in chromium_status is completely detached from the state of the user\u0027s Google account. E.g. if the account is disabled (e.g. the googler leaves) or its password changes (e.g. the user suspects their account was compromised) - it won\u0027t affect chromium_status session in any way. This is a big regression compared to Users API.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495947c1_96179379",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/base_page.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:09:31Z",
+      "side": 1,
+      "message": "is this mechanism still really used? because it is not very secure...",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 70
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a30a34_7333ceb1",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/base_page.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-07T19:09:31Z",
+      "side": 1,
+      "message": "is it the only place where it is called? Then maybe all SHA1 stuff can just be replace with\n\n  assert utils.is_dev_env()\n  if password \u003d\u003d \u0027foobar\u0027:\n     ...\n  \n?",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
