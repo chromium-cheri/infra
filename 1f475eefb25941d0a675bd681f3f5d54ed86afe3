@@ -63,6 +63,30 @@
       },
       "revId": "1f475eefb25941d0a675bd681f3f5d54ed86afe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ee9fd8_e917abd9",
+        "filename": "appengine_module/gae_ts_mon/config.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-07T17:38:29Z",
+      "side": 1,
+      "message": "It should not be removed even after a new rollout is done for Monorail and BB. Monorail rollouts are fully automated. Therefore, It doesn\u0027t actually need this check.\n\nThis check is for such a service of which rollouts are done manually from an engineer\u0027s workstation. e.g., cr-buildbucket",
+      "parentUuid": "bec0c5ca_182a7d3f",
+      "range": {
+        "startLine": 87,
+        "startChar": 46,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "1f475eefb25941d0a675bd681f3f5d54ed86afe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
