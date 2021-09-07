@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbafc467_08d05483",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T21:39:21Z",
+      "side": 1,
+      "message": "Marking resolved via in person comment.",
+      "parentUuid": "b4985620_1a00d1e8",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 61
+      },
+      "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb46ebfc_eebadeae",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-07T18:56:42Z",
       "side": 1,
       "message": "Please consider returning just a string.",
+      "range": {
+        "startLine": 8,
+        "startChar": 47,
+        "endLine": 8,
+        "endChar": 76
+      },
+      "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e437ce_f66cfb12",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T21:39:21Z",
+      "side": 1,
+      "message": "Resolved via in person comment.",
+      "parentUuid": "c69db281_4c50bb29",
       "range": {
         "startLine": 8,
         "startChar": 47,
