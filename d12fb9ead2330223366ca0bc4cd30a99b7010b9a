@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0449bb46_413418b0",
+        "filename": "go/src/infra/cros/tlslib/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-07T20:03:03Z",
+      "side": 1,
+      "message": "Done! (still converting a string to int32 though)",
+      "parentUuid": "a418b2fd_f80f33fa",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "d12fb9ead2330223366ca0bc4cd30a99b7010b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f896bb_c13c1052",
