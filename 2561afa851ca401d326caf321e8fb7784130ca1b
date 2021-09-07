@@ -22,6 +22,30 @@
       },
       "revId": "2561afa851ca401d326caf321e8fb7784130ca1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7da7c45_54f58aa7",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-07T16:58:01Z",
+      "side": 1,
+      "message": "response is the structure to tell is something bad, not to tell what exactly. I think we do not need it for now. Will look to it later.",
+      "parentUuid": "594c9723_408f2c96",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 5
+      },
+      "revId": "2561afa851ca401d326caf321e8fb7784130ca1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
