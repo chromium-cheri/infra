@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68feef08_bb7649e1",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-09-07T16:19:28Z",
+      "side": 1,
+      "message": "missing \u0027 before :",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "bc335f0c86f8edf0afb5b7b028d3457600feaea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e340a2e0_06e2a470",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-09-07T16:19:28Z",
+      "side": 1,
+      "message": "IMO This can be simplified a lot by using repr, e.g.\n\nsolution \u003d {\n    \u0027managed\u0027: False,\n    \u0027name\u0027: source_checkout_name,\n    \u0027url\u0027:  source_repo,\n    \u0027deps_file\u0027: \u0027DEPS\u0027\n}\n\nif internal:\n  solution[\u0027custom_vars\u0027] \u003d {\u0027checkout_src_internal\u0027:True}\n  \ngclient_spec \u003d \u0027solutions\u003d\u0027 + repr([solution])",
+      "revId": "bc335f0c86f8edf0afb5b7b028d3457600feaea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
