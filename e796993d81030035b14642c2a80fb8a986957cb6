@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e549dfe4_7958ae53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Please list what the verifiers are.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "e796993d81030035b14642c2a80fb8a986957cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2621a3d6_7956f6c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Mostly LGTM. Please fix the commit message to list what the verifiers are.\n\nFor all other comments, please feel free to add a TODO. I understand that we are trying to duplicate what labpack does more or less exactly, so I am okay with deferring modifying the repair actions until we have parity with labpack.",
+      "revId": "e796993d81030035b14642c2a80fb8a986957cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfca49b_07d01208",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Please rename this variable to testDir.",
+      "range": {
+        "startLine": 167,
+        "startChar": 8,
+        "endLine": 167,
+        "endChar": 15
+      },
+      "revId": "b82ebf5f89e862fd6c67bfa23c06b0f3ef61e5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b100162d_4c79b819",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Please add a TODO for proper quoting. (We should be careful about quoting things in shell commands, but I don\u0027t want to block this CL.)",
+      "revId": "b82ebf5f89e862fd6c67bfa23c06b0f3ef61e5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddd2aa5_1070a33c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Please add a TODO about quoting.",
+      "range": {
+        "startLine": 218,
+        "startChar": 49,
+        "endLine": 218,
+        "endChar": 52
+      },
+      "revId": "b82ebf5f89e862fd6c67bfa23c06b0f3ef61e5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c617fa4_afc64e9e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "I think we should make this test more conservative.\n\nPlease check for the presence of `\"check_enrollment\"\u003d\"0\"` and report an error if that is not the output.\n\nIf this change would be difficult to test, please add a TODO.",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 39
+      },
+      "revId": "b82ebf5f89e862fd6c67bfa23c06b0f3ef61e5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7314bdf8_b58719bd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-07T18:48:54Z",
+      "side": 1,
+      "message": "Is there a way to check whether the provision succeeded rather than checking that it didn\u0027t fail?",
+      "range": {
+        "startLine": 235,
+        "startChar": 46,
+        "endLine": 235,
+        "endChar": 82
+      },
+      "revId": "b82ebf5f89e862fd6c67bfa23c06b0f3ef61e5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
