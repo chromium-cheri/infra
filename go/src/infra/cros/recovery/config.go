@@ -25,7 +25,8 @@ const defaultConfig = `
 		},
 		"servo_repair":{
 			"critical_actions": [
-				"sample_pass"
+				"sample_pass",
+				"servo_detect_usbkey"
 			],
 			"actions": {},
 			"allow_fail": true
