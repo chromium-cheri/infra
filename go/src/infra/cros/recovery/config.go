@@ -152,7 +152,8 @@ const defaultConfig = `
 			"critical_actions": [
 				"cros_ssh",
 				"servo_host_servod_restart",
-				"servod_echo"
+				"servod_echo",
+				"servo_detect_usbkey"
 			],
 			"actions": {
 				"servo_host_servod_restart":{
