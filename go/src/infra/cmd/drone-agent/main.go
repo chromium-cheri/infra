@@ -67,6 +67,9 @@ func innerMain() error {
 	var wg sync.WaitGroup
 	defer wg.Wait()
 
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
 	authn := auth.NewAuthenticator(ctx, auth.SilentLogin, authOptions)
 
 	r, err := tokman.Make(authn, oauthTokenPath, time.Minute)
