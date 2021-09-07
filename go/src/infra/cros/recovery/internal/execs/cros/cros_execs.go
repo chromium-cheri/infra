@@ -6,6 +6,8 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -159,6 +161,84 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// isFileSystemWritable confirms each of the file system is writable.
+func isFileSystemWritable(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	testDirs := []string{"/mnt/stateful_partition", "/var/tmp"}
+	for _, testDir := range testDirs {
+		filename := filepath.Join(testDir, "writable_my_test_file")
+		// TODO: careful of quoting things in shell commands
+		command := fmt.Sprintf("touch %s && rm %s", filename, filename)
+		r := args.Access.Run(ctx, args.ResourceName, command)
+		if r.ExitCode != 0 {
+			log.Debug(ctx, "Cannot create a file in %s! \n Probably the FS is read-only", testDir)
+			return errors.Reason("is file system writtable: failed with code: %d and %q", r.ExitCode, r.Stderr).Err()
+		}
+	}
+	return nil
+}
+
+// isPythonWorking confirm the presence of a working Python interpreter.
+func isPythonWorking(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, `python -c "import json"`)
+	if r.ExitCode != 0 {
+		if r.ExitCode == 127 {
+			rNew := args.Access.Run(ctx, args.ResourceName, "which python")
+			if rNew.ExitCode != 0 && rNew.Stdout == "" {
+				return errors.Reason("is python working: failed, Python is missing; may be caused by powerwash").Err()
+			}
+		}
+		return errors.Reason("is python working: failed, The python interpreter is broken").Err()
+	}
+	return nil
+}
+
+// hasEXT4fsErrorNotOccurred confirms we have not seen critical file system kernel errors
+func hasEXT4fsErrorNotOccurred(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// grep for stateful FS errors of the type "EXT4-fs error (device sda1):"
+	command := `dmesg | grep -E "EXT4-fs error \(device $(cut -d ' ' -f 5,9 /proc/$$/mountinfo | grep -e '^/mnt/stateful_partition ' | cut -d ' ' -f 2 | cut -d '/' -f 3)\):"`
+	r := args.Access.Run(ctx, args.ResourceName, command)
+	if r.Stdout != "" {
+		sample := strings.Split(r.Stdout, `\n`)[0]
+		return errors.Reason("hasEXT4fsErrorNotOccurred: failed, Saw file system error: %s", sample).Err()
+	}
+	// Check for other critical FS errors.
+	command = `dmesg | grep "This should not happen!!  Data will be lost"`
+	r = args.Access.Run(ctx, args.ResourceName, command)
+	if r.Stdout != "" {
+		return errors.Reason("hasEXT4fsErrorNotOccurred: failed, Saw file system error: Data will be lost").Err()
+	} else {
+		log.Debug(ctx, "Could not determine stateful mount.")
+	}
+	return nil
+}
+
+// isEnrollmentInCleanState confirms that the device's enrollment state is clean
+func isEnrollmentInCleanState(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	log.Debug(ctx, "checking enrollment state from VPD cache...")
+	VPD_CACHE := `/mnt/stateful_partition/unencrypted/cache/vpd/full-v2.txt`
+	command := fmt.Sprintf(`grep "check_enrollment" %s`, VPD_CACHE)
+	r := args.Access.Run(ctx, args.ResourceName, command)
+	if r.ExitCode == 0 {
+		result := strings.TrimSpace(r.Stdout)
+		log.Debug(ctx, "Enrollment state in VPD cache: %s", result)
+		if result != `"check_enrollment"="0"` {
+			return errors.Reason("isEnrollmentInCleanState: failed, The device is enrolled, it may interfere with some tests").Err()
+		}
+		return nil
+	}
+	log.Debug(ctx, "Unexpected error occured during verify enrollment state in VPD cache, skipping verify process.")
+	return nil
+}
+
+// isFileProvisionFailNotPresent confirms that the DUT successfully finished its last provision job.
+func isFileProvisionFailNotPresent(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "test -f /var/tmp/provision_failed")
+	if r.ExitCode == 0 {
+		return errors.Reason("isFileProvisionFailNotPresent: failed, Last provision on this DUT failed").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +250,9 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_is_file_system_writable", isFileSystemWritable)
+	execs.Register("cros_is_python_working", isPythonWorking)
+	execs.Register("cros_has_ext4fs_not_occurred", hasEXT4fsErrorNotOccurred)
+	execs.Register("is_enrollment_in_clean_state", isEnrollmentInCleanState)
+	execs.Register("is_file_provision_fail_not_present", isFileProvisionFailNotPresent)
 }
