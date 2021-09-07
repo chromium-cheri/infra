@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55921bd_19acf18b",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/input.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T19:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d3be4c_6f7e6fbf",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "1de63adb2f1f10da6e1891db1efe3fb4621b3ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c12e46f_dec2b49e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-07T06:00:01Z",
       "side": 1,
       "message": "nit: `So(input.changes, ShouldResembleProto, build.Input.GerritChanges)` will just do the work because ShouldResembleProto supports slice of proto message.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/testing/assertions/proto_tests.go;l\u003d35-36;drc\u003dab61cd8678e4999efdf9d0595c66229621677597",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 75
+      },
+      "revId": "1de63adb2f1f10da6e1891db1efe3fb4621b3ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab61726_5d656c18",
+        "filename": "go/src/infra/chromium/bootstrapper/bootstrap/input_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T19:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c12e46f_dec2b49e",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1bc6437_ef8688e8",
+        "filename": "go/src/infra/chromium/bootstrapper/cas/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T19:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41ae384_0004a4e8",
+      "range": {
+        "startLine": 31,
+        "startChar": 59,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "1de63adb2f1f10da6e1891db1efe3fb4621b3ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "831e2301_12a6e230",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-07T06:00:01Z",
       "side": 1,
       "message": "CAS",
+      "range": {
+        "startLine": 41,
+        "startChar": 42,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "1de63adb2f1f10da6e1891db1efe3fb4621b3ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de95e52_ee146959",
+        "filename": "go/src/infra/chromium/bootstrapper/cas/cas.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-07T19:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "831e2301_12a6e230",
       "range": {
         "startLine": 41,
         "startChar": 42,
