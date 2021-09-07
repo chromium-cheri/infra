@@ -6,11 +6,14 @@ package servo
 
 import (
 	"context"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/cros"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/internal/retry"
 	"infra/cros/recovery/tlw"
 )
 
@@ -45,8 +48,19 @@ func servodRestartActionExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+// ServoHostSshExec verifies ssh access to the servo-host
+func ServoHostSshExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	return retry.WithTimeout(ctx, 20*time.Second, cros.NormalBootingTime, func() error {
+		if r := args.Access.Run(ctx, args.ResourceName, "true"); r.ExitCode != 0 {
+			return errors.Reason("servo host ssh access, code: %d, %s", r.ExitCode, r.Stderr).Err()
+		}
+		return nil
+	}, "servo host ssh access")
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
 	execs.Register("servo_host_servod_restart", servodRestartActionExec)
+	execs.Register("servo_host_ssh", ServoHostSshExec)
 }
