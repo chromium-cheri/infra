@@ -13,6 +13,19 @@ import (
 	"go.chromium.org/luci/server/span"
 )
 
+const bugClustersTableName = "BugClusters"
+
+const (
+	projectColumnName           = "Project"
+	bugColumnName               = "Bug"
+	associatedClusterColumnName = "AssociatedClusterId"
+	isActiveColumnName          = "IsActive"
+)
+
+var projectNotSpecifiedErr = errors.New("project must be specified")
+var bugNotSpecifiedErr = errors.New("bug must be specified")
+var associatedClusterNotSpecifiedErr = errors.New("associated cluster must be specified")
+
 // BugCluster represents a set of failure associated with a bug.
 type BugCluster struct {
 	// The LUCI Project for which this bug is being tracked.
@@ -23,6 +36,8 @@ type BugCluster struct {
 	// AssociatedClusterID is the identifier of the associated failure cluster,
 	// from which this bug cluster was created.
 	AssociatedClusterID string
+	// Whether the given bug is being actively monitored by Weetbix.
+	IsActive bool
 }
 
 // ReadActive reads all active Weetbix bug clusters.
@@ -44,6 +59,7 @@ func ReadActive(ctx context.Context) ([]*BugCluster, error) {
 			Project:             project,
 			Bug:                 bugName,
 			AssociatedClusterID: associatedClusterID,
+			IsActive:            true,
 		}
 		bcs = append(bcs, bc)
 		return nil
@@ -52,4 +68,23 @@ func ReadActive(ctx context.Context) ([]*BugCluster, error) {
 		return nil, errors.Annotate(err, "query active bug clusters").Err()
 	}
 	return bcs, nil
+}
+
+func Create(ctx context.Context, bc *BugCluster) error {
+	switch {
+	case bc.Project == "":
+		return projectNotSpecifiedErr
+	case bc.AssociatedClusterID == "":
+		return associatedClusterNotSpecifiedErr
+	case bc.Bug == "":
+		return bugNotSpecifiedErr
+	}
+	ms := spanner.Insert(bugClustersTableName, []string{projectColumnName, bugColumnName, associatedClusterColumnName, isActiveColumnName}, []interface{}{
+		bc.Project,
+		bc.Bug,
+		bc.AssociatedClusterID,
+		bc.IsActive,
+	})
+	span.BufferWrite(ctx, ms)
+	return nil
 }
