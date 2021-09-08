@@ -51,6 +51,24 @@
       "message": "nit: add a short comment about the purpose of the tool (like the description in build/packages/compilator_watcher.yaml)",
       "revId": "df3dff439c3b6ea1d07f71eecaede0d0cdc9e5f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacbc842_1bc6065f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d029d0_a3277a80",
+      "revId": "df3dff439c3b6ea1d07f71eecaede0d0cdc9e5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

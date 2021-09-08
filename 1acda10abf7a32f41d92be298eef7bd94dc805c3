@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc9bf7a_9c925e2c",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff7bb23_154234ac",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 96
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "115885c3_956c7d7b",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-09-07T16:21:24Z",
       "side": 1,
       "message": "super nit: could you move this above the GetBuild methods?\n\nI think it\u0027s helpful to have the factory functions to be close to the type definition.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 14
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950e5280_b76c5018",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115885c3_956c7d7b",
       "range": {
         "startLine": 72,
         "startChar": 0,
@@ -153,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1042b662_db3ea600",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "I think the returned error does need to be named in this case so that the defer func() is able to modify it",
+      "parentUuid": "4137056b_4fed2194",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3dd26e0_354dc3eb",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
@@ -186,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf52905e_edc257fb",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "These return values were intentionally named for exactly that reason",
+      "parentUuid": "d9d8b10b_66ee1dba",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff540b3d_295d2d79",
@@ -199,6 +283,30 @@
       "writtenOn": "2021-09-07T16:21:24Z",
       "side": 1,
       "message": "This should be \"Exactly one\" since it will error if neither is set.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323e2050_5a34520e",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff540b3d_295d2d79",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -226,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20879974_b8e8fc0c",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Oh ya looks like the \"low\" index of [low:high] can be len(compBuild.GetSteps()) without raising any index errors",
+      "parentUuid": "dda7d401_55a05697",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917ae00f_ca457155",
@@ -243,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98d6625_14e7708d",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "917ae00f_ca457155",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a23100d9_ea661826",
@@ -256,6 +400,30 @@
       "writtenOn": "2021-09-07T16:21:24Z",
       "side": 1,
       "message": "Can this not just be for \"tag :\u003d range tags {\"?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0666b7e7_282e96e3",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a23100d9_ea661826",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -312,6 +480,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "481b1fe1_144289dc",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328fe0ab_84bb5b46",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 55
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2f7a6bf_206d70a6",
@@ -325,6 +517,30 @@
       "writtenOn": "2021-09-07T16:21:24Z",
       "side": 1,
       "message": "Rather than a loop with conditional logic, I think it would be clearer if there was a helper method that produces the *buildbucketpb.Build given a slice of step names, a build status and a pointer to a structpb.Struct with the swarming_trigger_properties.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 5
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe18f549_bffecf89",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f7a6bf_206d70a6",
       "range": {
         "startLine": 216,
         "startChar": 0,

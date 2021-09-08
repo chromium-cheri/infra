@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc15045_fccafb49",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36cab465_60f0b0b1",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bb1a817_6345281f",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-03T21:11:00Z",
       "side": 1,
       "message": "if (*getSwarmingTriggerProps \u003d\u003d *getLocalTests) {\n\ninstead?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f295e6_ede9a53a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb1a817_6345281f",
       "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca5bf5a_2951fade",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cab6ccf3_acac057f",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ad95532_b5a64ac5",
@@ -118,6 +172,24 @@
       "writtenOn": "2021-09-03T21:11:00Z",
       "side": 1,
       "message": "I think this func warrants a docstring summarizing what it does since it\u0027s a little more nuanced than just \"copying steps\". ie: \"Poll the sub build until its complete, printing a filtered set of steps depending on the given phase.\" or something like that?",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc7470e_d2c8679f",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T00:03:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad95532_b5a64ac5",
       "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
