@@ -382,6 +382,30 @@
       },
       "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e0d00c_75aaee3b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:47:46Z",
+      "side": 1,
+      "message": "For sake of expediency, I\u0027m going to land this now, if you have further comments I can address in a follow-up after it has landed. I don\u0027t think what is left is very contentious.",
+      "parentUuid": "f93e4ed2_dd7db0b3",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
