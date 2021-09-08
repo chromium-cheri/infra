@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b530e2_7e38cfc3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d8ec8d_83ae7e2d",
+      "range": {
+        "startLine": 190,
+        "startChar": 38,
+        "endLine": 190,
+        "endChar": 69
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dfbb8a3_17cd989b",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-09-07T08:39:53Z",
       "side": 1,
       "message": "thresholds?\n\npersonally I prefer longer names for arguments as they are part of the documentation/intellisense",
+      "range": {
+        "startLine": 14,
+        "startChar": 79,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbcfc7d_e2670620",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfbb8a3_17cd989b",
       "range": {
         "startLine": 14,
         "startChar": 79,
@@ -88,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e674ef6_6fa93b43",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "It was about merging analysis with the active bug clusters and taking action based on that. Renamed to updater, which should be more obviously related to the type defined in this file.",
+      "parentUuid": "02c84b32_56cb5b8b",
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac89dbb_eb7dec22",
@@ -101,6 +167,30 @@
       "writtenOn": "2021-09-07T08:39:53Z",
       "side": 1,
       "message": "the multiple clusters above impact threshold test is very tightly coupled to this constant in a non-obvious way.\n\nAdditionally, if we raise this constant above 3 we would lose test coverage of multiple runs filing different bugs, and we may not notice it.\n\nCan we at least make a test explicitly testing multiple runs (in the name of the test) so we don\u0027t lose the coverage.\n\nNot sure if we can decouple the tests from this constant, but if we can it would be good.",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c314e9_dd7dbb06",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Good point. I have deleted this constant here, and made this a property of the BugUpdater, with the default remaining one (1).\n\nIn the test I explicitly re-initialise the value to 1 to make the test intent clear, and allow the default to be changed independently of the test.",
+      "parentUuid": "9ac89dbb_eb7dec22",
       "range": {
         "startLine": 25,
         "startChar": 27,
@@ -128,6 +218,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68713012_b1d7dfce",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122e48e6_d5088a5a",
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8183c4c9_e888e757",
@@ -151,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b43fcc_2a81589a",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "I have updated the API slightly to clarify the intent. As noted, we only analyse one project so clusterIDs do not need to be namespaced by project here.",
+      "parentUuid": "8183c4c9_e888e757",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 12
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38bb5da8_521f0b80",
@@ -164,6 +296,30 @@
       "writtenOn": "2021-09-07T22:47:18Z",
       "side": 1,
       "message": "Shouldn\u0027t analysisProject be part of query parameters?",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99fce6e_863a2623",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done -- I have added the Project to clarify the general intent of this API (analysis may be queried for many different projects).\n\nHowever, when we move to new analysis design the API may well change again (possibly to query multiple projects at once) so I\u0027d rather not invest in further genericising the API until it is needed.",
+      "parentUuid": "38bb5da8_521f0b80",
       "range": {
         "startLine": 74,
         "startChar": 34,
@@ -221,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ae262b_82affcd4",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "+1. It is not (yet) clear if this is necessary to meet our performance objectives. Until then, I\u0027d prefer to keep things as simple as possible.",
+      "parentUuid": "b8241b01_29add354",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ec27b57_36675058",
@@ -234,6 +414,30 @@
       "writtenOn": "2021-09-07T22:47:18Z",
       "side": 1,
       "message": "nit: comment for public function?",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5561d2a_ff850468",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "made private but added a comment anyway.",
+      "parentUuid": "0ec27b57_36675058",
       "range": {
         "startLine": 120,
         "startChar": 21,
@@ -261,6 +465,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdee959_b5ca799c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7340c72_b1a7d409",
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a24848_f78570e6",
@@ -274,6 +496,54 @@
       "writtenOn": "2021-09-07T22:47:18Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a372ee_4f3856f9",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done (comment added). If we need to read one issue, we need one page. This necessitates rounding up.",
+      "parentUuid": "85a24848_f78570e6",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b751888_16ae8a89",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a24848_f78570e6",
       "range": {
         "startLine": 157,
         "startChar": 11,
@@ -319,6 +589,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf14266_ed9496c6",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "+1. It is not (yet) clear if this is necessary to meet our performance objectives. Until then, I\u0027d prefer to keep things as simple as possible.",
+      "parentUuid": "2eeb1ce0_c8ab810d",
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8005dded_8b803518",
@@ -332,6 +620,30 @@
       "writtenOn": "2021-09-07T08:39:53Z",
       "side": 1,
       "message": "nit: project",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 29
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed53d7a3_a4ee7a96",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8005dded_8b803518",
       "range": {
         "startLine": 200,
         "startChar": 23,
@@ -365,6 +677,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d45435_09d97feb",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd3a122_caf98167",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 33
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03acd2be_00daa718",
@@ -388,6 +724,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90311fb_47a3ba48",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "No -- for Chrome OS we still use chromium monorail at times, so LUCI Project (\u003d\u003d Weetbix Project) seems to be distinct from monorail project used for filing bugs.",
+      "parentUuid": "03acd2be_00daa718",
+      "range": {
+        "startLine": 207,
+        "startChar": 45,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbac4f5_fd1cf61d",
@@ -401,6 +761,30 @@
       "writtenOn": "2021-09-07T22:47:18Z",
       "side": 1,
       "message": "nit: project",
+      "range": {
+        "startLine": 212,
+        "startChar": 14,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d688f7_7285dab2",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T04:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbac4f5_fd1cf61d",
       "range": {
         "startLine": 212,
         "startChar": 14,
