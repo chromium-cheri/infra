@@ -199,6 +199,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "812f49fe_0f812b57",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-08T03:20:22Z",
+      "side": 1,
+      "message": "disagree here, we should only make it concurrent if it needs to be so as shown by poor performance.  Having TODOs that are not driven by an actual need just clutters up the code base and may even cause the wrong parts to be optimized.\n\nNote, I\u0027m not saying that this may not need to be concurrent in the future, just that I don\u0027t think we need a TODO explicitly stating that.",
+      "parentUuid": "b8241b01_29add354",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ec27b57_36675058",
         "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
         "patchSetId": 2
@@ -273,6 +297,24 @@
       "writtenOn": "2021-09-07T22:47:18Z",
       "side": 1,
       "message": "Add a TODO to make this concurrent?",
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98a3357_cec3ce66",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-08T03:20:22Z",
+      "side": 1,
+      "message": "disagree on this one as well.",
+      "parentUuid": "2eeb1ce0_c8ab810d",
       "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
