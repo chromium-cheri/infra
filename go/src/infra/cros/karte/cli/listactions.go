@@ -52,7 +52,7 @@ func (c *listActionsRun) innerRun(ctx context.Context, a subcommands.Application
 	if err != nil {
 		return errors.Annotate(err, "inner run").Err()
 	}
-	kClient, err := client.NewClient(ctx, client.DevConfig(authOptions))
+	kClient, err := client.NewClient(ctx, client.LocalConfig(authOptions))
 	res, err := kClient.ListActions(ctx, &kartepb.ListActionsRequest{
 		// TODO(gregorynisbet): Pick a better page size.
 		PageSize: 10,
