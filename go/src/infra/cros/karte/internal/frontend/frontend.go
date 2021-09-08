@@ -8,6 +8,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -32,11 +33,14 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 	if req.GetAction() == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "create action: action is nil")
 	}
+	logging.Infof(ctx, "Creating action of kind %q", req.GetAction().GetKind())
 	actionEntity, err := ConvertActionToActionEntity(req.GetAction())
 	if err != nil {
+		logging.Errorf(ctx, "error converting action: %s", err)
 		return nil, errors.Annotate(err, "create action").Err()
 	}
 	if err := PutActionEntities(ctx, actionEntity); err != nil {
+		logging.Errorf(ctx, "error writing action: %s", err)
 		return nil, errors.Annotate(err, "writing action to datastore").Err()
 	}
 	return req.GetAction(), nil
