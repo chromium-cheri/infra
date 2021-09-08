@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f307296f_e721505f",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T16:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8f8ea0c_1110000b",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eff7bb23_154234ac",
@@ -184,6 +202,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d051bfa_59872eff",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T16:19:47Z",
+      "side": 1,
+      "message": "I think this is a good idea to move more things to the command line so we designate one place (the recipe) as the place to adjust things like which steps to hide. Since we\u0027re on a time crunch though with more changes to be landed, I\u0027ll punt on this for now since it\u0027s not absolutely necessary for launching the orchestrator.\n\nIn regards to passing around args everywhere, I did create a `cmdArgs` struct that contains all of the args plus new args for comp polling timeout and comp wait intervals so the args are at least contained to one parameter rather than individual params.",
+      "parentUuid": "b3d35441_be4b587f",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4137056b_4fed2194",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
@@ -248,6 +284,24 @@
       "writtenOn": "2021-09-08T15:25:45Z",
       "side": 1,
       "message": "The existing defer seems perfectly reasonable to me and ensures that processErr is called if additional error return paths are added. There are definitely instances in the codebase of setting err in a defer.\n\nIf the processErr call is removed from the defer, rather than having to call it at each return, I think the meat of this function should be moved to another function that calls the new function and then processes the error it returns.",
+      "parentUuid": "26b28d9c_7a05b43b",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daef688d_9570f31a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T16:19:47Z",
+      "side": 1,
+      "message": "I originally had return `processErr(ctx, err, input)` scattered all around inside parseArgs and copySteps so moving it inside the defer func() was a way to simplify it all and just do it at the end.",
       "parentUuid": "26b28d9c_7a05b43b",
       "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -483,6 +537,30 @@
       "writtenOn": "2021-09-07T16:21:24Z",
       "side": 1,
       "message": "Shouldn\u0027t this be -get-swarming-trigger-props (just one -)? Here and elsewhere.",
+      "range": {
+        "startLine": 71,
+        "startChar": 51,
+        "endLine": 71,
+        "endChar": 79
+      },
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e74196a_8be59af4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T16:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64242e6a_1f7a16e4",
       "range": {
         "startLine": 71,
         "startChar": 51,

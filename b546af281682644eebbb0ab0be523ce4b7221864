@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28beb3d1_dbc479fb",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T16:19:47Z",
+      "side": 1,
+      "message": "Going to close this comment for now and keep as is. We can revisit this later if we change our minds. Failed steps that were supposed to be hidden will still be surfaced and displayed though.",
+      "parentUuid": "6f6f11a6_27ca7bec",
+      "revId": "b546af281682644eebbb0ab0be523ce4b7221864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e3243d9_14de045b",
