@@ -556,6 +556,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eff19f61_9bfe2142",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-08T04:50:59Z",
+      "side": 1,
+      "message": "IIRC usually we use len(bcs)/pageSize + 1 for this purpose",
+      "parentUuid": "e1a372ee_4f3856f9",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eeb1ce0_c8ab810d",
         "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
         "patchSetId": 2
