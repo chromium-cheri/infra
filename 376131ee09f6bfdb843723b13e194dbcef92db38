@@ -16,6 +16,75 @@
       "message": "I implemented the mechanism without putting a flag or anything so this would go live when we push. Also, we can change all the function naming. Any way we can test this with the live server?\n\nAnother thing to note is that in the beginning, there will be a lot of calls to the HWID server until the cache is built. Will check in with Clark.",
       "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a84fc0_a89b978f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-08T07:33:36Z",
+      "side": 1,
+      "message": "for non-existing hwid, this will always return error without caching right?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98663b0_2e527406",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-08T07:33:36Z",
+      "side": 1,
+      "message": "make it a const?",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb5daf8_36e44b91",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-08T07:33:36Z",
+      "side": 1,
+      "message": "could we embed it in context? \n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/external/interface_factory.go;l\u003d79?q\u003dwithvalue\u0026ss\u003dpiper%2FGoogle%2Fchromium_infra:go%2Fsrc%2Finfra%2Funifiedfleet%2F\n\nthis is to avoid we init a connection for every call.",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
