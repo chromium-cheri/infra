@@ -9,7 +9,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net/url"
 	"path"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -28,31 +30,47 @@ type lacrosMetadata struct {
 	} `json:"content"`
 }
 
+// lacrosSourceType describes the source types of Lacros for provisioning (either GS or device file).
+type lacrosSourceType int
+
+const (
+	GsPath lacrosSourceType = iota
+	DeviceFilePath
+)
+
 type provisionLacrosState struct {
 	s                   *Server
 	c                   *ssh.Client
 	dutName             string
-	gsPathPrefix        string
+	sourceURL           string
+	sourceType          lacrosSourceType
 	metadata            lacrosMetadata
 	lacrosComponentPath string
 	lacrosImagePath     string
 	lacrosTablePath     string
+	overrideVersion     string
+	overrideInstallPath string
 }
 
 func newProvisionLacrosState(s *Server, req *tls.ProvisionLacrosRequest) (*provisionLacrosState, error) {
 	p := &provisionLacrosState{
-		s:       s,
-		dutName: req.Name,
+		s:                   s,
+		dutName:             req.Name,
+		overrideVersion:     req.OverrideVersion,
+		overrideInstallPath: req.OverrideInstallPath,
 	}
 
 	// Verify the incoming request path oneof is valid.
 	switch t := req.GetImage().GetPathOneof().(type) {
 	case *tls.ProvisionLacrosRequest_LacrosImage_GsPathPrefix:
-		p.gsPathPrefix = req.GetImage().GetGsPathPrefix()
+		p.sourceURL = req.GetImage().GetGsPathPrefix()
+		p.sourceType = GsPath
+	case *tls.ProvisionLacrosRequest_LacrosImage_DeviceFilePrefix:
+		p.sourceURL = req.GetImage().GetDeviceFilePrefix()
+		p.sourceType = DeviceFilePath
 	default:
 		return nil, fmt.Errorf("newProvisionStateLacros: unsupported ImagePathOneof in ProvisionLacrosRequest, %T", t)
 	}
-
 	return p, nil
 }
 
@@ -72,6 +90,16 @@ func (p *provisionLacrosState) connect(ctx context.Context, addr string) (func()
 func (p *provisionLacrosState) provisionLacros(ctx context.Context) error {
 	if err := p.extractLacrosMetadata(ctx); err != nil {
 		return fmt.Errorf("provisionLacros: failed to extract Lacros metadata.json, %s", err)
+	}
+
+	// Update version info when |OverrideVersion| is specified in the request. (Must be after extracting metadata)
+	if err := p.updateVersion(ctx, &p.metadata, p.overrideVersion); err != nil {
+		return fmt.Errorf("provisionLacros: failed to override Lacros version, %s", err)
+	}
+	// Update component full path when |OverrideInstallPath| is specified in the request. (Must be after updating version)
+	componentRootPath, err := p.updateComponentFullPath(ctx, p.overrideInstallPath, p.metadata.Content.Version)
+	if err != nil {
+		return fmt.Errorf("provisionLacros: failed to override component path, %s", err)
 	}
 
 	if err := p.installLacrosAsComponent(ctx); err != nil {
@@ -101,27 +129,29 @@ func (p *provisionLacrosState) provisionLacros(ctx context.Context) error {
 	}
 
 	// Write the Lacros version to the latest-version file.
-	lacrosLastestVersionPath := path.Join(lacrosRootComponentPath, "latest-version")
+	lacrosLastestVersionPath := path.Join(componentRootPath, "latest-version")
 	if err := runCmd(p.c, fmt.Sprintf("echo -n %s > %s", p.metadata.Content.Version, lacrosLastestVersionPath)); err != nil {
 		return fmt.Errorf("provisionLacros: failed to write Lacros version to latest-version file, %s", err)
 	}
 
+	// Change file mode and owner of provisioned files for chronos.
+	if err := runCmd(p.c, fmt.Sprintf("chown -R chronos:chronos %s && chmod -R 0755 %s", componentRootPath, componentRootPath)); err != nil {
+		return fmt.Errorf("provisionLacros: failed to set provisioned files: %s, %s", componentRootPath, err)
+	}
 	return nil
 }
 
 // extractLacrosMetadata will unmarshal the metadata.json in the GS path into the state.
 func (p *provisionLacrosState) extractLacrosMetadata(ctx context.Context) error {
-	lacrosGSMetadataPath := path.Join(p.gsPathPrefix, "metadata.json")
-	// TODO(kimjae): Use CacheForDrone TLS API once implemented and then download
-	// from TLS side instead of from the DUT.
-	url, err := p.s.cacheForDut(ctx, lacrosGSMetadataPath, p.dutName)
+	metadataURL, err := p.getSourceFullURL(ctx, p.sourceType, p.sourceURL, "metadata.json")
 	if err != nil {
-		return fmt.Errorf("extractMetadata: failed to CacheForDut Lacros metadata.json, %s", err)
+		return fmt.Errorf("extractMetadata: failed to get a metadata URL, %s", err)
 	}
-	metadataJSONStr, err := runCmdOutput(p.c, fmt.Sprintf("curl -s %s", url))
+	metadataJSONStr, err := runCmdOutput(p.c, fmt.Sprintf("curl -s %s", metadataURL))
 	if err != nil {
-		return fmt.Errorf("extractMetadata: failed to read Lacros metadata.json, %s", err)
+		return fmt.Errorf("extractMetadata: failed to read Lacros metadata.json from %v, %s", metadataURL, err)
 	}
+
 	metadataJSON := lacrosMetadata{}
 	if err := json.Unmarshal([]byte(metadataJSONStr), &metadataJSON); err != nil {
 		return fmt.Errorf("extractMetadata: failed to unmarshal Lacros metadata.json, %s", err)
@@ -130,19 +160,51 @@ func (p *provisionLacrosState) extractLacrosMetadata(ctx context.Context) error 
 	return nil
 }
 
+// updateVersion overrides the version in the extracted metadata when a valid |OverrideVersion| is specified in the request.
+func (p *provisionLacrosState) updateVersion(ctx context.Context, metadata *lacrosMetadata, version string) error {
+	// Verify that the version is in the form of <int>.<int>.<int>.<int> before updating.
+	if version != "" {
+		if matched, err := regexp.MatchString(`^(\d+\.)(\d+\.)(\d+\.)(\d+)$`, version); !matched {
+			return fmt.Errorf("updateVersion: failed to parse version: %v, %v", version, err)
+		}
+		log.Printf("updateVersion: from %v to %v\n", metadata.Content.Version, version)
+		metadata.Content.Version = version
+	}
+	return nil
+}
+
+// updateComponentFullPath sets the component full path (versioned) and returns the component root path (non-versioned).
+// If overrideInstallPath is specified, it will override the component path. Otherwise, it defaults to the imageloader component path.
+func (p *provisionLacrosState) updateComponentFullPath(ctx context.Context, overrideInstallPath string, version string) (string, error) {
+	componentRootPath := lacrosRootComponentPath
+	if overrideInstallPath != "" {
+		componentRootPath = overrideInstallPath
+	}
+	p.lacrosComponentPath = path.Join(componentRootPath, version)
+
+	// Create the versioned directories in the component path with the owner set to chronos.
+	if err := mkdirAndChown(p.c, p.lacrosComponentPath, "chronos", "chronos"); err != nil {
+		return "", fmt.Errorf("updateComponentFullPath: failed to set the component path: %s, %s", p.lacrosComponentPath, err)
+	}
+	return componentRootPath, nil
+}
+
 // installLacrosAsComponent will download and install the Lacros image into the imageloader
 // component directory with the version from the metadata.json file.
 // The Lacros image will also be modified with the correct verity output.
 func (p *provisionLacrosState) installLacrosAsComponent(ctx context.Context) error {
-	lacrosGSImagePath := path.Join(p.gsPathPrefix, "lacros_compressed.squash")
-	url, err := p.s.cacheForDut(ctx, lacrosGSImagePath, p.dutName)
-	if err != nil {
-		return fmt.Errorf("installLacrosAsComponent: failed to CacheForDut, %s", err)
+	imageFileName := "lacros.squash"
+	if p.sourceType == GsPath {
+		imageFileName = "lacros_compressed.squash"
 	}
-	p.lacrosComponentPath = path.Join(lacrosRootComponentPath, p.metadata.Content.Version)
+	imageURL, err := p.getSourceFullURL(ctx, p.sourceType, p.sourceURL, imageFileName)
+	if err != nil {
+		return fmt.Errorf("installLacrosAsComponent: failed to get a image URL, %s", err)
+	}
+
 	p.lacrosImagePath = path.Join(p.lacrosComponentPath, "image.squash")
-	if err := runCmd(p.c, fmt.Sprintf("mkdir -p %s && curl %s --output %s", p.lacrosComponentPath, url, p.lacrosImagePath)); err != nil {
-		return fmt.Errorf("installLacrosAsComponent: failed to install Lacros image from %s, %s", lacrosGSImagePath, err)
+	if err := runCmd(p.c, fmt.Sprintf("curl %s --output %s", imageURL, p.lacrosImagePath)); err != nil {
+		return fmt.Errorf("installLacrosAsComponent: failed to install Lacros image from %s, %s", imageURL, err)
 	}
 
 	lacrosBlocks, err := alignImageToPage(ctx, p.c, p.lacrosImagePath)
@@ -254,4 +316,38 @@ func (p *provisionLacrosState) writeComponentManifest(ctx context.Context) error
 		return fmt.Errorf("writeComponentManifest: failed to write Lacros manifest json to DUT, %s", err)
 	}
 	return nil
+}
+
+// getSourceFullURL returns a full URL of the Lacros binary files in a given base URL and path.
+func (p *provisionLacrosState) getSourceFullURL(ctx context.Context, source lacrosSourceType, base string, part string) (string, error) {
+	joinURL := func(base string, part string) (*url.URL, error) {
+		parsed, err := url.Parse(base)
+		if err != nil {
+			return nil, err
+		}
+		parsed.Path = path.Join(parsed.Path, part)
+		return parsed, nil
+	}
+	url, err := joinURL(base, part)
+	if err != nil {
+		return "", fmt.Errorf("getSourceFullURL: failed to join a URL, %s", err)
+	}
+
+	fullURL := ""
+	switch source {
+	case GsPath:
+		// TODO(kimjae): Use CacheForDrone TLS API once implemented and then download
+		// from TLS side instead of from the DUT.
+		fullURL, err = p.s.cacheForDut(ctx, url.String(), p.dutName)
+		if err != nil {
+			return "", fmt.Errorf("getSourceFullURL: failed to CacheForDut, %s", err)
+		}
+	case DeviceFilePath:
+		if url.Scheme != "" && url.Scheme != "file" {
+			return "", fmt.Errorf("getSourceFullURL: wrong URL scheme. expected: file, actual: %s, url:%s", url.Scheme, url.String())
+		}
+		url.Scheme = "file"
+		fullURL = url.String()
+	}
+	return fullURL, nil
 }

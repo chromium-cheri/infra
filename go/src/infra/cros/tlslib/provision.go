@@ -12,6 +12,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"path"
 	"regexp"
 	"strings"
 	"time"
@@ -380,6 +381,37 @@ func pathExists(c *ssh.Client, path string) (bool, error) {
 		return false, fmt.Errorf("path exists: failed to check if %s exists, %s", path, err)
 	}
 	return exists == "1", nil
+}
+
+func dirExists(c *ssh.Client, path string) (bool, error) {
+	exists, err := runCmdOutput(c, fmt.Sprintf("[ -d %s ] && echo -n 1 || echo -n 0", path))
+	if err != nil {
+		return false, fmt.Errorf("dir exists: failed to check if %s exists, %s", path, err)
+	}
+	return exists == "1", nil
+}
+
+// mkdirAndChown creates a directory and sets the owner on the newly created directory recursively.
+func mkdirAndChown(c *ssh.Client, s string, group string, user string) error {
+	dirs := strings.Split(s, "/")
+	visited := ""
+	for _, dir := range dirs {
+		if dir == "" {
+			visited += "/"
+		} else {
+			visited = path.Join(visited, dir)
+		}
+		exists, err := dirExists(c, visited)
+		if err != nil {
+			return fmt.Errorf("mkdirAndChown: failed to set a directory:, %s", err)
+		}
+		if !exists {
+			if err := runCmd(c, fmt.Sprintf("mkdir -m 0755 %s && chown %s:%s %s", visited, group, user, visited)); err != nil {
+				return fmt.Errorf("mkdirAndChown: failed to set a directory: %s, %s", visited, err)
+			}
+		}
+	}
+	return nil
 }
 
 // stopSystemDaemon stops system daemons than can interfere with provisioning.
