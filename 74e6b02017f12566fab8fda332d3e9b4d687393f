@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4713b3_1e28e0c9",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-08T15:25:45Z",
+      "side": 1,
+      "message": "I just meant for this to take a []string with the step names. It looks like the status is always success, so calling this is more verbose than I was expecting. If there\u0027s a good reason to not just take strings, I think it would be better to just take []*buildbucket_pb.Step since there\u0027s not really any transformation happening with the values in stepNameStatusPair.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "74e6b02017f12566fab8fda332d3e9b4d687393f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e003d4c9_c58e9689",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-08T15:25:45Z",
+      "side": 1,
+      "message": "The existing defer seems perfectly reasonable to me and ensures that processErr is called if additional error return paths are added. There are definitely instances in the codebase of setting err in a defer.\n\nIf the processErr call is removed from the defer, rather than having to call it at each return, I think the meat of this function should be moved to another function that calls the new function and then processes the error it returns.",
+      "parentUuid": "26b28d9c_7a05b43b",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3dd26e0_354dc3eb",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
