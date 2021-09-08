@@ -16,6 +16,24 @@
       "message": "@tkhonov: I think we (Monorail) need a base image update similar to http://b/194943837 to pick up infra_libs 2.2.1.\n\nhttps://g3doc.corp.google.com/googleclient/chrome/infra/spinnaker_deploy/g3doc/index.md?cl\u003dhead#refresh-base-images\nhttps://crrev.com/c/3139592",
       "revId": "93ad643dcfb96fca6459467c3bfce5e18efd0eb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f335b1_e925799e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433084
+      },
+      "writtenOn": "2021-09-08T03:35:11Z",
+      "side": 1,
+      "message": "I built the new image. Logs are available here: https://console.cloud.google.com/cloud-build/builds/c96b8fdf-3b3a-4e5b-9f0f-60c301bc631a\n\nThis image appears to include latest infra_libs 2.2.1 - see line 3904.",
+      "parentUuid": "21e7aa89_a9674112",
+      "revId": "93ad643dcfb96fca6459467c3bfce5e18efd0eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
