@@ -343,6 +343,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f302ea4_cb8fa9c3",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-08T17:22:43Z",
+      "side": 1,
+      "message": "Moved send() from processErr to defer, after processErr is called. This ensures that the input end time is sent when err is nil",
+      "parentUuid": "f844a9f4_3887ddb4",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3dd26e0_354dc3eb",
