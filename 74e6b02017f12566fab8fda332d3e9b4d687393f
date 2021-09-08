@@ -46,6 +46,30 @@
       },
       "revId": "74e6b02017f12566fab8fda332d3e9b4d687393f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e371b63a_666c6248",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-08T16:32:21Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t see the new test. I don\u0027t know if stepNameStatusPair is adding much value over just using *buildbucket_pb.Step directly since the name and status are just copied straight over from the stepNamePair to the Step, but feel free to ignore this comment.",
+      "parentUuid": "b7264646_da5fb406",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "74e6b02017f12566fab8fda332d3e9b4d687393f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
