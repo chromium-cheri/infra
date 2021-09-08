@@ -39,7 +39,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "461a36caf948a7285b43e5e576fe81eadc8be56d",
+     "1577b6f55eea0063ee99e5729fcdf89b4b3c2210",
 
   "infra/go/src/go.chromium.org/chromiumos/config":
      "{chromium_git}/chromiumos/config@" +
