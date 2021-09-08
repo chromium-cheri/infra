@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2f3b98_2bd47a6c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-08T18:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c13af96_c43d5323",
+      "revId": "ca5ee7f6dc521d1728ac2c7d1b799184bbd22be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8ebddd_6efe7238",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-08T02:53:38Z",
       "side": 1,
       "message": "`Create action %q:\\n%s\\n`?",
+      "range": {
+        "startLine": 191,
+        "startChar": 17,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "ca5ee7f6dc521d1728ac2c7d1b799184bbd22be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33437921_af9dd3a1",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-08T18:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8ebddd_6efe7238",
       "range": {
         "startLine": 191,
         "startChar": 17,
