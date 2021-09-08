@@ -16,6 +16,103 @@
       "message": "Otabek, this is the CL for checking path for USB drive. Can you kindly review this? ",
       "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83cc227_5a0bb7da",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T01:58:51Z",
+      "side": 1,
+      "message": "please add `\"allow_fail_after_recovery\": true` for this action",
+      "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1727e1fe_4c1b884e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T01:58:51Z",
+      "side": 1,
+      "message": "let drop it and have logic at the end\n\nwe cannot reset the state as this action is not set all possible states.",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d246477d_16d0b032",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T01:58:51Z",
+      "side": 1,
+      "message": "please set `args.DUT.ServoHost.UsbkeyState \u003d tlw.HardwareStateNotDetected` as useb is not detected",
+      "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc3517d_3c5f3bfa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T01:58:51Z",
+      "side": 1,
+      "message": "`Servo detect USB-key`",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b5c131_1848ebaa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T01:58:51Z",
+      "side": 1,
+      "message": "please add logic and update comments (my is not good :))\n```\nif args.DUT.ServoHost.UsbkeyState \u003d\u003d tlw.HardwareStateNeedReplacement {\n   //the device was set for replacement and only audit of the usb-key can set state normal to it after audit\n} else{\n    args.DUT.ServoHost.UsbkeyState \u003d tlw.HardwareStateNormal\n}\n```",
+      "revId": "84106c3bd44f4520b9ebb2aa87aa831497e3f8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
