@@ -16,6 +16,80 @@
       "message": "Note: Also make the loader_test testing function parallel.",
       "revId": "26c40273640231720a040a74989e3cb14c1911dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e44c237_2dacb069",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T00:42:17Z",
+      "side": 1,
+      "message": "Goal is check if power is charger connected to the DUT",
+      "revId": "26c40273640231720a040a74989e3cb14c1911dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a20abea_f8248e86",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T00:42:17Z",
+      "side": 1,
+      "message": "goal is check if battery is present and conneceted/powered",
+      "revId": "26c40273640231720a040a74989e3cb14c1911dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c38610c_75326c9b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T00:42:17Z",
+      "side": 1,
+      "message": "please use PowerSupplyTypeBattery https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/tlw/interface.go;l\u003d189",
+      "range": {
+        "startLine": 176,
+        "startChar": 32,
+        "endLine": 176,
+        "endChar": 41
+      },
+      "revId": "26c40273640231720a040a74989e3cb14c1911dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b649fcb0_9b028070",
+        "filename": "go/src/infra/cros/recovery/internal/loader/loader_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T00:42:17Z",
+      "side": 1,
+      "message": "keep not related chenages if possible in separate CLs",
+      "revId": "26c40273640231720a040a74989e3cb14c1911dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
