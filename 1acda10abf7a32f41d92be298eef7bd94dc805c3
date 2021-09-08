@@ -218,6 +218,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87006429_e46b9b72",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-08T16:42:50Z",
+      "side": 1,
+      "message": "Yeah that\u0027s fine to do the refactoring later.",
+      "parentUuid": "2d051bfa_59872eff",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4137056b_4fed2194",
@@ -303,6 +321,24 @@
       "side": 1,
       "message": "I originally had return `processErr(ctx, err, input)` scattered all around inside parseArgs and copySteps so moving it inside the defer func() was a way to simplify it all and just do it at the end.",
       "parentUuid": "26b28d9c_7a05b43b",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f844a9f4_3887ddb4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-08T16:42:50Z",
+      "side": 1,
+      "message": "Yeah that\u0027s fine. Add a comment to the defer block that it\u0027s updating the returned error and summary markdown. Alternatively, you could also hoist the entire processErr function into this defer block, which would make it clearer that there\u0027s some serious processing happening at the end of this function.\n\nAlso, it\u0027s probably not necessary to call send() in the processErr function anymore?",
+      "parentUuid": "daef688d_9570f31a",
       "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
