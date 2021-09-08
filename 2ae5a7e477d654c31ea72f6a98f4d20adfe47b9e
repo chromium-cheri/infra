@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bc1ca5df_a199d2d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a94f70_9c84664c",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "278981d8_8056381c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c21e06_1e9f3ce8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Mark as TODO.",
+      "parentUuid": "28a52603_aa6b1418",
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "553214ac_8f7ffdd2",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-08T02:40:26Z",
       "side": 1,
       "message": "in python if will be empty string in go it probably will be empty string with new line.. i think we need trim before compare.",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 18
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85523996_1eeff185",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553214ac_8f7ffdd2",
       "range": {
         "startLine": 200,
         "startChar": 4,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa33719_ba040c8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87231df8_c4a36fea",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 44
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41bf92ac_66ecf86b",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-09-08T02:40:26Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 19
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774084fe_8aa5b37b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bf92ac_66ecf86b",
       "range": {
         "startLine": 207,
         "startChar": 4,
@@ -167,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd74fe3f_42ebb5c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c51e5881_d042a76d",
+      "range": {
+        "startLine": 208,
+        "startChar": 24,
+        "endLine": 208,
+        "endChar": 49
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3d9a22_d82e8ada",
@@ -180,6 +318,30 @@
       "writtenOn": "2021-09-08T02:40:26Z",
       "side": 1,
       "message": "Error?",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 210,
+        "endChar": 11
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490c325c_5ae0d818",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3d9a22_d82e8ada",
       "range": {
         "startLine": 210,
         "startChar": 6,
@@ -207,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe02291a_bb88befd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f432901f_49489342",
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f69effd5_683b5365",
@@ -230,6 +410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b45883_9e1d812e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69effd5_683b5365",
+      "range": {
+        "startLine": 225,
+        "startChar": 25,
+        "endLine": 225,
+        "endChar": 49
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "748b7924_349b3010",
@@ -243,6 +447,30 @@
       "writtenOn": "2021-09-08T02:40:26Z",
       "side": 1,
       "message": "please convert to human readable way",
+      "range": {
+        "startLine": 237,
+        "startChar": 24,
+        "endLine": 237,
+        "endChar": 53
+      },
+      "revId": "2ae5a7e477d654c31ea72f6a98f4d20adfe47b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c77b22_affc7b28",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-08T18:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748b7924_349b3010",
       "range": {
         "startLine": 237,
         "startChar": 24,
