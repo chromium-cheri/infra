@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e9cf0e_822d11bc",
+        "filename": "go/src/infra/cmd/drone-agent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-08T20:47:50Z",
+      "side": 1,
+      "message": "Move this next to the rest of the ctx setup above",
+      "revId": "333d3edfc178c0af52c3b203070db1aa7c6d1091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
