@@ -300,6 +300,9 @@ class Image(collections.namedtuple('_Image', (
     args = []
     # Have to handle env vars specially
     env = kwargs.pop('env', None) or {}
+    if self.platform:
+      env.update(self.platform.env or {})
+
     if self.docker_image:
       # Build arguments to run within "dockcross" image.
       for i, arg in enumerate(cmd):
