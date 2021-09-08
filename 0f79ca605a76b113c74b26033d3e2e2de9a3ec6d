@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c83eec_e3013bca",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-08T02:19:13Z",
+      "side": 1,
+      "message": "Yes, the regexp is very long and confusing:\n1. Everything in the raw message would need to be regexp escaped\n2. every instance of a number/hex etc would need to be replaced with the regexp fragment: [0-9]+|[\\\\-0-9a-fA-F\\\\s]{16,}|[0-9a-fA-Fx]{8,}|[/+0-9a-zA-Z]{10,}\u003d+, making the regexp essentially uninterpretable to humans.\n\nWe will expose the underlying regexp on cluster details pages (we have to as it is part of the failure association rules), I don\u0027t think it is required in the text of the bug.",
+      "parentUuid": "f87b8f24_19a9983c",
+      "range": {
+        "startLine": 13,
+        "startChar": 120,
+        "endLine": 13,
+        "endChar": 162
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dad4ff2_b60e3883",
