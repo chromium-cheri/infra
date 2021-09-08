@@ -829,7 +829,7 @@ func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.Chr
 	if err != nil {
 		logging.Warningf(ctx, "ManufacturingConfig for %s not found. Error: %s", hwid, err)
 	}
-	hwidData, err := getHwidData(ctx, invV2Client, hwid)
+	hwidData, err := getHwidData(ctx, hwid)
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
@@ -890,8 +890,8 @@ func getManufacturingConfig(ctx context.Context, inv2Client external.CrosInvento
 	return &mfgConfig, err
 }
 
-// getHwidData get hwid data form InvV2
-func getHwidData(ctx context.Context, inv2Client external.CrosInventoryClient, id string) (*ufspb.HwidData, error) {
+// getHwidDataFromInvV2 get hwid data from InvV2
+func getHwidDataFromInvV2(ctx context.Context, inv2Client external.CrosInventoryClient, id string) (*ufspb.HwidData, error) {
 	resp, err := inv2Client.GetHwidData(ctx, &iv2api.GetHwidDataRequest{
 		Name: id,
 	})
@@ -903,6 +903,17 @@ func getHwidData(ctx context.Context, inv2Client external.CrosInventoryClient, i
 	proto.UnmarshalText(s, &hwidData)
 	logging.Debugf(ctx, "InvV2 hwid data:\n %+v\nUFS hwid data:\n %+v ", resp, &hwidData)
 	return &hwidData, err
+}
+
+// getHwidData gets HWID data from HWID server based on a given HWID. If the
+// data in the datastore is over an hour old, new data will be queried from HWID
+// server and stored.
+func getHwidData(ctx context.Context, hwid string) (*ufspb.HwidData, error) {
+	d, err := GetHwidDataV1(ctx, hwid)
+	if err != nil {
+		return nil, err
+	}
+	return d, nil
 }
 
 // getSchedulableLabels gets Swarming schedulable labels based on DutAttributes

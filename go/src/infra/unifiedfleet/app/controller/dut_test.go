@@ -2612,7 +2612,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 		ManufacturingId: &ufsmanufacturing.ConfigID{Value: "test"},
 	}
 
-	hwidData := &ufspb.HwidData{Sku: "test", Variant: "test"}
+	hwidData := &ufspb.HwidData{Sku: "test-sku", Variant: "test-variant"}
 
 	cfgBundle := &payload.ConfigBundle{
 		DesignList: []*api.Design{
@@ -2633,6 +2633,28 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 	configuration.UpdateDutAttribute(ctx, attr1)
 	attr2 := mockDutAttribute("attr_2", "design_list.program_id.value")
 	configuration.UpdateDutAttribute(ctx, attr2)
+
+	hwidMockData := &ufspb.DutLabel{
+		PossibleLabels: []string{
+			"test-possible-1",
+			"test-possible-2",
+		},
+		Labels: []*ufspb.DutLabel_Label{
+			{
+				Name:  "test-label-1",
+				Value: "test-value-1",
+			},
+			{
+				Name:  "sku",
+				Value: "test-sku",
+			},
+			{
+				Name:  "variant",
+				Value: "test-variant",
+			},
+		},
+	}
+	configuration.UpdateHwidData(ctx, hwidMockData, "test")
 
 	Convey("TestGetChromeOSDevicedata", t, func() {
 		Convey("GetChromeOSDevicedata - id happy path", func() {

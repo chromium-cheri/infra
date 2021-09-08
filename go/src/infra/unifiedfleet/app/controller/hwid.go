@@ -9,8 +9,10 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"time"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/util"
 
 	authclient "go.chromium.org/luci/auth"
@@ -54,10 +56,43 @@ func (c *HWIDClient) QueryHWID(ctx context.Context, hwid string) (*ufspb.DutLabe
 	return resp.GetDutLabel(), nil
 }
 
-func parseGetDutLabelResponse(resp *ufspb.GetDutLabelResponse) *map[string]string {
-	data := map[string]string{}
-	for _, l := range resp.GetDutLabel().GetLabels() {
-		data[l.GetName()] = l.GetValue()
+func GetHwidDataV1(ctx context.Context, hwid string) (*ufspb.HwidData, error) {
+	var hwidEnt *configuration.HwidDataEntity
+	hwidEnt, err := configuration.GetHwidData(ctx, hwid)
+	if err != nil {
+		return nil, err
 	}
-	return &data
+
+	now := time.Now().UTC()
+	lastUpdated := hwidEnt.Updated
+	if now.After(lastUpdated.Add(time.Hour)) {
+		hwidEnt, err = cacheHwidData(ctx, hwid)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	data, err := configuration.ParseHwidDataV1(hwidEnt)
+	if err != nil {
+		return nil, err
+	}
+	return data, nil
+}
+
+func cacheHwidData(ctx context.Context, hwid string) (*configuration.HwidDataEntity, error) {
+	hwidClient, err := InitHWIDClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	newData, err := hwidClient.QueryHWID(ctx, hwid)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, err := configuration.UpdateHwidData(ctx, newData, hwid)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
 }
