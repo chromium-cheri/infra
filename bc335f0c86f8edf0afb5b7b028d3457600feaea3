@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8b5e3c_f336af43",
+        "filename": "recipes/recipes/update_submodules_mirror.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-09-08T02:27:26Z",
+      "side": 1,
+      "message": "Tests are not doing any comparison, they just dump calls to .json file. Since this is a command argument (and command is not actually executed), it did exit successfully.",
+      "parentUuid": "5a1f1755_e1a072e9",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "bc335f0c86f8edf0afb5b7b028d3457600feaea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e340a2e0_06e2a470",
