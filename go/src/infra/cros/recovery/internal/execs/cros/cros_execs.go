@@ -159,6 +159,30 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// isPowerACPlugged confirms whether the DUT is powered by AC.
+func isPowerACPlugged(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "power_supply_info")
+	info := getPowerSupplyInfoInMap(strings.TrimSpace(r.Stdout))
+	if info["Line Power"]["online"] != "yes" {
+		return errors.Reason("isPowerACPlugged: failed, AC power is not plugged in").Err()
+	}
+	return nil
+}
+
+// isPowerBatteryPlugged confirms whether the DUT is powered by Battery.
+func isPowerBatteryPlugged(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, "power_supply_info")
+	info := getPowerSupplyInfoInMap(strings.TrimSpace(r.Stdout))
+	if args.DUT.PowerSupplyType == "BATTERY" {
+		if _, ok := info["Battery"]; !ok {
+			return errors.Reason("isPowerBatteryPlugged: failed, Battery is not presented but expected! Probably hardware issue.").Err()
+		}
+		return nil
+	} else {
+		return errors.Reason("isPowerBatteryPlugged: failed, Primary power source of the devices is not battery.").Err()
+	}
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +194,6 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("is_power_battery_plugged", isPowerBatteryPlugged)
+	execs.Register("is_power_ac_plugged", isPowerACPlugged)
 }
