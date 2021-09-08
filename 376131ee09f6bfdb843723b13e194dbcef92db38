@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22630595_7860b12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-08T05:42:47Z",
+      "side": 1,
+      "message": "I implemented the mechanism without putting a flag or anything so this would go live when we push. Also, we can change all the function naming. Any way we can test this with the live server?\n\nAnother thing to note is that in the beginning, there will be a lot of calls to the HWID server until the cache is built. Will check in with Clark.",
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
