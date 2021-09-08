@@ -578,6 +578,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1591c7_4fa5996e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/merge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T06:22:06Z",
+      "side": 1,
+      "message": "This would result in one too many pages... if we had zero bugs to query, we would end up with one page. Similiarly, with 100, we would make two pages.",
+      "parentUuid": "eff19f61_9bfe2142",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 36
+      },
+      "revId": "4e228bb23489563058f9a6e2cd4852ac0077a486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eeb1ce0_c8ab810d",
