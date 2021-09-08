@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c988c4a_f4543dcf",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79d5947_a7caead8",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4fd1f4b_49c36045",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-07T21:39:13Z",
       "side": 1,
       "message": "Should we just replace them with regex?",
+      "range": {
+        "startLine": 13,
+        "startChar": 120,
+        "endLine": 13,
+        "endChar": 162
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87b8f24_19a9983c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "This matches what is in the Weetbix MVP dashboard prototype. I suggest landing this as is, and giving this feedback to Matthew to iterate the messages we use.\n\nThe regex Matthew is using may be non-trivial, so placing the equivalent regexp here could be more confusing for the user. Also, the user loses the context of the actual failure that was observed.",
+      "parentUuid": "e4fd1f4b_49c36045",
       "range": {
         "startLine": 13,
         "startChar": 120,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16e7560_4588beba",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dad4ff2_b60e3883",
+      "range": {
+        "startLine": 18,
+        "startChar": 69,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7286383_c685bc9c",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a182965_679706e3",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7286383_c685bc9c",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b1e47c8_2a147c3a",
@@ -94,6 +178,42 @@
       "writtenOn": "2021-09-07T07:48:01Z",
       "side": 1,
       "message": "Lets add a Weetbix-Filed or something label as well so we can track them all.",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f452c55_67cce47c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done. Used Weetbix-Managed as discussed seperately.",
+      "parentUuid": "7b1e47c8_2a147c3a",
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a223c4ff_9c04fc9f",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1e47c8_2a147c3a",
       "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aafe0b78_b1ea4708",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ba46f2_1156e200",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c07333_73e68d02",
@@ -134,6 +278,30 @@
       "writtenOn": "2021-09-07T21:39:13Z",
       "side": 1,
       "message": "Why not just read lines?\n\nyou could use regex to remove consecutive white spaces from each line and truncate the last line.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "0f79ca605a76b113c74b26033d3e2e2de9a3ec6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf19f51_378c75bc",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-08T01:52:54Z",
+      "side": 1,
+      "message": "Overall, I think this is simpler. Also, splitting into lines, and removing consecutive spaces within the line does not result in consecutive spaces being removed when they are combined.",
+      "parentUuid": "54c07333_73e68d02",
       "range": {
         "startLine": 76,
         "startChar": 1,
