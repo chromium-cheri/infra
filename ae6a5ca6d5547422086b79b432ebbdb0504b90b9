@@ -16,6 +16,69 @@
       "message": "Otabek, this is the CL for function to check whether or not a resource (such as DUT) is up or not. Can you kindly review this? ",
       "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a4b3cf_67248be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T23:10:41Z",
+      "side": 1,
+      "message": "can we use this method for cros_ssh exec function? as part of this or separate CL",
+      "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bbe06d_df80c3d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T23:10:41Z",
+      "side": 1,
+      "message": "`is sshable`",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c1589b_aa6a2f6d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-08T23:10:41Z",
+      "side": 1,
+      "message": "nit: IsSSHable",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
