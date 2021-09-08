@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26b28d9c_7a05b43b",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-09-08T04:37:28Z",
+      "side": 1,
+      "message": "Hm... I see. While I understand what it\u0027s doing, modifying errors like this seems strange. What do you think about modifying the code to:\n\n  defer func() {\n    input.EndTime \u003d timestamppb.New(clock.Now(ctx))\n    send()\n  }()\n  ...\n  if err !\u003d nil {\n    return processErr(ctx, err, input)\n  }",
+      "parentUuid": "1042b662_db3ea600",
+      "revId": "1acda10abf7a32f41d92be298eef7bd94dc805c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3dd26e0_354dc3eb",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 28
