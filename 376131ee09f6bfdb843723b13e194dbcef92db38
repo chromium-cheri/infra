@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a871560d_eefde64e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-08T07:37:59Z",
+      "side": 1,
+      "message": "can you test it locally? there maybe permission issue, we need hwid server to grant read permission to \n\nufs-dev-pods@unified-fleet-system-dev.iam.gserviceaccount.com\nufs-pods@unified-fleet-system.iam.gserviceaccount.com\n\u0026 your local credentials temporarily (for local test)",
+      "parentUuid": "22630595_7860b12c",
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94a84fc0_a89b978f",
         "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
         "patchSetId": 1
