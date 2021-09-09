@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed28e622_9361ef89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-09T16:53:11Z",
+      "side": 1,
+      "message": "I want to pass what the error \"should\" be through the context. I haven\u0027t figured out exactly what I want to do for that yet.\n\nHowever, just using errors.New like I was doing before is not good. It makes debugging really confusing because every error looks the same.",
+      "parentUuid": "9b5905d6_abbda7ce",
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88515fa3_1e165d9c",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2683ae38_20fdb7d2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-09T16:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88515fa3_1e165d9c",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb1a72c_9a836591",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-09-09T00:29:51Z",
       "side": 1,
       "message": "InvalidArgument?",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7605db_d75899eb",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-09T16:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb1a72c_9a836591",
       "range": {
         "startLine": 51,
         "startChar": 34,
