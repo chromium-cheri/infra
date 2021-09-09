@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43deeda_9d2578d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-09T16:33:25Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe0d27a_3ab1a53a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-09T16:33:25Z",
+      "side": 1,
+      "message": "nit: remove one empty line",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903cef50_d10d6290",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-09T16:33:25Z",
+      "side": 1,
+      "message": "Add the license header? Same for other ts files.",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a721bc_4b256846",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-09T16:33:25Z",
+      "side": 1,
+      "message": "Nit: add empty line",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
