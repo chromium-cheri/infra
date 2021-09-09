@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a59c20_7e7be9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-09T22:11:20Z",
+      "side": 1,
+      "message": "Talk with seewai on cros-tool-runner?",
+      "revId": "4648cb1f8318d8348af5db63ca5c0897d1f83f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d4f943_71f172e2",
+        "filename": "build/packages/cros-provision.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-09T22:11:20Z",
+      "side": 1,
+      "message": "cros-provision manages provisioning for Chrome OS devices.",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 69
+      },
+      "revId": "4648cb1f8318d8348af5db63ca5c0897d1f83f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
