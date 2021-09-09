@@ -16,6 +16,23 @@
       "message": "Otabek, this is the same code change that you had reviewed yesterday. \n\nI needed to change the upstream branch for isSSHable, and faced some merge issues, and needed to do a separate clean CL. \n\nCan you please review this? This has been manually tested on a DUT. ",
       "revId": "9704e704004a74cef826882e2a3c30b86e2b9234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900b998a_f30e5260",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T16:36:23Z",
+      "side": 1,
+      "message": "nit: please print err message",
+      "revId": "9704e704004a74cef826882e2a3c30b86e2b9234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
