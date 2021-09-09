@@ -10,6 +10,8 @@ This app follows the structure described in [Template for GAE Standard app].
 To run the server locally, use:
 ```
 cd frontend
+gcloud config set project chops-weetbix-dev
+gcloud auth application-default login
 go run main.go \
  -cloud-project chops-weetbix-dev \
  -spanner-database projects/chops-spanner-testing/instances/testing/databases/chops-weetbix-dev \
