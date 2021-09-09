@@ -16,6 +16,58 @@
       "message": "Is there anyway to verify that this produces the same set of alerts as the previous version of the code?",
       "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52204bd2_622a7550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T00:56:56Z",
+      "side": 1,
+      "message": "I think you can can test this on staging and see if the alerts match with prod https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/sheriff-o-matic/Makefile;l\u003d59 (and migrate the traffic to your version - for both default \u0026 analyzer - https://screenshot.googleplex.com/ARN8kquzp3ohmng)\n\nThe cronjobs to populate the alerts in staging run once a day, so if you may want to run manually. The relevant cron job are /_cron/bq_query/chrome (you need to run this first), and those /_cron/analyze/* jobs to populate the alerts.",
+      "parentUuid": "690f6559_7787c11b",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4358bb5_63a6d605",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T00:56:56Z",
+      "side": 1,
+      "message": "Maybe for the first step, let\u0027s do it for the chrome_browser_release tree first, and make sure it\u0027s fine before moving on to other trees?",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a90c46f_6dfc0fec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T00:56:56Z",
+      "side": 1,
+      "message": "For the chromium.clang tree, the current condition is\n\n```\nreturn (r.Project \u003d\u003d \"chromium.clang\" || r.BuilderGroup.String() \u003d\u003d \"chromium.clang\") \u0026\u0026 (!r.BuilderGroup.Valid || !strings.HasSuffix(r.BuilderGroup.String(), \".fyi\"))\n```\n\nI guess this does not cover the case where r.Project \u003d\u003d \"chromium.clang\"?",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
