@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f233bbbf_9c4a39d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:11:11Z",
+      "side": 1,
+      "message": "Running on dev at https://43683-7b62727-tainted-mwarton-weetbix-ui-dot-chops-weetbix-dev.appspot.com/",
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca2c842d_4306caa3",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-09-09T03:42:41Z",
       "side": 1,
       "message": "may be useful to note this only needs to be run once",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e777e00c_1804d3c3",
+        "filename": "go/src/infra/appengine/weetbix/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca2c842d_4306caa3",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -58,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d15e485_ff4eb639",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50174f5_712efdb3",
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b368b15e_c095d9a0",
@@ -81,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d268709f_464a4a8e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:11:11Z",
+      "side": 1,
+      "message": "if there are no rows, the function returns nil instead of an empty slice, which messes up the typescript.",
+      "parentUuid": "b368b15e_c095d9a0",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a1c483c_41e835e9",
@@ -94,6 +177,30 @@
       "writtenOn": "2021-09-09T03:42:41Z",
       "side": 1,
       "message": "prefer\nclusters :\u003d []*Cluster{}\n\n(make with zero length is not idiomatic)",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8fbcb6_9f597f20",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:11:11Z",
+      "side": 1,
+      "message": "if there are no rows, the function returns nil instead of an empty slice, which messes up the typescript.",
+      "parentUuid": "5a1c483c_41e835e9",
       "range": {
         "startLine": 117,
         "startChar": 1,
