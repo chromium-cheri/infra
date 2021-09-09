@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be74f09_89ddfb32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T03:42:41Z",
+      "side": 1,
+      "message": "+1 for the go portion and yaml file change. Defer typescript/UI review to Weiwei.",
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2c842d_4306caa3",
+        "filename": "go/src/infra/appengine/weetbix/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T03:42:41Z",
+      "side": 1,
+      "message": "may be useful to note this only needs to be run once",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50174f5_712efdb3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T03:42:41Z",
+      "side": 1,
+      "message": "consider adding the project field here and to the table",
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b368b15e_c095d9a0",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T03:42:41Z",
+      "side": 1,
+      "message": "prefer\nbcs :\u003d []*BugCluster{}\n\n(make with zero length is not idiomatic)",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1c483c_41e835e9",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T03:42:41Z",
+      "side": 1,
+      "message": "prefer\nclusters :\u003d []*Cluster{}\n\n(make with zero length is not idiomatic)",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
