@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b475ac49_27244b2e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:28:42Z",
+      "side": 1,
+      "message": "sorry, misread before.  Done.",
+      "parentUuid": "48c186df_57ffa386",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a1c483c_41e835e9",
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "clusters :\u003d []*Cluster{} should be semantically identical to make([]*Cluster, 0).",
       "parentUuid": "bd8fbcb6_9f597f20",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed25777_867fe1c4",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T04:28:42Z",
+      "side": 1,
+      "message": "sorry, misread before.  Done.",
+      "parentUuid": "f9ea8f63_eadd928e",
       "range": {
         "startLine": 117,
         "startChar": 1,
