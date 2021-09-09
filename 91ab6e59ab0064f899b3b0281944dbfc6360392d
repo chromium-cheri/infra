@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ec6b66_9c910574",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18886186_65dcb108",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 24
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2c291c_c61048ef",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b7047_8834f240",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2c291c_c61048ef",
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96bb75be_9d9a66f7",
@@ -54,6 +96,54 @@
       "writtenOn": "2021-09-09T03:02:31Z",
       "side": 1,
       "message": "hasCriticalKernelErrorsExec?",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaf90a1_6ddd4eac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96bb75be_9d9a66f7",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6de320_0829dcae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "changed to hasCriticalKernalErrorOccurredExec due to grammar.",
+      "parentUuid": "96bb75be_9d9a66f7",
       "range": {
         "startLine": 196,
         "startChar": 5,
@@ -87,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a089ac56_8d56b38f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854a4a7b_c94664ed",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 1
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dc035ae_ed0ba068",
@@ -110,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387e8e10_8c523b0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc035ae_ed0ba068",
+      "range": {
+        "startLine": 260,
+        "startChar": 33,
+        "endLine": 260,
+        "endChar": 99
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17cf0ee2_52013f3a",
@@ -123,6 +261,30 @@
       "writtenOn": "2021-09-09T03:02:31Z",
       "side": 1,
       "message": "nit: just thought\n\nthat is example when we can just use cros_run_shell_command with \n[\"test\", \"!\", \"-f\", \"/var/tmp/provision_failed\"]\n\nplease keep the exec like that for now.",
+      "range": {
+        "startLine": 262,
+        "startChar": 47,
+        "endLine": 262,
+        "endChar": 81
+      },
+      "revId": "91ab6e59ab0064f899b3b0281944dbfc6360392d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcf6011_1e71df09",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cf0ee2_52013f3a",
       "range": {
         "startLine": 262,
         "startChar": 47,
