@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a07eb48_ab9ae8a9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T05:30:41Z",
+      "side": 1,
+      "message": "The instructions in the readme (and GAE docs) for running locally run the go server directly, so the app.yaml has no impact on local runs.  Thus this code is used for local runs, the app.yaml is for when it is deployed to GAE.",
+      "parentUuid": "aea2e236_342c691f",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 58
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401f7296_073afffb",
@@ -135,6 +159,30 @@
       "writtenOn": "2021-09-09T04:31:29Z",
       "side": 1,
       "message": "will the UI query other services directly in the future? Or will everything go though the weetbix server?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb941879_a45b130d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/templates/pages/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-09T05:30:41Z",
+      "side": 1,
+      "message": "There is no direct querying of other services in the plan at the moment.\n\nIs there something we need to take into consideration now, or can we address it later if it is required?",
+      "parentUuid": "401f7296_073afffb",
       "range": {
         "startLine": 10,
         "startChar": 2,
