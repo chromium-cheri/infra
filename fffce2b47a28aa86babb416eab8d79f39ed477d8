@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f3120a_deef6802",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-09T06:31:01Z",
+      "side": 1,
+      "message": "I see. Didn\u0027t know that.",
+      "parentUuid": "2a07eb48_ab9ae8a9",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 58
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401f7296_073afffb",
@@ -183,6 +207,30 @@
       "side": 1,
       "message": "There is no direct querying of other services in the plan at the moment.\n\nIs there something we need to take into consideration now, or can we address it later if it is required?",
       "parentUuid": "401f7296_073afffb",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16be7f5_0f80297d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/templates/pages/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-09T06:31:01Z",
+      "side": 1,
+      "message": "To query other services directly, you will need to send access token to the browser, at that point, it might be easier drop the SSR portion, use webpack to construct the index.html, and serve static HTML files only. But you can address this later.",
+      "parentUuid": "bb941879_a45b130d",
       "range": {
         "startLine": 10,
         "startChar": 2,
