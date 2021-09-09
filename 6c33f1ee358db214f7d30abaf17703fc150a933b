@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad5dd01c_6fe5cf4f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T00:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad46228_2a4481ff",
+      "range": {
+        "startLine": 167,
+        "startChar": 24,
+        "endLine": 167,
+        "endChar": 40
+      },
+      "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb46ebfc_eebadeae",
@@ -167,6 +191,24 @@
       "side": 1,
       "message": "dut nil checked by other actions",
       "parentUuid": "d409f84a_43186e60",
+      "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65179f22_ee2ac4af",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T00:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d40874_12bfe563",
       "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -232,6 +274,30 @@
       "side": 1,
       "message": "I think in this case it is good to apply OOP. so parser will create structure and then it will have method for all required checks.\n\nlike \n```\npi :\u003d cros.PowerInfo()\nif \"yes\" \u003d\u003d pi.GetACStatus(){\n   ....\n}\nif pi.IsBatteryPresent(){\n   ....\n}\n```",
       "parentUuid": "c69db281_4c50bb29",
+      "range": {
+        "startLine": 8,
+        "startChar": 47,
+        "endLine": 8,
+        "endChar": 76
+      },
+      "revId": "6c33f1ee358db214f7d30abaf17703fc150a933b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72559001_7eec965f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T00:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8dd6718_8cd3e9f3",
       "range": {
         "startLine": 8,
         "startChar": 47,
