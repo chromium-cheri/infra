@@ -20,13 +20,16 @@ import (
 	"path/filepath"
 
 	"github.com/golang/protobuf/jsonpb"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/labpack/site"
 	steps "infra/cros/cmd/labpack/steps"
 	"infra/cros/cmd/labpack/tlw"
+	kclient "infra/cros/karte/client"
 	"infra/cros/recovery"
+	"infra/cros/recovery/karte"
 	"infra/cros/recovery/logger"
 )
 
@@ -42,8 +45,14 @@ func main() {
 		func(ctx context.Context, args []string, state *build.State) error {
 			// TODO(otabek@): Add custom logger.
 			lg := logger.NewLogger()
+			// TODO(gregorynisbet): Actually use the karte metrics implementation to record things.
+			// TODO(gregorynisbet): Replace empty struct with actual auth options.
+			_, err := karte.NewMetrics(ctx, kclient.DevConfig(auth.Options{}))
+			if err != nil {
+				log.Printf("non-fatal error: failed to instantiate karte client: %s", err)
+			}
 			log.Printf("Input args: %v", input)
-			err := internalRun(ctx, input, state, lg)
+			err = internalRun(ctx, input, state, lg)
 			writeOutputProps(&steps.LabpackResponse{
 				Success: err == nil,
 			})
