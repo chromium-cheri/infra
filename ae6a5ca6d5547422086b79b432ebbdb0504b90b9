@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffd9cd2_1b7cc79f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-09T00:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0bbe06d_df80c3d7",
+      "range": {
+        "startLine": 70,
+        "startChar": 36,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c1589b_aa6a2f6d",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-08T23:10:41Z",
       "side": 1,
       "message": "nit: IsSSHable",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "ae6a5ca6d5547422086b79b432ebbdb0504b90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3028f161_08a0a412",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-09T00:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c1589b_aa6a2f6d",
       "range": {
         "startLine": 71,
         "startChar": 5,
