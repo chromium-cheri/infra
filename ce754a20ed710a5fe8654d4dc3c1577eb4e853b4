@@ -16,6 +16,24 @@
       "message": "Actually I wonder if you want to check this, given that we already check for the same regex in BQ: https://source.corp.google.com/chops_infra_internal/infra/go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps_chrome.sql;l\u003d29\n\nAnd I guess you meant \"\u003d\u003d\", not \"!\u003d\" (if it doesn\u0027t match, then return false)?",
       "revId": "ce754a20ed710a5fe8654d4dc3c1577eb4e853b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c98a79_5c0447d5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-09T16:54:06Z",
+      "side": 1,
+      "message": "Good catch and good call on not even bothering checking the project.",
+      "parentUuid": "33051db0_bda0caae",
+      "revId": "ce754a20ed710a5fe8654d4dc3c1577eb4e853b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
