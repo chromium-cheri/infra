@@ -14,6 +14,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -159,6 +160,37 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// matchACPowerPresentToInvExec confirms whether the DUT is powered by AC.
+func matchACPowerPresentToInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p := ReadPowerInfo(ctx, args)
+	if !p.PowerByAC() {
+		return errors.Reason("ac power connected: failed, AC power is not plugged in").Err()
+	}
+	return nil
+}
+
+// matchBatteryPresentToInvExec confirms whether the DUT is powered by Battery.
+func matchBatteryPresentToInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p := ReadPowerInfo(ctx, args)
+	if args.DUT.PowerSupplyType == tlw.PowerSupplyTypeBattery {
+		if !p.PowerByBattery() {
+			return errors.Reason("battery power connected: failed, Battery is not presented but expected! Probably hardware issue.").Err()
+		}
+		return nil
+	} else {
+		return errors.Reason("battery power connected: failed, Primary power source of the devices is not battery.").Err()
+	}
+}
+
+// batteryHasEnoughChargeAndNotDischargingExec confirms the battery is not discharging and has enough charge.
+func batteryHasEnoughChargeAndNotDischargingExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p := ReadPowerInfo(ctx, args)
+	if p.isBatteryDischarging() && p.isBatteryLevelNotEnough() {
+		return errors.Reason("battery has enough charge and not discharging: failed, battery is in discharging state and current level is less than 90").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +202,7 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_match_battery_present_to_inventory", matchBatteryPresentToInvExec)
+	execs.Register("cros_battery_has_enough_charge_and_not_discharging", batteryHasEnoughChargeAndNotDischargingExec)
+	execs.Register("cros_match_ac_power_present_to_inventory", matchACPowerPresentToInvExec)
 }
