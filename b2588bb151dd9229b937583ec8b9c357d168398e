@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aae954_fa770b54",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T01:21:10Z",
+      "side": 1,
+      "message": "Oops. I will update it in another CL.",
+      "parentUuid": "aec6b958_288ee18c",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145b443c_0cbc8449",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afd6efc_9aa4c1c0",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T01:21:10Z",
+      "side": 1,
+      "message": "I will update it in another CL",
+      "parentUuid": "145b443c_0cbc8449",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "308f1def_623c0cc4",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-09-07T19:09:31Z",
       "side": 1,
       "message": "Note that this approach has a big flaw (which is probably tolerable for this particular service?): once a user logs in, the session in chromium_status is completely detached from the state of the user\u0027s Google account. E.g. if the account is disabled (e.g. the googler leaves) or its password changes (e.g. the user suspects their account was compromised) - it won\u0027t affect chromium_status session in any way. This is a big regression compared to Users API.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf38f2de_e4f9d1f1",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T01:21:10Z",
+      "side": 1,
+      "message": "+1. Is there a recommended way to implement this?",
+      "parentUuid": "308f1def_623c0cc4",
       "range": {
         "startLine": 91,
         "startChar": 4,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbed22e1_1439a7cf",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/base_page.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T01:21:10Z",
+      "side": 1,
+      "message": "Actually I am also not sure if anyone/any services still uses this one, as it is in old code. For now, I\u0027ll just put a TODO to remove it.",
+      "parentUuid": "ca1d04aa_21aa48bf",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 70
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a30a34_7333ceb1",
@@ -147,6 +243,30 @@
       "writtenOn": "2021-09-07T19:09:31Z",
       "side": 1,
       "message": "is it the only place where it is called? Then maybe all SHA1 stuff can just be replace with\n\n  assert utils.is_dev_env()\n  if password \u003d\u003d \u0027foobar\u0027:\n     ...\n  \n?",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "b2588bb151dd9229b937583ec8b9c357d168398e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba93170_95a05817",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/base_page.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-09T01:21:10Z",
+      "side": 1,
+      "message": "It is called in another place, but I agree that it can be made easier to read.",
+      "parentUuid": "34a30a34_7333ceb1",
       "range": {
         "startLine": 96,
         "startChar": 6,
