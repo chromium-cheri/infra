@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a6fa14_9235a9f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T20:57:09Z",
+      "side": 1,
+      "message": "LGTM after in person conversation. That metrics will never know about karte here \n\nplease address comment.",
+      "revId": "c7e0fb50144ccbe37ef0e6738846b480be78630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804f1f83_7bfccb33",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T20:57:09Z",
+      "side": 1,
+      "message": "NewLogMetrics? \n\nand please add docs that this will always only logging metrics and used to debug and triage issues.\n\nNo knowledge about karte",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "c7e0fb50144ccbe37ef0e6738846b480be78630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
