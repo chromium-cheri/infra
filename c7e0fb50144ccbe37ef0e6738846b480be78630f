@@ -39,6 +39,30 @@
       },
       "revId": "c7e0fb50144ccbe37ef0e6738846b480be78630f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72645fbf_821dbf92",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-09T21:02:06Z",
+      "side": 1,
+      "message": "This information is present in the package documentation.",
+      "parentUuid": "804f1f83_7bfccb33",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "c7e0fb50144ccbe37ef0e6738846b480be78630f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
