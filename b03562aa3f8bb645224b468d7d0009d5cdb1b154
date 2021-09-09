@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cbf9e5_995f4210",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-09T01:17:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4358bb5_63a6d605",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a90c46f_6dfc0fec",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-09-09T00:56:56Z",
       "side": 1,
       "message": "For the chromium.clang tree, the current condition is\n\n```\nreturn (r.Project \u003d\u003d \"chromium.clang\" || r.BuilderGroup.String() \u003d\u003d \"chromium.clang\") \u0026\u0026 (!r.BuilderGroup.Valid || !strings.HasSuffix(r.BuilderGroup.String(), \".fyi\"))\n```\n\nI guess this does not cover the case where r.Project \u003d\u003d \"chromium.clang\"?",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f943c03_728b301a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-09T01:17:31Z",
+      "side": 1,
+      "message": "Yeah, chromium.clang is not the name of a LUCI project, I think this is legacy details from buildbot. I looked at these filter functions a while ago and there\u0027s similar cruft in most of them.",
+      "parentUuid": "6a90c46f_6dfc0fec",
       "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
