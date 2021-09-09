@@ -34,6 +34,24 @@
       "parentUuid": "86c1b6f8_8c35a74f",
       "revId": "bd4c2bc3af835352be67b9f771c59b3699bd4ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020eb6cc_acd336fb",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T22:55:36Z",
+      "side": 1,
+      "message": "Sorry, i mean to extend request proto to provide it. like we have `if !in.GetNoStepper() {`",
+      "parentUuid": "26721be9_0ea09ab8",
+      "revId": "bd4c2bc3af835352be67b9f771c59b3699bd4ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
