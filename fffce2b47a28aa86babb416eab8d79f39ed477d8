@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48c186df_57ffa386",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T04:24:16Z",
+      "side": 1,
+      "message": "clusters :\u003d []*BugCluster{} should be semantically identical to make([]*BugCluster, 0).",
+      "parentUuid": "d268709f_464a4a8e",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a1c483c_41e835e9",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
         "patchSetId": 1
@@ -201,6 +225,30 @@
       "side": 1,
       "message": "if there are no rows, the function returns nil instead of an empty slice, which messes up the typescript.",
       "parentUuid": "5a1c483c_41e835e9",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "fffce2b47a28aa86babb416eab8d79f39ed477d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ea8f63_eadd928e",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-09T04:24:16Z",
+      "side": 1,
+      "message": "clusters :\u003d []*Cluster{} should be semantically identical to make([]*Cluster, 0).",
+      "parentUuid": "bd8fbcb6_9f597f20",
       "range": {
         "startLine": 117,
         "startChar": 1,
