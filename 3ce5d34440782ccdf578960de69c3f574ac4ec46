@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8495a2e_b7390f7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-09T22:29:24Z",
+      "side": 1,
+      "message": "LGTM I guess, defer to otabek",
+      "revId": "3ce5d34440782ccdf578960de69c3f574ac4ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde67c56_42fe60f0",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-09T22:29:24Z",
+      "side": 1,
+      "message": "driveby comment: This is why karte/client would be discouraged as a package name/structure.  Would recommend dumping any exported things (except the protos) into the karte package and not over-taxonomizing.",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "3ce5d34440782ccdf578960de69c3f574ac4ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5bbe2a1_65ee670b",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-09T22:29:24Z",
+      "side": 1,
+      "message": "Move the definition closer to where it\u0027s used (here)",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 12
+      },
+      "revId": "3ce5d34440782ccdf578960de69c3f574ac4ec46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
