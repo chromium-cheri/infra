@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5905d6_abbda7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:29:51Z",
+      "side": 1,
+      "message": "i think for all errors based on incoming user data we need return InvalidArgument and for all unexpected cases we need set Internal.\n\nOne more ask how we are setting error for error which happening inside eternal libs?",
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88515fa3_1e165d9c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:29:51Z",
+      "side": 1,
+      "message": "InvalidArgument?",
+      "range": {
+        "startLine": 48,
+        "startChar": 34,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb1a72c_9a836591",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:29:51Z",
+      "side": 1,
+      "message": "InvalidArgument?",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "ea0c238310e333b62123dcf5d90203ca8ee80e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
