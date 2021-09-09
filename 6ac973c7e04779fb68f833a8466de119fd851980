@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe78e11_a86f9cf3",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-09T19:03:49Z",
+      "side": 1,
+      "message": "I don\u0027t follow why we need to also add the platform environment variables here. They are already in the extra_env returned by SetupPythonPackages.",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034caaf6_af1e8002",
+        "filename": "infra/tools/dockerbuild/wheel_build_deps.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-09T19:03:49Z",
+      "side": 1,
+      "message": "It seems like there\u0027s a lot of duplication with BuildPackageFromSource in builder.py. Is there a way this functionality could just be folded into that function?",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e136caf_cc6142ed",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-09T19:03:49Z",
+      "side": 1,
+      "message": "I think since this does not set \"packaged\", it will use the prebuilt wheels from pypi.org for the platforms in https://source.chromium.org/chromium/infra/infra/+/main:infra/tools/dockerbuild/build_platform.py;l\u003d379;drc\u003d7c591998353599ff14e436d13605787088baa861\n\n-- that\u0027s why we explicitly set packaged to an empty list to ensure it builds from source.\n\nIs that what you intended here? If so, we might be able to go back to building from source now that the libffi version is fixed in the dockcross images.",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7a257c_be86aa82",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-09T19:03:49Z",
+      "side": 1,
+      "message": "Could you update this to chromium.4 to match https://chromium-review.googlesource.com/c/infra/infra/+/3150358 ?",
+      "range": {
+        "startLine": 1267,
+        "startChar": 43,
+        "endLine": 1267,
+        "endChar": 44
+      },
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
