@@ -16,6 +16,24 @@
       "message": "please create option to use just log-metrics instance in case we have issue in karte during developing",
       "revId": "bd4c2bc3af835352be67b9f771c59b3699bd4ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26721be9_0ea09ab8",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-09T21:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c1b6f8_8c35a74f",
+      "revId": "bd4c2bc3af835352be67b9f771c59b3699bd4ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
