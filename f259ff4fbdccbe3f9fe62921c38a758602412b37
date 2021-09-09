@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20d6a6b_b94c2298",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "I think the syntax is the name of the function in human readable format + : failed, and then customized error message, as we did before, right?",
+      "parentUuid": "aee9b280_3f5106be",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 79
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04127b92_9edeefae",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-09T01:29:21Z",
       "side": 1,
       "message": "i think that is https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d167\n\ninclude checks\n1) battery present\n2) battery charging level and charging mode\n\nI am ok if we split them, are we?\nif yes then check is only for battery present on the device which can fail only if we expecting to have battery on the device, then matchBatteryPresentToInvExec",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3abade_e083d316",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04127b92_9edeefae",
       "range": {
         "startLine": 174,
         "startChar": 5,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3f74e6f_ef18ddf8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "if we make this private, then it will not be accessible outside the package cros. Do we have a use case to use this DUTPowerInfo struct outside of cros?",
+      "parentUuid": "2cce2aa7_dc9a6157",
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5b8f4fe_41a4acf8",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
         "patchSetId": 6
@@ -77,6 +143,30 @@
       "writtenOn": "2021-09-09T01:29:21Z",
       "side": 1,
       "message": "that sounds more like parse.\n\nCan we go further and make this functio to call the and read the file adb then call parser to parse data.\n\n```\nfunc ReadPowerInfo(ctx, args, resource) (PowerInfo, error){\n    r :\u003d args.Access.Run(ctx, resource, \"power_supply_info\")\n    if r.ExitCode !\u003d 0 {\n        return nil, err\n    }\n    \n    map, err :\u003d  NewDUTPowerInfo(strings.TrimSpace(r.Stdout))\n    if err !\u003d nil {\n        return nil, err\n    }\n    \n    return \u0026PowerInfo{\n\t\td: map,\n     }\n}\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5681f9_d32074dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5b8f4fe_41a4acf8",
       "range": {
         "startLine": 14,
         "startChar": 5,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8550e0_ca1d48a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f0333b_10b6c676",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6650ca9_a7bf5970",
@@ -123,6 +237,24 @@
       "writtenOn": "2021-09-09T01:29:21Z",
       "side": 1,
       "message": "please cover cases\n1) power only\n2) power with battery\n3) battery only\n4) empty data\n5) wrong data",
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2c47cb_45a11b9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-09T21:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6650ca9_a7bf5970",
       "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
