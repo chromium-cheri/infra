@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccabb982_ea2b8a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:38:14Z",
+      "side": 1,
+      "message": "why it is not part of karte CLI?",
+      "revId": "422520afa2f702fded19c6d1f4dd9892dec13765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371f1373_a7566aec",
+        "filename": "go/src/infra/cros/karte/scripts/internal/test-dev-karte/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:38:14Z",
+      "side": 1,
+      "message": "please add more details of the tool here",
+      "revId": "422520afa2f702fded19c6d1f4dd9892dec13765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8da27c_609cecae",
+        "filename": "go/src/infra/cros/karte/scripts/internal/test-dev-karte/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:38:14Z",
+      "side": 1,
+      "message": "is it like end-2-end testing? then we need check if thei action was created and what it has in the fields",
+      "revId": "422520afa2f702fded19c6d1f4dd9892dec13765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98da99a0_696525c3",
+        "filename": "go/src/infra/cros/karte/scripts/test-dev-karte.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:38:14Z",
+      "side": 1,
+      "message": "extra empty line?",
+      "revId": "422520afa2f702fded19c6d1f4dd9892dec13765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0d9c1d_4e94a851",
+        "filename": "go/src/infra/cros/karte/scripts/test-dev-karte.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-09T00:38:14Z",
+      "side": 1,
+      "message": "describe?",
+      "range": {
+        "startLine": 23,
+        "startChar": 119,
+        "endLine": 23,
+        "endChar": 127
+      },
+      "revId": "422520afa2f702fded19c6d1f4dd9892dec13765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
