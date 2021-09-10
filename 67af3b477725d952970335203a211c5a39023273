@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bed2a0_87b41ac9",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-10T00:14:30Z",
+      "side": 1,
+      "message": "nit: binascii.hexlify(os.urandom(32)) is the same thing, but more direct (hashing a random string doesn\u0027t buy much compared to just getting a long random string directly)",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "67af3b477725d952970335203a211c5a39023273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
