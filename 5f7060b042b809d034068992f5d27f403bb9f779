@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f213915_8db885af",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T19:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cdc43b2_193a93a5",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8fa07de_4ea0aa89",
@@ -42,6 +66,78 @@
         "startChar": 0,
         "endLine": 189,
         "endChar": 11
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c442429_89cf6407",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T19:10:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fa07de_4ea0aa89",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 11
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadba7ef_fb62a2c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T19:10:02Z",
+      "side": 1,
+      "message": "\u003e \"Kernal\" is a possible misspelling of \"Kernel\".\n\nPlease fix.",
+      "parentUuid": "40ff1ec6_de848f80",
+      "range": {
+        "startLine": 192,
+        "startChar": 14,
+        "endLine": 192,
+        "endChar": 20
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065d1dc7_1acd9bbc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T19:10:02Z",
+      "side": 1,
+      "message": "\u003e \"Kernal\" is a possible misspelling of \"Kernel\".\n\nPlease fix.",
+      "parentUuid": "40ff1ec6_de848f80",
+      "range": {
+        "startLine": 192,
+        "startChar": 14,
+        "endLine": 192,
+        "endChar": 20
       },
       "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
