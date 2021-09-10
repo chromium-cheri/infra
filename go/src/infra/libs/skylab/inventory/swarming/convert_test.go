@@ -125,6 +125,12 @@ licenses: {
   type: 1
   identifier: ""
 }
+modeminfo: {
+  type: 1
+  imei: "imei"
+  supported_bands: "bands"
+	sim_count: 1
+}
 `
 
 // revertedFullTextProto does not contain servo_topology as we only use it to
@@ -229,6 +235,12 @@ licenses: {
   type: 1
   identifier: ""
 }
+modeminfo: {
+  type: 1
+  imei: "imei"
+  supported_bands: "bands"
+	sim_count: 1
+}
 `
 
 var fullDimensions = Dimensions{
@@ -250,57 +262,61 @@ var fullDimensions = Dimensions{
 		"CHAMELEON_TYPE_DP_HDMI",
 		"CHAMELEON_TYPE_HDMI",
 	},
-	"label-chaos_dut":        {"True"},
-	"label-chaos_nightly":    {"True"},
-	"label-chromesign":       {"True"},
-	"label-conductive":       {"True"},
-	"label-cts_abi":          {"CTS_ABI_ARM", "CTS_ABI_X86"},
-	"label-cts_cpu":          {"CTS_CPU_ARM", "CTS_CPU_X86"},
-	"label-detachablebase":   {"True"},
-	"label-ec_type":          {"EC_TYPE_CHROME_OS"},
-	"label-fingerprint":      {"True"},
-	"label-flashrom":         {"True"},
-	"label-gpu_family":       {"gpufamilyval"},
-	"label-graphics":         {"graphicsval"},
-	"label-hangout_app":      {"True"},
-	"label-hwid_sku":         {"eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"},
-	"label-hotwording":       {"True"},
-	"label-huddly":           {"True"},
-	"label-internal_display": {"True"},
-	"label-meet_app":         {"True"},
-	"label-mimo":             {"True"},
-	"label-model":            {"modelval"},
-	"label-modem":            {"modemval"},
-	"label-license":          {"LICENSE_TYPE_MS_OFFICE_STANDARD", "LICENSE_TYPE_WINDOWS_10_PRO"},
-	"label-lucidsleep":       {"True"},
-	"label-os_type":          {"OS_TYPE_CROS"},
-	"label-phase":            {"PHASE_MP"},
-	"label-platform":         {"platformval"},
-	"label-pool":             {"DUT_POOL_CQ", "DUT_POOL_BVT", "poolval"},
-	"label-power":            {"powerval"},
-	"label-recovery_test":    {"True"},
-	"label-reference_design": {"reef"},
-	"label-touchpad":         {"True"},
-	"label-touchscreen":      {"True"},
-	"label-servo":            {"True"},
-	"label-wifi_state":       {"ACCEPTABLE"},
-	"label-bluetooth_state":  {"NEED_REPLACEMENT"},
-	"label-servo_state":      {"WORKING"},
-	"label-servo_component":  {"servo_v4", "ccd_cr50"},
-	"label-servo_usb_state":  {"NEED_REPLACEMENT"},
-	"label-sku":              {"skuval"},
-	"label-brand":            {"HOMH"},
-	"label-router_802_11ax":  {"True"},
-	"label-storage":          {"storageval"},
-	"label-stylus":           {"True"},
-	"label-telephony":        {"telephonyval"},
-	"label-test_audiojack":   {"True"},
-	"label-test_hdmiaudio":   {"True"},
-	"label-test_usbaudio":    {"True"},
-	"label-test_usbprinting": {"True"},
-	"label-usb_detect":       {"True"},
-	"label-use_lid":          {"True"},
-	"label-variant":          {"somevariant"},
+	"label-chaos_dut":             {"True"},
+	"label-chaos_nightly":         {"True"},
+	"label-chromesign":            {"True"},
+	"label-conductive":            {"True"},
+	"label-cts_abi":               {"CTS_ABI_ARM", "CTS_ABI_X86"},
+	"label-cts_cpu":               {"CTS_CPU_ARM", "CTS_CPU_X86"},
+	"label-detachablebase":        {"True"},
+	"label-ec_type":               {"EC_TYPE_CHROME_OS"},
+	"label-fingerprint":           {"True"},
+	"label-flashrom":              {"True"},
+	"label-gpu_family":            {"gpufamilyval"},
+	"label-graphics":              {"graphicsval"},
+	"label-hangout_app":           {"True"},
+	"label-hwid_sku":              {"eve_IntelR_CoreTM_i7_7Y75_CPU_1_30GHz_16GB"},
+	"label-hotwording":            {"True"},
+	"label-huddly":                {"True"},
+	"label-internal_display":      {"True"},
+	"label-meet_app":              {"True"},
+	"label-mimo":                  {"True"},
+	"label-model":                 {"modelval"},
+	"label-modem":                 {"modemval"},
+	"label-modem_imei":            {"imei"},
+	"label-modem_sim_count":       {"1"},
+	"label-modem_supported_bands": {"bands"},
+	"label-modem_type":            {"MODEM_TYPE_QUALCOMM_SC7180"},
+	"label-license":               {"LICENSE_TYPE_MS_OFFICE_STANDARD", "LICENSE_TYPE_WINDOWS_10_PRO"},
+	"label-lucidsleep":            {"True"},
+	"label-os_type":               {"OS_TYPE_CROS"},
+	"label-phase":                 {"PHASE_MP"},
+	"label-platform":              {"platformval"},
+	"label-pool":                  {"DUT_POOL_CQ", "DUT_POOL_BVT", "poolval"},
+	"label-power":                 {"powerval"},
+	"label-recovery_test":         {"True"},
+	"label-reference_design":      {"reef"},
+	"label-touchpad":              {"True"},
+	"label-touchscreen":           {"True"},
+	"label-servo":                 {"True"},
+	"label-wifi_state":            {"ACCEPTABLE"},
+	"label-bluetooth_state":       {"NEED_REPLACEMENT"},
+	"label-servo_state":           {"WORKING"},
+	"label-servo_component":       {"servo_v4", "ccd_cr50"},
+	"label-servo_usb_state":       {"NEED_REPLACEMENT"},
+	"label-sku":                   {"skuval"},
+	"label-brand":                 {"HOMH"},
+	"label-router_802_11ax":       {"True"},
+	"label-storage":               {"storageval"},
+	"label-stylus":                {"True"},
+	"label-telephony":             {"telephonyval"},
+	"label-test_audiojack":        {"True"},
+	"label-test_hdmiaudio":        {"True"},
+	"label-test_usbaudio":         {"True"},
+	"label-test_usbprinting":      {"True"},
+	"label-usb_detect":            {"True"},
+	"label-use_lid":               {"True"},
+	"label-variant":               {"somevariant"},
 	"label-video_acceleration": {
 		"VIDEO_ACCELERATION_ENC_VP9",
 		"VIDEO_ACCELERATION_ENC_VP9_2",
