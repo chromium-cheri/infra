@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1237f206_7ef829fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "1) i think previous name was right as you jsut checked if power is connected\n2) if you change the name of function then you need update error messages too.",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ea7180_9499c140",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "we can move it inside or after we know that device has to have battery",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1984ce_5d063812",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "do we need to fail if device is not expected to have battery and it is right?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 116
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82669a16_d9b88664",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "sounds like we still can split it to two actios then \n```\n\"validate_battery_level\":{\n   conditions:[\n      \"cros_battery_present\",\n      \"cros_battery_discharching\"\n   ]\n}\n```",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 48
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e9d4f7_5eb0ef79",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "method need to receive expected level of battery to check of it is better if mehod will return level of battery and then here you will check it\n\n```\nconst (\n   minimumBatteryLevel \u003d 80 \n)\nfunc zzzz(){\n if p.isBatteryDischarging() \u0026\u0026 p.BatteryLevel()\u003c\u003dminimumBatteryLevel {\n  ...\n }\n}\n```",
+      "range": {
+        "startLine": 188,
+        "startChar": 34,
+        "endLine": 188,
+        "endChar": 57
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1913c4b9_2df87576",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "I think the level we used for condition was 80\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_constants.py;l\u003d23",
+      "range": {
+        "startLine": 189,
+        "startChar": 142,
+        "endLine": 189,
+        "endChar": 144
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53524a7f_26650ad5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "why do we need it if we have parsed data?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9e23c1_3573868c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "i thin we need return err if we cannot read data from the host and received error.",
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cbd751_28d94d42",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "`HasBattery`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd439fc_323b1761",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "it is better to return level as to tell is the level is good can be different based on conditions and later can be configured by plan\n\nalso if we have issue it is better to return error",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8803e20e_c5d72254",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "why do we ignore error?",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c997b9e9_ff79c331",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "nit:\n```\npairs :\u003d strings.Split(eachLine, \":\")\nif len(pairs) !\u003d 2 {\n    continue\n}\nkey :\u003d strings.TrimSpace(pairs[0])\nval :\u003d strings.TrimSpace(pairs[1])\nif key \u003d\u003d \"Device\" {\n\tif device_name !\u003d \"\" {\n\t\tinfo[device_name] \u003d device_info\n\t}\n\tdevice_name \u003d val\n\tdevice_info \u003d map[string]string{}\n} else {\n\tdevice_info[key] \u003d val\n}\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c40f9cf_b8f11d57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "s/Yes/yes (lower case)",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d183fc8d_429fd532",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T01:58:21Z",
+      "side": 1,
+      "message": "Wrong data if you do not have something and you still try to parse it\n```\n`\n\tstate:                   Discharging\n\tpercentage:              95.9276\n\ttechnology:              Li-ion\n`,\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
