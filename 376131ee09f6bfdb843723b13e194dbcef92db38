@@ -196,6 +196,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3e7a91_b1239067",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-10T09:08:20Z",
+      "side": 1,
+      "message": "Done. Good catch.",
+      "parentUuid": "2b9e3f74_3e8b6825",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98663b0_2e527406",
