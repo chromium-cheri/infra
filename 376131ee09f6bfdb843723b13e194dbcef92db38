@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd77bed_0ddd6bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1335267
+      },
+      "writtenOn": "2021-09-10T07:55:04Z",
+      "side": 1,
+      "message": "Seems to be different questions.  The service run on App Engine can use google.auth.default() to obtain the default service account of the project so you don\u0027t have to download the service account.  CL:*4115034 is discussing the usage in local machines.  This[1] is an example for us to make requests to gerrit.\n\n[1] https://chromium.googlesource.com/chromiumos/platform/factory/+/HEAD/py/hwid/service/appengine/git_util.py#508",
+      "parentUuid": "3149e030_52ba672c",
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a84fc0_a89b978f",
