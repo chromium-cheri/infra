@@ -72,6 +72,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db060ffd_0f36343e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52224016_366eb62e",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 79
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53994f3c_a197d78d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52224016_366eb62e",
+      "range": {
+        "startLine": 168,
+        "startChar": 23,
+        "endLine": 168,
+        "endChar": 79
+      },
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04127b92_9edeefae",
@@ -168,6 +216,24 @@
       "side": 1,
       "message": "the structure can be private mean nobody outside cannot create it but still receive it from methods. In Java we need to make class public if we want to return it by public method, in go this is not a condition.",
       "parentUuid": "e3f74e6f_ef18ddf8",
+      "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dd1b67_f9570ce4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26074989_0fea69bf",
       "revId": "f259ff4fbdccbe3f9fe62921c38a758602412b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

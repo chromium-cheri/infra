@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b404a90f_f8bd1ac8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Yes, you are right. Since this does not compare value from the snapshot of the inventory, such as \"args.DUT.\"\n\nRevert back to the previous name.",
+      "parentUuid": "1237f206_7ef829fc",
+      "range": {
+        "startLine": 164,
+        "startChar": 5,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ea7180_9499c140",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "we can move it inside or after we know that device has to have battery",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c2aafe_0382c224",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ea7180_9499c140",
       "range": {
         "startLine": 174,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4500376_ffe22f11",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "I think we do, right? \nthe method is checking whether the battery is present, so if the device is not expected to have battery, then this one should fail.",
+      "parentUuid": "4a1984ce_5d063812",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 116
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82669a16_d9b88664",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "sounds like we still can split it to two actios then \n```\n\"validate_battery_level\":{\n   conditions:[\n      \"cros_battery_present\",\n      \"cros_battery_discharching\"\n   ]\n}\n```",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 48
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa3d197_975e9896",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "I think you mean these two actions:\n\"cros_is_battery_enough_charge\",\n\"cros_battery_discharching\"",
+      "parentUuid": "82669a16_d9b88664",
       "range": {
         "startLine": 186,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1892176_e759ab18",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e9d4f7_5eb0ef79",
+      "range": {
+        "startLine": 188,
+        "startChar": 34,
+        "endLine": 188,
+        "endChar": 57
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1913c4b9_2df87576",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "I think the level we used for condition was 80\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_constants.py;l\u003d23",
+      "range": {
+        "startLine": 189,
+        "startChar": 142,
+        "endLine": 189,
+        "endChar": 144
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76595fc4_4af81f74",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1913c4b9_2df87576",
       "range": {
         "startLine": 189,
         "startChar": 142,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a247739_513c4ee8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53524a7f_26650ad5",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d9e23c1_3573868c",
@@ -179,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8049aa_da2d1dec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d9e23c1_3573868c",
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cbd751_28d94d42",
@@ -192,6 +378,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "`HasBattery`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14936dc2_d77d0006",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cbd751_28d94d42",
       "range": {
         "startLine": 62,
         "startChar": 23,
@@ -225,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357f2436_92cde34a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbd439fc_323b1761",
+      "range": {
+        "startLine": 79,
+        "startChar": 23,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8803e20e_c5d72254",
@@ -238,6 +472,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "why do we ignore error?",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd2103f_8379cf6a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8803e20e_c5d72254",
       "range": {
         "startLine": 82,
         "startChar": 18,
@@ -271,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b68ed7_d831587d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c997b9e9_ff79c331",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 3
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c40f9cf_b8f11d57",
@@ -294,6 +576,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfc6143_83299530",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c40f9cf_b8f11d57",
+      "range": {
+        "startLine": 18,
+        "startChar": 29,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d183fc8d_429fd532",
@@ -307,6 +613,30 @@
       "writtenOn": "2021-09-10T01:58:21Z",
       "side": 1,
       "message": "Wrong data if you do not have something and you still try to parse it\n```\n`\n\tstate:                   Discharging\n\tpercentage:              95.9276\n\ttechnology:              Li-ion\n`,\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e41f30f_3109489e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-10T23:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d183fc8d_429fd532",
       "range": {
         "startLine": 83,
         "startChar": 2,
