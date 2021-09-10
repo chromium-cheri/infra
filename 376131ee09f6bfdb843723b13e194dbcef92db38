@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3149e030_52ba672c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-10T07:48:25Z",
+      "side": 1,
+      "message": "close this as we will discuss it in https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/4115034",
+      "parentUuid": "253005f9_db2a9080",
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a84fc0_a89b978f",
