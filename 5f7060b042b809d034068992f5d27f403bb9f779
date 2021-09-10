@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdc43b2_193a93a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T02:04:24Z",
+      "side": 1,
+      "message": "i think that is when we have code 127",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fa07de_4ea0aa89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-10T02:04:24Z",
+      "side": 1,
+      "message": "here \n```\nswitch {\ncase r.ExitCode \u003d\u003d 0:\n    // Python detected and import is working. do nothing\n    return nil\ncase r.ExitCode \u003d\u003d 127:\n     if args.Access.Run(ctx, args.ResourceName, \"which python\").Stdout \u003d\u003d \"\" {\n\t\treturn errors.Reason(\"has python interpreter: python is missing; may be caused by powerwash\").Err()\n     }\n     fallthrough\ndefault:\n     return errors.Reason(\"has python interpreter: interpreter is broken\").Err()\n}\n```",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 11
+      },
+      "revId": "5f7060b042b809d034068992f5d27f403bb9f779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
