@@ -21,6 +21,8 @@ class SourceOrPrebuilt(Builder):
                patches=(),
                patch_base=None,
                patch_version=None,
+               build_deps=None,
+               src_filter=None,
                **kwargs):
     """General-purpose wheel builder.
 
@@ -52,6 +54,8 @@ class SourceOrPrebuilt(Builder):
         name, version, patches=patches, patch_base=patch_base)
     self._packaged = set(
         kwargs.pop('packaged', (p.name for p in build_platform.PACKAGED)))
+    self._build_deps = build_deps
+    self._src_filter = src_filter
     self._env = kwargs.pop('env', None)
     version_suffix = '.' + patch_version if patch_version else None
 
@@ -67,7 +71,8 @@ class SourceOrPrebuilt(Builder):
   def build_fn(self, system, wheel):
     if wheel.plat.name in self._packaged:
       return BuildPackageFromPyPiWheel(system, wheel)
-    return BuildPackageFromSource(system, wheel, self._pypi_src, self._env)
+    return BuildPackageFromSource(system, wheel, self._pypi_src,
+                                  self._src_filter, self._build_deps, self._env)
 
 
 class MultiWheel(Builder):
