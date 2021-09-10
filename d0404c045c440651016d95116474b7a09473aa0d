@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e3d085_9c7aa0e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-10T22:56:05Z",
+      "side": 1,
+      "message": "Otabek, this has been manually tested. Can you kindly review this?\n\nI have included the review comments from the other CL that I will now abandon: https://chromium-review.googlesource.com/c/infra/infra/+/3145053\n\nA few things:\n- Increased the default ssh time-out (in ssh.go) to accommodate long tasks such as badblocks.\n- Since the over-all timeout for the job is governed from config.go, we don\u0027t need toset separate timeouts for fdisk and badblocks - the timeout configured for the repair task in config.go will govern the overall timeout.\n- For the above reason, I am just executing the commands such as badblocks without retry.WithTimeout.\n\n",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
