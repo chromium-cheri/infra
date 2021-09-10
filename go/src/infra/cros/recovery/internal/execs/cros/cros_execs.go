@@ -6,6 +6,8 @@ package cros
 
 import (
 	"context"
+	"fmt"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -159,6 +161,74 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// isFileSystemWritable confirms each of the file system is writable.
+func isFileSystemWritableExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	testDirs := []string{"/mnt/stateful_partition", "/var/tmp"}
+	for _, testDir := range testDirs {
+		filename := filepath.Join(testDir, "writable_my_test_file")
+		// TODO: read the value of path from actionArgs
+		command := fmt.Sprintf("touch %s && rm %s", filename, filename)
+		r := args.Access.Run(ctx, args.ResourceName, command)
+		if r.ExitCode != 0 {
+			log.Debug(ctx, "Cannot create a file in %s! \n Probably the FS is read-only", testDir)
+			return errors.Reason("file system writtable: failed with code: %d and %q", r.ExitCode, r.Stderr).Err()
+		}
+	}
+	return nil
+}
+
+// hasPythonInterpreterExec confirm the presence of a working Python interpreter.
+func hasPythonInterpreterExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.Access.Run(ctx, args.ResourceName, `python -c "import json"`)
+	switch {
+	case r.ExitCode == 0:
+		// Python detected and import is working. do nothing
+		return nil
+	case r.ExitCode == 127:
+		if args.Access.Run(ctx, args.ResourceName, "which python").Stdout == "" {
+			return errors.Reason("has python interpreter: python is missing; may be caused by powerwash").Err()
+		}
+		fallthrough
+	default:
+		return errors.Reason("has python interpreter: interpreter is broken").Err()
+	}
+}
+
+// hasCriticalKernelErrorOccurredExec confirms we have seen critical file system kernel errors
+func hasCriticalKernelErrorOccurredExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// grep for stateful FS errors of the type "EXT4-fs error (device sda1):"
+	command := `dmesg | grep -E "EXT4-fs error \(device $(cut -d ' ' -f 5,9 /proc/$$/mountinfo | grep -e '^/mnt/stateful_partition ' | cut -d ' ' -f 2 | cut -d '/' -f 3)\):"`
+	r := args.Access.Run(ctx, args.ResourceName, command)
+	if strings.TrimSpace(r.Stdout) != "" {
+		sample := strings.Split(r.Stdout, `\n`)[0]
+		log.Error(ctx, sample)
+		return errors.Reason("has critical kernel error occurred: failed, Saw file system error: %s", sample).Err()
+	}
+	// Check for other critical FS errors.
+	command = `dmesg | grep "This should not happen!!  Data will be lost"`
+	r = args.Access.Run(ctx, args.ResourceName, command)
+	if strings.TrimSpace(r.Stdout) != "" {
+		return errors.Reason("has critical kernel error occurred: failed, Saw file system error: Data will be lost").Err()
+	} else {
+		log.Debug(ctx, "Could not determine stateful mount.")
+	}
+	return nil
+}
+
+// isLastProvisionSuccessfulExec confirms that the DUT successfully finished its last provision job.
+// At the start of any update (e.g. for a Provision job), the code creates a marker file named `PROVISION_FAILED`.
+// The file is located in a part of the stateful partition that will be removed if an update finishes successfully.
+// Thus, the presence of the file indicates that a prior update failed.
+// The verifier tests for the existence of the marker file and fails if it still exists.
+func isLastProvisionSuccessfulExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// TODO(@yunzhiyu): use actionArgs, such as ["test", "!", "-f", "/var/tmp/provision_failed"] for the command.
+	r := args.Access.Run(ctx, args.ResourceName, "test -f /var/tmp/provision_failed")
+	if r.ExitCode == 0 {
+		return errors.Reason("last provision successful: failed, last provision on this DUT failed").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -170,4 +240,8 @@ func init() {
 	execs.Register("cros_match_serial_number_inventory", matchSerialNumberToInvExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_is_file_system_writable", isFileSystemWritableExec)
+	execs.Register("cros_has_python_interpreter_working", hasPythonInterpreterExec)
+	execs.Register("cros_has_critical_kernel_error_occurred", hasCriticalKernelErrorOccurredExec)
+	execs.Register("cros_is_last_provision_successful", isLastProvisionSuccessfulExec)
 }
