@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c706b98e_c917135c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-10T18:26:03Z",
+      "side": 1,
+      "message": "oh I don\u0027t worry about UFS (a service running on GKE, not GAE) cannot connect to your API as it should be using its own service account. My question is more about how to do local test, which is a usage in local machines then.",
+      "parentUuid": "8bd77bed_0ddd6bc9",
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a84fc0_a89b978f",
