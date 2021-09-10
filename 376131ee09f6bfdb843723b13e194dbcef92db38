@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "994722f0_03fb3e30",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Correct. It will return NotFound error: http://cs/chromium_infra/go/src/infra/unifiedfleet/app/model/configuration/hwid.go;l\u003d72",
+      "parentUuid": "94a84fc0_a89b978f",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98663b0_2e527406",
@@ -107,6 +131,30 @@
       "writtenOn": "2021-09-08T07:33:36Z",
       "side": 1,
       "message": "make it a const?",
+      "range": {
+        "startLine": 68,
+        "startChar": 30,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af73d139_f0090b4f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98663b0_2e527406",
       "range": {
         "startLine": 68,
         "startChar": 30,
@@ -154,6 +202,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6eb5daf8_36e44b91",
+      "range": {
+        "startLine": 83,
+        "startChar": 20,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "376131ee09f6bfdb843723b13e194dbcef92db38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e8830f_cbe8c901",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9d25f4_9aeadfea",
       "range": {
         "startLine": 83,
         "startChar": 20,
