@@ -22,6 +22,30 @@
       },
       "revId": "67af3b477725d952970335203a211c5a39023273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ea1bea_d0986b92",
+        "filename": "appengine/chromium_status_py3/appengine_module/chromium_status/auth.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-10T04:19:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06bed2a0_87b41ac9",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "67af3b477725d952970335203a211c5a39023273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
