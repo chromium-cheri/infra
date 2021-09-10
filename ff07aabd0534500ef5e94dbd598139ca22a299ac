@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4266e95_3bf39e98",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fe0d27a_3ab1a53a",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "903cef50_d10d6290",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb76bce_73e1d066",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "903cef50_d10d6290",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a721bc_4b256846",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-09T16:33:25Z",
       "side": 1,
       "message": "Nit: add empty line",
+      "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686c56ff_43bb78d6",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bug_cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-10T00:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1a721bc_4b256846",
       "revId": "ff07aabd0534500ef5e94dbd598139ca22a299ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
