@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1456fd5e_40c8543a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-09-10T22:37:14Z",
+      "side": 1,
+      "message": "Not for submit, but check for availability.\n\nEspecially for Skylab tests, we have test runner build URL and OS debugging logs, which obviously invocation level artifacts. But current result_adpater does not support it.\n\nI was thinking to pass them by flags, but seems not that flexible. So purpose to just use a json file to pass an entire ReportInvocationLevelArtifactsRequest. Not human friendly, but easy for passing sth in recipe.\n\n@chanli, if LGTY, I will add some unit tests.",
+      "revId": "af51f12a06f8777f05fec21a2b0c1988fdcc40a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
