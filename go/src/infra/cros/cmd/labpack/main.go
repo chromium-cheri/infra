@@ -20,13 +20,16 @@ import (
 	"path/filepath"
 
 	"github.com/golang/protobuf/jsonpb"
+	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
 	"infra/cros/cmd/labpack/site"
 	steps "infra/cros/cmd/labpack/steps"
 	"infra/cros/cmd/labpack/tlw"
+	kclient "infra/cros/karte/client"
 	"infra/cros/recovery"
+	"infra/cros/recovery/karte"
 	"infra/cros/recovery/logger"
 )
 
@@ -42,6 +45,11 @@ func main() {
 		func(ctx context.Context, args []string, state *build.State) error {
 			// TODO(otabek@): Add custom logger.
 			lg := logger.NewLogger()
+			// TODO(gregorynisbet): Actually use the karte metrics implementation to record things.
+			_, err := getMetricsClient(ctx, lg)
+			if err != nil {
+				log.Printf("non-fatal error: failed to instantiate karte client: %s", err)
+			}
 			log.Printf("Input args: %v", input)
 			res := &steps.LabpackResponse{Success: true}
 			err := internalRun(ctx, input, state, lg)
@@ -137,4 +145,20 @@ func printInputs(ctx context.Context, input *steps.LabpackInput) (err error) {
 		return errors.Annotate(err, "failed to marshal proto").Err()
 	}
 	return nil
+}
+
+// UseKarte controls whether to use Karte or the logger metrics implementation.
+const useKarte = true
+
+// GetMetricsClient gets a Karte client if Karte is enabled, otherwise it gets a metrics client that logs metrics.
+func getMetricsClient(ctx context.Context, l logger.Logger) (logger.Metrics, error) {
+	if useKarte {
+		// TODO(gregorynisbet): Replace empty struct with actual auth options.
+		client, err := karte.NewMetrics(ctx, kclient.DevConfig(auth.Options{}))
+		if err != nil {
+			return nil, err
+		}
+		return client, nil
+	}
+	return logger.NewLogMetrics(l), nil
 }
