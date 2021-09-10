@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0ae446_1d72b21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-10T17:48:38Z",
+      "side": 1,
+      "message": "Otabek, this CL is complete. The badblocks execution is underway and will probably take some time.\n\nI will set this as ready for review once that command is completed.\n\nJust wanted to point out that I have included the review comments from (now abandoned) CL: https://chromium-review.googlesource.com/c/infra/infra/+/3119637\n\n\n",
+      "revId": "8a0ead8b73cf2a3c77baaac459608a19ff2b307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
