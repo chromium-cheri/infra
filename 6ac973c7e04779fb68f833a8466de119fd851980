@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d72f1e_37a0e340",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-10T09:28:47Z",
+      "side": 1,
+      "message": "Ahh, I reseted the extra_env to empty dict. Fixed, thanks.",
+      "parentUuid": "afe78e11_a86f9cf3",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034caaf6_af1e8002",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-09T19:03:49Z",
       "side": 1,
       "message": "It seems like there\u0027s a lot of duplication with BuildPackageFromSource in builder.py. Is there a way this functionality could just be folded into that function?",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4be82d_3bdce856",
+        "filename": "infra/tools/dockerbuild/wheel_build_deps.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-10T09:28:47Z",
+      "side": 1,
+      "message": "hmmmm, I found we can treat it as an extra step for setting up environment before building the wheel. Merging into SourceOrPrebuilt looks fine.",
+      "parentUuid": "034caaf6_af1e8002",
       "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d812a2a1_be4bad99",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-10T09:28:47Z",
+      "side": 1,
+      "message": "No, I just learnt that set packaged to an empty list is different from not setting it. Fixed.",
+      "parentUuid": "2e136caf_cc6142ed",
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7a257c_be86aa82",
@@ -65,6 +119,30 @@
       "writtenOn": "2021-09-09T19:03:49Z",
       "side": 1,
       "message": "Could you update this to chromium.4 to match https://chromium-review.googlesource.com/c/infra/infra/+/3150358 ?",
+      "range": {
+        "startLine": 1267,
+        "startChar": 43,
+        "endLine": 1267,
+        "endChar": 44
+      },
+      "revId": "6ac973c7e04779fb68f833a8466de119fd851980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ccc770_df2178ea",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-10T09:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7a257c_be86aa82",
       "range": {
         "startLine": 1267,
         "startChar": 43,
