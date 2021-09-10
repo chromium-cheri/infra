@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 
+	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
 	"google.golang.org/grpc/metadata"
 
@@ -35,6 +36,8 @@ type baseRun struct {
 	artifactDir string
 	resultFile  string
 
+	invocationLevelArtifact string
+
 	sinkCtx       *lucictx.ResultSink
 	sinkC         sinkpb.SinkClient
 	captureOutput bool
@@ -49,6 +52,10 @@ func (r *baseRun) RegisterGlobalFlags() {
 	r.Flags.StringVar(&r.resultFile, "result-file", "", text.Doc(`
 				Path to the result output file. Required.
 			`))
+	r.Flags.StringVar(&r.invocationLevelArtifact, "invocation-level-artifact", "", text.Doc(`
+			Path to the jsonish proto file. Its content will be uploaded as
+			invocation level artifact. Optional.
+		`))
 }
 
 // validate validates the command has required flags.
@@ -141,6 +148,23 @@ func (r *baseRun) run(ctx context.Context, args []string, f converter) (ret int)
 	}
 
 	ctx = metadata.AppendToOutgoingContext(ctx, "Authorization", "ResultSink "+r.sinkCtx.AuthToken)
+	if r.invocationLevelArtifact != "" {
+		f, err := os.Open(r.invocationLevelArtifact)
+		if err != nil {
+			return r.done(errors.Annotate(err, "open invocation level artifact file").Err())
+		}
+		defer f.Close()
+
+		unmarshaler := jsonpb.Unmarshaler{AllowUnknownFields: true}
+		var req sinkpb.ReportInvocationLevelArtifactsRequest
+		if err := unmarshaler.Unmarshal(f, &req); err != nil {
+			return r.done(errors.Annotate(err, "read invocation level artifact file").Err())
+		}
+
+		if _, err := r.sinkC.ReportInvocationLevelArtifacts(ctx, &req); err != nil {
+			return r.done(err)
+		}
+	}
 	if _, err := r.sinkC.ReportTestResults(ctx, &sinkpb.ReportTestResultsRequest{TestResults: trs}); err != nil {
 		return r.done(err)
 	}
