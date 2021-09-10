@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434e9154_ab552139",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-10T14:42:59Z",
+      "side": 1,
+      "message": "nit: Keep the imports in order",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb5431d_88b0642c",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-10T14:42:59Z",
+      "side": 1,
+      "message": "For clarity, can you specify the types that are expected for these attributes? i.e. List[Builder]?",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1d2d01_a7439f6a",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-10T14:42:59Z",
+      "side": 1,
+      "message": "nit: CMD \u003d\u003e Cmd",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c37abe_f961ca00",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-10T14:42:59Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5b36fa_332079cd",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-10T14:42:59Z",
+      "side": 1,
+      "message": "What\u0027s the encode/decode here doing?",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
