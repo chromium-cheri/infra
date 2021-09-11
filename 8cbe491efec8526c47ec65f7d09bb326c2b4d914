@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90158520_ffec9fef",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:08:41Z",
+      "side": 1,
+      "message": "please set value directly\n\ncan we make it like \"run_recovery\" ? if just for test then \"test_run\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c180d3b_7db18c6d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:08:41Z",
+      "side": 1,
+      "message": "please inline it where you use it",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a60044a_df7dd9de",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:08:41Z",
+      "side": 1,
+      "message": "that is also search?",
+      "range": {
+        "startLine": 354,
+        "startChar": 27,
+        "endLine": 354,
+        "endChar": 32
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
