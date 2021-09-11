@@ -16,6 +16,304 @@
       "message": "Otabek, this has been manually tested. Can you kindly review this?\n\nI have included the review comments from the other CL that I will now abandon: https://chromium-review.googlesource.com/c/infra/infra/+/3145053\n\nA few things:\n- Increased the default ssh time-out (in ssh.go) to accommodate long tasks such as badblocks.\n- Since the over-all timeout for the job is governed from config.go, we don\u0027t need toset separate timeouts for fdisk and badblocks - the timeout configured for the repair task in config.go will govern the overall timeout.\n- For the above reason, I am just executing the commands such as badblocks without retry.WithTimeout.\n\n",
       "revId": "d0404c045c440651016d95116474b7a09473aa0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d253e9b_49b19972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "sorry for missing this on first look.\n",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55a0476_32e8bc70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "let make it as template so we will not forget to provide value before try to run it.\n`\"badblocks -w -e 100 -b 4096 -t random %s\"`",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b62286_9a0e9aff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "nit: we probably will use it in other places when we need it. maybe move to some servo.go?",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63eebeb0_12de4efd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "nit: make them as constants in servod package? so we will have one place to update them",
+      "range": {
+        "startLine": 91,
+        "startChar": 39,
+        "endLine": 91,
+        "endChar": 82
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20372fe3_27b864b8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "`get usb drive path on dut`? (lower case)",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c986f2d_f7cec020",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "maybe audit but not repair.",
+      "range": {
+        "startLine": 122,
+        "startChar": 35,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30050b6a_347fa7a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "`of this`?",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25958e9c_ddd0f9d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "not sure but i think if the usb-key is bad it will fail but still has something to report.\n\nand still if we fail we mark device for replacement https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;l\u003d137\n\n\ni think we can break without state when it finished with 124 (timeout) and 127 (badblocks is not present)\n\n\n\n```\nswitch exit\ncase 124: return Unkown, error\ncase 127: return Unkown, error \ncase 0: return HardwareStateNormal, nill\ndefault: tlw.HardwareStateNeedReplacement, nil\n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 21
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06376b6d_f8ab1d56",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "please add todo to recheck it. as i think i am wrogn about the output here. and we need look only to error.\n\ni will reched it on bad usb-keys",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 36
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab29a5c_ec5577df",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "we can remove this condition as we should have dependency. if not then we running by reason and we will get state for replcement",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1afd60_897ac70f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "please do not ignore error and set state NOT_DETECTED",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019349a1_8a9275ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "`continue audit from servo-host as %q is not reachable through SSH\"`",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 101
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a41f1a3_a920df77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "let set state not_detected here",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f059da6_fbbb7672",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T02:01:14Z",
+      "side": 1,
+      "message": "let set state not_detected here",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
