@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8af002f_5947644e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "the function tell to match expectation to the dut. then \n1) if we do no expect to have battery. where we check that we do no have it?\n2) if we do expect to have battery. wrong conditions",
+      "parentUuid": "a4500376_ffe22f11",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 116
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82669a16_d9b88664",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 9

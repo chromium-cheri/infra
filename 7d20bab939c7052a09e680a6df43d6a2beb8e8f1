@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b99510_5dfd1b49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "nit: please add detail to better explain details. \n\n```\nrecovery:  Add 4 exec functions to verify conditions on cros-host\n```",
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50713430_f1b5fd04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "i still could miss something.",
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75236ad0_4ced1c7b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "I think you messed up with conditions `err !\u003dnil` means we you have error so you cannot relay to value or perform next execution.\n\nhave you ever run this action from your workstation or test it? please test it or create unittest to be sure it is working.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6645a9aa_caf2686d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 2
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb2f33f_489eaca3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "please do consistence format. please look to the code in gerrit after upload it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcedde9_0cb0094c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "sorry missed last time. why we drop the values here?\n\n```\nif lp, ok :\u003d p.powerInfo[\"Line Power\"]; ok {\n    if v, ok :\u003d lp[\"online\"]; ok {\n\treturn strings.ToLower(v) \u003d\u003d \"yes\", nil\n     } else{\n      ...\n     }\n}\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 5
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1c1f74_60aa9885",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "`the DUT has a battery`",
+      "range": {
+        "startLine": 67,
+        "startChar": 23,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84ae230_9d4b6931",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68992d3_27163007",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "error messages ha to be lower case",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3640444_d45a3fb7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "s/inforamtion/information",
+      "range": {
+        "startLine": 86,
+        "startChar": 42,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d963126f_ade4da77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108ae51a_cf2d69b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "please when you get comment for one item please check others cases too. as reviewer can missing some places which you see",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c689be_ce41a54e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-11T00:58:32Z",
+      "side": 1,
+      "message": "which action A?",
+      "range": {
+        "startLine": 98,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 40
+      },
+      "revId": "7d20bab939c7052a09e680a6df43d6a2beb8e8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
