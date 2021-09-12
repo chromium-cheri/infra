@@ -40,7 +40,7 @@ var fileRegex = regexp.MustCompile(`([\w-]+.so.sym)$`)
 // taskConfig will contain the information needed to complete the upload task.
 type taskConfig struct {
 	symbolPath string
-	retryCount string
+	retryCount int
 	dryRun     bool
 	isStaging  bool
 }
@@ -206,9 +206,22 @@ func unpackTarball(inputPath, outputDir string) ([]string, error) {
 // generateConfigs will take a list of strings with containing the paths to the
 // unpacked symbol files. It will return a list of generated task configs
 // alongside the communication channels to be used.
-func generateConfigs(symbolFiles []string) ([]taskConfig, *channels, error) {
-	// TODO(b/197010274): remove skeleton code.
-	return nil, nil, nil
+func generateConfigs(symbolFiles []string, dryRun, isStaging bool) ([]taskConfig, *channels) {
+	amountOfSymbols := len(symbolFiles)
+
+	tasks := make([]taskConfig, amountOfSymbols)
+
+	// Generate task configurations.
+	for index, filepath := range symbolFiles {
+		tasks[index] = taskConfig{filepath, 0, dryRun, isStaging}
+	}
+
+	// Create the communication channels for distributed worker design.
+	chans := channels{
+		make(chan taskConfig, amountOfSymbols),
+		make(chan taskConfig, amountOfSymbols),
+	}
+	return tasks, &chans
 }
 
 // doUpload is the main loop that will spawn goroutines that will handle the
@@ -289,7 +302,7 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 		log.Fatal(err)
 	}
 
-	tasks, chans, err := generateConfigs(symbolFiles)
+	tasks, chans := generateConfigs(symbolFiles, b.dryRun, b.isStaging)
 	if err != nil {
 		log.Fatal(err)
 	}
