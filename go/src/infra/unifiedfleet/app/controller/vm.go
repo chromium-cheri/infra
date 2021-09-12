@@ -23,6 +23,11 @@ import (
 	"infra/unifiedfleet/app/util"
 )
 
+const (
+	oui      = "00:50:56"
+	upperHex = "3fffff"
+)
+
 // CreateVM creates a new vm in datastore.
 func CreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOption) (*ufspb.VM, error) {
 	f := func(ctx context.Context) error {
@@ -40,6 +45,13 @@ func CreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOption) (*
 		vm.Zone = machine.GetLocation().GetZone().String()
 		if vm.ResourceState == ufspb.State_STATE_UNSPECIFIED {
 			vm.ResourceState = ufspb.State_STATE_REGISTERED
+		}
+		if vm.GetMacAddress() == "" {
+			if macAddr, err := genNewMacAddress(); err != nil {
+				return err
+			} else {
+				vm.MacAddress = macAddr
+			}
 		}
 
 		// Update ip configs
@@ -477,4 +489,9 @@ func getMachineForHost(ctx context.Context, lseName string) (*ufspb.Machine, err
 		return nil, status.Errorf(codes.InvalidArgument, "machine %s not found", lse.GetMachines()[0])
 	}
 	return machine, nil
+}
+
+func genNewMacAddress() (string, error) {
+	// TODO(xixuan): To be implemented with configuration.GetLastCheckedVMMacAddress()
+	return "", nil
 }
