@@ -58,6 +58,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc2b1ae_a3995908",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55a0476_32e8bc70",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d5f8fe_39f48e3d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55a0476_32e8bc70",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b62286_9a0e9aff",
@@ -75,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab3e6c2_1233d71a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b62286_9a0e9aff",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63eebeb0_12de4efd",
@@ -88,6 +154,30 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "nit: make them as constants in servod package? so we will have one place to update them",
+      "range": {
+        "startLine": 91,
+        "startChar": 39,
+        "endLine": 91,
+        "endChar": 82
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5f9c28_f897cc88",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63eebeb0_12de4efd",
       "range": {
         "startLine": 91,
         "startChar": 39,
@@ -121,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ff2456_f4196a4d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Sure, I made this change, however, I think log message format requires them to start with capital letter, so I set this to: \"Get USB-drive path on dut\".",
+      "parentUuid": "20372fe3_27b864b8",
+      "range": {
+        "startLine": 115,
+        "startChar": 17,
+        "endLine": 115,
+        "endChar": 42
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c986f2d_f7cec020",
@@ -134,6 +248,30 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "maybe audit but not repair.",
+      "range": {
+        "startLine": 122,
+        "startChar": 35,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd0e37d_6d11cc1e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c986f2d_f7cec020",
       "range": {
         "startLine": 122,
         "startChar": 35,
@@ -167,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91769be0_dff49b58",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30050b6a_347fa7a5",
+      "range": {
+        "startLine": 123,
+        "startChar": 42,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25958e9c_ddd0f9d7",
@@ -180,6 +342,30 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "not sure but i think if the usb-key is bad it will fail but still has something to report.\n\nand still if we fail we mark device for replacement https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;l\u003d137\n\n\ni think we can break without state when it finished with 124 (timeout) and 127 (badblocks is not present)\n\n\n\n```\nswitch exit\ncase 124: return Unkown, error\ncase 127: return Unkown, error \ncase 0: return HardwareStateNormal, nill\ndefault: tlw.HardwareStateNeedReplacement, nil\n```",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 21
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20988c5_f9e7d280",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25958e9c_ddd0f9d7",
       "range": {
         "startLine": 126,
         "startChar": 1,
@@ -213,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "033cba61_80aac140",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06376b6d_f8ab1d56",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 36
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ab29a5c_ec5577df",
@@ -226,6 +436,30 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "we can remove this condition as we should have dependency. if not then we running by reason and we will get state for replcement",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5587a6b_3617da9e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ab29a5c_ec5577df",
       "range": {
         "startLine": 136,
         "startChar": 1,
@@ -259,6 +493,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cc185b_a1fc935a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "The logic for obtaining the path to USB-drive behaves exactly like that in \"https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;rcl\u003d2faf9a9ab36ace9e155a69bf2a74366ed4d85d8e;l\u003d154\"\n\nSo, if any error occurs, the dutUsb will be empty string. \n\nLater, we check if dutUsb is empty, and the switch USB to servo-host and continue, similar to \"https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/verifiers.py;rcl\u003d2faf9a9ab36ace9e155a69bf2a74366ed4d85d8e;l\u003d132\"\n\nI have written \"GetUSBDrivePathOnDut\" to return error in addition to usbPath to make it future-proof. But I think in the current scenario we don\u0027t need to check the returned error.\n\nPlease let me know if you think differently, and I will be happy to revisit this.",
+      "parentUuid": "9f1afd60_897ac70f",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019349a1_8a9275ad",
@@ -272,6 +530,30 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "`continue audit from servo-host as %q is not reachable through SSH\"`",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 101
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc1b506_600ba09f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "I think this should be the \"cannot continue audit from DUT as %q is not reachable through SSH\".\n\nThis is because in this case we were not able to SSH to args.DUT.name, and now will switch the USB to servo-host and attempt audit of USB drive there. \n\nAgain, please let me know if you think differently and I will revisit this.",
+      "parentUuid": "019349a1_8a9275ad",
       "range": {
         "startLine": 150,
         "startChar": 39,
@@ -299,6 +581,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce36ee55_6705a88b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a41f1a3_a920df77",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f059da6_fbbb7672",
@@ -312,6 +612,24 @@
       "writtenOn": "2021-09-11T02:01:14Z",
       "side": 1,
       "message": "let set state not_detected here",
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09282ec_22ab8a36",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T02:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f059da6_fbbb7672",
       "revId": "d0404c045c440651016d95116474b7a09473aa0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
