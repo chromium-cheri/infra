@@ -22,6 +22,30 @@
       },
       "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d662f576_7ac6c269",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-13T17:55:32Z",
+      "side": 1,
+      "message": "The repeated is so that I can use a channel for retries only. The idea was that configs go to the worker through the first channel and if they need to be retried then they come back through the retry channel and will get handled by the distributor.\n\nI don\u0027t really have a sound reason for the 1:1 sizing. Mostly just to ensure capacity to be honest.\n\nI\u0027m definitely open to adjusting the channel usage and sizing, I\u0027m pretty fresh on all this soI might be misunderstanding best practices.",
+      "parentUuid": "8fb6a26d_7eb9de81",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
