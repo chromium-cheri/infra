@@ -541,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22acc896_a3de727e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T16:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c73c8432_b9554233",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019349a1_8a9275ad",
@@ -602,6 +626,30 @@
       "side": 1,
       "message": "the line of comment that we cannot do something can confuse reader if we do not explain what we are going to do. in other case follow logs will confuse as we tell we cannot and then continue.\n\nI think it always better to say we are going to do and tell only if something is not working. tells that we are not going to do something in middle can confuse.",
       "parentUuid": "4dc1b506_600ba09f",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 101
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5834c5_87546cb5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T16:21:24Z",
+      "side": 1,
+      "message": "Yes, I see what you mean. It makes sense.\n\nI have made this change, and I thought I can make it even more clear to the reader by stating: \"continue audit from servo-host because DUT %q is not reachable throug\\\nh SSH\"",
+      "parentUuid": "cb1bab84_7922094f",
       "range": {
         "startLine": 150,
         "startChar": 39,

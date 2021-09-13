@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acde9cfb_4eba1812",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T16:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a5eefb_f036f2b6",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08b82797_c62fe52f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7e378e_62b11424",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T16:21:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b82797_c62fe52f",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecf264e_b4ae6c85",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-09-13T03:48:52Z",
       "side": 1,
       "message": "please correct order \n\n1) system packages\n\n2) external packages (github, go.chromium.org, ...)\n\n3) internal infra packages",
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544d79fc_a04fa3c7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T16:21:24Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for letting me know about the order. This had got changed in my commit due to automatically organizing imports.",
+      "parentUuid": "0ecf264e_b4ae6c85",
       "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
