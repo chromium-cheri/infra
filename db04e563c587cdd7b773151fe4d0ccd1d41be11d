@@ -87,6 +87,24 @@
       "parentUuid": "4d201ef4_17e0aaa0",
       "revId": "db04e563c587cdd7b773151fe4d0ccd1d41be11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a240fe_499d51ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-13T23:08:52Z",
+      "side": 1,
+      "message": "I think Otabek\u0027s concern is a valid concern here as we don\u0027t want overwrite ServoTopology by use reverted \"servo_component\".\n\nA background here is CTP validate dependencies(labels) specified from autotest control file by calls Revert() and then calls Convert and pass in the returned value of previous Revert call, https://chromium.googlesource.com/infra/infra//+/HEAD/go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go#93\n\nI think what we can do here(though a bit cheat), is only do the revert if ServoTopology is nil, so that it will never override the ServoTopology in an AdminTask(as it will be non-nil). And when Revert is called from CTP for validate dependency purpose there will be no ServoTopology so we get the revert work.",
+      "parentUuid": "4e28038d_31a1767e",
+      "revId": "db04e563c587cdd7b773151fe4d0ccd1d41be11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
