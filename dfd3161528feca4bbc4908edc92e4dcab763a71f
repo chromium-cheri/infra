@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb57bda5_c42d08fd",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2021-09-13T15:10:16Z",
+      "side": 1,
+      "message": "This could be optional. Based on SIMType. You could keep it as \"required\" if it makes things easier for you.",
+      "range": {
+        "startLine": 646,
+        "startChar": 2,
+        "endLine": 646,
+        "endChar": 10
+      },
+      "revId": "dfd3161528feca4bbc4908edc92e4dcab763a71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebadee1_0fe7d4d3",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2021-09-13T15:10:16Z",
+      "side": 1,
+      "message": "Could be optional.",
+      "range": {
+        "startLine": 647,
+        "startChar": 2,
+        "endLine": 647,
+        "endChar": 10
+      },
+      "revId": "dfd3161528feca4bbc4908edc92e4dcab763a71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2915fd6_c0c3bb17",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2021-09-13T15:10:16Z",
+      "side": 1,
+      "message": "We might be able to interpret this from len(profile_info)",
+      "range": {
+        "startLine": 648,
+        "startChar": 2,
+        "endLine": 648,
+        "endChar": 10
+      },
+      "revId": "dfd3161528feca4bbc4908edc92e4dcab763a71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
