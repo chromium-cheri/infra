@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0d60bb_99bd9065",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/serial_number_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-13T21:58:53Z",
+      "side": 1,
+      "message": "nit: comment is actually not needed here as the variable itself has been informative enough.",
+      "revId": "a27ec0ec5c63d7019c16af8261c25317d59f8f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2960be97_c19dfb17",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/serial_number_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-13T21:58:53Z",
+      "side": 1,
+      "message": "Words \"Update to inventory\" may misleading in case we\u0027re running into a inventory update/sync issue in the future, as in here we just put it in staging(cache) area and not updated it to inventory yet.(the real update to inventory is happened at the end of task IIUC.)",
+      "revId": "a27ec0ec5c63d7019c16af8261c25317d59f8f5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
