@@ -177,6 +177,34 @@ func getStepsUntilSwarmingTriggerProps(
 	return filteredSteps
 }
 
+func updateLastStep(
+	luciBuild *buildbucket_pb.Build,
+	compBuild *buildbucket_pb.Build,
+) {
+	// This function is called when the latest compBuild step name has not
+	// changed but the copied step in luciBuild should still be updated in
+	// case the step's status has changed.
+	compBuildSteps := compBuild.GetSteps()
+	latestCompStep := compBuildSteps[len(compBuildSteps)-1]
+
+	luciBuildSteps := luciBuild.GetSteps()
+
+	if !hideCompSteps.Has(latestCompStep.GetName()) {
+		luciBuildSteps[len(luciBuildSteps)-1] = latestCompStep
+	} else {
+		// Only display hidden step if somethings wrong with it
+		if latestCompStep.Status != buildbucket_pb.Status_STARTED && latestCompStep.Status != buildbucket_pb.Status_SUCCESS {
+			if len(luciBuildSteps) == 0 {
+				luciBuild.Steps = []*buildbucket_pb.Step{
+					latestCompStep,
+				}
+			} else {
+				luciBuildSteps[len(luciBuildSteps)-1] = latestCompStep
+			}
+		}
+	}
+}
+
 func getStepsAfterSwarmingTriggerProps(
 	compBuild *buildbucket_pb.Build) []*buildbucket_pb.Step {
 
@@ -235,6 +263,13 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 			latestCompBuildStepName = maybeLatestCompStepName
 			updateFilteredSteps(luciBuild, compBuild, parsedArgs.phase)
 			send()
+		} else {
+			if maybeLatestCompStepName != "" {
+				// Even though the latest step is still the same, its
+				// contents (like Status) could have changed
+				updateLastStep(luciBuild, compBuild)
+				send()
+			}
 		}
 
 		if parsedArgs.phase == swarmingPhase {
