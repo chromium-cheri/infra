@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb6a26d_7eb9de81",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-13T17:35:25Z",
+      "side": 1,
+      "message": "Why is this repeated?  \n\nOne to one channels per symbol is probably not necessary, but can\u0027t see how it would hurt (other than memory usage).  You could predefine the number of channels as you should set up your workers before you start to load the channels and will be processing them as you continue to load to the channel.  In fact, if you put this into it\u0027s own loop, it would fill the buffer to the predefined point and wait until positions open to add more, which provides you a good way to throttle a service if it causes issues on the upload side.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
