@@ -301,6 +301,21 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 				light := inventory.Peripherals_CameraboxLight(index)
 				p.CameraboxLight = &light
 			}
+		case "servo_component":
+			if p.ServoTopology == nil {
+				p.ServoTopology = &inventory.ServoTopology{}
+			}
+			servoType := v
+			if i == 0 {
+				p.ServoTopology.Main = &inventory.ServoTopologyItem{
+					Type: &servoType,
+				}
+			} else {
+				child := &inventory.ServoTopologyItem{
+					Type: &servoType,
+				}
+				p.ServoTopology.Children = append(p.ServoTopology.Children, child)
+			}
 		default:
 			continue
 		}
