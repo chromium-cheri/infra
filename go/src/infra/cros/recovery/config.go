@@ -198,6 +198,8 @@ const defaultConfig = `
 				"cros_ssh",
 				"update_inv_info",
 				"install_stable_os",
+				"reboot",
+				"update_provision_info",
 				"dut_state_ready"
 			],
 			"actions": {
@@ -233,6 +235,46 @@ const defaultConfig = `
 						"has_stable_version_cros_image",
 						"cros_is_not_match_stable_os_version_to_device"
 					]
+				},
+				"cros_provision_no_reboot":{
+					"docs":[
+						"This part is not ready and waiting to deliver cros-provision CLI"
+					],
+					"conditions": [
+						"has_stable_version_cros_image"
+					],
+					"exec_name": "sample_fail"
+				},
+				"reboot":{
+					"docs":[
+						"Before reboot we need stop powerd service. Assumption if trigger power the labstation will not boot in normal mode."
+					],
+					"dependencies":[
+						"cros_stop_powerd",
+						"cros_clean_tmp_owner_request",
+						"cros_has_noreboot_request",
+						"remove_reboot_requests"
+					],
+					"exec_name": "cros_reboot",
+					"exec_timeout": {
+						"seconds": 120
+					},
+					"run_control": 1
+				},
+				"cros_stop_powerd":{
+					"exec_name":"cros_run_shell_command",
+					"exec_extra_args":[
+						"stop",
+						"powerd"
+					],
+					"allow_fail_after_recovery": true
+				},
+				"remove_reboot_requests":{
+					"exec_name":"cros_remove_reboot_request",
+					"allow_fail_after_recovery": true
+				},
+				"update_provision_info":{
+					"exec_name": "cros_update_provision_os_version"
 				}
 			}
 		},
