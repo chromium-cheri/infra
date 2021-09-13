@@ -145,6 +145,24 @@
       "parentUuid": "0ecf264e_b4ae6c85",
       "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d880d3_590c0508",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T16:38:52Z",
+      "side": 1,
+      "message": "that happened because we do not have empty line between imports. We are ok",
+      "parentUuid": "544d79fc_a04fa3c7",
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
