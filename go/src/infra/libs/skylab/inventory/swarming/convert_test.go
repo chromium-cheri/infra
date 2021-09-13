@@ -127,9 +127,6 @@ licenses: {
 }
 `
 
-// revertedFullTextProto does not contain servo_topology as we only use it to
-// derive servo component. We are not exposing servo topology at the moment
-// so we are omitting the reverters for servo topology and component.
 const revertedFullTextProto = `
 variant: "somevariant"
 test_coverage_hints {
@@ -160,6 +157,14 @@ peripherals: {
   servo: true
   servo_state: 1
   servo_type: ""
+	servo_topology {
+		main {
+			type: "servo_v4"
+		}
+		children: [{
+			type: "ccd_cr50"
+		}]
+	}
   servo_usb_state: 3
   wifi_state: 2
   bluetooth_state: 3
