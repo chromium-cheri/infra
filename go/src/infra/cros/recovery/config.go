@@ -190,7 +190,14 @@ const defaultConfig = `
 		},
 		"labstation_deploy":{
 			"critical_actions": [
-				"sample_pass"
+				"dut_state_needs_deploy",
+				"has_dut_name",
+				"has_dut_board_name",
+				"has_dut_model_name",
+				"cros_ssh",
+				"cros_update_hwid_to_inventory",
+				"cros_update_serial_number_inventory",
+				"dut_state_ready"
 			],
 			"actions": {}
 		},
