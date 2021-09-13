@@ -70,6 +70,30 @@
       },
       "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85ed29f_97d6a95b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-13T19:20:25Z",
+      "side": 1,
+      "message": "Fair enough yeah, that makes sense.\n\nAll good no worries.The info going into the buffer will be a small struct with upload flags and a string to the path location. So no full files will get put into the channel.",
+      "parentUuid": "cfe1ecb7_c379270f",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
