@@ -189,7 +189,8 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 	}
 
 	// Omitting reverter for servo_component as it is derived from servo topology.
-	// We are not exposing servo topology at the moment.
+	// We are not exposing servo topology at the moment. Reverter is implemented
+	// for Autotest side.
 	delete(d, "label-servo_component")
 
 	if servoUSBState, ok := getLastStringValue(d, "label-servo_usb_state"); ok {

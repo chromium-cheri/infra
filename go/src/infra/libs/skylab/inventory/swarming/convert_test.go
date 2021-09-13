@@ -48,12 +48,12 @@ peripherals: {
   servo: true
   servo_state: 1
   servo_topology: {
-	main: {
-		type: "servo_v4"
-	}
-	children: {
-		type: "ccd_cr50"
-	}
+    main: {
+      type: "servo_v4"
+    }
+    children: {
+      type: "ccd_cr50"
+    }
   }
   servo_type: ""
   servo_usb_state: 3
