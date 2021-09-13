@@ -68,6 +68,29 @@
       "parentUuid": "2175fb60_3595c5c1",
       "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31f8f3b_75b94f9f",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T16:30:08Z",
+      "side": 1,
+      "message": "why not errros.Reason?",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
