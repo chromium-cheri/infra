@@ -16,6 +16,23 @@
       "message": "I put in the makefile anyway as it keeps the description of how to build the app closer to the source. It also keeps consistency with milo.",
       "revId": "efe87132577b1ea39df9dfa004149d91d55a03cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a46855_444bf405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-13T20:36:27Z",
+      "side": 1,
+      "message": "LGTM, but beware that the build output *must* be byte-to-byte reproducible (depend only on checked in source code, and do not depend on the absolute path to the source code checkout). \n\nGAE deployment automation depends on reproducibility of builds to know when to \"skip\" deploying a change: it deploys only new *artifacts* (based on their hash), not source code commits. If the build is not reproducible, chops-weetbix-dev will be uselessly redeployed on every infra.git commit. In that case we\u0027ll have to stop deploying it until the reproducibility problem is fixed or a workaround is found.\n\n(Weiwei did an admirable job of keeping Milo builds reproducible, so it should likely be possible for Weetbix too).",
+      "revId": "efe87132577b1ea39df9dfa004149d91d55a03cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
