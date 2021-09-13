@@ -6,6 +6,7 @@ package configuration
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"time"
 
@@ -127,4 +128,13 @@ func validateDutAttributeId(id string) error {
 		return status.Errorf(codes.InvalidArgument, "Invalid input - ID must be snake case.")
 	}
 	return nil
+}
+
+// GenerateSwarmingLabelName takes a DutAttribute ID and return the
+// corresponding Swarming label in the form of `label-xxx_xxx`.
+func GenerateSwarmingLabelName(id string) (string, error) {
+	if err := validateDutAttributeId(id); err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("label-%s", id), nil
 }
