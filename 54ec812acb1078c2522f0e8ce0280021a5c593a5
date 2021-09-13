@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9d2633_851e5156",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-13T01:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434e9154_ab552139",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb5431d_88b0642c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bd4aa8_0a444730",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-13T01:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb5431d_88b0642c",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe1d2d01_a7439f6a",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-10T14:42:59Z",
       "side": 1,
       "message": "nit: CMD \u003d\u003e Cmd",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5918b6_6827803d",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-13T01:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1d2d01_a7439f6a",
       "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "392dbce6_cf719a00",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-13T01:50:06Z",
+      "side": 1,
+      "message": "For python3. line is bytes and we need decode it before calling line.startswith.",
+      "parentUuid": "c1c37abe_f961ca00",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a5b36fa_332079cd",
         "filename": "infra/tools/dockerbuild/dockcross.py",
         "patchSetId": 12
@@ -82,6 +154,24 @@
       "writtenOn": "2021-09-10T14:42:59Z",
       "side": 1,
       "message": "What\u0027s the encode/decode here doing?",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818d465c_fc0b3a5a",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-09-13T01:50:06Z",
+      "side": 1,
+      "message": "Same as above. These are for python3. b64encode only accept/return bytes and we have string here. Also run_args only handles string.",
+      "parentUuid": "1a5b36fa_332079cd",
       "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
