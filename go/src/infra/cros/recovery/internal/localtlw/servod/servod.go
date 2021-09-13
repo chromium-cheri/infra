@@ -15,12 +15,13 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/localtlw/xmlrpc"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
+
+	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 )
 
 const (
@@ -28,6 +29,12 @@ const (
 	startServodTimeout = 60
 	// Waiting 3 seconds when stopping servod daemon.
 	stopServodTimeout = 3
+	// GPIO control for USB device on servo-host
+	ImageUsbkeyDev = "image_usbkey_dev"
+	// GPIO control for USB multiplexer
+	ImageUsbkeyDirection = "image_usbkey_direction"
+	// GPIO control value that causes USB drive to be attached to DUT.
+	ImageUsbkeyTowardsDUT = "dut_sees_usbkey"
 )
 
 // status of servod daemon on servo-host.
