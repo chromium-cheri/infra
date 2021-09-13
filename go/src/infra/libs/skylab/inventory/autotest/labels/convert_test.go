@@ -507,6 +507,14 @@ peripherals: {
   servo_type: "servo_v4"
   smart_usbhub: true
   storage_state: 2
+  servo_topology {
+    main {
+      type: "ccd_cr50"
+    }
+    children: [{
+      type: "servo_v4"
+    }]
+  }
   servo_usb_state: 3
   battery_state: 3
   wifi_state: 3
@@ -642,6 +650,8 @@ var fullLabelsSpecial = []string{
 	"reference_design:reef",
 	"router_802_11ax",
 	"servo",
+	"servo_component:ccd_cr50",
+	"servo_component:servo_v4",
 	"servo_state:broken",
 	"servo_type:servo_v4",
 	"servo_usb_state:NEED_REPLACEMENT",

@@ -48,12 +48,12 @@ peripherals: {
   servo: true
   servo_state: 1
   servo_topology: {
-	main: {
-		type: "servo_v4"
-	}
-	children: {
-		type: "ccd_cr50"
-	}
+    main: {
+      type: "ccd_cr50"
+    }
+    children: {
+      type: "servo_v4"
+    }
   }
   servo_type: ""
   servo_usb_state: 3
@@ -127,9 +127,6 @@ licenses: {
 }
 `
 
-// revertedFullTextProto does not contain servo_topology as we only use it to
-// derive servo component. We are not exposing servo topology at the moment
-// so we are omitting the reverters for servo topology and component.
 const revertedFullTextProto = `
 variant: "somevariant"
 test_coverage_hints {
@@ -160,6 +157,14 @@ peripherals: {
   servo: true
   servo_state: 1
   servo_type: ""
+  servo_topology {
+    main {
+      type: "ccd_cr50"
+    }
+    children: [{
+      type: "servo_v4"
+    }]
+  }
   servo_usb_state: 3
   wifi_state: 2
   bluetooth_state: 3
@@ -286,7 +291,7 @@ var fullDimensions = Dimensions{
 	"label-wifi_state":       {"ACCEPTABLE"},
 	"label-bluetooth_state":  {"NEED_REPLACEMENT"},
 	"label-servo_state":      {"WORKING"},
-	"label-servo_component":  {"servo_v4", "ccd_cr50"},
+	"label-servo_component":  {"ccd_cr50", "servo_v4"},
 	"label-servo_usb_state":  {"NEED_REPLACEMENT"},
 	"label-sku":              {"skuval"},
 	"label-brand":            {"HOMH"},
