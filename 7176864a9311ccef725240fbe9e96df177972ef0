@@ -46,6 +46,30 @@
       },
       "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe1ecb7_c379270f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-13T19:09:27Z",
+      "side": 1,
+      "message": "Personally I would not complicate retries; they are the same as an initial request, so just put them back in the buffer to be retried.  Multiple channel buffers just sounds like complication that is harder to understand and debug.  My $.02.  \n\nSizing is about the amount of memory used; the most items you throw in a channel buffer, the more memory used.  These are symbol files so there is potential they can be large, unless you are just putting in the location reference (sorry, I didn\u0027t look that far ahead).  I tend to lean toward making these types items as configuration, as it allows you to adjust for an issue versus pushing a new binary.",
+      "parentUuid": "d662f576_7ac6c269",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "7176864a9311ccef725240fbe9e96df177972ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
