@@ -33,6 +33,24 @@
       "message": "nit: I think it need to be between lines 44 and 45 :) when you received the list of paths.\n\n\u0027nit\u0027 means that is not critical comment and reviewer ok if it will be ignored",
       "revId": "381d179d55556cc7d529fe7fbaebd0f05ed10d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020057f1_466e729c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-13T17:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00dc705f_39a57f0f",
+      "revId": "381d179d55556cc7d529fe7fbaebd0f05ed10d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
