@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bb30cdcf_789f6739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2021-09-13T16:53:38Z",
+      "side": 1,
+      "message": "I thought best practices for protobufs were that we should be using optional whenever possible?",
+      "revId": "dfd3161528feca4bbc4908edc92e4dcab763a71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb57bda5_c42d08fd",
         "filename": "go/src/infra/libs/skylab/inventory/device.proto",
         "patchSetId": 11
