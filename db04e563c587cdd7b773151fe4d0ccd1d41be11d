@@ -51,6 +51,24 @@
       "parentUuid": "fc2293c6_ac86ff20",
       "revId": "db04e563c587cdd7b773151fe4d0ccd1d41be11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e28038d_31a1767e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T22:39:03Z",
+      "side": 1,
+      "message": "I asked because it changing ServoTopology when we have the field for that data.\n\nServo_topology label has to be main source to avoid incorrect data gen",
+      "parentUuid": "1c6775ad_fbdefb51",
+      "revId": "db04e563c587cdd7b773151fe4d0ccd1d41be11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
