@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d2780e_0d9121ce",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T22:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12c63e8_6835e695",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 1
+      },
+      "revId": "b870a4a6abd4bb3706494259b9bfcad2bacade55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "420eb67e_f2b0b15e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-13T21:50:45Z",
       "side": 1,
       "message": "This has already explained briefly at the callsite, I\u0027d say just move this entirely to the callsite.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 39
+      },
+      "revId": "b870a4a6abd4bb3706494259b9bfcad2bacade55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf45c85_16f5c9d4",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T22:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "420eb67e_f2b0b15e",
       "range": {
         "startLine": 184,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8316eae4_33a0c930",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T22:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ae966f1_562cd17b",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "b870a4a6abd4bb3706494259b9bfcad2bacade55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b446fa1_5ffc4d83",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f41baf2_8b7b43a2",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T22:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b446fa1_5ffc4d83",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 7
+      },
+      "revId": "b870a4a6abd4bb3706494259b9bfcad2bacade55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04edb55_87a55908",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-13T21:50:45Z",
       "side": 1,
       "message": "same here, I\u0027d just keep one step to keep the test short",
+      "range": {
+        "startLine": 344,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 8
+      },
+      "revId": "b870a4a6abd4bb3706494259b9bfcad2bacade55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f754f3d1_2967884d",
+        "filename": "go/src/infra/chromium/compilator_watcher/main_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T22:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04edb55_87a55908",
       "range": {
         "startLine": 344,
         "startChar": 2,
