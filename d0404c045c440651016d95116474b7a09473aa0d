@@ -519,6 +519,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c73c8432_b9554233",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T03:48:52Z",
+      "side": 1,
+      "message": "I am agree that the logic the same just if you return error then you should not ignore it and just print or not return error.\n\nI think we need return err and just log it here with comments that we not worry about error as will continue with servo-host, set path to \"\"",
+      "parentUuid": "01cc185b_a1fc935a",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "019349a1_8a9275ad",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 3
@@ -554,6 +578,30 @@
       "side": 1,
       "message": "I think this should be the \"cannot continue audit from DUT as %q is not reachable through SSH\".\n\nThis is because in this case we were not able to SSH to args.DUT.name, and now will switch the USB to servo-host and attempt audit of USB drive there. \n\nAgain, please let me know if you think differently and I will revisit this.",
       "parentUuid": "019349a1_8a9275ad",
+      "range": {
+        "startLine": 150,
+        "startChar": 39,
+        "endLine": 150,
+        "endChar": 101
+      },
+      "revId": "d0404c045c440651016d95116474b7a09473aa0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1bab84_7922094f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T03:48:52Z",
+      "side": 1,
+      "message": "the line of comment that we cannot do something can confuse reader if we do not explain what we are going to do. in other case follow logs will confuse as we tell we cannot and then continue.\n\nI think it always better to say we are going to do and tell only if something is not working. tells that we are not going to do something in middle can confuse.",
+      "parentUuid": "4dc1b506_600ba09f",
       "range": {
         "startLine": 150,
         "startChar": 39,

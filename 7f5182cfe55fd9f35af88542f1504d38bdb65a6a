@@ -16,6 +16,69 @@
       "message": "Otabek, this includes all the changes suggested in your review. This has been tested on a DUT.\n\nCan you kindly review this?",
       "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a5eefb_f036f2b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T03:48:52Z",
+      "side": 1,
+      "message": "nit: we can reverse condition and then we will have one place for error. \n```\nif r.ExitCode \u003d\u003d 0 {\n\tfor _, p :\u003d range strings.Split(strings.TrimSpace(r.Stdout), \"\\n\") {\n              ....\n\t}\n}\nreturn \"\", errors.Reason(\"get usb drive path on dut: did not find any USB Drive connected to the DUT as we checked that DUT is up\").Err()\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b82797_c62fe52f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T03:48:52Z",
+      "side": 1,
+      "message": "please return as regular error, as you did in other places.(line 30)",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecf264e_b4ae6c85",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-13T03:48:52Z",
+      "side": 1,
+      "message": "please correct order \n\n1) system packages\n\n2) external packages (github, go.chromium.org, ...)\n\n3) internal infra packages",
+      "revId": "7f5182cfe55fd9f35af88542f1504d38bdb65a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
