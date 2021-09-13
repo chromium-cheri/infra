@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a11755_43a114fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-13T11:56:49Z",
+      "side": 1,
+      "message": "did it really fail just on win? It seems the problem is due to stupid string-based error matching, which Go sorta encourages, and it doesn\u0027t make sense that it fails on win only.",
+      "revId": "b412906eb5f0ffb2287886a8142db5435146d199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
