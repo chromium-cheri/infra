@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b09c398e_856e5749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-09-13T16:56:06Z",
+      "side": 1,
+      "message": "I\u0027m getting the following error when attempting to deploy to staging:\n\nBeginning deployment of service [default]...\n╔════════════════════════════════════════════════════════════╗\n╠═ Uploading 20 files to Google Cloud Storage               ═╣\n╚════════════════════════════════════════════════════════════╝\nFile upload done.\nUpdating service [default]...failed.                                \nERROR: (gcloud.app.deploy) Error Response: [9] Cloud build fc94e968-51b5-46be-8be0-395f0fa20f19 status: FAILURE\n...ogle/uuid v1.0.0\ngo: finding google.golang.org/genproto v0.0.0-20210803142424-70bd63adacf2\ngo: finding github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510\ngo: finding github.com/niemeyer/pretty v0.0.0-20200227124842-a10e7caefd8e\ngo: finding github.com/onsi/gomega v1.7.0\ngo: finding github.com/kisielk/gotool v1.0.0\ngo: finding github.com/kr/text v0.1.0\ngo: finding github.com/stretchr/testify v1.3.0\ngo: finding golang.org/x/sys v0.0.0-20210507014357-30e306a8bba5\ngo: finding k8s.io/metrics v0.21.3\ngo: finding golang.org/x/build v0.0.0-20210721210002-75882edf7dec\ngo: finding github.com/google/uuid v1.1.2\ngo: finding github.com/moby/spdystream v0.2.0\ngo: finding golang.org/x/text v0.3.4\ngo: finding github.com/otiai10/copy v1.6.0\ngo: finding github.com/davecgh/go-spew v1.1.1\ngo: finding golang.org/x/tools v0.0.0-20210106214847-113979e3529a\ngo: finding golang.org/x/xerrors v0.0.0-20191204190536-9bdfabe68543\ngo: finding google.golang.org/grpc v1.37.0\ngo: finding github.com/rogpeppe/go-internal v1.6.1\ngo: finding k8s.io/klog/v2 v2.10.0\ngo: finding golang.org/x/text v0.3.3\ngo: finding github.com/google/gofuzz v1.1.0\ngo: finding github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421\ngo: finding github.com/waigani/diffparser v0.0.0-20190828052634-7391f219313d\ngo: finding github.com/docker/docker v20.10.7+incompatible\ngo: finding k8s.io/kube-openapi v0.0.0-20210305001622-591a79e4bda7\ngo: finding golang.org/x/oauth2 v0.0.0-20200107190931-bf48bf16ab8d\ngo: finding gopkg.in/fsnotify.v1 v1.4.7\ngo: finding github.com/google/go-cmp v0.5.5\ngo: finding github.com/kylelemons/godebug v1.1.0\ngo: finding golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1\ngo: finding gonum.org/v1/gonum v0.9.3\ngo: finding golang.org/x/mod v0.4.2\ngo: finding github.com/google/gofuzz v1.0.0\ngo: finding github.com/golang/glog v0.0.0-20160126235308-23def4e6c14b\ngo: finding github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd\ngo: finding golang.org/x/sys v0.0.0-20210426230700-d19ff857e887\ngo: finding gopkg.in/yaml.v2 v2.2.8\ngo: finding github.com/golang/protobuf v1.5.2\ngo: finding github.com/klauspost/compress v1.12.3\ngo: finding go.skia.org/infra v0.0.0-20210721164720-9a963c3542ab\ngo: finding howett.net/plist v0.0.0-20201203080718-1454fab16a06\ngo: finding google.golang.org/protobuf v1.25.0\ngo: finding google.golang.org/protobuf v1.27.1\ngo: finding sigs.k8s.io/yaml v1.2.0\ngo: finding golang.org/x/tools v0.1.1\ngo: finding github.com/stretchr/testify v1.4.0\ngo: finding github.com/google/uuid v1.3.0\ngo: parsing /go.chromium.org/chromiumos/infra/proto/go/go.mod: open /go.chromium.org/chromiumos/infra/proto/go/go.mod: no such file or directory\ngo: finding gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c\ngo: finding golang.org/x/sys v0.0.0-20210615035016-665e8c7367d1\ngo: verifying github.com/StackExchange/wmi@v1.2.0/go.mod: checksum mismatch\n        downloaded: h1:rcmrprowKIVzvc+NUiLncP2uuArMWLCbu9SBzvHz7e8\u003d\n        go.sum:     h1:3eOhrUMpNV+6aFIbp5/iudMxNCF27Vw2OZgy4xEx0Fg\u003d\nFull build logs: https://console.cloud.google.com/cloud-build/builds/fc94e968-51b5-46be-8be0-395f0fa20f19?project\u003d408214842030\nmake: *** [Makefile:61: deploy_staging] Error 1",
+      "parentUuid": "52204bd2_622a7550",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4358bb5_63a6d605",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 1
