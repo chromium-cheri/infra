@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9837ae4b_eb310f4a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-13T17:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90158520_ffec9fef",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c180d3b_7db18c6d",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13ad5ab1_05710b79",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-13T17:37:58Z",
+      "side": 1,
+      "message": "`time.Now()` has side effects because it inspects the current time. For the function `time.Now` specifically, I think it is important that it be predictable when the function was evaluated and therefore we should keep it at the top of the function.",
+      "parentUuid": "2c180d3b_7db18c6d",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 21
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a60044a_df7dd9de",
         "filename": "go/src/infra/cros/recovery/recovery.go",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-11T02:08:41Z",
       "side": 1,
       "message": "that is also search?",
+      "range": {
+        "startLine": 354,
+        "startChar": 27,
+        "endLine": 354,
+        "endChar": 32
+      },
+      "revId": "8cbe491efec8526c47ec65f7d09bb326c2b4d914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17336d2b_5f2dcf8c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-13T17:37:58Z",
+      "side": 1,
+      "message": "True. We\u0027re not using the search API yet, but it is still there.",
+      "parentUuid": "9a60044a_df7dd9de",
       "range": {
         "startLine": 354,
         "startChar": 27,
