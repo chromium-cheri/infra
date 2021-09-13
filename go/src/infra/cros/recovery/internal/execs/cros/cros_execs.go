@@ -78,6 +78,22 @@ func matchStableOSVersionToDeviceExec(ctx context.Context, args *execs.RunArgs, 
 	return nil
 }
 
+// isNotMatchStableOSVersionToDeviceExec is not match stable CrOS version to the device OS.
+func isNotMatchStableOSVersionToDeviceExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	expected := args.DUT.StableVersion.CrosImage
+	log.Debug(ctx, "Expected version: %s", expected)
+	fromDevice, err := releaseBuildPath(ctx, args.ResourceName, args)
+	if err != nil {
+		return errors.Annotate(err, "match os version").Err()
+	}
+	fromDevice = strings.TrimSuffix(fromDevice, "\n")
+	log.Debug(ctx, "Version on device: %s", fromDevice)
+	if fromDevice == expected {
+		return errors.Reason("match os version: matched, expected %q, found %q", expected, fromDevice).Err()
+	}
+	return nil
+}
+
 // isDefaultBootFromDiskExec confirms the resource is set to boot from disk by default.
 func isDefaultBootFromDiskExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	r := args.Access.Run(ctx, args.ResourceName, "crossystem dev_default_boot")
@@ -136,6 +152,7 @@ func init() {
 	execs.Register("cros_ssh", sshExec)
 	execs.Register("cros_reboot", rebootExec)
 	execs.Register("cros_match_stable_os_version_to_device", matchStableOSVersionToDeviceExec)
+	execs.Register("cros_is_not_match_stable_os_version_to_device", isNotMatchStableOSVersionToDeviceExec)
 	execs.Register("cros_is_default_boot_from_disk", isDefaultBootFromDiskExec)
 	execs.Register("cros_is_not_in_dev_mode", isNotInDevModeExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
