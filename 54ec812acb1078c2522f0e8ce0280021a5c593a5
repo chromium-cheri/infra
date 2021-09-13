@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c90392_2d1e6047",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-13T16:19:24Z",
+      "side": 1,
+      "message": "Ah, good catch!",
+      "parentUuid": "392dbce6_cf719a00",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5b36fa_332079cd",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Same as above. These are for python3. b64encode only accept/return bytes and we have string here. Also run_args only handles string.",
       "parentUuid": "1a5b36fa_332079cd",
+      "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e5aa2b_66b0118d",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-13T16:19:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "818d465c_fc0b3a5a",
       "revId": "54ec812acb1078c2522f0e8ce0280021a5c593a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
