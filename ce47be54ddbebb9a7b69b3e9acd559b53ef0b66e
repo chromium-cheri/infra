@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9eb9b9c_49bd2707",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T21:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27564bc_fce7fccd",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 117
+      },
+      "revId": "ce47be54ddbebb9a7b69b3e9acd559b53ef0b66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c97465fe_703b9939",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92c1fb0_5f124fae",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T21:15:03Z",
+      "side": 1,
+      "message": "good catch. Added test too",
+      "parentUuid": "c97465fe_703b9939",
+      "range": {
+        "startLine": 202,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 58
+      },
+      "revId": "ce47be54ddbebb9a7b69b3e9acd559b53ef0b66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c952f5_59065497",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-13T19:07:20Z",
       "side": 1,
       "message": "nit: `else if  maybeLatestCompStepName !\u003d \"\"`",
+      "range": {
+        "startLine": 266,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 37
+      },
+      "revId": "ce47be54ddbebb9a7b69b3e9acd559b53ef0b66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4977c3aa_2ed000ff",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-13T21:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c952f5_59065497",
       "range": {
         "startLine": 266,
         "startChar": 4,
