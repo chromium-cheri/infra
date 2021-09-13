@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f017a5_090dd31d",
+        "filename": "go/src/infra/libs/skylab/inventory/lab.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-13T15:03:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0058551_32161a05",
+      "range": {
+        "startLine": 8,
+        "startChar": 11,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f374853b_934d42f8",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "I totally forgot about this. Let me remove it.",
       "parentUuid": "f374853b_934d42f8",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 37
+      },
+      "revId": "1bde3e9215e0306b97f739b013a82a7cb5b9e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017b88fd_972133a0",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-13T15:03:29Z",
+      "side": 1,
+      "message": "Actually we need some of them for scheduling as well as validating what we have.",
+      "parentUuid": "046d5c84_42492441",
       "range": {
         "startLine": 280,
         "startChar": 0,
