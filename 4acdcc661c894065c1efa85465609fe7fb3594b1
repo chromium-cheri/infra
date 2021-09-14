@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a5a874_fb29c09e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T03:17:03Z",
+      "side": 1,
+      "message": "Done. We do not use revers here as we can fail to read data from device and function is critical.\n\nDeviceOnStableVersion will pass if pass and condition will pass. \nDeviceNotOnStableVersion will pass if os is different and required update.",
+      "parentUuid": "6d5a3580_2edf639b",
+      "revId": "4acdcc661c894065c1efa85465609fe7fb3594b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62a5e88_3f09a5b8",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-13T22:12:53Z",
       "side": 1,
       "message": "nit: \"device_not_on_stable_version\"",
+      "revId": "4acdcc661c894065c1efa85465609fe7fb3594b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521c5927_1686f3a7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T03:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62a5e88_3f09a5b8",
       "revId": "4acdcc661c894065c1efa85465609fe7fb3594b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
