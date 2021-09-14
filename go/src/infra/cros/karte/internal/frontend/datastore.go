@@ -55,6 +55,49 @@ func (e *ActionEntity) ConvertToAction() *kartepb.Action {
 	}
 }
 
+const (
+	kindField           = "kind"
+	swarmingTaskIDField = "swarming_task_id"
+	assetTagField       = "asset_tag"
+	startTimeField      = "start_time"
+	stopTimeField       = "stop_time"
+	statusField         = "status"
+)
+
+// Copy field values from the right to the left if the field is present in string.
+// If fields is empty, copy all fields that are eligible for copying.
+// Unrecognized fields are silently ignored.
+// Neither left nor right can be nil or else the behavior of this function is undefined.
+// TODO(gregorynisbet): Replace the string fields with an enum instead.
+func setActionEntityFields(fields []string, left *ActionEntity, right *ActionEntity) {
+	addAll := len(fields) == 0
+	m := make(map[string]bool)
+	for _, field := range fields {
+		m[field] = true
+	}
+
+	// Name cannot be copied.
+	if addAll || m[kindField] {
+		left.Kind = right.Kind
+	}
+	if addAll || m[swarmingTaskIDField] {
+		left.SwarmingTaskID = right.SwarmingTaskID
+	}
+	if addAll || m[assetTagField] {
+		left.AssetTag = right.AssetTag
+	}
+	if addAll || m[startTimeField] {
+		left.StartTime = right.StartTime
+	}
+	if addAll || m[stopTimeField] {
+		left.StopTime = right.StopTime
+	}
+	// CreateTime is managed by Karte internally and thus ineligible for copying.
+	if addAll || m[statusField] {
+		left.Status = right.Status
+	}
+}
+
 // ObservationEntity is the datastore entity for observations.
 // Only one of value_string or value_number can have a non-default value. If this constraint is not satisfied, then the record is ill-formed.
 type ObservationEntity struct {
@@ -333,4 +376,29 @@ func ConvertObservationToObservationEntity(observation *kartepb.Observation) (*O
 // PutObservationEntities writes multiple observation entities to datastore.
 func PutObservationEntities(ctx context.Context, entities ...*ObservationEntity) error {
 	return datastore.Put(ctx, entities)
+}
+
+// UpdateActionEntity is a stub that does nothing.
+func UpdateActionEntity(ctx context.Context, entity *ActionEntity, fieldMask []string, allowMissing bool) (*ActionEntity, error) {
+	if entity == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "entity cannot be nil")
+	}
+	if allowMissing {
+		return nil, status.Errorf(codes.Unimplemented, "non-strict update action entity is not implemented")
+	}
+	// Read the current entity as fullEntity, modify the fields in it that are indicated by fieldMask, and
+	// then insert it back into datastore.
+	res, err := GetActionEntityByID(ctx, entity.ID)
+	if err != nil {
+		return nil, errors.Annotate(err, "update action entity").Err()
+	}
+	fullEntity := &ActionEntity{}
+	if res.Entity != nil {
+		fullEntity = res.Entity
+	}
+	setActionEntityFields(fieldMask, fullEntity, entity)
+	if err := PutActionEntities(ctx, fullEntity); err != nil {
+		return nil, errors.Annotate(err, "update action entity").Err()
+	}
+	return fullEntity, nil
 }
