@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370677a5_0c36cd2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-14T19:41:35Z",
+      "side": 1,
+      "message": "Have one thought for execs in general, it looks like we tend to have a lot of duplicate codes as we\u0027re having different exec even they just have minor delta(e.g. check \u003d\u003d or !\u003d). We probably should consider have some shared function that can be reused in execs.",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e77e5b_c0ea97ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-14T19:41:35Z",
+      "side": 1,
+      "message": "Should this be moved out of if block?",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fde28c2_cf51db44",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-14T19:41:35Z",
+      "side": 1,
+      "message": "The log message is a bit confusing here, what does \"No verification done\" meaning?",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793d275b_a0e84aa2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-14T19:41:35Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
