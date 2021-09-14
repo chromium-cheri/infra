@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1e60ed_068ddbac",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-14T17:49:24Z",
+      "side": 1,
+      "message": "Maybe this will work after https://chromium-review.googlesource.com/c/infra/infra/+/3158865 fixed the build dependency installation for cross-compiling?\n\nIt\u0027s ok either way, we don\u0027t need to block on it.",
+      "revId": "c8a5e39a9005249508bf7fb497584fc8220ebde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
