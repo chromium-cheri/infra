@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb6243b_a88c04bb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/args/generator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-14T17:18:05Z",
+      "side": 1,
+      "message": "Nit: I see how this works but at first it made me think `ta` is getting reassigned to only the current k/v each time.\n\nWould it be clearer to put `ta +\u003d fmt.Sprintf(\" %s\u003d%s\", k, v)`?",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 40
+      },
+      "revId": "27dbc102f4c96cc4af4f058caee9d0bf7925e5de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
