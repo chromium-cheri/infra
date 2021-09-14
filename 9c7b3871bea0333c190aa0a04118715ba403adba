@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "9c7b3871bea0333c190aa0a04118715ba403adba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76643315_ffad310a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-14T21:21:27Z",
+      "side": 1,
+      "message": "Remove TODO?",
+      "revId": "9c7b3871bea0333c190aa0a04118715ba403adba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
