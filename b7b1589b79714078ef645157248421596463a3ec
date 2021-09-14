@@ -16,6 +16,24 @@
       "message": "I don\u0027t have an objection to the change itself, but it \"seems strange\" to change Buildbucket to suit a tool when there\u0027s no bug in Buildbucket. Why is led probing Buildbucket front page? What\u0027s wrong with calling Buildbucket API without checking the front page?",
       "revId": "b7b1589b79714078ef645157248421596463a3ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c10557_06f28fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-14T18:10:04Z",
+      "side": 1,
+      "message": "I agree with you. I changed Buildbucket because there was an active outage at the time and it was faster to change buildbucket (considering it is a safe and trivial change) than to release a new version of `led` everywhere.",
+      "parentUuid": "d1e5426f_6c200717",
+      "revId": "b7b1589b79714078ef645157248421596463a3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
