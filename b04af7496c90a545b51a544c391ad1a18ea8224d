@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390ab686_d808a920",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-14T18:15:02Z",
+      "side": 1,
+      "message": "please make all field optional. \"required\" is not recommended: https://engdoc.corp.google.com/eng/doc/devguide/proto/index.md?cl\u003dhead#dont-add-a-required-field",
+      "range": {
+        "startLine": 644,
+        "startChar": 2,
+        "endLine": 644,
+        "endChar": 10
+      },
+      "revId": "b04af7496c90a545b51a544c391ad1a18ea8224d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
