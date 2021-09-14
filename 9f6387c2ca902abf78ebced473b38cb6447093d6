@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21e734e1_8911c618",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T23:57:02Z",
+      "side": 1,
+      "message": "outside block we can fail if RPMOutlet is nil. this exec used as condition.",
+      "parentUuid": "b7e77e5b_c0ea97ce",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fde28c2_cf51db44",
         "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-14T19:41:35Z",
       "side": 1,
       "message": "The log message is a bit confusing here, what does \"No verification done\" meaning?",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b04fca3_c7d93ad8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T23:57:02Z",
+      "side": 1,
+      "message": "Oh. i meant that we did not check it fro DUT side. dropped as we need to check it separate.",
+      "parentUuid": "8fde28c2_cf51db44",
       "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-14T19:41:35Z",
       "side": 1,
       "message": "Same",
+      "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ecab50_fb9adea8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T23:57:02Z",
+      "side": 1,
+      "message": "same :)",
+      "parentUuid": "793d275b_a0e84aa2",
       "revId": "9f6387c2ca902abf78ebced473b38cb6447093d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
