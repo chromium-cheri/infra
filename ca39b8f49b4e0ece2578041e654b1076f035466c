@@ -16,6 +16,29 @@
       "message": "I know that we\u0027ve decided to de-prioritise this project, but I am in the middle of this CL, so better send it out 😊",
       "revId": "ca39b8f49b4e0ece2578041e654b1076f035466c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdfb452_07bbef4c",
+        "filename": "appengine/chromium_status_py3/static/js/status_viewer/peak_hours_view.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-14T04:24:27Z",
+      "side": 1,
+      "message": "Make this execute only once?  We don\u0027t want multiple resizes queuing up.\n\ndocument.addEventListener(\u0027switch_view\u0027, ..., {once: true})",
+      "range": {
+        "startLine": 100,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "ca39b8f49b4e0ece2578041e654b1076f035466c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
