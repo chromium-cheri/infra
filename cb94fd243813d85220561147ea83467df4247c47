@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cf5cc46_0d3060c6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T23:53:25Z",
+      "side": 1,
+      "message": "explain in person.",
+      "parentUuid": "a7e63b03_89081c7e",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 116
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82669a16_d9b88664",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 9
