@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bb4a31_639269ac",
+        "filename": "go/src/infra/cros/cmd/cros-provision/internal/provision/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T03:32:46Z",
+      "side": 1,
+      "message": "dropped the line.I have just printed additionally during debugging.",
+      "parentUuid": "0ccd1843_bbdab334",
+      "revId": "79b5c491d284b03dc99bcf6bb2c1f932f24bd46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc0bb6e6_cd7cb445",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-09-13T21:44:28Z",
       "side": 1,
       "message": "Just check, do we need distinguish the dir per task?(or the provision cli will run in its own container?)",
+      "revId": "79b5c491d284b03dc99bcf6bb2c1f932f24bd46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0c4e45_08ede2df",
+        "filename": "go/src/infra/cros/cmd/cros-provision/internal/provision/provision.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-14T03:32:46Z",
+      "side": 1,
+      "message": "we start separate provision-server per each DUT. one container per one task.",
+      "parentUuid": "fc0bb6e6_cd7cb445",
       "revId": "79b5c491d284b03dc99bcf6bb2c1f932f24bd46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
