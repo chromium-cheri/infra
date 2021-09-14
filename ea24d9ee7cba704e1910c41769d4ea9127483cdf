@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6807fefb_93e28cd9",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T19:46:44Z",
+      "side": 1,
+      "message": "It\u0027s value of https://source.chromium.org/chromium/_/chromium/infra/luci/luci-go/+/bcfdf0380e026668674c1f1cae919e1b2ace8ed3:resultdb/internal/testvariants/query.go;l\u003d353;drc\u003d2a22b94e783feb1c02109d8b6f7cf93a4a4b69f6\n\nAdded it to comment",
+      "parentUuid": "b02f0883_76d2ab94",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35649ea1_b9dd4ae5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-14T07:10:01Z",
       "side": 1,
       "message": "nit: inconsistent accessibility -- all client methods seem to be private, so what is the benefit of exposing this type publically?",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9133456_793d953a",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T19:46:44Z",
+      "side": 1,
+      "message": "Done - queryTestVariants should be public",
+      "parentUuid": "35649ea1_b9dd4ae5",
       "range": {
         "startLine": 40,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23842b93_6beb427c",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T19:46:44Z",
+      "side": 1,
+      "message": "Ah yes, missed that.",
+      "parentUuid": "ea60bd04_8ee4c105",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 43
+      },
+      "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "139099c3_dae49655",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-14T07:22:14Z",
       "side": 1,
       "message": "This seems like an unusual way to specify this, should we extend the ResultDB API to be less awkward here?\n\nCertainly if I was working on this API I wouldn\u0027t expect to break clients by changing the supposedly opaque pageToken format.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0654a5db_86b1a6b2",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T19:46:44Z",
+      "side": 1,
+      "message": "I take this as a requested change to ResultDB, not Weetbix, right? I suppose we could add a field to QueryTestVariantsResponse to explicitly mention if the next page is for expected test variants.\n\nI\u0027m not sure about the part of \"changing the supposedly opaque pageToken format\" though.",
+      "parentUuid": "139099c3_dae49655",
       "range": {
         "startLine": 75,
         "startChar": 5,
