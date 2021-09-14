@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4385c326_fc58a0ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-14T17:54:20Z",
+      "side": 1,
+      "message": "Looks like there\u0027s a build error:\n\nException: Wheel charset_normalizer requires [py2, py3], but wheel charset_normalizer-2.0.4-py3-none-any.whl only supports [py3]\n",
+      "revId": "90bc619f85730228aa2e4d25a509ab79026c656a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
