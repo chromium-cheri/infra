@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c3a86d_70cd0bbb",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-14T21:16:51Z",
+      "side": 1,
+      "message": "Do any machines have 200 threads? IIRC having thread count \u003e nproc is actually slower because of all the overhead of context switching. Might be worth adjusting based on the bot size you intend to run this on.",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f94f01_eead6446",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-14T21:16:51Z",
+      "side": 1,
+      "message": "maybe I\u0027m confused, but isn\u0027t this the point of b.channelSize? What remains TODO here?",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 64
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43cc7c01_77843b6b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-14T21:16:51Z",
+      "side": 1,
+      "message": "This channel is empty. Where/when will it be populated? It seems like it doesn\u0027t need to be initialized in this function, and could instead be initialized when it is first needed (esp given that the channelSize parameter isn\u0027t used any other way in this function\u0027s logic).",
+      "range": {
+        "startLine": 214,
+        "startChar": 15,
+        "endLine": 214,
+        "endChar": 49
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96cb1681_6ad2cbe4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-14T21:16:51Z",
+      "side": 1,
+      "message": "nit: its",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
