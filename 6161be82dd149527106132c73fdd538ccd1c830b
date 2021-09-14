@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33f77ed_d7dbbdd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T18:34:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this change belong to auto-bug filing MVP, should you use another bug?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "6161be82dd149527106132c73fdd538ccd1c830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342d5d89_29356cc3",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T18:34:46Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of recording actions?\n\nFWIW, I prefer what luci-notify is tracking: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luci_notify/frontend/main.go;l\u003d47",
+      "revId": "6161be82dd149527106132c73fdd538ccd1c830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69efd99b_2551b603",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T18:34:46Z",
+      "side": 1,
+      "message": "Should include the original err in the log?",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 66
+      },
+      "revId": "6161be82dd149527106132c73fdd538ccd1c830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b984d01b_323ae931",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-14T18:34:46Z",
+      "side": 1,
+      "message": "What do you mean?",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "6161be82dd149527106132c73fdd538ccd1c830b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
