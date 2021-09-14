@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c8c7323_def106e5",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-14T23:32:40Z",
+      "side": 1,
+      "message": "My personal opinion is that anything that is potentially a big memory usage in a runtime should be configurable.  I would agree that this is probably never going to be a large list (it is only symbol name and location) but for a general practice it is good to not allow the payload dictate the usage.  This would present a situation in which the largest payload would dictate the size of the instance for every execution.  \n\nWe all agree that CTP test_runner doesn\u0027t actually do much yet it had to be moved to a larger instance purely due to the fact that it was exhausting the memory on the smallest instance; CPU was practically nothing.\n\nThere are a lot of opinions.  Choose which you agree.  \u003d)",
+      "parentUuid": "e533efbe_7cfc9464",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 64
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43cc7c01_77843b6b",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 12
