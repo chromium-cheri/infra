@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806712db_7a91eaa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-09-14T14:07:54Z",
+      "side": 1,
+      "message": "Have we tested that this still deploys?  Will the go.mod in infra/infra muck things up?",
+      "revId": "961a4a5e35864132a25dea1e694829b88f9faf27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
