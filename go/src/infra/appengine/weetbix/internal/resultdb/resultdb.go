@@ -1,0 +1,82 @@
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Package resultdb contains logic of interacting with resultdb.
+package resultdb
+
+import (
+	"context"
+	"net/http"
+
+	"go.chromium.org/luci/grpc/prpc"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/auth"
+)
+
+// expectedTestVariantsPageToken is the next page token for expected test variants.
+const expectedTestVariantsPageToken = "CghFWFBFQ1RFRAoACgA="
+
+var mockResultDBClientKey = "used in tests only for setting the mock resultdb client"
+
+func newResultDBClient(ctx context.Context, host string) (rdbpb.ResultDBClient, error) {
+	if mockClient, ok := ctx.Value(&mockResultDBClientKey).(*rdbpb.MockResultDBClient); ok {
+		return mockClient, nil
+	}
+
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, err
+	}
+	return rdbpb.NewResultDBPRPCClient(
+		&prpc.Client{
+			C:    &http.Client{Transport: t},
+			Host: host,
+		}), nil
+}
+
+// Client is the client to communicate with ResultDB.
+// It wraps a rdbpb.ResultDBClient.
+type Client struct {
+	client rdbpb.ResultDBClient
+}
+
+// NewClient creates a client to communicate with ResultDB.
+func NewClient(ctx context.Context, host string) (*Client, error) {
+	client, err := newResultDBClient(ctx, host)
+	if err != nil {
+		return nil, err
+	}
+
+	return &Client{
+		client: client,
+	}, nil
+}
+
+// queryTestVariants queries test variants with any unexpected results.
+func (c *Client) queryTestVariants(ctx context.Context, invName string) (tvs []*rdbpb.TestVariant, err error) {
+	pageToken := ""
+
+	for {
+		rsp, err := c.client.QueryTestVariants(ctx, &rdbpb.QueryTestVariantsRequest{
+			Invocations: []string{invName},
+			PageSize:    1000, // Maximum page size.
+		}, nil)
+		if err != nil {
+			return tvs, err
+		}
+
+		tvs = append(tvs, rsp.TestVariants...)
+		pageToken = rsp.GetNextPageToken()
+		// QueryTestVariants always returns expected test variants in a new page.
+		//
+		// We only care about test variants with any unexpected result, so we can stop
+		// if the next page is for expected test variants.
+		if pageToken == expectedTestVariantsPageToken || pageToken == "" {
+			// No more test variants with unexpected results.
+			break
+		}
+	}
+
+	return tvs, nil
+}
