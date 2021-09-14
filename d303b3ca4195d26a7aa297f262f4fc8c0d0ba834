@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20b2a88c_700e2885",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-14T23:45:10Z",
+      "side": 1,
+      "message": "The reason I agree with configurable worker count is because it has load and stability implications on the remote hosts and we can control it. The \u0027tasks channel\u0027 depth I don\u0027t think we need to configure because it\u0027s mostly static likely in the range of dozens of megabytes of ram.\n\nI say we land it and take a look at utilization for the first few runs to get a sense of real behavior.",
+      "parentUuid": "e99b652d_5fd0158b",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24f94f01_eead6446",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 12
