@@ -55,6 +55,29 @@ func (e *ActionEntity) ConvertToAction() *kartepb.Action {
 	}
 }
 
+// Copy field values from the right to the left if the field is present in string.
+// Unrecognized fields are silently ignored.
+// Neither left nor right can be nil or else the behavior of this function is undefined.
+// TODO(gregorynisbet): Replace the string fields with an enum instead.
+func setActionEntityFields(fields []string, left *ActionEntity, right *ActionEntity) {
+	for _, field := range fields {
+		switch field {
+		case "kind":
+			left.Kind = right.Kind
+		case "swarming_task_id":
+			left.SwarmingTaskID = right.SwarmingTaskID
+		case "asset_tag":
+			left.AssetTag = right.AssetTag
+		case "start_time":
+			left.StartTime = right.StartTime
+		case "stop_time":
+			left.StopTime = right.StopTime
+		case "status":
+			left.Status = right.Status
+		}
+	}
+}
+
 // ObservationEntity is the datastore entity for observations.
 // Only one of value_string or value_number can have a non-default value. If this constraint is not satisfied, then the record is ill-formed.
 type ObservationEntity struct {
@@ -291,6 +314,15 @@ func PutActionEntities(ctx context.Context, entities ...*ActionEntity) error {
 	return datastore.Put(ctx, entities)
 }
 
+// GetActionEntityByID gets an action entity by its ID.
+func GetActionEntityByID(ctx context.Context, id string) (*ActionEntity, error) {
+	actionEntity := &ActionEntity{ID: id}
+	if err := datastore.Get(ctx, actionEntity); err != nil {
+		return nil, errors.Annotate(err, "get action entity by id %q", id).Err()
+	}
+	return actionEntity, nil
+}
+
 // ConvertObservationToObservationEntity takes an observation and converts it to an observation entity.
 func ConvertObservationToObservationEntity(observation *kartepb.Observation) (*ObservationEntity, error) {
 	if observation == nil {
@@ -308,4 +340,25 @@ func ConvertObservationToObservationEntity(observation *kartepb.Observation) (*O
 // PutObservationEntities writes multiple observation entities to datastore.
 func PutObservationEntities(ctx context.Context, entities ...*ObservationEntity) error {
 	return datastore.Put(ctx, entities)
+}
+
+// UpdateActionEntity is a stub that does nothing.
+func UpdateActionEntity(ctx context.Context, entity *ActionEntity, fieldMask []string, allowMissing bool) (*ActionEntity, error) {
+	if entity == nil {
+		return nil, status.Errorf(codes.InvalidArgument, "entity cannot be nil")
+	}
+	if allowMissing {
+		return nil, status.Errorf(codes.Unimplemented, "non-strict update action entity is not implemented")
+	}
+	// Read the current entity as fullEntity, modify the fields in it that are indicated by fieldMask, and
+	// then insert it back into datastore.
+	fullEntity, err := GetActionEntityByID(ctx, entity.ID)
+	if err != nil {
+		return nil, err
+	}
+	setActionEntityFields(fieldMask, fullEntity, entity)
+	if err := PutActionEntities(ctx, fullEntity); err != nil {
+		return nil, err
+	}
+	return fullEntity, nil
 }
