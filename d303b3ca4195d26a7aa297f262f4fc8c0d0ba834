@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e533efbe_7cfc9464",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-14T21:40:07Z",
+      "side": 1,
+      "message": "I\u0027m not generally in favor of making tasks use the trappings of a channel, instead since it should just take on the order on 100\u0027s of millis we could just do this in a for loop + a slice.",
+      "parentUuid": "24f94f01_eead6446",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 64
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43cc7c01_77843b6b",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 12
