@@ -210,6 +210,27 @@ func newTelemetryBenchmark(benchmark, measurement, story string, storyTags, extr
 	return tb
 }
 
+func getTarget(bot_cfg string) string {
+	switch bot_cfg {
+	case "Android Nexus5X WebView Perf", "android-go_webview-perf", "android-pixel2_webview-perf", "android-pixel4_webview-perf":
+		return "performance_webview_test_suite"
+	case "Android Nexus5 Perf":
+		return "performance_test_suite_android_chrome"
+	case "android-pixel4a_power-perf":
+		return "performance_test_suite_android_clank_chrome"
+	case "android-pixel2-perf":
+		return "performance_test_suite_android_clank_monochrome_64_32_bundle"
+	case "android-pixel4-perf":
+		return "performance_test_suite_android_clank_trichrome_bundle"
+	case "android-pixel2_weblayer-perf", "android-pixel4_weblayer-perf":
+		return "performance_weblayer_test_suite"
+	case "lacros-eve-perf":
+		return "performance_test_suite_eve"
+	default:
+		return "performance_test_suite"
+	}
+}
+
 func scheduleTelemetryJob(e *experimentTelemetryRun,
 	ctx context.Context,
 	c proto.PinpointClient,
@@ -223,7 +244,7 @@ func scheduleTelemetryJob(e *experimentTelemetryRun,
 		Config:         bot_cfg,
 
 		// This is hard-coded for Chromium Telemetry.
-		Target: "performance_test_suite",
+		Target: getTarget(bot_cfg),
 		JobKind: &proto.JobSpec_Experiment{
 			Experiment: experiment,
 		},
