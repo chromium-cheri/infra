@@ -64,7 +64,8 @@ type tlwClient struct {
 	sshPool    *sshpool.Pool
 	servodPool *servod.Pool
 	// Cache received devices from inventory
-	devices map[string]*ufspb.ChromeOSDeviceData
+	devices     map[string]*ufspb.ChromeOSDeviceData
+	localDevice *tlw.Dut
 }
 
 // New build new local TLW Access instance.
@@ -75,6 +76,15 @@ func New(ufs UFSClient, csac CSAClient) (tlw.Access, error) {
 		sshPool:    sshpool.New(ssh.SSHConfig()),
 		servodPool: servod.NewPool(),
 		devices:    make(map[string]*ufspb.ChromeOSDeviceData),
+	}
+
+	c.localDevice = &tlw.Dut{
+		Name:            "100.90.31.87",
+		Board:           "boa",
+		Model:           "m",
+		State:           dutstate.Ready,
+		PowerSupplyType: tlw.PowerSupplyTypeBattery,
+		Battery:         &tlw.DUTBattery{},
 	}
 	return c, nil
 }
@@ -301,6 +311,10 @@ func (c *tlwClient) ListResourcesForUnit(ctx context.Context, name string) ([]st
 	if name == "" {
 		return nil, errors.Reason("list resources: unit name is expected").Err()
 	}
+	if c.localDevice != nil {
+		c.devices[name] = nil
+		return []string{name}, nil
+	}
 	dd, err := c.ufsClient.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{
 		Hostname: name,
 	})
@@ -337,6 +351,9 @@ func (c *tlwClient) ListResourcesForUnit(ctx context.Context, name string) ([]st
 
 // GetDut provides DUT info per requested resource name from inventory.
 func (c *tlwClient) GetDut(ctx context.Context, name string) (*tlw.Dut, error) {
+	if c.localDevice != nil {
+		return c.localDevice, nil
+	}
 	dd, err := c.getDevice(ctx, name)
 	if err != nil {
 		return nil, errors.Annotate(err, "get DUT %q", name).Err()
@@ -397,6 +414,9 @@ func (c *tlwClient) getStableVersion(ctx context.Context, dut *tlw.Dut) (*tlw.St
 
 // UpdateDut updates DUT info into inventory.
 func (c *tlwClient) UpdateDut(ctx context.Context, dut *tlw.Dut) error {
+	if c.localDevice != nil {
+		return errors.Reason("update DUT: Not supported for local device").Err()
+	}
 	if dut == nil {
 		return errors.Reason("update DUT: DUT is not provided").Err()
 	}
