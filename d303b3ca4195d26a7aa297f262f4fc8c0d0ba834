@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e99b652d_5fd0158b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-14T22:09:01Z",
+      "side": 1,
+      "message": "Every worker will have it\u0027s own HTTP client; while threads may not be an issue, you will blow out the memory on a system trying to instantiate 200 HTTP clients if you dont take into account the size of the instance.",
+      "parentUuid": "0f84c1a8_402d8c6f",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24f94f01_eead6446",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 12
