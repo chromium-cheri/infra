@@ -42,12 +42,12 @@ func TestPrepareNew(t *testing.T) {
 			c.ExampleFailureReason = bigquery.NullString{StringVal: reason, Valid: true}
 
 			result := ig.PrepareNew(c)
-			So(result.Parent, ShouldEqual, "chromium")
+			So(result.Parent, ShouldEqual, "projects/chromium")
 			So(result.Issue, ShouldResembleProto, &mpb.Issue{
 				Summary:  "Tests are failing: Expected equality of these values: \"Expected_Value\" my_expr.evaluate(123) Which is: \"Unexpected_Value\"",
 				Reporter: "reporter@chromium.org",
 				State:    mpb.IssueContentState_ACTIVE,
-				Status:   &mpb.Issue_StatusValue{Status: "Untriaged"},
+				Status:   &mpb.Issue_StatusValue{Status: "New"},
 				Labels: []*mpb.Issue_LabelValue{{
 					Label: "Restrict-View-Google",
 				}, {
@@ -63,12 +63,12 @@ func TestPrepareNew(t *testing.T) {
 			c.ExampleFailureReason = bigquery.NullString{Valid: false}
 
 			result := ig.PrepareNew(c)
-			So(result.Parent, ShouldEqual, "chromium")
+			So(result.Parent, ShouldEqual, "projects/chromium")
 			So(result.Issue, ShouldResembleProto, &mpb.Issue{
 				Summary:  "Tests are failing: ninja://:blink_web_tests/media/my-suite/my-test.html",
 				Reporter: "reporter@chromium.org",
 				State:    mpb.IssueContentState_ACTIVE,
-				Status:   &mpb.Issue_StatusValue{Status: "Untriaged"},
+				Status:   &mpb.Issue_StatusValue{Status: "New"},
 				Labels: []*mpb.Issue_LabelValue{{
 					Label: "Restrict-View-Google",
 				}, {

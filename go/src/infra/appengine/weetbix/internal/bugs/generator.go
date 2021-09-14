@@ -52,12 +52,12 @@ func (i *IssueGenerator) PrepareNew(cluster *clustering.Cluster) *mpb.MakeIssueR
 		// Analysis clusters are currently hardcoded to one project: chromium.
 		// We also have no configuration mapping LUCI projects to the monorail
 		// projects.
-		Parent: "chromium",
+		Parent: "projects/chromium",
 		Issue: &mpb.Issue{
 			Summary:  fmt.Sprintf("Tests are failing: %v", sanitiseTitle(title, 150)),
 			Reporter: i.reporter,
 			State:    mpb.IssueContentState_ACTIVE,
-			Status:   &mpb.Issue_StatusValue{Status: "Untriaged"},
+			Status:   &mpb.Issue_StatusValue{Status: "New"},
 			Labels: []*mpb.Issue_LabelValue{{
 				Label: "Restrict-View-Google",
 			}, {
