@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7e63b03_89081c7e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-14T23:19:23Z",
+      "side": 1,
+      "message": "1) It would be the job for another action (verifier), right?\n2) Right now, we are checking whether the power info map has a key called \"Battery\", and this is the same way as Python checks it.\n\nLet\u0027s discuss this in person~",
+      "parentUuid": "e8af002f_5947644e",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 116
+      },
+      "revId": "cb94fd243813d85220561147ea83467df4247c47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82669a16_d9b88664",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 9
