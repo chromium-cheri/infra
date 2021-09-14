@@ -85,6 +85,29 @@
       },
       "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139099c3_dae49655",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-14T07:22:14Z",
+      "side": 1,
+      "message": "This seems like an unusual way to specify this, should we extend the ResultDB API to be less awkward here?\n\nCertainly if I was working on this API I wouldn\u0027t expect to break clients by changing the supposedly opaque pageToken format.",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "ea24d9ee7cba704e1910c41769d4ea9127483cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
