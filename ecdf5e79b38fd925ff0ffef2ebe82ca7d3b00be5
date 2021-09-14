@@ -22,6 +22,30 @@
       },
       "revId": "ecdf5e79b38fd925ff0ffef2ebe82ca7d3b00be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177acd23_3b171abb",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-09-14T17:35:03Z",
+      "side": 1,
+      "message": "v8 is interested in using this binary for their triggered tryjobs too so compBuild will actually need to be changed to something more generic later",
+      "parentUuid": "403eb61d_f2e0689b",
+      "range": {
+        "startLine": 262,
+        "startChar": 18,
+        "endLine": 262,
+        "endChar": 38
+      },
+      "revId": "ecdf5e79b38fd925ff0ffef2ebe82ca7d3b00be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
