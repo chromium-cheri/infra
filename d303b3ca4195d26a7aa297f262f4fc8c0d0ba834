@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9356c80_bed9661f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-15T04:16:35Z",
+      "side": 1,
+      "message": "Lowered down to 64 for the default to have a safer initial test. This is all really good context.",
+      "parentUuid": "20b2a88c_700e2885",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 53
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f94f01_eead6446",
@@ -191,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4945ba09_8a85a7a3",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-15T04:16:35Z",
+      "side": 1,
+      "message": "Reply to original question: forgot to delete the TODO.\n\nAs to the larger discussion, I think I\u0027m going to keep the channels as it provides a simpler solution to the retry problem. Specifically, being able to add the task to the end of the buffer for a worker to pick up is what I think will be the most simple.\n\nAs for how usage will be dictated, I\u0027d like to goccm which will allow me to limit how many goroutines can run concurrently. This way we can play with the configureable worker count.",
+      "parentUuid": "7c8c7323_def106e5",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 213,
+        "endChar": 64
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43cc7c01_77843b6b",
@@ -214,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad4c5f2_cb98395a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-15T04:16:35Z",
+      "side": 1,
+      "message": "Totally fair. Since the channel will only be used within the scope of the doUpload function, I\u0027m going to move it\u0027s creation there.",
+      "parentUuid": "43cc7c01_77843b6b",
+      "range": {
+        "startLine": 214,
+        "startChar": 15,
+        "endLine": 214,
+        "endChar": 49
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96cb1681_6ad2cbe4",
@@ -227,6 +299,30 @@
       "writtenOn": "2021-09-14T21:16:51Z",
       "side": 1,
       "message": "nit: its",
+      "range": {
+        "startLine": 218,
+        "startChar": 40,
+        "endLine": 218,
+        "endChar": 44
+      },
+      "revId": "d303b3ca4195d26a7aa297f262f4fc8c0d0ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2440500e_8c09de56",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-15T04:16:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96cb1681_6ad2cbe4",
       "range": {
         "startLine": 218,
         "startChar": 40,
