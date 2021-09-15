@@ -65,7 +65,7 @@ func Run(ctx context.Context, args *RunArgs) (err error) {
 		// TODO(gregorynisbet): Create a helper function to make this more compact.
 		defer (func() {
 			stop := time.Now()
-			_, err := args.Metrics.Create(
+			_, _, err := args.Metrics.Create(
 				ctx,
 				&logger.Action{
 					ActionKind: "run_recovery",
