@@ -157,8 +157,16 @@ type QueryResult struct {
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
-	// Create records an action with observations.
-	Create(ctx context.Context, action *Action) (*Action, error)
+	// Create records an action with observations. It returns the created observation
+	// and a token that can be used to modify future observations.
+	// Returns: action, token, error
+	Create(ctx context.Context, action *Action) (*Action, string, error)
+
+	// Update takes a token and an action containing content and updates the action
+	// associated with the token in question.
+	// If the token is not associated with any action, then a new action will be created.
+	// Returns: action, token, error
+	Update(ctx context.Context, token string, action *Action) (*Action, string, error)
 
 	// Search lists all the actions matching a set of constraints, up to
 	// a limit on the number of returned actions.
