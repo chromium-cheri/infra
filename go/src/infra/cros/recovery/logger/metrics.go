@@ -154,11 +154,24 @@ type QueryResult struct {
 	PageToken string
 }
 
+// ActionWriteResult is the result of creating or updating an action. It contains the
+// action as well as the name needed to update it in the future.
+type ActionWriteResult struct {
+	// Action is the underlying action.
+	Action *Action
+	// Name is the name needed to update the action.
+	ActionName string
+}
+
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
-	// Create records an action with observations.
-	Create(ctx context.Context, action *Action) (*Action, error)
+	// Create records an action with observations. It returns the created observation
+	// and a token that can be used to modify future observations.
+	Create(ctx context.Context, action *Action) (*ActionWriteResult, error)
+
+	// Update an action write result and updates the action.
+	Update(ctx context.Context, writeResult *ActionWriteResult) (*ActionWriteResult, error)
 
 	// Search lists all the actions matching a set of constraints, up to
 	// a limit on the number of returned actions.
