@@ -6,6 +6,7 @@ package karte
 
 import (
 	"context"
+	"fmt"
 	kartepb "infra/cros/karte/api"
 
 	"go.chromium.org/luci/common/errors"
@@ -32,12 +33,44 @@ func NewMetrics(ctx context.Context, c *kclient.Config, o ...kclient.Option) (lo
 // Note that an action contains zero or more observations in it and that observations are not
 // separate.
 func (c *client) Create(ctx context.Context, action *logger.Action) (*logger.ActionWriteResult, error) {
-	panic("not implemented")
+	karteResp, err := c.impl.CreateAction(
+		ctx,
+		&kartepb.CreateActionRequest{
+			Action: convertActionToKarteAction(action),
+		},
+	)
+	if err != nil {
+		return nil, errors.Annotate(err, "karte create").Err()
+	}
+	return &logger.ActionWriteResult{
+		Action:     convertKarteActionToAction(karteResp),
+		ActionName: karteResp.GetName(),
+	}, nil
 }
 
-// Update is a stub that does nothing.
+// Update takes an action and updates it.
+// TODO(gregorynisbet): This implementation is not complete. A logger action has observations attached to it.
+// Updating Karte will require inspecting those observations and potentially updating or replacing them.
 func (c *client) Update(ctx context.Context, res *logger.ActionWriteResult) (*logger.ActionWriteResult, error) {
-	panic("not implemented")
+	if res == nil {
+		return nil, fmt.Errorf("res cannot be nil")
+	}
+	a := convertActionToKarteAction(res.Action)
+	a.Name = res.ActionName
+	karteResp, err := c.impl.UpdateAction(
+		ctx,
+		&kartepb.UpdateActionRequest{
+			Action:     a,
+			UpdateMask: nil,
+		},
+	)
+	if err != nil {
+		return nil, errors.Annotate(err, "karte update").Err()
+	}
+	return &logger.ActionWriteResult{
+		Action:     convertKarteActionToAction(karteResp),
+		ActionName: karteResp.GetName(),
+	}, nil
 }
 
 // Search takes a query struct and produces a resultset.
