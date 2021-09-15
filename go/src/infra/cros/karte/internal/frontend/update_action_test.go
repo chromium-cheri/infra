@@ -57,3 +57,34 @@ func TestUpdateActionEntity(t *testing.T) {
 		}
 	}
 }
+
+// TestUpdateActionEntity with allow_missing=true. The specific flow tested here is updating an ActionEntity into existence.
+func TestUpdateActionEntityAllowMissing(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContext()
+	datastore.GetTestable(ctx).Consistent(true)
+	_, err := UpdateActionEntity(
+		ctx,
+		&ActionEntity{
+			ID:   "hi",
+			Kind: "w",
+		},
+		nil,
+		true,
+	)
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	expected := &ActionEntity{
+		ID:   "hi",
+		Kind: "w",
+	}
+	a, err := GetActionEntityByID(ctx, "hi")
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	actual := a.Entity
+	if diff := cmp.Diff(expected, actual, cmp.AllowUnexported(ActionEntity{})); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+}
