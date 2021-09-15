@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b605cbfe_892eb008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-09-15T04:47:11Z",
+      "side": 1,
+      "message": "Depends on https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3161757.",
+      "revId": "a0409bfc7e7b6381fe9b1f2d176f268664e8537d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
