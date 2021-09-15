@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9959a8_63a9ab9e",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-09-15T16:33:30Z",
+      "side": 1,
+      "message": "can you do this with a map[string]string instead?  Some values would be duplicated, but it\u0027d be more idiomatic and easier to read.\n\ne.g. https://play.golang.org/p/iN2H29kYq9B",
+      "revId": "838877a28ef3de176bbe5601f8ad0a1abb127c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
