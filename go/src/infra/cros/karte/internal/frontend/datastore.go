@@ -291,6 +291,31 @@ func PutActionEntities(ctx context.Context, entities ...*ActionEntity) error {
 	return datastore.Put(ctx, entities)
 }
 
+// ActionEntityResult is the result of querying for a single action entity by ID.
+// The zero value ActionEntityResult{} indicates that we have successfully confirmed the
+// absence of a particular action entity.
+type ActionEntityResult struct {
+	Entity *ActionEntity
+}
+
+// GetActionEntityByID gets an action entity by its ID. If we confirm the abssence of an entity
+// successfully, no error is returned.
+func GetActionEntityByID(ctx context.Context, id string) (*ActionEntityResult, error) {
+	actionEntity := &ActionEntity{ID: id}
+	datastoreErr := datastore.Get(ctx, actionEntity)
+	confirmedEntityAbsence := datastoreErr == datastore.ErrNoSuchEntity
+
+	switch {
+	case confirmedEntityAbsence:
+		return &ActionEntityResult{}, nil
+	case datastoreErr == nil:
+		return &ActionEntityResult{
+			Entity: actionEntity,
+		}, nil
+	}
+	return nil, errors.Annotate(datastoreErr, "get action entity by id").Err()
+}
+
 // ConvertObservationToObservationEntity takes an observation and converts it to an observation entity.
 func ConvertObservationToObservationEntity(observation *kartepb.Observation) (*ObservationEntity, error) {
 	if observation == nil {
