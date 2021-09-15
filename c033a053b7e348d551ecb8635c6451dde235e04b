@@ -39,6 +39,30 @@
       },
       "revId": "c033a053b7e348d551ecb8635c6451dde235e04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1778bb05_7f94df8e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-15T02:04:57Z",
+      "side": 1,
+      "message": "As discussed offline, this is unlikely to impact Weetbix at the moment and we will defer until we have an actual problem.  All server routes are prefixed with /api so this shouldn\u0027t be too disruptive if we need to change it in the future.",
+      "parentUuid": "cb0e1302_2b5c6312",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "c033a053b7e348d551ecb8635c6451dde235e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
