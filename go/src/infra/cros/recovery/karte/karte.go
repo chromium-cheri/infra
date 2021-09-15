@@ -32,12 +32,37 @@ func NewMetrics(ctx context.Context, c *kclient.Config, o ...kclient.Option) (lo
 // Note that an action contains zero or more observations in it and that observations are not
 // separate.
 func (c *client) Create(ctx context.Context, action *logger.Action) (*logger.Action, string, error) {
-	panic("not implemented")
+	resp, err := c.impl.CreateAction(
+		ctx,
+		&kartepb.CreateActionRequest{
+			Action: convertActionToKarteAction(action),
+		},
+	)
+	if err != nil {
+		return nil, "", errors.Annotate(err, "karte create").Err()
+	}
+	return convertKarteActionToAction(resp), resp.GetName(), nil
 }
 
 // Update is a stub that does nothing.
+// Update takes a token identifying an action and updates the action in question.
+// TODO(gregorynisbet): This implementation is not complete. A logger action has observations attached to it.
+// Updating Karte will require inspecting those observations and potentially updating or replacing them.
 func (c *client) Update(ctx context.Context, token string, action *logger.Action) (*logger.Action, string, error) {
-	panic("not implemented")
+	a := convertActionToKarteAction(action)
+	a.Name = token
+	resp, err := c.impl.UpdateAction(
+		ctx,
+		&kartepb.UpdateActionRequest{
+			Action:       a,
+			UpdateMask:   nil,
+			AllowMissing: false,
+		},
+	)
+	if err != nil {
+		return nil, "", errors.Annotate(err, "karte update").Err()
+	}
+	return convertKarteActionToAction(resp), resp.GetName(), nil
 }
 
 // Search takes a query struct and produces a resultset.
