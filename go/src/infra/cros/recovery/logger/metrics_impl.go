@@ -39,8 +39,15 @@ func (m *metrics) Create(ctx context.Context, action *Action) (*Action, string, 
 	return action, "", nil
 }
 
-// Update is a stub that does nothing.
-func (m *metrics) Update(ctx context.Context, token string, action *Action) (*Action, string, error) {
+// Update marshals an action as JSON and logs it at the debug level.
+// TODO(gregorynisbet): Consider replacing the default implementation with an in-memory implementation of Karte.
+func (m *metrics) Update(ctx context.Context, token string, action *Action) (newAction *Action, newToken string, err error) {
+	a, err := json.MarshalIndent(action, "", "    ")
+	if err != nil {
+		// TODO(gregorynisbet): Check if action is nil.
+		return nil, "", errors.Annotate(err, "record action for asset %q", action.AssetTag).Err()
+	}
+	m.logger.Debug("Update action %q: %s\n", action.ActionKind, string(a))
 	return nil, "", errors.Reason("not implemented").Err()
 }
 
