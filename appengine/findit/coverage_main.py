@@ -12,6 +12,7 @@ from handlers import code_coverage
 
 # "code-coverage-backend" module.
 code_coverage_backend_handler_mappings = [
+    ('/_ah/start', ExportFeatureCoverageMetrics),
     ('.*/coverage/task/fetch-source-file', code_coverage.FetchSourceFile),
     ('.*/coverage/task/process-data/.*', code_coverage.ProcessCodeCoverageData),
     ('.*/coverage/cron/files-absolute-coverage',
@@ -22,8 +23,6 @@ code_coverage_backend_handler_mappings = [
      code_coverage.ExportAllFeatureCoverageMetricsCron),
     ('.*/coverage/task/all-feature-coverage',
      code_coverage.ExportAllFeatureCoverageMetrics),
-    ('.*/coverage/cron/feature-coverage',
-     code_coverage.ExportFeatureCoverageMetrics),
     ('.*/coverage/task/postsubmit-report/update',
      code_coverage.UpdatePostsubmitReport),
 ]
