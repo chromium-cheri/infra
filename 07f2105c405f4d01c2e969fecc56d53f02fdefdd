@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94523b1c_07c3d1f1",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-15T01:24:10Z",
+      "side": 1,
+      "message": "The AIP guidance does not mark it required. Allow_missing will be used most of the time. Also, I made the docs more informative.",
+      "parentUuid": "f6e8834b_5dabf0df",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "07f2105c405f4d01c2e969fecc56d53f02fdefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6343012f_b393bf17",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-14T23:59:14Z",
       "side": 1,
       "message": "please give a little more context here.",
+      "range": {
+        "startLine": 158,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "07f2105c405f4d01c2e969fecc56d53f02fdefdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7231a5_ecff3b68",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-15T01:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6343012f_b393bf17",
       "range": {
         "startLine": 158,
         "startChar": 2,
