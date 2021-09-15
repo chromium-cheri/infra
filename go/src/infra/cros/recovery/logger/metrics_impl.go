@@ -10,6 +10,7 @@ package logger
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 
 	"go.chromium.org/luci/common/errors"
 )
@@ -42,8 +43,18 @@ func (m *metrics) Create(ctx context.Context, action *Action) (*ActionWriteResul
 	}, nil
 }
 
-// Update is a stub that does nothing.
-func (m *metrics) Update(ctx context.Context, action *ActionWriteResult) (*ActionWriteResult, error) {
+// Update marshals an action as JSON and logs it at the debug level.
+// TODO(gregorynisbet): Consider replacing the default implementation with an in-memory implementation of Karte.
+func (m *metrics) Update(ctx context.Context, res *ActionWriteResult) (*ActionWriteResult, error) {
+	if res == nil {
+		return nil, fmt.Errorf("action write result cannot be nil")
+	}
+	a, err := json.MarshalIndent(res.Action, "", "    ")
+	if err != nil {
+		// TODO(gregorynisbet): Check if action is nil.
+		return nil, errors.Annotate(err, "record action for asset %q", res.Action.AssetTag).Err()
+	}
+	m.logger.Debug("Update action %q: %s\n", res.Action.ActionKind, string(a))
 	return nil, errors.Reason("not implemented").Err()
 }
 
