@@ -374,16 +374,19 @@ func UpdateActionEntity(ctx context.Context, entity *ActionEntity, fieldMask []s
 	if entity == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "entity cannot be nil")
 	}
-	if allowMissing {
-		return nil, status.Errorf(codes.Unimplemented, "non-strict update action entity is not implemented")
-	}
 	// Read the current entity as fullEntity, modify the fields in it that are indicated by fieldMask, and
 	// then insert it back into datastore.
 	res, err := GetActionEntityByID(ctx, entity.ID)
 	if err != nil {
 		return nil, errors.Annotate(err, "update action entity").Err()
 	}
-	fullEntity := &ActionEntity{}
+	if res.Entity == nil && !allowMissing {
+		return nil, errors.Annotate(err, "update action entity: update of %q blocked because allow_missing=false", entity.ID).Err()
+	}
+
+	fullEntity := &ActionEntity{
+		ID: entity.ID,
+	}
 	if res.Entity != nil {
 		fullEntity = res.Entity
 	}
