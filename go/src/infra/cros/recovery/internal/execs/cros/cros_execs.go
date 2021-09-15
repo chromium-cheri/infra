@@ -14,6 +14,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/retry"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -29,6 +30,8 @@ const (
 		"(echo begin 4; reboot -nf; echo end 4 \"$?\")& sleep 1;" +
 		// telinit 6 sets run level for process initialized, which is equivalent to reboot.
 		"(echo begin 5; telinit 6; echo end 5 \"$?\")"
+	// The percentage of the battery that is considered to be not enough.
+	minimumBatteryLevel = 80
 )
 
 // pingExec verifies the DUT is pingable.
@@ -147,6 +150,78 @@ func runShellCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []
 	return nil
 }
 
+// isACPowerConnectedExec confirms whether the DUT is connected through AC power.
+func isACPowerConnectedExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p, err := ReadPowerInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "ac power connected.").Err()
+	}
+	powerByAC, err := p.PowerByAC()
+	if err != nil {
+		return errors.Annotate(err, "ac power connected.").Err()
+	}
+	if !powerByAC {
+		return errors.Reason("ac power connected: is not plugged in").Err()
+	}
+	return nil
+}
+
+// matchBatteryPresentToInvExec confirms whether the DUT is powered by Battery according to UFS.
+func matchBatteryPresentToInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if args.DUT.PowerSupplyType != tlw.PowerSupplyTypeBattery {
+		return errors.Reason("match battery present to inventory: primary power source of the devices is not battery according to UFS.").Err()
+	}
+	return nil
+}
+
+// isBatteryPresentExec confirms that the DUT has battery.
+func isBatteryPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p, err := ReadPowerInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "battery present.").Err()
+	}
+	hasBattery, err := p.HasBattery()
+	if err != nil {
+		return errors.Annotate(err, "battery present.").Err()
+	}
+	if !hasBattery {
+		return errors.Reason("battery present: battery is not presented but expected. probably hardware issue.").Err()
+	}
+	return nil
+}
+
+// batteryHasEnoughChargeExec confirms the battery has enough charge.
+func batteryHasEnoughChargeExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p, err := ReadPowerInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "battery has enough charge.").Err()
+	}
+	currentLevel, err := p.BatteryLevel()
+	if err != nil {
+		return errors.Annotate(err, "battery has enough charge.").Err()
+	}
+	if currentLevel < minimumBatteryLevel {
+		return errors.Reason("battery has enough charge: battery's current level is less than %d.", minimumBatteryLevel).Err()
+	}
+	return nil
+}
+
+// isBatteryNotDischargingExec confirms the battery is not discharging.
+func isBatteryNotDischargingExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	p, err := ReadPowerInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "battery not discharging.").Err()
+	}
+	isDischarging, err := p.IsBatteryDischarging()
+	if err != nil {
+		return errors.Annotate(err, "battery not discharging.").Err()
+	}
+	if isDischarging {
+		return errors.Reason("battery not discharging: battery is in discharging state").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -157,4 +232,9 @@ func init() {
 	execs.Register("cros_is_not_in_dev_mode", isNotInDevModeExec)
 	execs.Register("cros_has_kernel_priority_change", hasKernelBootPriorityChangeExec)
 	execs.Register("cros_run_shell_command", runShellCommandExec)
+	execs.Register("cros_is_ac_power_connected", isACPowerConnectedExec)
+	execs.Register("cros_match_battery_present_to_inventory", matchBatteryPresentToInvExec)
+	execs.Register("cros_is_battery_present_exec", isBatteryPresentExec)
+	execs.Register("cros_battery_has_enough_charge", batteryHasEnoughChargeExec)
+	execs.Register("cros_is_battery_not_charging", isBatteryNotDischargingExec)
 }
