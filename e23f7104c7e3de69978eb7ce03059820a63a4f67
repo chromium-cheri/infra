@@ -22,6 +22,30 @@
       },
       "revId": "e23f7104c7e3de69978eb7ce03059820a63a4f67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ce2b42_021668db",
+        "filename": "go/src/infra/appengine/weetbix/frontend/app.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-15T01:15:20Z",
+      "side": 1,
+      "message": "I checked on a dev instance, it still seems to work. It is referenced in python docs here:\nhttps://cloud.google.com/appengine/docs/standard/python/config/appref#handlers_element\n\nI think it is deprecated ... but it seems to be what we\u0027re doing for all the other push-handlers and saves us implementing this security-sensitive validation:\nhttps://cloud.google.com/pubsub/docs/push#authentication_and_authorization_by_the_push_endpoint\n\nAt some point we\u0027re probably going to have to update all of our push handlers to use that newer style validation, which I would probably suggest doing as part of a luci library/module shared between the apps.",
+      "parentUuid": "7c4a113c_4cd790fd",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "e23f7104c7e3de69978eb7ce03059820a63a4f67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
