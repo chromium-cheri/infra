@@ -31,7 +31,12 @@ func NewMetrics(ctx context.Context, c *kclient.Config, o ...kclient.Option) (lo
 // Create creates an action and returns the action that was just created.
 // Note that an action contains zero or more observations in it and that observations are not
 // separate.
-func (c *client) Create(ctx context.Context, action *logger.Action) (*logger.Action, error) {
+func (c *client) Create(ctx context.Context, action *logger.Action) (*logger.Action, string, error) {
+	panic("not implemented")
+}
+
+// Update is a stub that does nothing.
+func (c *client) Update(ctx context.Context, token string, action *logger.Action) (*logger.Action, string, error) {
 	panic("not implemented")
 }
 
