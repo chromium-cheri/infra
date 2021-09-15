@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd5e01b_47746234",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-15T03:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22e979a_e53c3ae3",
+      "revId": "4c3f67d1220ff419bfe9add53dc9d78eade4a464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e1835d_349b76fb",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-15T03:05:16Z",
       "side": 1,
       "message": "Please see my other comment, it\u0027s unclear why this job needs to be special.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "4c3f67d1220ff419bfe9add53dc9d78eade4a464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d859a1e_6c6af8a2",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-15T03:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19e1835d_349b76fb",
       "range": {
         "startLine": 15,
         "startChar": 4,
