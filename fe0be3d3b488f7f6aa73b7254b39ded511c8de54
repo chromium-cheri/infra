@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e629f7_2ea13496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-09-15T18:38:47Z",
+      "side": 1,
+      "message": "Failures on `manifest_doctor.TestBranchLocalManifests_specificBranches` seem like deadlock unrelated to this CL. Going to retry.",
+      "revId": "fe0be3d3b488f7f6aa73b7254b39ded511c8de54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
