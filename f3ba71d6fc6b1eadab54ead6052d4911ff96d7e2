@@ -16,6 +16,24 @@
       "message": "This one is used by swarming. Wait for this CL to be merged and verified.\n\nhttps://chrome-internal-review.googlesource.com/c/infradata/config/+/3622765",
       "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b40409_b9c7dc3b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internalcmds/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-09-15T20:20:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "90e6b933_7a84b278",
+      "revId": "f3ba71d6fc6b1eadab54ead6052d4911ff96d7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
