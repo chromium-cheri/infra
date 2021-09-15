@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb230b1_d30a476e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-15T16:54:57Z",
+      "side": 1,
+      "message": "i think this fields are describe the action and should not be changes after action created.\n- kind (required when we create an action)\n- SwarmingTaskID (optional)\n- AssetTag (optional)\n- StartTime (required when we create an action)",
+      "revId": "d62a64b16d82b6c075a7622280bccf4d42321c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69844df2_8cd0fe9d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-15T16:54:57Z",
+      "side": 1,
+      "message": "can we extract them as constants to be used outside if required",
+      "range": {
+        "startLine": 77,
+        "startChar": 17,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "d62a64b16d82b6c075a7622280bccf4d42321c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357c1dcd_2c7f3308",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-15T16:54:57Z",
+      "side": 1,
+      "message": "do we want to split them bu fail to get and not-found?",
+      "revId": "d62a64b16d82b6c075a7622280bccf4d42321c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
