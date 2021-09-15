@@ -28,14 +28,20 @@ func NewLogMetrics(l Logger) Metrics {
 }
 
 // Create marshals an action as JSON and logs it at the debug level.
-func (m *metrics) Create(ctx context.Context, action *Action) (*Action, error) {
+// TODO(gregorynisbet): Consider alternate strategies for the token.
+func (m *metrics) Create(ctx context.Context, action *Action) (*Action, string, error) {
 	a, err := json.MarshalIndent(action, "", "    ")
 	if err != nil {
 		// TODO(gregorynisbet): Check if action is nil.
-		return nil, errors.Annotate(err, "record action for asset %q", action.AssetTag).Err()
+		return nil, "", errors.Annotate(err, "record action for asset %q", action.AssetTag).Err()
 	}
 	m.logger.Debug("Create action %q: %s\n", action.ActionKind, string(a))
-	return action, nil
+	return action, "", nil
+}
+
+// Update is a stub that does nothing.
+func (m *metrics) Update(ctx context.Context, token string, action *Action) (*Action, string, error) {
+	return nil, "", errors.Reason("not implemented").Err()
 }
 
 // Search lists the actions matching a given criterion.
