@@ -77,3 +77,35 @@ func TestConvertActionToKarteAction(t *testing.T) {
 		})
 	}
 }
+
+// TestConvertKarteActionToAction tests conversion from a Karte action back to an action.
+func TestConvertKarteActionToAction(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name   string
+		input  *kartepb.Action
+		output *logger.Action
+	}{
+		{
+			name:   "nil action",
+			input:  nil,
+			output: nil,
+		},
+		{
+			name:   "empty action",
+			input:  &kartepb.Action{},
+			output: &logger.Action{},
+		},
+	}
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.output
+			actual := convertKarteActionToAction(tt.input)
+			if diff := cmp.Diff(expected, actual, cmp.AllowUnexported(logger.Action{})); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
