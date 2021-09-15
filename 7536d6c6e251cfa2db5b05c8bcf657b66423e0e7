@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e7386c3_b939eaae",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-15T17:26:07Z",
+      "side": 1,
+      "message": "There is no need to chown/chmod from the root\u0027s root.\nDoing so on the root + paths that follow after should work.",
+      "parentUuid": "83be439f_e1f0f752",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd602be9_90617ecb",
         "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
         "patchSetId": 5
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "This is for the new files created through 105-135, while updateComponentFullPath is for the new directories created in the component path. Without this, all files seem to be created under the root user.\n\nDoing it separately for the files and directories looks ugly instead of doing once against the common ancestor directory after everything is provisioned.\n\nBy the way, if |overrideInstallPath| is /home/chronos/cros-components/lacros-dogfood-dev/ and /home/chronos/cros-components doesn\u0027t exist (which is likely), I can\u0027t simply do `chown -R |overrideInstallPath|`, but rather do for all created files/dirs. Any suggestion is welcome.",
       "parentUuid": "2ffdb01a_81d3012e",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8d0de5_3702104b",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-15T17:26:07Z",
+      "side": 1,
+      "message": "If you mkdir component path + chown+chmod component root, I don\u0027t see a need for mkdirAndChown().",
+      "parentUuid": "d0eb683d_bc02091e",
       "range": {
         "startLine": 137,
         "startChar": 1,
