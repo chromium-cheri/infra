@@ -16,6 +16,24 @@
       "message": "drive-by:\nwe might need to fix master-\u003emain? (maybe other CL?)",
       "revId": "26389b93bfa2fe0aac34accf240c838be0d09159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108d4737_89ecaf47",
+        "filename": "go/src/infra/third_party/govanityurls/vanity.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1150179
+      },
+      "writtenOn": "2021-09-15T04:39:59Z",
+      "side": 1,
+      "message": "Created another CL.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3161776",
+      "parentUuid": "a0460155_15beb547",
+      "revId": "26389b93bfa2fe0aac34accf240c838be0d09159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
