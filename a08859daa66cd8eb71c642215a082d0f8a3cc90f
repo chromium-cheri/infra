@@ -46,6 +46,29 @@
       },
       "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81072a16_e066bd8a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-15T18:17:42Z",
+      "side": 1,
+      "message": "It would never return from a get request. Will this cause issue?",
+      "range": {
+        "startLine": 1748,
+        "startChar": 6,
+        "endLine": 1748,
+        "endChar": 15
+      },
+      "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
