@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19701eaf_5cc57a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181219
+      },
+      "writtenOn": "2021-09-15T17:53:08Z",
+      "side": 1,
+      "message": "Wow, another copy of the platform to target mapping. This mapping is still volatile and subject to change, so it would be best to avoid making additional copies of it. Would it be possible for the CLI to skip the target, and let a lower level of Pinpoint to figure it out (hopefully the same code that figures it out for jobs submitted through UI)?",
+      "revId": "ad3011d3be8a4a7b0b2ad16c9a4252d6558c428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
