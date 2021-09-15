@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0572ba4_b36ff7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-15T01:15:29Z",
+      "side": 1,
+      "message": "LGTM minus comment on URL collision.",
+      "revId": "c033a053b7e348d551ecb8635c6451dde235e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0e1302_2b5c6312",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-15T01:15:29Z",
+      "side": 1,
+      "message": "IIRC this will hijack requests that are suppose to hit the server in some cases. (not sure if this would be an issue if you don\u0027t server any other HTML content from the server).\n\nYou can either\n1. exclude server routes from here, or\n2. add a prefix to browser routes.\nso there\u0027s no collision.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "c033a053b7e348d551ecb8635c6451dde235e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
