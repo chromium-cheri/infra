@@ -22,6 +22,30 @@
       },
       "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28b9843_98d96426",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-15T04:55:48Z",
+      "side": 1,
+      "message": "We currently have two cron jobs - all_feature_coverage and feature_coverage.\n\nall_feature_coverage runs daily. It simply scans the datastore for \u0027watched\u0027 feature hashtags and puts a task for each hashtag in the feature_coverage_queue.\n\nfeature_coverage runs every 10 mins, picks up tasks from feature_coverage_queue and generate feature coverage. Since it gets triggered multiple times in an hour, multiple cron job instances accumulate over time causing oom errors. \n\nWe can potentially mitigate it by triggering feature_coverage with a lesser frequency, but that just delays the problem. Any hashtag which have large enough number of CLs associated with it, will increase the runtime of algorithm and cause buildup of cron job instances.\n\nThis CL solves it by keeping the degree of parallelism fixed \u003d no. of instances, which were fixed at 5 in a previous CL(https://chromium-review.googlesource.com/c/infra/infra/+/3160248)",
+      "parentUuid": "20e80a86_3299045c",
+      "range": {
+        "startLine": 16,
+        "startChar": 73,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
