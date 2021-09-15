@@ -128,6 +128,7 @@ http {
       rewrite "^/static/(tast/cros/.+)" "/download/chromiumos-test-assets-public/$1?" last;
       rewrite "^/static/(tast/.+)" "/download/chromeos-test-assets-private/$1?" last;
       rewrite "^/static/([^/]+-channel/.+)$" "/download/chromeos-releases/$1?" last;
+	  rewrite "^/static/([^/]+/[^/]+/autotest_server_package\.tar\.bz2)$" "/decompress/chromeos-image-archive/$1?" last;
       rewrite "^/static/([^/]+/[^/]+)/(autotest/packages)/(.*)" "/extract/chromeos-image-archive/$1/autotest_packages.tar?file=$2/$3?" last;
       rewrite "^/static/([^/]+/[^/]+/chromiumos_test_image)\.bin$" "/extract/chromeos-image-archive/$1.tar.xz?file=chromiumos_test_image.bin?" last;
       rewrite "^/static/([^/]+/[^/]+/recovery_image)\.bin$" "/extract/chromeos-image-archive/$1.tar.xz?file=recovery_image.bin?" last;
