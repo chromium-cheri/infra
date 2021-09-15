@@ -16,6 +16,24 @@
       "message": "Wow, another copy of the platform to target mapping. This mapping is still volatile and subject to change, so it would be best to avoid making additional copies of it. Would it be possible for the CLI to skip the target, and let a lower level of Pinpoint to figure it out (hopefully the same code that figures it out for jobs submitted through UI)?",
       "revId": "ad3011d3be8a4a7b0b2ad16c9a4252d6558c428e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8dbcb0_a95c8117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-09-15T19:53:35Z",
+      "side": 1,
+      "message": "Talked via chat - filed a bug to fix this everywhere \"the right way\" [1]. In the meantime, we\u0027ll submit and deploy this.\n\n[1]: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1249986",
+      "parentUuid": "19701eaf_5cc57a57",
+      "revId": "ad3011d3be8a4a7b0b2ad16c9a4252d6558c428e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
