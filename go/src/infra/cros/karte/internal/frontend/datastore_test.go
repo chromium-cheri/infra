@@ -260,3 +260,60 @@ func TestReadActionEntitiesFromDatastoreOneAtAtime(t *testing.T) {
 		}
 	}
 }
+
+func TestGetActionEntityByID(t *testing.T) {
+	t.Parallel()
+	ctx := gaetesting.TestingContext()
+	datastore.GetTestable(ctx).Consistent(true)
+	// Successfully confirming that an item does not exist
+	// should not produce an error.
+	expected := &ActionEntityResult{}
+	actual, err := GetActionEntityByID(ctx, "hi")
+	if err != nil {
+		t.Errorf("getting action when datastore is empty: %s", err)
+	}
+	if diff := cmp.Diff(expected, actual, cmp.AllowUnexported(ActionEntity{})); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	// Insert an action.
+	if err := PutActionEntities(ctx, &ActionEntity{
+		ID:   "hi",
+		Kind: "step1",
+	}); err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	// Confirm that we can successfully retrieve the action that we just put in.
+	expected = &ActionEntityResult{
+		Entity: &ActionEntity{
+			ID:   "hi",
+			Kind: "step1",
+		},
+	}
+	actual, err = GetActionEntityByID(ctx, "hi")
+	if err != nil {
+		t.Errorf("getting action from non-empty datastore: %s", err)
+	}
+	if diff := cmp.Diff(expected, actual, cmp.AllowUnexported(ActionEntity{})); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+	// Confirm that we get back the most recent item when writing.
+	if err := PutActionEntities(ctx, &ActionEntity{
+		ID:   "hi",
+		Kind: "step2",
+	}); err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	expected = &ActionEntityResult{
+		Entity: &ActionEntity{
+			ID:   "hi",
+			Kind: "step2",
+		},
+	}
+	actual, err = GetActionEntityByID(ctx, "hi")
+	if err != nil {
+		t.Errorf("getting action from non-empty datastore: %s", err)
+	}
+	if diff := cmp.Diff(expected, actual, cmp.AllowUnexported(ActionEntity{})); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+}
