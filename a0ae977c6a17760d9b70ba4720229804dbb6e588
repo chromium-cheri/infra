@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299fd6aa_a7b6fa99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-15T01:35:39Z",
+      "side": 1,
+      "message": "please wait Allen",
+      "revId": "a0ae977c6a17760d9b70ba4720229804dbb6e588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc39fc7_b51b2e31",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-15T01:35:39Z",
+      "side": 1,
+      "message": "based on description let rename to `create_when_missed`?",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 20
+      },
+      "revId": "a0ae977c6a17760d9b70ba4720229804dbb6e588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
