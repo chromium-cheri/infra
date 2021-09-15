@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a890331_df9a756f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-15T18:44:59Z",
+      "side": 1,
+      "message": "lgtm after comments resolved.",
+      "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20e80a86_3299045c",
@@ -85,6 +102,30 @@
       "side": 1,
       "message": "This is supposed to be the case. I have copied the structure from app engine\u0027s example on pull queues\nhttps://github.com/GoogleCloudPlatform/appengine-pullqueue-counter/blob/master/main.py",
       "parentUuid": "81072a16_e066bd8a",
+      "range": {
+        "startLine": 1748,
+        "startChar": 6,
+        "endLine": 1748,
+        "endChar": 15
+      },
+      "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79a476a_ef3e1e38",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-15T18:44:59Z",
+      "side": 1,
+      "message": "Thanks for confirming! Do we need to add a sleep in while loop as example so it don\u0027t fire too frequently?",
+      "parentUuid": "38621220_fd78e3a3",
       "range": {
         "startLine": 1748,
         "startChar": 6,
