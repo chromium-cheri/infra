@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13d9f29_8c01a083",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-16T18:33:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ca6a71_265dbf8e",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "323046f71190c9de000e3cac66d458a763f3fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f15a26_516bf7c6",
@@ -472,6 +496,30 @@
       "writtenOn": "2021-09-11T01:19:12Z",
       "side": 1,
       "message": "please talk to Garry to ask why we skip this case? is missed `check_enrollment` is not present if the file is counted as normal case? \n\nif this is error then we want to raise error",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 11
+      },
+      "revId": "323046f71190c9de000e3cac66d458a763f3fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f892337_eb29528d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/enrollment_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-16T18:33:45Z",
+      "side": 1,
+      "message": "Already asked Garry:\nIn any case it returns a non zero value, it means we can\u0027t verify enrollment state, but we cannot say the device is enrolled.\nwe only trigger the enrollment in clean state when we can confirm the device is enrolled.",
+      "parentUuid": "a5735b9c_5c491b5a",
       "range": {
         "startLine": 59,
         "startChar": 1,
