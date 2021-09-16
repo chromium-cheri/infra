@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ca6a71_265dbf8e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-16T17:35:46Z",
+      "side": 1,
+      "message": "\u003e \"successul\" is a possible misspelling of \"successful\".\n\nPlease fix.",
+      "parentUuid": "d75552b9_e26f3a3b",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "e3b0756c6dbe914433e5e68fe95ca8464e175867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b056993_d62a31f3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-16T17:35:46Z",
+      "side": 1,
+      "message": "\u003e \"successul\" is a possible misspelling of \"successful\".\n\nPlease fix.",
+      "parentUuid": "d75552b9_e26f3a3b",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "e3b0756c6dbe914433e5e68fe95ca8464e175867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
