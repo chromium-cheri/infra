@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d6ebdd3_5dd580ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-16T22:45:34Z",
+      "side": 1,
+      "message": "Just a reminder if we don\u0027t copy full func docstring to exec, remember to copy then to the associated action, so we don\u0027t lose the original context.\n\n\n\"\"\"\n    Confirm the stateful file systems are writable.\n\n    The standard linux response to certain unexpected file system errors\n    (including hardware errors in block devices) is to change the file\n    system status to read-only.  This checks that that hasn\u0027t happened.\n\n    The test covers the two file systems that need to be writable for\n    critical operations like AU:\n      * The (unencrypted) stateful system which includes\n        /mnt/stateful_partition.\n      * The encrypted stateful partition, which includes /var.\n\n    The test doesn\u0027t check various bind mounts; those are expected to\n    fail the same way as their underlying main mounts.  Whether the\n    Linux kernel can guarantee that is untested...\n\"\"\"",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cca208f_f587e47b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-16T22:45:34Z",
+      "side": 1,
+      "message": "Just a reminder if we don\u0027t copy full docstring to exec, remember to copy then to the associated action, so we don\u0027t lose the original context.\n\n\n\"\"\"\n    Confirm the stateful file systems are writable.\n\n    The standard linux response to certain unexpected file system errors\n    (including hardware errors in block devices) is to change the file\n    system status to read-only.  This checks that that hasn\u0027t happened.\n\n    The test covers the two file systems that need to be writable for\n    critical operations like AU:\n      * The (unencrypted) stateful system which includes\n        /mnt/stateful_partition.\n      * The encrypted stateful partition, which includes /var.\n\n    The test doesn\u0027t check various bind mounts; those are expected to\n    fail the same way as their underlying main mounts.  Whether the\n    Linux kernel can guarantee that is untested...\n\"\"\"",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33362e79_f1a3b4b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-16T22:45:34Z",
+      "side": 1,
+      "message": "Also move the original comment to here as it seems important:\n\n# N.B. Order matters here:  Encrypted stateful is loop-mounted from\n# a file in unencrypted stateful, so we don\u0027t test for errors in\n# encrypted stateful if unencrypted fails.",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "460cc13d_d8458a7c",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
         "patchSetId": 17
