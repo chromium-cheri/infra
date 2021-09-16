@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5078da5_90ef7ea0",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:24:51Z",
+      "side": 1,
+      "message": "Actually, the pattern I described is what we use in branch_util (which processes M tasks with N workers): https://source.corp.google.com/chromium_infra/go/src/infra/cros/internal/branch/helper.go;rcl\u003dba6efca351b21b611fce33851b7047e9c91a2607;l\u003d431",
+      "parentUuid": "f3a8a773_adf1be7b",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afc8d4a5_6a195642",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 1
