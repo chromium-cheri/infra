@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4725c8_d711966a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-16T17:29:30Z",
+      "side": 1,
+      "message": "Otabek, please take another look. I removed allow_missing after a discussion with Allen. (Basically, Karte doesn\u0027t permit user-defined resource names, therefore permitting the allow_missing field does not make sense.)",
+      "revId": "8fcd165c7a570b3d67ad955859d120d7f3f33162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
