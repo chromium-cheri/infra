@@ -33,6 +33,24 @@
       "message": "please address the same comment from https://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/3163383/1/src/lab/dut_state.proto here",
       "revId": "743b753f9d847267b79a527fc68a256255af8913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06b88e1_460f5852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-09-16T00:12:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7c4d5b0b_d944be36",
+      "revId": "743b753f9d847267b79a527fc68a256255af8913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
