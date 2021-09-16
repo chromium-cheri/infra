@@ -101,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3a8a773_adf1be7b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:22:44Z",
+      "side": 1,
+      "message": "I\u0027m a little rusty so take this all with a grain of salt :) but we use waitgroups in branch_util so I think it should work. Another solution to the retries instead of a channel is to handle them within one worker (so if a task fails, just keep retrying it in that same worker as if you\u0027re in a single-threaded program -- then you don\u0027t need to worry about all that additional logic when reasoning about go routines).",
+      "parentUuid": "2700ab97_8d738c7a",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afc8d4a5_6a195642",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 1
