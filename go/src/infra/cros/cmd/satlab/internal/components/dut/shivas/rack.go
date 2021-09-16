@@ -41,9 +41,9 @@ func (r *Rack) check() (string, error) {
 	args := (&commands.CommandWithFlags{
 		Commands:       []string{paths.ShivasCLI, "get", "rack"},
 		PositionalArgs: []string{r.Name},
-		Flags: map[string][]string{
-			"namespace": {r.Namespace},
-		},
+		Flags: newSimpleFlagGroup().
+			addFlag("namespace", r.Namespace).
+			flags,
 	}).ToCommand()
 	fmt.Fprintf(os.Stderr, "Add rack: run %s\n", args)
 	command := exec.Command(args[0], args[1:]...)
@@ -61,12 +61,11 @@ func (r *Rack) add() error {
 	fmt.Fprintf(os.Stderr, "Adding rack\n")
 	args := (&commands.CommandWithFlags{
 		Commands: []string{paths.ShivasCLI, "add", "rack"},
-		Flags: map[string][]string{
-			// TODO(gregorynisbet): Default to OS for everything.
-			"namespace": {r.Namespace},
-			"name":      {r.Name},
-			"zone":      {r.Zone},
-		},
+		Flags: newSimpleFlagGroup().
+			addFlag("namespace", r.Namespace).
+			addFlag("name", r.Name).
+			addFlag("zone", r.Zone).
+			flags,
 	}).ToCommand()
 	fmt.Fprintf(os.Stderr, "Add rack: run %s\n", args)
 	command := exec.Command(args[0], args[1:]...)

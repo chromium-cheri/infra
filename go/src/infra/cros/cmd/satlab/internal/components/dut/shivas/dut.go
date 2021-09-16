@@ -43,10 +43,10 @@ func (d *DUT) CheckAndAdd() error {
 
 // Check checks for the existnce of a UFS DUT.
 func (d *DUT) check() (string, error) {
-	flags := map[string][]string{
-		"namespace": {d.Namespace},
-		"zone":      {d.Zone},
-	}
+	flags := newSimpleFlagGroup().
+		addFlag("namespace", d.Namespace).
+		addFlag("zone", d.Zone).
+		flags
 
 	args := (&commands.CommandWithFlags{
 		Commands:       []string{paths.ShivasCLI, "get", "dut"},
@@ -73,12 +73,16 @@ func (d *DUT) add() error {
 		flags[k] = v
 	}
 
-	flags["name"] = []string{d.Name}
+	if d.Name != "" {
+		flags["name"] = []string{d.Name}
+	}
 	// This flag must have the form labstation:port.
 	// Do not validate this flag here since we don't want to potentially drift
 	// out of sync with the format that shivas expects.
 	// TODO(gregorynisbet): Consider pre-populating it.
-	flags["servo"] = []string{d.Servo}
+	if d.Servo != "" {
+		flags["servo"] = []string{d.Servo}
+	}
 
 	// TODO(gregorynisbet): Consider a different strategy for tracking flags
 	// that cannot be passed to shivas add dut.
