@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40a3dbd_c9817059",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-16T19:42:39Z",
+      "side": 1,
+      "message": "Just curious, but if we never fail on errors now, which makes sense, how do we ever identify a case in which there is a real issue?  Should there be a threshold here?  More than 5 errors?  More than 10?  I don\u0027t have a strong opinion, either way, but do get a bit concerned when we just swallow up errors and never fail.",
+      "range": {
+        "startLine": 264,
+        "startChar": 20,
+        "endLine": 264,
+        "endChar": 49
+      },
+      "revId": "1fea706a03381c71be34e5d2ead3ed28f27103ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
