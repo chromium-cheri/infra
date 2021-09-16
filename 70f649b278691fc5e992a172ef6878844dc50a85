@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20770474_80c9dacd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-09-16T02:48:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem ideal from a maintenance\u0027s perspective since this file is liable to change in future refactoring.\n\nIs there a way to avoid duplication? Is it possible to do all the aggregation at the server side?",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
