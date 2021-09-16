@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7cf5c4_72910a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-16T19:01:07Z",
+      "side": 1,
+      "message": "Looking to get some eyes on the distributed worker design I came up with before I create the whole testing set up.\n\nOne thing to note that I need to figure out is error handling on the worker. I\u0027m thinking of just printing out any errors they encounter but ignoring them unless it\u0027s fatal. Reason behind this is we expect some failures in the http requests but don\u0027t want them to be blocking.",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
