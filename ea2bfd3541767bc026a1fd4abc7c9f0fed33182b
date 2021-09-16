@@ -16,6 +16,69 @@
       "message": "Looking to get some eyes on the distributed worker design I came up with before I create the whole testing set up.\n\nOne thing to note that I need to figure out is error handling on the worker. I\u0027m thinking of just printing out any errors they encounter but ignoring them unless it\u0027s fatal. Reason behind this is we expect some failures in the http requests but don\u0027t want them to be blocking.",
       "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7203f99c_0b120015",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:15:49Z",
+      "side": 1,
+      "message": "I\u0027m confused how this interacts with your `channel-size` flag defined above. I\u0027d do the same thing as you do here -- I probably don\u0027t fully understand the configuration/optimization stuff that Mike was talking about in one of the previous CLs.",
+      "range": {
+        "startLine": 232,
+        "startChar": 24,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808e98ec_a82e7546",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:15:49Z",
+      "side": 1,
+      "message": "where does retryCount get decremented? Is retryCount the number of total retries that can take place, or is it the number of retries that can be made per task?",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0657ba9c_70fd6caa",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:15:49Z",
+      "side": 1,
+      "message": "If each worker is going to spin on something like `work:\u003d \u003c-chans.taskChannel`, I think you can just start up the workers outside of this loop with something like \n`for i :\u003d 0; i \u003c workerCount; i++ {\n  go uploadWorker(i, chans)\n}`.\n\nWhen you are adding tasks to taskChannel, you can keep track of the number of remaining tasks using a waitgroup: https://gobyexample.com/waitgroups. When a worker finishes a task successfully, they can call wg.Done(). Then in your main thread here, you can wg.Wait(). When the wait returns, you close the taskChannel.\n\nYou can handle worker threads exiting by spinning on `work, ok \u003d \u003c-chans.taskChannel`. If the channel is closed, work \u003d\u003d nil and ok \u003d\u003d false. So if ok \u003d\u003d false, you know you can just exit the worker. If ok \u003d\u003d true, you know you have another task to process.",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
