@@ -34,6 +34,24 @@
       "parentUuid": "a0460155_15beb547",
       "revId": "26389b93bfa2fe0aac34accf240c838be0d09159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7ac585_683bad8c",
+        "filename": "go/src/infra/third_party/govanityurls/vanity.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2021-09-16T00:37:56Z",
+      "side": 1,
+      "message": "need to rebase?",
+      "parentUuid": "108d4737_89ecaf47",
+      "revId": "26389b93bfa2fe0aac34accf240c838be0d09159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
