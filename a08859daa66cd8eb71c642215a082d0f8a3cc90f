@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46570f15_432a394f",
+        "filename": "appengine/findit/coverage_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-09-16T03:02:34Z",
+      "side": 1,
+      "message": "I\u0027m still missing some context to fully catch up with the CL, so I\u0027ll defer it to Zhaoyang to review and approve.",
+      "parentUuid": "d28b9843_98d96426",
+      "range": {
+        "startLine": 16,
+        "startChar": 73,
+        "endLine": 18,
+        "endChar": 42
+      },
+      "revId": "a08859daa66cd8eb71c642215a082d0f8a3cc90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81072a16_e066bd8a",
