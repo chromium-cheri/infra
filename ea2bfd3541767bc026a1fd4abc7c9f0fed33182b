@@ -79,6 +79,48 @@
       "message": "If each worker is going to spin on something like `work:\u003d \u003c-chans.taskChannel`, I think you can just start up the workers outside of this loop with something like \n`for i :\u003d 0; i \u003c workerCount; i++ {\n  go uploadWorker(i, chans)\n}`.\n\nWhen you are adding tasks to taskChannel, you can keep track of the number of remaining tasks using a waitgroup: https://gobyexample.com/waitgroups. When a worker finishes a task successfully, they can call wg.Done(). Then in your main thread here, you can wg.Wait(). When the wait returns, you close the taskChannel.\n\nYou can handle worker threads exiting by spinning on `work, ok \u003d \u003c-chans.taskChannel`. If the channel is closed, work \u003d\u003d nil and ok \u003d\u003d false. So if ok \u003d\u003d false, you know you can just exit the worker. If ok \u003d\u003d true, you know you have another task to process.",
       "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2700ab97_8d738c7a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:20:20Z",
+      "side": 1,
+      "message": "Here\u0027s some pseudocode: https://paste.googleplex.com/5770759927496704",
+      "parentUuid": "0657ba9c_70fd6caa",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc8d4a5_6a195642",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-16T19:20:20Z",
+      "side": 1,
+      "message": "\u003e \"succesfully\" is a possible misspelling of \"successfully\".\n\nPlease fix.",
+      "parentUuid": "b66e5527_d7905f06",
+      "range": {
+        "startLine": 265,
+        "startChar": 39,
+        "endLine": 265,
+        "endChar": 50
+      },
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
