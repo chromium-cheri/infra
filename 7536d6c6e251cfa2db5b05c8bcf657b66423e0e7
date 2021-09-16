@@ -262,6 +262,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2cb818_98f63431",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-16T20:15:40Z",
+      "side": 1,
+      "message": "Talked with Jae offline. The only problem here is /home/chronos/cros-components missing. will chown + chmod only when the path is prefixed with /home/chronos/cros-components, otherwise it remains the same.",
+      "parentUuid": "d57225b8_361031fd",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc3ab372_d51add6c",
