@@ -72,6 +72,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8436b7_00c8e01d",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-16T17:46:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e7386c3_b939eaae",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64436d49_7701f1d4",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-16T17:46:06Z",
+      "side": 1,
+      "message": "Marked as resolved to merge this to the comment below that is similar.",
+      "parentUuid": "9e7386c3_b939eaae",
+      "range": {
+        "startLine": 396,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd602be9_90617ecb",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "If you mkdir component path + chown+chmod component root, I don\u0027t see a need for mkdirAndChown().",
       "parentUuid": "d0eb683d_bc02091e",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "7536d6c6e251cfa2db5b05c8bcf657b66423e0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57225b8_361031fd",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-16T17:46:06Z",
+      "side": 1,
+      "message": "Tested again, interestingly it seems that /home/chronos/cros-components (the root of the root path) should be owned by chronos. Doing just mkdir component path + chown+chmod component root doesn\u0027t let Ash load Lacros binary. Lacros icon stays grayed on the shelf.",
+      "parentUuid": "0b8d0de5_3702104b",
       "range": {
         "startLine": 137,
         "startChar": 1,
