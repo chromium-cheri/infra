@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11398864_3b4a2605",
+        "filename": "go/src/infra/libs/skylab/inventory/modeminfo.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-16T03:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7435ee_aabf753e",
+      "revId": "462d93c1b12f00a7410985b2349fde0a16fc0db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f1133de_7bf542dc",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-15T23:08:40Z",
       "side": 1,
       "message": "nit: NewSimInfo",
+      "revId": "462d93c1b12f00a7410985b2349fde0a16fc0db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636adb8d_5cf8a21f",
+        "filename": "go/src/infra/libs/skylab/inventory/siminfo.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-16T03:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1133de_7bf542dc",
       "revId": "462d93c1b12f00a7410985b2349fde0a16fc0db4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
