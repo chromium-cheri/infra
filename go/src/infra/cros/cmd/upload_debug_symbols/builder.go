@@ -25,6 +25,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"sync"
 )
 
 const (
@@ -40,10 +41,11 @@ var fileRegex = regexp.MustCompile(`([\w-]+.so.sym)$`)
 
 // taskConfig will contain the information needed to complete the upload task.
 type taskConfig struct {
-	symbolPath string
-	retryCount int
-	dryRun     bool
-	isStaging  bool
+	symbolPath  string
+	retryCount  int
+	dryRun      bool
+	isStaging   bool
+	shouldSleep bool
 }
 
 type uploadDebugSymbols struct {
@@ -52,9 +54,15 @@ type uploadDebugSymbols struct {
 	gsPath      string
 	workerCount int
 	retryCount  int
-	channelSize int
 	isStaging   bool
 	dryRun      bool
+}
+
+// upload will perform the upload of the symbol file to the crash service.
+// Making this function a variable will allow us to mock it easier.
+// TODO(b/197010274): remove skeleton code.
+var upload = func(task *taskConfig) *taskConfig {
+	return nil
 }
 
 func getCmdUploadDebugSymbols(authOpts auth.Options) *subcommands.Command {
@@ -71,8 +79,6 @@ func getCmdUploadDebugSymbols(authOpts auth.Options) *subcommands.Command {
 				" to spawn."))
 			b.Flags.IntVar(&b.retryCount, "retry-count", 200, ("Number of total upload retries" +
 				" allowed."))
-			b.Flags.IntVar(&b.channelSize, "channel-size", 200, ("Number of task configs allowed" +
-				" in the channel buffer at once."))
 			b.Flags.BoolVar(&b.isStaging, "is-staging", false, ("Specifies if the builder" +
 				" should push to the staging crash service or prod."))
 			b.Flags.BoolVar(&b.dryRun, "dry-run", false, ("Specified whether network" +
@@ -101,21 +107,6 @@ func generateClient(ctx context.Context, authOpts auth.Options) (*gs.ProdClient,
 // filepath to tarball.
 func downloadTgz(client gs.Client, gsPath, tgzPath string) error {
 	return client.Download(lgs.Path(gsPath), tgzPath)
-}
-
-// uploadWorker will perform the upload of the symbol file to the crash service.
-func uploadWorker(configChannel chan taskConfig) error {
-	// Fetch the local file from the unpacked tarball.
-
-	// Open up an https request to the crash service.
-
-	// Verify if the file has been uploaded already.
-
-	// Upload the file.
-
-	// Return with appropriate status code.
-	// TODO(b/197010274): remove skeleton code.
-	return nil
 }
 
 // unzipTgz will take the local path of the fetched tarball and then unpack
@@ -207,19 +198,89 @@ func generateConfigs(symbolFiles []string, dryRun, isStaging bool) []taskConfig 
 
 	// Generate task configurations.
 	for index, filepath := range symbolFiles {
-		tasks[index] = taskConfig{filepath, 0, dryRun, isStaging}
+		tasks[index] = taskConfig{filepath, 0, dryRun, isStaging, false}
 	}
 
 	return tasks
 }
 
-// doUpload is the main loop that will spawn goroutines that will handle the
+// uploadSymbols is the main loop that will spawn goroutines that will handle the
 // upload tasks. Should its worker fail it's upload and we have retries left,
 // send the task to the end of the channel's buffer.
-func doUpload(tasks []taskConfig, channelSize int, retryCount int,
+func uploadSymbols(tasks []taskConfig, maximumWorkers, retryCount int,
 	isStaging, dryRun bool) (int, error) {
-	// TODO(b/197010274): remove skeleton code.
-	return 0, nil
+
+	// Number of tasks to process.
+	tasksLeftToComplete := len(tasks)
+
+	// If there are less tasks to complete than allotted workers, reduce the worker count.
+	if maximumWorkers > tasksLeftToComplete {
+		maximumWorkers = tasksLeftToComplete
+	}
+
+	// This buffered channel will act as a queue for us to pull tasks from.
+	taskQueue := make(chan taskConfig, tasksLeftToComplete)
+
+	// Fill channel with tasks.
+	for _, task := range tasks {
+		taskQueue <- task
+	}
+
+	// currentWorkerCount will track how many workers are.
+	currentWorkerCount := 0
+
+	// Define sync tools to use for safe asynchronous tasks.
+	var waitgroup sync.WaitGroup
+	var mutex sync.Mutex
+
+	// This is the main driver loop for the distributed worker design.
+	for {
+		// All tasks completed close channels and exit loop.
+		if tasksLeftToComplete == 0 {
+			// Close the task queue.
+			close(taskQueue)
+			// Wait for all goroutines to finish then exit function.
+			waitgroup.Wait()
+			return 0, nil
+		}
+
+		// Exceeded the allotted number of retries.
+		if retryCount == 0 {
+			return 1, fmt.Errorf("error: too many retries taken")
+		}
+
+		// If a slot is open then create another worker.
+		if currentWorkerCount < maximumWorkers {
+			select {
+			// If there is a task in the queue, create a worker to handle it.
+			case task := <-taskQueue:
+				waitgroup.Add(1)
+				go func() {
+					defer waitgroup.Done()
+					taskToRetry := upload(&task)
+
+					// If the task failed, toss the task to the end of the queue.
+					if taskToRetry != nil {
+						taskQueue <- *taskToRetry
+						mutex.Lock()
+						retryCount -= 1
+						mutex.Unlock()
+					} else {
+						// If the worker completed the task successfully, decrement the tasksLeftToComplete counter.
+						mutex.Lock()
+						tasksLeftToComplete -= 1
+						mutex.Unlock()
+					}
+					mutex.Lock()
+					currentWorkerCount -= 1
+					mutex.Unlock()
+				}()
+				currentWorkerCount += 1
+			default:
+				break
+			}
+		}
+	}
 }
 
 // validate checks the values of the required flags and returns an error they
@@ -296,7 +357,7 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 		log.Fatal(err)
 	}
 
-	retcode, err := doUpload(tasks, b.channelSize, b.retryCount, b.isStaging, b.dryRun)
+	retcode, err := uploadSymbols(tasks, b.workerCount, b.retryCount, b.isStaging, b.dryRun)
 
 	if err != nil {
 		log.Fatal(err)
