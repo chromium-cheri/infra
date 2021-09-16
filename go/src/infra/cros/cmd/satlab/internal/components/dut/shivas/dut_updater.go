@@ -31,7 +31,9 @@ func (u *DUTUpdater) Update() error {
 		flags[k] = v
 	}
 
-	flags["name"] = []string{u.Name}
+	if u.Name != "" {
+		flags["name"] = []string{u.Name}
+	}
 
 	args := (&commands.CommandWithFlags{
 		Commands: []string{paths.ShivasCLI, "update", "dut"},

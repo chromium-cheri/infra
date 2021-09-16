@@ -45,22 +45,21 @@ func (a *Asset) check() (string, error) {
 	args := (&commands.CommandWithFlags{
 		Commands:       []string{paths.ShivasCLI, "get", "asset"},
 		PositionalArgs: []string{a.Asset},
-		Flags: map[string][]string{
-			"rack":      {a.Rack},
-			"zone":      {a.Zone},
-			"model":     {a.Model},
-			"board":     {a.Board},
-			"namespace": {a.Namespace},
-			// Type cannot be provided when getting a DUT.
-		},
+		Flags: newSimpleFlagGroup().
+			addFlag("rack", a.Rack).
+			addFlag("zone", a.Zone).
+			addFlag("model", a.Model).
+			addFlag("board", a.Board).
+			addFlag("namespace", a.Namespace).
+			flags,
 	}).ToCommand()
-	fmt.Fprintf(os.Stderr, "Add asset: run %s\n", args)
+	fmt.Fprintf(os.Stderr, "Get asset: run %s\n", args)
 	command := exec.Command(args[0], args[1:]...)
 	command.Stderr = os.Stderr
 	assetMsgBytes, err := command.Output()
 	assetMsg := commands.TrimOutput(assetMsgBytes)
 	if err != nil {
-		return "", errors.Annotate(err, "add asset").Err()
+		return "", errors.Annotate(err, "get asset").Err()
 	}
 	return assetMsg, nil
 }
@@ -71,15 +70,15 @@ func (a *Asset) add() error {
 	fmt.Fprintf(os.Stderr, "Adding asset\n")
 	args := (&commands.CommandWithFlags{
 		Commands: []string{paths.ShivasCLI, "add", "asset"},
-		Flags: map[string][]string{
-			"model":     {a.Model},
-			"board":     {a.Board},
-			"rack":      {a.Rack},
-			"zone":      {a.Zone},
-			"name":      {a.Asset},
-			"namespace": {a.Namespace},
-			"type":      {a.Type},
-		},
+		Flags: newSimpleFlagGroup().
+			addFlag("model", a.Model).
+			addFlag("board", a.Board).
+			addFlag("rack", a.Rack).
+			addFlag("zone", a.Zone).
+			addFlag("name", a.Asset).
+			addFlag("namespace", a.Namespace).
+			addFlag("type", a.Type).
+			flags,
 	}).ToCommand()
 	fmt.Fprintf(os.Stderr, "Add asset: run %s\n", args)
 	command := exec.Command(args[0], args[1:]...)
