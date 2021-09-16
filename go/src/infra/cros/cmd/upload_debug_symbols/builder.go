@@ -40,10 +40,11 @@ var fileRegex = regexp.MustCompile(`([\w-]+.so.sym)$`)
 
 // taskConfig will contain the information needed to complete the upload task.
 type taskConfig struct {
-	symbolPath string
-	retryCount int
-	dryRun     bool
-	isStaging  bool
+	symbolPath  string
+	retryCount  int
+	dryRun      bool
+	isStaging   bool
+	shouldSleep bool
 }
 
 type uploadDebugSymbols struct {
@@ -52,9 +53,12 @@ type uploadDebugSymbols struct {
 	gsPath      string
 	workerCount int
 	retryCount  int
-	channelSize int
 	isStaging   bool
 	dryRun      bool
+}
+type workChannels struct {
+	taskChannel   chan taskConfig
+	statusChannel chan bool
 }
 
 func getCmdUploadDebugSymbols(authOpts auth.Options) *subcommands.Command {
@@ -71,8 +75,6 @@ func getCmdUploadDebugSymbols(authOpts auth.Options) *subcommands.Command {
 				" to spawn."))
 			b.Flags.IntVar(&b.retryCount, "retry-count", 200, ("Number of total upload retries" +
 				" allowed."))
-			b.Flags.IntVar(&b.channelSize, "channel-size", 200, ("Number of task configs allowed" +
-				" in the channel buffer at once."))
 			b.Flags.BoolVar(&b.isStaging, "is-staging", false, ("Specifies if the builder" +
 				" should push to the staging crash service or prod."))
 			b.Flags.BoolVar(&b.dryRun, "dry-run", false, ("Specified whether network" +
@@ -101,21 +103,6 @@ func generateClient(ctx context.Context, authOpts auth.Options) (*gs.ProdClient,
 // filepath to tarball.
 func downloadTgz(client gs.Client, gsPath, tgzPath string) error {
 	return client.Download(lgs.Path(gsPath), tgzPath)
-}
-
-// uploadWorker will perform the upload of the symbol file to the crash service.
-func uploadWorker(configChannel chan taskConfig) error {
-	// Fetch the local file from the unpacked tarball.
-
-	// Open up an https request to the crash service.
-
-	// Verify if the file has been uploaded already.
-
-	// Upload the file.
-
-	// Return with appropriate status code.
-	// TODO(b/197010274): remove skeleton code.
-	return nil
 }
 
 // unzipTgz will take the local path of the fetched tarball and then unpack
@@ -207,17 +194,88 @@ func generateConfigs(symbolFiles []string, dryRun, isStaging bool) []taskConfig 
 
 	// Generate task configurations.
 	for index, filepath := range symbolFiles {
-		tasks[index] = taskConfig{filepath, 0, dryRun, isStaging}
+		tasks[index] = taskConfig{filepath, 0, dryRun, isStaging, false}
 	}
 
 	return tasks
 }
 
+// uploadWorker will perform the upload of the symbol file to the crash service.
+func uploadWorker(chans workChannels) error {
+	// Fetch the local file from the unpacked tarball.
+
+	// Open up an https request to the crash service.
+
+	// Verify if the file has been uploaded already.
+
+	// Upload the file.
+
+	// Return with appropriate status code.
+	// TODO(b/197010274): remove skeleton code.
+	return nil
+}
+
 // doUpload is the main loop that will spawn goroutines that will handle the
 // upload tasks. Should its worker fail it's upload and we have retries left,
 // send the task to the end of the channel's buffer.
-func doUpload(tasks []taskConfig, channelSize int, retryCount int,
+func doUpload(tasks []taskConfig, workerCount, retryCount int,
 	isStaging, dryRun bool) (int, error) {
+
+	// Number of tasks to process.
+	taskCount := len(tasks)
+
+	// Generate config channel
+	chans := workChannels{
+		make(chan taskConfig, taskCount),
+		make(chan bool, workerCount),
+	}
+
+	// Fill channel
+	for _, task := range tasks {
+		chans.taskChannel <- task
+	}
+	currentWorkerCount := 0
+
+	// This is the main driver loop for the distributed worker design.
+	for {
+		// All tasks completed close channels and exit loop.
+		if taskCount == 0 {
+			close(chans.taskChannel)
+			close(chans.statusChannel)
+			break
+		}
+
+		// Exceeded the allotted number of retries.
+		if retryCount == 0 {
+			return 1, fmt.Errorf("error: too many retries taken")
+		}
+
+		// If a slot is open then create another worker.
+		if currentWorkerCount < workerCount-1 {
+			go uploadWorker(chans)
+			currentWorkerCount += 1
+		}
+
+		// Perform a non-blocking check for a finished worker.
+		select {
+		case status := <-chans.statusChannel:
+			// If the worker completed the task successfully, then decrement the taskCount.
+			// If it failed, then the config was readded to the buffer so decrement the retryCount.
+			if status {
+				taskCount -= 1
+			} else {
+				retryCount -= 1
+			}
+
+			// Regardless of success, mark the worker as done and open up a slot.
+			currentWorkerCount -= 1
+		default:
+			// This is essentially a noop, the default case makes this operation non-blocking.
+			continue
+		}
+
+	}
+
 	// TODO(b/197010274): remove skeleton code.
 	return 0, nil
 }
@@ -296,7 +354,7 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 		log.Fatal(err)
 	}
 
-	retcode, err := doUpload(tasks, b.channelSize, b.retryCount, b.isStaging, b.dryRun)
+	retcode, err := doUpload(tasks, b.workerCount, b.retryCount, b.isStaging, b.dryRun)
 
 	if err != nil {
 		log.Fatal(err)

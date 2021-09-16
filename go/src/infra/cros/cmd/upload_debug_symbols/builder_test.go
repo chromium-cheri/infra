@@ -22,7 +22,10 @@ import (
 // and that they are correctly handling the responses.
 // TODO(b/197010274): implement mocks and response checking.
 func TestUploadWorker(t *testing.T) {
-	mockChans := make(chan taskConfig)
+	mockChans := workChannels{
+		make(chan taskConfig, 200),
+		make(chan bool, 64),
+	}
 	err := uploadWorker(mockChans)
 
 	if err != nil {
@@ -226,10 +229,10 @@ func TestGenerateConfigs(t *testing.T) {
 		"/test4.so.sym",
 	}
 	expectedTasks := map[taskConfig]bool{
-		{"/test1.so.sym", 0, false, false}: false,
-		{"/test2.so.sym", 0, false, false}: false,
-		{"/test3.so.sym", 0, false, false}: false,
-		{"/test4.so.sym", 0, false, false}: false,
+		{"/test1.so.sym", 0, false, false, false}: false,
+		{"/test2.so.sym", 0, false, false, false}: false,
+		{"/test3.so.sym", 0, false, false, false}: false,
+		{"/test4.so.sym", 0, false, false, false}: false,
 	}
 
 	tasks := generateConfigs(mockPaths, false, false)
@@ -255,7 +258,7 @@ func TestGenerateConfigs(t *testing.T) {
 // TestDoUpload affirms that the worker design and retry model are valid.
 // TODO(b/197010274): implement mocks and response checking.
 func TestDoUpload(t *testing.T) {
-	retcode, err := doUpload([]taskConfig{}, 64, 0, false, false)
+	retcode, err := doUpload([]taskConfig{}, 64, 200, false, false)
 
 	if err != nil {
 		t.Error("error: " + err.Error())
