@@ -16,6 +16,23 @@
       "message": "friendly ping.",
       "revId": "83e62b3f9c59d1b83864595cf93279a94e96f400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ccce79_362a2ddc",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-16T22:59:46Z",
+      "side": 1,
+      "message": "This is rather unconventional.  NoEntity is an error, you can provide a way to check errors if needed.\n\nExample https://pkg.go.dev/os#pkg-variables\nhttps://pkg.go.dev/errors#Is",
+      "revId": "83e62b3f9c59d1b83864595cf93279a94e96f400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
