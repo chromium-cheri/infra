@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77127de1_27d9f6e8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-17T22:50:06Z",
+      "side": 1,
+      "message": "Use mixedCaps? errFmtStr",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 13
+      },
+      "revId": "2d3c1ff2de4ff20641a8b03af5c6af9b94c0a4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2509e6c2_e0138e83",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
         "patchSetId": 1
