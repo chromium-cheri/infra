@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fdbf92_a70f9ed2",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-17T22:07:11Z",
+      "side": 1,
+      "message": "are these necessary?",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "4c253a00ba45dce5f79a4e21f2d0adedd366e95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b613a7de_9c12791a",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-17T22:07:11Z",
+      "side": 1,
+      "message": "# # typo?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "4c253a00ba45dce5f79a4e21f2d0adedd366e95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
