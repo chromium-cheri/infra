@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "ae64c1c6b44a354c419b9a484e880b4cf10be5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417ef0c4_9fe3db41",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-17T13:21:13Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 140,
+        "startChar": 56,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "ae64c1c6b44a354c419b9a484e880b4cf10be5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
