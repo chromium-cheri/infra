@@ -39,6 +39,30 @@
       },
       "revId": "ae64c1c6b44a354c419b9a484e880b4cf10be5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8126e734_e39f7381",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-17T19:14:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417ef0c4_9fe3db41",
+      "range": {
+        "startLine": 140,
+        "startChar": 56,
+        "endLine": 140,
+        "endChar": 58
+      },
+      "revId": "ae64c1c6b44a354c419b9a484e880b4cf10be5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
