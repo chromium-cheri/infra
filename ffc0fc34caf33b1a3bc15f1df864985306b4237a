@@ -16,6 +16,24 @@
       "message": "Reword to upload-dev and switch-dev to make it more clear and consistency here.",
       "revId": "ffc0fc34caf33b1a3bc15f1df864985306b4237a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9229136_c0cf4966",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-17T18:56:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427d683a_4627d2d9",
+      "revId": "ffc0fc34caf33b1a3bc15f1df864985306b4237a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
