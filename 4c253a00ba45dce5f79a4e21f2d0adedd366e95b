@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5208315f_126d3ecf",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-17T22:26:43Z",
+      "side": 1,
+      "message": "I think so. Now that I have multiple upload and switch targets I like having visual confirmation that I, indeed, modified the correct target.",
+      "parentUuid": "31fdbf92_a70f9ed2",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "4c253a00ba45dce5f79a4e21f2d0adedd366e95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b613a7de_9c12791a",
