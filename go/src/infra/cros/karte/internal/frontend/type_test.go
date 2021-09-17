@@ -67,6 +67,17 @@ func TestConvertActionEntityToAction(t *testing.T) {
 			roundTripShouldSucceed: true,
 			shouldRoundTrip:        true,
 		},
+		{
+			name: "erorr reason",
+			in: &ActionEntity{
+				ErrorReason: "aaaa",
+			},
+			out: &kartepb.Action{
+				FailReason: "aaaa",
+			},
+			roundTripShouldSucceed: true,
+			shouldRoundTrip:        true,
+		},
 	}
 
 	for _, tt := range cases {
