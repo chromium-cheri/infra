@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fac486d_26d91b39",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-17T00:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a8bf83_c8ba21df",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "e2499530dda8243943d244f7e096326a64daf57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dc925f1_c25b69ef",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-17T00:15:30Z",
       "side": 1,
       "message": "can i ask to set name for return param so it will be easy to read.",
+      "range": {
+        "startLine": 45,
+        "startChar": 86,
+        "endLine": 45,
+        "endChar": 92
+      },
+      "revId": "e2499530dda8243943d244f7e096326a64daf57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f99791e_2a072bdd",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-17T00:25:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc925f1_c25b69ef",
       "range": {
         "startLine": 45,
         "startChar": 86,
