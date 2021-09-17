@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2782b487_9884519a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-17T21:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cca208f_f587e47b",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c881586_7f3edb9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-17T21:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d6ebdd3_5dd580ab",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33362e79_f1a3b4b6",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-16T22:45:34Z",
       "side": 1,
       "message": "Also move the original comment to here as it seems important:\n\n# N.B. Order matters here:  Encrypted stateful is loop-mounted from\n# a file in unencrypted stateful, so we don\u0027t test for errors in\n# encrypted stateful if unencrypted fails.",
+      "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261a906e_28cf10ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-17T21:47:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33362e79_f1a3b4b6",
       "revId": "c4a2519349e1e57dda285b496985aeb69c62dfe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
