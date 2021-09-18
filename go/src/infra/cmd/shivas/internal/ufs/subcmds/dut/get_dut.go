@@ -135,6 +135,16 @@ func (c *getDut) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
+	// hwid := "LARS E5K-V84-O62-Q3A-J4D"
+	id := "890d05e1-a7c0-48f1-aba3-7883f6d6eb6a"
+	host := "chromeos1-row4-rack1-host4"
+	_, err = ic.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{
+		ChromeosDeviceId: id,
+		Hostname:         host,
+	})
+	if err != nil {
+		return err
+	}
 	return utils.PrintEntities(ctx, ic, res, utils.PrintMachineLSEsJSON, printDutFull, printDutNormal,
 		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
 }
