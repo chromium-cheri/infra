@@ -2633,6 +2633,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 	configuration.UpdateDutAttribute(ctx, attr1)
 	attr2 := mockDutAttribute("attr_2", "design_list.program_id.value")
 	configuration.UpdateDutAttribute(ctx, attr2)
+	schedulableLabels := []string{"label-attr_1:test", "label-attr_2:test"}
 
 	Convey("TestGetChromeOSDevicedata", t, func() {
 		Convey("GetChromeOSDevicedata - id happy path", func() {

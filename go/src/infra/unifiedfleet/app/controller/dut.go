@@ -9,7 +9,25 @@ import (
 	"fmt"
 	"strings"
 
+	iv2api "infra/appengine/cros/lab_inventory/api/v1"
+	"infra/libs/fleet/boxster/swarming"
+	ufspb "infra/unifiedfleet/api/v1/models"
+	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
+	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
+	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
+	"infra/unifiedfleet/app/config"
+	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/model/configuration"
+	ufsds "infra/unifiedfleet/app/model/datastore"
+	"infra/unifiedfleet/app/model/inventory"
+	"infra/unifiedfleet/app/model/registration"
+	"infra/unifiedfleet/app/model/state"
+	"infra/unifiedfleet/app/util"
+	"infra/unifiedfleet/app/util/osutil"
+
 	"github.com/golang/protobuf/proto"
+	"go.chromium.org/chromiumos/config/go/payload"
+	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -17,20 +35,6 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-
-	iv2api "infra/appengine/cros/lab_inventory/api/v1"
-	ufspb "infra/unifiedfleet/api/v1/models"
-	ufsdevice "infra/unifiedfleet/api/v1/models/chromeos/device"
-	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
-	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
-	"infra/unifiedfleet/app/config"
-	"infra/unifiedfleet/app/external"
-	ufsds "infra/unifiedfleet/app/model/datastore"
-	"infra/unifiedfleet/app/model/inventory"
-	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/model/state"
-	"infra/unifiedfleet/app/util"
-	"infra/unifiedfleet/app/util/osutil"
 )
 
 const (
@@ -912,7 +916,82 @@ func getSchedulableLabels(ctx context.Context, machine *ufspb.Machine, enableBox
 	if !enableBoxsterFlag {
 		return nil, nil
 	}
-	return nil, status.Errorf(codes.Unimplemented, "getSchedulableLabels not yet implemented")
+
+	attrs, err := ListDutAttributes(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+
+	cbId, err := generateCBIdFromCrosMachine(machine)
+	if err != nil {
+		return nil, err
+	}
+
+	bundle, err := configuration.GetConfigBundle(ctx, cbId)
+	if err != nil {
+		return nil, err
+	}
+
+	labels := make([]string, 0, len(attrs))
+	for _, dutAttr := range attrs {
+		labelStr, err := getSwarmingLabelString(ctx, dutAttr, bundle)
+		if err != nil {
+			logging.Errorf(ctx, "Could not get label string for %s %s: %s", cbId, dutAttr.GetId().GetValue(), err)
+			continue
+		}
+
+		labels = append(labels, labelStr)
+	}
+
+	logging.Debugf(ctx, "UFS schedulable labels:\n %+v ", labels)
+	return labels, nil
+}
+
+// getSwarmingLabelString gets the Swarming label string based on the
+// DutAttribute ID and ConfigBundle corresponding to the DUT. The values are
+// returned as a comma-separated string: label-xxx_xxx:val1,val2,val3
+func getSwarmingLabelString(ctx context.Context, dutAttr *api.DutAttribute, bundle *payload.ConfigBundle) (string, error) {
+	dutAttrId := dutAttr.GetId().GetValue()
+	fieldPath := dutAttr.GetFieldPath()
+	if fieldPath == "" {
+		return "", status.Errorf(codes.Internal, "DutAttribute has no FieldPath")
+	}
+	logging.Debugf(ctx, "DutAttribute FieldPath: %s", fieldPath)
+
+	labelName, err := configuration.GenerateSwarmingLabelName(dutAttrId)
+	if err != nil {
+		return "", status.Errorf(codes.Internal, fmt.Sprintf("Invalid label %s: %s", dutAttrId, err))
+	}
+
+	labelStr, err := swarming.Convert(labelName, fieldPath, bundle)
+	if err != nil {
+		return "", err
+	}
+
+	return labelStr, nil
+}
+
+// generateCBIdFromCrosMachine generates a ConfigBundle ID based on the
+// reference board (board) and model of a ChromeOS Machine. The result is
+// ${board}-${model}.
+func generateCBIdFromCrosMachine(machine *ufspb.Machine) (string, error) {
+	crosMachine := machine.GetChromeosMachine()
+	if crosMachine == nil {
+		return "", status.Errorf(codes.Internal, "Invalid machine type. Not a chrome OS machine")
+	}
+
+	board := crosMachine.GetReferenceBoard()
+	if board == "" {
+		return "", status.Errorf(codes.Internal, "Empty board value")
+	}
+
+	model := crosMachine.GetModel()
+	if model == "" {
+		return "", status.Errorf(codes.Internal, "Empty model value")
+	}
+
+	return fmt.Sprintf("%s-%s", board, model), nil
+>>>>>>> b8e730569f (UFS: implement Convert library for ConfigBundles to Swarming labels)
 }
 
 func getInventoryV2Client(ctx context.Context) (external.CrosInventoryClient, error) {
