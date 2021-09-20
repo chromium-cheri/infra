@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1652297_114f043a",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/basic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-20T21:17:58Z",
+      "side": 1,
+      "message": "Ah my mistake.\n\n1. If stability is not defined for a model, then label is not set at all?\n2. If stability is set to false, then label is not set either?",
+      "parentUuid": "4ff7f100_53b56aa6",
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ed97ce1_c9bca4d1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
