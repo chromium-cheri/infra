@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee3a443_090409ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-20T21:14:26Z",
+      "side": 1,
+      "message": "+1 %nits",
+      "revId": "659845a8cd1e3b0e8ee55786d35bc77b423c6057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b400332_5a7322d0",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-20T21:14:26Z",
+      "side": 1,
+      "message": "Package ordering",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 35
+      },
+      "revId": "659845a8cd1e3b0e8ee55786d35bc77b423c6057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fd166e_50860308",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-20T21:14:26Z",
+      "side": 1,
+      "message": "What does sc stand for?",
+      "revId": "659845a8cd1e3b0e8ee55786d35bc77b423c6057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1262845f_1b81c9dd",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/device_stability.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-20T21:14:26Z",
+      "side": 1,
+      "message": "Not a marshaling error",
+      "range": {
+        "startLine": 67,
+        "startChar": 41,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "659845a8cd1e3b0e8ee55786d35bc77b423c6057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
