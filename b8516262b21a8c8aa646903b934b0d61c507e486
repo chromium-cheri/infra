@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "150946da_8b04e9ab",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/basic.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-20T21:24:34Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/3171673/1/go/src/infra/unifiedfleet/app/controller/dut.go#921\n\nI specify it here, that we only won\u0027t set it to true when someone clearly sets a model unstable. Any failures will trigger this label to True.",
+      "parentUuid": "d1652297_114f043a",
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ed97ce1_c9bca4d1",
         "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
         "patchSetId": 1
