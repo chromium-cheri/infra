@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"regexp"
 
+	"infra/appengine/weetbix/internal/bugs"
 	"infra/appengine/weetbix/internal/clustering"
 
 	"go.chromium.org/luci/common/errors"
@@ -37,6 +38,8 @@ type ClusterClient interface {
 type BugManager interface {
 	// CreateNew creates a new bug for the given cluster, returning its name.
 	CreateNew(ctx context.Context, cluster *clustering.Cluster) (string, error)
+	// Update updates the specified list of bugs.
+	Update(ctx context.Context, bugs []*bugs.BugToUpdate) error
 }
 
 // BugUpdater performs updates to Monorail bugs and BugClusters to keep them
@@ -83,16 +86,29 @@ func (b *BugUpdater) Run(ctx context.Context) error {
 		return errors.Annotate(err, "read impactful clusters").Err()
 	}
 
+	bugUpdatesBySystem := make(map[string][]*bugs.BugToUpdate)
 	var toCreateBugsFor []*clustering.Cluster
 	for _, cluster := range clusters {
 		key := clusterKey(cluster.Project, cluster.ClusterID)
 
 		// Find new bugs to create.
-		_, ok := bcByAssociatedCluster[key]
+		bc, ok := bcByAssociatedCluster[key]
 		if !ok {
 			toCreateBugsFor = append(toCreateBugsFor, cluster)
 			continue
 		}
+
+		system, bug, err := toSystemBugName(bc.Bug)
+		if err != nil {
+			// Bad bug name.
+			continue
+		}
+		bugUpdates := bugUpdatesBySystem[system]
+		bugUpdates = append(bugUpdates, &bugs.BugToUpdate{
+			BugName: bug,
+			Cluster: cluster,
+		})
+		bugUpdatesBySystem[system] = bugUpdates
 	}
 
 	bugsFiled := 0
@@ -105,6 +121,17 @@ func (b *BugUpdater) Run(ctx context.Context) error {
 			return err
 		}
 		bugsFiled++
+	}
+
+	for system, bugsToUpdate := range bugUpdatesBySystem {
+		manager, ok := b.managers[system]
+		if !ok {
+			// Unknown bug system. Skip.
+			continue
+		}
+		if err := manager.Update(ctx, bugsToUpdate); err != nil {
+			return err
+		}
 	}
 	return nil
 }

@@ -153,9 +153,28 @@ func TestRun(t *testing.T) {
 			expectFinalBugClusters()
 
 			// Further updates do nothing.
+			originalIssues := monorail.CopyIssuesStore(f)
 			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
+			So(f, monorail.ShouldResembleIssuesStore, originalIssues)
 			expectFinalBugClusters()
+
+			Convey("Changing cluster priority updates issue priority", func() {
+				issue := f.Issues[2].Issue
+				So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
+				So(monorail.IssuePriority(f.Issues[2].Issue), ShouldEqual, "3")
+
+				clusters[3].UnexpectedFailures1d = 10000
+				err = bu.Run(ctx)
+				So(err, ShouldBeNil)
+
+				So(len(f.Issues), ShouldEqual, 3)
+				issue = f.Issues[2].Issue
+				So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
+				So(monorail.IssuePriority(issue), ShouldEqual, "0")
+
+				expectFinalBugClusters()
+			})
 		})
 	})
 }

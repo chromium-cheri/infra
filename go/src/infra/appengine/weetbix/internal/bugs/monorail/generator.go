@@ -7,10 +7,13 @@ package monorail
 import (
 	"fmt"
 	"regexp"
+	"strings"
 
 	mpb "infra/monorailv2/api/v3/api_proto"
 
 	"infra/appengine/weetbix/internal/clustering"
+
+	"google.golang.org/genproto/protobuf/field_mask"
 )
 
 const (
@@ -25,8 +28,9 @@ This bug has been automatically filed by Weetbix in response to a cluster of tes
 )
 
 const (
-	restrictViewLabel = "Restrict-View-Google"
-	managedLabel      = "Weetbix-Managed"
+	manualPriorityLabel = "Weetbix-Manual-Priority"
+	restrictViewLabel   = "Restrict-View-Google"
+	managedLabel        = "Weetbix-Managed"
 )
 
 const (
@@ -41,6 +45,9 @@ const (
 // whitespaceRE matches blocks of whitespace, including new lines tabs and
 // spaces.
 var whitespaceRE = regexp.MustCompile(`[ \t\n]+`)
+
+// priorityRE matches chromium monorail priority values.
+var priorityRE = regexp.MustCompile(`^Pri-([0123])$`)
 
 // AutomationUsers are the identifiers of Weetbix automation users in monorail.
 var AutomationUsers = []string{
@@ -81,6 +88,142 @@ func PrepareNew(cluster *clustering.Cluster) *mpb.MakeIssueRequest {
 		Description: bugDescription(cluster),
 		NotifyType:  mpb.NotifyType_NO_NOTIFICATION,
 	}
+}
+
+// NeedsUpdate determines if the bug for the given cluster needs to be updated.
+func NeedsUpdate(cluster *clustering.Cluster, issue *mpb.Issue) bool {
+	// Bugs must have restrict view label to be updated.
+	if !hasLabel(issue, restrictViewLabel) {
+		return false
+	}
+	if hasLabel(issue, manualPriorityLabel) {
+		return false
+	}
+	return clusterPriority(cluster) != IssuePriority(issue)
+}
+
+// MakeUpdate prepares an updated for the bug associated with a given cluster.
+// Must ONLY be called if NeedsUpdate(...) returns true.
+func MakeUpdate(cluster *clustering.Cluster, issue *mpb.Issue, comments []*mpb.Comment) *mpb.ModifyIssuesRequest {
+	if hasManuallySetPriority(comments) {
+		// We were not the last to update the priority of this issue.
+		// Set the 'manually controlled priority' label to reflect
+		// the state of this bug and avoid further attempts to update.
+		return &mpb.ModifyIssuesRequest{
+			Deltas: []*mpb.IssueDelta{
+				{
+					Issue: &mpb.Issue{
+						Name: issue.Name,
+						Labels: []*mpb.Issue_LabelValue{{
+							Label: manualPriorityLabel,
+						}},
+					},
+					UpdateMask: &field_mask.FieldMask{
+						Paths: []string{"labels"},
+					},
+				},
+			},
+			NotifyType:     mpb.NotifyType_NO_NOTIFICATION,
+			CommentContent: fmt.Sprintf("The bug priority has been manually set. To re-enable automatic priority updates by Weetbix, remove the %s label.", manualPriorityLabel),
+		}
+	}
+	// We were the last to update the bug priority.
+	// Apply the priority update.
+	return &mpb.ModifyIssuesRequest{
+		Deltas: []*mpb.IssueDelta{
+			{
+				Issue: &mpb.Issue{
+					Name: issue.Name,
+					FieldValues: []*mpb.FieldValue{
+						{
+							Field: priorityFieldName,
+							Value: clusterPriority(cluster),
+						},
+					},
+				},
+				UpdateMask: &field_mask.FieldMask{
+					Paths: []string{"field_values"},
+				},
+			},
+		},
+		NotifyType:     mpb.NotifyType_NO_NOTIFICATION,
+		CommentContent: "The impact of this bug's test failures has changed. Weetbix has adjusted the bug priority.",
+	}
+}
+
+// hasManuallySetPriority returns whether the the given issue has a manually
+// controlled priority, based on its comments.
+func hasManuallySetPriority(comments []*mpb.Comment) bool {
+	// Example comment showing a user changing priority:
+	// {
+	// 	name: "projects/chromium/issues/915761/comments/1"
+	// 	state: ACTIVE
+	// 	type: COMMENT
+	// 	commenter: "users/2627516260"
+	// 	create_time: {
+	// 	  seconds: 1632111572
+	// 	}
+	// 	amendments: {
+	// 	  field_name: "Labels"
+	// 	  new_or_delta_value: "Pri-1"
+	// 	}
+	// }
+	hasManuallySetPriority := false
+	for _, c := range comments {
+		isManualPriorityUpdate := false
+		isRevertToAutomaticPriority := false
+		for _, a := range c.Amendments {
+			if a.FieldName == "Labels" {
+				deltaLabels := strings.Split(a.NewOrDeltaValue, " ")
+				for _, lbl := range deltaLabels {
+					if lbl == "-"+manualPriorityLabel {
+						isRevertToAutomaticPriority = true
+					}
+					if priorityRE.MatchString(lbl) {
+						if !isAutomationUser(c.Commenter) {
+							isManualPriorityUpdate = true
+						}
+					}
+				}
+			}
+		}
+		if isManualPriorityUpdate {
+			hasManuallySetPriority = true
+		}
+		if isRevertToAutomaticPriority {
+			hasManuallySetPriority = false
+		}
+	}
+	return hasManuallySetPriority
+}
+
+func isAutomationUser(user string) bool {
+	for _, u := range AutomationUsers {
+		if u == user {
+			return true
+		}
+	}
+	return false
+}
+
+// hasLabel returns whether the bug the specified label.
+func hasLabel(issue *mpb.Issue, label string) bool {
+	for _, l := range issue.Labels {
+		if l.Label == label {
+			return true
+		}
+	}
+	return false
+}
+
+// IssuePriority returns the priority of the given issue.
+func IssuePriority(issue *mpb.Issue) string {
+	for _, fv := range issue.FieldValues {
+		if fv.Field == priorityFieldName {
+			return fv.Value
+		}
+	}
+	return ""
 }
 
 // bugDescription returns the description that should be used when creating
