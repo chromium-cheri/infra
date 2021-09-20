@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea01d262_8dc7fbf1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-20T18:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956b1ca1_25580906",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "68cb57c2747efffbca3457b5d758791f3ba6df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aa7e5e6_bcc3a6ff",
@@ -81,6 +105,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9718a4cc_34086b4c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-20T18:29:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa3cff3d_5809cdfd",
+      "revId": "68cb57c2747efffbca3457b5d758791f3ba6df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641a5b1c_5c3564d4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-20T18:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aa7e5e6_bcc3a6ff",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 48
+      },
+      "revId": "68cb57c2747efffbca3457b5d758791f3ba6df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51538d5_3804da91",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c5bb6f_4aa40714",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-20T18:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51538d5_3804da91",
+      "range": {
+        "startLine": 366,
+        "startChar": 22,
+        "endLine": 366,
+        "endChar": 50
+      },
+      "revId": "68cb57c2747efffbca3457b5d758791f3ba6df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d713241_9fb672ee",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-09-17T22:04:54Z",
       "side": 1,
       "message": "Be consistent/conscious of the errors you return.  This error is a gRPC error, which includes a gRPC status code.  The other return statements here do not return gRPC errors.\n\nYou should add gRPC status codes at a consistent layer in the code.  If they\u0027re being added in functions in this package, the function comments should document that explicitly, and all of the functions in this package should do that consistently.\n\nThe \"default\" would be to only add gRPC status codes at the top handler method level, in the frontend.  For some things, there may no longer be enough context to identify the right status code to add at that level, so you would either return introspectable errors up to the top level to translate into gRPC status codes, or attach the gRPC status codes directly at the lower levels to skip the translation.  For the latter case, the point about being consistent and explicit applies.",
+      "range": {
+        "startLine": 369,
+        "startChar": 14,
+        "endLine": 369,
+        "endChar": 27
+      },
+      "revId": "68cb57c2747efffbca3457b5d758791f3ba6df45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46508379_a3b51f51",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-20T18:29:02Z",
+      "side": 1,
+      "message": "Currently, Karte uses GRPC error codes everywhere it makes sense to reflect semantic information about the error it encountered. (for example, `codes.InvalidArgument` consistently means invalid information from a user-derived source (even if it\u0027s indirect)).\n\nBased on this comment, I\u0027ve decided to rework the way errors are handled in Karte. Details are in bug #200578943 and the first CL to address this is here: https://chromium-review.googlesource.com/c/infra/infra/+/3171200.\n\nSince updating the error handling is non-local fix, I will add a TODO for this CL specifically and address it in a different group of CLs.",
+      "parentUuid": "0d713241_9fb672ee",
       "range": {
         "startLine": 369,
         "startChar": 14,
