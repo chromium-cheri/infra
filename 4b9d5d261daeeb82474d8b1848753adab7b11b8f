@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754c88e6_789e559c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-20T19:15:50Z",
+      "side": 1,
+      "message": "nit: inline?",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bca47c3_476f621e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-20T19:15:50Z",
+      "side": 1,
+      "message": "nit: return name and error?",
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847c5f2c_a240320a",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-20T19:15:50Z",
+      "side": 1,
+      "message": "Naming nit: CreateBug or NewBug?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd50554f_772313b9",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-20T19:15:50Z",
+      "side": 1,
+      "message": "why do we need restrict view to googlers only?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2c9193_0e43f28e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/monorail.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-20T19:15:50Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
