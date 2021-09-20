@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"testing"
 
-	"infra/appengine/weetbix/internal/bugs"
+	"infra/appengine/weetbix/internal/bugs/monorail"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/testutil"
 
@@ -23,10 +23,11 @@ func TestRun(t *testing.T) {
 	Convey("Run bug updates", t, func() {
 		setBugClusters(ctx, nil)
 
-		f := &bugs.FakeIssuesClient{
+		f := &monorail.FakeIssuesStore{
 			NextID: 100,
 		}
-		mc, err := bugs.NewMonorailClient(bugs.UseFakeIssuesClient(ctx, f), "myhost")
+		user := monorail.AutomationUsers[0]
+		mc, err := monorail.NewClient(monorail.UseFakeIssuesClient(ctx, f, user), "myhost")
 		So(err, ShouldBeNil)
 
 		clusters := []*clustering.Cluster{
@@ -39,7 +40,9 @@ func TestRun(t *testing.T) {
 			clusters: clusters,
 		}
 
-		ig := bugs.NewIssueGenerator("reporter@google.com")
+		mgrs := make(map[string]BugManager)
+		mgrs["monorail"] = monorail.NewBugManager(mc)
+
 		thres := clustering.ImpactThresholds{
 			UnexpectedFailures1d: 10,
 			UnexpectedFailures3d: 30,
@@ -47,7 +50,7 @@ func TestRun(t *testing.T) {
 		}
 
 		Convey("With no impactful clusters", func() {
-			bu := NewBugUpdater(mc, cc, ig, thres)
+			bu := NewBugUpdater(mgrs, cc, thres)
 			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
 
@@ -63,7 +66,7 @@ func TestRun(t *testing.T) {
 			clusters[1].ExampleFailureReason = bigquery.NullString{StringVal: "Test failure reason.", Valid: true}
 
 			test := func() {
-				bu := NewBugUpdater(mc, cc, ig, thres)
+				bu := NewBugUpdater(mgrs, cc, thres)
 				err = bu.Run(ctx)
 				So(err, ShouldBeNil)
 
@@ -78,9 +81,8 @@ func TestRun(t *testing.T) {
 					},
 				})
 				So(len(f.Issues), ShouldEqual, 1)
-				So(f.Issues[0].Name, ShouldEqual, "projects/chromium/issues/100")
-				So(f.Issues[0].Reporter, ShouldEqual, "reporter@google.com")
-				So(f.Issues[0].Summary, ShouldContainSubstring, "Test failure reason.")
+				So(f.Issues[0].Issue.Name, ShouldEqual, "projects/chromium/issues/100")
+				So(f.Issues[0].Issue.Summary, ShouldContainSubstring, "Test failure reason.")
 			}
 			Convey("1d unexpected failures", func() {
 				clusters[1].UnexpectedFailures1d = 10
@@ -96,7 +98,7 @@ func TestRun(t *testing.T) {
 			})
 		})
 		Convey("With multiple clusters above impact thresold", func() {
-			expectBugs := func(count int) {
+			expectBugClusters := func(count int) {
 				bugClusters, err := ReadActive(span.Single(ctx))
 				So(err, ShouldBeNil)
 				So(len(bugClusters), ShouldEqual, count)
@@ -106,46 +108,73 @@ func TestRun(t *testing.T) {
 			clusters[2].UnexpectedFailures3d = 30
 			clusters[3].UnexpectedFailures7d = 70
 
-			bu := NewBugUpdater(mc, cc, ig, thres)
+			bu := NewBugUpdater(mgrs, cc, thres)
 			// Limit to one bug filed each time, so that
 			// we test change throttling.
 			bu.MaxBugsFiledPerRun = 1
 
 			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
-			expectBugs(1)
+			expectBugClusters(1)
 
 			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
-			expectBugs(2)
+			expectBugClusters(2)
 
 			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
 
-			// Check final set of bugs is as expected.
-			bugClusters, err := ReadActive(span.Single(ctx))
+			expectFinalBugClusters := func() {
+				// Check final set of bugs is as expected.
+				bugClusters, err := ReadActive(span.Single(ctx))
+				So(err, ShouldBeNil)
+				So(bugClusters, ShouldResemble, []*BugCluster{
+					{
+						Project:             "chromium",
+						Bug:                 "monorail/chromium/100",
+						AssociatedClusterID: clusterID(1),
+						IsActive:            true,
+					},
+					{
+						Project:             "chromium",
+						Bug:                 "monorail/chromium/101",
+						AssociatedClusterID: clusterID(2),
+						IsActive:            true,
+					},
+					{
+						Project:             "chromium",
+						Bug:                 "monorail/chromium/102",
+						AssociatedClusterID: clusterID(3),
+						IsActive:            true,
+					},
+				})
+				So(len(f.Issues), ShouldEqual, 3)
+			}
+			expectFinalBugClusters()
+
+			// Further updates do nothing.
+			originalIssues := monorail.CopyIssuesStore(f)
+			err = bu.Run(ctx)
 			So(err, ShouldBeNil)
-			So(bugClusters, ShouldResemble, []*BugCluster{
-				{
-					Project:             "chromium",
-					Bug:                 "monorail/chromium/100",
-					AssociatedClusterID: clusterID(1),
-					IsActive:            true,
-				},
-				{
-					Project:             "chromium",
-					Bug:                 "monorail/chromium/101",
-					AssociatedClusterID: clusterID(2),
-					IsActive:            true,
-				},
-				{
-					Project:             "chromium",
-					Bug:                 "monorail/chromium/102",
-					AssociatedClusterID: clusterID(3),
-					IsActive:            true,
-				},
+			So(f, monorail.ShouldResembleIssuesStore, originalIssues)
+			expectFinalBugClusters()
+
+			Convey("Changing cluster priority updates issue priority", func() {
+				issue := f.Issues[2].Issue
+				So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
+				So(monorail.IssuePriority(f.Issues[2].Issue), ShouldEqual, "3")
+
+				clusters[3].UnexpectedFailures1d = 10000
+				err = bu.Run(ctx)
+				So(err, ShouldBeNil)
+
+				So(len(f.Issues), ShouldEqual, 3)
+				issue = f.Issues[2].Issue
+				So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
+				So(monorail.IssuePriority(issue), ShouldEqual, "0")
+
+				expectFinalBugClusters()
 			})
-			So(len(f.Issues), ShouldEqual, 3)
 		})
 	})
 }
