@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e11834_087a7588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "sorry for many comments",
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7b1dfa_f83ab269",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "no period please",
+      "range": {
+        "startLine": 157,
+        "startChar": 49,
+        "endLine": 157,
+        "endChar": 50
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7e4a3e_d242512e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 161,
+        "startChar": 49,
+        "endLine": 161,
+        "endChar": 51
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4203064f_bbd7f5cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "isBatteryExpected as this function just check what is the value in data provided from inventory\n\nplease update error message accordantly",
+      "range": {
+        "startLine": 170,
+        "startChar": 5,
+        "endLine": 170,
+        "endChar": 33
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45dda74_3a337cc1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "`is battery expected: battery is not expected`",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 128
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e42141_5695d3da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 181,
+        "startChar": 46,
+        "endLine": 181,
+        "endChar": 47
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281a490c_ce1a89e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "same, please look others",
+      "range": {
+        "startLine": 185,
+        "startChar": 46,
+        "endLine": 185,
+        "endChar": 47
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f21180_1bdcf8b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "which condition tells that you expect it?",
+      "range": {
+        "startLine": 188,
+        "startChar": 66,
+        "endLine": 188,
+        "endChar": 104
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88159438_0e766ca4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "please look to the condition here again https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d216",
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95df5bf9_5b71d05f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "`** holds info from power_supply_info.`",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5ef3e7_fe1b6313",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "nit: just though to match the name powerSupplyInfo",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3c050e_ae4d80c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "nit: extra space, i think",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b862bb51_0fd044c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "I think we talk offline. the better name is `ACOnline`",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c45a74_dc66d38d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "i think this one is redundant as you can use last error to trigger. less error will be easier to read",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 103
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2697132f_c2bbc5c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "`no ac info found`",
+      "range": {
+        "startLine": 61,
+        "startChar": 43,
+        "endLine": 61,
+        "endChar": 102
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7a4159_3f8be49d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 123
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cbbcff_ef932076",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T16:22:28Z",
+      "side": 1,
+      "message": "nit: `Wrong Data when fields present out of device scope`",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
