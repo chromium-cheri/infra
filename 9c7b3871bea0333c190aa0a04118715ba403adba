@@ -33,6 +33,24 @@
       "message": "Remove TODO?",
       "revId": "9c7b3871bea0333c190aa0a04118715ba403adba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53df1d5f_b26681f2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-20T18:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76643315_ffad310a",
+      "revId": "9c7b3871bea0333c190aa0a04118715ba403adba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
