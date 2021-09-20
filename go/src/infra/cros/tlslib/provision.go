@@ -243,7 +243,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 
 	if err := s.lroMgr.SetResult(opName, &tls.ProvisionDutResponse{}); err != nil {
-		log.Printf("provision: failed to set Opertion result, %s", err)
+		log.Printf("provision: failed to set Operation result, %s", err)
 	}
 
 	// Remove the provisionFailed marker as provisioning stateful is skipped if OS
