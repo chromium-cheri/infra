@@ -16,6 +16,53 @@
       "message": "+andrew for checking whether we expose the stability correctly (true for most models, only false when stability is clearly specified)",
       "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed97ce1_c9bca4d1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-09-20T20:24:00Z",
+      "side": 1,
+      "message": "Seems cleaner to check for the error before you return `false, nil`. I.e. if there is an error, we shouldn\u0027t mark the device unstable.",
+      "range": {
+        "startLine": 921,
+        "startChar": 11,
+        "endLine": 921,
+        "endChar": 15
+      },
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd70169_6821e20b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-09-20T20:24:00Z",
+      "side": 1,
+      "message": "\u003e \"Retrun\" is a possible misspelling of \"Return\".\n\nPlease fix.",
+      "parentUuid": "e5eeefe7_fc1441bc",
+      "range": {
+        "startLine": 921,
+        "startChar": 4,
+        "endLine": 921,
+        "endChar": 10
+      },
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
