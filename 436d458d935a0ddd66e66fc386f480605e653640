@@ -384,6 +384,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e295b04_e3e5e985",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-20T22:25:03Z",
+      "side": 1,
+      "message": "if battery is 50% but charging we are good to say that is ok as DUT will be charging and reach required level\n\nit always `if 1 and 2 then {body}`",
+      "parentUuid": "5b562cf8_1a6c95b6",
+      "revId": "436d458d935a0ddd66e66fc386f480605e653640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95df5bf9_5b71d05f",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
         "patchSetId": 19
