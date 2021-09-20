@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1146c2cf_ba165cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "LGTM after the current comments.",
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649cf92d_08c7d23a",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "nit: imageloaderLacrosRootComponentPath or similar",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668d6209_0e9df159",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "Use MustCompile: ref https://pkg.go.dev/regexp#MustCompile",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a62e7e_e6e99554",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "Compile outside of function so it happens once.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af374a3a_0335a2c2",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "as per other comment. ditto below call too.",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 39
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d009a06_3f91eb3b",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-20T22:59:36Z",
+      "side": 1,
+      "message": "Why take these variable if it\u0027s called on provisionLacrosState which holds the values?",
+      "range": {
+        "startLine": 316,
+        "startChar": 69,
+        "endLine": 316,
+        "endChar": 106
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
