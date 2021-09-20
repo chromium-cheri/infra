@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68af2739_fa7b0c2b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-20T23:27:50Z",
+      "side": 1,
+      "message": "Not needed?",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 45
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754c88e6_789e559c",
         "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/cron.go",
         "patchSetId": 3
@@ -66,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b70490f2_f3bfa89b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-20T23:27:50Z",
+      "side": 1,
+      "message": "optional: is it better to use a constant for this rather than repeating the string in a few different files?",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd50554f_772313b9",
         "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
         "patchSetId": 3
@@ -77,6 +123,30 @@
       "writtenOn": "2021-09-20T19:15:50Z",
       "side": 1,
       "message": "why do we need restrict view to googlers only?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b58583_38e9838e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-20T23:27:50Z",
+      "side": 1,
+      "message": "it was part of the security review https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1245877\n\nIt may not be necessary in the future based on the content of the bugs, however we would need to go back to security review once the bug contents are stable and not likely to change.",
+      "parentUuid": "fd50554f_772313b9",
       "range": {
         "startLine": 28,
         "startChar": 22,
