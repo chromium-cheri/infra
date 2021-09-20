@@ -18,16 +18,17 @@ import (
 	"go.chromium.org/luci/server/auth"
 )
 
-var testMonorailClientKey = "used in tests only for setting the monorail client test double"
+var TestMonorailClientKey = "used in tests only for setting the monorail client test double"
 
 func newClient(ctx context.Context, host string) (mpb.IssuesClient, error) {
-	if testClient, ok := ctx.Value(&testMonorailClientKey).(mpb.IssuesClient); ok {
+	if testClient, ok := ctx.Value(&TestMonorailClientKey).(mpb.IssuesClient); ok {
 		return testClient, nil
 	}
 
 	// Reference: go/dogfood-monorail-v3-api
 	apiHost := fmt.Sprintf("api-dot-%v", host)
 	audience := fmt.Sprintf("https://%v", host)
+
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithIDTokenAudience(audience))
 	if err != nil {
 		return nil, err
@@ -111,5 +112,8 @@ func (c *Client) GetIssues(ctx context.Context, names []string) ([]*mpb.Issue, e
 // description.
 func (c *Client) MakeIssue(ctx context.Context, req *mpb.MakeIssueRequest) (*mpb.Issue, error) {
 	issue, err := c.client.MakeIssue(ctx, req)
+	if err != nil {
+		return nil, errors.Annotate(err, "MakeIssue").Err()
+	}
 	return issue, err
 }
