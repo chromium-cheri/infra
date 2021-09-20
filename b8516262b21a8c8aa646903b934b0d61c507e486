@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bb1ea0_df233a3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-20T20:02:56Z",
+      "side": 1,
+      "message": "+andrew for checking whether we expose the stability correctly (true for most models, only false when stability is clearly specified)",
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
