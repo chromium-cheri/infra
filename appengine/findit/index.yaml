@@ -491,6 +491,13 @@ indexes:
   - name: is_active
   - name: gerrit_hashtag
 
+- kind: CoverageReportModifier
+  properties:
+  - name: is_active
+  - name: project
+  - name: server_host
+  - name: reference_commit
+
 # For Flake report
 - kind: ComponentFlakinessReport
   properties:
