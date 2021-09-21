@@ -16,6 +16,23 @@
       "message": "Please take a look one more time before i will merge. \n\nI am skipping verification as we did not rebooted. If that is ok then i will proceed with merge,",
       "revId": "cbc8ffa8b7921d2f540b1efd2384973bbb1b5c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f14d15_620db7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-21T18:55:33Z",
+      "side": 1,
+      "message": "Rubber stamp LGTM",
+      "revId": "cbc8ffa8b7921d2f540b1efd2384973bbb1b5c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
