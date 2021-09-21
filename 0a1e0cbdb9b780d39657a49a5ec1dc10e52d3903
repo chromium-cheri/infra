@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0818722c_7bc0abe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-21T18:49:26Z",
+      "side": 1,
+      "message": "Note: This still needs to undergo some final testing, which will be easier once this is submitted and new vpython builds run. Nothing aside from some canaries should be using the \"latest\" version of vpython, so I don\u0027t expect this to break anything immediately.",
+      "revId": "0a1e0cbdb9b780d39657a49a5ec1dc10e52d3903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
