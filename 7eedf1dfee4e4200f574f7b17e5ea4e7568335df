@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b97fd5e_52dea945",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T02:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098a6435_55cbf1a3",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d606aa7b_8f8384ed",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T00:45:50Z",
       "side": 1,
       "message": "This is effectively unused, recommend delete",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152df604_90e90548",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T02:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d606aa7b_8f8384ed",
       "range": {
         "startLine": 50,
         "startChar": 3,
