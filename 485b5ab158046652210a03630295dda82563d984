@@ -16,6 +16,24 @@
       "message": "Also add t.Parallel()?",
       "revId": "485b5ab158046652210a03630295dda82563d984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e2b1c7_775f5961",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:21:06Z",
+      "side": 1,
+      "message": "This hits Spanner emulator so I don\u0027t think it can be Parallelised.\n\nOn SpannerTestContext():\n\u003e Tests that use Spanner must not call t.Parallel().",
+      "parentUuid": "7e1ab8e5_e4fd490c",
+      "revId": "485b5ab158046652210a03630295dda82563d984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
