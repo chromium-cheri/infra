@@ -46,6 +46,30 @@
       },
       "revId": "95f9db2e9fd163f5442e3b07cd809f4960ab975b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556d7201_564a119a",
+        "filename": "go/src/infra/cros/internal/testorchestrator/build_directory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1396774
+      },
+      "writtenOn": "2021-09-21T16:58:29Z",
+      "side": 1,
+      "message": "Yeah it\u0027s...not awesome so they added filepath.Join",
+      "parentUuid": "33b3f68e_675da0df",
+      "range": {
+        "startLine": 43,
+        "startChar": 58,
+        "endLine": 43,
+        "endChar": 68
+      },
+      "revId": "95f9db2e9fd163f5442e3b07cd809f4960ab975b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
