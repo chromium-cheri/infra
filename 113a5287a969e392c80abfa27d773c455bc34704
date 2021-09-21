@@ -111,6 +111,30 @@
       },
       "revId": "113a5287a969e392c80abfa27d773c455bc34704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56df6f28_bb632d21",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-21T22:54:26Z",
+      "side": 1,
+      "message": "ok I see, be aware of that once we migrate to boxster, all of your scheduling labels need to be exposed to boxster: go/boxster-lab-labels\n\nBefore I thought there\u0027re only 1-2 field to expose so it\u0027s pretty easy to migrate them to boxster. But as this CL indicates, that the structure here is complicated, in order to make all of them applicable to swarming, further you need to make sure all of them are stored in boxster or inventory system. you could sync with smcallis@ about the required boxster setup for your labels.\n\nFor configs you save in inventory system, as the structure here is pretty complicated, if you want to update it manually through cmd, it\u0027s only possible to do a json update (may be hard to support plain parameters update as too many fields need to be updated here). If some of them are needed to be updated from repair/deploy job, please check with otabek@.",
+      "parentUuid": "09e80ede_eaed0771",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 43
+      },
+      "revId": "113a5287a969e392c80abfa27d773c455bc34704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
