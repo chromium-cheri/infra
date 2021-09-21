@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170e5b17_6026ee16",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T23:11:33Z",
+      "side": 1,
+      "message": "\u003e \"Creat\" is a possible misspelling of \"Create\".\n\nPlease fix.",
+      "parentUuid": "afab00ff_6c3d29c6",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "d9248983f3dfbcbe2d098e368a461902622cfca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581105b4_86a041a2",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T23:11:33Z",
+      "side": 1,
+      "message": "\u003e \"Creat\" is a possible misspelling of \"Create\".\n\nThis is fixed now. Thank you, Tricium (dev).",
+      "parentUuid": "afab00ff_6c3d29c6",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "d9248983f3dfbcbe2d098e368a461902622cfca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
