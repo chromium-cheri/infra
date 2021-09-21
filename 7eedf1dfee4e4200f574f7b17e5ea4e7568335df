@@ -110,6 +110,24 @@
       "message": "Can be parallel?  Remember to bind tt per loop",
       "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e84f2e_73476436",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T02:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5b44a3_685591a0",
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
