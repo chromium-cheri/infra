@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0264e41_27e945b2",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-21T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649cf92d_08c7d23a",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668d6209_0e9df159",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4161d455_f26b6462",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-21T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668d6209_0e9df159",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefe3559_4806177d",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-21T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a62e7e_e6e99554",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 42
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af374a3a_0335a2c2",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6886193e_de85c608",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-21T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af374a3a_0335a2c2",
+      "range": {
+        "startLine": 158,
+        "startChar": 23,
+        "endLine": 158,
+        "endChar": 39
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d009a06_3f91eb3b",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-20T22:59:36Z",
       "side": 1,
       "message": "Why take these variable if it\u0027s called on provisionLacrosState which holds the values?",
+      "range": {
+        "startLine": 316,
+        "startChar": 69,
+        "endLine": 316,
+        "endChar": 106
+      },
+      "revId": "ff43910bc87169654db8b7563e19301719b5ed1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b41358c_434f4f93",
+        "filename": "go/src/infra/cros/tlslib/provision_state_lacros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1507611
+      },
+      "writtenOn": "2021-09-21T15:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d009a06_3f91eb3b",
       "range": {
         "startLine": 316,
         "startChar": 69,
