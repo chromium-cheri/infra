@@ -34,7 +34,7 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 		return nil, status.Errorf(codes.InvalidArgument, "create action: action is nil")
 	}
 	logging.Infof(ctx, "Creating action of kind %q", req.GetAction().GetKind())
-	actionEntity, err := ConvertActionToActionEntity(req.GetAction())
+	actionEntity, err := convertActionToActionEntity(req.GetAction())
 	if err != nil {
 		logging.Errorf(ctx, "error converting action: %s", err)
 		return nil, errors.Annotate(err, "create action").Err()
@@ -54,7 +54,7 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 	if req.GetObservation() == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "create observation: observation is nil")
 	}
-	observationEntity, err := ConvertObservationToObservationEntity(req.GetObservation())
+	observationEntity, err := convertObservationToObservationEntity(req.GetObservation())
 	if err != nil {
 		return nil, errors.Annotate(err, "create observation").Err()
 	}
