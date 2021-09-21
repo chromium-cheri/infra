@@ -16,6 +16,52 @@
       "message": "friendly ping",
       "revId": "38ccb41a6c08c7807257e61489ce769361ddd77c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd93ff93_6e350f87",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:42:00Z",
+      "side": 1,
+      "message": "why we need to keep it separate https://source.corp.google.com/chromium_infra/go/src/infra/cros/karte/api/action.proto;l\u003d30\n\nwhy we cannot have it inside local action instance and keep it there?",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "38ccb41a6c08c7807257e61489ce769361ddd77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70780ef_0b5f9e48",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:42:00Z",
+      "side": 1,
+      "message": "is action name is token?",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "38ccb41a6c08c7807257e61489ce769361ddd77c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
