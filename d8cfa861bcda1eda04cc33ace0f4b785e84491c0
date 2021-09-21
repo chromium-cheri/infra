@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e526b615_f34e8cef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:06:39Z",
+      "side": 1,
+      "message": "eh, doing this in recipes, esp. testing, is indeed hard. 👍 for pulling it off.",
+      "revId": "d8cfa861bcda1eda04cc33ace0f4b785e84491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431ca1fe_3c03406e",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:06:39Z",
+      "side": 1,
+      "message": "is this /root guaranteed to be the same as /root below? if so, i don\u0027t grok why.\nif yes, i\u0027d mark it root2 on L206.",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "d8cfa861bcda1eda04cc33ace0f4b785e84491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b062ea_cc9fcb92",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:06:39Z",
+      "side": 1,
+      "message": "\u003cplaceholder for totally ripping on you for using for...else\u003e 😊",
+      "range": {
+        "startLine": 267,
+        "startChar": 8,
+        "endLine": 267,
+        "endChar": 13
+      },
+      "revId": "d8cfa861bcda1eda04cc33ace0f4b785e84491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886142af_8fce7e7b",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T23:06:39Z",
+      "side": 1,
+      "message": "😳",
+      "revId": "d8cfa861bcda1eda04cc33ace0f4b785e84491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
