@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb107210_286db992",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T20:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e551db73_2779f6e5",
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe58564_e38a8d23",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4d88c3_7c7f8f57",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T20:45:00Z",
+      "side": 1,
+      "message": "I don\u0027t want to make the name shorter. The conversion functions currently follow the convention `ConvertTypeXToTypeY` and I don\u0027t want to break this because the naming scheme is predictable.\n\nThe visibility change is located here:\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3174081",
+      "parentUuid": "cbe58564_e38a8d23",
+      "range": {
+        "startLine": 110,
+        "startChar": 25,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3804018_80ff3517",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-09-21T00:35:10Z",
       "side": 1,
       "message": "Suggest testing the set* function specifically to test the copying logic.\n\nLooks like you aren\u0027t really testing the masking here.",
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b3d63a_f083a507",
+        "filename": "go/src/infra/cros/karte/internal/frontend/update_action_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T20:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3804018_80ff3517",
       "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
