@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098a6435_55cbf1a3",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:45:50Z",
+      "side": 1,
+      "message": "comment: For \"control\" fields in case tests like this, it\u0027s conventional to split into entirely separate tests to avoid the temptation of making an ubertest with multiple control flags, making it hard to understand what each test case is doing. \n\nHere the consequent isn\u0027t an issue, but following convention is nice all the same.",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d606aa7b_8f8384ed",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:45:50Z",
+      "side": 1,
+      "message": "This is effectively unused, recommend delete",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5b44a3_685591a0",
+        "filename": "go/src/infra/cros/karte/internal/frontend/type_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:45:50Z",
+      "side": 1,
+      "message": "Can be parallel?  Remember to bind tt per loop",
+      "revId": "7eedf1dfee4e4200f574f7b17e5ea4e7568335df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
