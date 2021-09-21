@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adadbe3_252f67d1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:48:03Z",
+      "side": 1,
+      "message": "Should rename internal entity field to match?  While our internal entity doesn\u0027t have to match the public Action, should be the same if there\u0027s no reason not to.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8eadcebcae90cf209a4615b87aaf71c4d17c59d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
