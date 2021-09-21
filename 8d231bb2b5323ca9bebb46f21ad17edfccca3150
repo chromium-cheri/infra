@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072822aa_5359b528",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "nit: cluster or clusterSummary ?\n\nNormally methods in go shouldn\u0027t start with \"get\" unless the underlying concept is\nabout get (e.g. HTTP GET). While this method is servicing a HTTP GET request, this \u0027get\u0027 reads to me like the non-HTTP specific term. (Other methods above servicing GETs do not contain the word \u0027get\u0027.)",
+      "range": {
+        "startLine": 187,
+        "startChar": 20,
+        "endLine": 187,
+        "endChar": 30
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c1fb83_99e575d1",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "nit: random whitespace here, and below",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 8
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c7993b_c8006a38",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "optional: It might be nicer to do this merging on the server-side. That would also stop the unnecessary/repeated transfer of the test names with every additional metric.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 34
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2066d226_d773253d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "I\u0027m not the front-end expert, but is there a better way to make clicking this row take us to cluster details that does not involve us repeating this for every cell?",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 82
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9505732_f23445e7",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "nit: it might be nicer if this was \u0027TestName\u0027 but if it is too hard to fix I am OK leaving it as-is (given the limited expected lifetime of this code).",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c11091_4cad0ca0",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "nit: Technically this is not proper go-style, it should be NumFails. If too hard to fix, see above.",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b8c83d_4171476a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/bigquery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T07:53:13Z",
+      "side": 1,
+      "message": "nit: cluster?",
+      "range": {
+        "startLine": 171,
+        "startChar": 45,
+        "endLine": 171,
+        "endChar": 53
+      },
+      "revId": "8d231bb2b5323ca9bebb46f21ad17edfccca3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
