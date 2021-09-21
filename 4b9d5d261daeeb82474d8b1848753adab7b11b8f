@@ -316,6 +316,30 @@
       },
       "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e165d5c_c5cc48b5",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/monorail.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T19:37:03Z",
+      "side": 1,
+      "message": "I think the logs should have the stracktrace, so such annotation is unnecessary.",
+      "parentUuid": "1e2df685_c05d3563",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
