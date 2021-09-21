@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1b4c06_4792a5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:35:10Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e551db73_2779f6e5",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:35:10Z",
+      "side": 1,
+      "message": "nit: Move this closer to where it\u0027s called, per style recommendations (and in practice, I find that helpers like this don\u0027t tend to become general enough where they should be organized closer to the \"parent\" type.",
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe58564_e38a8d23",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:35:10Z",
+      "side": 1,
+      "message": "tangent: ConvertActionToEntity?\n\ntangent: do all of these functions need to be exported?  Doesn\u0027t seem like anyone should be importing the frontend package, besides just for the frontend/handler type",
+      "range": {
+        "startLine": 110,
+        "startChar": 25,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3804018_80ff3517",
+        "filename": "go/src/infra/cros/karte/internal/frontend/update_action_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-09-21T00:35:10Z",
+      "side": 1,
+      "message": "Suggest testing the set* function specifically to test the copying logic.\n\nLooks like you aren\u0027t really testing the masking here.",
+      "revId": "637a5757fb250d9dc0008cb75f89961e63adf625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
