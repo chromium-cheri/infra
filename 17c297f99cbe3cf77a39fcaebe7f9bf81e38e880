@@ -16,6 +16,24 @@
       "message": "PTAL\n\nI know it is a hack, but I just want to make some MVP in shortest time...",
       "revId": "17c297f99cbe3cf77a39fcaebe7f9bf81e38e880",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850faec8_3c048e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-21T20:56:59Z",
+      "side": 1,
+      "message": "Do you plan to revert it some day?\n\nI see it as not too harmful, but still it\u0027s extra complexity that lives in code.",
+      "parentUuid": "fda2f9ee_b334b755",
+      "revId": "17c297f99cbe3cf77a39fcaebe7f9bf81e38e880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
