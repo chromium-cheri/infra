@@ -87,6 +87,30 @@
       },
       "revId": "113a5287a969e392c80abfa27d773c455bc34704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e80ede_eaed0771",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-21T22:18:03Z",
+      "side": 1,
+      "message": "Some of them can be detected from HWID (Like The modem type), for some of the others we would need to read them from the label on the device (like IMEI), and for SIM info we will need to read it from the SIM card or get that information from cellops.\n\nOnce we land this, I can work with the Lab team to get all the relevant information.",
+      "parentUuid": "3d3b44f8_4a841730",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 43
+      },
+      "revId": "113a5287a969e392c80abfa27d773c455bc34704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
