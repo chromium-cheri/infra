@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1197253d_e51ed469",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:21:30Z",
+      "side": 1,
+      "message": "If we cannot read the data then we have issue with  OS and need repair it. We have several repair for that. For now we fail in both cases.\n\nWe can collect metrics to see if reading info is failing more often and then create separated exec to just read power-info and react to it. But for now we are good to have in this way.",
+      "parentUuid": "05b57e85_e1e8fa70",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9351bae_74d2d44e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
         "patchSetId": 27
