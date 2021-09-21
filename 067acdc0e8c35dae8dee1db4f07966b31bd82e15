@@ -16,6 +16,40 @@
       "message": "friendly ping",
       "revId": "067acdc0e8c35dae8dee1db4f07966b31bd82e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952fdf25_bb4d4599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:37:24Z",
+      "side": 1,
+      "message": "please apply comments from previous cl here.",
+      "revId": "067acdc0e8c35dae8dee1db4f07966b31bd82e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4b397f_221ae89e",
+        "filename": "go/src/infra/cros/recovery/karte/convert_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:37:24Z",
+      "side": 1,
+      "message": "do we want to have one test to convert action to and then back so it will be equal to what we had?",
+      "revId": "067acdc0e8c35dae8dee1db4f07966b31bd82e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
