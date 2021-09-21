@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef1f48c_33bdf33c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e161dff_65e6040b",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9351bae_74d2d44e",
@@ -85,6 +103,24 @@
       "writtenOn": "2021-09-21T20:52:07Z",
       "side": 1,
       "message": "We may also need return an error in the case if \"Line Power\" key exists in powerInfo but \"online\" key not exist in the sub-map. So we can differentiate it from \"Line Power\" key not exist case.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4604c5f8_a4188d43",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9351bae_74d2d44e",
       "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f40e05_7045d869",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb075049_9b05e31c",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5086fb84_f983eb67",
@@ -119,6 +173,24 @@
       "writtenOn": "2021-09-21T20:52:07Z",
       "side": 1,
       "message": "Same as above, we need given different error in the case where \"Battery\" key exists in powerInfo but \"state\" key not exists in sub-map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af27ec3_95071213",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5086fb84_f983eb67",
       "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794f1dd5_91d042e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a01c9d6_16a61070",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b736db_574c929e",
@@ -153,6 +243,24 @@
       "writtenOn": "2021-09-21T20:52:07Z",
       "side": 1,
       "message": "nit: make(map[string]map[string]string)\n\nAs make is more canonical form to create a map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d0809f_643ebbf4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60b736db_574c929e",
       "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "731d1ff7_a4e13b81",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1f9a59a_ea569968",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae2b1f02_ae95940b",
@@ -187,6 +313,24 @@
       "writtenOn": "2021-09-21T20:52:07Z",
       "side": 1,
       "message": "nit: make(map[string]string)\n\nAs make is more canonical form to create a map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66dfbd6_90aafa35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-21T23:12:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae2b1f02_ae95940b",
       "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
