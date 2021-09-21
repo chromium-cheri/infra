@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3bc8c329_8e2f7e83",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-21T23:14:21Z",
+      "side": 1,
+      "message": "It is guaranteed to be the same per `cloudbuildhelper` logic. It operates within a gclient checkout and it returns `sources` as absolute paths and they can really only be also within the gclient checkout.",
+      "parentUuid": "431ca1fe_3c03406e",
+      "range": {
+        "startLine": 203,
+        "startChar": 27,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "d8cfa861bcda1eda04cc33ace0f4b785e84491c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b5b062ea_cc9fcb92",
         "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
         "patchSetId": 1
