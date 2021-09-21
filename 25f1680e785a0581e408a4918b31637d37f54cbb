@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e631aa_8ba2de1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T17:54:39Z",
+      "side": 1,
+      "message": "LGTM mod nits.",
+      "revId": "25f1680e785a0581e408a4918b31637d37f54cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d12779_693b1a1c",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T17:54:39Z",
+      "side": 1,
+      "message": "Consider packaging up the conditionName and the error into another structure instead of having three return values.",
+      "range": {
+        "startLine": 215,
+        "startChar": 84,
+        "endLine": 215,
+        "endChar": 142
+      },
+      "revId": "25f1680e785a0581e408a4918b31637d37f54cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d71217_25a6acdf",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T17:54:39Z",
+      "side": 1,
+      "message": "Consider renaming this error instead of using a local variable.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 15
+      },
+      "revId": "25f1680e785a0581e408a4918b31637d37f54cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
