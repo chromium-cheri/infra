@@ -65,7 +65,8 @@
       "excluded_builders": [
         "android-asan",
         "Android CFI",
-        "Linux TSan (bionic)"
+        "Linux TSan (bionic)",
+        "Mac ASan 64 Tests (1)"
       ]
     },
     "chromium.win": {
