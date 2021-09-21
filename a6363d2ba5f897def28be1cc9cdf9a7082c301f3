@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e161dff_65e6040b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:45:17Z",
+      "side": 1,
+      "message": "we create separate execs and react separate.  we can start from what we have to mimic the plan. Yes, for now we run them as we have now and then we will improve them.\n\nI just try to avoid to have big diff. and to make any changes we need spend some time to tell that it will fix in only one way.",
+      "parentUuid": "8547a363_89154c1b",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9351bae_74d2d44e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
         "patchSetId": 27
