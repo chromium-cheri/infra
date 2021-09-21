@@ -81,7 +81,11 @@ export class MrReactAutocomplete extends connectStore(LitElement) {
       components: {
         MuiChip: {
           styleOverrides: {
-            root: {fontSize: 13},
+            root: { fontSize: 13 },
+            label: {
+              textOverflow: 'ellipsis',
+              maxWidth: '290px'
+            }
           },
         },
       },
