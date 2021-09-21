@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec5455f_0dc19672",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T21:47:17Z",
+      "side": 1,
+      "message": "future: we should probably open a new bug for clusters that have stayed resolved for \u003e 30 days (or configurable)",
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d05470a_f2acac3c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T21:47:17Z",
+      "side": 1,
+      "message": "I know this is not new this CL, but we probably should notify (at least if we are increasing priority anyway)",
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fffac2_1c0fdf2c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T21:47:17Z",
+      "side": 1,
+      "message": "I wonder if we should have a (configurable) higher level than zero in the future?  If so, the text of the bug closing comment would have to be amended. Fine for now though.",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 41
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
