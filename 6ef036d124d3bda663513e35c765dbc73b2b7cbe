@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1087d91_793f59ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T00:20:48Z",
+      "side": 1,
+      "message": "lower case",
+      "range": {
+        "startLine": 251,
+        "startChar": 70,
+        "endLine": 251,
+        "endChar": 71
+      },
+      "revId": "6ef036d124d3bda663513e35c765dbc73b2b7cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d209cf_b9e7b07d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T00:20:48Z",
+      "side": 1,
+      "message": "in this case we lost error messages what went wrong.\n\nI think if any of them fail we need or print or use then with annotation to report about issue.\n\nprobably you can use https://pkg.go.dev/go.chromium.org/luci/common/errors#MultiError",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "6ef036d124d3bda663513e35c765dbc73b2b7cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
