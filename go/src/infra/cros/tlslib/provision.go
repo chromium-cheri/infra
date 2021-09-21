@@ -127,7 +127,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 		log.Printf("provision: time to provision OS took %v", time.Since(t))
 
 		t = time.Now()
-		if !req.GetPreserveStateful() {
+		if !req.GetPreserveStateful() && !req.PreventReboot {
 			if err := p.wipeStateful(ctx); err != nil {
 				setError(newOperationError(
 					codes.Aborted,
@@ -187,7 +187,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	} else if isStatefulCorrupt(p.c) {
 		log.Printf("provision: Stateful is marked corrupt, provisioning stateful partition.")
 		t := time.Now()
-		if !req.GetPreserveStateful() {
+		if !req.GetPreserveStateful() && !req.PreventReboot {
 			if err := p.wipeStateful(ctx); err != nil {
 				setError(newOperationError(
 					codes.Aborted,
@@ -243,7 +243,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	}
 
 	if err := s.lroMgr.SetResult(opName, &tls.ProvisionDutResponse{}); err != nil {
-		log.Printf("provision: failed to set Opertion result, %s", err)
+		log.Printf("provision: failed to set Operation result, %s", err)
 	}
 
 	// Remove the provisionFailed marker as provisioning stateful is skipped if OS
