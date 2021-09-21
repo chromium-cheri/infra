@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa6ab5f_1470f7ed",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T02:19:32Z",
+      "side": 1,
+      "message": "If we remove a bug system and didn\u0027t correctly clean the DB?\n\nIt should at least be logged though.",
+      "parentUuid": "bb41d69b_248f6fc4",
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c57c01fa_1f627a27",
         "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
         "patchSetId": 1
@@ -54,6 +72,29 @@
       "writtenOn": "2021-09-20T20:07:06Z",
       "side": 1,
       "message": "Nit: it feels a bit weird to put the bug updating logic in generator.go, add an updator.go and move the logic there?",
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c2f920_b565fc9d",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T02:19:32Z",
+      "side": 1,
+      "message": "Not for this CL, but we should give details as to why.",
+      "range": {
+        "startLine": 150,
+        "startChar": 41,
+        "endLine": 150,
+        "endChar": 69
+      },
       "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +152,30 @@
       "writtenOn": "2021-09-20T20:07:06Z",
       "side": 1,
       "message": "use errgroup to paralyze bug updates? Can do it in a follow up CL",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48c3092_38462493",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T02:19:32Z",
+      "side": 1,
+      "message": "parallelize?\n\nwe just need to be careful with the amount of QPS we send to Monorail",
+      "parentUuid": "3a0ec0f9_03a033de",
       "range": {
         "startLine": 78,
         "startChar": 1,
