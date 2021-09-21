@@ -16,6 +16,24 @@
       "message": "The old name seems better? the new name sounds like it suggest this action will do reboot.",
       "revId": "dfcb376cc34504a890f3ff53ec9534c38f407e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f31a88_a09329c4",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T22:01:29Z",
+      "side": 1,
+      "message": "booted_from_right_kernel - if devices booted then it is already in right one. We want to be sure that booted from latest kernel. \n\nmade this name to look like `reboot_by_request` so `reboot_by_kernel_request` mean that perform reboot if kernel has request.\n\nmaybe `request_for_reboot_from_kernel` and \u0027request_for_reboot_from_servo\u0027?",
+      "parentUuid": "a972aede_09307c23",
+      "revId": "dfcb376cc34504a890f3ff53ec9534c38f407e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
