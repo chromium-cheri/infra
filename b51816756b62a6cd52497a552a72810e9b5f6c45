@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5846143c_7cadc5fa",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-21T00:07:56Z",
+      "side": 1,
+      "message": "Add to here instead for wiping? (AS it\u0027ll try to make another connection)\n```\n\u0026\u0026 !req.PreventReboot\n```",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 33
+      },
+      "revId": "b51816756b62a6cd52497a552a72810e9b5f6c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61b5720_58e665a0",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-21T00:07:56Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s more common to use skipReboot + in the proto?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "b51816756b62a6cd52497a552a72810e9b5f6c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9185a44_87fd0601",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-21T00:07:56Z",
+      "side": 1,
+      "message": "provisionOS",
+      "range": {
+        "startLine": 136,
+        "startChar": 14,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "b51816756b62a6cd52497a552a72810e9b5f6c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0121ef8_69f42bc5",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-09-21T00:07:56Z",
+      "side": 1,
+      "message": "wipeStateful",
+      "range": {
+        "startLine": 145,
+        "startChar": 14,
+        "endLine": 145,
+        "endChar": 27
+      },
+      "revId": "b51816756b62a6cd52497a552a72810e9b5f6c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
