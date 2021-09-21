@@ -14,6 +14,7 @@ func TestRunExec(t *testing.T) {
 	const actionExecWrong = "wrong_name"
 	const actionExecGood = "sample_pass"
 	const actionExecBad = "sample_fail"
+	const actionExecSleep = "sample_sleep_one_nanosecond"
 	args := &RunArgs{}
 	actionArgs := []string{"action", "args"}
 	t.Run("Incorrect name", func(t *testing.T) {
@@ -36,8 +37,15 @@ func TestRunExec(t *testing.T) {
 	t.Run("Bad sample", func(t *testing.T) {
 		t.Parallel()
 		err := Run(ctx, actionExecBad, args, actionArgs)
-		if err == nil {
+		if err != nil {
 			t.Errorf("Expected to have status Fail")
+		}
+	})
+	t.Run("Sleep one nanosecond", func(t *testing.T) {
+		t.Parallel()
+		err := Run(ctx, actionExecSleep, args, actionArgs)
+		if err != nil {
+			t.Errorf("Expected to pass")
 		}
 	})
 }
