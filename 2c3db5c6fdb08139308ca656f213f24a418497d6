@@ -16,6 +16,52 @@
       "message": "friendly ping",
       "revId": "2c3db5c6fdb08139308ca656f213f24a418497d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9b6427_98451a17",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:29:54Z",
+      "side": 1,
+      "message": "maybe like QueryResult make separate structure as it is complicated to remember what we have as string. and if we will return something else then it can be complicated.\n\nDo we need provide token when we call to  create it?\nWhy client cannot hold token for us?",
+      "range": {
+        "startLine": 163,
+        "startChar": 46,
+        "endLine": 163,
+        "endChar": 68
+      },
+      "revId": "2c3db5c6fdb08139308ca656f213f24a418497d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b5d437_0f1466ae",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:29:54Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 169,
+        "startChar": 60,
+        "endLine": 169,
+        "endChar": 82
+      },
+      "revId": "2c3db5c6fdb08139308ca656f213f24a418497d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
