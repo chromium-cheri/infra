@@ -22,6 +22,30 @@
       },
       "revId": "8eadcebcae90cf209a4615b87aaf71c4d17c59d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3723081_bda76d38",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-21T02:05:38Z",
+      "side": 1,
+      "message": "I\u0027d like to address this in a separate CL. This change will make some records in the dev Karte instance unreadable. I think it\u0027s worth paying cost since we don\u0027t have prod data yet.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3172211",
+      "parentUuid": "6adadbe3_252f67d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "8eadcebcae90cf209a4615b87aaf71c4d17c59d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
