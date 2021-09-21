@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d071d9_267880bf",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T22:29:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure about \"Fixed\" status. I mean it\u0027s a closed status according to monorail, should we follow that?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a21ede_83cc52c2",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T22:29:45Z",
+      "side": 1,
+      "message": "Will they be used elsewhere? If not, make them private?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051125f7_25b77860",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T22:29:45Z",
+      "side": 1,
+      "message": "This means that Weetbix won\u0027t even resolve a bug if its priority is manually changed?",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8ec5455f_0dc19672",
@@ -35,6 +104,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf2625a_7d2522c4",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T22:29:45Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s necessary: if the bug has an owner, change the status back to Assigned?",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66fffac2_1c0fdf2c",
@@ -53,6 +145,29 @@
         "startChar": 8,
         "endLine": 321,
         "endChar": 41
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be36067a_0c16f6b8",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-21T22:29:45Z",
+      "side": 1,
+      "message": "Could you remind me the cron job frequency for updating bugs? I\u0027m wondering if it\u0027s possible that there are no new failures for the cluster within, say, the last 12 hours, so the issue was resolved, but the cluster has not been resolved becauss UnexpectedFailures1d is still \u003e0.",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 321,
+        "endChar": 36
       },
       "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
