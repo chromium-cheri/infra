@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98c6598_b5b6d738",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/fakes.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-21T01:48:04Z",
+      "side": 1,
+      "message": "This is getting quite complicated.  Is it possible to use a real monorail with a fake datastore instead?  I expect the answer is no, but it might be worthwhile asking.",
+      "revId": "ec0bff2ce228abbd8e467b9256be382fb344442a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
