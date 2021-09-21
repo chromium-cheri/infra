@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b57e85_e1e8fa70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "Maybe a question to Otabek, how do we determine which repair action to run when this exec raise error? We need RPM when AC power is not plugged in but not when fail to read power info, how do we distinguish them?",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9351bae_74d2d44e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "We may also need return an error in the case if \"Line Power\" key exists in powerInfo but \"online\" key not exist in the sub-map. So we can differentiate it from \"Line Power\" key not exist case.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb075049_9b05e31c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "nit: no need else here.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5086fb84_f983eb67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "Same as above, we need given different error in the case where \"Battery\" key exists in powerInfo but \"state\" key not exists in sub-map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a01c9d6_16a61070",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "Same as above. Need different error for no battery and not percentage info.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b736db_574c929e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "nit: make(map[string]map[string]string)\n\nAs make is more canonical form to create a map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f9a59a_ea569968",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "nit: You can declare the type here \"var device_info map[string]string\", since you will re-initialize it in the loop anyway.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2b1f02_ae95940b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power_info.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T20:52:07Z",
+      "side": 1,
+      "message": "nit: make(map[string]string)\n\nAs make is more canonical form to create a map.",
+      "revId": "a6363d2ba5f897def28be1cc9cdf9a7082c301f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
