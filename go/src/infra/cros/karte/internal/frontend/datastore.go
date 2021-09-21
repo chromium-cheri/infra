@@ -38,7 +38,7 @@ type ActionEntity struct {
 	StopTime       time.Time `gae:"stop_time"`
 	CreateTime     time.Time `gae:"receive_time"`
 	Status         int32     `gae:"status"`
-	ErrorReason    string    `gae:"error_reason"`
+	FailReason     string    `gae:"fail_reason"` // previously: gae:"error_reason"
 }
 
 // ConvertToAction converts a datastore action entity to an action proto.
