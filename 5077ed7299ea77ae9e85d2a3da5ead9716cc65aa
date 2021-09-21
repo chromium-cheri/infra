@@ -16,6 +16,75 @@
       "message": "friendly ping",
       "revId": "5077ed7299ea77ae9e85d2a3da5ead9716cc65aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9747c576_fcfdc210",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:35:14Z",
+      "side": 1,
+      "message": "need it as default will pick it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "5077ed7299ea77ae9e85d2a3da5ead9716cc65aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce35618_d825494f",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:35:14Z",
+      "side": 1,
+      "message": "use default the better to read.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "5077ed7299ea77ae9e85d2a3da5ead9716cc65aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31812519_15e828a7",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T21:35:14Z",
+      "side": 1,
+      "message": "we need add check that kind cannot be empty",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "5077ed7299ea77ae9e85d2a3da5ead9716cc65aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
