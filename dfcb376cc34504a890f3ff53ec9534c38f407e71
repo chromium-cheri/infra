@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a972aede_09307c23",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-09-21T21:56:05Z",
+      "side": 1,
+      "message": "The old name seems better? the new name sounds like it suggest this action will do reboot.",
+      "revId": "dfcb376cc34504a890f3ff53ec9534c38f407e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
