@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1669f9fc_481363ec",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "Yep, think I resolved a conflict incorrectly when rebasing.",
+      "parentUuid": "68af2739_fa7b0c2b",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 45
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754c88e6_789e559c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-20T19:15:50Z",
       "side": 1,
       "message": "nit: inline?",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be247b3_1cd9bf4c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754c88e6_789e559c",
       "range": {
         "startLine": 25,
         "startChar": 20,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46cb4bf_92ed02cf",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bca47c3_476f621e",
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "847c5f2c_a240320a",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9da4868_e06452f6",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "\u0027Bug\u0027 seems redundant since it is a BugManager, went for just \u0027Create\u0027.",
+      "parentUuid": "847c5f2c_a240320a",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b70490f2_f3bfa89b",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-09-20T23:27:50Z",
       "side": 1,
       "message": "optional: is it better to use a constant for this rather than repeating the string in a few different files?",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd12048_4b08ac97",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70490f2_f3bfa89b",
       "range": {
         "startLine": 117,
         "startChar": 11,
@@ -170,6 +284,30 @@
       "writtenOn": "2021-09-20T19:15:50Z",
       "side": 1,
       "message": "unnecessary?",
+      "range": {
+        "startLine": 116,
+        "startChar": 36,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "4b9d5d261daeeb82474d8b1848753adab7b11b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2df685_c05d3563",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/monorail.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T01:19:37Z",
+      "side": 1,
+      "message": "This is consistent with the implementation of the other methods (see above) and ensures there is a stack trace for the error.",
+      "parentUuid": "7a2c9193_0e43f28e",
       "range": {
         "startLine": 116,
         "startChar": 36,
