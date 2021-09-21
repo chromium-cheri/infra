@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c1f3ac_885d71a2",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa6ab5f_1470f7ed",
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c57c01fa_1f627a27",
@@ -72,6 +90,48 @@
       "writtenOn": "2021-09-20T20:07:06Z",
       "side": 1,
       "message": "Nit: it feels a bit weird to put the bug updating logic in generator.go, add an updator.go and move the logic there?",
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35580bc4_d1dab6a2",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Down the line, this may also consider whether the component needs to change, so I\u0027ve left the comment generic.",
+      "parentUuid": "c57c01fa_1f627a27",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 37
+      },
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d650bd2d_c99d226e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "The idea of the current code structure to separate the definition of what the bug should look like (this file) from the machinery that effects that update (manager.go).\n\nI prefer to keep the definition of new bugs and the bug updates together as they are related, however, I can change the file name (e.g. to definition.go).",
+      "parentUuid": "cbc97124_31379fe7",
       "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "299046b7_ce58b97e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1dc0fdd_85ce675b",
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873ddd66_4b3e4722",
@@ -129,6 +207,30 @@
       "writtenOn": "2021-09-20T20:07:06Z",
       "side": 1,
       "message": "nit: bugsToUpdate?",
+      "range": {
+        "startLine": 72,
+        "startChar": 49,
+        "endLine": 72,
+        "endChar": 56
+      },
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b963ed6d_c1ca2513",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Changed to \u0027bugs\u0027",
+      "parentUuid": "873ddd66_4b3e4722",
       "range": {
         "startLine": 72,
         "startChar": 49,
@@ -186,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba9abc7_76925ac1",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Ack\n\nFor API v1, the limit was 450 QPM (measured over 5 minutes). https://chromium.googlesource.com/infra/infra/+/HEAD/appengine/monorail/doc/api.md\nCouldn\u0027t find docs for v3.",
+      "parentUuid": "3a0ec0f9_03a033de",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13f949a_c758765b",
@@ -199,6 +325,30 @@
       "writtenOn": "2021-09-20T20:07:06Z",
       "side": 1,
       "message": "In v3 monorail api, it should be \"BatchGetIssues\".\n\nSee https://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/api/v3/api_proto/issues.proto;l\u003d40;drc\u003d1d3752206b8009e6940faaaf733c53640cce5af2",
+      "range": {
+        "startLine": 116,
+        "startChar": 26,
+        "endLine": 116,
+        "endChar": 35
+      },
+      "revId": "8c5570c4a3dd24bcb51540e4f8e9eb4a69f29a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a19fc57_97f0f37f",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-21T03:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f13f949a_c758765b",
       "range": {
         "startLine": 116,
         "startChar": 26,
