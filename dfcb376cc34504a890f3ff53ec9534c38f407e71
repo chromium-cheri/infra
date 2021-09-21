@@ -52,6 +52,24 @@
       "parentUuid": "a8f31a88_a09329c4",
       "revId": "dfcb376cc34504a890f3ff53ec9534c38f407e71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359eb486_a2dcd9a1",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-21T22:25:33Z",
+      "side": 1,
+      "message": "right. right and latest kernel have to be the same.\n\nRight, action is just check to trigger recovery action to reboot.\n\nYes, the action to check if kernel need to be rebooted to be came kernel with higher priority.\n\nI see you point. rename it back.",
+      "parentUuid": "3534f647_0e244086",
+      "revId": "dfcb376cc34504a890f3ff53ec9534c38f407e71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
