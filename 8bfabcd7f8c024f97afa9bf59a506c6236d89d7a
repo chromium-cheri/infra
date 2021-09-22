@@ -51,6 +51,24 @@
       "parentUuid": "20910f83_f12bafd4",
       "revId": "8bfabcd7f8c024f97afa9bf59a506c6236d89d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831aeb1b_65b19902",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T17:52:31Z",
+      "side": 1,
+      "message": "but we need provide it when we do update.\n\nYou can reset it inside create if you want to be sure.\n\nlogic has to be simple for person who see it first time. +name is part of action in the karte why not here?",
+      "parentUuid": "db1b8b43_911ded31",
+      "revId": "8bfabcd7f8c024f97afa9bf59a506c6236d89d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
