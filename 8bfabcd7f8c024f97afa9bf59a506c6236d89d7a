@@ -33,6 +33,24 @@
       "message": "why it cannot be just part of action?",
       "revId": "8bfabcd7f8c024f97afa9bf59a506c6236d89d7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1b8b43_911ded31",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T17:49:22Z",
+      "side": 1,
+      "message": "I\u0027m trying to keep the action name out of the `action` struct since it is controlled by Karte.",
+      "parentUuid": "20910f83_f12bafd4",
+      "revId": "8bfabcd7f8c024f97afa9bf59a506c6236d89d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
