@@ -6,19 +6,19 @@ package karte
 
 import (
 	kartepb "infra/cros/karte/api"
-	"infra/cros/recovery/logger"
+	"infra/cros/recovery/logger/metrics"
 	"time"
 
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
-// ConvertActionStatusToKarteActionStatus takes a logger action status and converts it to a Karte action status.
-func convertActionStatusToKarteActionStatus(status logger.ActionStatus) kartepb.Action_Status {
+// ConvertActionStatusToKarteActionStatus takes a metrics action status and converts it to a Karte action status.
+func convertActionStatusToKarteActionStatus(status metrics.ActionStatus) kartepb.Action_Status {
 	// TODO(gregorynisbet): Add support for skipped actions to Karte.
 	switch status {
-	case logger.ActionStatusSuccess:
+	case metrics.ActionStatusSuccess:
 		return kartepb.Action_SUCCESS
-	case logger.ActionStatusFail:
+	case metrics.ActionStatusFail:
 		return kartepb.Action_FAIL
 	default:
 		return kartepb.Action_STATUS_UNSPECIFIED
@@ -35,7 +35,7 @@ func convertTimeToProtobufTimestamp(t time.Time) *timestamppb.Timestamp {
 }
 
 // ConvertActionToKarteAction takes an action and converts it to a Karte action.
-func convertActionToKarteAction(action *logger.Action) *kartepb.Action {
+func convertActionToKarteAction(action *metrics.Action) *kartepb.Action {
 	if action == nil {
 		return nil
 	}

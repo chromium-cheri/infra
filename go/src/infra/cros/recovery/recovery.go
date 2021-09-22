@@ -20,6 +20,7 @@ import (
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/planpb"
 	"infra/cros/recovery/logger"
+	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
 )
 
@@ -67,7 +68,7 @@ func Run(ctx context.Context, args *RunArgs) (err error) {
 			stop := time.Now()
 			_, err := args.Metrics.Create(
 				ctx,
-				&logger.Action{
+				&metrics.Action{
 					ActionKind: "run_recovery",
 					StartTime:  start,
 					StopTime:   stop,
@@ -351,7 +352,7 @@ type RunArgs struct {
 	// StepHandler provides option to report steps.
 	StepHandler logger.StepHandler
 	// Metrics is the metrics sink and event search API.
-	Metrics logger.Metrics
+	Metrics metrics.Metrics
 	// TaskName used to drive the recovery process.
 	TaskName TaskName
 	// EnableRecovery tells if recovery actions are enabled.

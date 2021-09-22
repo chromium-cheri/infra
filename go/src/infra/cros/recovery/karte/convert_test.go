@@ -12,7 +12,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	kartepb "infra/cros/karte/api"
-	"infra/cros/recovery/logger"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // TestConvertActionToKarteAction tests conversion from an action internal to
@@ -21,7 +21,7 @@ func TestConvertActionToKarteAction(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
 		name   string
-		input  *logger.Action
+		input  *metrics.Action
 		output *kartepb.Action
 	}{
 		{
@@ -31,21 +31,21 @@ func TestConvertActionToKarteAction(t *testing.T) {
 		},
 		{
 			name:   "empty action",
-			input:  &logger.Action{},
+			input:  &metrics.Action{},
 			output: &kartepb.Action{},
 		},
 		{
 			name: "full action",
-			input: &logger.Action{
+			input: &metrics.Action{
 				Name:           "name",
 				ActionKind:     "a",
 				SwarmingTaskID: "b",
 				AssetTag:       "c",
 				StartTime:      time.Unix(1, 2),
 				StopTime:       time.Unix(3, 4),
-				Status:         logger.ActionStatusFail,
+				Status:         metrics.ActionStatusFail,
 				FailReason:     "w",
-				Observations: []*logger.Observation{
+				Observations: []*metrics.Observation{
 					{
 						MetricKind: "aa",
 						ValueType:  "bb",
