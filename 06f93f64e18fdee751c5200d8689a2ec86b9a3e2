@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6cca57_bbbe383c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:08:45Z",
+      "side": 1,
+      "message": "getFlags() to follow builder approach?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "06f93f64e18fdee751c5200d8689a2ec86b9a3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47797e5_7886292b",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/asset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:08:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "06f93f64e18fdee751c5200d8689a2ec86b9a3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7617e37_021da087",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/simple_flag_group.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:08:45Z",
+      "side": 1,
+      "message": "i think we can rename to just `flag_group`",
+      "revId": "06f93f64e18fdee751c5200d8689a2ec86b9a3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e45f473_a3ef1816",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/simple_flag_group.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:08:45Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "06f93f64e18fdee751c5200d8689a2ec86b9a3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb8f7ee_7823b929",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/shivas/simple_flag_group.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:08:45Z",
+      "side": 1,
+      "message": "can we add one more option\n```\naddFlag(key string, value string, addEmpty bool) \n```\n\nbu this option if value is empty you can ignore it and add empty only when specified",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 60
+      },
+      "revId": "06f93f64e18fdee751c5200d8689a2ec86b9a3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
