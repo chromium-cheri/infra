@@ -21,7 +21,7 @@ import settings
 
 if not settings.unit_test_mode:
   import grpc
-  from google.cloud import tasks
+# from google.cloud import tasks
 
 _client = None
 # Default exponential backoff retry config for enqueueing, not to be confused
