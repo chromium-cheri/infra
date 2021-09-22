@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21726ac7_6d4eb224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2021-09-22T17:26:27Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668de4d0_7d4f9234",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-09-22T01:18:38Z",
       "side": 1,
       "message": "Seems like the Homebrew install command is out of date. May be better to just link to the Homebrew homepage [Install homebrew](https://brew.sh/)",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887aed8e_a393f983",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2021-09-22T17:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668de4d0_7d4f9234",
       "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35c4b09_07a3fcea",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2021-09-22T17:26:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e2824a_176632b7",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f161eb54_0106ca8b",
@@ -65,6 +118,24 @@
       "writtenOn": "2021-09-22T01:18:38Z",
       "side": 1,
       "message": "I\u0027m surprised that installing the Google Cloud SDK (gcloud) doesn\u0027t do this for you. Maybe the gcloud installation instructions are incorrect at the top of this doc.",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31815a2e_c10c7c0b",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2021-09-22T17:26:27Z",
+      "side": 1,
+      "message": "I needed to do this manually after installing gcloud, for some reason it didn\u0027t automatically work for me.",
+      "parentUuid": "f161eb54_0106ca8b",
       "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
