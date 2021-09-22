@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70dcf3d5_b9e4811b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "I\u0027ve thought about this a bit more, I think the least annoying behaviour is for Weetbix to only try and enforce the Verified status.\n\nI have changed the terminology to be around verification instead of resolution accordingly.\n\nWhat this means:\n- Weetbix will leave the bug status unchanged (whether it be Untriaged, Fixed, WontFix ...) unless the cluster has no more failures, in which case it will force it to Verified. This acts as auto-closure if the bug is still open.\n- If a user (or Weetbix) marks a bug Verified and the failures recur, the bug is reopened.\n\nCurrently, an issue marked fixed that is not verified by Weetbix will remain in that status indefinitely. This may be somewhat undesirable, but if we treated fixed like verified, the current implementation would attempt to re-open such a bug immediately -- even if the fix is still working its way through the system. This too seems undesirable as has reversed the user intent. We could consider implementing timeouts; for now, I think this is the least-annoying simple system.",
+      "parentUuid": "49d071d9_267880bf",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a21ede_83cc52c2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd202ee_0b9abd60",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "Verified and UntriagedStatus are used in some tests, including in other packages.\n\nUnresolvedStatuses is not used elsewhere, but is deleted with the latest change.",
+      "parentUuid": "48a21ede_83cc52c2",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 35
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "051125f7_25b77860",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-21T22:29:45Z",
       "side": 1,
       "message": "This means that Weetbix won\u0027t even resolve a bug if its priority is manually changed?",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3671594_7ecc0655",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "See above (line 116-118), Weetbix will always resolve a bug.\nThis says Weetbix will not change a bug\u0027s priority if it has already been resolved.\n\nThis effectively says that a bug which had Priority P2 when it was resolved will not have its priority reduced to P3.",
+      "parentUuid": "051125f7_25b77860",
       "range": {
         "startLine": 119,
         "startChar": 7,
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4e81e3_6d9a73dd",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d05470a_f2acac3c",
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bf2625a_7d2522c4",
@@ -117,6 +207,54 @@
       "writtenOn": "2021-09-21T22:29:45Z",
       "side": 1,
       "message": "Not sure if it\u0027s necessary: if the bug has an owner, change the status back to Assigned?",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f28a70_8c59aa60",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf2625a_7d2522c4",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d90c7d_eb3cad1c",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "Good suggestion. Done (+ test added).",
+      "parentUuid": "3bf2625a_7d2522c4",
       "range": {
         "startLine": 178,
         "startChar": 11,
@@ -168,6 +306,54 @@
         "startChar": 16,
         "endLine": 321,
         "endChar": 36
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8a5b56_bb2f2ce4",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "We currently do it every hour. We can look at refining the thresholds for closure in a follow-up/when we have more data.",
+      "parentUuid": "be36067a_0c16f6b8",
+      "range": {
+        "startLine": 321,
+        "startChar": 16,
+        "endLine": 321,
+        "endChar": 36
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dfb040_840670e7",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-22T05:44:56Z",
+      "side": 1,
+      "message": "Agree, I think 0 may be too onerous (especially for test-specific clusters instead of reason-specific clusters).",
+      "parentUuid": "66fffac2_1c0fdf2c",
+      "range": {
+        "startLine": 321,
+        "startChar": 8,
+        "endLine": 321,
+        "endChar": 41
       },
       "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
