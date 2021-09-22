@@ -135,6 +135,30 @@
       },
       "revId": "113a5287a969e392c80abfa27d773c455bc34704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a07f8ec_dc9721c8",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/convert_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1441092
+      },
+      "writtenOn": "2021-09-22T16:40:10Z",
+      "side": 1,
+      "message": "Thank you for the detailed explanation. I\u0027ve created b/200810424 to track the effort for moving to boxster.",
+      "parentUuid": "56df6f28_bb632d21",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 43
+      },
+      "revId": "113a5287a969e392c80abfa27d773c455bc34704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
