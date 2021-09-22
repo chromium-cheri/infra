@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b261b062_75accc0b",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-22T17:25:45Z",
+      "side": 1,
+      "message": "SG. Thanks.",
+      "parentUuid": "70dcf3d5_b9e4811b",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 51
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a21ede_83cc52c2",
@@ -137,6 +161,29 @@
         "startChar": 7,
         "endLine": 119,
         "endChar": 45
+      },
+      "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3a173a_ad78bc11",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-22T17:25:45Z",
+      "side": 1,
+      "message": "I think the function will be clearer if use switch case here.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 1
       },
       "revId": "dedc870dc5a6de033e79ec1b3ad86bef2c199672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
