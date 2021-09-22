@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03761d96_f525c6c1",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:33:48Z",
+      "side": 1,
+      "message": "Update comment. Done.",
+      "parentUuid": "4b872a20_9b264902",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c4edda3_68df3c61",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-22T19:19:56Z",
       "side": 1,
       "message": "Update an action with observations.?",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 21
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9924ca8b_cd501cf0",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4edda3_68df3c61",
       "range": {
         "startLine": 166,
         "startChar": 4,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0718429_b583054c",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560fcbbd_32692ae5",
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3228b409_3a2033c6",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbcd30b_cc21ae65",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3228b409_3a2033c6",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca292508_81757fc7",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-09-22T19:19:56Z",
       "side": 1,
       "message": "the same. we can just always return empty.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 69
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50d5968_4b89c3a9",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:33:48Z",
+      "side": 1,
+      "message": "I didn\u0027t modify Search in this CL, I\u0027ll modify it in another CL.",
+      "parentUuid": "ca292508_81757fc7",
       "range": {
         "startLine": 49,
         "startChar": 1,
