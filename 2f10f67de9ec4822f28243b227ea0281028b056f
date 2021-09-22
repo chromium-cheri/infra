@@ -22,6 +22,30 @@
       },
       "revId": "2f10f67de9ec4822f28243b227ea0281028b056f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13740200_697a3794",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/add_windows_package.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-09-22T17:47:59Z",
+      "side": 1,
+      "message": "add windows package proto message",
+      "parentUuid": "6308085c_430fe7a7",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "2f10f67de9ec4822f28243b227ea0281028b056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
