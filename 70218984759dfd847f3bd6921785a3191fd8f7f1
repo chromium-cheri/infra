@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eceb80d_7c29bc44",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T17:57:12Z",
+      "side": 1,
+      "message": "sampleMetricsAction?\n\nyou can make later  sampleMetricsAbservation",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa0f8a19_9b139474",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T17:57:12Z",
+      "side": 1,
+      "message": "please make function to action for metrics from proposal and set default kind",
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03fb453_be5f5d8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T17:57:12Z",
+      "side": 1,
+      "message": "sample_metrics_action?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
