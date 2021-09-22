@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413450c8_3d165e7e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:54:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eceb80d_7c29bc44",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa0f8a19_9b139474",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c22cb70_152d8edc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:54:41Z",
+      "side": 1,
+      "message": "I\u0027ll add more detail to this exec in later CLs.",
+      "parentUuid": "aa0f8a19_9b139474",
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b03fb453_be5f5d8f",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-09-22T17:57:12Z",
       "side": 1,
       "message": "sample_metrics_action?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "70218984759dfd847f3bd6921785a3191fd8f7f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98da0477_f842e6eb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-22T20:54:41Z",
+      "side": 1,
+      "message": "renamed.",
+      "parentUuid": "b03fb453_be5f5d8f",
       "range": {
         "startLine": 43,
         "startChar": 11,
