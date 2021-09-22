@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "824957d3_2d3f4716",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:55:30Z",
+      "side": 1,
+      "message": "not done",
+      "parentUuid": "4471f7f4_1c8030f2",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "5077ed7299ea77ae9e85d2a3da5ead9716cc65aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ce35618_d825494f",
         "filename": "go/src/infra/cros/recovery/karte/convert.go",
         "patchSetId": 20

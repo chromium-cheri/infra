@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f42612c_e8caa8d1",
+        "filename": "go/src/infra/cros/recovery/karte/convert_test.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:55:30Z",
+      "side": 1,
+      "message": "question: does we will address them as separate converter?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "9e9cf0bfd193af782e0e2071f64d89da9201adac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
