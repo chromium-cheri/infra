@@ -16,6 +16,23 @@
       "message": "verified it\u0027s working in dev: https://screenshot.googleplex.com/AjFXjCPSw2Aa7H9",
       "revId": "c9b1605f04b66fbbd6928bd658100387dead9086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1231fd_ed8a01fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-22T17:38:19Z",
+      "side": 1,
+      "message": "please check new hwid server endpoint\u0027s limit, as once it\u0027s rolled out, hwid server will get a sudden large amount of queries as datastore is empty at that time.",
+      "revId": "c9b1605f04b66fbbd6928bd658100387dead9086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
