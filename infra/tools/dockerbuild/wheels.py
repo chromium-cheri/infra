@@ -158,6 +158,12 @@ SPECS.update({
             pyversions=['py2'],
         ),
         SourceOrPrebuilt(
+            'aioquic',
+            '0.9.15',
+            packaged=(),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'bcrypt',
             '3.1.4',
             packaged=[
