@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e9b999_2ff38bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-22T01:18:38Z",
+      "side": 1,
+      "message": "Some comments",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668de4d0_7d4f9234",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-22T01:18:38Z",
+      "side": 1,
+      "message": "Seems like the Homebrew install command is out of date. May be better to just link to the Homebrew homepage [Install homebrew](https://brew.sh/)",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e2824a_176632b7",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-22T01:18:38Z",
+      "side": 1,
+      "message": "I think if you kill the dev server before running the docker command, you may be able to remove the restart here.",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f161eb54_0106ca8b",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-09-22T01:18:38Z",
+      "side": 1,
+      "message": "I\u0027m surprised that installing the Google Cloud SDK (gcloud) doesn\u0027t do this for you. Maybe the gcloud installation instructions are incorrect at the top of this doc.",
+      "revId": "6e079cbea05c9f161eae33dffff358bb4ff85058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
