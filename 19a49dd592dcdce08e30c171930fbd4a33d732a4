@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34928e1f_3549e108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "i would suggest to split it as you need expect metrics for exec in any case. and then separate to create example\n",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bbfbac_d2db0ba3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "this has to be copied inside engine to provide it from runArgs or recovery",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738934c4_795b6ff0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "Send metrics action?",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89368ef7_2e95ca45",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "// sampleMetricsAction sends records it to the metrics.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 87
+      },
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaec2f94_dc2815a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "please todo to address your question efforts here.",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04316e50_5b5decc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T21:48:17Z",
+      "side": 1,
+      "message": "nit: you can set here why you making sleep and add detail if you want",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
