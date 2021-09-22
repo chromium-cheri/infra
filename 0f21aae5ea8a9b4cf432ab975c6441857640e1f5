@@ -16,6 +16,115 @@
       "message": "Put name in action struct. Please re-check this CL.",
       "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b872a20_9b264902",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:19:56Z",
+      "side": 1,
+      "message": "nit: we can say that is identifier.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4edda3_68df3c61",
+        "filename": "go/src/infra/cros/recovery/logger/metrics.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:19:56Z",
+      "side": 1,
+      "message": "Update an action with observations.?",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 21
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560fcbbd_32692ae5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:19:56Z",
+      "side": 1,
+      "message": "is it still actual?",
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3228b409_3a2033c6",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:19:56Z",
+      "side": 1,
+      "message": "I think we just need to print that it not implemented and still \n```\nreturn action, nil\n```\n\nto keep it possible to use it for local testing by logs.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca292508_81757fc7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics_impl.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-22T19:19:56Z",
+      "side": 1,
+      "message": "the same. we can just always return empty.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 69
+      },
+      "revId": "0f21aae5ea8a9b4cf432ab975c6441857640e1f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
