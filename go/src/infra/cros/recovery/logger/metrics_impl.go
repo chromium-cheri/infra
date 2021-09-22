@@ -38,6 +38,18 @@ func (m *metrics) Create(ctx context.Context, action *Action) (*Action, error) {
 	return action, nil
 }
 
+// Update marshals an action as JSON and logs it at the debug level.
+// TODO(gregorynisbet): Consider replacing the default implementation with an in-memory implementation of Karte.
+func (m *metrics) Update(ctx context.Context, action *Action) (*Action, error) {
+	a, err := json.MarshalIndent(action, "", "    ")
+	if err != nil {
+		// TODO(gregorynisbet): Check if action is nil.
+		return nil, errors.Annotate(err, "record action for asset %q", action.AssetTag).Err()
+	}
+	m.logger.Debug("Update action %q: %s\n", action.ActionKind, string(a))
+	return action, nil
+}
+
 // Search lists the actions matching a given criterion.
 func (m *metrics) Search(ctx context.Context, q *Query) (*QueryResult, error) {
 	return nil, errors.New("list actions matching: not yet implemented")
