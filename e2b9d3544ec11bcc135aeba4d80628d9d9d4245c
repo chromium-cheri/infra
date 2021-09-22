@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe157a77_6d33d0aa",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1523108
+      },
+      "writtenOn": "2021-09-22T16:49:57Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll go ahead and put it first in the ordering. Thanks!",
+      "parentUuid": "f8c015dd_34499834",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "e2b9d3544ec11bcc135aeba4d80628d9d9d4245c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92f529a8_eca4cf88",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-22T01:19:39Z",
       "side": 1,
       "message": "nit: trailing whitespaces",
+      "revId": "e2b9d3544ec11bcc135aeba4d80628d9d9d4245c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a72e2e_9ac6d552",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1523108
+      },
+      "writtenOn": "2021-09-22T16:49:57Z",
+      "side": 1,
+      "message": "Thanks! I see an .eslint file, but not clear on how to actually run the linter (my local environment doesn\u0027t seem to have `eslint` installed). Is there a linting workflow that we follow for Monorail?",
+      "parentUuid": "92f529a8_eca4cf88",
       "revId": "e2b9d3544ec11bcc135aeba4d80628d9d9d4245c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
