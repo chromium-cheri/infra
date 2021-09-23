@@ -50,6 +50,24 @@
       "message": "do we want to have one test to convert action to and then back so it will be equal to what we had?",
       "revId": "067acdc0e8c35dae8dee1db4f07966b31bd82e15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8f9660_cc04c4fb",
+        "filename": "go/src/infra/cros/recovery/karte/convert_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4b397f_221ae89e",
+      "revId": "067acdc0e8c35dae8dee1db4f07966b31bd82e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
