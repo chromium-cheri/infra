@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2242243_3f70759f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-09-23T01:30:16Z",
+      "side": 1,
+      "message": "\u003e \"pacakges\" is a possible misspelling of \"packages\".\n\nPlease fix.",
+      "parentUuid": "54388ee9_23b40495",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "d7423dff66fd7faa367200e8abc96fa028de30ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f49608e_fc3ee9ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-09-23T01:30:16Z",
+      "side": 1,
+      "message": "\u003e \"pacakges\" is a possible misspelling of \"packages\".\n\nFixed",
+      "parentUuid": "54388ee9_23b40495",
+      "range": {
+        "startLine": 11,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "d7423dff66fd7faa367200e8abc96fa028de30ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
