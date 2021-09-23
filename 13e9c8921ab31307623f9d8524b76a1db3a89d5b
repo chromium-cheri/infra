@@ -16,6 +16,29 @@
       "message": "Akash, does this look right to you?\n\n",
       "revId": "13e9c8921ab31307623f9d8524b76a1db3a89d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff672252_85374e05",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-09-23T16:46:13Z",
+      "side": 1,
+      "message": "I doubt this is real platform name. Do you know what it is?",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "13e9c8921ab31307623f9d8524b76a1db3a89d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
