@@ -16,6 +16,24 @@
       "message": "This will overwrite CFLAGS and LDFLAGS.",
       "revId": "ae8cdcd20e1141a035f259a91aab6984debdf195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83f0f9e_113b7be6",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-23T01:23:05Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "dfa5d6d5_1744948b",
+      "revId": "ae8cdcd20e1141a035f259a91aab6984debdf195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
