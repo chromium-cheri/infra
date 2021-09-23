@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8851ce3_ac4a9837",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-23T23:52:41Z",
+      "side": 1,
+      "message": "\u003e \"taht\" is a possible misspelling of \"that\".\n\nPlease fix.",
+      "parentUuid": "0cc7ed6b_3c5d5f8b",
+      "range": {
+        "startLine": 329,
+        "startChar": 29,
+        "endLine": 329,
+        "endChar": 33
+      },
+      "revId": "e273ef10cf6722971994af16e0be6e38ca9a13fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c020c23a_0f5dd1dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-23T23:52:41Z",
+      "side": 1,
+      "message": "\u003e \"taht\" is a possible misspelling of \"that\".\n\nPlease fix.",
+      "parentUuid": "0cc7ed6b_3c5d5f8b",
+      "range": {
+        "startLine": 329,
+        "startChar": 29,
+        "endLine": 329,
+        "endChar": 33
+      },
+      "revId": "e273ef10cf6722971994af16e0be6e38ca9a13fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
