@@ -16,6 +16,41 @@
       "message": "Overall, the result is kind of mixed. If we don\u0027t care about the runs where v1 only r",
       "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e64a2f_4ebb28ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-23T22:29:14Z",
+      "side": 1,
+      "message": "unfinished sentence?",
+      "parentUuid": "4afac8fe_dd57dbe6",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e329aca_4a88b1d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-23T22:29:14Z",
+      "side": 1,
+      "message": "To really compare v1 and v2 apple to apple, we should use the results of succeeded v1 and v2 analyses on the same builds. But in the current comparison:\n1. Some v1 analysis failed, hence the N/A timing, while v2 succeeded. \n - V1: https://findit-for-me.appspot.com/waterfall/failure?url\u003dhttps://luci-milo.appspot.com/buildbot/chromium.memory/Linux%20CFI/21049 (if you click on pipeline, you’ll see the whole analysis failed)\n - V2: https://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://findit-for-me.appspot.com/_ah/api#p/findit/v1/findit.lucibuildfailure?_h\u003d1\u0026resource\u003d%257B%250A++%2522requests%2522%253A+%250A++%255B%250A++++%257B%250A++++++%2522build_id%2522%253A+%25228835850329184843521%2522%250A++++%257D%250A++%255D%250A%257D\u0026\n2. The comparing uses all builds, but it should only compare first failures. Because either analyses should use the results of the first failure analysis. \n - Note: It looks like such analyses in v1 finishes faster than v2, maybe because v2 has some overhead of merging the results, etc. but still, they are not the full analyses so we should remove them from the comparison.\n",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
