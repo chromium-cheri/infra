@@ -22,6 +22,30 @@
       },
       "revId": "f9d1460f2f352486095bde478de9c3a70c7dd7cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16c78d9_1954d220",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-23T18:30:48Z",
+      "side": 0,
+      "message": "The step itself is printing step info.",
+      "parentUuid": "b2765173_1f690f88",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 32
+      },
+      "revId": "f9d1460f2f352486095bde478de9c3a70c7dd7cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
