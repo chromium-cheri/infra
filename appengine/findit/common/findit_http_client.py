@@ -5,7 +5,7 @@
 from gae_libs.http import auth_util
 from gae_libs.http import http_client_appengine
 
-from common import monitoring
+#from common import monitoring
 
 
 class HttpClientMetricsInterceptor(auth_util.AuthenticatingInterceptor):
