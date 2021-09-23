@@ -326,6 +326,54 @@ func isNotVirtualMachineExec(ctx context.Context, args *execs.RunArgs, actionArg
 	return nil
 }
 
+// isTpmPresentExec confirms taht the given DUT's TPM is present.
+func isTpmPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if isNotVirtualMachineExec(ctx, args, actionArgs) != nil {
+		log.Debug(ctx, "Skipping verification of tpm on VM")
+		return nil
+	}
+	_, err := ReadCryptoHomeStatusInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "is tpm present: cannot read crypto home status info").Err()
+	}
+	return nil
+}
+
+// isTpmInGoodStatusExec confirms that the given DUT's TPM is in good state.
+func isTpmInGoodStatusExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if isNotVirtualMachineExec(ctx, args, actionArgs) != nil {
+		log.Debug(ctx, "Skipping verification of tpm status on VM")
+		return nil
+	}
+	cryptoHS, err := ReadCryptoHomeStatusInfo(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "is tpm in good status: cannot read crypto home status info").Err()
+	}
+	enabled, enabledErr := cryptoHS.TpmEnabled()
+	canConnect, canConnectErr := cryptoHS.TpmCanConnect()
+	owned, ownedErr := cryptoHS.TpmOwned()
+	canLoadSrk, canLoadSrkErr := cryptoHS.TpmCanLoadSrk()
+	canLoadSrkPk, canLoadSrkPkErr := cryptoHS.TpmCanLoadSrkPubkey()
+	lastErrorValue, lastErrorValueErr := cryptoHS.TpmLastError()
+	if enabledErr != nil || canConnectErr != nil || ownedErr != nil || canLoadSrkErr != nil || canLoadSrkPkErr != nil || lastErrorValueErr != nil {
+		log.Error(ctx, `Cannot determine cryptohome valid status, skipping check`)
+		return nil
+	}
+	if !enabled {
+		return errors.Reason("is tpm in good status: tpm is not enabled -- hardware is not working").Err()
+	}
+	if !canConnect {
+		return errors.Reason("is tpm in good status: tpm connect failed -- last_error=%v", lastErrorValue).Err()
+	}
+	if owned && !canLoadSrk {
+		return errors.Reason("is tpm in good status: cannot load the tpm srk").Err()
+	}
+	if canLoadSrk && !canLoadSrkPk {
+		return errors.Reason("is tpm in good status: cannot load the tpm srk public key").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -346,4 +394,6 @@ func init() {
 	execs.Register("cros_is_battery_charging", isBatteryChargingExec)
 	execs.Register("cros_is_battery_chargable_or_good_level", isBatteryChargableOrGoodLevelExec)
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)
+	execs.Register("cros_is_tpm_present", isTpmPresentExec)
+	execs.Register("cros_is_tpm_in_good_status", isTpmInGoodStatusExec)
 }
