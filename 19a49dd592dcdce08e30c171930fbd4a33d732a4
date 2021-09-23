@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c0d57d_9c00fe02",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "738934c4_795b6ff0",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89368ef7_2e95ca45",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-09-22T21:48:17Z",
       "side": 1,
       "message": "// sampleMetricsAction sends records it to the metrics.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 87
+      },
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc566b9f_7c9cb7c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89368ef7_2e95ca45",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -116,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2ffdfc_0f113778",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaec2f94_dc2815a0",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04316e50_5b5decc9",
@@ -129,6 +195,24 @@
       "writtenOn": "2021-09-22T21:48:17Z",
       "side": 1,
       "message": "nit: you can set here why you making sleep and add detail if you want",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e836c678_251236df",
+        "filename": "go/src/infra/cros/recovery/internal/execs/sample_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04316e50_5b5decc9",
       "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
