@@ -47,6 +47,8 @@ type RunArgs struct {
 	Logger logger.Logger
 	// Provide option to stop use steps.
 	ShowSteps bool
+	// Metrics records actions and observations.
+	Metrics logger.Metrics
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
 }
