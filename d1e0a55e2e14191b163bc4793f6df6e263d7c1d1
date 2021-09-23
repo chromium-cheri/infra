@@ -16,6 +16,24 @@
       "message": "hmmm...I might miss the point. Will it still overwrite previous CFLAGS? cflags will be set to `\u0027-I\u0027 + os.path.join(pkg_dir, \u0027include\u0027) + \u0027 \u0027` in every iteration. Also if CFLAGS is provided in `env`, There may not be an extra space at the end of CFLAGS: e.g. extra_env.get(\u0027CFLAGS\u0027, \u0027\u0027) returns \u0027-O2\u0027 and will be appended to \u0027-O2-Ixxxx \u0027. So instead of cflags.rstrip(), may be appending space to the left and use lstrip() is better?",
       "revId": "d1e0a55e2e14191b163bc4793f6df6e263d7c1d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ad06a2_953feac5",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-09-23T01:54:33Z",
+      "side": 1,
+      "message": "Sorry, I must be tired. Fixed as you described.",
+      "parentUuid": "c7a73929_b94f93a8",
+      "revId": "d1e0a55e2e14191b163bc4793f6df6e263d7c1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
