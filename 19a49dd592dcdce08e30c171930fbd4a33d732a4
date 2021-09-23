@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3b17e7_14f5d347",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-23T02:03:51Z",
+      "side": 1,
+      "message": "The recovery.go RunArgs type already has a metrics field.",
+      "parentUuid": "e5bbfbac_d2db0ba3",
+      "revId": "19a49dd592dcdce08e30c171930fbd4a33d732a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738934c4_795b6ff0",
