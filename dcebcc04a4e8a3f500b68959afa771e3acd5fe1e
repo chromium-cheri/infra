@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e0a441_6c60df18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T05:33:33Z",
+      "side": 1,
+      "message": "LGTM minus some nits.",
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed59a197_6df277c3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T05:33:33Z",
+      "side": 1,
+      "message": "I find this example confusing. SubCluster is a key value pair, but the dictionary used in the example seems to suggest that it can have multiple keys.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 91
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c79e2e5_3ed3d3b8",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T05:33:33Z",
+      "side": 1,
+      "message": "nit:\nI feel\n```\nvalues \u003d new Array(subClusters.length).fill(0);\n```\nwould communicate the intent more clearly.",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96fcff7_1036dc5c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T05:33:33Z",
+      "side": 1,
+      "message": "`for ... in` loop is generally discouraged because it loops over inherited properties. (though it doesn\u0027t make a difference in this case).\n\nYou can use\n```\nconst merged \u003d Object.entries(lookup).map(([name, value]) \u003d\u003e ({ name, value }));\n```\ninstead.",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb43694_77c7d52e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-09-23T05:33:33Z",
+      "side": 1,
+      "message": "We don\u0027t need to check both here. Given how the values are initialised. The following values are always the same.\na.values.length \u003d\u003d b.values.length \u003d\u003d subClusters.length",
+      "range": {
+        "startLine": 201,
+        "startChar": 24,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
