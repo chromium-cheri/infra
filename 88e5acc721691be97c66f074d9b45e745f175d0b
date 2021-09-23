@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f69fc8_66082bb9",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription/RadioDescription.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1523108
+      },
+      "writtenOn": "2021-09-23T23:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b964522_662464a1",
+      "range": {
+        "startLine": 23,
+        "startChar": 84,
+        "endLine": 23,
+        "endChar": 85
+      },
+      "revId": "88e5acc721691be97c66f074d9b45e745f175d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "018b122f_18f41430",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82599f95_b1264097",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription/RoleSelection/RoleSelection.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1523108
+      },
+      "writtenOn": "2021-09-23T23:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018b122f_18f41430",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "88e5acc721691be97c66f074d9b45e745f175d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6231406d_94679928",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-23T23:14:01Z",
       "side": 1,
       "message": "nit: remove extra space",
+      "range": {
+        "startLine": 67,
+        "startChar": 58,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "88e5acc721691be97c66f074d9b45e745f175d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1affb0c_a471ebee",
+        "filename": "appengine/monorail/static_src/react/issue-wizard/RadioDescription/RoleSelection/RoleSelection.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1523108
+      },
+      "writtenOn": "2021-09-23T23:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6231406d_94679928",
       "range": {
         "startLine": 67,
         "startChar": 58,
