@@ -45,6 +45,8 @@ type RunArgs struct {
 	Access       tlw.Access
 	// Logger prints message to the logs.
 	Logger logger.Logger
+	// Metrics records actions and observations.
+	Metrics logger.Metrics
 	// StepHandler provides option to report steps.
 	StepHandler logger.StepHandler
 	// EnableRecovery tells if recovery actions are enabled.
