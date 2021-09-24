@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b30646_841a26d9",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T21:32:27Z",
+      "side": 1,
+      "message": "This may not even be worth doing. Once the function is built out, I will be using https mocks for testing.",
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

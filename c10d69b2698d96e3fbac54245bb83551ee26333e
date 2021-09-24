@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbf0296_e37ab132",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T21:32:27Z",
+      "side": 1,
+      "message": "I removed this test since it wasn\u0027t really doing anything and upload will be sufficiently tested though the testing functions of uploadSymbols",
+      "revId": "c10d69b2698d96e3fbac54245bb83551ee26333e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
