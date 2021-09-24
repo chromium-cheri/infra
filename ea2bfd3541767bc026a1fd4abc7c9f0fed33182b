@@ -184,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0978d231_c9ff379a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T21:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2ee8b40_ceb0790a",
+      "range": {
+        "startLine": 252,
+        "startChar": 5,
+        "endLine": 252,
+        "endChar": 15
+      },
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0657ba9c_70fd6caa",
@@ -269,6 +293,24 @@
       "side": 1,
       "message": "So as per my understanding of WaitGroup.Wait() it waits until `all` workers are completed and not workers amount under a specific threshold. If I spin up all the workers at once that instantaneous traffic to crash might be too much.\n\nThe way I was approaching it was I want X maximum concurrent workers at once, so when one worker finishes it\u0027s tasks we add another in it\u0027s slot versus waiting for the batch to finish. I don\u0027t have a good reason for why I have a worker perform only one task rather pick up a new one when it\u0027s done. \n\nhttps://pkg.go.dev/go.chromium.org/luci/common/sync/parallel#WorkPool was recommended to me by LUCI. I think it\u0027s probably a more succinct solution to the problem but I had an easier time adding in retry logic using the WIP method.",
       "parentUuid": "f5078da5_90ef7ea0",
+      "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3e08df_a04a2e1b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T21:12:41Z",
+      "side": 1,
+      "message": "Follow up, I\u0027m still keeping the same general logic but I did use waitgroups to ensure all my goroutines finish before I exit out.",
+      "parentUuid": "ae65b064_0afe4ec6",
       "revId": "ea2bfd3541767bc026a1fd4abc7c9f0fed33182b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
