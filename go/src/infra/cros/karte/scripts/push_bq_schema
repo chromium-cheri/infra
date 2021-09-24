@@ -1,0 +1,39 @@
+#!/usr/bin/python3 -IEuB
+
+import os
+import sys
+import subprocess
+
+this_file = __file__
+
+supported_projects = [
+    "chrome-fleet-karte-dev",
+    # Production project is intentionally not supported!
+    # "chrome-fleet-karte",
+]
+
+
+def main():
+  project = None
+  project = input("which project? ")
+  if project not in supported_projects:
+    raise RuntimeError(f"project {project} is not supported (supported: {supported_projects})")
+
+  message_dir = os.path.realpath(
+      os.path.join(os.path.dirname(this_file), "..", "api", "bigquery"))
+
+  subprocess.check_call([
+    "bqschemaupdater",
+    "-table",
+    f"{project}.entities.actions",
+    "-message-dir",
+    message_dir,
+    "-message",
+    "chromeos.karte.bigquery.Action",
+    "-partitioning-expiration",
+    f"{24 * 365}h",
+  ])
+
+
+if __name__ == "__main__":
+  main()
