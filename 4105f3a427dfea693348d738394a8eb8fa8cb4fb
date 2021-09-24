@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1426b36f_166c6201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-24T03:24:07Z",
+      "side": 1,
+      "message": "I think we need some tests for the default config eventually.",
+      "revId": "4105f3a427dfea693348d738394a8eb8fa8cb4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f359206_7abe926c",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-24T03:24:07Z",
+      "side": 1,
+      "message": "Tangent: This giant JSON file with no comments is sort of hard to read. Is there a way to put comments in it? Just a thought.",
+      "revId": "4105f3a427dfea693348d738394a8eb8fa8cb4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
