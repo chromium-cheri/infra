@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e188a74f_6671c359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T20:41:33Z",
+      "side": 1,
+      "message": "re-adjusted the algorithm to not use channels for communication. The logic was getting too messy and managing the workers was becoming complicated. Also made the upload function mockable.",
+      "revId": "1083a7d711f6514bb59e479acc9f419b225608eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
