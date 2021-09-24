@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac36ed1f_a0f758d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-24T21:48:16Z",
+      "side": 1,
+      "message": "Drive-by golang nits. Feel free to do them or push back/ignore :) ",
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77b30646_841a26d9",
@@ -14,6 +31,75 @@
       "writtenOn": "2021-09-24T21:32:27Z",
       "side": 1,
       "message": "This may not even be worth doing. Once the function is built out, I will be using https mocks for testing.",
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b07cdb8_f4f0bfb6",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-24T21:48:16Z",
+      "side": 1,
+      "message": "Nit: a bool or error return value would leave less room for confusion on what the return value signifies.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 49
+      },
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bc6b29_fa930cd6",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-24T21:48:16Z",
+      "side": 1,
+      "message": "Nit: reduce nesting by changing this from\n```\nif currentWorkerCount \u003c maximumWorkers {\n\t// other code\n}\n```\nto\n```\nif currentWorkerCount \u003e\u003d maximumWorkers {\n\tcontinue\n}\n// other code\n```",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 42
+      },
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8196e5c4_2c0bf29a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-24T21:48:16Z",
+      "side": 1,
+      "message": "Wrap this in mutex lock?\nAlso might want to move this above the go func() since intuitively we should\n- increment worker count\n- run upload\n- decrement worker count",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 27
+      },
       "revId": "35935e1e521235505ec788bdb3632081a3db9936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
