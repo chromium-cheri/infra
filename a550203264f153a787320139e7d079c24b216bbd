@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9c41ec_dda42385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-24T03:27:03Z",
+      "side": 1,
+      "message": "LGTM % nit.",
+      "revId": "a550203264f153a787320139e7d079c24b216bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68608ac_fd5cefdd",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-24T03:27:03Z",
+      "side": 1,
+      "message": "Please make a helper function for getting the task name.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "a550203264f153a787320139e7d079c24b216bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
