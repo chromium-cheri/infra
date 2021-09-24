@@ -51,6 +51,42 @@
       "message": "To really compare v1 and v2 apple to apple, we should use the results of succeeded v1 and v2 analyses on the same builds. But in the current comparison:\n1. Some v1 analysis failed, hence the N/A timing, while v2 succeeded. \n - V1: https://findit-for-me.appspot.com/waterfall/failure?url\u003dhttps://luci-milo.appspot.com/buildbot/chromium.memory/Linux%20CFI/21049 (if you click on pipeline, you’ll see the whole analysis failed)\n - V2: https://apis-explorer.appspot.com/apis-explorer/?base\u003dhttps://findit-for-me.appspot.com/_ah/api#p/findit/v1/findit.lucibuildfailure?_h\u003d1\u0026resource\u003d%257B%250A++%2522requests%2522%253A+%250A++%255B%250A++++%257B%250A++++++%2522build_id%2522%253A+%25228835850329184843521%2522%250A++++%257D%250A++%255D%250A%257D\u0026\n2. The comparing uses all builds, but it should only compare first failures. Because either analyses should use the results of the first failure analysis. \n - Note: It looks like such analyses in v1 finishes faster than v2, maybe because v2 has some overhead of merging the results, etc. but still, they are not the full analyses so we should remove them from the comparison.\n",
       "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c373cb2f_8f438ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-24T01:15:17Z",
+      "side": 1,
+      "message": "Sorry, please ignore this.",
+      "parentUuid": "16e64a2f_4ebb28ba",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4e1a4f_7ed1d4f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-24T01:15:17Z",
+      "side": 1,
+      "message": "Yes, I think we should compare the cases that v1/v2 successfully reverted a CL (or take an action) as well.\n\nIn August, v1 only reverted 4 CLs, but more are shown in gerrit, so I think the rest is because of v2, but I need to confirm . Chan, do you know which datastore table we store the result of v2 analysis? (Is there a naming convention in datastore for v1 tables vs. v2 tables?)",
+      "parentUuid": "3e329aca_4a88b1d9",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
