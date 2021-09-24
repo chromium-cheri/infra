@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c319be35_3e6d14fb",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T22:02:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b07cdb8_f4f0bfb6",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 49
+      },
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78bc6b29_fa930cd6",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58481abc_7295f762",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T22:02:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bc6b29_fa930cd6",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 42
+      },
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8196e5c4_2c0bf29a",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-09-24T21:48:16Z",
       "side": 1,
       "message": "Wrap this in mutex lock?\nAlso might want to move this above the go func() since intuitively we should\n- increment worker count\n- run upload\n- decrement worker count",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 27
+      },
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb89ddc_f583b2d7",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-24T22:02:16Z",
+      "side": 1,
+      "message": "That variable is modified outside the goroutine so it is safe. I agree though that it should be placed before we spawn the worker.",
+      "parentUuid": "8196e5c4_2c0bf29a",
       "range": {
         "startLine": 278,
         "startChar": 0,
