@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6fa271_3d36c5e5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-24T18:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453bfa94_51799ed9",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "8948f5c2a84e71e4a9ce4c9c301e3c3f44716e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8999a8_984d339c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-24T17:42:31Z",
       "side": 1,
       "message": "Please extract to a constant.",
+      "range": {
+        "startLine": 80,
+        "startChar": 31,
+        "endLine": 80,
+        "endChar": 44
+      },
+      "revId": "8948f5c2a84e71e4a9ce4c9c301e3c3f44716e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19467294_f5c437fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-24T18:40:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8999a8_984d339c",
       "range": {
         "startLine": 80,
         "startChar": 31,
