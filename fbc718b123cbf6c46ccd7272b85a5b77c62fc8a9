@@ -22,6 +22,30 @@
       },
       "revId": "fbc718b123cbf6c46ccd7272b85a5b77c62fc8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784982ef_02195f5e",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/monorail/definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-24T01:40:49Z",
+      "side": 1,
+      "message": "Good spot!",
+      "parentUuid": "094e8cde_3e636601",
+      "range": {
+        "startLine": 151,
+        "startChar": 22,
+        "endLine": 151,
+        "endChar": 71
+      },
+      "revId": "fbc718b123cbf6c46ccd7272b85a5b77c62fc8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
