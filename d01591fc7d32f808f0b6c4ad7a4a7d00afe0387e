@@ -16,6 +16,29 @@
       "message": "I have some trouble understanding the logic due to missing context, so I\u0027ll defer to Zhaoyang",
       "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6209a7_346a37c3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-24T18:46:50Z",
+      "side": 1,
+      "message": "It looks by default it will retry (lease) until deleted by worker. By setting this, it will be leased at most twice. What if a task fails twice and is then just ignored?\n\nFrom\nhttps://cloud.google.com/appengine/docs/standard/python/refdocs/google.appengine.api.taskqueue#TaskRetryOptions\n\n```\nIn pull queues, workers are responsible for leasing tasks, processing them, and deleting them after processing. You can configure the number of task retries, which is based on how many times the task has been leased. You can define multiple queues with independent throttling controls.\n\n```",
+      "range": {
+        "startLine": 1720,
+        "startChar": 51,
+        "endLine": 1720,
+        "endChar": 67
+      },
+      "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
