@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b01addb_6bb5f272",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "please move to the same tpm execs file. mentioned in another CL",
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3badd228_94d4fa35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "original logic is revers https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d399. please pay attention to the details",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 58
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a663f642_77543bba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "i think that is the implementation of the plan and not execs function",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 2
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718f3d55_a909414d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "```\nfunc isTPMStatusPresentExec(...) error {\n    _, err :\u003d ReadCryptoHomeStatusInfo(ctx, args)\n    return errors.Annotate(err, \"tpm status present\").Err()\n}\n```",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 11
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a16dc31_ae401997",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "`isTPMInGoodStatusExec`?",
+      "range": {
+        "startLine": 343,
+        "startChar": 5,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2fa6a3_b0f0cbb6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "i think we ignore `is` athen it will be `tpm in good status`\n\nI think in this case you do not need detail of error as it will be provided by ReadCryptoHomeStatusInfo\n\n```\nif err !\u003d nil {\n    return errors.Annotate(err, \"tpm in good status\").Err()\n}\n```",
+      "range": {
+        "startLine": 350,
+        "startChar": 31,
+        "endLine": 350,
+        "endChar": 52
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3508966b_d0ee5d2a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "another idea is \n```\ne, eOk :\u003d crypto.TPMBool(\"enabled\")\ncc, ccOk :\u003d crypto.TPMBool(\"can_connect\")\n.....\nif !eOk || ..... {\n    log.Error(ctx, \"TPM status: cannot determine valid status, skipping check\")\n    return nil\n}\nif !e {\n    log.Error(ctx,\"TPM status: hardware is not working.\")\n    return errors.Reason(\"tpm in good status: is not enabled\").Err()\n}\n```\n\nthat wasy you do not need extra function for each field in  ReadCryptoHomeStatusInfo and here all info will be open.",
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fe0ce0_f88370cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:22:08Z",
+      "side": 1,
+      "message": "looking to the source i think we can do something like \n```\nlog.Error(ctx,\"TPM status: hardware is not working.\")\nreturn errors.Reason(\"tpm in good status: is not enabled\").Err()\n```\nif you like please apply for other cases.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 100
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
