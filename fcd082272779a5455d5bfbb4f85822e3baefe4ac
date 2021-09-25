@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d305f5fb_0059b22f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T01:40:41Z",
+      "side": 1,
+      "message": "nit: just idea for next time. feel free to ignore. \n```\nrecovery: Add exec to check if device is virtual machine\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ed5015_35b6ebf2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T01:40:41Z",
+      "side": 1,
+      "message": "//is/is not",
+      "range": {
+        "startLine": 313,
+        "startChar": 55,
+        "endLine": 313,
+        "endChar": 57
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fc1599_04f27b0b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T01:40:41Z",
+      "side": 1,
+      "message": "device or resource",
+      "range": {
+        "startLine": 313,
+        "startChar": 51,
+        "endLine": 313,
+        "endChar": 54
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc31222_13dab572",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T01:40:41Z",
+      "side": 1,
+      "message": "`no cpu information found`?",
+      "range": {
+        "startLine": 321,
+        "startChar": 45,
+        "endLine": 321,
+        "endChar": 77
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed176c74_c894de40",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T01:40:41Z",
+      "side": 1,
+      "message": "`is qemu virtual machine`?",
+      "range": {
+        "startLine": 324,
+        "startChar": 45,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
