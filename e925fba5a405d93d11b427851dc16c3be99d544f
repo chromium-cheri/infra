@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd45962f_c1296cee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:02:51Z",
+      "side": 1,
+      "message": "`recovery: Read TPM info by cryptohome command`\n\nplease keep title short and keep one empty line after title.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19add37_3ae79eef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:02:51Z",
+      "side": 1,
+      "message": "wrap to quotes",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec0e73c6_79336c8d",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
         "patchSetId": 2
