@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0e73c6_79336c8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "//sturct/struct",
+      "range": {
+        "startLine": 22,
+        "startChar": 73,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a2e742_12db65a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "`ReadCryptoHomeStatusInfo read and parse TPM status information and return cryptoHomeStatus struct to access t o this information.`",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 80
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cce1da_f9267630",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "this part the same and can be extracted as common logic\n```\nfunc (c *cryptoHomeStatus) TpmEnabled() (bool, error) {\nif v, ok :\u003d c.readBool(\"enabled\"); ok {\n  return v, nil\n}\nreturn false, errors.Reason(`tpm enabled: the value is missing or wrong`).Err()\n}\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650fe63d_3bf11ed4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "`// readtCryptohomeTPMResult read \u0027cryptohome\u0027 json result to cryptoHomeStatus`",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 108
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12871b15_89ac46eb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "why we do not unmarshal to cryptoHomeStatus directly?",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 52
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff5a4ae_3805ff84",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "please use less data as present of it is extra so you can keep something simple",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e8a63f_6445f712",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "you can just set min value for easy reading. \n```\n\"tpm\": {\n     \"being_owned\": wrong format,\n      \"owned\": false\n}\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7972da2_cbb8ff76",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-25T02:00:00Z",
+      "side": 1,
+      "message": "the same",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "e925fba5a405d93d11b427851dc16c3be99d544f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
