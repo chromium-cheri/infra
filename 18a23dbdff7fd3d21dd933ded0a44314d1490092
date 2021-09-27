@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f66569_a3280eb3",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-27T03:00:38Z",
+      "side": 1,
+      "message": "can\u0027t you just do return merr?  it is initialized to a nil slice on line 31 right?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0593f91_f253eafa",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-27T03:00:38Z",
+      "side": 1,
+      "message": "unfinished sentence",
+      "range": {
+        "startLine": 99,
+        "startChar": 53,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137e1f93_bd31cb5e",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-27T03:00:38Z",
+      "side": 1,
+      "message": "should you also have a good config and make sure that one gets parsed correctly even though there is a bad one?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8424a8eb_779a40f2",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-27T03:00:38Z",
+      "side": 1,
+      "message": "should we have tests for these validations?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
