@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72523e09_e80316ff",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae97f87_bb2d78ae",
+      "range": {
+        "startLine": 18,
+        "startChar": 90,
+        "endLine": 18,
+        "endChar": 93
+      },
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda72c6d_f4149b76",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-27T01:01:41Z",
       "side": 1,
       "message": "nit: it may be nicer to extract this out into a local variable and pass it rather than define it inline. This avoids the line being excessively long.",
+      "range": {
+        "startLine": 19,
+        "startChar": 50,
+        "endLine": 19,
+        "endChar": 102
+      },
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f18228_bcaf5555",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda72c6d_f4149b76",
       "range": {
         "startLine": 19,
         "startChar": 50,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5acd04b_fdb4bb68",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca92b0ef_2a69faf5",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c2b40f_b7116964",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c669fee_60c45005",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c2b40f_b7116964",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 82
+      },
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbe68c7_3b5fb3a1",
@@ -140,6 +236,24 @@
       "writtenOn": "2021-09-27T01:01:41Z",
       "side": 1,
       "message": "nit: Is there any reason for this nested test when it is the only one in TestRead? The name reads the same as the enclosing test.",
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce53c87f_871d0462",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbe68c7_3b5fb3a1",
       "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
