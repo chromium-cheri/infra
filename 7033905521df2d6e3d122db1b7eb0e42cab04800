@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2a6a85_5e4610b9",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:29:29Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this separated metric? Why not add a status field to import_attempt?",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "7033905521df2d6e3d122db1b7eb0e42cab04800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
