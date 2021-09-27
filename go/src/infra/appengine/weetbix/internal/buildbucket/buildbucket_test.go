@@ -26,7 +26,7 @@ func TestGetBuild(t *testing.T) {
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
 		mockClient := bbpb.NewMockBuildsClient(ctl)
-		ctx := context.WithValue(context.Background(), &mockedBBClientKey, mockClient)
+		ctx := context.WithValue(context.Background(), &MockedBBClientKey, mockClient)
 
 		bId := int64(87654321)
 		inv := "invocations/build-87654321"

@@ -16,10 +16,11 @@ import (
 	"go.chromium.org/luci/server/auth"
 )
 
-var mockedBBClientKey = "used in tests only for setting the mock buildbucket client"
+// MockedBBClientKey is the context key indicates using mocked buildbucket client in tests.
+var MockedBBClientKey = "used in tests only for setting the mock buildbucket client"
 
 func newBuildsClient(ctx context.Context, host string) (bbpb.BuildsClient, error) {
-	if mockClient, ok := ctx.Value(&mockedBBClientKey).(*bbpb.MockBuildsClient); ok {
+	if mockClient, ok := ctx.Value(&MockedBBClientKey).(*bbpb.MockBuildsClient); ok {
 		return mockClient, nil
 	}
 

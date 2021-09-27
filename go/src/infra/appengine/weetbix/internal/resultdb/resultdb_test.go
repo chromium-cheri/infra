@@ -25,7 +25,7 @@ func TestQueryTestVariants(t *testing.T) {
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
 		mockClient := rdbpb.NewMockResultDBClient(ctl)
-		ctx := context.WithValue(context.Background(), &mockResultDBClientKey, mockClient)
+		ctx := context.WithValue(context.Background(), &MockResultDBClientKey, mockClient)
 
 		inv := "invocations/build-87654321"
 		req := &rdbpb.QueryTestVariantsRequest{
