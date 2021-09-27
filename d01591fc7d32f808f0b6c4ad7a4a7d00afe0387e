@@ -63,6 +63,30 @@
       },
       "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086eb9fa_dc7d9042",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-27T20:04:14Z",
+      "side": 1,
+      "message": "Thanks for the details!",
+      "parentUuid": "709ef841_714354bf",
+      "range": {
+        "startLine": 1720,
+        "startChar": 51,
+        "endLine": 1720,
+        "endChar": 67
+      },
+      "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
