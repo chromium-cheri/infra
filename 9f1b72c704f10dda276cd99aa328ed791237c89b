@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df41c343_0283f903",
+        "filename": "go/src/infra/appengine/weetbix/configs/projects/chromium/chops-weetbix-dev-template.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "Curious, how does luci-config knows about this config?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6147a715_418d5aae",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "nit: mention which project?",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e0fbac_0eb68010",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "Nit: this comment is ambiguous to me, could you make it clearer?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de74c160_6f6aa1af",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "Nit: I feel this function should also be in validate.go",
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e9aba8_d9f2567a",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this function? for test? If yes, mention it in the comment?",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b80c5e_4a63b926",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this. I mean it looks like it depends on the value in monorail and projects cannot control it?",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fbc8a3_6925ba65",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "nit: remove white space",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3e805d_1db34a0e",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T22:11:36Z",
+      "side": 1,
+      "message": "Is there a monorail proto or doc you could link here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
