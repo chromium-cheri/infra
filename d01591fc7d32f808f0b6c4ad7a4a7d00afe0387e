@@ -39,6 +39,30 @@
       },
       "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709ef841_714354bf",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-27T19:54:27Z",
+      "side": 1,
+      "message": "Yes, if a task fails twice, it would be ignored.\n\nThis is needed because lease_tasks_by_tag return the oldest task. If we do not evict the tasks, the failing task will keep on getting tried again and again, thus hogging a worker.\n\nThis is not a concern though,because\n- each task corresponds to a feature, and all-feature-coverage-job would put another such task in the queue within 24 hours.\n- we log exceptions before silently ignoring.",
+      "parentUuid": "df6209a7_346a37c3",
+      "range": {
+        "startLine": 1720,
+        "startChar": 51,
+        "endLine": 1720,
+        "endChar": 67
+      },
+      "revId": "d01591fc7d32f808f0b6c4ad7a4a7d00afe0387e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
