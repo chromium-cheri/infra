@@ -152,6 +152,54 @@
       },
       "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7684e8f6_35234670",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-27T05:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd70169_6821e20b",
+      "range": {
+        "startLine": 921,
+        "startChar": 4,
+        "endLine": 921,
+        "endChar": 10
+      },
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5af159e_432b8b34",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-27T05:06:27Z",
+      "side": 1,
+      "message": "it\u0027s checking (stability !\u003d nil), so if there\u0027s an error, getStability() will return true as stability \u003d\u003d nil. Also added a clear indicator here to make sure we check error \u003d\u003d nil",
+      "parentUuid": "9ed97ce1_c9bca4d1",
+      "range": {
+        "startLine": 921,
+        "startChar": 11,
+        "endLine": 921,
+        "endChar": 15
+      },
+      "revId": "b8516262b21a8c8aa646903b934b0d61c507e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
