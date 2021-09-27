@@ -16,6 +16,69 @@
       "message": "friendly ping.",
       "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fab7624_0f4b877f",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-27T17:39:36Z",
+      "side": 1,
+      "message": "do we want to have last_update_tiem or somethign like that?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7449335_68ec2ac5",
+        "filename": "go/src/infra/cros/karte/scripts/push_bq_schema",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-27T17:39:36Z",
+      "side": 1,
+      "message": "please add copyright and description for this file what/why/how",
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f94db2f_023b2f3a",
+        "filename": "go/src/infra/cros/karte/scripts/push_bq_schema",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-27T17:39:36Z",
+      "side": 1,
+      "message": "question: is it only for dev version?",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
