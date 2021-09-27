@@ -205,7 +205,8 @@ func (es *InterfaceFactory) NewHwidClientInterface(ctx context.Context) (hwid.Cl
 }
 
 func hwidInterfaceFactoryImpl(ctx context.Context) (hwid.ClientInterface, error) {
-	hwidSA := config.Get(ctx).GetHwidServiceAccount()
+	// hwidSA := config.Get(ctx).GetHwidServiceAccount()
+	hwidSA := "hwid-server-access@unified-fleet-system-dev.iam.gserviceaccount.com"
 	if hwidSA == "" {
 		return nil, status.Errorf(codes.FailedPrecondition, "hwid service account is not specified in config")
 	}

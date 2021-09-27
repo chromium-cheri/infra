@@ -12,18 +12,6 @@
       "[CACHE]/infra_gclient_with_go"
     ],
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "ensure builder dir"
   },
   {
@@ -50,18 +38,6 @@
       "PATH": "<PATH>:RECIPE_REPO[depot_tools]"
     },
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "gerrit fetch current CL info",
     "timeout": 60,
     "~followup_annotations": [
@@ -123,18 +99,6 @@
       ]
     },
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "bot_update",
     "~followup_annotations": [
       "@@@STEP_TEXT@Some step text@@@",
@@ -203,18 +167,6 @@
         "RECIPE_REPO[depot_tools]"
       ]
     },
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "gclient runhooks"
   },
   {
@@ -245,18 +197,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on DEPS",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -273,18 +213,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on .vpython",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -301,18 +229,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on .vpython3",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -329,18 +245,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on client",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -357,18 +261,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/auth_service",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -385,18 +277,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/config_service",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -413,18 +293,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/components",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -441,18 +309,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/isolate",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -469,18 +325,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/swarming",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -497,18 +341,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/swarming/ui2",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",
@@ -525,18 +357,6 @@
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/luci",
     "infra_step": true,
-    "luci_context": {
-      "realm": {
-        "name": "infra:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
     "name": "check changes.get change list on appengine/third_party",
     "~followup_annotations": [
       "@@@STEP_NEST_LEVEL@1@@@",

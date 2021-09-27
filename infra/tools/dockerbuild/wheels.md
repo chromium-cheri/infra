@@ -2649,12 +2649,12 @@ wheel: <
 
 ## **greenlet**
 
-### 0.4.15.chromium.1
+### 0.4.15
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/greenlet/${vpython_platform}"
-  version: "version:0.4.15.chromium.1"
+  version: "version:0.4.15"
 >
 ```
 
@@ -2674,15 +2674,14 @@ wheel: <
 * *manylinux-x64-ucs2*
 * *windows-x64*
 * *windows-x64-py3*
-* *windows-x86*
 * *windows-x86-py3*
 
-### 1.0.0.chromium.1
+### 1.0.0
 
 ```protobuf
 wheel: <
   name: "infra/python/wheels/greenlet/${vpython_platform}"
-  version: "version:1.0.0.chromium.1"
+  version: "version:1.0.0"
 >
 ```
 

@@ -29,9 +29,7 @@ import (
 	ufsds "infra/unifiedfleet/app/model/datastore"
 	"infra/unifiedfleet/app/model/inventory"
 	"infra/unifiedfleet/app/model/registration"
-	"infra/unifiedfleet/app/model/state"
 	"infra/unifiedfleet/app/util"
-	"infra/unifiedfleet/app/util/osutil"
 )
 
 const (
@@ -783,77 +781,78 @@ func processUpdateMachineLSERPMMask(oldRPM, newRPM *chromeosLab.OSRPM, path stri
 
 // GetChromeOSDeviceData returns ChromeOSDeviceData for the given id/hostname from InvV2 and UFS.
 func GetChromeOSDeviceData(ctx context.Context, id, hostname string) (*ufspb.ChromeOSDeviceData, error) {
-	var lse *ufspb.MachineLSE
+	// var lse *ufspb.MachineLSE
 	var err error
-	if hostname != "" {
-		lse, err = GetMachineLSE(ctx, hostname)
-		if err != nil {
-			return nil, err
-		}
-		if len(lse.GetMachines()) != 0 {
-			id = lse.GetMachines()[0]
-		}
-	} else {
-		machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", id, false)
-		if err != nil {
-			return nil, err
-		}
-		if len(machinelses) == 0 {
-			return nil, status.Error(codes.NotFound, fmt.Sprintf("DUT not found for asset id %s", id))
-		}
-		lse = machinelses[0]
-	}
-	dutState, err := state.GetDutState(ctx, id)
-	if err != nil {
-		logging.Warningf(ctx, "DutState for %s not found. Error: %s", id, err)
-	}
-	machine, err := GetMachine(ctx, id)
-	if err != nil {
-		logging.Errorf(ctx, "Machine for %s not found. Error: %s", id, err)
-		return &ufspb.ChromeOSDeviceData{
-			LabConfig: lse,
-		}, nil
-	}
-	invV2Client, err := getInventoryV2Client(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "Failed to InvV2Client. Error: %s", err)
-		return &ufspb.ChromeOSDeviceData{
-			LabConfig: lse,
-		}, nil
-	}
-	devConfig, err := getDeviceConfig(ctx, invV2Client, machine)
-	if err != nil {
-		logging.Warningf(ctx, "DeviceConfig for %s not found. Error: %s", id, err)
-	}
-	hwid := machine.GetChromeosMachine().GetHwid()
-	mfgConfig, err := getManufacturingConfig(ctx, invV2Client, hwid)
-	if err != nil {
-		logging.Warningf(ctx, "ManufacturingConfig for %s not found. Error: %s", hwid, err)
-	}
+	// if hostname != "" {
+	// 	lse, err = GetMachineLSE(ctx, hostname)
+	// 	if err != nil {
+	// 		return nil, err
+	// 	}
+	// 	if len(lse.GetMachines()) != 0 {
+	// 		id = lse.GetMachines()[0]
+	// 	}
+	// } else {
+	// 	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", id, false)
+	// 	if err != nil {
+	// 		return nil, err
+	// 	}
+	// 	if len(machinelses) == 0 {
+	// 		return nil, status.Error(codes.NotFound, fmt.Sprintf("DUT not found for asset id %s", id))
+	// 	}
+	// 	lse = machinelses[0]
+	// }
+	// dutState, err := state.GetDutState(ctx, id)
+	// if err != nil {
+	// 	logging.Warningf(ctx, "DutState for %s not found. Error: %s", id, err)
+	// }
+	// machine, err := GetMachine(ctx, id)
+	// if err != nil {
+	// 	logging.Errorf(ctx, "Machine for %s not found. Error: %s", id, err)
+	// 	return &ufspb.ChromeOSDeviceData{
+	// 		LabConfig: lse,
+	// 	}, nil
+	// }
+	// invV2Client, err := getInventoryV2Client(ctx)
+	// if err != nil {
+	// 	logging.Errorf(ctx, "Failed to InvV2Client. Error: %s", err)
+	// 	return &ufspb.ChromeOSDeviceData{
+	// 		LabConfig: lse,
+	// 	}, nil
+	// }
+	// devConfig, err := getDeviceConfig(ctx, invV2Client, machine)
+	// if err != nil {
+	// 	logging.Warningf(ctx, "DeviceConfig for %s not found. Error: %s", id, err)
+	// }
+	// hwid := machine.GetChromeosMachine().GetHwid()
+	hwid := hostname
+	// mfgConfig, err := getManufacturingConfig(ctx, invV2Client, hwid)
+	// if err != nil {
+	// 	logging.Warningf(ctx, "ManufacturingConfig for %s not found. Error: %s", hwid, err)
+	// }
 	hwidData, err := getHwidData(ctx, hwid)
 	if err != nil {
 		logging.Warningf(ctx, "Hwid data for %s not found. Error: %s", hwid, err)
 	}
-	enableBoxsterFlag := config.Get(ctx).GetEnableBoxsterLabels()
-	schedulableLabels, err := getSchedulableLabels(ctx, machine, enableBoxsterFlag)
-	if err != nil {
-		logging.Warningf(ctx, "SchedulableLabels not found. Error: %s", err)
-	}
+	// enableBoxsterFlag := config.Get(ctx).GetEnableBoxsterLabels()
+	// schedulableLabels, err := getSchedulableLabels(ctx, machine, enableBoxsterFlag)
+	// if err != nil {
+	// 	logging.Warningf(ctx, "SchedulableLabels not found. Error: %s", err)
+	// }
 	data := &ufspb.ChromeOSDeviceData{
-		LabConfig:                         lse,
-		Machine:                           machine,
-		DeviceConfig:                      devConfig,
-		ManufacturingConfig:               mfgConfig,
-		HwidData:                          hwidData,
-		DutState:                          dutState,
-		SchedulableLabels:                 schedulableLabels,
-		RespectAutomatedSchedulableLabels: enableBoxsterFlag,
+		// LabConfig:                         lse,
+		// Machine:                           machine,
+		// DeviceConfig:                      devConfig,
+		// ManufacturingConfig:               mfgConfig,
+		HwidData: hwidData,
+		// DutState:                          dutState,
+		// SchedulableLabels:                 schedulableLabels,
+		// RespectAutomatedSchedulableLabels: enableBoxsterFlag,
 	}
-	dutV1, err := osutil.AdaptToV1DutSpec(data)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "Cannot AdaptToV1DutSpec %s", err)
-	}
-	data.DutV1 = dutV1
+	// dutV1, err := osutil.AdaptToV1DutSpec(data)
+	// if err != nil {
+	// 	return nil, status.Errorf(codes.Internal, "Cannot AdaptToV1DutSpec %s", err)
+	// }
+	// data.DutV1 = dutV1
 	return data, nil
 }
 

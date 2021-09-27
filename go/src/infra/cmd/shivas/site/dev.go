@@ -12,20 +12,16 @@
 
 package site
 
-import (
-	"fmt"
-
-	"go.chromium.org/luci/grpc/prpc"
-)
-
 func init() {
 	if true { // Change this to true.
-		Dev.InventoryService = "0.0.0.0:8082"
-		Dev.UnifiedFleetService = "127.0.0.1:8800"
+		Dev.InventoryService = "cros-lab-inventory-dev.appspot.com"
+		Dev.UnifiedFleetService = "xixuan.ufs.api.cr.dev"
+		// Dev.InventoryService = "0.0.0.0:8082"
+		// Dev.UnifiedFleetService = "127.0.0.1:8800"
 		Prod = Dev
-		DefaultPRPCOptions = &prpc.Options{
-			Insecure:  true,
-			UserAgent: fmt.Sprintf("shivas/%s", VersionNumber),
-		}
+		// DefaultPRPCOptions = &prpc.Options{
+		// 	Insecure:  true,
+		// 	UserAgent: fmt.Sprintf("shivas/%s", VersionNumber),
+		// }
 	}
 }
