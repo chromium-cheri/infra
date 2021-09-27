@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe3fecc_90d81c21",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T05:21:08Z",
+      "side": 1,
+      "message": "Good spot. (I saw multierror used somewhere else so I copied its use, not thinking about this.)\n\nHowever, removing it, I get an IDE error SA4023 (\"this comparison is always true\") on err :\u003d Update(ctx). I think this why other uses continue to follow this pattern:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/tokenserver/appengine/impl/certchecker/warmup.go;l\u003d44?q\u003derrors.MultiError\u0026type\u003dcs\u0026start\u003d31\n\nAll things considered, I think there is no need to make the reader remember MultiError \u003d []error and will simply track multiple errors as a slice of errors (errs []error) and if len(errs) \u003e 0 return them as a MultiError using NewMultiError:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/errors/multierror.go;l\u003d82?q\u003dNewMultiError\nI think this will be easiest to understand and abstracts us from the implementation details of MultiError.",
+      "parentUuid": "91f66569_a3280eb3",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde816a0_2dfcbeae",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-27T03:11:16Z",
       "side": 1,
       "message": "This feels like something we should have an alert for as well, we don\u0027t want to silently fail to update bugs for an entire project\n\nIs there a standard LUCI alerting strategy?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8b9104_4546cd52",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T05:21:08Z",
+      "side": 1,
+      "message": "I believe the approach is to export a metric to Monarch and then to create an alert on it.\n\nFor example, LUCI Config itself has an alert on import failures, based on these metrics:\nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/config_service/gitiles_import.py;l\u003d57?q\u003d%22import_success%22\nThe alert definition is in g3 (won\u0027t link to from here), but accessible via go/luci/monitoring.\n\nI will deal with this in a follow-up CL.",
+      "parentUuid": "dde816a0_2dfcbeae",
       "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c381ec_864c18f2",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T05:21:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0593f91_f253eafa",
+      "range": {
+        "startLine": 99,
+        "startChar": 53,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137e1f93_bd31cb5e",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f60fa4_1e98ca1e",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T05:21:08Z",
+      "side": 1,
+      "message": "I believe this test already achieves that (we check Project A passed validation). Updated test name and comment in body to try and make that clear.\n\nHowever, I believe I am missing a test that in the event of invalid configuration for a project, the old configuration is retained (so that a single bad config push does not trigger an outage for that project). Added that test.",
+      "parentUuid": "137e1f93_bd31cb5e",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8424a8eb_779a40f2",
@@ -88,6 +166,24 @@
       "writtenOn": "2021-09-27T03:00:38Z",
       "side": 1,
       "message": "should we have tests for these validations?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ff329b_9cb1781f",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T05:21:08Z",
+      "side": 1,
+      "message": "Good spot. Added some tests.",
+      "parentUuid": "8424a8eb_779a40f2",
       "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
