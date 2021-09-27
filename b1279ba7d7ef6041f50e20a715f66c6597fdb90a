@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aae97f87_bb2d78ae",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:29Z",
+      "side": 1,
+      "message": "nit: result parameter name is repetitive with type; should be dropped. result parameters should not be named so as to allow naked returns.\ngo/go-style/decisions#named-result-parameters",
+      "range": {
+        "startLine": 18,
+        "startChar": 90,
+        "endLine": 18,
+        "endChar": 93
+      },
+      "revId": "b1279ba7d7ef6041f50e20a715f66c6597fdb90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fda72c6d_f4149b76",
         "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
         "patchSetId": 1
