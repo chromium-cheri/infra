@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f156c483_66b93435",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-27T19:34:34Z",
+      "side": 1,
+      "message": "Good catch! I didnt need to change GetChangeDiff. Reverted.",
+      "parentUuid": "302a33cf_b5249c3e",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3087c1e_d07209ec",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a2a65d_b5d6b15e",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-27T19:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3087c1e_d07209ec",
+      "range": {
+        "startLine": 237,
+        "startChar": 11,
+        "endLine": 237,
+        "endChar": 48
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7458765_3a2dadb4",
@@ -84,6 +132,30 @@
       "writtenOn": "2021-09-27T18:41:17Z",
       "side": 1,
       "message": "Do we need to check if status is correct before putting to queue?",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 20
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273af2a6_204010e1",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-09-27T19:34:34Z",
+      "side": 1,
+      "message": "Actually no, because if file is not present at a revision, status would be 404. So, status !\u003d 2xx is a valid case.",
+      "parentUuid": "e7458765_3a2dadb4",
       "range": {
         "startLine": 319,
         "startChar": 2,
