@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "302a33cf_b5249c3e",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-27T18:44:21Z",
+      "side": 1,
+      "message": "Sorry, wrong word here. I meant a new API |GetSourceAndStatus| for |feature_coverage._FetchFileContentAtCommit|.",
+      "parentUuid": "e8d6a4be_ae6d4b12",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3087c1e_d07209ec",
         "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
         "patchSetId": 1
