@@ -14,6 +14,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	luciproto "go.chromium.org/luci/common/proto"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
@@ -26,6 +28,19 @@ import (
 var projectCacheSlot = caching.RegisterCacheSlot()
 
 const projectConfigKind = "weetbix.ProjectConfig"
+
+var (
+	importAttemptCounter = metric.NewCounter(
+		"weetbix/project_config/import_attempt",
+		"The number of import attempts of project config",
+		nil,
+		field.String("project"))
+	importSuccessCounter = metric.NewCounter(
+		"weetbix/project_config/import_success",
+		"The number of successful imports of project config",
+		nil,
+		field.String("project"))
+)
 
 type cachedProjectConfig struct {
 	_extra datastore.PropertyMap `gae:"-,extra"`
@@ -57,6 +72,8 @@ func updateProjects(ctx context.Context) error {
 	var errs []error
 	parsedConfigs := make(map[string]*fetchedProjectConfig)
 	for project, fetch := range fetchedConfigs {
+		importAttemptCounter.Add(ctx, 1, project)
+
 		valCtx := validation.Context{Context: ctx}
 		valCtx.SetFile(fetch.Path)
 		msg := validateProjectConfigRaw(&valCtx, fetch.Content)
@@ -78,8 +95,17 @@ func updateProjects(ctx context.Context) error {
 		}
 	}
 	forceUpdate := false
+	success := true
 	if err := updateStoredConfig(ctx, parsedConfigs, forceUpdate); err != nil {
 		errs = append(errs, err)
+		success = false
+	}
+	// Report success for all projects that passed validation, assuming the
+	// update succeeded.
+	for project, config := range parsedConfigs {
+		if success && config.Config != nil {
+			importSuccessCounter.Add(ctx, 1, project)
+		}
 	}
 
 	if len(errs) > 0 {
