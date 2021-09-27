@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dde816a0_2dfcbeae",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-27T03:11:16Z",
+      "side": 1,
+      "message": "This feels like something we should have an alert for as well, we don\u0027t want to silently fail to update bugs for an entire project\n\nIs there a standard LUCI alerting strategy?",
+      "revId": "18a23dbdff7fd3d21dd933ded0a44314d1490092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0593f91_f253eafa",
         "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
         "patchSetId": 8
