@@ -16,6 +16,52 @@
       "message": "akash, can you take a look at this, please, and let me know if I\u0027m on the right track?",
       "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce1b317_354f9092",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-09-27T19:26:00Z",
+      "side": 1,
+      "message": "I believe these need to be python script.",
+      "range": {
+        "startLine": 3,
+        "startChar": 40,
+        "endLine": 3,
+        "endChar": 42
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b9e667_5655a607",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2021-09-27T19:26:00Z",
+      "side": 1,
+      "message": "You might need to set up proper ACL for the 3pp builder on this prefix.",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
