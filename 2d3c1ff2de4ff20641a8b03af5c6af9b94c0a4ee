@@ -93,6 +93,30 @@
       },
       "revId": "2d3c1ff2de4ff20641a8b03af5c6af9b94c0a4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64564de5_d07af9c6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-27T05:14:36Z",
+      "side": 1,
+      "message": "as we cannot limit the users to use this cmd in the above two cases, UpdateAsset should check and reject (or at least warning?) the request if there\u0027s a hostname used by this location? in case they forget to decommission the hostname, but first update the assets.",
+      "parentUuid": "f5d26b72_5ea824ec",
+      "range": {
+        "startLine": 410,
+        "startChar": 16,
+        "endLine": 410,
+        "endChar": 27
+      },
+      "revId": "2d3c1ff2de4ff20641a8b03af5c6af9b94c0a4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
