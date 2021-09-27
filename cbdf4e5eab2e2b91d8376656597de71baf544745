@@ -16,6 +16,184 @@
       "message": "PTAL",
       "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d4a16c_5d9f47db",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "The current implementation appears to leak data between transaction attempts (the found data is shared between multiple transaction tries). Data read in a spanner transactions should only be trusted if the transaction successfully commits: see go/spanner-txns#verified-at-commit.\n\nTo avoid this, the initialisation of found should occur inside the retriable transaction function.",
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157d332a_c2a1876a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "There seem to be many possible combinations here and it is difficult for me to verify all of them purely by looking at the code here (maybe a state machine diagram and/or state transition table in a doc attached to your design or this code review would help?)\n\nNonetheless, the only gap I could find is what about old \u003d AnalyzedTestVariantStatus_FLAKY_SUSPECT, derived \u003d HAS_UNEXPECTED_RESULTS?",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1046420_f37e124e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "nit: get...() is not idiomatic go unless the underlying concept relates to get.\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d2b5fb_eba886ea",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "optional: consider implementing a fake for resultDB, instead of a mock. \n\nI think we will end up implementing a number of tests that involve having a double for ResultDB, and having a fake may help make these tests less brittle (e.g. encoding the correct behaviour for ResultDB in one place, and allowing the implementation to vary how it calls ResultDB without changing all the interaction assertions).\nSee: go/mocks#choosing-between, go/tott/296.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbaff96_d094c956",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "nit: I think it this would easier to read if you built up all the insertions in a slice and then called testutil.MustApply(...) once, i.e.\n\n```\ninserts :\u003d []*spanner.Mutation {\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n}\ntestutil.MustApply(ctx, inserts...)\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 126
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a9f99e_2c96b3cd",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "nit: Is there any reason for this nested test when it is the only one in TestIngestTestResults? The name reads the same as the enclosing test.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d4e612_e41252eb",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "In theory if the same row were read six times, this would also pass.\n\nA better approach could be to append the read rows to a list, and compare the read list against expectations using ShouldResembleProto. To ensure stability, sort.Slice(slice, less_fn) can be used.\n\nIf you have timestamps in the proto you could clear them or take another approach.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7f22fd_4b883b5e",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-27T03:59:20Z",
+      "side": 1,
+      "message": "What is the difference between this and FLAKY_SUSPECT?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
