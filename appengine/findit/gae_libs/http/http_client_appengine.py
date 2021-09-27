@@ -33,7 +33,6 @@ class HttpClientAppengine(RetryHttpClient):
 
   def _SendRequest(self, url, method, data, timeout, headers=None):
     headers = headers or {}
-
     result = urlfetch.fetch(
         url,
         payload=data,
@@ -41,8 +40,7 @@ class HttpClientAppengine(RetryHttpClient):
         headers=headers,
         deadline=timeout,
         follow_redirects=self.follow_redirects,
-        validate_certificate=True)
-
+        validate_certificate=False)
     return result.status_code, result.content, result.headers
 
   def _Get(self, url, timeout, headers):
