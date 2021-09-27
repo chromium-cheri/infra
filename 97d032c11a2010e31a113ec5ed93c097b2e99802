@@ -16,6 +16,29 @@
       "message": "friendly ping",
       "revId": "97d032c11a2010e31a113ec5ed93c097b2e99802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07050e8b_bfcc05f0",
+        "filename": "go/src/infra/cros/recovery/karte/karte.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-27T17:45:31Z",
+      "side": 1,
+      "message": "updates it in karte service? otherwise sounds like get action updated it and return. :)",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "97d032c11a2010e31a113ec5ed93c097b2e99802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
