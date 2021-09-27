@@ -1,0 +1,41 @@
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package weetbix.v1;
+
+option go_package = "infra/appengine/weetbix/internal/config;config";
+
+// ProjectConfig is the project-specific configuration data for Weetbix.
+message ProjectConfig {
+  // The monorail configuration to use when filing bugs.
+  MonorailProject monorail = 1;
+}
+
+// MonorailProject describes the configuration to use when filing bugs
+// into a given monorail project.
+message MonorailProject {
+  // The monorail project being described.
+  // E.g. "chromium".
+  string project = 1;
+
+  // The field values to use when creating new bugs.
+  // For example, on chromium issue tracker, there is a manadatory
+  // issue type field (field 10), which must be set to "Bug".
+  repeated MonorailFieldValue default_field_values = 2;
+
+  // The fieldDef number for the issue's priority field.
+  // E.g. 10 for  "projects/chromium/fieldDefs/10".
+  int64 priority_field_def = 3;
+}
+
+// MonorailFieldValue describes a monorail field/value pair.
+message MonorailFieldValue {
+  // The field def. 
+  // E.g. 10 for  "projects/chromium/fieldDefs/10".
+  int64 field_def = 1;
+  // The field value.
+  string value = 2;
+}
