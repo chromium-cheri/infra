@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30c1286_3dab2f5d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-09-27T20:01:24Z",
+      "side": 1,
+      "message": "Going to keep this in because it makes sense for testing in this CL but will adjust testing strategy once the HTTPS mocks are in.",
+      "parentUuid": "77b30646_841a26d9",
+      "revId": "35935e1e521235505ec788bdb3632081a3db9936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78bc6b29_fa930cd6",
