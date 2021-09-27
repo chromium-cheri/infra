@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba04cde2_01d28398",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d4a16c_5d9f47db",
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "157d332a_c2a1876a",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c33e193_8b145bf8",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "FLAKY_SUSPECT was not used right now, then I decided to remove it anyway.\n\nAnd old \u003d\u003d AnalyzedTestVariantStatus_HAS_UNEXPECTED_RESULTS \u0026\u0026 derived \u003d\u003d AnalyzedTestVariantStatus_HAS_UNEXPECTED_RESULTS is handled in the first case.",
+      "parentUuid": "157d332a_c2a1876a",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1046420_f37e124e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
         "patchSetId": 1
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-27T03:59:20Z",
       "side": 1,
       "message": "nit: get...() is not idiomatic go unless the underlying concept relates to get.\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79ce247_fac37b0f",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1046420_f37e124e",
       "range": {
         "startLine": 159,
         "startChar": 5,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "723c5dfb_d9f48bc3",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Or just move the mocks to util functions and reuse them. I\u0027ll do that in a separate CL.",
+      "parentUuid": "e6d2b5fb_eba886ea",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dbaff96_d094c956",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
         "patchSetId": 1
@@ -117,6 +207,30 @@
       "writtenOn": "2021-09-27T03:59:20Z",
       "side": 1,
       "message": "nit: I think it this would easier to read if you built up all the insertions in a slice and then called testutil.MustApply(...) once, i.e.\n\n```\ninserts :\u003d []*spanner.Mutation {\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n   insert.AnalyzedTestVariant(...),\n}\ntestutil.MustApply(ctx, inserts...)\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 126
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6bc08f_5f872650",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbaff96_d094c956",
       "range": {
         "startLine": 82,
         "startChar": 2,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20eb8065_ad2f3013",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Changed to \"ingest test variants\"",
+      "parentUuid": "52a9f99e_2c96b3cd",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2d4e612_e41252eb",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
         "patchSetId": 1
@@ -163,6 +301,30 @@
       "writtenOn": "2021-09-27T03:59:20Z",
       "side": 1,
       "message": "In theory if the same row were read six times, this would also pass.\n\nA better approach could be to append the read rows to a list, and compare the read list against expectations using ShouldResembleProto. To ensure stability, sort.Slice(slice, less_fn) can be used.\n\nIf you have timestamps in the proto you could clear them or take another approach.",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa91daf_33935f2f",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d4e612_e41252eb",
       "range": {
         "startLine": 122,
         "startChar": 4,
@@ -186,6 +348,30 @@
       "writtenOn": "2021-09-27T03:59:20Z",
       "side": 1,
       "message": "What is the difference between this and FLAKY_SUSPECT?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f208d5_dc8a4975",
+        "filename": "go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-27T20:01:15Z",
+      "side": 1,
+      "message": "As I updated the FLAKY_SUSPECT, the two mentioned cases for FLAKY_SUSPECT cannot apply to chromium test results currently. So I thought I need another temporary status. But I just realized that I can actually drop FLAKY_SUSPECT.\n\nDone in the new patch.",
+      "parentUuid": "aa7f22fd_4b883b5e",
       "range": {
         "startLine": 55,
         "startChar": 2,
