@@ -87,6 +87,24 @@
       "parentUuid": "3e329aca_4a88b1d9",
       "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fce9e90_b31921de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-27T23:55:24Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t realise I somehow accidentally removed you from the CC list. My bad :(\n\nI updated the CL to explicitly only care about the results of first failure analysis, but actually, I think the old script already took care of it. I believe that CompileFailureAnalysis table only contains of full run (i.e. first failure). If there are 2 similar failures in CompileFailure, they will use the same CompileFailureAnalysis.\n\nDo we have a way to know which CL is reverted for v2? I noticed there is the table CulpritAction (I guess to identify which action to take with a culprit), but the table seems old (no data is added since 2019).",
+      "parentUuid": "3f4e1a4f_7ed1d4f0",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
