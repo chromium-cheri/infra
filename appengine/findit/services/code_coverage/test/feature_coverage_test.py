@@ -95,7 +95,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2\nline3\nline4\nline5'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -210,7 +210,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2\nline3'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -283,7 +283,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -356,7 +356,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2\nline3 modified'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -429,7 +429,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2 modified\nline3 modified'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -470,7 +470,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
     ]
     commit_to_content = {'p1': 'line1', 'c1': 'line1\nline2', 'latest': ''}
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -531,7 +531,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': 'line1\nline2\nline3 modified'
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -593,7 +593,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
         'latest': ''
     }
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
 
     feature_coverage.ExportFeatureCoverage(123)
 
@@ -669,7 +669,7 @@ class FeatureIncrementalCoverageTest(WaterfallTestCase):
     ]
     commit_to_content = {'p1': '', 'c1': 'line1', 'latest': 'line1'}
     mock_file_content.side_effect = (
-        lambda path, revision: commit_to_content[revision])
+        lambda path, revision: (commit_to_content[revision], 200))
     feature_coverage.ExportFeatureCoverage(123)
 
     mock_merged_changes.assert_called_with('chromium-review.googlesource.com',

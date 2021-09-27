@@ -95,9 +95,10 @@ class ChromiumDEPSTest(testing.AppengineTestCase):
     self.mock(HttpClientAppengine, '_Get', _MockGet)
     deps_downloader = chrome_dependency_fetcher.DEPSDownloader(
         gitiles_repository.GitilesRepository.Factory(HttpClientAppengine()))
-    content = deps_downloader.Load('http://chrome-internal', '50.0.1234.0',
-                                   'DEPS')
+    content, status = deps_downloader.Load('http://chrome-internal',
+                                           '50.0.1234.0', 'DEPS')
     self.assertEqual(content, 'Dummy DEPS content')
+    self.assertEqual(200, status)
 
   def testGetDependency(self):
     src_path = 'src'

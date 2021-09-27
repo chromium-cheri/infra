@@ -312,15 +312,16 @@ class GitRepositoryTest(TestCase):
         self.git_repo.GetChangeLog, 'bcfd5a12eea05588aee98b7cf7e032d8cb5b58bb')
 
   def testGetChangeDiff(self):
-    self.assertIsNone(self.git_repo.GetChangeDiff('not_existing_revision'))
+    self.assertIsNone(self.git_repo.GetChangeDiff('not_existing_revision')[0])
 
     git_revision = 'dummy_abcd1234'
     original_diff = 'dummy diff'
     self.http_client_for_git.SetResponseForUrl('%s/+/%s%%5E%%21/?format=text' %
                                                (self.repo_url, git_revision),
                                                base64.b64encode(original_diff))
-    diff = self.git_repo.GetChangeDiff(git_revision)
+    diff, status = self.git_repo.GetChangeDiff(git_revision)
     self.assertEqual(original_diff, diff)
+    self.assertEqual(200, status)
 
   def testGetBlame(self):
     self.assertIsNone(self.git_repo.GetBlame('path', 'not_existing_revision'))
@@ -335,7 +336,8 @@ class GitRepositoryTest(TestCase):
     self.assertEqual(EXPECTED_FILE_BLAME_JSON, blame.ToDict())
 
   def testGetSource(self):
-    self.assertIsNone(self.git_repo.GetSource('path', 'not_existing_revision'))
+    self.assertIsNone(
+        self.git_repo.GetSource('path', 'not_existing_revision')[0])
 
     path = 'a/b/c.cc'
     git_revision = 'dummy_abcd1234'
@@ -343,8 +345,9 @@ class GitRepositoryTest(TestCase):
     self.http_client_for_git.SetResponseForUrl(
         '%s/+/%s/%s?format=text' % (self.repo_url, git_revision, path),
         base64.b64encode(original_source))
-    source = self.git_repo.GetSource(path, git_revision)
+    source, status = self.git_repo.GetSource(path, git_revision)
     self.assertEqual(original_source, source)
+    self.assertEqual(200, status)
 
   def testTimeConversion(self):
     datetime_with_timezone = 'Wed Jul 22 19:35:32 2014 +0400'

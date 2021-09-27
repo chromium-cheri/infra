@@ -99,8 +99,8 @@ class GitilesRepository(GitRepository):
     status_code, content, _response_headers = self.http_client.Get(
         url, {'format': 'text'}, headers=_GetAccessTokenHeader())
     if status_code != 200:
-      return None
-    return base64.b64decode(content)
+      return None, status_code
+    return base64.b64decode(content), 200
 
   def _GetDateTimeFromString(self,
                              datetime_string,
