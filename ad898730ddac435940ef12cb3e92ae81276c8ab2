@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d6a4be_ae6d4b12",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-27T18:41:17Z",
+      "side": 1,
+      "message": "Should we create a new API |GetChangeDiffAndStatus| to return status and return only first element in tuple in |GetChangeDiff|? This API looks to be defined in parent class. I think the inconsistency here might cause unexpected behavior in other places.",
+      "range": {
+        "startLine": 211,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 43
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3087c1e_d07209ec",
+        "filename": "appengine/findit/libs/gitiles/gitiles_repository.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-27T18:41:17Z",
+      "side": 1,
+      "message": "Ditto for this API using |_SendRequestForTextResponse|.",
+      "range": {
+        "startLine": 237,
+        "startChar": 11,
+        "endLine": 237,
+        "endChar": 48
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7458765_3a2dadb4",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-09-27T18:41:17Z",
+      "side": 1,
+      "message": "Do we need to check if status is correct before putting to queue?",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 20
+      },
+      "revId": "ad898730ddac435940ef12cb3e92ae81276c8ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
