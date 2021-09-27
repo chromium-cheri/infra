@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436cdf12_abedaca7",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-27T23:21:10Z",
+      "side": 1,
+      "message": "Hmm. Good point. Added (and also updated in doc).",
+      "parentUuid": "0fab7624_0f4b877f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7449335_68ec2ac5",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16261d77_9ebccb5b",
+        "filename": "go/src/infra/cros/karte/scripts/push_bq_schema",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-27T23:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7449335_68ec2ac5",
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f94db2f_023b2f3a",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-27T17:39:36Z",
       "side": 1,
       "message": "question: is it only for dev version?",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "d57026d4bda073071894f5577d5a1ffe4b0d5fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1981db8c_44e84826",
+        "filename": "go/src/infra/cros/karte/scripts/push_bq_schema",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-09-27T23:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f94db2f_023b2f3a",
       "range": {
         "startLine": 10,
         "startChar": 23,
