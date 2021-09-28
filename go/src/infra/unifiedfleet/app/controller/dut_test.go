@@ -20,6 +20,7 @@ import (
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsmanufacturing "infra/unifiedfleet/api/v1/models/chromeos/manufacturing"
 	"infra/unifiedfleet/app/external"
+	"infra/unifiedfleet/app/frontend/fake"
 	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/model/history"
 	"infra/unifiedfleet/app/model/inventory"
@@ -2612,7 +2613,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 		ManufacturingId: &ufsmanufacturing.ConfigID{Value: "test"},
 	}
 
-	hwidData := &ufspb.HwidData{Sku: "test", Variant: "test"}
+	hwidMockData := &ufspb.HwidData{Sku: "test-sku", Variant: "test-variant"}
 
 	cfgBundle := &payload.ConfigBundle{
 		DesignList: []*api.Design{
@@ -2634,6 +2635,9 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 	attr2 := mockDutAttribute("attr_2", "design_list.program_id.value")
 	configuration.UpdateDutAttribute(ctx, attr2)
 
+	hwidMockDutLabels := fake.GetMockDutLabel()
+	configuration.UpdateHwidData(ctx, hwidMockDutLabels, "test")
+
 	Convey("TestGetChromeOSDevicedata", t, func() {
 		Convey("GetChromeOSDevicedata - id happy path", func() {
 			resp, err := GetChromeOSDeviceData(ctx, "machine-1", "")
@@ -2644,7 +2648,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp.GetDutState(), ShouldResembleProto, dutState)
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
-			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetHwidData(), ShouldResembleProto, hwidMockData)
 			So(resp.GetSchedulableLabels(), ShouldBeNil)
 			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
 			So(resp.GetDutV1().GetCommon().GetLabels().GetStability(), ShouldBeTrue)
@@ -2659,7 +2663,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp.GetDutState(), ShouldResembleProto, dutState)
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
-			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetHwidData(), ShouldResembleProto, hwidMockData)
 			So(resp.GetSchedulableLabels(), ShouldBeNil)
 			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
 		})
