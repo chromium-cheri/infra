@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90bd43e1_b830b179",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003325
+      },
+      "writtenOn": "2021-09-28T21:57:05Z",
+      "side": 1,
+      "message": "Will this be path be consumed by other tools?\n\nWe had an issue from python where absolute paths were not supposed to be used as they made there way into places like the current working directory as part of a script\u0027s invocation, subsequently breaking paths downstream.\n\nUltimately, absolute path resolution should be avoided if at all possible. Once it\u0027s done, it\u0027s almost impossible to get back to the original path.",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
