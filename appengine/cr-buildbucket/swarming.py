@@ -341,7 +341,7 @@ def _compute_cipd_input(build, settings):
 
 def _compute_command(build, settings):
   if not _using_kitchen(build.proto):
-    return _compute_bbagent(build, settings)
+    return _compute_bbagent(build)
 
   logdog = build.proto.infra.logdog
   annotation_url = (
@@ -416,39 +416,14 @@ def _compute_legacy_properties(build):
   return ret
 
 
-# Strip newlines and end padding characters.
-_CLI_ENCODED_STRIP_RE = re.compile('\n|=')
-
-
-def _cli_encode_proto(message):
-  """Encodes a proto message for use on the bbagent command line."""
-  raw = message.SerializeToString().encode('zlib').encode('base64')
-  return _CLI_ENCODED_STRIP_RE.sub('', raw)
-
-
-def _compute_bbagent(build, settings):
+def _compute_bbagent(build):
   """Returns the command for bbagent."""
-  if build.bbagent_getbuild:
-    logging.info('using bbagent getbuild mode for %d', build.proto.id)
-    return [
-        u'bbagent${EXECUTABLE_SUFFIX}',
-        u'-host',
-        build.proto.infra.buildbucket.hostname,
-        u'-build-id',
-        str(build.proto.id),
-    ]
-  proto = copy.deepcopy(build.proto)
-  build.tags_to_protos(proto.tags)
   return [
       u'bbagent${EXECUTABLE_SUFFIX}',
-      _cli_encode_proto(
-          launcher_pb2.BBAgentArgs(
-              payload_path=_KITCHEN_CHECKOUT,
-              cache_dir=_CACHE_DIR,
-              known_public_gerrit_hosts=settings.known_public_gerrit_hosts,
-              build=proto,
-          )
-      ),
+      u'-host',
+      build.proto.infra.buildbucket.hostname,
+      u'-build-id',
+      str(build.proto.id),
   ]
 
 
