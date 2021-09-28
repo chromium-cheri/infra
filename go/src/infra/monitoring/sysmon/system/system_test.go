@@ -6,6 +6,7 @@ package system
 
 import (
 	"context"
+	"os"
 	"runtime"
 	"testing"
 
@@ -45,12 +46,19 @@ func TestMetrics(t *testing.T) {
 	})
 
 	Convey("Disk", t, func() {
+		// Trigger a disk write.
+		f, err := os.CreateTemp("", "disk_test")
+		So(err, ShouldBeNil)
+		defer os.Remove(f.Name())
+		f.Write([]byte{0, 1, 2, 3})
+		f.Sync()
+
 		So(updateDiskMetrics(c), ShouldBeNil)
 
-		// A disk mountpoint that should always be present.
 		path := "/"
-		if runtime.GOOS == "windows" {
-			path = `C:\`
+		for k := range lastIOCounters {
+			path = k
+			break
 		}
 
 		free := diskFree.Get(c, path)
@@ -60,6 +68,16 @@ func TestMetrics(t *testing.T) {
 		iFree := inodesFree.Get(c, path)
 		iTotal := inodesTotal.Get(c, path)
 		So(iFree, ShouldBeLessThanOrEqualTo, iTotal)
+
+		// The test bots might have multiple disk devices.
+		avgWait := 0.0
+		for k := range lastIOCounters {
+			avgWait = diskAvgWait.Get(c, k)
+			if avgWait > 0 {
+				break
+			}
+		}
+		So(avgWait, ShouldBeGreaterThan, 0)
 	})
 
 	Convey("Memory", t, func() {
