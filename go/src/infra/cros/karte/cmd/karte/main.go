@@ -29,6 +29,7 @@ func newApplication() *cli.Application {
 		Commands: []*subcommands.Command{
 			kartecli.ListActions,
 			kartecli.CheckServer,
+			kartecli.Backfill,
 		},
 	}
 }
