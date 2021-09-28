@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a3bb3f_76e95aac",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-28T21:36:24Z",
+      "side": 1,
+      "message": "// gsPath ...",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d1d0f9_bde80fbe",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-28T21:36:24Z",
+      "side": 1,
+      "message": "gs path might be a bit generic of a name here as well.. gsBuildspecsPath?",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd19200_f0306eb2",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-28T21:36:24Z",
+      "side": 1,
+      "message": "Sounds like it\u0027s not truly an error then if the presences of otherRepos makes this ok. We should fold this up to a single if and exist, and decide if a log message is appropriate (maybe at warn?).",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
