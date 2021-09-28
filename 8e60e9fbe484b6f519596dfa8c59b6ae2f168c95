@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97e2f4e_2facfc85",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 2641,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-28T21:11:17Z",
+      "side": 1,
+      "message": "could you add test to verify the logic in GetHwidDataV1?\n\ncase 1: no hwid exists\ncase 2: hwid exists but out-of-date\ncase 3: hwid exists and valid",
+      "range": {
+        "startLine": 2641,
+        "startChar": 1,
+        "endLine": 2641,
+        "endChar": 7
+      },
+      "revId": "8e60e9fbe484b6f519596dfa8c59b6ae2f168c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
