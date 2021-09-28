@@ -22,6 +22,30 @@
       },
       "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a989a47_2b6c7c47",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-09-28T23:11:10Z",
+      "side": 1,
+      "message": "the return value of this function is used only by code that already supports absolute paths (because it must).\n\nthe output of the dirmd tool always returns relative paths, relative to the root repo (chromium/src in case of the chromium checkout)",
+      "parentUuid": "90bd43e1_b830b179",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
