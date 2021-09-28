@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6dc93fc_52548626",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-28T21:21:59Z",
+      "side": 0,
+      "message": "this doesn\u0027t need to be project-specific, will refactor in a follow on CL.",
+      "revId": "14aa5f302487195e6f6b44d29a5ee054557ca791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
