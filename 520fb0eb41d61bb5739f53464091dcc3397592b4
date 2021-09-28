@@ -16,6 +16,23 @@
       "message": "friendly ping",
       "revId": "520fb0eb41d61bb5739f53464091dcc3397592b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "961dd1da_8bf04e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-28T20:54:04Z",
+      "side": 1,
+      "message": "do you have copy logic in separate CLs",
+      "revId": "520fb0eb41d61bb5739f53464091dcc3397592b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
