@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68c179d_5cd7987c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-09-28T17:27:05Z",
+      "side": 1,
+      "message": "This is very hard to review. Can you break this up into several CLs performing one aspect of the refactor at a time? Example, pull the source message out in one CL.\n\nI am adding -1 because i cant review this with any confidence that it will be accurate",
+      "revId": "f9ba0b5b0cfc4dcb4024079172b3b47f827a2d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
