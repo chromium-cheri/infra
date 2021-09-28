@@ -47,10 +47,10 @@ func TestMetrics(t *testing.T) {
 	Convey("Disk", t, func() {
 		So(updateDiskMetrics(c), ShouldBeNil)
 
-		// A disk mountpoint that should always be present.
 		path := "/"
-		if runtime.GOOS == "windows" {
-			path = `C:\`
+		for k := range lastIOCounters {
+			path = k
+			break
 		}
 
 		free := diskFree.Get(c, path)
