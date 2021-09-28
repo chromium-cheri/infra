@@ -63,6 +63,10 @@ var (
 		"Number of Bytes written on disk.",
 		&types.MetricMetadata{Units: types.Bytes},
 		field.String("disk"))
+	diskAvgWait = metric.NewFloat("dev/disk/await",
+		"The average time for I/O requests issued to the device to be served.",
+		&types.MetricMetadata{Units: types.Milliseconds},
+		field.String("disk"))
 
 	memFree = metric.NewInt("dev/mem/free",
 		"Amount of memory available to a process (in Bytes). Buffers are considered free memory.",
@@ -144,7 +148,8 @@ var (
 		"Kernel version on the machine",
 		nil)
 
-	lastCPUTimes cpu.TimesStat
+	lastCPUTimes   cpu.TimesStat
+	lastIOCounters map[string]disk.IOCountersStat
 )
 
 func init() {
@@ -168,6 +173,12 @@ func init() {
 		panic(fmt.Sprintf("Failed to get initial CPU times: %s", err))
 	}
 	lastCPUTimes = cpuTimes[0]
+
+	ioCounters, err := disk.IOCounters()
+	if err != nil {
+		panic(fmt.Sprintf("Failed to get initial disk IO counters: %s", err))
+	}
+	lastIOCounters = ioCounters
 }
 
 // Register adds tsmon callbacks to set system metrics.
@@ -282,7 +293,19 @@ func updateDiskMetrics(c context.Context) errors.MultiError {
 			counters := io[device]
 			diskRead.Set(c, int64(counters.ReadBytes), device)
 			diskWrite.Set(c, int64(counters.WriteBytes), device)
+			// last := lastIOCounters[device]
+			if last, ok := lastIOCounters[device]; ok {
+				count := counters.ReadCount - last.ReadCount + counters.WriteCount - last.WriteCount
+				if count > 0 {
+					time := counters.ReadTime - last.ReadTime + counters.WriteTime - last.WriteTime
+					fmt.Println("count:", last, time, count, device)
+					diskAvgWait.Set(c, float64(time)/float64(count), device)
+				} else {
+					diskAvgWait.Set(c, 0, device)
+				}
+			}
 		}
+		lastIOCounters = io
 	}
 
 	return ret
