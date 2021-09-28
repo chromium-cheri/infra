@@ -84,6 +84,13 @@ func (r *readRun) run(ctx context.Context, dirs []string) error {
 	if len(dirs) == 0 {
 		dirs = []string{"."}
 	}
+	// Remap paths from their subst-ed drives on Windows.
+	for i, d := range dirs {
+		var err error
+		if dirs[i], err = canonicalFSPath(d); err != nil {
+			return errors.Annotate(err, "failed to canonicalize %q", d).Err()
+		}
+	}
 
 	formInt, ok := dirmdpb.MappingForm_value[strings.ToUpper(r.formString)]
 	if !ok {
