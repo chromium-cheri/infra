@@ -192,7 +192,8 @@ const defaultConfig = `
 				"servo_host_servod_restart",
 				"servod_echo",
 				"servo_detect_usbkey",
-				"servo_audit_usbkey"
+				"servo_audit_usbkey",
+				"servo_verify_root_present"
 			],
 			"actions": {
 				"servo_host_servod_restart":{
