@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae902622_214ee72e",
+        "filename": "go/src/infra/cros/karte/scripts/push_bq_schema",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-28T03:11:17Z",
+      "side": 1,
+      "message": "nit: sorry i think you can simplify it by making map with dev and prod and match to the project name. it will be simpler to support and less remember and easy to prevent mistake when provide name of the project.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "3984fea055690f1060c24d272ae77b010b7f465a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
