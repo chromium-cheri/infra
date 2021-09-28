@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237318bf_a3ae9c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003232
+      },
+      "writtenOn": "2021-09-28T23:57:03Z",
+      "side": 1,
+      "message": "Given that I don\u0027t know the dirmd code all that well or, really, Go all that well, the best I can say is that this looks plausible :).\n\nMaybe get vadimsh or iannucci to stamp also?",
+      "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90bd43e1_b830b179",
