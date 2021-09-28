@@ -39,6 +39,30 @@
       },
       "revId": "7033905521df2d6e3d122db1b7eb0e42cab04800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d17f7a_0d408c4d",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T05:17:33Z",
+      "side": 1,
+      "message": "I copied what LUCI Config was doing without thinking about whether it was the most logical way to construct such a metric. Done",
+      "parentUuid": "eb2a6a85_5e4610b9",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 40
+      },
+      "revId": "7033905521df2d6e3d122db1b7eb0e42cab04800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
