@@ -2,7 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
+from PB.recipes.infra.windows_image_builder import (windows_image_common as
+                                                    common)
+from PB.recipes.infra.windows_image_builder import sources as sources
 
 from recipe_engine.post_process import DropExpectation, StatusFailure
 from recipe_engine.post_process import StatusSuccess, StepCommandRE
@@ -14,7 +16,7 @@ DEPS = [
     'recipe_engine/json',
 ]
 
-PROPERTIES = wib.AddWindowsPackage
+PROPERTIES = common.AddWindowsPackage
 
 
 def RunSteps(api, package):
@@ -41,20 +43,20 @@ def GenTests(api):
           }
       }))
 
-  INSTALL_FILE_NO_ARGS = wib.AddWindowsPackage(
+  INSTALL_FILE_NO_ARGS = common.AddWindowsPackage(
       name='add cipd',
-      src=wib.Src(
-          cipd_src=wib.CIPDSrc(
+      src=sources.Src(
+          cipd_src=sources.CIPDSrc(
               package='infra/files/cipd-1',
               refs='latest',
               platform='windows-amd64',
           ),),
   )
 
-  INSTALL_FILE_ARGS = wib.AddWindowsPackage(
+  INSTALL_FILE_ARGS = common.AddWindowsPackage(
       name='add cipd',
-      src=wib.Src(
-          cipd_src=wib.CIPDSrc(
+      src=sources.Src(
+          cipd_src=sources.CIPDSrc(
               package='infra/files/cipd-1',
               refs='latest',
               platform='windows-amd64',
