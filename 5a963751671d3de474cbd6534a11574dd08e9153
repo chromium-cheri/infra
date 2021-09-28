@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1132057b_c688ac83",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-28T22:09:06Z",
+      "side": 1,
+      "message": "This would mean that Findit v2 will also try to analyze test failures in chromium, which is not desirable.\n\nI\u0027d suggest you to add a hack to [1] to prevent Findit v2 from analyzing chromium test failures.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/findit_v2/services/detection/api.py;l\u003d14;drc\u003d4d6b3015aa4c7a2fa3ed5a5df7ce6963757e6507",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "5a963751671d3de474cbd6534a11574dd08e9153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
