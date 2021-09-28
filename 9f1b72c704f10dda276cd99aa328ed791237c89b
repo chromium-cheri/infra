@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fe68bb_bf513080",
+        "filename": "go/src/infra/appengine/weetbix/configs/projects/chromium/chops-weetbix-dev-template.cfg",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "It is configured here: https://crrev.com/i/4142016.",
+      "parentUuid": "df41c343_0283f903",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6147a715_418d5aae",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-27T22:11:36Z",
       "side": 1,
       "message": "nit: mention which project?",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5c74e4_4b630554",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6147a715_418d5aae",
       "range": {
         "startLine": 68,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6bfd25_0bf860f1",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e0fbac_0eb68010",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de74c160_6f6aa1af",
@@ -87,6 +159,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b43a59d_ad87c8c4",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de74c160_6f6aa1af",
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25001962_e8592b98",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de74c160_6f6aa1af",
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e9aba8_d9f2567a",
@@ -100,6 +208,30 @@
       "writtenOn": "2021-09-27T22:11:36Z",
       "side": 1,
       "message": "What\u0027s the purpose of this function? for test? If yes, mention it in the comment?",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0251f1_0d446e6f",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e9aba8_d9f2567a",
       "range": {
         "startLine": 254,
         "startChar": 5,
@@ -133,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7e67e8_d22b409d",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Revamped the documentation around this field, advising people where they can find the field ID.",
+      "parentUuid": "d8b80c5e_4a63b926",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20fbc8a3_6925ba65",
@@ -156,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d21e488_65278cd5",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "No longer applicable, documentation revamped.",
+      "parentUuid": "20fbc8a3_6925ba65",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3e805d_1db34a0e",
@@ -169,6 +349,30 @@
       "writtenOn": "2021-09-27T22:11:36Z",
       "side": 1,
       "message": "Is there a monorail proto or doc you could link here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "9f1b72c704f10dda276cd99aa328ed791237c89b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b18492c_fe95309a",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-28T02:43:56Z",
+      "side": 1,
+      "message": "Documentation has been revamped.",
+      "parentUuid": "ff3e805d_1db34a0e",
       "range": {
         "startLine": 37,
         "startChar": 10,
