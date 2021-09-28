@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1971dac8_f9eb636e",
+        "filename": "go/src/infra/monitoring/sysmon/system/system_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1165055
+      },
+      "writtenOn": "2021-09-28T22:30:43Z",
+      "side": 1,
+      "message": "Does this assume we want to collect for linux as well as mac?",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "f7a64bd5f56526b876e6cf765391bc90a7186eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
