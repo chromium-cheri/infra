@@ -25,6 +25,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     self._scripts = self.resource('WindowsPowerShell\Scripts')
     self._copype = self._scripts.join(COPYPE)
     self._workdir = ''
+    self._arch = ''
     self._cipd = None
     self._git = None
 
@@ -55,22 +56,34 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
     # Using a directory in cache for working
     self._workdir = self.m.path['cache'].join('WinPEImage')
 
+    self._arch = wib.Arch.Name(config.arch).replace('ARCH_', '').lower()
+
     with self.m.step.nest('execute config ' + config.name):
-      wpec = config.offline_winpe_customization
+      for customization in config.customizations:
+        self.execute_customization(customization, config)
+
+  def execute_customization(self, customization, config):
+    customization_type = customization.WhichOneof('customization')
+    if customization_type == 'offline_winpe_customization':
+      wpec = customization.offline_winpe_customization
       if wpec and len(wpec.offline_customization) > 0:
-        with self.m.step.nest('offline winpe customization ' + wpec.name):
-          self.init_win_pe_image(
-              wib.Arch.Name(config.arch).replace('ARCH_', '').lower(),
-              self._workdir)
-          try:
-            for action in wpec.offline_customization:
-              self.perform_winpe_actions(action)
-          except Exception:
-            # Unmount the image and discard changes on failure
-            self.deinit_win_pe_image(config, save=False)
-            raise
-          else:
-            self.deinit_win_pe_image(config)
+        self.execute_winpe_customization(wpec, config)
+    else:  # pragma: no cover
+      raise self.m.step.StepFailure(
+          'Missing Implementation for {}'.format(customization_type))
+
+  def execute_winpe_customization(self, wpec, config):
+    with self.m.step.nest('offline winpe customization ' + wpec.name):
+      self.init_win_pe_image(self._arch, self._workdir)
+      try:
+        for action in wpec.offline_customization:
+          self.perform_winpe_actions(action)
+      except Exception:
+        # Unmount the image and discard changes on failure
+        self.deinit_win_pe_image(config, save=False)
+        raise
+      else:
+        self.deinit_win_pe_image(config)
 
   def download_wib_artifacts(self, config):
     # Download all the windows artifacts from cipd
@@ -122,8 +135,8 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
   def init_win_pe_image(self, arch, dest, index=1):
     """Calls Copy-PE to create WinPE media folder for arch"""
-    with self.m.step.nest('Init WinPE image modification ' + arch + ' in ' +
-                          str(dest)):
+    with self.m.step.nest('Init WinPE image modification {} in {}'.format(
+        arch, str(dest))):
       # gen a winpe arch dir for the given arch
       self.m.powershell(
           'Gen WinPE media for {}'.format(arch),
@@ -137,6 +150,7 @@ class WindowsPSExecutorAPI(recipe_api.RecipeApi):
 
   def deinit_win_pe_image(self, config, save=True):
     """Unmounts the winpe image and saves/discards changes to it"""
+    # TODO(anushruth): change dependency to customization
     with self.m.step.nest('Deinit WinPE image modification'):
       if save:
         src = self.m.path['cache'].join('{}.cfg'.format(config.name))

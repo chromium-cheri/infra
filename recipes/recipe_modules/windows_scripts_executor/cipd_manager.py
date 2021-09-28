@@ -2,7 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
+from PB.recipes.infra.windows_image_builder import (windows_image_common as
+                                                    common)
+from PB.recipes.infra.windows_image_builder import (offline_winpe_customization
+                                                    as winpe)
+from PB.recipes.infra.windows_image_builder import sources as sources
+from PB.recipes.infra.windows_image_builder import (windows_image_builder as
+                                                    wib)
 from . import helper
 
 
