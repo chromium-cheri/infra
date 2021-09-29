@@ -33,6 +33,24 @@
       "message": "I would maybe add a comment that double-closing the handle is intentional: In the case of some other error, the defer will do a best-effort cleanup. In the \u0027happy\u0027 case, we would want to observe the error from closehandle here (if there is one), and then the defer becomes a no-op.",
       "revId": "f20c6b59c74c78d5094a5681374333cc1077bbf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b366380d_71ec7603",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2021-09-29T05:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db43f2c_8b9c98b7",
+      "revId": "f20c6b59c74c78d5094a5681374333cc1077bbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
