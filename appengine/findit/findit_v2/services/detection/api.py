@@ -42,8 +42,11 @@ def OnBuildFailure(context, build):
   test_steps = [fs[0] for fs in failed_steps if fs[1] == StepTypeEnum.TEST]
   if test_steps:
     logging.info('Test failure found in build %d.', build.id)
-    analysis_triggered = test_analysis.AnalyzeTestFailure(
-        context, build, test_steps)
+    # TODO(nqmtuan): reenable test failure analysis in v2
+    logging.info('Temporarily disable test failure analysis in v2')
+    return False
+    # analysis_triggered = test_analysis.AnalyzeTestFailure(
+    #     context, build, test_steps)
 
     # Because of special project settings, some test failures may skip the
     # analysis, but a later build may actually need those failures to be
@@ -54,8 +57,8 @@ def OnBuildFailure(context, build):
     # b2 completes with just a few failures, b2 will be analyzed. And if some of
     # the failures in b2 also happened in b1, Findit should analyze those
     # particular failures in b1.
-    test_analysis.BackfillIfSkippedAnalyses(context, build)
-    return analysis_triggered
+    # test_analysis.BackfillIfSkippedAnalyses(context, build)
+    # return analysis_triggered
 
   logging.info('Unsupported failure types: %r', [fs[1] for fs in failed_steps])
   return False
