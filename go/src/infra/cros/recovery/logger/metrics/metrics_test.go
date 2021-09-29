@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -60,6 +61,22 @@ func TestNewMetrics(t *testing.T) {
 
 	if diff := cmp.Diff(expected, actual); diff != "" {
 		t.Errorf("unexpected diff: %s", diff)
+	}
+}
+
+// TestCreate tests creating a new action through the Create convenience function.
+func TestCreate(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	l := newFakeLogger().(*fakeLogger)
+	m := NewLogMetrics(l)
+	_, closer := Create(ctx, m, &Action{
+		SwarmingTaskID: "a",
+		ActionKind:     "b",
+		StartTime:      time.Now(),
+	})
+	if closer != nil {
+		defer closer(ctx, nil)
 	}
 }
 
