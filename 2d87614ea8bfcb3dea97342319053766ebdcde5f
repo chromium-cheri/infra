@@ -63,6 +63,53 @@
       },
       "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d15136_5abc9f25",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003325
+      },
+      "writtenOn": "2021-09-29T00:09:13Z",
+      "side": 1,
+      "message": "Got it. As long as the absolute paths are used only internally, that\u0027s fine.",
+      "parentUuid": "2a989a47_2b6c7c47",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6d379f_904292c6",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003325
+      },
+      "writtenOn": "2021-09-29T00:09:13Z",
+      "side": 1,
+      "message": "Does GetFinalPathNameByHandle() do the work that this does sufficiently (modulo return path format)?\n\n\u003eCallFinalPath.exe D:\\src\\BUILD.gn\nFinal: \\\\?\\S:\\src\\D\\src\\BUILD.gn\n\nhttps://docs.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "2d87614ea8bfcb3dea97342319053766ebdcde5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
