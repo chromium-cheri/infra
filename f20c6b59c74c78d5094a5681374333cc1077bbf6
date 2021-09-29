@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97c5c0d_68fd83e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-29T05:45:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f20c6b59c74c78d5094a5681374333cc1077bbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db43f2c_8b9c98b7",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-29T05:45:00Z",
+      "side": 1,
+      "message": "I would maybe add a comment that double-closing the handle is intentional: In the case of some other error, the defer will do a best-effort cleanup. In the \u0027happy\u0027 case, we would want to observe the error from closehandle here (if there is one), and then the defer becomes a no-op.",
+      "revId": "f20c6b59c74c78d5094a5681374333cc1077bbf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
