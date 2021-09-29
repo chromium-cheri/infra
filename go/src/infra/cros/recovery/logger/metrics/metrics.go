@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"time"
+
+	"infra/cros/recovery/internal/log"
 )
 
 // ActionStatus is the status of an action.
@@ -169,4 +171,43 @@ type Metrics interface {
 	// Search lists all the actions matching a set of constraints, up to
 	// a limit on the number of returned actions.
 	Search(ctx context.Context, q *Query) (*QueryResult, error)
+}
+
+// Create creates a metric with a swarmingTaskID, an actionKind, and a startTime.
+// It returns an action and a closer function.
+//
+// Intended usage:
+//
+//  err is managed by the containing function.
+//
+//  action, closer := Metrics.Create(ctx, ...)
+//  if closer != nil {
+//    defer closer(ctx, err)
+//  }
+//
+func Create(ctx context.Context, m Metrics, action *Action) (*Action, func(context.Context, error)) {
+	if m == nil {
+		return nil, nil
+	}
+	a, err := m.Create(ctx, action)
+	if err != nil {
+		log.Error(ctx, err.Error())
+	}
+	closer := func(ctx context.Context, e error) {
+		if m == nil {
+			return
+		}
+		if a == nil {
+			return
+		}
+		// TODO(gregorynisbet): Consider strategies for multiple fail reasons.
+		if e != nil {
+			a.FailReason = e.Error()
+		}
+		_, err := m.Update(ctx, a)
+		if err != nil {
+			log.Error(ctx, err.Error())
+		}
+	}
+	return a, closer
 }
