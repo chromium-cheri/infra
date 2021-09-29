@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00e49b1_e9a3d8da",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003325
+      },
+      "writtenOn": "2021-09-29T15:34:13Z",
+      "side": 1,
+      "message": "This looks dangerous. Handles, once closed, may be immediately reused. Even though you think you\u0027re single threaded, Windows may create threads on your behalf depending on your API calls.\n\nWe should be sticking with one CloseHandle here.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "f24e8c99de5cecb9934cd99397a0ab315d166a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
