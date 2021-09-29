@@ -54,9 +54,20 @@ func (r *recoveryEngine) close() {
 }
 
 // runPlan executes recovery plan with critical-actions.
-func (r *recoveryEngine) runPlan(ctx context.Context) (context.Context, error) {
+func (r *recoveryEngine) runPlan(ctx context.Context) (_ context.Context, err error) {
+	now := time.Now()
 	newCtx := ctx
 	log.Info(newCtx, "Plan %q: started", r.planName)
+	if r.args != nil && r.args.Metrics != nil {
+		// TODO(gregorynisbet): Get swarming task ID.
+		_, closer := r.args.NewMetric(
+			newCtx,
+			"",
+			"plan",
+			now,
+		)
+		defer closer(ctx, err)
+	}
 	for {
 		if err := r.runActions(newCtx, r.plan.GetCriticalActions(), r.args.EnableRecovery); err != nil {
 			if startOverTag.In(err) {
@@ -95,6 +106,19 @@ func (r *recoveryEngine) runActions(ctx context.Context, actions []string, enabl
 // 4) Run action exec function. Fail if any fail.
 func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enableRecovery bool) (err error) {
 	newCtx := ctx
+	now := time.Now()
+	if r.args != nil && r.args.Metrics != nil {
+		// TODO(gregorynisbet): Get swarming task ID.
+		_, closer := r.args.NewMetric(
+			newCtx,
+			"",
+			// TODO(gregorynisbet): Consider adding a new field to Karte to explicitly track the name
+			//                      assigned to an action by recoverylib.
+			actionName,
+			now,
+		)
+		defer closer(ctx, err)
+	}
 	if r.args != nil {
 		if r.args.ShowSteps {
 			var step *build.Step
