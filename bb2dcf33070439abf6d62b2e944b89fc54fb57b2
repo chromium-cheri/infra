@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "651e3709_e25e6e91",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-29T15:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a3bb3f_76e95aac",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2d1d0f9_bde80fbe",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae8213e_0fbb2efe",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-29T15:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d1d0f9_bde80fbe",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd19200_f0306eb2",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-28T21:36:24Z",
       "side": 1,
       "message": "Sounds like it\u0027s not truly an error then if the presences of otherRepos makes this ok. We should fold this up to a single if and exist, and decide if a log message is appropriate (maybe at warn?).",
+      "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89d532f_1b101c0d",
+        "filename": "go/src/infra/cros/cmd/manifest_doctor/per_project_buildspec.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-29T15:09:36Z",
+      "side": 1,
+      "message": "Yeah, my logic was a bit screwy here. It\u0027s still an error, it just shouldn\u0027t kill the function immediately as there could be more (unrelated) work to do.",
+      "parentUuid": "dbd19200_f0306eb2",
       "revId": "bb2dcf33070439abf6d62b2e944b89fc54fb57b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
