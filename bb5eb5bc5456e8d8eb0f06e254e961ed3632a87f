@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "52fa2154_dd258b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-29T23:10:16Z",
+      "side": 1,
+      "message": "Great commit message.",
+      "revId": "bb5eb5bc5456e8d8eb0f06e254e961ed3632a87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "46d40014_31916ddf",
         "filename": "go/src/infra/cros/internal/gerrit/gitiles_api.go",
         "patchSetId": 5
