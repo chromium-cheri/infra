@@ -22,6 +22,30 @@
       },
       "revId": "f24e8c99de5cecb9934cd99397a0ab315d166a9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0b8644_f5c8f4f3",
+        "filename": "go/src/infra/tools/dirmd/cli/windows.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-09-29T17:08:28Z",
+      "side": 1,
+      "message": "TIL! In that case, probably the defer should close it in all cases (and maybe name the error return value `err` so it can be overwritten in the defer function if it\u0027s nil)",
+      "parentUuid": "b00e49b1_e9a3d8da",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "f24e8c99de5cecb9934cd99397a0ab315d166a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
