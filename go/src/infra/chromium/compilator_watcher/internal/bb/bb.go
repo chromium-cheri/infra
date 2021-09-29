@@ -14,6 +14,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	grpcStatus "google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 )
 
@@ -90,5 +92,8 @@ type fakeBuildClient struct {
 func (c *fakeBuildClient) GetBuild(ctx context.Context, in *buildbucket_pb.GetBuildRequest, opts ...grpc.CallOption) (*buildbucket_pb.Build, error) {
 	to_return := c.builds[c.callCount]
 	c.callCount += 1
+	if to_return == nil {
+		return nil, grpcStatus.Error(codes.DeadlineExceeded, "Gateway Timeout")
+	}
 	return to_return, nil
 }
