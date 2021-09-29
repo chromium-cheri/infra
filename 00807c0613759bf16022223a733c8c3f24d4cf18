@@ -1,0 +1,263 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1eb6ea8_1e902c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "David if you need more details we can talk why/how we split the actions. it can help to expedite you work. please set time Vineet, you and I and we can go by examples and how we split them. we can get all your examples\n",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ab5b1d_62bad653",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "please split description of the action to the file. https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_firmware.py;l\u003d340\n\n\none more option i found when i migrate the comments and they are complex and required more context or combination several action i did by added action to the plan with docs on them. it helps reading and understand whet and why we are doing something https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/config.go;l\u003d104",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff98ca58_ded0fb05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "what do yo think about this type of formiting?\n```\ncmd :\u003d \"mkdir /tmp/verify_firmware;\" +\n   \"cd /tmp/verify_firmware; \" +\n   \"for section in VBLOCK_A VBLOCK_B FW_MAIN_A FW_MAIN_B; \" +\n   \"do flashrom -p host -r -i $section:$section; \" +\n   \"done\"\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e160c4_4266080f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "same",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651ea4b4_bd535b2e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "i think that has to be defer and should. not generate return error, just pint to the log\n\nthat is sibgle  action not for A and B. please read code careful",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa19ff8_3401ae97",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "that is done by has_stable_version_fw_version https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/execs/stableversion/stable_version_execs.go;l\u003d32",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e3a2227_ecd0ba15",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "isOnRWFirmwareStableVersionExec? like https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go;l\u003d67",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c97e392_f489f0c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "\u003e \"avaiable\" is a possible misspelling of \"available\".\n\nPlease fix.",
+      "parentUuid": "6261c300_a41b8bc5",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 79,
+        "endChar": 88
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9712296_08536519",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "isRWFirmwareStableVersionAvailableExec -\u003e cros_rw_fw_stable_version_available?",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842c04ca_9df049e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "i think this part has to go to firmware_update_info.go and wrapped to the help function \n\nthen here we will have\nm :\u003d readFirmwareManifest(ctx...)\nv, err :\u003d m.getRWversion(model)\nif err !\u003d nil {\n   panic()\n}\nif v !\u003d stable_version{\n  fail\n}\ngood",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1926333f_f18bf94a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "i think in this case you action is not the place to tell it as action can be responsible only that stable version fw is not available in installed OS.",
+      "range": {
+        "startLine": 105,
+        "startChar": 24,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134ea209_91226e91",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-09-29T02:26:14Z",
+      "side": 1,
+      "message": "as we tested the structure can be private just fields has to be public. please make them private.",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
