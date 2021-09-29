@@ -14,7 +14,10 @@ import (
 	"strconv"
 	"time"
 
+	"google.golang.org/grpc/codes"
+
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
@@ -230,6 +233,8 @@ func processErr(ctx context.Context, err error, luciBuild *buildbucket_pb.Build,
 	return err
 }
 
+const maxDeadlineExceededCount = 3
+
 func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs cmdArgs, send exe.BuildSender) error {
 	// Poll the compilator build until it's complete or the swarming props
 	// are found, while copying over filtered steps depending on the given
@@ -245,12 +250,20 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 
 	var latestCompBuildStepName = ""
 
+	var DeadlineExceededCount = 0
 	for {
 		compBuild, err := bClient.GetBuild(ctx, parsedArgs.compilatorID)
 
 		if err != nil {
+			if grpcutil.Code(err) == codes.DeadlineExceeded {
+				if DeadlineExceededCount != maxDeadlineExceededCount {
+					DeadlineExceededCount += 1
+					continue
+				}
+			}
 			return err
 		}
+		DeadlineExceededCount = 0
 
 		switch maybeLatestCompStepName := getLatestBuildStepName(compBuild); {
 		case maybeLatestCompStepName != latestCompBuildStepName:

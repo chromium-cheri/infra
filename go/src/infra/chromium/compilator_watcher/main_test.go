@@ -583,6 +583,97 @@ func TestLuciEXEMain(t *testing.T) {
 				So(exe.InfraErrorTag.In(err), ShouldBeTrue)
 				So(input.SummaryMarkdown, ShouldResemble, "Error while running compilator_watcher: Timeout waiting for compilator build")
 			})
+
+			Convey("handles DeadlineExceeded err from GetBuild", func() {
+				userArgs := []string{"-compilator-id", "12345", "-get-swarming-trigger-props"}
+
+				Convey("by allowing up to maxDeadlineExceededCount consecutive errs", func() {
+					compBuilds := []*buildbucket_pb.Build{
+						getBuildsWithSteps([]stepNameStatusPair{
+							{
+								stepName: "report builders",
+								status:   buildbucket_pb.Status_STARTED,
+							},
+						}, map[string]*structpb.Value{}, buildbucket_pb.Status_STARTED),
+						nil,
+						nil,
+						getBuildsWithSteps([]stepNameStatusPair{
+							{
+								stepName: "report builders",
+								status:   buildbucket_pb.Status_FAILURE,
+							},
+						}, map[string]*structpb.Value{}, buildbucket_pb.Status_FAILURE),
+					}
+					ctx = context.WithValue(
+						ctx,
+						bb.FakeBuildsContextKey,
+						compBuilds)
+					err := luciEXEMain(ctx, input, userArgs, sender)
+					So(err, ShouldBeNil)
+					expectedSteps := getSteps([]stepNameStatusPair{
+						{
+							stepName: "report builders",
+							status:   buildbucket_pb.Status_FAILURE,
+						},
+					})
+					So(input.GetSteps(), ShouldResembleProto, expectedSteps)
+
+				})
+				Convey("and raising err if the num of consecutive errs pass maxDeadlineExceededCount", func() {
+					compBuilds := []*buildbucket_pb.Build{
+						getBuildsWithSteps([]stepNameStatusPair{
+							{
+								stepName: "report builders",
+								status:   buildbucket_pb.Status_STARTED,
+							},
+						}, map[string]*structpb.Value{}, buildbucket_pb.Status_STARTED),
+						nil,
+						nil,
+						nil,
+						nil,
+					}
+					ctx = context.WithValue(
+						ctx,
+						bb.FakeBuildsContextKey,
+						compBuilds)
+					err := luciEXEMain(ctx, input, userArgs, sender)
+					So(err, ShouldNotBeNil)
+					So(err, ShouldErrLike, "rpc error: code = DeadlineExceeded")
+				})
+				Convey("and errs need to be consecutive", func() {
+					compBuilds := []*buildbucket_pb.Build{
+						nil,
+						nil,
+						getBuildsWithSteps([]stepNameStatusPair{
+							{
+								stepName: "report builders",
+								status:   buildbucket_pb.Status_STARTED,
+							},
+						}, map[string]*structpb.Value{}, buildbucket_pb.Status_STARTED),
+						nil,
+						nil,
+						getBuildsWithSteps([]stepNameStatusPair{
+							{
+								stepName: "report builders",
+								status:   buildbucket_pb.Status_FAILURE,
+							},
+						}, map[string]*structpb.Value{}, buildbucket_pb.Status_FAILURE),
+					}
+					ctx = context.WithValue(
+						ctx,
+						bb.FakeBuildsContextKey,
+						compBuilds)
+					err := luciEXEMain(ctx, input, userArgs, sender)
+					So(err, ShouldBeNil)
+					expectedSteps := getSteps([]stepNameStatusPair{
+						{
+							stepName: "report builders",
+							status:   buildbucket_pb.Status_FAILURE,
+						},
+					})
+					So(input.GetSteps(), ShouldResembleProto, expectedSteps)
+				})
+			})
 		})
 	})
 }
