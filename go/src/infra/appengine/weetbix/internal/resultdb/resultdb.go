@@ -84,3 +84,13 @@ func (c *Client) QueryTestVariants(ctx context.Context, invName string) (tvs []*
 
 	return tvs, nil
 }
+
+func (c *Client) RealmFromInvocation(ctx context.Context, invName string) (string, error) {
+	inv, err := c.client.GetInvocation(ctx, &rdbpb.GetInvocationRequest{
+		Name: invName,
+	}, nil)
+	if err != nil {
+		return "", err
+	}
+	return inv.GetRealm(), nil
+}

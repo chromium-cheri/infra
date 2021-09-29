@@ -35,3 +35,8 @@ func (mc *MockedClient) QueryTestVariants(req *rdbpb.QueryTestVariantsRequest, r
 	mc.Client.EXPECT().QueryTestVariants(gomock.Any(), proto.MatcherEqual(req),
 		gomock.Any()).DoAndReturn(resF)
 }
+
+func (mc *MockedClient) GetInvocation(req *rdbpb.GetInvocationRequest, resF func(ctx context.Context, in *rdbpb.GetInvocationRequest, opt grpc.CallOption) (*rdbpb.Invocation, error)) {
+	mc.Client.EXPECT().GetInvocation(gomock.Any(), proto.MatcherEqual(req),
+		gomock.Any()).DoAndReturn(resF)
+}
