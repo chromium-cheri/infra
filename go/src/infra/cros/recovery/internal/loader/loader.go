@@ -1,6 +1,6 @@
-// Copyright 2021 The Chromium OS Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// copyright 2021 the chromium os authors. all rights reserved.
+// use of this source code is governed by a bsd-style license that can be
+// found in the license file.
 
 // Package loader provides functionality to load configuration and verify it.
 package loader
