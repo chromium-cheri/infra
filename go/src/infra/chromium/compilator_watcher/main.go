@@ -14,12 +14,15 @@ import (
 	"strconv"
 	"time"
 
+	"google.golang.org/grpc/codes"
+
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/luciexe/exe"
 	"google.golang.org/protobuf/types/known/timestamppb"
 	"infra/chromium/compilator_watcher/internal/bb"
@@ -63,10 +66,11 @@ func luciEXEMain(ctx context.Context, input *buildbucket_pb.Build, userArgs []st
 }
 
 type cmdArgs struct {
-	compilatorID           int64
-	phase                  string
-	compPollingTimeoutSec  time.Duration
-	compPollingIntervalSec time.Duration
+	compilatorID                   int64
+	phase                          string
+	compPollingTimeoutSec          time.Duration
+	compPollingIntervalSec         time.Duration
+	maxConsecutiveGetBuildTimeouts int64
 }
 
 func parseArgs(args []string) (cmdArgs, error) {
@@ -84,6 +88,8 @@ func parseArgs(args []string) (cmdArgs, error) {
 		"compilator-polling-interval-sec",
 		"10",
 		"Number of seconds to wait between compilator polls")
+
+	maxGetBuildTimeouts := fs.String("max-consecutive-get-build-timeouts", "3", "The maximum amount of consecutive timeouts allowed when running GetBuild for the compilator build")
 
 	if err := fs.Parse(args); err != nil {
 		return cmdArgs{}, err
@@ -118,11 +124,14 @@ func parseArgs(args []string) (cmdArgs, error) {
 		return cmdArgs{}, err
 	}
 
+	convertedMaxGetBuildTimeouts, err := strconv.ParseInt(*maxGetBuildTimeouts, 10, 64)
+
 	return cmdArgs{
-		compilatorID:           convertedCompBuildID,
-		phase:                  phase,
-		compPollingTimeoutSec:  time.Duration(convertedCompPollingTimeoutSec) * time.Second,
-		compPollingIntervalSec: time.Duration(convertedCompPollingIntervalSec) * time.Second,
+		compilatorID:                   convertedCompBuildID,
+		phase:                          phase,
+		compPollingTimeoutSec:          time.Duration(convertedCompPollingTimeoutSec) * time.Second,
+		compPollingIntervalSec:         time.Duration(convertedCompPollingIntervalSec) * time.Second,
+		maxConsecutiveGetBuildTimeouts: convertedMaxGetBuildTimeouts,
 	}, nil
 }
 
@@ -245,12 +254,21 @@ func copySteps(ctx context.Context, luciBuild *buildbucket_pb.Build, parsedArgs 
 
 	var latestCompBuildStepName = ""
 
+	var timeoutCounts int64 = 0
 	for {
 		compBuild, err := bClient.GetBuild(ctx, parsedArgs.compilatorID)
 
 		if err != nil {
+			if grpcutil.Code(err) == codes.DeadlineExceeded {
+				if timeoutCounts < parsedArgs.maxConsecutiveGetBuildTimeouts {
+					timeoutCounts += 1
+					continue
+				}
+			}
 			return err
 		}
+		// Reset counter
+		timeoutCounts = 0
 
 		switch maybeLatestCompStepName := getLatestBuildStepName(compBuild); {
 		case maybeLatestCompStepName != latestCompBuildStepName:
