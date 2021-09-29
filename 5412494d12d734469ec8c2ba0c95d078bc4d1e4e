@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e790c98f_2c3caa28",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-29T18:05:09Z",
+      "side": 1,
+      "message": "you cannot actually verify your logic by comparing this to hwidMockData:\nfetch from hwid server \u003d\u003e hwidMockData\nfetch from datastore \u003d\u003e hwidMockData\n\nno difference\n\nAlso you only check 1) it\u0027s in datastore, 2) it\u0027s not in datastore. No unittest for if you fetch from hwid server but fails, fallback to check datastore.",
+      "range": {
+        "startLine": 2816,
+        "startChar": 3,
+        "endLine": 2816,
+        "endChar": 60
+      },
+      "revId": "5412494d12d734469ec8c2ba0c95d078bc4d1e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
