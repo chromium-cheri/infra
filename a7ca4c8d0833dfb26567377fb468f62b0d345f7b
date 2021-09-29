@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e799c7c8_6ddaf916",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-29T22:00:12Z",
+      "side": 1,
+      "message": "Unrelated bug I discovered, can split off into a tiny CL if desired.",
+      "revId": "a7ca4c8d0833dfb26567377fb468f62b0d345f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

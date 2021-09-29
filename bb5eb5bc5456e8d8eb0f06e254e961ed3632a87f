@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d40014_31916ddf",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles_api.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-29T22:00:12Z",
+      "side": 1,
+      "message": "Cookies of are the form\n```\ngerrit-review.googlesource.com\tFALSE\t/\tTRUE\t2147483647\to\tgit-jackneus.google.com\u003dLALALALA\n```\nWe could write a regexp for this but I didn\u0027t think it was worth it.",
+      "revId": "bb5eb5bc5456e8d8eb0f06e254e961ed3632a87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
