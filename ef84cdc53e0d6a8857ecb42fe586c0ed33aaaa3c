@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dae0f64_4fe4a179",
+        "filename": "go/src/infra/cros/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1273501
+      },
+      "writtenOn": "2021-09-29T22:20:24Z",
+      "side": 1,
+      "message": "There are really no standard return codes?  Parsing text for return codes seems dirty.  Understand if there are no options, just surprised this is the only option.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 95
+      },
+      "revId": "ef84cdc53e0d6a8857ecb42fe586c0ed33aaaa3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
