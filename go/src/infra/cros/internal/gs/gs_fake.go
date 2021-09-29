@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"infra/cros/internal/assert"
+	"infra/cros/internal/shared"
 
-	"cloud.google.com/go/storage"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/gcloud/gs"
 )
@@ -45,7 +45,19 @@ func (f *FakeClient) Download(gsPath gs.Path, localPath string) error {
 		f.T.Fatalf("unexpected download of file %s", gsPath)
 	}
 	if data == nil {
-		return errors.Annotate(storage.ErrObjectNotExist, "download").Err()
+		return errors.Annotate(shared.ErrObjectNotExist, "download").Err()
+	}
+	assert.NilError(f.T, ioutil.WriteFile(localPath, data, 0644))
+	return nil
+}
+
+func (f *FakeClient) DownloadWithGsutil(_ context.Context, gsPath gs.Path, localPath string) error {
+	data, ok := f.ExpectedDownloads[string(gsPath)]
+	if !ok {
+		f.T.Fatalf("unexpected download of file %s", gsPath)
+	}
+	if data == nil {
+		return errors.Annotate(shared.ErrObjectNotExist, "download").Err()
 	}
 	assert.NilError(f.T, ioutil.WriteFile(localPath, data, 0644))
 	return nil
