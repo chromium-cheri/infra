@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9186a919_9ef7ca1d",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-29T05:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ac6cf1_8e235a93",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "258a189f42fdc7c851b90bed7d215c630e43efd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43565982_bf9aca5b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-28T05:54:22Z",
       "side": 1,
       "message": "nit: looking at this again, what about making this a map? It will save the sorting function (because maps are inherently without order) and defining tvStatus.\ni.e.\n\nexp :\u003d map[string]pb.AnalyzedTestVariantStatus\n...\nSo(act, ShouldResemble, act)",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "258a189f42fdc7c851b90bed7d215c630e43efd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c032a1_25ddbbd7",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-29T05:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43565982_bf9aca5b",
       "range": {
         "startLine": 115,
         "startChar": 3,
