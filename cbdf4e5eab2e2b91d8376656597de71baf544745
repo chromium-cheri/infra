@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "107b579b_fdb3bcf1",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-09-29T01:41:57Z",
+      "side": 1,
+      "message": "Maybe you can summarize it in a comment?\n\nAt the moment it seems basically priority based:\nFLAKY \u003e Consistently_UNEXPECTED \u003e everything else",
+      "parentUuid": "2c33e193_8b145bf8",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 2
+      },
+      "revId": "cbdf4e5eab2e2b91d8376656597de71baf544745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1046420_f37e124e",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
         "patchSetId": 1
