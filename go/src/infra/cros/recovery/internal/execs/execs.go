@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -53,6 +54,22 @@ type RunArgs struct {
 	Metrics metrics.Metrics
 	// EnableRecovery tells if recovery actions are enabled.
 	EnableRecovery bool
+}
+
+// CloserFunc is a function that updates an action and is safe to use in a defer block.
+type CloserFunc = func(context.Context, error)
+
+// NewMetric creates a new metric. Neither the action nor the closer function that NewMetrics returns will
+// ever be nil.
+// TODO(gregorynisbet): Consider adding a time parameter.
+func (a *RunArgs) NewMetric(ctx context.Context, swarmingTaskID string, kind string) (*metrics.Action, CloserFunc) {
+	startTime := time.Now()
+	action := &metrics.Action{
+		ActionKind:     kind,
+		StartTime:      startTime,
+		SwarmingTaskID: swarmingTaskID,
+	}
+	return metrics.Create(ctx, a.Metrics, action)
 }
 
 // Run runs exec function provided by this package by name.
