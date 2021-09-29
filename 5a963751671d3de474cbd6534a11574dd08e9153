@@ -22,6 +22,30 @@
       },
       "revId": "5a963751671d3de474cbd6534a11574dd08e9153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6290dce7_9848a226",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-29T23:29:52Z",
+      "side": 1,
+      "message": "Done.\n\nWould that mean that currently v2 is also trying to analyse test failures for the builders in the list?",
+      "parentUuid": "1132057b_c688ac83",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "5a963751671d3de474cbd6534a11574dd08e9153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
