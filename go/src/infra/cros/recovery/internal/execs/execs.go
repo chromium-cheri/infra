@@ -54,6 +54,18 @@ type RunArgs struct {
 	EnableRecovery bool
 }
 
+// CloserFunc is a function that updates an action and is safe to use in a defer block.
+type CloserFunc = func(context.Context, error)
+
+// NewMetric creates a new metric. Neither the action nor the closer function that NewMetrics returns will
+// ever be nil.
+func (a *RunArgs) NewMetric(ctx context.Context, action *metrics.Action) (*metrics.Action, CloserFunc) {
+	if action == nil {
+		action = &metrics.Action{}
+	}
+	return metrics.Create(ctx, a.Metrics, action)
+}
+
 // Run runs exec function provided by this package by name.
 func Run(ctx context.Context, name string, args *RunArgs, actionArgs []string) error {
 	e, ok := knownExecMap[name]
