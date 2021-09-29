@@ -70,6 +70,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ea6d1a_4ad2180f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-29T18:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fc1599_04f27b0b",
+      "range": {
+        "startLine": 313,
+        "startChar": 51,
+        "endLine": 313,
+        "endChar": 54
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c04296_e6eb2c89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-29T18:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ed5015_35b6ebf2",
+      "range": {
+        "startLine": 313,
+        "startChar": 55,
+        "endLine": 313,
+        "endChar": 57
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc31222_13dab572",
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aa17ba_5de68128",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-29T18:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc31222_13dab572",
+      "range": {
+        "startLine": 321,
+        "startChar": 45,
+        "endLine": 321,
+        "endChar": 77
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed176c74_c894de40",
@@ -106,6 +178,54 @@
       "writtenOn": "2021-09-25T01:40:41Z",
       "side": 1,
       "message": "`is qemu virtual machine`?",
+      "range": {
+        "startLine": 324,
+        "startChar": 45,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22918ac_1697ae28",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-29T18:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed176c74_c894de40",
+      "range": {
+        "startLine": 324,
+        "startChar": 45,
+        "endLine": 324,
+        "endChar": 63
+      },
+      "revId": "fcd082272779a5455d5bfbb4f85822e3baefe4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c27f99_97dd306d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-29T18:23:26Z",
+      "side": 1,
+      "message": "changed to `qemu is virtual machine`",
+      "parentUuid": "ed176c74_c894de40",
       "range": {
         "startLine": 324,
         "startChar": 45,
