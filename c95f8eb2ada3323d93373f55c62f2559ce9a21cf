@@ -51,6 +51,24 @@
       "parentUuid": "ad888100_bc27ce25",
       "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c762c6_54c9c2bf",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-30T15:54:04Z",
+      "side": 1,
+      "message": "Yeah, at this point we might just abide by the \"you ain\u0027t gunna need it\" principal and see how we perform in practice.",
+      "parentUuid": "9f7562d4_7759efd1",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
