@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d02846_a5818d30",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:46:32Z",
+      "side": 1,
+      "message": "nit: where is this used?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58135a79_479aa0c6",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:46:32Z",
+      "side": 1,
+      "message": "clar: Where is this compression actually used? FromSpanner does not seem to do any compression/decompression?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956b1e59_dd64768d",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:46:32Z",
+      "side": 1,
+      "message": "Should this be fixed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
