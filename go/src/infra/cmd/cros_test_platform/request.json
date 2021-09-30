@@ -1,0 +1,17 @@
+{
+    "taggedRequests": {
+      "kukui-cq.hw.inputs-upstream": {
+        "testPlan": {
+          "suite": [
+            {
+              "name": "inputs-upstream"
+            }
+          ]
+        }, 
+        "metadata": {
+          "testMetadataUrl": "gs://chromeos-image-archive/kukui-cq/R96-14233.0.0-54414-8835463878993912769", 
+          "debugSymbolsArchiveUrl": "gs://chromeos-image-archive/kukui-cq/R96-14233.0.0-54414-8835463878993912769"
+        }
+      }
+    }
+  }
