@@ -52,6 +52,98 @@
       "parentUuid": "b7e41dd5_e83bcb89",
       "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635e51d8_b2afb2a0",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T18:16:01Z",
+      "side": 1,
+      "message": "I read the code of disk.IOCounters(), and it looks like they retrieved info are the cumulative stats since boot or disk initilization.\n\n- https://www.kernel.org/doc/Documentation/admin-guide/iostats.rst\n\"All fields except field 9 are cumulative since boot.\"\n\n- https://developer.apple.com/documentation/iokit/kioblockstoragedriverstatisticstotalreadtimekey?changes\u003dlatest_beta\u0026language\u003dobjc\n\"... spent performing reads since the block storage driver was instantiated.\"\n\nThe MS doc doesn\u0027t clearly describe it, but I bet that it\u0027s the same. Otherwise, the meaning of stat values in disk.IOCounters() would be too different.\n\nIf the stats are already cumulative, sysmon can just report the cumulative count of read_time_spent and write_time_spent?\n\nThen, you can calculate the average in Mash. It\u0027s the same claim, described in go/streamz-guide#doing-work-better-suited-for-monarch. It will actually work well even across reboots, because of reset. However, in the current implementation with \"lastIOCounters\", the data can look confusing if the host is rebooted.",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8afdbfe_bbf03042",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T18:16:01Z",
+      "side": 1,
+      "message": "Add a field for \"op\", which is either \"read\" or \"write\".\nOtherwise, this metric will compute and tell the avg time across all read and write I/O operations?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267ea4d9_caa352c6",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T18:16:01Z",
+      "side": 1,
+      "message": "s/fales/false/",
+      "range": {
+        "startLine": 231,
+        "startChar": 52,
+        "endLine": 231,
+        "endChar": 57
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14f1227_3d23fb61",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T18:16:01Z",
+      "side": 1,
+      "message": "I\u0027d calculate and report the avg time for read and write I/O separately.",
+      "range": {
+        "startLine": 297,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 4
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
