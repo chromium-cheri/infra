@@ -1035,6 +1035,7 @@ SPECS.update({
         'UniversalSource',
         UniversalSource(
             'Appium_Python_Client', '0.24', pypi_name='Appium-Python-Client'),
+        UniversalSource('clang', '0.5'),
         UniversalSource('Django', '1.5.1'),
         UniversalSource('PeakUtils', '1.0.3'),
         UniversalSource('Phidgets', '2.1.8'),
