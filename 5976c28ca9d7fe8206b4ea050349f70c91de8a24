@@ -16,6 +16,24 @@
       "message": "Scott, would you mind taking a look? I don\u0027t recall, do we need to do anything special when creating a new metric?",
       "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e41dd5_e83bcb89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T01:05:46Z",
+      "side": 1,
+      "message": "no. You would have to create a retention policy to collect data from the new metric, but our global retention with /chrome/infra/* covers all. The new metric should start being shown, after the first run with \u003c 1h of initial delay.",
+      "parentUuid": "8845a61b_05254e75",
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
