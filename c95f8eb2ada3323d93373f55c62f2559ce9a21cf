@@ -16,6 +16,23 @@
       "message": "Friendly ping on a review for this",
       "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad888100_bc27ce25",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-30T15:42:37Z",
+      "side": 1,
+      "message": "Hmm, should have commented earlier, but _total_ retries seems a little strange vs. retries per symbol or something? Maybe total is best, as even 1 retry per symbol would be a large amount. Anyway, just musing.",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
