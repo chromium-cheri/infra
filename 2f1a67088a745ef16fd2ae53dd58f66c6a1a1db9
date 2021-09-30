@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942c131c_58ef3018",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:56:23Z",
+      "side": 1,
+      "message": "nit: get...() is not idiomatic go unless the underlying context relates to GET (i.e. HTTP GET)\n\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "2f1a67088a745ef16fd2ae53dd58f66c6a1a1db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
