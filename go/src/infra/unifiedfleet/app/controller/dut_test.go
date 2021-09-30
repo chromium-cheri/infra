@@ -4,16 +4,18 @@ import (
 	"context"
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/chromiumos/config/go/api"
 	"go.chromium.org/chromiumos/config/go/payload"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/logging/gologger"
+	"go.chromium.org/luci/common/errors"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	ufspb "infra/unifiedfleet/api/v1/models"
 	device "infra/unifiedfleet/api/v1/models/chromeos/device"
@@ -133,6 +135,28 @@ func createValidDUTWithLabstation(ctx context.Context, dutName, dutMachine, labs
 	So(err, ShouldBeNil)
 	So(msgs, ShouldHaveLength, 1)
 	So(msgs[0].Delete, ShouldBeFalse)
+}
+
+func fakeUpdateHwidData(ctx context.Context, d *ufspb.DutLabel, hwid string, updatedTime time.Time) (*configuration.HwidDataEntity, error) {
+	hwidData, err := proto.Marshal(d)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to marshal HwidData %s", d).Err()
+	}
+
+	if hwid == "" {
+		return nil, status.Errorf(codes.Internal, "Empty hwid")
+	}
+
+	entity := &configuration.HwidDataEntity{
+		ID:       hwid,
+		HwidData: hwidData,
+		Updated:  updatedTime,
+	}
+
+	if err := datastore.Put(ctx, entity); err != nil {
+		return nil, err
+	}
+	return entity, nil
 }
 
 func TestCreateDUT(t *testing.T) {
@@ -2579,8 +2603,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 	t.Parallel()
 	ctx := testingContext()
 	ctx = external.WithTestingContext(ctx)
-	ctx = gologger.StdConfig.Use(ctx)
-	ctx = logging.SetLevel(ctx, logging.Debug)
+
 	machine := &ufspb.Machine{
 		Name: "machine-1",
 		Device: &ufspb.Machine_ChromeosMachine{
@@ -2612,7 +2635,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 		ManufacturingId: &ufsmanufacturing.ConfigID{Value: "test"},
 	}
 
-	hwidData := &ufspb.HwidData{Sku: "test", Variant: "test"}
+	hwidMockData := &ufspb.HwidData{Sku: "test-sku", Variant: "test-variant"}
 
 	cfgBundle := &payload.ConfigBundle{
 		DesignList: []*api.Design{
@@ -2644,7 +2667,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp.GetDutState(), ShouldResembleProto, dutState)
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
-			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetHwidData(), ShouldResembleProto, hwidMockData)
 			So(resp.GetSchedulableLabels(), ShouldBeNil)
 			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
 			So(resp.GetDutV1().GetCommon().GetLabels().GetStability(), ShouldBeTrue)
@@ -2659,7 +2682,7 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp.GetDutState(), ShouldResembleProto, dutState)
 			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
 			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
-			So(resp.GetHwidData(), ShouldResembleProto, hwidData)
+			So(resp.GetHwidData(), ShouldResembleProto, hwidMockData)
 			So(resp.GetSchedulableLabels(), ShouldBeNil)
 			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
 		})
@@ -2697,7 +2720,9 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
 		})
 
-		Convey("GetChromeOSDevicedata - dutState not found", func() {
+		Convey("GetChromeOSDevicedata - data not found", func() {
+			// DutState, DeviceConfig, ManufacturingConfig, HwidData,
+			// SchedulableLabels all do not exist for "machine-3"
 			machine := &ufspb.Machine{
 				Name: "machine-3",
 				Device: &ufspb.Machine_ChromeosMachine{
@@ -2768,6 +2793,60 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(resp, ShouldBeNil)
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldContainSubstring, "NotFound")
+		})
+
+		Convey("GetChromeOSDevicedata - happy path; hwid out of date", func() {
+			// Mock server fails with test-no-server so use expired data found in datastore
+			// instead.
+			expiredTime := time.Now().Add(-2 * time.Hour).UTC()
+			expiredLabels := &ufspb.DutLabel{
+				PossibleLabels: []string{
+					"test-possible-1",
+					"test-possible-2",
+				},
+				Labels: []*ufspb.DutLabel_Label{
+					{
+						Name:  "test-label-1",
+						Value: "test-value-1",
+					},
+					{
+						Name:  "Sku",
+						Value: "test-sku-no-server",
+					},
+					{
+						Name:  "variant",
+						Value: "test-variant-no-server",
+					},
+				},
+			}
+			fakeUpdateHwidData(ctx, expiredLabels, "test-no-server", expiredTime)
+			expiredHwidMockData := &ufspb.HwidData{Sku: "test-sku-no-server", Variant: "test-variant-no-server"}
+
+			machineExp := &ufspb.Machine{
+				Name: "machine-1",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						ReferenceBoard: "test",
+						BuildTarget:    "test",
+						Model:          "test",
+						Hwid:           "test-no-server",
+					},
+				},
+			}
+			registration.UpdateMachine(ctx, machineExp)
+
+			resp, err := GetChromeOSDeviceData(ctx, "machine-1", "")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, dutMachinelse)
+			So(resp.GetMachine(), ShouldResembleProto, machineExp)
+			So(resp.GetDutState(), ShouldResembleProto, dutState)
+			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
+			So(resp.GetManufacturingConfig(), ShouldResembleProto, mfgCfg)
+			So(resp.GetHwidData(), ShouldResembleProto, expiredHwidMockData)
+			So(resp.GetSchedulableLabels(), ShouldBeNil)
+			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
+			So(resp.GetDutV1().GetCommon().GetLabels().GetStability(), ShouldBeTrue)
 		})
 	})
 }
