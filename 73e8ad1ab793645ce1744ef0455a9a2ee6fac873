@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e3dbea_82877a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "You can see the usage of FromSpanner in the span.go files. And in https://chromium-review.googlesource.com/c/infra/infra/+/3180951 ToSpanner is used to save rows.\n\nAlso the test cases showcase how the functions handle each supported types.",
+      "parentUuid": "824f16f8_863445d3",
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78d02846_a5818d30",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-30T03:46:32Z",
       "side": 1,
       "message": "nit: where is this used?",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92a31af_6ef7c3a3",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "Yeah, we don\u0027t need it atm... deleted",
+      "parentUuid": "78d02846_a5818d30",
       "range": {
         "startLine": 55,
         "startChar": 12,
@@ -88,6 +130,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceefcad9_b252db37",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41b6fa6c_6d5295e0",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0d14ae_fd1ffe6d",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "test() will test both ToSpanner and FromSpanner, so it should be covered?",
+      "parentUuid": "41b6fa6c_6d5295e0",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "956b1e59_dd64768d",
@@ -101,6 +191,54 @@
       "writtenOn": "2021-09-30T03:46:32Z",
       "side": 1,
       "message": "Should this be fixed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0a9f15_738fcdc0",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956b1e59_dd64768d",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a22441_405e08b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T20:55:27Z",
+      "side": 1,
+      "message": "Oops, forgot about it... Done",
+      "parentUuid": "956b1e59_dd64768d",
       "range": {
         "startLine": 92,
         "startChar": 0,
