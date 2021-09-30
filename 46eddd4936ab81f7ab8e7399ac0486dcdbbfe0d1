@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dadb70_df4e125c",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T00:50:54Z",
+      "side": 1,
+      "message": "optional: if we need to get more details about the invocation in future, it may be worth changing this method to a generic \u0027Get Invocation\u0027 method.",
+      "revId": "46eddd4936ab81f7ab8e7399ac0486dcdbbfe0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cb636a_033f112b",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T00:50:54Z",
+      "side": 1,
+      "message": "nit: public methods normally have a comment.",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "46eddd4936ab81f7ab8e7399ac0486dcdbbfe0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40f30da_b634cd42",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/testutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T00:50:54Z",
+      "side": 1,
+      "message": "mocks the client to return the given realm for the given invocation?",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "46eddd4936ab81f7ab8e7399ac0486dcdbbfe0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
