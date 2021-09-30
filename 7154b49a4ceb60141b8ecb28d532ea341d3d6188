@@ -123,6 +123,24 @@
       "parentUuid": "8fce9e90_b31921de",
       "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a7bd66_ac32d086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-09-30T04:42:09Z",
+      "side": 1,
+      "message": "I see. I think what made me confused is there are some reverts by Findit but not being recorded in the datastore for v1, so I thought they were being reverted by v2.\n\nFor example, this CL https://chromium-review.googlesource.com/c/chromium/src/+/3112329 was reverted by Findit.\n\nLooking at datastore, WfSuspectedCL table, the corresponding entry got revert_cl \u003d\u003d null, so I thought it was not done by v1. https://screenshot.googleplex.com/3fCKwme9mUH5eGE",
+      "parentUuid": "91f4b9eb_cbbb861b",
+      "revId": "7154b49a4ceb60141b8ecb28d532ea341d3d6188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
