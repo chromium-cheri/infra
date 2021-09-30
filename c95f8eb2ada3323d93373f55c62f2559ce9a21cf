@@ -33,6 +33,24 @@
       "message": "Hmm, should have commented earlier, but _total_ retries seems a little strange vs. retries per symbol or something? Maybe total is best, as even 1 retry per symbol would be a large amount. Anyway, just musing.",
       "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7562d4_7759efd1",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-09-30T15:47:48Z",
+      "side": 1,
+      "message": "Maybe we should have both? Each one protects against a different failure mode (flaky service leads to high overall retries; bad debug symbol package leads to high retries per symbol)",
+      "parentUuid": "ad888100_bc27ce25",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
