@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2eed0f3_da22684f",
+        "filename": "recipes/recipes/windows_image_builder/offline_winpe_customization.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1306133
+      },
+      "writtenOn": "2021-09-30T17:54:56Z",
+      "side": 1,
+      "message": "this is for an offline winpe but we call out os. Might want to call this basic_offline_winpe",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "c49a9a2cef02e2e80eb9b85a80173f3713d2a73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
