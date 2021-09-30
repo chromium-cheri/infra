@@ -46,6 +46,30 @@
       },
       "revId": "ef84cdc53e0d6a8857ecb42fe586c0ed33aaaa3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400630f2_027e8f81",
+        "filename": "go/src/infra/cros/internal/gs/gs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-09-30T15:57:56Z",
+      "side": 1,
+      "message": "The HTTP status code is present in stderr, but is not piped all the way through -- the ret code is 1 in the case of a 404. . I decided to further filter on \"does not exist\" to avoid casting too wide of a net.",
+      "parentUuid": "649d8d92_35e2b6f6",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 95
+      },
+      "revId": "ef84cdc53e0d6a8857ecb42fe586c0ed33aaaa3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
