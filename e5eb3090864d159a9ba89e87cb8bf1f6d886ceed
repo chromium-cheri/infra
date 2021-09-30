@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594d6809_e7d332f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-09-30T19:21:46Z",
+      "side": 1,
+      "message": "Please help me not break things. Let\u0027s ship this _only when autotest is ready for it_. Testing did not pick up the breakage until it was in CQ last time.",
+      "revId": "e5eb3090864d159a9ba89e87cb8bf1f6d886ceed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
