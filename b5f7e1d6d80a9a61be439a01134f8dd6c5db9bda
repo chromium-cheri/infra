@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76720f24_63f28670",
+        "filename": "build/gae/luci-go/buildbucket-go.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-30T00:10:29Z",
+      "side": 1,
+      "message": "i\u0027m afraid it may be confusing which one is important. Maybe it\u0027s better to s/sources/primary_sources?\nor sources_for_release_notes?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "b5f7e1d6d80a9a61be439a01134f8dd6c5db9bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
