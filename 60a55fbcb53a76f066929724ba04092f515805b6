@@ -46,6 +46,30 @@
       },
       "revId": "60a55fbcb53a76f066929724ba04092f515805b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c0eb29_ea07f366",
+        "filename": "appengine/findit/findit_v2/services/detection/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-09-30T18:51:25Z",
+      "side": 1,
+      "message": "I can see some ChromeOS Test failure analyses and some of them have found culprits [1], but I didn\u0027t dig deeper so I\u0027m not sure how useful are those analysis results.\n\nBut overall since this change is for enabling more v2 compile failure analysis on chromium, there\u0027s no need to change on chromeos side?\n\nhttps://pantheon.corp.google.com/datastore/entities;kind\u003dTestFailure;ns\u003d__$DEFAULT$__;sortCol\u003dculprit_commit_key;sortDir\u003dDESCENDING/query/kind?project\u003dfindit-for-me\u0026queryType\u003dkind",
+      "parentUuid": "5619c21e_ef65126a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "60a55fbcb53a76f066929724ba04092f515805b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
