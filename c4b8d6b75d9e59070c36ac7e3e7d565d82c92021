@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb30f5f_acd76811",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-30T22:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b48b70_e5518a03",
+      "range": {
+        "startLine": 2846,
+        "startChar": 47,
+        "endLine": 2846,
+        "endChar": 66
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446ecc1e_84afef0c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6ba498_66a63760",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-30T22:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446ecc1e_84afef0c",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a396caec_2c532ac0",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-09-30T08:06:48Z",
       "side": 1,
       "message": "similar to this one. It basically queries hwid server \u0026 update datastore, should be in controller level.",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 18
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092f14ad_fe4cbf4f",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-09-30T22:07:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a396caec_2c532ac0",
       "range": {
         "startLine": 156,
         "startChar": 5,
