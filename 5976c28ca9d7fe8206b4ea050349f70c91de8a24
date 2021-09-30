@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47a060c1_821803be",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-09-30T18:39:04Z",
+      "side": 1,
+      "message": "The await is implemented similar to iostat await[1], measuring the wait time for each operation, which needs divide the ReadCount/WriteCount.\n\nSo 4 more metrics needs to be exported? I didn\u0027t try the query expression.\n\nhttps://man7.org/linux/man-pages/man1/iostat.1.html",
+      "parentUuid": "635e51d8_b2afb2a0",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8afdbfe_bbf03042",
         "filename": "go/src/infra/monitoring/sysmon/system/system.go",
         "patchSetId": 9
@@ -90,6 +114,30 @@
       "writtenOn": "2021-09-30T18:16:01Z",
       "side": 1,
       "message": "Add a field for \"op\", which is either \"read\" or \"write\".\nOtherwise, this metric will compute and tell the avg time across all read and write I/O operations?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94987d01_5f59cafc",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-09-30T18:39:04Z",
+      "side": 1,
+      "message": "For the original bug itself, the avg time across all read and write would be satisfy. As the test cases running is not solely read or write heavy.\n\nBut it also make sence to report them separately. So there are total 3 options:\n1. report await as it is.\n2. report r_await and w_await separately by adding a field op.\n3. report ReadCount, WriteCount, ReadTime and WriteTime and calculate the await accordingly in dashboard.\n\nWDYT?",
+      "parentUuid": "f8afdbfe_bbf03042",
       "range": {
         "startLine": 66,
         "startChar": 1,
