@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7dbbcf_c9654840",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff98ca58_ded0fb05",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e160c4_4266080f",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9708489c_b5edf128",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e160c4_4266080f",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "651ea4b4_bd535b2e",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-29T02:26:14Z",
       "side": 1,
       "message": "i think that has to be defer and should. not generate return error, just pint to the log\n\nthat is sibgle  action not for A and B. please read code careful",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378a89b7_ff430fbd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_firmware.py;l\u003d158\n\nThis is the implementation. It is raising the error of \"firmware is in a bad state\" when rv.exit_status \u003d\u003d 0.\n\nright?",
+      "parentUuid": "651ea4b4_bd535b2e",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a98999e_d0862f1a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffa19ff8_3401ae97",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e3a2227_ecd0ba15",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-09-29T02:26:14Z",
       "side": 1,
       "message": "isOnRWFirmwareStableVersionExec? like https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go;l\u003d67",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 46
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298d8c1c_502bd11c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e3a2227_ecd0ba15",
       "range": {
         "startLine": 63,
         "startChar": 5,
@@ -168,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db57b34c_d7795f8b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c97e392_f489f0c3",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 79,
+        "endChar": 88
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9712296_08536519",
@@ -181,6 +319,30 @@
       "writtenOn": "2021-09-29T02:26:14Z",
       "side": 1,
       "message": "isRWFirmwareStableVersionAvailableExec -\u003e cros_rw_fw_stable_version_available?",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6529f0ed_b5e1c3fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9712296_08536519",
       "range": {
         "startLine": 80,
         "startChar": 5,
@@ -216,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feedb1c9_339ba3f6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "why do we panic when there is error getting the rw version of the firmware?",
+      "parentUuid": "842c04ca_9df049e1",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1926333f_f18bf94a",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 1
@@ -227,6 +413,30 @@
       "writtenOn": "2021-09-29T02:26:14Z",
       "side": 1,
       "message": "i think in this case you action is not the place to tell it as action can be responsible only that stable version fw is not available in installed OS.",
+      "range": {
+        "startLine": 105,
+        "startChar": 24,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc008f9a_8ea9efea",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1926333f_f18bf94a",
       "range": {
         "startLine": 105,
         "startChar": 24,
@@ -250,6 +460,30 @@
       "writtenOn": "2021-09-29T02:26:14Z",
       "side": 1,
       "message": "as we tested the structure can be private just fields has to be public. please make them private.",
+      "range": {
+        "startLine": 34,
+        "startChar": 10,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3348c0_58b2e1da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T06:38:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "134ea209_91226e91",
       "range": {
         "startLine": 34,
         "startChar": 10,
