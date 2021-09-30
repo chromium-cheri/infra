@@ -22,6 +22,30 @@
       },
       "revId": "b5f7e1d6d80a9a61be439a01134f8dd6c5db9bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2444fb7b_ed027982",
+        "filename": "build/gae/luci-go/buildbucket-go.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-09-30T00:12:23Z",
+      "side": 1,
+      "message": "This ship has sailed. \n\nIt is not often this file is written or read, I think it is fine.",
+      "parentUuid": "76720f24_63f28670",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "b5f7e1d6d80a9a61be439a01134f8dd6c5db9bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
