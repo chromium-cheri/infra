@@ -16,6 +16,75 @@
       "message": "Updated all tests and files. PTAL",
       "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b48b70_e5518a03",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 2846,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-30T08:06:48Z",
+      "side": 1,
+      "message": "this unittest checks \"fails to fetch from hwid server, fallback to check datastore\".\n\nmiss another one, \"expired, succeeds to fetch from hwid server, use the new ones in hwid server\"?",
+      "range": {
+        "startLine": 2846,
+        "startChar": 47,
+        "endLine": 2846,
+        "endChar": 66
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446ecc1e_84afef0c",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-30T08:06:48Z",
+      "side": 1,
+      "message": "this is sth in controller layer, it includes logics more than interacting with datastore.",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 18
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a396caec_2c532ac0",
+        "filename": "go/src/infra/unifiedfleet/app/model/configuration/hwid.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-09-30T08:06:48Z",
+      "side": 1,
+      "message": "similar to this one. It basically queries hwid server \u0026 update datastore, should be in controller level.",
+      "range": {
+        "startLine": 156,
+        "startChar": 5,
+        "endLine": 156,
+        "endChar": 18
+      },
+      "revId": "c4b8d6b75d9e59070c36ac7e3e7d565d82c92021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
