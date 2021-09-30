@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "5f047a80c1067385f87d3917797c4af7f9a5aafa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806ee902_037d21f6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:30:14Z",
+      "side": 1,
+      "message": "nit: Prefer to keep the normal code path at minimal indentation. (Prefer to unindent this and drop the else.)\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#indent-error-flow",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "5f047a80c1067385f87d3917797c4af7f9a5aafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75587de5_d41c1ea4",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:30:14Z",
+      "side": 1,
+      "message": "nit: extractLocationTags?",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 178,
+        "endChar": 15
+      },
+      "revId": "5f047a80c1067385f87d3917797c4af7f9a5aafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093f93b8_210c5aed",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:30:14Z",
+      "side": 1,
+      "message": "Some of this is getting a bit hard to follow.\n\nI wonder if we can refactor this to:\n\n```\n// Setup expectations.\nexpectedTestVariants :\u003d []*pb.AnalyzedTestVariant{\n   newTestVariant(\"ninja://test_new_failure\", pb.AnalyzedTestVariantStatus_HAS_UNEXPECTED_RESULTS),\n   ... // Repeat for other test variants.\n}\n\ntestVariants :\u003d QueryTestVariants()\nSortTestVariants(testVariants)\nSo(testVariants, ShouldResembleProto, expectedTestVariants)\n```\n\ni.e. extract the method to query the test variants into a QueryTestVariants(), and simplify the fairly extensive checking into a simple ShouldResembleProto?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 0
+      },
+      "revId": "5f047a80c1067385f87d3917797c4af7f9a5aafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
