@@ -1,0 +1,26 @@
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package recipes.infra.windows_image_builder.offline_winpe_customization;
+
+import  "recipes/infra/windows_image_builder/windows_image_common.proto";
+
+/* OfflineWinPECustomization generates a WinPE wim and mounts it to
+ * '[MOUNT_DIR]/<name>/mount'. It performs the given customizations and stores
+ * the outputs to '[OUT]/<name>/{<config-hash>.win, <config-hash>.cfg}' and GCS
+ * bucket WinPE.
+ */
+message OfflineWinPECustomization {
+  // The name of an OfflineCustomization.
+  //
+  // E.g. basic_offline_winpe, basic_offline_windowsOS
+  string name = 1;
+
+  // The name of OfflineCustomizations you want to take precident. The last
+  // entry specified takes precident when multiple actions of the same name are
+  // listed.
+  repeated windows_image_common.OfflineAction offline_customization = 3;
+}
