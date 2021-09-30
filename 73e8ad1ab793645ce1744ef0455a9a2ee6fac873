@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41b6fa6c_6d5295e0",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-09-30T03:53:22Z",
+      "side": 1,
+      "message": "Okay, I think I see what is going on.\n\nIs it worth adding a test that checks \nvar c Compressed\nFromSpanner(b, \u0026c)\nworks as expected (i.e. does the decompression)?",
+      "parentUuid": "58135a79_479aa0c6",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 4
+      },
+      "revId": "73e8ad1ab793645ce1744ef0455a9a2ee6fac873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "956b1e59_dd64768d",
         "filename": "go/src/infra/appengine/weetbix/internal/span/buffer_test.go",
         "patchSetId": 2
