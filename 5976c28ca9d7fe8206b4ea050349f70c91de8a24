@@ -103,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1229957d_8de9e09f",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T23:29:11Z",
+      "side": 1,
+      "message": "The calculation is correct in a sense that it computes the avg time spent per I/O since the last report. However, I was meaning that the computed result can mislead users.\n\nWhat if the process was restarted? The in-memory information, lastIOCounters will be lost, and the metric will miss the data.\n\nTherefore, the metric will report a value with 0 or a much lower value, which is incorrect. If sysmon just reports the same value (time_spent_in_{reading,writing} to tsmon as a cumulative metric, then Mash can compute the avg w/o losing the data even if the process was restarted. Indeed, this CL wouldn\u0027t even need lastIOCounter. If sysmon reports the raw data w/o computing the avg time. Monarch will compute the average/min/max in a given time window as your query is configured.\n\nThe point of go/streamz-guide#doing-work-better-suited-for-monarch is that computing avg,min,max,rate,delta should be done by Monarch, not by the application, if applicable.\n\n\u003e\u003e So 4 more metrics needs to be exported? I didn\u0027t try the query expression.\nI think so. I\u0027d not create a separate metric for each type of I/O operations.\n\ne.g.,\n// all the following metrics would have field(\"op\"), \"read|write\"\ndisk/io/count // # of io operations performed.\ndisk/io/bytes // # of bytes read/written in I/O operations.\ndisk/io/time_spent\n...\n\nHowever, sysmon already has 2 separate metrics for read bytes and write bytes. Therefore, I\u0027d add disk/io/{read,write}_{count,time_spent}.",
+      "parentUuid": "47a060c1_821803be",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8afdbfe_bbf03042",
         "filename": "go/src/infra/monitoring/sysmon/system/system.go",
         "patchSetId": 9
@@ -138,6 +162,30 @@
       "side": 1,
       "message": "For the original bug itself, the avg time across all read and write would be satisfy. As the test cases running is not solely read or write heavy.\n\nBut it also make sence to report them separately. So there are total 3 options:\n1. report await as it is.\n2. report r_await and w_await separately by adding a field op.\n3. report ReadCount, WriteCount, ReadTime and WriteTime and calculate the await accordingly in dashboard.\n\nWDYT?",
       "parentUuid": "f8afdbfe_bbf03042",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "5976c28ca9d7fe8206b4ea050349f70c91de8a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4177f4_e974f982",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-09-30T23:29:11Z",
+      "side": 1,
+      "message": "Adding a field requires a single line change in the metric definition, and 4~5 lines of changes between L297 and L304, but it can give more useful data for other issues.\n\nThus, (2),  or (3) if you agree on my other comment above.",
+      "parentUuid": "94987d01_5f59cafc",
       "range": {
         "startLine": 66,
         "startChar": 1,
