@@ -1033,6 +1033,7 @@ from .wheel_wheel import UniversalSource
 SPECS.update({
     s.spec.tag: s for s in assert_sorted(
         'UniversalSource',
+        UniversalSource('clang', '0.5'),
         UniversalSource(
             'Appium_Python_Client', '0.24', pypi_name='Appium-Python-Client'),
         UniversalSource('Django', '1.5.1'),
