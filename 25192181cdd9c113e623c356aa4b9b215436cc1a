@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "924a8e3f_a4aff481",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b01addb_6bb5f272",
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3badd228_94d4fa35",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-25T02:22:08Z",
       "side": 1,
       "message": "original logic is revers https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/cros_repair.py;l\u003d399. please pay attention to the details",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 58
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a1cb4f_a782edee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "I understand this should be part of the condition for this Action.\n\nBut I do think my logic is correct. Original file said if the device is virtual machine, then we skip the verifier. \n\nSo, in my case, when the isNotVirtualMachineExec returns !\u003d nil, indicates there is an error, which means the device is virtual machine. right?",
+      "parentUuid": "3badd228_94d4fa35",
       "range": {
         "startLine": 331,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5444646f_e382e858",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a663f642_77543bba",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 334,
+        "endChar": 2
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "718f3d55_a909414d",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-09-25T02:22:08Z",
       "side": 1,
       "message": "```\nfunc isTPMStatusPresentExec(...) error {\n    _, err :\u003d ReadCryptoHomeStatusInfo(ctx, args)\n    return errors.Annotate(err, \"tpm status present\").Err()\n}\n```",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 11
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3542685b_86928df4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "718f3d55_a909414d",
       "range": {
         "startLine": 335,
         "startChar": 1,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf2e1c5_d202f6c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a16dc31_ae401997",
+      "range": {
+        "startLine": 343,
+        "startChar": 5,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b2fa6a3_b0f0cbb6",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-09-25T02:22:08Z",
       "side": 1,
       "message": "i think we ignore `is` athen it will be `tpm in good status`\n\nI think in this case you do not need detail of error as it will be provided by ReadCryptoHomeStatusInfo\n\n```\nif err !\u003d nil {\n    return errors.Annotate(err, \"tpm in good status\").Err()\n}\n```",
+      "range": {
+        "startLine": 350,
+        "startChar": 31,
+        "endLine": 350,
+        "endChar": 52
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be737d6_2a5809bf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b2fa6a3_b0f0cbb6",
       "range": {
         "startLine": 350,
         "startChar": 31,
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "967b30be_dc748793",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3508966b_d0ee5d2a",
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1fe0ce0_f88370cf",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-09-25T02:22:08Z",
       "side": 1,
       "message": "looking to the source i think we can do something like \n```\nlog.Error(ctx,\"TPM status: hardware is not working.\")\nreturn errors.Reason(\"tpm in good status: is not enabled\").Err()\n```\nif you like please apply for other cases.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 100
+      },
+      "revId": "25192181cdd9c113e623c356aa4b9b215436cc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ab88c1_6d623830",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-09-30T05:13:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1fe0ce0_f88370cf",
       "range": {
         "startLine": 363,
         "startChar": 2,
