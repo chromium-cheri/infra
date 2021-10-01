@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c64ffb4_57cab31b",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-01T19:33:58Z",
+      "side": 1,
+      "message": "I assumed that all of the arguments are passed in as strings from python recipes, but I guess that\u0027s not true?",
+      "parentUuid": "a817e141_8cea01de",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab0e73e0_790a96f8",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 4
