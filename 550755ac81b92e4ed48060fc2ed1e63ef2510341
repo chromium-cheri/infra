@@ -16,6 +16,98 @@
       "message": "PTAL. n-th time is the charm.",
       "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be207ff7_0738c484",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-01T18:36:08Z",
+      "side": 1,
+      "message": "where is the logging go finally? will it be omitted if the upper caller has different logging handler?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdb63ba_08947d5f",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-01T18:36:08Z",
+      "side": 1,
+      "message": "no-value error here should be raised, and let the caller decide whether to skip it or not.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de6f084_2de9bda4",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-01T18:36:08Z",
+      "side": 1,
+      "message": "you\u0027re over printing errors: print it here \u0026 in its caller (line 45)",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe5dbe3_ade43ebf",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-01T18:36:08Z",
+      "side": 1,
+      "message": "the label name shouldn\u0027t be attr-model or label-model or attr-design which are defined in the dutAttribute?",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
