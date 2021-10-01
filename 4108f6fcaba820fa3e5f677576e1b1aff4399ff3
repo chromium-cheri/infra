@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a170d42_e0fdb574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "i think other part very good.",
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0700349_977fbd76",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "nit: try to avoid long sentences to not break forming the strings in review and code. there is not recommendation that is just from style point.\n\nplease ignore if that looks ok.",
+      "range": {
+        "startLine": 22,
+        "startChar": 93,
+        "endLine": 22,
+        "endChar": 128
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d7c036_5a77eb26",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "please specify the resource as input param in case request will come from some other plan.",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05be5119_50b42068",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "TPMBool(field string)? i think that will be clear enough. in go there is no get mostly :)",
+      "range": {
+        "startLine": 60,
+        "startChar": 32,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb3b4f6_7e738400",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "you can just return it\n```\nv, ok :\u003d value.(bool)\nreturn v, ok\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d494aac8_58e10d9e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 73,
+        "startChar": 32,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b0d009_10d26fde",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "same?",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b558e2e0_6285a0e2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "parseCryptohomeTPMResult?",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7227841e_8b683030",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T02:34:15Z",
+      "side": 1,
+      "message": "Unmarshal return err, please catch it and annotate if provided.\n```\nerr :\u003d json.Unmarshal([]byte(output), crypto) \nreturn errors.Annotate(err, \"parse cryptohome tpm result\").Err()\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 18
+      },
+      "revId": "4108f6fcaba820fa3e5f677576e1b1aff4399ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
