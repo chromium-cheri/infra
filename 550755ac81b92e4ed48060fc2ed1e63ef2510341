@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b55b0d2_c9e7439d",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-01T21:28:38Z",
+      "side": 1,
+      "message": "log package writes to standard error https://pkg.go.dev/log#pkg-overview\n\nWould it be better if I pass context into Convert and use LUCI logger?",
+      "parentUuid": "be207ff7_0738c484",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 55
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bdb63ba_08947d5f",
         "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-01T18:36:08Z",
       "side": 1,
       "message": "no-value error here should be raised, and let the caller decide whether to skip it or not.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f39393b_aaa86850",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-01T21:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bdb63ba_08947d5f",
       "range": {
         "startLine": 57,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec14834_a6ec6ee6",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-01T21:28:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de6f084_2de9bda4",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe5dbe3_ade43ebf",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-01T18:36:08Z",
       "side": 1,
       "message": "the label name shouldn\u0027t be attr-model or label-model or attr-design which are defined in the dutAttribute?",
+      "range": {
+        "startLine": 65,
+        "startChar": 23,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "550755ac81b92e4ed48060fc2ed1e63ef2510341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7ceb09_09e2dded",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-01T21:28:38Z",
+      "side": 1,
+      "message": "Will parse ID value directly from DutAttribute.",
+      "parentUuid": "7fe5dbe3_ade43ebf",
       "range": {
         "startLine": 65,
         "startChar": 23,
