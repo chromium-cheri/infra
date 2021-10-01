@@ -22,6 +22,30 @@
       },
       "revId": "fcd6ca406d8dd04f423fa4451eeb0677103d31bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601b45b8_e870d940",
+        "filename": "python_pb2/luci-go.revision",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-01T16:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e435bed7_4ad13a08",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 63
+      },
+      "revId": "fcd6ca406d8dd04f423fa4451eeb0677103d31bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
