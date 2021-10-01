@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9fe2c2_8c985609",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T19:30:28Z",
+      "side": 1,
+      "message": "_, closer :\u003d r.args.NewMetric(newCtx, actionName)\ndefer closer(ctx, err)",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "3a478ad6376c402b0ad0f096e49a3b0eb42bafbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48394df4_e9533425",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-01T19:30:28Z",
+      "side": 1,
+      "message": "func Create(ctx context.Context, m Metrics, swarmingTaskID string, actionKind string, startTime time.Time) (*Action, CloserFunc)",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 148
+      },
+      "revId": "3a478ad6376c402b0ad0f096e49a3b0eb42bafbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
