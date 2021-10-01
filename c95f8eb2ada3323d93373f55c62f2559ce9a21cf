@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d006bc40_3757913f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-01T15:45:22Z",
+      "side": 1,
+      "message": "I\u0027ve tripped myself up several times by using this pattern, as it prevents you from running unit tests in parallel with t.Parallel(). Much better to create a lightweight client interface/struct IMO, and then create a fake client implementation for testing.",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad888100_bc27ce25",
