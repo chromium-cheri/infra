@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a5f413_fb7064ca",
+        "filename": "recipes/recipes/windows_image_builder/offline_winpe_customization.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-01T20:50:10Z",
+      "side": 1,
+      "message": "will we differentiate offline_winpe, online_winpe, offline_XXX, ...?\n\nmaybe customizations.proto if we don\u0027t distinguish it too much.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "0e37cec5b1ffca36993b2341d515939b24d033c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
