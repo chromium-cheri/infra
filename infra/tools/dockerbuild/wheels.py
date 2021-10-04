@@ -306,7 +306,7 @@ SPECS.update({
                     _CFFI_DEPENDENCY,
                     SourceOrPrebuilt(
                         'greenlet',
-                        '1.0.0',
+                        '0.4.15',
                         packaged=[
                             'windows-x86',
                             'windows-x64',
@@ -318,6 +318,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
+            patch_version='chromium.1',
         ),
         SourceOrPrebuilt(
             'google-crc32c',
