@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b4a3474_607f5037",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44337ef_1492a734",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4cbe2f18_58132081",
         "filename": "go/src/infra/chromium/compilator_watcher/main.go",
         "patchSetId": 4
@@ -94,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1735c404_7038a2d3",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c64ffb4_57cab31b",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab0e73e0_790a96f8",
@@ -107,6 +155,30 @@
       "writtenOn": "2021-09-29T20:33:23Z",
       "side": 1,
       "message": "you\u0027ll need to return err here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 31,
+        "endLine": 127,
+        "endChar": 34
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d410c7_43d4131c",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab0e73e0_790a96f8",
       "range": {
         "startLine": 127,
         "startChar": 31,
@@ -140,6 +212,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a07a28_4f7228a9",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27940235_2076e0ad",
+      "range": {
+        "startLine": 259,
+        "startChar": 37,
+        "endLine": 259,
+        "endChar": 40
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896cdb1f_4de58f08",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27940235_2076e0ad",
+      "range": {
+        "startLine": 259,
+        "startChar": 37,
+        "endLine": 259,
+        "endChar": 40
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14c5e6ba_d9881a75",
@@ -153,6 +273,30 @@
       "writtenOn": "2021-09-29T20:33:23Z",
       "side": 1,
       "message": "\u0026\u0026 cctx.Err() \u003d\u003d nil {\n\nI think we need to make sure DeadlineExceeded is caused by the server but not the timeout set for polling.",
+      "range": {
+        "startLine": 262,
+        "startChar": 50,
+        "endLine": 262,
+        "endChar": 51
+      },
+      "revId": "4b53b9f279f020c088d9a035116313fabc7b31a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65cb9e4_d4d6f919",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c5e6ba_d9881a75",
       "range": {
         "startLine": 262,
         "startChar": 50,
