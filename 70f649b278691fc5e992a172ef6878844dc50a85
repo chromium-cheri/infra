@@ -22,6 +22,30 @@
       },
       "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d699369_9a11b47c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-04T18:02:33Z",
+      "side": 1,
+      "message": "It sure is possible to do so. Would it make sense to do it in a later CL, because it would be a major change and I\u0027m thinking would require setting up an experimental builder, so that existing reports are not affected till we are confident of the change.",
+      "parentUuid": "20770474_80c9dacd",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
