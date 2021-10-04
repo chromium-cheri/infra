@@ -6,6 +6,7 @@ syntax = "proto3";
 
 package recipes.infra.windows_image_builder.offline_winpe_customization;
 
+import  "recipes/infra/windows_image_builder/sources.proto";
 import  "recipes/infra/windows_image_builder/windows_image_common.proto";
 
 /* OfflineWinPECustomization generates a WinPE wim and mounts it to
@@ -19,8 +20,14 @@ message OfflineWinPECustomization {
   // E.g. basic_offline_winpe, basic_offline_windowsOS
   string name = 1;
 
+  // The source image to modify
+  sources.Src source = 2;
+
+  // Optional destination to  upload the image to
+  sources.GCSSrc dest = 3;
+
   // The name of OfflineCustomizations you want to take precident. The last
   // entry specified takes precident when multiple actions of the same name are
   // listed.
-  repeated windows_image_common.OfflineAction offline_customization = 3;
+  repeated windows_image_common.OfflineAction offline_customization = 4;
 }

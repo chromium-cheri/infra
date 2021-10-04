@@ -6,6 +6,11 @@ from recipe_engine import post_process
 
 from PB.recipes.infra.windows_image_builder import input as input_pb
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
+from PB.recipes.infra.windows_image_builder import (offline_winpe_customization
+                                                    as winpe)
+from PB.recipes.infra.windows_image_builder import (windows_image_common as
+                                                    common)
+from PB.recipes.infra.windows_image_builder import sources
 
 DEPS = [
     'depot_tools/bot_update',
@@ -78,7 +83,7 @@ def RunSteps(api, inputs):
   api.windows_scripts_executor.pin_wib_config(config)
 
   # write the config to disk
-  api.windows_scripts_executor.save_config_to_disk(config)
+  key = api.windows_scripts_executor.save_config_to_disk(config)
 
   #TODO(anushruth): Check if the build can be skipped
 
@@ -86,7 +91,8 @@ def RunSteps(api, inputs):
   api.windows_adk.ensure()
 
   api.windows_scripts_executor.download_wib_artifacts(config)
-  api.windows_scripts_executor.execute_wib_config(config)
+  api.windows_scripts_executor.execute_wib_config(config, key)
+  api.windows_scripts_executor.upload_wib_artifacts()
 
 
 def GenTests(api):
