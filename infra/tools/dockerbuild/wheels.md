@@ -1251,6 +1251,20 @@ wheel: <
 
 * *universal*
 
+## **clang**
+
+### 0.5
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/clang-py2_py3"
+  version: "version:0.5"
+>
+```
+
+
+* *universal*
+
 ## **cloudpickle-py3**
 
 ### 1.6.0
