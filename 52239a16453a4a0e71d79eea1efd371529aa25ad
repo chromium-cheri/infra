@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f0f99d_85608aab",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T15:42:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we\u0027ll want to do this on every release, or only on \"risky\" releases. I\u0027ve heard that using the canary task template is disruptive for some users due to the deduping behavior. +tikuta@, jwata@ any recommendations?",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "52239a16453a4a0e71d79eea1efd371529aa25ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
