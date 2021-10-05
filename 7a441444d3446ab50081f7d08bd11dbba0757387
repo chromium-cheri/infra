@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60512293_f37eb1be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T16:39:05Z",
+      "side": 1,
+      "message": "+hypan@ I wonder if this should go under chromium/src 3pp instead?\n\n",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce1b317_354f9092",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-09-27T19:26:00Z",
       "side": 1,
       "message": "I believe these need to be python script.",
+      "range": {
+        "startLine": 3,
+        "startChar": 40,
+        "endLine": 3,
+        "endChar": 42
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173cc156_8320dea2",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T16:39:05Z",
+      "side": 1,
+      "message": "It can be a bash script, see https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipe_modules/support_3pp/spec.proto;l\u003d125;drc\u003d602c66614716eeb28679e164a389411c06a90fab\n\nThat said, it might be less error-prone to adapt one of the many fetch.py scripts under 3pp/.",
+      "parentUuid": "0ce1b317_354f9092",
       "range": {
         "startLine": 3,
         "startChar": 40,

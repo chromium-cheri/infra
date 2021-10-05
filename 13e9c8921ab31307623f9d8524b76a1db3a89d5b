@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e35bc20_bf2d40e9",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T16:39:05Z",
+      "side": 1,
+      "message": "mac-amd64",
+      "parentUuid": "e4e4e13a_8197b441",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "13e9c8921ab31307623f9d8524b76a1db3a89d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42511bcf_5fa9599a",
         "filename": "3pp/updater/chromium/fetch_x86_64.sh",
         "patchSetId": 1
