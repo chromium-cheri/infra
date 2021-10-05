@@ -78,6 +78,7 @@ func NewRequestTaskSet(
 			ParentTaskID:        tc.ParentTaskID,
 			ParentBuildID:       tc.ParentBuildID,
 			ParentRequestUID:    tc.RequestUID,
+			ParentRdbInvocation: buildInstance.GetInfra().GetResultdb().GetInvocation(),
 			Deadline:            tc.Deadline,
 			StatusUpdateChannel: tc.StatusUpdateChannel,
 			Experiments:         buildInstance.GetInput().GetExperiments(),

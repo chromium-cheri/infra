@@ -23,7 +23,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/memlogger"
+	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/grpc"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 
 	"infra/cmd/cros_test_platform/internal/execution/types"
 	"infra/libs/skylab/inventory"
@@ -139,6 +141,11 @@ func TestLaunchRequest(t *testing.T) {
 			},
 		).Return(&buildbucket_pb.Build{Id: 42}, nil)
 
+		tf.rc.EXPECT().UpdateIncludedInvocations(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(new(emptypb.Empty), nil)
+
 		t, err := tf.skylab.LaunchTask(tf.ctx, args)
 		So(err, ShouldBeNil)
 		Convey("the BB client is called with the correct args", func() {
@@ -199,6 +206,11 @@ func TestFetchRequest(t *testing.T) {
 			gomock.Any(),
 		).Return(&buildbucket_pb.Build{Id: 42}, nil)
 
+		tf.rc.EXPECT().UpdateIncludedInvocations(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(new(emptypb.Empty), nil)
+
 		var gotRequest *buildbucket_pb.GetBuildRequest
 		tf.bb.EXPECT().GetBuild(
 			gomock.Any(),
@@ -250,6 +262,11 @@ func TestCompletedTask(t *testing.T) {
 			Output: outputProperty("foo-test-case"),
 		}, nil)
 
+		tf.rc.EXPECT().UpdateIncludedInvocations(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(new(emptypb.Empty), nil)
+
 		task, err := tf.skylab.LaunchTask(tf.ctx, newArgs())
 		So(err, ShouldBeNil)
 		Convey("the task results are reported correctly.", func() {
@@ -283,6 +300,11 @@ func TestCompletedTaskMissingResults(t *testing.T) {
 			Status: buildbucket_pb.Status_SUCCESS,
 		}, nil)
 
+		tf.rc.EXPECT().UpdateIncludedInvocations(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(new(emptypb.Empty), nil)
+
 		task, err := tf.skylab.LaunchTask(tf.ctx, newArgs())
 		So(err, ShouldBeNil)
 		Convey("an error is returned.", func() {
@@ -313,6 +335,11 @@ func TestAbortedTask(t *testing.T) {
 			Output: outputProperty("foo-test-case"),
 		}, nil)
 
+		tf.rc.EXPECT().UpdateIncludedInvocations(
+			gomock.Any(),
+			gomock.Any(),
+		).Return(new(emptypb.Empty), nil)
+
 		task, err := tf.skylab.LaunchTask(tf.ctx, newArgs())
 		So(err, ShouldBeNil)
 		Convey("results are ignored.", func() {
@@ -328,18 +355,22 @@ func TestAbortedTask(t *testing.T) {
 type testFixture struct {
 	ctx    context.Context
 	bb     *buildbucket_pb.MockBuildsClient
+	rc     *resultpb.MockRecorderClient
 	skylab *clientImpl
 }
 
 func newTestFixture(t *testing.T) (*testFixture, func()) {
 	ctrl := gomock.NewController(t)
 	bb := buildbucket_pb.NewMockBuildsClient(ctrl)
+	rc := resultpb.NewMockRecorderClient(ctrl)
 	return &testFixture{
 		ctx: context.Background(),
 		bb:  bb,
+		rc:  rc,
 		skylab: &clientImpl{
-			bbClient:   bb,
-			knownTasks: make(map[TaskReference]*task),
+			bbClient:       bb,
+			recorderClient: rc,
+			knownTasks:     make(map[TaskReference]*task),
 		},
 	}, ctrl.Finish
 }
