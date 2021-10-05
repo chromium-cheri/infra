@@ -16,6 +16,23 @@
       "message": "Try job failed with:\n\nThe conflict is caused by:\n    The user requested requests\u003d\u003d2.13.0\n    docker 2.7.0 depends on requests!\u003d2.18.0 and \u003e\u003d2.14.2\n\nInstead of fixing the conflict in https://source.chromium.org/chromium/infra/infra/+/main:.vpython;l\u003d31;drc\u003dda1bba49c3ab0b97b55c4967b56f05a5aaf6ad5c, I made a change to use vpython3 in the wheel_build recipe https://chromium-review.googlesource.com/c/infra/infra/+/3196590.",
       "revId": "d22e7ce2f2368296f966b5c0e718c07c4b35b8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1b2165_15af9238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T16:39:41Z",
+      "side": 1,
+      "message": "Run wheel-dump to update wheels.md.",
+      "revId": "d22e7ce2f2368296f966b5c0e718c07c4b35b8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
