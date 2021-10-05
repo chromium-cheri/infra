@@ -115,7 +115,8 @@ func TestUnzipTgz(t *testing.T) {
 }
 
 // TestUnpackTarball confirms that we can properly unpack a given tarball and
-// return filepaths to it's contents. Basic testing pulled from https://pkg.go.dev/archive/tar#pkg-overview.
+// return filepaths to it's contents. Basic testing pulled from
+// https://pkg.go.dev/archive/tar#pkg-overview.
 func TestUnpackTarball(t *testing.T) {
 	// Create working directory and tarball.
 	testDir, err := ioutil.TempDir("", "tarballTest")
@@ -142,7 +143,8 @@ func TestUnpackTarball(t *testing.T) {
 		modeType   fs.FileMode
 	}
 
-	// Create an array holding some basic info to build headers. Contains regular files and directories.
+	// Create an array holding some basic info to build headers. Contains regular
+	// files and directories.
 	files := []file{
 		{"/test1.so.sym", "debug symbols", 0600},
 		{"./test2.so.sym", "debug symbols", 0600},
@@ -190,7 +192,8 @@ func TestUnpackTarball(t *testing.T) {
 	if symbolPaths == nil || len(symbolPaths) <= 0 {
 		t.Error("error: Empty list of paths returned")
 	}
-	// Verify that we received a list pointing to all the expected files and no others.
+	// Verify that we received a list pointing to all the expected files and no
+	// others.
 	for _, path := range symbolPaths {
 		if val, ok := expectedSymbolFiles[path]; ok {
 			if val {
@@ -204,8 +207,8 @@ func TestUnpackTarball(t *testing.T) {
 
 }
 
-// TestGenerateConfigs validates that proper task configs are generated when
-// a list of filepaths are given.
+// TestGenerateConfigs validates that proper task configs are generated when a
+// list of filepaths are given.
 func TestGenerateConfigs(t *testing.T) {
 	// Create mocks and expected returns.
 	expectedTasks := map[taskConfig]bool{}
@@ -241,7 +244,8 @@ func TestGenerateConfigs(t *testing.T) {
 		t.Error("error: recieved tasks when nil was expected")
 	}
 
-	// Verify that we received a list pointing to all the expected files and no others.
+	// Verify that we received a list pointing to all the expected files and no
+	// others.
 	for _, task := range tasks {
 		if val, ok := expectedTasks[task]; ok {
 			if val {
@@ -254,10 +258,10 @@ func TestGenerateConfigs(t *testing.T) {
 	}
 }
 
-// TestFilterTasksAlreadyUploaded will verify that we are properly sending the batch request
-// to the crash API.
-// TODO(b/197010274): implement https mocks. Send a reply indicating duplicates to test filtering.
-func TestFilterTasksAlreadyUploaded(t *testing.T) {
+// TestBatchCheckIfSymbolFileUploaded will verify that we are properly sending
+// the batch request to the crash API. TODO(b/197010274): implement https mocks.
+// Send a reply indicating duplicates to test filtering.
+func TestBatchCheckIfSymbolFileUploaded(t *testing.T) {
 	mockTasks := []taskConfig{
 		{"/test1.so.sym", "test1.so.sym", "abc", 0, false, false, false},
 		{"/test2.so.sym", "test2.so.sym", "def", 0, false, false, false},
@@ -276,8 +280,9 @@ func TestFilterTasksAlreadyUploaded(t *testing.T) {
 		t.Error("error: " + err.Error())
 	}
 
-	// TODO(juahurta): This comparison code is replicated a few times, turn it into a function.
-	// Verify that we received a list pointing to all the expected files and no others.
+	// TODO(juahurta): This comparison code is replicated a few times, turn it
+	// into a function. Verify that we received a list pointing to all the
+	// expected files and no others.
 	for _, task := range filteredTasks {
 		if val, ok := expectedTasks[task]; ok {
 			if val {
