@@ -55,6 +55,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "99321816_9de043b4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-05T15:01:19Z",
+      "side": 1,
+      "message": "Ack. This is gonna be temporary. I was working on doing an interface structure for this method but there wasn\u0027t a great structure I could come up with. With https mocking this will be returned back to a regular function and then proper mocks will be in place.",
+      "parentUuid": "04c5f00e_0d79e68c",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df8a8c2_b1e5a9a2",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-05T15:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04c5f00e_0d79e68c",
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad888100_bc27ce25",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 7
@@ -129,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7d6e34_6c060dbd",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-05T15:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e1538d_7d495113",
+      "range": {
+        "startLine": 202,
+        "startChar": 17,
+        "endLine": 202,
+        "endChar": 66
+      },
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6de53a5d_21ca7dd5",
@@ -152,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f5a43b_375fdc09",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-05T15:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de53a5d_21ca7dd5",
+      "range": {
+        "startLine": 260,
+        "startChar": 3,
+        "endLine": 260,
+        "endChar": 26
+      },
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e31f8be_532614f7",
@@ -165,6 +249,30 @@
       "writtenOn": "2021-10-01T15:48:13Z",
       "side": 1,
       "message": "fr?",
+      "range": {
+        "startLine": 277,
+        "startChar": 23,
+        "endLine": 277,
+        "endChar": 25
+      },
+      "revId": "c95f8eb2ada3323d93373f55c62f2559ce9a21cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145b93ad_9eebd9ec",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-05T15:01:19Z",
+      "side": 1,
+      "message": "Somehow I forgot to finish the sentence.",
+      "parentUuid": "4e31f8be_532614f7",
       "range": {
         "startLine": 277,
         "startChar": 23,
