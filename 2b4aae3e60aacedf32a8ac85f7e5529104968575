@@ -16,6 +16,471 @@
       "message": "Hi, Otabek,\n\nI understand this is a huge CL, just want to have your opinion on this~ For example, am I going on the correct direction. Or is there anything major I missed? \n\nThanks,\nDavid",
       "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc8b872_b0aea4ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "not finished. please take a look to the code and address possible cases.\n\nPlease, re-check you code  after creating the CL to be sure that code is not raising question for you before you will sent it for review.",
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3536bc03_452cc8f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "is there is reason that storageStateUndefined will be converted not to HardwareStateUnspecified?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 103
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96981630_abe80756",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "please raise error here.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282a31b8_fc71df43",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "we can use just map for that. is can be global set like:\n```\nstorageStateMap \u003d map[storageState]tlw.HardwareState{\n   storageStateCritical: tlw.HardwareStateNeedReplacement,\n   ...\n}\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8d0604_317fbabb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "please create tests fro this file",
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977955e6_3b7fc531",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "UNDEFINED always the first option of the type",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 48
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23654ab3_ddca1d3a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "please add description for each states and type",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43dca548_082db5c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "I think can build all function around it. to make all storage funcs as methods",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7fe5dc_03c4dbde",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "please add description for that where we use it",
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc71d38_d9d006d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "ReadStorageSmartState as the goal is to read the state and not provide parsed data?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2321a86a_c4c232ff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "readStorageInfoCMD const?",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f418df7c_6ed7d289",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "info :\u003d strings.Split(r.Stdout, \"\\n\")\nlog.Debug(ctx, info) \u003c-- to print log to the debug level\nif len(info) \u003c 10 {\n\treturn nil, errors.Reason(\"read storage smart state: info is empty or not full\").Err()\n}",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c99a066_b0891cb9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "ssdTypeStorageGlob?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f31d0e_da9977d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "mmcTypeStorageGlob?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c8b6b1_8905857a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "nvmeTypeStorageGlob?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0661f5_64fc3802",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "func (s *storageSmart) determineType(ctx ..) (tlw.StorageType, error)",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 19
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367b849e_60e8b050",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "i think the message is not matching the method.",
+      "range": {
+        "startLine": 92,
+        "startChar": 60,
+        "endLine": 92,
+        "endChar": 94
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f1a259_4c4e1dd6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "make it else block so it it will be more clear\nwe cannot fail after reading the line as it can be another type which mean it can fail because regex cannot find parts\n```\nif isSSD, err :\u003d regexp.MatchString(sataPattern, line); err !\u003d nil {\n      log.Debug(ctx, \u0027%q\u0027 it is not ssd type, Error: %s\", line, err)\u003c- maybe we do not need print error\n} else isSSD {\n      return tlw.StorageTypeSSD, nil\n}\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 3
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa43df10_a78046d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "ssdStorageFailPattern? please include small detail to the consts to tell what for it",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc82c2e_010d27ef",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "please remove empty spaces. you probably would notice it if you look to the CL before sent it for review",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28964403_d1f56729",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_smart.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:16:02Z",
+      "side": 1,
+      "message": "do we need print err if we found it?\nI want you to think and tell when we need to print it and when not. maybe we do not make error for all cases and only critical one?",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 8
+      },
+      "revId": "2b4aae3e60aacedf32a8ac85f7e5529104968575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
