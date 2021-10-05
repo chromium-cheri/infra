@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049a4260_e4f78bc8",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-05T06:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a669a17_97d56fc5",
+      "revId": "8a21321828220fca4bc141a8bde93bcb2fedb512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d730844_d24b6c77",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-05T00:32:00Z",
       "side": 1,
       "message": "I think you\u0027re missing chrome-swarming?",
+      "revId": "8a21321828220fca4bc141a8bde93bcb2fedb512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f67efb0_60edcd30",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-05T06:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d730844_d24b6c77",
       "revId": "8a21321828220fca4bc141a8bde93bcb2fedb512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
