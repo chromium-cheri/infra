@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85a20d0_ebf9106a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T03:36:24Z",
+      "side": 1,
+      "message": "lgtm% nits",
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9353f9bb_04cd3f73",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T03:36:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d also give a proper documentation to this variable as it\u0027s public. i.e.\n\n// Build is the build message that will be returned as the GetBuild response.\n//\n// Mutually exclusive with Err.",
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e28ceb_d628eac1",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T03:36:24Z",
+      "side": 1,
+      "message": "s/builds/responses",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5af227_c211fbaf",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T03:36:24Z",
+      "side": 1,
+      "message": "nit: I think we should return nil here.\n\nI think it\u0027s a common practice (at least what I saw in all go codes we have) that if error is returned, the method will return empty value for all other return values. In this case, the empty value for a pointer is nil.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3957b1d_102f9c0a",
+        "filename": "go/src/infra/chromium/compilator_watcher/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-10-05T03:36:24Z",
+      "side": 1,
+      "message": "👍\n\nSorry that I miss your previous reply and didn\u0027t catch this in the previous reivew.\nInt64 actually handles the parsing inside.",
+      "range": {
+        "startLine": 82,
+        "startChar": 29,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
