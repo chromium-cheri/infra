@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fb8097_46226431",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done.\n\nHowever: The functions added for this CL are not usable in other locations because they are specific to servo root verification. Hence I have placed them within topology_execs.go instead of topology.go.\n\nIf you believe that they should be exported, I will move them to topology.go and will export them.",
+      "parentUuid": "06940474_a81e8f57",
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af3cf78_2b564cef",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-09-29T00:11:42Z",
       "side": 1,
       "message": "please replace ST to SERVO - \u003e SERVO_V4_TYPE and follow",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f897abb7_e070ec18",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9af3cf78_2b564cef",
       "range": {
         "startLine": 54,
         "startChar": 1,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2278494_5ad4d4a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a962366_0b528fd6",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78054e5c_8e69e756",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-09-29T00:11:42Z",
       "side": 1,
       "message": "isRootServoPresentExec?",
+      "range": {
+        "startLine": 206,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 27
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380a4eab_71589354",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78054e5c_8e69e756",
       "range": {
         "startLine": 206,
         "startChar": 5,
@@ -144,6 +234,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3b8a86_ebab4dbe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2f828b_dac90b78",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 55
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012d94d0_d503f07c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "I see, and indeed that is a good idea.\n\nI am following-up this CL with the related CL about servo topology verifier. If it is fine with you, let me address this in that CL.",
+      "parentUuid": "8d2f828b_dac90b78",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 55
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c937443e_c7adc0a9",
@@ -157,6 +295,30 @@
       "writtenOn": "2021-09-29T00:11:42Z",
       "side": 1,
       "message": "just `servo verify root present` details generated by getServoPath\n\nhere and follow",
+      "range": {
+        "startLine": 210,
+        "startChar": 31,
+        "endLine": 210,
+        "endChar": 104
+      },
+      "revId": "0f82b3f113b2dd4b588b00e4a153838882d4ba07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a40e01_b9d44c2b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-05T02:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c937443e_c7adc0a9",
       "range": {
         "startLine": 210,
         "startChar": 31,
