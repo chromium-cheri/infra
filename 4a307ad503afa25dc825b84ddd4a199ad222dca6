@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b8547e_6fd2b544",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-05T22:47:55Z",
+      "side": 1,
+      "message": "nit: this line appears to be redundant, as the comparison of act with exp on line 155 would catch this.",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 55
+      },
+      "revId": "4a307ad503afa25dc825b84ddd4a199ad222dca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2651f8_12fcd880",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-05T22:47:55Z",
+      "side": 1,
+      "message": "optional: consider moving this just below the .FromSpanner(), so that all steps associated with reading out the row occur before making assertions about the content of the row. This is also an obvious candidate for logic that can be extracted out into a seperate function.",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "4a307ad503afa25dc825b84ddd4a199ad222dca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
