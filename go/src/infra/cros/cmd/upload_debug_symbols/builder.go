@@ -23,6 +23,7 @@ import (
 	"io"
 	"io/ioutil"
 	"log"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -59,10 +60,77 @@ type uploadDebugSymbols struct {
 	dryRun      bool
 }
 
+type httpUploadClient interface {
+	Do(req *http.Request) (*http.Response, error)
+}
+
+var (
+	Client httpUploadClient
+	apiKey string
+)
+
+func httpRequest(url, httpRequestType string, data io.Reader, headers http.Header) (*http.Response, error) {
+	request, err := http.NewRequest(http.MethodPost, url, data)
+	if err != nil {
+		return nil, err
+	}
+	request.Header = headers
+	return Client.Do(request)
+}
+
 // upload will perform the upload of the symbol file to the crash service.
 // Making this function a variable will allow us to mock it easier.
 // TODO(b/197010274): remove skeleton code.
-var upload = func(task *taskConfig) bool {
+func upload(task *taskConfig, isStaging bool) bool {
+	var noHeader http.Header
+	noHeader = nil
+
+	type uniqueUploadInformation struct {
+		UploadUrl string `json:"uploadUrl"`
+		uploadKey string `json:"uploadKey"`
+	}
+
+	var crashUrl string
+	if isStaging {
+		crashUrl = stagingUploadUrl
+	} else {
+		crashUrl = prodUploadUrl
+	}
+
+	// TODO(juahurta): get special URL
+	response, err := httpRequest(crashUrl, http.MethodPost, strings.NewReader(""), noHeader)
+	if err != nil {
+		// Print err
+		return true
+	}
+
+	var uploadInfo uniqueUploadInformation
+	body, err := ioutil.ReadAll(response.Body)
+	if err != nil {
+		// Print err
+		return true
+	}
+	err = json.Unmarshal(body, &uploadInfo)
+	if err != nil {
+		// Print err
+		return true
+	}
+
+	// Send PUT request with file
+	file, err := os.Open(task.symbolPath)
+	if err != nil {
+		// Print err
+		return true
+	}
+	defer file.Close()
+
+	// TODO(juahurta): get special URL
+	response, err = httpRequest(uploadInfo.UploadUrl, http.MethodPut, file, noHeader)
+	if err != nil {
+		// Print err
+		return true
+	}
+
 	return false
 }
 
@@ -379,8 +447,8 @@ func (b *uploadDebugSymbols) validate() error {
 	if b.workerCount <= 0 {
 		errStr = fmt.Sprint(errStr, "error: -worker-count value must be greater than zero.\n")
 	}
-	if b.retryQuota < 0 {
-		errStr = fmt.Sprint(errStr, "error: -retry-count value may not be negative.\n")
+	if b.retryQuota == 0 {
+		errStr = fmt.Sprint(errStr, "error: -retry-count value may not be zero.\n")
 	}
 
 	if errStr != "" {
@@ -392,6 +460,9 @@ func (b *uploadDebugSymbols) validate() error {
 // Run is the function to be called by the CLI execution.
 // TODO(b/197010274): Move business logic into a separate function so Run() can be tested fully.
 func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	// Set the global client to net/http's implementation.
+	Client = &http.Client{}
+
 	// Generate authenticated http client.
 	ctx := context.Background()
 	authOpts, err := b.authFlags.Options()
