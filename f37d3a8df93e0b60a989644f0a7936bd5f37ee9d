@@ -16,6 +16,155 @@
       "message": "In the interest of full disclosure, I think I was the one who originally recommended using `newCtx` all over the place to make it easier to see when the context was being overwritten (because I thought overwriting contexts was weird). Now though I think it makes it harder to read.",
       "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0609af7b_e1c347c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8620623_e082c36a",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "we do not need to return it as it was my mistake.",
+      "range": {
+        "startLine": 36,
+        "startChar": 88,
+        "endLine": 36,
+        "endChar": 103
+      },
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8e3f55_15d92402",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 57,
+        "startChar": 55,
+        "endLine": 57,
+        "endChar": 71
+      },
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7608bb73_483a40a2",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "same",
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6921f6_3bacfef5",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "redundant?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0973b612_afdc4818",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 39
+      },
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd04750_9cca2493",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T17:34:46Z",
+      "side": 1,
+      "message": "redundant?",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 39
+      },
+      "revId": "f37d3a8df93e0b60a989644f0a7936bd5f37ee9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
