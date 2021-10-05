@@ -16,6 +16,8 @@ import (
 	"sort"
 	"time"
 
+	"infra/cmd/cros_test_platform/internal/execution/types"
+
 	"github.com/golang/protobuf/proto"
 	"github.com/google/uuid"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -27,8 +29,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
+	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/genproto/protobuf/field_mask"
-	"infra/cmd/cros_test_platform/internal/execution/types"
 
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/swarming"
@@ -78,6 +80,7 @@ type task struct {
 type clientImpl struct {
 	swarmingClient swarmingClient
 	bbClient       buildbucketpb.BuildsClient
+	recorderClient resultpb.RecorderClient
 	builder        *buildbucketpb.BuilderID
 	knownTasks     map[TaskReference]*task
 }
@@ -90,7 +93,7 @@ type swarmingClient interface {
 }
 
 // NewClient creates a concrete instance of a Client.
-func NewClient(ctx context.Context, cfg *config.Config) (Client, error) {
+func NewClient(ctx context.Context, cfg *config.Config, rdbHost string) (Client, error) {
 	sc, err := newSwarmingClient(ctx, cfg.SkylabSwarming)
 	if err != nil {
 		return nil, errors.Annotate(err, "create test_runner service client").Err()
@@ -99,9 +102,14 @@ func NewClient(ctx context.Context, cfg *config.Config) (Client, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "create test_runner service client").Err()
 	}
+	rc, err := newRecorderClient(ctx, rdbHost)
+	if err != nil {
+		return nil, errors.Annotate(err, "create test_runner service client").Err()
+	}
 	return &clientImpl{
 		swarmingClient: sc,
 		bbClient:       bbc,
+		recorderClient: rc,
 		builder: &buildbucketpb.BuilderID{
 			Project: cfg.TestRunner.Buildbucket.Project,
 			Bucket:  cfg.TestRunner.Buildbucket.Bucket,
@@ -121,6 +129,18 @@ func newBBClient(ctx context.Context, cfg *config.Config_Buildbucket) (buildbuck
 		Host: cfg.Host,
 	}
 	return buildbucketpb.NewBuildsPRPCClient(pClient), nil
+}
+
+func newRecorderClient(ctx context.Context, host string) (resultpb.RecorderClient, error) {
+	hClient, err := httpClient(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "create recorder client").Err()
+	}
+	pClient := &prpc.Client{
+		C:    hClient,
+		Host: host,
+	}
+	return resultpb.NewRecorderPRPCClient(pClient), nil
 }
 
 // TODO(crbug.com/1115207): dedupe with swarmingHTTPClient.
@@ -208,6 +228,9 @@ func (c *clientImpl) LaunchTask(ctx context.Context, args *request.Args) (TaskRe
 	if err != nil {
 		return "", errors.Annotate(err, "launch task for %s", args.TestRunnerRequest.GetTest().GetAutotest().GetName()).Err()
 	}
+	rreq := resultpb.UpdateIncludedInvocationsRequest{IncludingInvocation: args.ParentRdbInvocation, AddInvocations: []string{resp.GetInfra().GetResultdb().GetInvocation()}}
+	c.recorderClient.UpdateIncludedInvocations(ctx, &rreq)
+
 	tr := NewTaskReference()
 	c.knownTasks[tr] = &task{
 		bbID: resp.Id,

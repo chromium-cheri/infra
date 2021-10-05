@@ -55,6 +55,7 @@ type Args struct {
 	Priority               int64
 	ParentTaskID           string
 	ParentRequestUID       string
+	ParentRdbInvocation    string
 	// Pubsub Topic for status updates on the tests run for the request
 	StatusTopic string
 	// Test describes the test to be run.
