@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33e5253_422dc869",
+        "filename": "go/src/infra/tools/migrator/cmd/migrator/cmd_base.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "todo: make flag?",
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66b675c2_21d0703f",
@@ -43,6 +60,64 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43ba72cb_3c61b404",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/context.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "maybe add comment?",
+      "parentUuid": "66b675c2_21d0703f",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909d07d3_4e3fd084",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/ipc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "can you add this to the template file as a condition of execution? Otherwise can we make this /tmp/XXXXXX or something?",
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77846f5e_5a592ec4",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/ipc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "while we\u0027re at it... can we call this \u0027scan_lucicfg\u0027? I\u0027d like to potentially add other modes (like scanning recipes) in the future.",
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d6ae59d_5d682aee",
         "filename": "go/src/infra/tools/migrator/internal/plugsupport/scan.go",
         "patchSetId": 1
@@ -60,6 +135,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb316780_1c1f3693",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/scan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "todo: sweet CLI progress bars.... 😋",
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e55529c6_6a77f200",
         "filename": "go/src/infra/tools/migrator/internal/plugsupport/templates/_plugin/plugin_main.go",
         "patchSetId": 1
@@ -71,6 +163,30 @@
       "writtenOn": "2021-10-05T00:13:25Z",
       "side": 1,
       "message": "since we create a per-project instance, I figured one might want to store some per-project information in it, so I made it a pointer...",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "cef8f11365e33aa60aa68f48e89fec38e0940b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362a1f35_32d04137",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/templates/_plugin/plugin_main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-05T04:38:21Z",
+      "side": 1,
+      "message": "sure, though this was up to the author; I figured I\u0027d make the default template be stateless, but maybe this is clearer (i.e. that it\u0027s allowed)",
+      "parentUuid": "e55529c6_6a77f200",
       "range": {
         "startLine": 31,
         "startChar": 6,
