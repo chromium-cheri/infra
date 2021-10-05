@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f228ea0_445ecc02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-05T06:18:42Z",
+      "side": 1,
+      "message": "Sorry, we have to update the requests dependency. I\u0027m curious how it worked before and why it\u0027s flaky instead of constantly failing :/",
+      "revId": "6cb30402a50c27032cd694564d557a79315dec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
