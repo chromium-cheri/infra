@@ -4,6 +4,7 @@
 package main
 
 import (
+	"fmt"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -18,6 +19,7 @@ var (
 	StdoutLog *log.Logger
 	// StderrLog contains the stderr logger for this package.
 	StderrLog *log.Logger
+	logFlags  = log.LstdFlags | log.Lmicroseconds
 )
 
 func getApplication(authOpts auth.Options) *subcommands.DefaultApplication {
@@ -72,13 +74,14 @@ type uploadDebugSymbolsCommand interface {
 
 func main() {
 	opts := chromeinfra.DefaultAuthOptions()
+	fmt.Printf("opts: %v\n", opts)
 	opts.Scopes = []string{
 		gerrit.OAuthScope,
 		auth.OAuthScopeEmail,
 		"https://www.googleapis.com/auth/devstorage.full_control"}
 	s := &uploadDebugSymbolsApplication{
 		getApplication(opts),
-		log.New(os.Stdout, "", log.LstdFlags|log.Lmicroseconds|log.Lshortfile),
-		log.New(os.Stderr, "", log.LstdFlags|log.Lmicroseconds|log.Lshortfile)}
+		log.New(os.Stdout, "", logFlags),
+		log.New(os.Stderr, "", logFlags)}
 	os.Exit(subcommands.Run(s, nil))
 }
