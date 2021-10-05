@@ -16,6 +16,23 @@
       "message": "Vadim, could you stamp the go.mod change?",
       "revId": "88362bc705bf74c5f64b03d65d900147c4969229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea966d9a_ef8bd1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-05T18:37:12Z",
+      "side": 1,
+      "message": "go.mod lgtm.\n\nGlanced at the rest. Seems like an awful lot of copy-pasta from ResultDB. Maybe some of this stuff can be extracted into a reusable package? Anyway, feel free to ignore me, since I\u0027m not involved neither in ResultDB nor in Weetbix development.",
+      "revId": "88362bc705bf74c5f64b03d65d900147c4969229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
