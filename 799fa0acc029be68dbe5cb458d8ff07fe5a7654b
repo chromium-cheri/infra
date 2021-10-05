@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71eb334f_661d6dc0",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:46:02Z",
+      "side": 1,
+      "message": "it\u0027s recommended that the comment is in the following format:\n\n// Func Name is a short one-liner [If too long, you can put multiple lines]\n//\n// Detailed explanation here.\n\n\nPlease reformat your comments accordingly in this file.\nGuidelines: https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#commentary",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 73
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c463719b_724d66b6",
         "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
         "patchSetId": 5
@@ -42,6 +65,29 @@
         "startChar": 69,
         "endLine": 70,
         "endChar": 90
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666abb73_2c32a95f",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:46:02Z",
+      "side": 1,
+      "message": "this could be a global variable as a labelMarshaller",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
       },
       "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
