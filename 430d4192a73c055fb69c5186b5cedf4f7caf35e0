@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "329e26d5_9f2a65bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "Migrate root servo verifier",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74444544_05f26634",
@@ -14,6 +37,103 @@
       "writtenOn": "2021-10-05T02:32:51Z",
       "side": 1,
       "message": "Otabek, I have addressed the review comments. Can you kindly review this? \n",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf7bdb9_554efc99",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "Let create separate file topology where we will keep all help function and const to read and work with topology?\n\nlet keep only exec function in the *_execs.go files",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479b36da_3b5473fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "servodtoolDeviceUSBPathCMD?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01abb4c7_2c9a1503",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "as next step will be reading the topology which mean more components i think that is good if we make it more organized. Probably we need structure to keep component info and make manipulating more easier. we can introduce one more type topology and then hide all method under that.\n\nsteps:\n1) get path to the root component -\u003e getServoPath(ctx, access, host, serialNumber)\n2) read component. one func readServoComponent(ctx, access, host, path) \u003c-- it can be later reuse for other component\n3) check if all required field is present -\u003e component.isGood() or we can merge it inside readServoComponent\n\nwhat do you think?",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e74162_11f29f66",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "look like we making many func like that maybe we need reader like that on higher level\n```\ntype lineReader func(cmd) (line string, err error)\nr :\u003d arges.LineReader(ctx, host) lineReader\nc, err :\u003d readServoComponent(r, path)\n```",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c681df_9cfbdbe5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "servo_root_present?",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 42
+      },
       "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
