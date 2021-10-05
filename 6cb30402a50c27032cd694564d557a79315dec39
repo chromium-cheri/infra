@@ -16,6 +16,24 @@
       "message": "Sorry, we have to update the requests dependency. I\u0027m curious how it worked before and why it\u0027s flaky instead of constantly failing :/",
       "revId": "6cb30402a50c27032cd694564d557a79315dec39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2c863a_890db057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-05T16:29:54Z",
+      "side": 1,
+      "message": "I have a hunch it\u0027s failing when run with the vpython canary. The new version of pip is more strict about checking versions of dependencies (but it\u0027s a good thing, because previously it would allow combinations that should be unsupported).",
+      "parentUuid": "2f228ea0_445ecc02",
+      "revId": "6cb30402a50c27032cd694564d557a79315dec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
