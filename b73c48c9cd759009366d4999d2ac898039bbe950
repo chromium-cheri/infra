@@ -16,6 +16,23 @@
       "message": "Adding Owen for local timezone review.",
       "revId": "b73c48c9cd759009366d4999d2ac898039bbe950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305b0da2_280ab78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-05T19:43:32Z",
+      "side": 1,
+      "message": "I submitted a fix in https://crrev.com/c/3206571",
+      "revId": "b73c48c9cd759009366d4999d2ac898039bbe950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
