@@ -48,7 +48,10 @@ type Generator struct {
 	// test run. This is needed for the analytics usage. Test execution
 	// does not require this parameter.
 	ParentRequestUID string
-	Deadline         time.Time
+	// Resultdb invocation of the CTP build. It is used to include test_runner
+	// invocations in cros_test_platform and is not required for test execution.
+	ParentRdbInvocation string
+	Deadline            time.Time
 	// PubSub channel to send test_runner status updates.
 	StatusUpdateChannel *config.Config_PubSub
 	// Experiments to pass on to test_runner builders.
@@ -167,6 +170,7 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 		Dimensions:                       g.Params.GetFreeformAttributes().GetSwarmingDimensions(),
 		ParentTaskID:                     g.ParentTaskID,
 		ParentRequestUID:                 g.ParentRequestUID,
+		ParentRdbInvocation:              g.ParentRdbInvocation,
 		Priority:                         g.Params.GetScheduling().GetPriority(),
 		ProvisionableDimensions:          provisionableDimensions,
 		ProvisionableDimensionExpiration: provisionableDimensionExpiration,
