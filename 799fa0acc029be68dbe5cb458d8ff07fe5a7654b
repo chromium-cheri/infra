@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c463719b_724d66b6",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "optimize these?  you don\u0027t need most of these \"if\" anymore",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9015d1fc_9c08de05",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 70,
+        "startChar": 69,
+        "endLine": 70,
+        "endChar": 90
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f3ca3d_3240d2f6",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 98,
+        "startChar": 56,
+        "endLine": 98,
+        "endChar": 66
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f577f1cd_90205253",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 114,
+        "startChar": 52,
+        "endLine": 114,
+        "endChar": 75
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1432f907_e41b51c8",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "normal error is ok, no need to be an internal error",
+      "range": {
+        "startLine": 120,
+        "startChar": 14,
+        "endLine": 120,
+        "endChar": 41
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c94712f_71736fb4",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "do you intend to use rsp after the function finishes? if not, it\u0027s not recommended to use named result parameters: https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#named-result-parameters\n\njust initialize it inside the function",
+      "range": {
+        "startLine": 125,
+        "startChar": 63,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6504a44_3bb2561d",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "fmt.Sprintf(\"$.%s\", f.GetPath())",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1167c9b0_0f0a913b",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 135,
+        "startChar": 57,
+        "endLine": 135,
+        "endChar": 69
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f510e51_99d04641",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-05T17:40:46Z",
+      "side": 1,
+      "message": "fmt.Sprintf(`$.hw_components[?(@.%s !\u003d null)].%s`, componentType, f.GetPath())",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 28
+      },
+      "revId": "799fa0acc029be68dbe5cb458d8ff07fe5a7654b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
