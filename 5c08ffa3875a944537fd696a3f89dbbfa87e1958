@@ -16,6 +16,24 @@
       "message": "Looks like greenlet only added support for python 3.9 in version 0.4.16. If we need to use 0.4.15 we should exclude python 3.9 for this configuration of gevent.\n",
       "revId": "5c08ffa3875a944537fd696a3f89dbbfa87e1958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284b8f55_1e312d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-06T01:41:44Z",
+      "side": 1,
+      "message": "The header file of greenlet 0.4.16 is compatible with 0.4.15 (https://github.com/python-greenlet/greenlet/commits/0.4.17/greenlet.h). I have updated it to 0.4.16.",
+      "parentUuid": "7d5ac782_0bf449fb",
+      "revId": "5c08ffa3875a944537fd696a3f89dbbfa87e1958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
