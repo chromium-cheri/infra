@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ce77a7_6d610a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-06T18:00:30Z",
+      "side": 1,
+      "message": "Hi Scott and Ben, a follow up for sysmon testing and deploying.\n\n1. I saw the metrics in query explorer but has no data.\n2. It seems that it needs update http://cs/chops_infra_internal/puppet/puppetm/etc/puppet/hieradata/cipd.yaml;l\u003d609;rcl\u003d8fda0559e5b5f807dfc96b87d319f6c2db987f82 to actually deploy to host (Ben you did that 2 years ago :P)\n3. However based on the config, these http://cs/chromium_puppet/puppetm/opt/puppet/conf/nodes.yaml;l\u003d157;rcl\u003de5d3d5101c8586abf02c160f299e22da61f13f0e bots should be able to pick up the latest version for testing on bot. But I didn\u0027t find it deployed on pool:luci.flex-internal.try.\n\nI think I should have it verified and test on those canary nodes before changing cipd.yaml, is that correct? How do I make the latest version running on those canary nodes?",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
