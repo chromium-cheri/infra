@@ -52,6 +52,24 @@
       "parentUuid": "9a7adf96_75553f38",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a0d316_4545e609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-10-06T21:14:30Z",
+      "side": 1,
+      "message": "You may have looked at a GCE bot, and most/all GCE bots these days run puppet only once during image creation. Meaning their packages are only updated when their image is created and never again.\n\nTry checking a non-gce bot (should be able to query swarming based on \"gce:0\")",
+      "parentUuid": "7da1805c_81dc87c6",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
