@@ -93,6 +93,30 @@
       },
       "revId": "84259ac0fc1278c7595e8ca02f9958a61102f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d54cc79_3988ffc5",
+        "filename": "build/packages/luci-cv.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-06T18:01:10Z",
+      "side": 1,
+      "message": "I believe it tells the packager where the binaries will be dropped after the build step so that it can zip them. (I copied this from bb.yaml) Without it I get \n```\n--------------------------------------------------------------------------------\nBuilding: luci-cv.cipd\n--------------------------------------------------------------------------------\nRunning /Users/robertocn/depot_tools/cipd pkg-build -json-output /var/folders/h_/2qwsz_cs59q20lzgj9t94cmr0089hz/T/cipd_pkg-buildR65NlQ.json -pkg-def /Users/robertocn/infra/infra/build/packages/luci-cv.processed_yaml -pkg-var exe_suffix: -pkg-var platform:mac-amd64 -out /Users/robertocn/infra/infra/build/out/luci-cv.cipd -hash-algo sha256\nEnumerating files to zip...\nError: lstat /Users/robertocn/infra/infra/build/packages/luci-cv: no such file or directory.\n\nFAILED! FAILED! FAILED! FAILED! FAILED! FAILED! FAILED! FAILED! FAILED! FAILED! \n```",
+      "parentUuid": "498305b0_b5366ffe",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "84259ac0fc1278c7595e8ca02f9958a61102f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
