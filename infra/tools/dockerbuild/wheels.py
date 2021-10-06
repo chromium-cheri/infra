@@ -159,6 +159,10 @@ SPECS.update({
             pyversions=['py2'],
         ),
         SourceOrPrebuilt(
+            'PyYAML',
+            '5.4.1',
+        ),
+        SourceOrPrebuilt(
             'SQLAlchemy',
             '1.2.5',
             packaged=(),
