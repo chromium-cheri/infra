@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "17274299_2734cf8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329e26d5_9f2a65bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74444544_05f26634",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08e8c97_287032e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf7bdb9_554efc99",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479b36da_3b5473fb",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-05T16:50:45Z",
       "side": 1,
       "message": "servodtoolDeviceUSBPathCMD?",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fac443_8db0006c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479b36da_3b5473fb",
       "range": {
         "startLine": 21,
         "startChar": 1,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2d9a35_acbecb29",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01abb4c7_2c9a1503",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e74162_11f29f66",
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe27dca_97383013",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Thanks for suggesting this: Creating a higher-order function hadn\u0027t occurred to me and this is a great way to write this. I have made this change. \n\nHowever, I could not find a good way to replace individual functions such as getServoPath, getServoSerial etc with a generic readServoComponent without making the code uglier. \n\nReason: A method such as getServoSerial encapsulates logic such as error-conditions for this specific component, that the caller does not need to worry about. If I replace these specific functions with a generic one, I will need to handle the different conditions (such as whether the returned string is smaller than a minimum length, or, is of zero length etc) in the calling function, and that looks not clean as this logic is specific to the called function.\n\nHowever, please let me know if I did not understand your review comment correctly and I will address it.",
+      "parentUuid": "33e74162_11f29f66",
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c681df_9cfbdbe5",
@@ -128,6 +230,30 @@
       "writtenOn": "2021-10-05T16:50:45Z",
       "side": 1,
       "message": "servo_root_present?",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 42
+      },
+      "revId": "430d4192a73c055fb69c5186b5cedf4f7caf35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f9d9a0_311332a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-06T20:21:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c681df_9cfbdbe5",
       "range": {
         "startLine": 175,
         "startChar": 17,
