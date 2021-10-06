@@ -52,6 +52,13 @@ func ensureEmptyDirectory(ctx context.Context, path string) error {
 func invokePlugin(ctx context.Context, proj plugsupport.ProjectDir, command plugsupport.Command) error {
 	proj.CleanTrash()
 
+	// Verify the migration project config can be loaded. If it is broken, the
+	// plugin invocation will likely blow up too (more noisily).
+	_, err := proj.LoadConfigFile()
+	if err != nil {
+		return errors.Annotate(err, "bad migration project %q", proj).Err()
+	}
+
 	outDir, err := proj.MkTempDir()
 	if err != nil {
 		return errors.Annotate(err, "creating tempdir for plugin compilation").Err()
