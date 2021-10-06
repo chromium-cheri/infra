@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75114217_ceb65383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T22:15:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "19d230d1d4ebbb327de1d5b77885ae3b3a24183e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dab8bab_af47a40d",
+        "filename": "go/src/infra/tools/migrator/cmd/migrator/cmd_init.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T22:15:24Z",
+      "side": 1,
+      "message": "should this be .migration/plugin now?",
+      "revId": "19d230d1d4ebbb327de1d5b77885ae3b3a24183e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e0aa9b_f9278557",
+        "filename": "go/src/infra/tools/migrator/cmd/migrator/cmd_scan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T22:15:24Z",
+      "side": 1,
+      "message": "actually this is a bit out of date; should say \"Actionable Report calls (the default unless the NotActionable option is specified)\"\n\nor something like that\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/migrator/report.go;l\u003d149?q\u003dmigrator%20ReportOption\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "19d230d1d4ebbb327de1d5b77885ae3b3a24183e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1f79f6_04918c60",
+        "filename": "go/src/infra/tools/migrator/internal/migratorpb/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-06T22:15:24Z",
+      "side": 1,
+      "message": "hm... is this really needed vs ~/.gitconfig?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "19d230d1d4ebbb327de1d5b77885ae3b3a24183e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
