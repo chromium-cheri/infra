@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad749b8b_df55faa4",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/repo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-06T20:55:58Z",
+      "side": 1,
+      "message": "it is reloaded all the time, but, oh well, we call git crap-ton of times below anyway, so the time to load 50 bytes file is probably negligible.",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 45
+      },
+      "revId": "c50614c48a064079e47e320f3decba97e26dd596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
