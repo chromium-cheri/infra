@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fae8728_80d7be03",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-06T21:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9353f9bb_04cd3f73",
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7e28ceb_d628eac1",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63e3297_8d701c5c",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-06T21:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e28ceb_d628eac1",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d5af227_c211fbaf",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-05T03:36:24Z",
       "side": 1,
       "message": "nit: I think we should return nil here.\n\nI think it\u0027s a common practice (at least what I saw in all go codes we have) that if error is returned, the method will return empty value for all other return values. In this case, the empty value for a pointer is nil.",
+      "range": {
+        "startLine": 101,
+        "startChar": 9,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "3489b0268d1a1241c904d1537008f9aad41827bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeed05b2_64273d38",
+        "filename": "go/src/infra/chromium/compilator_watcher/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398317
+      },
+      "writtenOn": "2021-10-06T21:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5af227_c211fbaf",
       "range": {
         "startLine": 101,
         "startChar": 9,
