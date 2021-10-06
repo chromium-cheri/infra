@@ -117,6 +117,30 @@
       },
       "revId": "84259ac0fc1278c7595e8ca02f9958a61102f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a945e0b0_b1e44180",
+        "filename": "build/packages/luci-cv.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-06T21:19:49Z",
+      "side": 1,
+      "message": "ah, right. Sorry, memory loss 😊",
+      "parentUuid": "2d54cc79_3988ffc5",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "84259ac0fc1278c7595e8ca02f9958a61102f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
