@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bd83e8_e07ac8d6",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-07T22:53:15Z",
+      "side": 1,
+      "message": "hwid_service_traffic_ratio",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "de5ca8adf08a792ae7a2b5728e0336b487e121e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b123f88_7ce9ba3a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/dut_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2940,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-07T22:53:15Z",
+      "side": 1,
+      "message": "this test cannot verify HwidServerTrafficLimit actually? it verifies that you cannot get it from datastore, but it\u0027s possible that HwidServerTrafficLimit doesn\u0027t take effect and you just call hwid server but hwid server doesn\u0027t have corresponding response. \u0027test-no-hwid-data\u0027 needs to be added to the fake server and you test it with a positive HwidServerTrafficLimit \u0026 a 0 HwidServerTrafficLimit.",
+      "range": {
+        "startLine": 2940,
+        "startChar": 6,
+        "endLine": 2940,
+        "endChar": 42
+      },
+      "revId": "de5ca8adf08a792ae7a2b5728e0336b487e121e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661a2079_737a14ab",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-07T22:53:15Z",
+      "side": 1,
+      "message": "it shouldn\u0027t be a parameter inside cacheHwidData. Caller needs to decide to call cacheHwidData() or not based on trafficSelector.",
+      "range": {
+        "startLine": 50,
+        "startChar": 48,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "de5ca8adf08a792ae7a2b5728e0336b487e121e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
