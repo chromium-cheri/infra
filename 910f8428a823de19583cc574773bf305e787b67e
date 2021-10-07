@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b4f4f3_9c57253b",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-07T06:03:39Z",
+      "side": 1,
+      "message": "\u003e \"prefered\" is a possible misspelling of \"preferred\".\n\nPlease fix.",
+      "parentUuid": "f1dbab77_9bec1470",
+      "range": {
+        "startLine": 18,
+        "startChar": 62,
+        "endLine": 18,
+        "endChar": 70
+      },
+      "revId": "910f8428a823de19583cc574773bf305e787b67e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
