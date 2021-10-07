@@ -51,6 +51,24 @@
       "message": "maybe here before read we need check present of the file and create it so if new we can skip reading. in that case it will be more clear.",
       "revId": "4842aebdb68bfc3e6ba5f6f5fa405ab9e6781c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec64a406_03b859a0",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-07T21:59:29Z",
+      "side": 1,
+      "message": "I think it makes more sense to make readContents more robust. Interacting with files on another container through the docker API is somewhat awkward, so I want to minimize the branching and the complexity of the commands that we run.",
+      "parentUuid": "8c2fe46f_82c16882",
+      "revId": "4842aebdb68bfc3e6ba5f6f5fa405ab9e6781c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
