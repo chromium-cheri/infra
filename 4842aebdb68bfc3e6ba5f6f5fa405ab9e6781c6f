@@ -16,6 +16,23 @@
       "message": "touch will force update file metadata to tell that it was updated. maybe it is easier to just check if the file present and if yes then perform?\n\nor there is other reason to force create if not exist?",
       "revId": "4842aebdb68bfc3e6ba5f6f5fa405ab9e6781c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2fe46f_82c16882",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-07T16:01:52Z",
+      "side": 1,
+      "message": "maybe here before read we need check present of the file and create it so if new we can skip reading. in that case it will be more clear.",
+      "revId": "4842aebdb68bfc3e6ba5f6f5fa405ab9e6781c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
