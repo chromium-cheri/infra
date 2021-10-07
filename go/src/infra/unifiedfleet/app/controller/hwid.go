@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"math/rand"
 	"runtime/debug"
 	"time"
 
@@ -14,6 +15,7 @@ import (
 
 	"infra/cros/hwid"
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/util"
 )
@@ -43,8 +45,9 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 		return nil, err
 	}
 
+	trafficSelector := rand.Float32()
 	if hwidEnt == nil {
-		hwidEntNew, err = cacheHwidData(ctx, c, hwid)
+		hwidEntNew, err = cacheHwidData(ctx, c, hwid, trafficSelector)
 		if err != nil {
 			return nil, err
 		}
@@ -52,7 +55,7 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 		now := time.Now().UTC()
 		lastUpdated := hwidEnt.Updated
 		if now.After(lastUpdated.Add(cacheAge)) {
-			hwidEntNew, err = cacheHwidData(ctx, c, hwid)
+			hwidEntNew, err = cacheHwidData(ctx, c, hwid, trafficSelector)
 			if err != nil {
 				logging.Warningf(ctx, "Error querying from HWID server. Falling back to existing HWID data: %s", err)
 			}
@@ -61,6 +64,10 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 
 	if hwidEntNew != nil {
 		hwidEnt = hwidEntNew
+	}
+
+	if hwidEnt == nil {
+		return nil, nil
 	}
 
 	data, err = configuration.ParseHwidDataV1(hwidEnt)
@@ -72,7 +79,12 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 
 // cacheHwidData queries the hwid server with an hwid and stores the results
 // into the UFS datastore.
-func cacheHwidData(ctx context.Context, c hwid.ClientInterface, hwid string) (*configuration.HwidDataEntity, error) {
+func cacheHwidData(ctx context.Context, c hwid.ClientInterface, hwid string, trafficSelector float32) (*configuration.HwidDataEntity, error) {
+	if trafficSelector > config.Get(ctx).GetHwidServerTrafficLimit() {
+		logging.Infof(ctx, "Throttling traffic to HWID server")
+		return nil, nil
+	}
+
 	newData, err := c.QueryHwid(ctx, hwid)
 	if err != nil {
 		return nil, err
