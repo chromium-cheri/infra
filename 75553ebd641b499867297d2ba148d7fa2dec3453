@@ -52,6 +52,24 @@
       "parentUuid": "41a29449_1013f8d6",
       "revId": "75553ebd641b499867297d2ba148d7fa2dec3453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5046e7_ac38133a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-07T02:32:27Z",
+      "side": 1,
+      "message": "Done in this CL.",
+      "parentUuid": "6adcb637_22bcb5a0",
+      "revId": "75553ebd641b499867297d2ba148d7fa2dec3453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
