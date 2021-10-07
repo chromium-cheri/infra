@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81c1ae9_91c748a9",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/commands/dns/dns.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-07T21:58:15Z",
+      "side": 1,
+      "message": "Updating the metadata perhaps-unnecessarily is okay. I want to try to keep the logic as simple as possible and have as few branches as possible.",
+      "parentUuid": "abe6f34a_4fcabee3",
+      "revId": "4842aebdb68bfc3e6ba5f6f5fa405ab9e6781c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c2fe46f_82c16882",
