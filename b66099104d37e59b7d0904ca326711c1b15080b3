@@ -33,6 +33,24 @@
       "message": "Sorry about the delay, still catching up after a long OOO.\n\nHi Ben, thanks for drafting the CL, and I\u0027m sorry the builder is causing confusion to the Sheriffs, though I\u0027m wondering what would be the best long term solution to this problem. Given that our long term plan is to run the Skylab pipeline in Chromium CQ, it seems that Sheriffs will need to deal with it soon or later, so instead of delaying the problem to be solved later, would it be better to have it expose problems from early on and improve it?\n\nI think we can potentially address the issue from 2 dimensions:\n1. Improve its reliability: Xinan is switching to use a board with more availability and we have a Q4 OKR to integrate with SOC family Test Plan to avoid depending on specific boards.\n2. Improve documentation: I think we need clear documentations and PSAs to let Sheriffs know that if it\u0027s NOT a test failure, they should just forward it to a rotation (can be troopering rotation or other rotation), and that rotation decides if it\u0027s a Chromium Skylab recipe issue or just forward to the Fleet team.\n\nWDYT?",
       "revId": "b66099104d37e59b7d0904ca326711c1b15080b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c257e14_bdb72740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2021-10-07T06:14:34Z",
+      "side": 1,
+      "message": "I am not failure with the SoM alerts. Are we about to mute infra failure or test failure?\n\nFor the documentation, I have a proposal of triage manual under review now: go/trooper-and-skylab. Eventually, trooper could follow this playbook to handle infra failures from skylab tests.",
+      "parentUuid": "e421ec73_f35e6b9d",
+      "revId": "b66099104d37e59b7d0904ca326711c1b15080b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
