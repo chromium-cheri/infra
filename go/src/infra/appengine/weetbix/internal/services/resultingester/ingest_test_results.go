@@ -62,21 +62,21 @@ func ingestTestResults(ctx context.Context, payload *taskspb.IngestTestResults) 
 	}
 
 	rdbHost := rdbInfo.Hostname
-	inv := rdbInfo.Invocation
+	invInfo := rdbInfo.Invocation
 	rc, err := resultdb.NewClient(ctx, rdbHost)
 	if err != nil {
 		return err
 	}
-	realm, err := rc.RealmFromInvocation(ctx, inv)
+	inv, err := rc.GetInvocation(ctx, invInfo)
 	if err != nil {
 		return err
 	}
-	tvs, err := rc.QueryTestVariants(ctx, inv)
+	tvs, err := rc.QueryTestVariants(ctx, invInfo)
 	if err != nil {
 		return err
 	}
 
-	if err = createOrUpdateAnalyzedTestVariants(ctx, realm, tvs); err != nil {
+	if err = createOrUpdateAnalyzedTestVariants(ctx, inv.Realm, tvs); err != nil {
 		return err
 	}
 
@@ -95,7 +95,7 @@ func rdbInfoFromBuild(ctx context.Context, payload *taskspb.IngestTestResults) (
 	case err != nil:
 		return nil, err
 	case b.GetInfra().GetResultdb() == nil || b.Infra.Resultdb.GetInvocation() == "":
-		return nil, errors.Reason("build %s-%d not have ResultDB invocation", bbHost, bId).Err()
+		return nil, errors.Reason("build %s-%d not have ResultDB invInfoocation", bbHost, bId).Err()
 	}
 	return b.Infra.Resultdb, nil
 }

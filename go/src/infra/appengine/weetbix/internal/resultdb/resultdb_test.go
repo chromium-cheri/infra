@@ -67,13 +67,22 @@ func TestResultDB(t *testing.T) {
 			So(len(tvs), ShouldEqual, 2)
 		})
 
-		Convey(`RealmFromInvocation`, func() {
+		Convey(`GetInvocation`, func() {
 			realm := "realm"
-			mc.GetRealm(inv, realm)
+			req := &rdbpb.GetInvocationRequest{
+				Name: inv,
+			}
+			resF := func(ctx context.Context, in *rdbpb.GetInvocationRequest, opt grpc.CallOption) (*rdbpb.Invocation, error) {
+				return &rdbpb.Invocation{
+					Name:  inv,
+					Realm: realm,
+				}, nil
+			}
+			mc.GetInvocation(req, resF)
 
-			actRealm, err := rc.RealmFromInvocation(mc.Ctx, inv)
+			invP, err := rc.GetInvocation(mc.Ctx, inv)
 			So(err, ShouldBeNil)
-			So(actRealm, ShouldEqual, realm)
+			So(invP.Realm, ShouldEqual, realm)
 		})
 
 		Convey(`BatchGetTestVariants`, func() {
