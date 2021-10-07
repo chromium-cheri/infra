@@ -554,14 +554,7 @@ SPECS.update({
         SourceOrPrebuilt(
             'numpy',
             '1.21.1',
-            packaged=[
-                'mac-arm64-cp38',
-            ],
-            arch_map={'mac-arm64-cp38': _NUMPY_MAC_ARM},
-            only_plat=[
-                'mac-x64-cp38',
-                'mac-arm64-cp38',
-            ],
+            packaged=[],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
