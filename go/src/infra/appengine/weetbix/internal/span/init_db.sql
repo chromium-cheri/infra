@@ -74,7 +74,7 @@ CREATE TABLE Verdicts (
   VariantHash STRING(64) NOT NULL,
 
   -- Name of the build invocation the results belong to.
-  Invocation STRING(MAX) NOT NULL,
+  InvocationId STRING(MAX) NOT NULL,
 
   -- Flag indicates if the verdict belongs to a try build.
   IsPreSubmit BOOL,

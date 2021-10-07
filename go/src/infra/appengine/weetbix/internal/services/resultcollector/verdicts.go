@@ -6,8 +6,10 @@ package resultcollector
 
 import (
 	"context"
+	"fmt"
 
 	"cloud.google.com/go/spanner"
+	"go.chromium.org/luci/resultdb/pbutil"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
 
@@ -19,6 +21,9 @@ import (
 func createVerdicts(ctx context.Context, task *taskspb.CollectTestResults, tvs []*rdbpb.TestVariant) error {
 	ms := make([]*spanner.Mutation, 0, len(tvs))
 	for _, tv := range tvs {
+		if tv.Status == rdbpb.TestVariantStatus_UNEXPECTEDLY_SKIPPED {
+			continue
+		}
 		m := insertVerdict(task, tv)
 		if m == nil {
 			continue
@@ -34,9 +39,14 @@ func createVerdicts(ctx context.Context, task *taskspb.CollectTestResults, tvs [
 
 func insertVerdict(task *taskspb.CollectTestResults, tv *rdbpb.TestVariant) *spanner.Mutation {
 	inv := task.Resultdb.Invocation
+	invId, err := pbutil.ParseInvocationName(inv.Name)
+	if err != nil {
+		// This should never happen.
+		panic(err)
+	}
 	row := map[string]interface{}{
 		"Realm":                        inv.Realm,
-		"Invocation":                   inv.Name,
+		"InvocationId":                 invId,
 		"InvocationCreationTime":       inv.CreateTime,
 		"TestId":                       tv.TestId,
 		"VariantHash":                  tv.VariantHash,
@@ -66,7 +76,7 @@ func deriveVerdictStatus(tv *rdbpb.TestVariant) pb.VerdictStatus {
 	case rdbpb.TestVariantStatus_EXONERATED:
 		return pb.VerdictStatus_UNEXPECTED
 	default:
-		panic("impossible verdict status")
+		panic(fmt.Sprintf("impossible verdict status: %d", tv.Status))
 	}
 }
 
