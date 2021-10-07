@@ -16,6 +16,24 @@
       "message": "Just a thought -- because of this, I have often released to buildbucket first (with canarying), then done the swarming pools after that.",
       "revId": "3a2c7bc32cc12b4afdb5d0aa745191af35143ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb1f346_a88cac00",
+        "filename": "go/src/infra/tools/vpython/deployment.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-07T05:55:59Z",
+      "side": 1,
+      "message": "Added a note, thanks.",
+      "parentUuid": "cdcaf9c4_4fc0cfac",
+      "revId": "3a2c7bc32cc12b4afdb5d0aa745191af35143ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
