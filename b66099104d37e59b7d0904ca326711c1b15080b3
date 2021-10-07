@@ -51,6 +51,24 @@
       "parentUuid": "e421ec73_f35e6b9d",
       "revId": "b66099104d37e59b7d0904ca326711c1b15080b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccaad05e_5c5a0064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-10-07T17:21:12Z",
+      "side": 1,
+      "message": "Quotes from recent sheriffs about the bot:\n\n\u003e Does anyone know what the _EVE_ steps are? They\u0027re failing but without much info on why (and I don\u0027t know what they are in the first place)\n\nAnd:\n\u003e Well, sheriff-o-matic says it\u0027s the _EVE_ tests causing the failure and the buildbot says it\u0027s the _ATLAS_ tests but in either case I\u0027m still lost\n\nAnd:\n\u003e Hey Evan, any ideas on what to do about the lacros-amd64-generic-chrome-skylab failures? I don\u0027t think we have much insight into what\u0027s going wrong as sheriffs.\n\nAnd they\u0027re also filing bugs like https://crbug.com/1252861, whose title indicates that there\u0027s some confusion.\n\nI think confusion like that warrants removing this bot from sheriff alerts until things are made easier to triage. Or until a more focused/relevant group of individuals is set to sheriff the bot rather than the main chromium build sheriff.",
+      "parentUuid": "6c257e14_bdb72740",
+      "revId": "b66099104d37e59b7d0904ca326711c1b15080b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
