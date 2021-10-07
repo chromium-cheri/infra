@@ -16,6 +16,24 @@
       "message": "update go modules when the CL is merged",
       "revId": "75553ebd641b499867297d2ba148d7fa2dec3453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a29449_1013f8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-07T02:27:03Z",
+      "side": 1,
+      "message": "\u0027go.chromium.org/luci\u0027 is pointed to local directory. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/go.mod;l\u003d107?q\u003df:go.mod%20f:infra\u0026ss\u003dchromium \n\nSo DPES needs to be updated by autoroller instead?",
+      "parentUuid": "064dae82_1b822e58",
+      "revId": "75553ebd641b499867297d2ba148d7fa2dec3453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
