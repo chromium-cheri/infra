@@ -2923,6 +2923,46 @@ func TestGetChromeOSDeviceData(t *testing.T) {
 			So(hwidEnt, ShouldNotBeNil)
 			So(hwidEnt.Updated, ShouldHappenWithin, time.Second, time.Now().UTC())
 		})
+
+		Convey("GetChromeOSDevicedata - throttle hwid server traffic and no data in datastore", func() {
+			cfgLst := &config.Config{
+				HwidServerTrafficLimit: 0,
+			}
+			trafficCtx := config.Use(ctx, cfgLst)
+
+			machineNoHwid := &ufspb.Machine{
+				Name: "machine-no-hwid-data",
+				Device: &ufspb.Machine_ChromeosMachine{
+					ChromeosMachine: &ufspb.ChromeOSMachine{
+						ReferenceBoard: "test",
+						BuildTarget:    "test",
+						Model:          "test",
+						Hwid:           "test-no-hwid-data",
+					},
+				},
+			}
+			registration.CreateMachine(ctx, machineNoHwid)
+
+			dutMachinelseNoHwid := mockDutMachineLSE("lse-no-hwid-data")
+			dutMachinelseNoHwid.Machines = []string{"machine-no-hwid-data"}
+			inventory.CreateMachineLSE(ctx, dutMachinelseNoHwid)
+
+			dutStateNoHwid := mockDutState("machine-no-hwid-data", "lse-no-hwid-data")
+			UpdateDutState(ctx, dutStateNoHwid)
+
+			resp, err := GetChromeOSDeviceData(trafficCtx, "machine-no-hwid-data", "")
+			So(err, ShouldBeNil)
+			So(resp, ShouldNotBeNil)
+			So(resp.GetLabConfig(), ShouldResembleProto, dutMachinelseNoHwid)
+			So(resp.GetMachine(), ShouldResembleProto, machineNoHwid)
+			So(resp.GetDutState(), ShouldResembleProto, dutStateNoHwid)
+			So(resp.GetDeviceConfig(), ShouldResembleProto, devCfg)
+			So(resp.GetManufacturingConfig(), ShouldBeNil)
+			So(resp.GetHwidData(), ShouldBeNil)
+			So(resp.GetSchedulableLabels(), ShouldBeNil)
+			So(resp.GetRespectAutomatedSchedulableLabels(), ShouldBeFalse)
+			So(resp.GetDutV1().GetCommon().GetLabels().GetStability(), ShouldBeTrue)
+		})
 	})
 }
 
