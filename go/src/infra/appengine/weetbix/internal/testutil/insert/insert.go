@@ -28,5 +28,5 @@ func AnalyzedTestVariant(realm, tId, vHash string, status pb.AnalyzedTestVariant
 		"StatusUpdateTime": spanner.CommitTimestamp,
 	}
 	updateDict(values, extraValues)
-	return spanner.InsertMap("AnalyzedTestVariants", values)
+	return spanner.InsertOrUpdateMap("AnalyzedTestVariants", values)
 }
