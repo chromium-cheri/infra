@@ -150,7 +150,7 @@ func insertRow(realm string, tv *rdbpb.TestVariant) (*spanner.Mutation, error) {
 		row["TestMetadata"] = spanutil.Compressed(tmd)
 	}
 
-	return spanutil.InsertMap("AnalyzedTestVariants", row), nil
+	return spanutil.InsertOrUpdateMap("AnalyzedTestVariants", row), nil
 }
 
 func derivedStatus(tvStatus rdbpb.TestVariantStatus) (pb.AnalyzedTestVariantStatus, error) {
