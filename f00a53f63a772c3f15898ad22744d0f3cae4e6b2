@@ -88,6 +88,24 @@
       "parentUuid": "93a0d316_4545e609",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648219c7_a5db2687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1482193
+      },
+      "writtenOn": "2021-10-07T01:38:04Z",
+      "side": 1,
+      "message": "I checked vm139-m7 for example, it has the latest sysmon, but it doesn\u0027t seems showing in http://vi/chrome_infra/Machines/per_machine?hostname\u003dvm139-m7\u0026duration\u003d1d\u0026refresh\u003d-1\n\nAnd I didn\u0027t find any bots running latest sysmon from https://vi/chrome_infra/Services/cipd?duration\u003d1d",
+      "parentUuid": "8b4c0941_29dff228",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
