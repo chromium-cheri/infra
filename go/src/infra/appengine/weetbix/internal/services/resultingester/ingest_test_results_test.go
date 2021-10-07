@@ -67,6 +67,17 @@ func TestIngestTestResults(t *testing.T) {
 		}
 		mbc.GetBuild(bbReq, bbResF)
 
+		invReq := &rdbpb.GetInvocationRequest{
+			Name: inv,
+		}
+		invResF := func(ctx context.Context, in *rdbpb.GetInvocationRequest, opt grpc.CallOption) (*rdbpb.Invocation, error) {
+			return &rdbpb.Invocation{
+				Name:  inv,
+				Realm: realm,
+			}, nil
+		}
+		mrc.GetInvocation(invReq, invResF)
+
 		tvReq := &rdbpb.QueryTestVariantsRequest{
 			Invocations: []string{inv},
 			PageSize:    1000,
@@ -75,7 +86,6 @@ func TestIngestTestResults(t *testing.T) {
 			return mockedQueryTestVariantsRsp(), nil
 		}
 		mrc.QueryTestVariants(tvReq, tvResF)
-		mrc.GetRealm(inv, realm)
 
 		// Prepare some existing analyzed test variants to update.
 		ms := []*spanner.Mutation{
