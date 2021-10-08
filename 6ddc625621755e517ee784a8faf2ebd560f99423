@@ -16,6 +16,24 @@
       "message": "cros-tool-runner will completely replace cros-provision or it will do more than provision?",
       "revId": "6ddc625621755e517ee784a8faf2ebd560f99423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87209abc_b7956886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-08T18:43:25Z",
+      "side": 1,
+      "message": "previous cros-provision was manger of the dockers. not cros-provision is CLI in the docker and cros-tool-runner became manager of dockers. so it like yes-it replacing it.",
+      "parentUuid": "fa637de9_d2ceb3d5",
+      "revId": "6ddc625621755e517ee784a8faf2ebd560f99423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
