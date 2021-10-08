@@ -16,6 +16,23 @@
       "message": "lgtm, but I\u0027m not sure why my attempt at this CL was missing log_pb2",
       "revId": "586f453e5f401fb82616548c123219ef1db8123c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd4b080_45113e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-08T21:16:31Z",
+      "side": 1,
+      "message": "Ah... because I didn\u0027t git add it. Derp.",
+      "revId": "586f453e5f401fb82616548c123219ef1db8123c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
