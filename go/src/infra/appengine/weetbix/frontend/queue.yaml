@@ -3,3 +3,4 @@
 queue:
 - name: result-ingestion
   rate: 500/s
+  max_concurrent_requests: 200
