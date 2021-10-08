@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6094e0_b8928905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-08T23:25:21Z",
+      "side": 1,
+      "message": "Good to go for the first version, have some questions though",
+      "revId": "4c3446e6e1be9368f596f570624cc2d9a5a7b981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c394b811_50d21739",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-08T23:25:21Z",
+      "side": 1,
+      "message": "It?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "4c3446e6e1be9368f596f570624cc2d9a5a7b981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f19206_1a0ab2db",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-08T23:25:21Z",
+      "side": 1,
+      "message": "It",
+      "range": {
+        "startLine": 93,
+        "startChar": 3,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "4c3446e6e1be9368f596f570624cc2d9a5a7b981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc20da9_3627b111",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-08T23:25:21Z",
+      "side": 1,
+      "message": "I\u0027m still a little confused about when to use these aliases. My understanding is that we first return schedulableLabels\u003d\"hw-wireless:wireless_test1,label-wifi_chip:wireless_test1\", then gradually remove label-wifi_chip?\n\nIf you directly use id ONLY, are these ids already aligned with the existing swarming labels\u0027 prefix?",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "4c3446e6e1be9368f596f570624cc2d9a5a7b981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
