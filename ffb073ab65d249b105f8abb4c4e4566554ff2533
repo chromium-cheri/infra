@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c9cc67_f52323ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-08T03:24:03Z",
+      "side": 1,
+      "message": "Non-owner +1.\n\nOptional: consider building this with cgo turned off so that it will work in alpine-based containers.\nFeel free to ignore this if this tool will not be used in an alpine-based container.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3066093/18/build/packages/satlab.yaml#9",
+      "revId": "ffb073ab65d249b105f8abb4c4e4566554ff2533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
