@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d81a70_72cf6f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-10T23:12:29Z",
+      "side": 1,
+      "message": "If you are seeing the error on the GAE side, I don\u0027t think this is the correct parameter to configure.\n\nGAE uses autoscaling, so fewer requests will lead to fewer instances.\n\nWhat I think may be more effective:\n- Profiling to identify the source of memory usage.\n- Changing the instance class (e.g. F4 to F4_1G). See: https://cloud.google.com/appengine/docs/standard\n- Changing the maximum number of concurrent requests handled by any one appengine instance: https://cloud.google.com/appengine/docs/standard/go/config/appref#max_concurrent_requests\n\n",
+      "revId": "47f66eb27ed00a9886b9bb86b0bb6b1289cd2ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
