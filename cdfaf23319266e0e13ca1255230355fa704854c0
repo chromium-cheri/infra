@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "cdfaf23319266e0e13ca1255230355fa704854c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c515d9_b797d69b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-10T23:23:35Z",
+      "side": 1,
+      "message": "The logic on line 61 only calls this if the row does not exist (?). So I don\u0027t think this change is useful.\n\n(And in case of a data race, the transaction would be retried anyway.)",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "cdfaf23319266e0e13ca1255230355fa704854c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
