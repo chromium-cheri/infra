@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d549440_60e8098a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-11T17:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e6d84a_cfea769c",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "e39f1d44d97c26bb5d6a7027fbb8fee1d858744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff30f56e_b905ecfc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-01T20:51:45Z",
       "side": 1,
       "message": "now :\u003d time.Now()\nreturn metrics.Create(ctx, a.Metrics, \"\", kind, now)",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "e39f1d44d97c26bb5d6a7027fbb8fee1d858744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a16c10_d4edf5ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-11T17:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff30f56e_b905ecfc",
       "range": {
         "startLine": 63,
         "startChar": 1,
