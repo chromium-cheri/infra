@@ -46,6 +46,30 @@
       },
       "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e872376b_6df356eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-11T18:59:36Z",
+      "side": 1,
+      "message": "Gentle ping",
+      "parentUuid": "8d699369_9a11b47c",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
