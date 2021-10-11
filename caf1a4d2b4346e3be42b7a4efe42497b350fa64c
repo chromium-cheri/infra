@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6042c17_fc4620ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-11T17:53:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "caf1a4d2b4346e3be42b7a4efe42497b350fa64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d89edbd_10a9776e",
+        "filename": "appengine/findit/services/code_coverage/feature_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-11T17:53:43Z",
+      "side": 1,
+      "message": "\"mapping\"?",
+      "range": {
+        "startLine": 272,
+        "startChar": 48,
+        "endLine": 272,
+        "endChar": 54
+      },
+      "revId": "caf1a4d2b4346e3be42b7a4efe42497b350fa64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
