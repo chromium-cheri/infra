@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0f9e25f790b645971b28ba6adc005de52eb5732e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e91c86d_03d0349c",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-11T00:15:02Z",
+      "side": 1,
+      "message": "clar: Why do we have this on the proto instead of having it as a field in the system-level configuration?",
+      "revId": "0f9e25f790b645971b28ba6adc005de52eb5732e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
