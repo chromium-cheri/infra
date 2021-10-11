@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "982b3d0c_65eb6810",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-11T19:28:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c2afa6_dcb25667",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "0f9e25f790b645971b28ba6adc005de52eb5732e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d7577c33_67df1abb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-11T00:15:02Z",
       "side": 1,
       "message": "clar: Why do we have this on the proto instead of having it as a field in the system-level configuration?",
+      "revId": "0f9e25f790b645971b28ba6adc005de52eb5732e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99ab307_677d1970",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-11T19:28:54Z",
+      "side": 1,
+      "message": "In case we have different rdb host for different projects. This is future safe and typical in LUCI.",
+      "parentUuid": "1e91c86d_03d0349c",
       "revId": "0f9e25f790b645971b28ba6adc005de52eb5732e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
