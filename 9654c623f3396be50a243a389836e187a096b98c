@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0112af_619488d7",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-11T00:11:39Z",
+      "side": 1,
+      "message": "Can we add some tests for this method?",
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ade12d9_2e429782",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-11T00:11:39Z",
+      "side": 1,
+      "message": "I think this function should live in a span.go file in a internal/verdicts/ or similar (i.e. keeping data access code for an entity in one place and in a seperate file from the main processing). This would be consistent with our conventions in the rest of the app.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 95
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac6f189_9eecc8c4",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-11T00:11:39Z",
+      "side": 1,
+      "message": "nit: Prefer to name these result values to make clear their purpose from the signature.\ngo/go-style/decisions#named-result-parameters\n\noptional: split into two methods, one for total count, one for unexpected count. Each method would be shorter than this one, and the usage would be even clearer.",
+      "range": {
+        "startLine": 80,
+        "startChar": 41,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
