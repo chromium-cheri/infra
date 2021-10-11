@@ -33,6 +33,528 @@
       "message": "Just wanted to add that this has been tested on a DUT that has labstation attached. ",
       "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c50867_9b33a270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "sorry for long list",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4848e9eb_356dcfa3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "please add description as it is public",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fad9a0_07e20850",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "why do we need them if all of them the same types?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3486c89b_032aa84a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "I think you need create method to print it as used in many places.",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab910820_de78872b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "please add description for struct and fields",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35884a38_f862fc75",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "do we need the prefix?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 7
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd63b1f_3dc12c77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "you do not need them.",
+      "range": {
+        "startLine": 88,
+        "startChar": 53,
+        "endLine": 88,
+        "endChar": 97
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95bcadd_0446e57d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "do you need args or just DUT or just ServoHost?",
+      "range": {
+        "startLine": 92,
+        "startChar": 84,
+        "endLine": 92,
+        "endChar": 103
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d31220b_652964fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "we do not need to print it as we have it in child func. if print then only for debug level",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 177
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce46594a_a87a68ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "readDeviceInfo?",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 14
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f427fb_3492c1f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "not match to the method",
+      "range": {
+        "startLine": 111,
+        "startChar": 36,
+        "endLine": 111,
+        "endChar": 57
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ec62b9_9e9da573",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "debug level?",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a707c31b_b15dafa9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "you do not need to create the to put call in if line. it easier just keep call not in if line.\n```\nv, err:\u003d yourCallFunc()\nif err !\u003d nil{\n ....\n}\nx :\u003d v.something()\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ccb0b0_09605c8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "extractServoHubPathFromDevicePath?",
+      "range": {
+        "startLine": 146,
+        "startChar": 5,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544f9c1d_8e549750",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "devicePath",
+      "range": {
+        "startLine": 146,
+        "startChar": 42,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb39ed0_a707f3d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "fsReadServoSerial? fs -\u003e filesystem\nor readFsServoSerial or other options. in go recommended not not use get/set if possible",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540c33e3_84aa2c96",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "fsReadVidPid",
+      "range": {
+        "startLine": 176,
+        "startChar": 5,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eca8817_e94f383a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "we do not need it.",
+      "range": {
+        "startLine": 200,
+        "startChar": 18,
+        "endLine": 200,
+        "endChar": 41
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db535f9_4cdfbbd9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "convertVidPidToServoType?\n\nwe can make it the part of ConnectedServo if you want.",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0eebb4_f6cc087c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "fsReadServoFwVersion?",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 20
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbfe0a3_3f5caa4a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "fsReadServoProduct?",
+      "range": {
+        "startLine": 227,
+        "startChar": 5,
+        "endLine": 227,
+        "endChar": 20
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5244901f_607ea4d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "that is one more reason why we do not need create additional types",
+      "range": {
+        "startLine": 230,
+        "startChar": 35,
+        "endLine": 230,
+        "endChar": 52
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e8f1a2_b177cbc5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "please move this one back to servo level so all exec will be on top level and helper s can be in lower level (sub packages).",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fb69c2_c960973a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T19:29:18Z",
+      "side": 1,
+      "message": "```\nconnectedServo, err :\u003d topology(package).GetRootServo(ctx, readLine, args.DUT)\nif err !\u003d nil {\n\treturn errors.Annotate(err, \"is root servo present\").Err()\n}\nif !connectedServo.IsGood(ctx) {\n\treturn errors.Reason(\"is servo root present: no good root servo found\").Err()\n}\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
