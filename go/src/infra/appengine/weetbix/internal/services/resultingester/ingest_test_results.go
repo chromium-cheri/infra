@@ -56,46 +56,47 @@ func Schedule(ctx context.Context, cvRun *cvpb.Run, build *taskspb.Build) error 
 }
 
 func ingestTestResults(ctx context.Context, payload *taskspb.IngestTestResults) error {
-	rdbInfo, err := rdbInfoFromBuild(ctx, payload)
+	b, err := getBuild(ctx, payload)
 	if err != nil {
 		return err
 	}
 
-	rdbHost := rdbInfo.Hostname
-	inv := rdbInfo.Invocation
+	rdbHost := b.Infra.Resultdb.Hostname
+	invName := b.Infra.Resultdb.Invocation
+	builder := b.Builder.Builder
 	rc, err := resultdb.NewClient(ctx, rdbHost)
 	if err != nil {
 		return err
 	}
-	realm, err := rc.RealmFromInvocation(ctx, inv)
+	inv, err := rc.GetInvocation(ctx, invName)
 	if err != nil {
 		return err
 	}
-	tvs, err := rc.QueryTestVariants(ctx, inv)
+	tvs, err := rc.QueryTestVariants(ctx, invName)
 	if err != nil {
 		return err
 	}
 
-	if err = createOrUpdateAnalyzedTestVariants(ctx, realm, tvs); err != nil {
+	if err = createOrUpdateAnalyzedTestVariants(ctx, inv.Realm, builder, tvs); err != nil {
 		return err
 	}
 
 	return nil
 }
 
-func rdbInfoFromBuild(ctx context.Context, payload *taskspb.IngestTestResults) (*bbpb.BuildInfra_ResultDB, error) {
+func getBuild(ctx context.Context, payload *taskspb.IngestTestResults) (*bbpb.Build, error) {
 	bbHost := payload.Build.Host
 	bId := payload.Build.Id
 	bc, err := buildbucket.NewClient(ctx, bbHost)
 	if err != nil {
 		return nil, err
 	}
-	b, err := bc.GetResultDBInfo(ctx, bId)
+	b, err := bc.GetBuilderAndResultDBInfo(ctx, bId)
 	switch {
 	case err != nil:
 		return nil, err
 	case b.GetInfra().GetResultdb() == nil || b.Infra.Resultdb.GetInvocation() == "":
 		return nil, errors.Reason("build %s-%d not have ResultDB invocation", bbHost, bId).Err()
 	}
-	return b.Infra.Resultdb, nil
+	return b, nil
 }
