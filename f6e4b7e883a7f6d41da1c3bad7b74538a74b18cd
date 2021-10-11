@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5540d911_a5d39ac8",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-11T19:22:17Z",
+      "side": 1,
+      "message": "We already have inv for invocation name.",
+      "parentUuid": "af1b4ef3_8414956a",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 7
+      },
+      "revId": "f6e4b7e883a7f6d41da1c3bad7b74538a74b18cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec982b3d_582af705",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c34e92_c5fb49ac",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-11T19:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec982b3d_582af705",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "f6e4b7e883a7f6d41da1c3bad7b74538a74b18cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c729483_5c4301a6",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-10-10T23:20:11Z",
       "side": 1,
       "message": "nit: invName ?",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "f6e4b7e883a7f6d41da1c3bad7b74538a74b18cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53aa4d2b_8cd881ce",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-11T19:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c729483_5c4301a6",
       "range": {
         "startLine": 65,
         "startChar": 1,
