@@ -17,6 +17,7 @@ import (
 
 	"infra/appengine/weetbix/internal/buildbucket"
 	"infra/appengine/weetbix/internal/resultdb"
+	"infra/appengine/weetbix/internal/services/resultcollector"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
 )
 
@@ -78,6 +79,10 @@ func ingestTestResults(ctx context.Context, payload *taskspb.IngestTestResults) 
 	}
 
 	if err = createOrUpdateAnalyzedTestVariants(ctx, inv.Realm, builder, tvs); err != nil {
+		return err
+	}
+
+	if err = resultcollector.Schedule(ctx, inv, rdbHost, b.Builder.Builder, false, false); err != nil {
 		return err
 	}
 
