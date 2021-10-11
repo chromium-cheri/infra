@@ -8,6 +8,7 @@ package execs
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -67,4 +68,19 @@ func Run(ctx context.Context, name string, args *RunArgs, actionArgs []string) e
 func Exist(name string) bool {
 	_, ok := knownExecMap[name]
 	return ok
+}
+
+type ReadLine func(cmd string) (line string, err error)
+
+// GetReadLine returns a function that executes a command on a host
+// and returns the results as a single line.
+func (args RunArgs) GetReadLine(ctx context.Context, host string) ReadLine {
+	readLine := func(cmd string) (string, error) {
+		r := args.Access.Run(ctx, host, cmd)
+		if r.ExitCode != 0 {
+			return "", errors.Reason("read line: command %q completed with exit code %q", cmd, r.ExitCode).Err()
+		}
+		return strings.TrimSpace(r.Stdout), nil
+	}
+	return readLine
 }
