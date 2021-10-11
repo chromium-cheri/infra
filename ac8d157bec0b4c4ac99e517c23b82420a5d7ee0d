@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae2ddf5_4a16fc4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "not fully done as still think we need simplify the metrics creation",
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57facab1_87081f83",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "run_%s % r.planName",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bc40b0_01327464",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "can we find the way to not create it always and keep inside the NewMetric and only expect when it really different from now()?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1535c9d_861dfdca",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "what do you think about action_%s % actionName or something to make key more clear to say\n\noptions\naction:actionName\naction|actionName",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d56d6d_f150f678",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "sorry for strange ask: can we move it to the implementation?",
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8baa486_e42eab51",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-11T18:30:29Z",
+      "side": 1,
+      "message": "just idea to simplify and remove zeroCloser\n```\nvar a *karte.Action\ncloser :\u003d func(ctx context.Context, e error) {\n\tif m \u003d\u003d nil {\n\t\treturn\n\t}\n\tif a \u003d\u003d nil {\n\t\treturn\n\t}\n\t// TODO(gregorynisbet): Consider strategies for multiple fail reasons.\n\tif e !\u003d nil {\n\t\ta.FailReason \u003d e.Error()\n\t}\n\t_, err :\u003d m.Update(ctx, a)\n\tif err !\u003d nil {\n\t\tlog.Error(ctx, err.Error())\n\t}\n}\nif m \u003d\u003d nil {\n\treturn nil, closer\n}\nvar err error\na, err \u003d m.Create(ctx, action)\nif err !\u003d nil {\n\tlog.Error(ctx, err.Error())\n}\nreturn a, closer\n\n```",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
