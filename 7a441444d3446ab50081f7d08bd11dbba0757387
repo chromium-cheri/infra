@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116b1a57_4c895e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-10-11T19:00:56Z",
+      "side": 1,
+      "message": "It may depend on how the package will be used? waffles@, can you let us know?\nPS: we don\u0027t have any chromium/src 3pp builders for mac platform yet :(\n\nAlso, it seems that this 3pp package will have a new revision for every 3pp build. Will it be an issue for having tons of revisions in the CIPD?",
+      "parentUuid": "60512293_f37eb1be",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce1b317_354f9092",
