@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d377cc_3149c5b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-11T10:14:02Z",
+      "side": 1,
+      "message": "Otabek, this CL includes the changes we discussed, such as, the correct meaning of ServoTopology structure, and creating a new package for topology. \n\nThis CL is about the root servo, and the CL for topology will follow closely. This servo topology related CL will use the structure ServoTopology that the current CL has introduced, though it is empty at this time. ",
+      "revId": "2137a17b33b7e42ab61454e1287a19e085e59592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
