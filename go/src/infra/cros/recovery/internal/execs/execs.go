@@ -8,6 +8,7 @@ package execs
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -67,4 +68,24 @@ func Run(ctx context.Context, name string, args *RunArgs, actionArgs []string) e
 func Exist(name string) bool {
 	_, ok := knownExecMap[name]
 	return ok
+}
+
+// ReadLine defines the type for a function that will execute a
+// command on a host, and returns the result as a single line.
+type ReadLine func(context.Context, string) (string, error)
+
+// GetReadLine returns a function of type ReadLine that executes a
+// command on a host and returns the results as a single line. This
+// function defines the specific host on which the command will be
+// executed. Examples of such specific hosts can be the DUT, or the
+// servo-host etc.
+func (args RunArgs) GetReadLine(host string) ReadLine {
+	readLine := func(ctx context.Context, cmd string) (string, error) {
+		r := args.Access.Run(ctx, host, cmd)
+		if r.ExitCode != 0 {
+			return "", errors.Reason("read line: command %q completed with exit code %q", cmd, r.ExitCode).Err()
+		}
+		return strings.TrimSpace(r.Stdout), nil
+	}
+	return readLine
 }
