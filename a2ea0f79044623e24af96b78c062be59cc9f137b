@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8daab126_11f1ec50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-11T17:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76b1438_3859bed6",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "a2ea0f79044623e24af96b78c062be59cc9f137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2763cfbb_6c74aae3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-05T17:40:31Z",
       "side": 1,
       "message": "i think all test running parallel by default, is it?",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "a2ea0f79044623e24af96b78c062be59cc9f137b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4177926b_5c7136a1",
+        "filename": "go/src/infra/cros/recovery/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-11T17:21:29Z",
+      "side": 1,
+      "message": "Yes. Running in parallel is the default. I have found that it helps for debugging to see if the issue is still present when running the tests one at a time. Sometimes the reason for a test failure is two tests modifying the same shared thing in parallel.",
+      "parentUuid": "ba459156_e24fb5b0",
       "range": {
         "startLine": 17,
         "startChar": 15,
