@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5152f32_3a2d9fca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-11T19:47:59Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for the change about the ReadLine function-type. Can you kindly review this?\n\nI will update my other CLs to depend on this CL for ReadLine. \n\nThis change had been tested earlier when it was a part of the root-servo verifier CL. In the current CL, I have just separated it out, and have added more explicit docstrings. \n",
+      "revId": "1c6623ba0dde4ddccc807a9278524f55b8847a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
