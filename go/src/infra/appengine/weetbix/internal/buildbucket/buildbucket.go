@@ -54,13 +54,20 @@ func NewClient(ctx context.Context, host string) (*Client, error) {
 	}, nil
 }
 
-// GetResultDBInfo returns bbpb.Build which contains information about the resultdb
-// invocation.
-func (c *Client) GetResultDBInfo(ctx context.Context, bId int64) (*bbpb.Build, error) {
-	return c.client.GetBuild(ctx, &bbpb.GetBuildRequest{
-		Id: bId,
-		Fields: &field_mask.FieldMask{
-			Paths: []string{"infra.resultdb"},
+// GetBuild returns bbpb.Build for the request build id.
+func (c *Client) GetBuild(ctx context.Context, req *bbpb.GetBuildRequest) (*bbpb.Build, error) {
+	return c.client.GetBuild(ctx, req)
+}
+
+// GetBuilderAndResultDBInfo is a shortcut of GetBuild which returns bbpb.Build that
+// contains builder and information about the resultdb invocation.
+func (c *Client) GetBuilderAndResultDBInfo(ctx context.Context, bID int64) (*bbpb.Build, error) {
+	return c.GetBuild(ctx, &bbpb.GetBuildRequest{
+		Id: bID,
+		Mask: &bbpb.BuildMask{
+			Fields: &field_mask.FieldMask{
+				Paths: []string{"builder", "infra.resultdb"},
+			},
 		},
 	})
 }
