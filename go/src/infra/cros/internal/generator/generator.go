@@ -46,7 +46,8 @@ func CreateTestPlan(
 	unfilteredBbBuilds []*bbproto.Build,
 	gerritChanges []*bbproto.GerritChange,
 	changeRevs *gerrit.ChangeRevData,
-	repoToBranchToSrcRoot map[string]map[string]string) (*testplans.GenerateTestPlanResponse, error) {
+	repoToBranchToSrcRoot map[string]map[string]string,
+	buildTargetMapping map[string]string) (*testplans.GenerateTestPlanResponse, error) {
 	testPlan := &testplans.GenerateTestPlanResponse{}
 
 	// Match up the builds from the input to test requirements in the config.
@@ -96,7 +97,7 @@ perTargetTestReq:
 		onlyKeepSuites:   onlyKeepSuites,
 		additionalSuites: additionalSuites,
 	}
-	return createResponse(targetBuildResults, pruneResult, sfg)
+	return createResponse(targetBuildResults, pruneResult, sfg, buildTargetMapping)
 }
 
 func getOnlyKeepAllSuitesAndOneofSuites(targetBuildResults []buildResult, pruneResult *testPruneResult, boardPriorityList *testplans.BoardPriorityList) (map[string]bool, error) {
@@ -226,7 +227,8 @@ func getBuildTarget(bb *bbproto.Build) string {
 }
 
 // createResponse creates the final GenerateTestPlanResponse.
-func createResponse(targetBuildResults []buildResult, pruneResult *testPruneResult, sfg suitesForGroups) (*testplans.GenerateTestPlanResponse, error) {
+func createResponse(targetBuildResults []buildResult, pruneResult *testPruneResult,
+	sfg suitesForGroups, buildTargetMapping map[string]string) (*testplans.GenerateTestPlanResponse, error) {
 
 	resp := &testplans.GenerateTestPlanResponse{}
 	// loop over the merged (Buildbucket build, TargetTestRequirements).
@@ -254,6 +256,11 @@ func createResponse(targetBuildResults []buildResult, pruneResult *testPruneResu
 		}
 		pttr := tbr.perTargetTestReqs
 		bt := chromiumos.BuildTarget{Name: tbr.buildID.buildTarget}
+		if buildTargetMapping != nil {
+			if mappedTarget, ok := buildTargetMapping[tbr.buildID.buildTarget]; ok {
+				bt = chromiumos.BuildTarget{Name: mappedTarget}
+			}
+		}
 		tuc := &testplans.TestUnitCommon{BuildTarget: &bt, BuildPayload: bp, BuilderName: tbr.buildID.builderName}
 		criticalBuild := tbr.build.Critical != bbproto.Trinary_NO
 		if !criticalBuild {

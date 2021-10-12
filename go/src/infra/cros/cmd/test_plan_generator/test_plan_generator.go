@@ -146,7 +146,13 @@ func (c *getTestPlanRun) Run(a subcommands.Application, args []string, env subco
 		repoToSrcRoot = &repoToSrcRootMap
 	}
 
-	testPlan, err := generator.CreateTestPlan(testReqsConfig, sourceTreeConfig, boardPriorityList, bbBuilds, gerritChanges, changeRevs, *repoToSrcRoot)
+	buildTargetMapping, err := getBuildTargetMapping(req.BuildTargetMapping)
+	if err != nil {
+		log.Print(err)
+		return 10
+	}
+
+	testPlan, err := generator.CreateTestPlan(testReqsConfig, sourceTreeConfig, boardPriorityList, bbBuilds, gerritChanges, changeRevs, *repoToSrcRoot, buildTargetMapping)
 	if err != nil {
 		log.Printf("Error creating test plan:\n%v", err)
 		return 7
@@ -348,6 +354,15 @@ func (c *getTestPlanRun) getRepoToSourceRoot(gc *bbproto.GitilesCommit) (*map[st
 	}
 	return &repoToRemoteBranchToSrcRoot, nil
 }
+
+func getBuildTargetMapping(mappings []*testplans.BuildTargetMapping) map[string]string {
+	buildTargetMapping := map[string]string{}
+	for _, mapping := range mappings {
+		buildTargetMapping[mapping.BuilderBuildTarget] = mapping.TestBuildTarget
+	}
+	return buildTargetMapping
+}
+
 func (c *getTestPlanRun) writeOutput(tp *testplans.GenerateTestPlanResponse) error {
 	if len(c.outputJSON) > 0 {
 		marshal := &jsonpb.Marshaler{EmitDefaults: true, Indent: "  "}

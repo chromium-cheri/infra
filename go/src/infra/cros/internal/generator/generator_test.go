@@ -119,7 +119,7 @@ func TestCreateCombinedTestPlan_oneUnitSuccess(t *testing.T) {
 	chRevData := gerrit.GetChangeRevsForTest([]*gerrit.ChangeRev{})
 	repoToBranchToSrcRoot := map[string]map[string]string{"chromiumos/repo/name": {"refs/heads/master": "src/to/file"}}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -207,7 +207,7 @@ func TestCreateCombinedTestPlan_manyUnitSuccess(t *testing.T) {
 	repoToBranchToSrcRoot := map[string]map[string]string{"chromiumos/repo/name": {"refs/heads/master": "src/to/file"}}
 	gerritChanges := []*bbproto.GerritChange{
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2}}
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -321,7 +321,7 @@ func TestCreateCombinedTestPlan_successDespiteOneFailedBuilder(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -390,7 +390,7 @@ func TestCreateCombinedTestPlan_skipsUnnecessaryHardwareTest(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -469,7 +469,7 @@ func TestCreateCombinedTestPlan_doesOnlyTest(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -567,7 +567,7 @@ func TestCreateCombinedTestPlan_doesOnlyOneofTest(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, boardPriorityList, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, boardPriorityList, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -667,7 +667,7 @@ func TestCreateCombinedTestPlan_doesAddOneofTest(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, boardPriorityList, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, boardPriorityList, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -762,7 +762,7 @@ func TestCreateCombinedTestPlan_doesAlsoTest(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -861,7 +861,7 @@ func TestCreateCombinedTestPlan_fileExcludePattern(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -885,7 +885,7 @@ func TestCreateCombinedTestPlan_inputMissingTargetType(t *testing.T) {
 				}}}}
 	sourceTreeTestCfg := &testplans.SourceTreeTestCfg{}
 	bbBuilds := []*bbproto.Build{}
-	if _, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, &gerrit.ChangeRevData{}, map[string]map[string]string{}); err == nil {
+	if _, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, &gerrit.ChangeRevData{}, map[string]map[string]string{}, nil); err == nil {
 		t.Errorf("Expected an error to be returned")
 	}
 }
@@ -932,7 +932,7 @@ func TestCreateCombinedTestPlan_skipsPointlessBuild(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -954,7 +954,7 @@ func TestCreateTestPlan_succeedsOnNoBuildTarget(t *testing.T) {
 	chRevData := gerrit.GetChangeRevsForTest([]*gerrit.ChangeRev{})
 	repoToBranchToSrcRoot := map[string]map[string]string{}
 
-	_, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot)
+	_, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Errorf("expected no error, but got %v", err)
 	}
@@ -1003,7 +1003,7 @@ func TestCreateCombinedTestPlan_doesNotSkipNonCritical(t *testing.T) {
 		{Host: "test-review.googlesource.com", Change: 123, Patchset: 2},
 	}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, gerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
@@ -1061,12 +1061,73 @@ func TestCreateCombinedTestPlan_ignoresNonArtifactBuild(t *testing.T) {
 	chRevData := gerrit.GetChangeRevsForTest([]*gerrit.ChangeRev{})
 	repoToBranchToSrcRoot := map[string]map[string]string{"chromiumos/repo/name": {"refs/heads/master": "src/to/file"}}
 
-	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot)
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot, nil)
 	if err != nil {
 		t.Error(err)
 	}
 
 	expectedTestPlan := &testplans.GenerateTestPlanResponse{}
+	if diff := cmp.Diff(expectedTestPlan, actualTestPlan, protocmp.Transform()); diff != "" {
+		t.Errorf("CreateCombinedTestPlan bad result (-want/+got)\n%s", diff)
+	}
+}
+
+func TestCreateTestPlan_mappedBuildTargets(t *testing.T) {
+	kevinHWTestCfg := &testplans.HwTestCfg{HwTest: []*testplans.HwTestCfg_HwTest{
+		{
+			Common:          &testplans.TestSuiteCommon{},
+			Suite:           "HW kevin",
+			SkylabBoard:     "kev",
+			HwTestSuiteType: testplans.HwTestCfg_AUTOTEST,
+		},
+	}}
+	testReqs := &testplans.TargetTestRequirementsCfg{
+		PerTargetTestRequirements: []*testplans.PerTargetTestRequirements{
+			{
+				TargetCriteria: &testplans.TargetCriteria{
+					BuilderName: "kevin-kernelnext-release",
+					TargetType:  &testplans.TargetCriteria_BuildTarget{BuildTarget: "kevin-kernelnext"}},
+				HwTestCfg: kevinHWTestCfg,
+			},
+		},
+	}
+	sourceTreeTestCfg := &testplans.SourceTreeTestCfg{
+		SourceTestRules: []*testplans.SourceTestRules{
+			{
+				FilePattern:     &testplans.FilePattern{Pattern: "hw/tests/not/needed/here/**"},
+				SubtractiveRule: &testplans.SubtractiveRule{DisableHwTests: true},
+			},
+		}}
+	bbBuilds := []*bbproto.Build{
+		makeBuildbucketBuild("kevin-kernelnext", "kevin-kernelnext-release", bbproto.Status_SUCCESS, true),
+	}
+	chRevData := gerrit.GetChangeRevsForTest([]*gerrit.ChangeRev{})
+	repoToBranchToSrcRoot := map[string]map[string]string{"chromiumos/repo/name": {"refs/heads/master": "src/to/file"}}
+
+	buildTargetMapping := map[string]string{
+		"kevin-kernelnext": "kevin",
+	}
+
+	actualTestPlan, err := CreateTestPlan(testReqs, sourceTreeTestCfg, &testplans.BoardPriorityList{}, bbBuilds, emptyGerritChanges, chRevData, repoToBranchToSrcRoot, buildTargetMapping)
+	if err != nil {
+		t.Error(err)
+	}
+
+	expectedTestPlan := &testplans.GenerateTestPlanResponse{
+		HwTestUnits: []*testplans.HwTestUnit{
+			{
+				Common: &testplans.TestUnitCommon{
+					BuildPayload: &testplans.BuildPayload{
+						ArtifactsGsBucket: gsBucket,
+						ArtifactsGsPath:   gsPathPrefix + "kevin-kernelnext",
+						FilesByArtifact:   simpleFilesByArtifact(),
+					},
+					BuilderName: "kevin-kernelnext-release",
+					BuildTarget: &chromiumos.BuildTarget{Name: "kevin"}},
+				HwTestCfg: kevinHWTestCfg,
+			},
+		},
+	}
 	if diff := cmp.Diff(expectedTestPlan, actualTestPlan, protocmp.Transform()); diff != "" {
 		t.Errorf("CreateCombinedTestPlan bad result (-want/+got)\n%s", diff)
 	}
