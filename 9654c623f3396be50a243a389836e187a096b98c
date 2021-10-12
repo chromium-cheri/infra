@@ -85,6 +85,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35873b70_4e991fa7",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T07:41:09Z",
+      "side": 1,
+      "message": "Alright, I see. The end-to-end tests are definitely more important.\n\nIf you refactor the spanner code out, I think there may still be merit in writing a test over the read/insert method pair to check it roundtrips (this is something we have written for other entities in Weetbix and ResultDB and it is fairly straightforward to do) but I will leave to your judgement.",
+      "parentUuid": "b2114989_0c73a7c5",
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994d2188_e5c7b54a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T07:41:09Z",
+      "side": 1,
+      "message": "My preference would be to move the resultingester inserts as well, so that we keep the spanner code that reads and writes together. Feel free to address in a follow-up CL.\n\nWhen moving this insert code, the code may also benefit from defining a clear interface to access the data in Spanner (i.e. define a Verdict struct and let the Spanner code read and write that, and create that Verdict struct from your resultingester service).\n\nCurrently the business logic-related concerns (am I counting results correctly?) seems intertwined with Spanner API-related concerns (e.g. am I calling Spanner will all of the correct fields and types?), and this would be an opportunity to seperate those concerns.",
+      "parentUuid": "56c9c413_59e3e805",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 95
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bac6f189_9eecc8c4",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
         "patchSetId": 2
