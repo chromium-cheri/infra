@@ -1,0 +1,485 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714d32bf_2ce052ea",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "avoid plural for type name, ideas:\n\nimageInfo\nrepoInfo\nimageManifest",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 11
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6c1555_1e74849d",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "I think you want tag to manifest since it\u0027s a pointer.  Going through the index is redundant unless you\u0027re modifying the slice.",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2871b97_f377dc42",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "handle no tags case?",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984d67d8_d6ad2dc3",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "can be a bool named reverse to avoid an extra type with only one use",
+      "range": {
+        "startLine": 88,
+        "startChar": 40,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964857f2_b1bb2eed",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "use switch",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c892314a_c41d838f",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "suggest a helper function, e.g. removeFromSlice",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc9e8d7_c60c5ec5",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "What happens if add fails?  not transaction safe",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10f6e1f_a1ad02f1",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "Recommend using the string name rather than pointers as keys",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff848225_7601df30",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "don\u0027t need to init slice?",
+      "range": {
+        "startLine": 200,
+        "startChar": 5,
+        "endLine": 200,
+        "endChar": 21
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba321c59_1431a494",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "s//Put/\n\ncommonly used term, e.g. HTTP",
+      "range": {
+        "startLine": 206,
+        "startChar": 24,
+        "endLine": 206,
+        "endChar": 35
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af443fae_b06c60ff",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "Hard to read this file since it\u0027s backward.  Order of file should make it easy for reader, so top level things should come first (AppConfig should be first thing in file).\n\nIn books, table of contents comes first, not last.  In research, abstract comes first, etc.",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f01d7d_0ba8cca6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "Missing docstring and readme",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "950c46fa_661ff49c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "should exit non-zero",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b48e75_36833b7a",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "need docstring",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61abf4_76c6d7a5",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "Why YAML?  Would be simpler just coding the struct.\n\nWould be better to be configurable, but don\u0027t need it until then",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c23739_822f38ad",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "recommend pulling out this function",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a27de52_e4eb13bf",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "The multiple layers of passing data around is confusing.  Looks like it should just be one layer, config -\u003e AppConfig object",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 57
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f918f4cb_99fe77f3",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "x :\u003d NewFoo(), x.Apply() without arguments is weird\n\nThis partially contradicts the above comment, but it seems like what you want is something like:\n\n r :\u003d NewRepo(config)\n p :\u003d NewPolicy(config) // or TaggingConfig, TagPlan, etc\n p.Apply(r)",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd10b66_73e4d704",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "can be private?",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea12abd3_798572e7",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "What is a policy?  needs more docs\n\nI think policy should be matcher?",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52301fe_4e166c24",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "needs docstrings",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a463f2a9_26d2d410",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "s/tagsDefined/definedTags/\n\nBetter to just define in map\n\n blah \u003d map{\n   \"prod\": \u0026reservedTag{...}\n   \nIf you need the standalone vars (doesn\u0027t look like it):\n\n prod \u003d blah[\"prod\"]",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196796a0_e52bf445",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-12T22:10:52Z",
+      "side": 1,
+      "message": "can be private?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
