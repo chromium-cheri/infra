@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7da85d_de93ac15",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f0b028_f56d59ff",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1783ffc6_f332f3d1",
@@ -104,6 +128,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea995e1_4797dced",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6eade59_97a18580",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa88687_0a3ac92e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1783ffc6_f332f3d1",
+      "range": {
+        "startLine": 171,
+        "startChar": 23,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbcdf672_aa7519d5",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-10-12T02:11:48Z",
       "side": 1,
       "message": "i do not see why we need as we have separate package.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47cef10_4c436bca",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Sure.\n\nInitially I had thought that this structure will serve similar purpose as this: \"http://cs/chromeos_public/src/third_party/labpack/files/server/cros/servo/topology/servo_topology.py?l\u003d233\"\n\nHowever, clearly this structure is not needed for this CL. I have removed it here. Later, I will revisit this if this structure is needed.",
+      "parentUuid": "bbcdf672_aa7519d5",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -144,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59af33ca_32ef31bb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Sure, I made this change. \n\nI am normally biased towards raising explicit errors and failing, but I don\u0027t have a strong opinion about it. \n\nI realized that after making this change, the code in calling function got simplified. \n\nI will also make the corresponding change while converting vidPid to servo type, since now it can be unavailable in the ConnectedServo structure.",
+      "parentUuid": "1cd8f901_95e963b0",
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f2615fd_fbecff3a",
@@ -157,6 +271,30 @@
       "writtenOn": "2021-10-12T02:11:48Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe7ca2d_f9438d57",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2615fd_fbecff3a",
       "range": {
         "startLine": 146,
         "startChar": 1,
@@ -190,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7de63a_25a136a7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a2254f_8fc6e3b6",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 161,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b51e4a8_d4598601",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-10-12T02:11:48Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d235a6f9_dd2b368f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b51e4a8_d4598601",
       "range": {
         "startLine": 175,
         "startChar": 1,
@@ -230,6 +416,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee96010_65c40a7c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25175d67_c21beae8",
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7042f384_da8252ba",
@@ -243,6 +447,30 @@
       "writtenOn": "2021-10-12T02:11:48Z",
       "side": 1,
       "message": "sorry for naming\n```\nfunc (c *ConnectedServo) Type() string {\n// if vidPid has been obtained without any error, it will never be\n// an empty string. So we don\u0027t need to handle the case of empty\n// vidPid here.\nc.deviceType, ok \u003d vidPidServoTypes[c.vidPid]\nif !ok {\n\treturn \"\", errors.Reason(\"type: unknown %q type\", c.vidPid).Err()\n}\nreturn c.deviceType, nil\n}\n```",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2ee674_f62841d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-12T08:14:44Z",
+      "side": 1,
+      "message": "Now, c.vidPid can be empty because we allow that at in the method readDeviceInfo. So an additional check is required. I have changed this method except for the name change. \n\n\"Type\" seems very close to the reserved word \"type\". \n\nPlease let me know if you strongly feel that the current method name here needs to changed, and I will find an alternate name.",
+      "parentUuid": "7042f384_da8252ba",
       "range": {
         "startLine": 213,
         "startChar": 1,
