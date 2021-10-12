@@ -50,6 +50,24 @@
       "message": "I think a TL;DR: \n\n  [this dir]:                     gae.py upload -A cr-buildbucket{,-dev}\n  [luci-go/buildbucket/frontend]: gae.py upload default-go -A cr-buildbucket{,-dev}\n  \nWould also be helpful.\n\nI think that currently the python version is auto-deployed on -dev, too?",
       "revId": "d65bb690d85a0088865c5b97e1d469482613fbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6413e8_9c02431a",
+        "filename": "appengine/cr-buildbucket/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-12T22:34:02Z",
+      "side": 1,
+      "message": "Done, and yes.",
+      "parentUuid": "5ea3fc7a_7c512ba9",
+      "revId": "d65bb690d85a0088865c5b97e1d469482613fbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
