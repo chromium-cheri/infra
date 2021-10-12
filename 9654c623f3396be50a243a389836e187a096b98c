@@ -43,6 +43,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c9c413_59e3e805",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T05:41:49Z",
+      "side": 1,
+      "message": "Actually... Current structure matches resultingester.\n\nWith that said, I don\u0027t have strong opinion on either structure:\n- putting it here: resultcollector is the only place to insert verdict rows\n- putting it in internal/verdicts: to keep logic of read/write verdict spanner data together.",
+      "parentUuid": "1ade12d9_2e429782",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 95
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2114989_0c73a7c5",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T05:41:49Z",
+      "side": 1,
+      "message": "Oh I forgot to mention: I don\u0027t have separate tests for this method, instead I have end-to-end tests in https://chromium-review.googlesource.com/c/infra/infra/+/3210955",
+      "parentUuid": "8b0112af_619488d7",
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bac6f189_9eecc8c4",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
         "patchSetId": 2
@@ -77,6 +119,30 @@
       "writtenOn": "2021-10-12T05:31:01Z",
       "side": 1,
       "message": "+1 to two methods",
+      "parentUuid": "bac6f189_9eecc8c4",
+      "range": {
+        "startLine": 80,
+        "startChar": 41,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613f3d42_c7f7ce21",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T05:41:49Z",
+      "side": 1,
+      "message": "naming added. I don\u0027t want to split the function though, because that means we\u0027ll iterate the results twice",
       "parentUuid": "bac6f189_9eecc8c4",
       "range": {
         "startLine": 80,

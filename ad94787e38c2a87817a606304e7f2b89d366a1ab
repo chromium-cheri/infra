@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d61a5ab_3ecc6422",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T05:41:49Z",
+      "side": 1,
+      "message": "because we got the inv originally from ResultDB, so the name should be valid.",
+      "parentUuid": "eb63e7d4_8248965f",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "ad94787e38c2a87817a606304e7f2b89d366a1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61cc8d77_fa5a9652",
         "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-12T05:31:01Z",
       "side": 1,
       "message": "I would prefer to follow the value, ok pattern go usually uses rather than run the risk of null pointers.\n\nIf you really want to do it this way, please document it in a function comment.",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "ad94787e38c2a87817a606304e7f2b89d366a1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833cbd66_6d2defb8",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T05:41:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the value, ok pattern applies here? The insertVerdict function returns one spanner Mutation.",
+      "parentUuid": "61cc8d77_fa5a9652",
       "range": {
         "startLine": 60,
         "startChar": 9,
