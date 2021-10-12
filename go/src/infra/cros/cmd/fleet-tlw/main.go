@@ -22,6 +22,7 @@ var (
 	ufsService      = flag.String("ufs-service", "ufs.api.cr.dev", "Host of the UFS service")
 	svcAcctJSONPath = flag.String("service-account-json", "", "Path to JSON file with service account credentials to use")
 	proxySSHKey     = flag.String("proxy-ssh-key", "", "Path to SSH key for SSH proxy servers (no auth for ExposePortToDut Proxy Mode if unset)")
+	proxyPort       = flag.String("proxy-port", "2222", "Port SSH proxy servers listen to")
 )
 
 func main() {

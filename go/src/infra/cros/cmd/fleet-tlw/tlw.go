@@ -150,7 +150,7 @@ func (s *tlwServer) exposePortUsingProxy(dutAddr, localService string) (string, 
 	if err != nil {
 		return "", 0, err
 	}
-	remoteDeviceClient, err := s.proxyPool.Get(net.JoinHostPort(proxyServerIP, "2222"))
+	remoteDeviceClient, err := s.proxyPool.Get(net.JoinHostPort(proxyServerIP, *proxyPort))
 	if err != nil {
 		return "", 0, err
 	}
