@@ -22,6 +22,30 @@
       },
       "revId": "bc83356289c427dcaf3faf3ce34f69acf16da12c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b14942a_a9c58fe4",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T02:21:57Z",
+      "side": 1,
+      "message": "The value here indicates the difference between the high and low-water marks that hysteresis should ignore, expressed as a percentage increase (i.e. high-value/low-value * 100%). I have updated the comment to make this clearer.\n\nIf we were talking about percentage decreases, 100 would be a sensible limit value. However, percentage increases (what this quantity is expressing) are unbounded. To avoid numeric issues, I\u0027ve just picked 1,000 as an (arbitrary) limit.",
+      "parentUuid": "4a47ef71_9fc988a3",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "bc83356289c427dcaf3faf3ce34f69acf16da12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
