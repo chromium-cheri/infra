@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1e3550_6ad5dad9",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-12T23:34:02Z",
+      "side": 1,
+      "message": "Use flag.Int instead.",
+      "range": {
+        "startLine": 25,
+        "startChar": 19,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "839db57c6483f937c07b19eff53d98dc1ea314ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2deaba9e_be5887fa",
+        "filename": "go/src/infra/cros/cmd/fleet-tlw/tlw.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-12T23:34:02Z",
+      "side": 1,
+      "message": "We could define proxyPort as a field of tlwServer to avoid using global var here.\n\nIn order to add a new filed, you need to change the fleetTLWBuilder which defined in session.go, IIRC.",
+      "range": {
+        "startLine": 153,
+        "startChar": 77,
+        "endLine": 153,
+        "endChar": 86
+      },
+      "revId": "839db57c6483f937c07b19eff53d98dc1ea314ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
