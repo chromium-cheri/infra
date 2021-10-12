@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e767178f_34a44d3b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:30:23Z",
+      "side": 1,
+      "message": "Would you like me to add this when I work on finalizing the config.go plan?",
+      "parentUuid": "85ab5b1d_62bad653",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff98ca58_ded0fb05",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 1
@@ -178,6 +196,30 @@
       "side": 1,
       "message": "it happening always with or without error. https://www.w3schools.com/python/python_try_except.asp",
       "parentUuid": "378a89b7_ff430fbd",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ac12a6_7268c19f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:30:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25736519_bb28f5f6",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -424,6 +466,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049cb769_32bfc3b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feedb1c9_339ba3f6",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 62
+      },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1926333f_f18bf94a",
@@ -467,6 +533,24 @@
         "endLine": 105,
         "endChar": 66
       },
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe14cd2_15895b92",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7ca6e7_c165dc67",
       "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
