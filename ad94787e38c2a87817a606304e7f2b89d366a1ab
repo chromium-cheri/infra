@@ -117,6 +117,30 @@
       },
       "revId": "ad94787e38c2a87817a606304e7f2b89d366a1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad596b4_79841e5e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T20:57:29Z",
+      "side": 1,
+      "message": "Because we write all mutations at once.",
+      "parentUuid": "142f5f11_38ecce1e",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "ad94787e38c2a87817a606304e7f2b89d366a1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

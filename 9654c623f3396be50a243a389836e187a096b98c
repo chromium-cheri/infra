@@ -125,6 +125,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3031ccf_1090e850",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T20:57:29Z",
+      "side": 1,
+      "message": "As mentioned above, I\u0027ll keep the code unmoved and not adding unit tests for write separately.",
+      "parentUuid": "35873b70_4e991fa7",
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e946130f_5816f48f",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/verdicts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T20:57:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s beneficial of using a Verdict struct for writing: that means 2 step conversions (inv+tv -\u003e Verdict -\u003e spanner mutation), instead of one conversion (inv+tv -\u003e spanner mutation).\n\nI\u0027d like to move things faster so I\u0027ll keep the code as it is. Any refactoring can be done in the future.",
+      "parentUuid": "994d2188_e5c7b54a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 95
+      },
+      "revId": "9654c623f3396be50a243a389836e187a096b98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bac6f189_9eecc8c4",
