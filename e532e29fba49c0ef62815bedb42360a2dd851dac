@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "934bd027_7e03d7ca",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/collect_test_results.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T23:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcec6d03_ff94ce58",
+      "range": {
+        "startLine": 135,
+        "startChar": 33,
+        "endLine": 135,
+        "endChar": 40
+      },
+      "revId": "e532e29fba49c0ef62815bedb42360a2dd851dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79fc78ac_b193d382",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-12T07:29:54Z",
       "side": 1,
       "message": "In conjunction with \nhttps://chromium-review.googlesource.com/c/infra/infra/+/3210953/comments/8b0112af_619488d7\nI would encourage this Spanner code to be extracted and moved (along with the verdict struct defined in this file).",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 33
+      },
+      "revId": "e532e29fba49c0ef62815bedb42360a2dd851dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbea788_d3631149",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/collect_test_results_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T23:35:28Z",
+      "side": 1,
+      "message": "Actually, so far there\u0027s no use case of reading a whole Verdicts row yet. When there\u0027s such use case, I could update this test then.",
+      "parentUuid": "79fc78ac_b193d382",
       "range": {
         "startLine": 173,
         "startChar": 2,
