@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa3d717_ffeeeb3a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/collect_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T00:58:06Z",
+      "side": 1,
+      "message": "nit: Prefer just \"RegisterTaskClass()\" as the \"CollectTestResults\" duplicates the package name",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "c92c9b6f9127de4f07dc9d0d32c226bf721f984b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
