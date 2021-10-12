@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b433b3f_9b7b4a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2246b7_1e48106e",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "maybe: retrieves the bbpb.Build matching the given request? (couldn\u0027t see the \"build id\" the comment was alluding to).",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b696145e_113d26fa",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "nit: for?",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be5dfc9_517343db",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "nit: the?",
+      "range": {
+        "startLine": 62,
+        "startChar": 68,
+        "endLine": 62,
+        "endChar": 69
+      },
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd65516_51f1a080",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "nit: \"id\" is probably sufficient as this is in the buildbucket package.",
+      "range": {
+        "startLine": 64,
+        "startChar": 64,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a2e91f_79d85718",
+        "filename": "go/src/infra/appengine/weetbix/internal/buildbucket/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T06:57:57Z",
+      "side": 1,
+      "message": "maybe GetBuildWithBuilderAndRDBInfo?",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "aa12fba1722bf3ec0db29a65c381ccd3983e384b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
