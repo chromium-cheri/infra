@@ -5,13 +5,14 @@
 from contextlib import contextmanager
 import collections
 import mock
+import six
 import time
 
 # appengine sdk is supposed to be on the path.
-import dev_appserver
-dev_appserver.fix_sys_path()
+if six.PY2:
+  import dev_appserver
+  dev_appserver.fix_sys_path()
 
-import endpoints
 from google.appengine.api import oauth
 from google.appengine.api import urlfetch
 from google.appengine.ext import ndb
@@ -135,6 +136,7 @@ class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
       overwrite=True)
 
   def mock_endpoints_user(self, user_id='', is_admin=False):
+    import endpoints
     self.mock(endpoints, 'get_current_user', lambda: user_id)
     self.mock(oauth, 'is_current_user_admin', lambda _: is_admin)
 
@@ -226,6 +228,7 @@ class EndpointsTestCase(AppengineTestCase):  # pragma: no cover
   @property
   def app_module(self):
     """WSGI module that wraps the API class, used by AppengineTestCase."""
+    import endpoints
     return endpoints.api_server([self.api_service_cls], restricted=False)
 
   def call_api(self, method, body=None, status=None):
