@@ -22,6 +22,30 @@
       },
       "revId": "c92c9b6f9127de4f07dc9d0d32c226bf721f984b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fb6e07_85e99e1b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/collect_test_results.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-12T01:02:02Z",
+      "side": 1,
+      "message": "Done. Also updated RegisterResultIngestionTasksClass",
+      "parentUuid": "4aa3d717_ffeeeb3a",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "c92c9b6f9127de4f07dc9d0d32c226bf721f984b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
