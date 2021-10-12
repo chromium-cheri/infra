@@ -96,8 +96,9 @@ type uploadRun struct {
 
 type packageRun struct {
 	commonFlags
-	xcodePath string
-	outputDir string
+	skipRefTag bool
+	xcodePath  string
+	outputDir  string
 }
 
 type uploadRuntimeRun struct {
@@ -208,6 +209,7 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 		cipdPackagePrefix:  c.cipdPackagePrefix,
 		serviceAccountJSON: "",
 		outputDir:          c.outputDir,
+		skipRefTag:         c.skipRefTag,
 	}
 	if err := packageRuntimeAndXcode(ctx, packageRuntimeAndXcodeArgs); err != nil {
 		errors.Log(ctx, err)
@@ -319,6 +321,7 @@ func packageFlagVars(c *packageRun) {
 	commonFlagVars(&c.commonFlags)
 	c.Flags.StringVar(&c.xcodePath, "xcode-path", "", "Path to Xcode.app to be uploaded. (required)")
 	c.Flags.StringVar(&c.outputDir, "output-dir", "", "Path to drop created CIPD packages. (required)")
+	c.Flags.BoolVar(&c.skipRefTag, "skip-ref-tag", false, "Whether to skip attaching CIPD tags or refs for Xcode packages to be uploaded.")
 }
 
 func uploadRuntimeFlagVars(c *uploadRuntimeRun) {
