@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1045efc1_0645af2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2021-10-12T22:19:41Z",
+      "side": 1,
+      "message": "Is this sufficient information? It\u0027s basically just \"here\u0027s the right place to `gae.py upload` from\". I\u0027ll assume that anyone deploying a LUCI service knows the rest.",
+      "revId": "d65bb690d85a0088865c5b97e1d469482613fbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
