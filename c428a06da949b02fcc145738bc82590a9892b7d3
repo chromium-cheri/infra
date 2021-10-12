@@ -16,6 +16,241 @@
       "message": "Otabek, I have addressed the review comments. This has also been tested. Can you kindly review this? ",
       "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eff15b_bf9785c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "not sure if i missed something, sorry for late review",
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f0b028_f56d59ff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "why do you need declare them separate and not just use `:\u003d` in line 171?",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1783ffc6_f332f3d1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "the idea was to remove `var servoTopology ServoTopology` and use only `topology.GetRootServo()`. I think we do not need ServoTopology struct here?",
+      "range": {
+        "startLine": 171,
+        "startChar": 23,
+        "endLine": 171,
+        "endChar": 49
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6eade59_97a18580",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "rootServo?",
+      "range": {
+        "startLine": 171,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 15
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbcdf672_aa7519d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "i do not see why we need as we have separate package.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd8f901_95e963b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "wonder if we need mostly ignore errors of reading the file info (just log them) like we did https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/cros/servo/topology/servo_topology.py;l\u003d414 and then return the instance as it is.\n\nProbably the same when we return none can be raised as error as we know that info incorrect and we do not read them.",
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2615fd_fbecff3a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a2254f_8fc6e3b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 160,
+        "startChar": 1,
+        "endLine": 161,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b51e4a8_d4598601",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 14
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25175d67_c21beae8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "looking to all function up like we need one function\n```\nfunc readServoFs(ctx context.Context, runner execs.Runner, servoPath, filename string) (string, error){\n  fullPath :\u003d filepath.Join(servoPath, filename)\n  v, err :\u003d runner(ctx, fmt.Sprintf(fileCatCmd, fullPath))\n  if err !\u003d nil {\n\treturn \"\", errors.Annotate(err, \"read servo file %s\", fullPath).Err()\n  }\n  // no need to check empty string here as to have empty value is ok here.\n  return v, nil\n}\n\nthen we can use it upper\n\nfunc fsReadVidPid(ctx context.Context, runner execs.Runner, servoPath string) (string, error) {\n        vid, err :\u003d readServoFs(ctx, runner, servoPath, vendorIdFileName)\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"fs read vid pid: could not read %q\", vidPath).Err()\n\t}\n        pid, err :\u003d readServoFs(ctx, runner, servoPath, productIdFileName)\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"fs read vid pid: could not read%q\", vidPath).Err()\n\t}\n\treturn fmt.Sprintf(\"%s:%s\", vid, pid), nil\n}\n\n\n//hubPath is read at the beginning. for this CL we can set it as empty string,\nfunc readDeviceInfo(ctx context.Context, runner execs.Runner, devicePath, hubPath string) (servo *ConnectedServo, err error) {\n\tservo \u003d \u0026ConnectedServo{\n\t\tpath: devicePath,\n\t\thubPath: hubPath,\n\t}\n\tif *servo.vidPid, err \u003d fsReadVidPid(ctx, runner, servo.path); err !\u003d nil {\n\t        log.Debug(ctx, \"Read device info: %s\", err)\n\t}\n\tif _, err :\u003d servo.Type(); err !\u003d nil {\n\t     // type is critical as we can have different devices which we do not support.\n\t     return nil,  errors.Annotate(\"read device info\").Err()\n\t}\n\tif *servo.serial, err \u003d readServoFs(ctx, runner, servo.path, serialNumberFileName); err !\u003d nil {\n\t\tlog.Debug(ctx, \"Read device info: %s\"err)\n\t}\n\tif *servo.version, err \u003d readServoFs(ctx, runner, servo.path, configurationFileName); err !\u003d nil {\n\t\tlog.Debug(ctx, \"Read device info: %s\", err)\n\t}\n\tif servo.product, err \u003d readServoFs(ctx, runner, servo.path, servoProductPath); err !\u003d nil {\n\t\tlog.Debug(ctx, \"Read device info: %s\", err)\n\t}\n\tlog.Debug(ctx, \"Read Device Info: %s\", servo.String())\n\treturn servo, nil\n}\n\n```",
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7042f384_da8252ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-12T02:11:48Z",
+      "side": 1,
+      "message": "sorry for naming\n```\nfunc (c *ConnectedServo) Type() string {\n// if vidPid has been obtained without any error, it will never be\n// an empty string. So we don\u0027t need to handle the case of empty\n// vidPid here.\nc.deviceType, ok \u003d vidPidServoTypes[c.vidPid]\nif !ok {\n\treturn \"\", errors.Reason(\"type: unknown %q type\", c.vidPid).Err()\n}\nreturn c.deviceType, nil\n}\n```",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 22
+      },
+      "revId": "c428a06da949b02fcc145738bc82590a9892b7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
