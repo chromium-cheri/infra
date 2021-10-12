@@ -249,6 +249,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72e84a5_66605415",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultcollector/collect_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T07:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be51ed90_ba86a71d",
+      "revId": "524cdb4987c0664fc8e97ad71b2c7d26c4d41a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f1d832_91c1b6db",
