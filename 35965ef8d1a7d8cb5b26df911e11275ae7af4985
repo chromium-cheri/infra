@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dc9bfa_f42c3147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T07:00:15Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "35965ef8d1a7d8cb5b26df911e11275ae7af4985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d355907_af509aca",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-12T07:00:15Z",
+      "side": 1,
+      "message": "nit: can you assign these to variables before you pass them so we can see what they mean?\n\ni.e.. \n```\noptionA :\u003d false\noptionB :\u003d false\nif err :\u003d resultcollector.Schedule(..., optionA, optionB); err !\u003d nil {\n ...\n}\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 73,
+        "endLine": 85,
+        "endChar": 85
+      },
+      "revId": "35965ef8d1a7d8cb5b26df911e11275ae7af4985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
