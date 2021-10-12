@@ -106,6 +106,24 @@
       "parentUuid": "8b4c0941_29dff228",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838f9779_f7a11c3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-12T18:17:20Z",
+      "side": 1,
+      "message": "I still can\u0027t get any data.\n\nFor GCE bots, e.g. [1], even it\u0027s using the latest image chrome-bionic-21101100-0fb17f09d8b which should be generated on 2021-10-11, the sysmon is old. Seems the sysmon is packed into image and it doesn\u0027t distinguish between canary noes.\n\nFor non-GCE bots, e.g. [2], the sysmon is up-to-date, and seems it\u0027s sending metrics to tsmon:\n[D2021-10-12T11:02:31.736273-07:00 21208 0 http.go:62] tsmon: sent 150 cells in 76.788555ms\nbut non of the corresponding /chrome/infra/* metrics could be found in http://qe/\n\n\nI really want to test and verify the change before deploy to prod, but stucked by getting data from canary nodes.\n\n[1] https://chrome-swarming.appspot.com/bot?id\u003dluci-flex-internal-ci-bionic-3-246i\n[2] https://chrome-swarming.appspot.com/bot?id\u003dbuild189-m7",
+      "parentUuid": "648219c7_a5db2687",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
