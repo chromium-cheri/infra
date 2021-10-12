@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8f5a3e_97b2abb8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "002713c7_327141fd",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f9b854c_acef497e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "please provide as param",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 44
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e55123_229acba1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f9b854c_acef497e",
       "range": {
         "startLine": 51,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd3fa9b_31606cf7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f74ecc6_9b7d6491",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c33dd834_4e50206c",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "extractStorageType, i think go try to avoid the words get/set and tell what exactly is happening in the function.",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50697d6f_6b44ba82",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33dd834_4e50206c",
       "range": {
         "startLine": 104,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c87700_ae65e4b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1a978c2_f73d2ab8",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0229e5ff_b779ac85",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "critical. sorry they are my typos",
+      "range": {
+        "startLine": 164,
+        "startChar": 25,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc797528_d389b5b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0229e5ff_b779ac85",
       "range": {
         "startLine": 164,
         "startChar": 25,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb752f28_7de72c93",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed46b741_2e15db44",
+      "range": {
+        "startLine": 169,
+        "startChar": 25,
+        "endLine": 169,
+        "endChar": 33
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65ddbba6_5e3604bd",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "sorry that was my typo in old code. i think it should be mmcFailLifeGlob",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 186,
+        "endChar": 15
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "563b5262_29f30bf9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65ddbba6_5e3604bd",
       "range": {
         "startLine": 186,
         "startChar": 1,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ab018c_569c58c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc14886_f4c442ac",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 13
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41c4a36_46366504",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 6
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b023f3bd_ebe234dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41c4a36_46366504",
       "range": {
         "startLine": 210,
         "startChar": 2,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f837b42_64976413",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1ab5b1f_5e669ca1",
+      "range": {
+        "startLine": 220,
+        "startChar": 15,
+        "endLine": 220,
+        "endChar": 16
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0111f40_2f63204a",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "please get error and print it with value you try to parse",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 15
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cfd804_5c8ce6a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0111f40_2f63204a",
       "range": {
         "startLine": 232,
         "startChar": 14,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86acea9d_f3185ce8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00e4f557_0d3659be",
+      "range": {
+        "startLine": 245,
+        "startChar": 3,
+        "endLine": 245,
+        "endChar": 7
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0c9659_91034c70",
@@ -313,6 +625,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "please add print the value in the debug logs",
+      "range": {
+        "startLine": 280,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c999682_91b1ceec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db0c9659_91034c70",
       "range": {
         "startLine": 280,
         "startChar": 4,
@@ -346,6 +682,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb637cc_547dcbc7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a972661_965e6fa1",
+      "range": {
+        "startLine": 288,
+        "startChar": 33,
+        "endLine": 288,
+        "endChar": 34
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2080d413_aea59c6b",
@@ -359,6 +719,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "regexpSubmatchMap, regexpSubmatchAsMap or regexpSubmatchtoMap?",
+      "range": {
+        "startLine": 290,
+        "startChar": 5,
+        "endLine": 290,
+        "endChar": 27
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f19de2_52605707",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2080d413_aea59c6b",
       "range": {
         "startLine": 290,
         "startChar": 5,
@@ -409,6 +793,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a565306d_daa31ef3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "153597f1_8a35a42a",
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82ba845_e4dc6d19",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "I did the Convey testing because I see that in the recovery.go, you did a little bit of mixture between Convey and table testing.\n\nWhat is a good thumb of rule to determine whether a test is table testing preferred or Convey Testing preferred?\n\nIf it is just a matter of length of the code, then do you want me to convert all of these tests in this file into table testing?",
+      "parentUuid": "7a63e566_06b64134",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff84f176_a174aeb8",
@@ -428,6 +854,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3775944_300cf254",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "I think the this case it will be the same as \"...TYP_B\" since the original code in python will not work because:\n1. the regular expression\u0027s submatch: \"param\" will not refer to \"A\" or \"B\", it will match this: \"DEVICE_LIFE_TIME_EST_TYP_A\"\n2. In the original code, it is checking whether it is equal to \"a\" or \"b\", not checking whether it is \"A\" or \"B\". Didn\u0027t do the toLowerCase() operation.\n\nI can fix it and make it grab \"A\" or \"B\" and compare it with \"A\" or \"B\", is that ok?",
+      "parentUuid": "ff84f176_a174aeb8",
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6e89ba5_6780e0c7",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart_test.go",
         "patchSetId": 2
@@ -439,6 +883,24 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "please add one more test for \"Percentage Used:         0%\"",
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "707ec331_9cbe16a0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6e89ba5_6780e0c7",
       "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -468,6 +930,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71c88e73_f844c5e1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Are you suggesting we only used tlw.HardwareState in all of the occurance in this whole cl?",
+      "parentUuid": "1daffe63_86cb8b25",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aefdadd4_401e730e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
         "patchSetId": 2
@@ -479,6 +965,30 @@
       "writtenOn": "2021-10-08T18:22:49Z",
       "side": 1,
       "message": "`cros_audit_storage_smart` based on the plan?",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e80d1f_ffbd19d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:03:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aefdadd4_401e730e",
       "range": {
         "startLine": 50,
         "startChar": 17,
