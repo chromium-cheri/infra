@@ -16,6 +16,24 @@
       "message": "wonder if we masking error here.\nfor example if enabled is present and has value false but some other field is mssing we can skip everything when we need raise error. \n\nlet write it close to original logic to be sure.",
       "revId": "55e61a2e11b5455240064160f38a83864cebbf7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9801547e_a1411871",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/tpm_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-12T05:48:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5f37bf3_2af71e7e",
+      "revId": "55e61a2e11b5455240064160f38a83864cebbf7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
