@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17c180c3_0d121f44",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T22:57:41Z",
+      "side": 1,
+      "message": "Do we need to include the bug system here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bedd1262_815bb864",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
         "patchSetId": 2
@@ -226,6 +249,29 @@
         "startChar": 7,
         "endLine": 87,
         "endChar": 33
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7cc0be_9f812250",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T22:57:41Z",
+      "side": 1,
+      "message": "I wonder if we should mention the task host here. I mean it could be swarming or rbe, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 16
       },
       "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
