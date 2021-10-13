@@ -11,9 +11,11 @@ from PB.recipes.infra.windows_image_builder import sources
 
 from recipe_engine.post_process import DropExpectation, StatusFailure
 from recipe_engine.post_process import StatusSuccess, StepCommandRE
+from RECIPE_MODULES.infra.windows_scripts_executor import test_helper as t
 
 DEPS = [
     'windows_scripts_executor',
+    'recipe_engine/path',
     'recipe_engine/properties',
     'recipe_engine/platform',
     'recipe_engine/json',
@@ -22,38 +24,22 @@ DEPS = [
 PROPERTIES = wib.Image
 
 
-def RunSteps(api, image):
-  api.windows_scripts_executor.module_init()
-  # Test pin and download cipd pkgs
-  api.windows_scripts_executor.pin_wib_config(image)
-  api.windows_scripts_executor.download_wib_artifacts(image)
+def RunSteps(api, config):
+  api.windows_scripts_executor.init(config)
+  api.windows_scripts_executor.pin_available_sources()
+  api.windows_scripts_executor.gen_cannonical_configs(config)
+  api.path.mock_add_paths(
+      '[CACHE]\\CIPDPkgs\\resolved-instance_id-of-latest----------' +
+      '\\infra\\files\\cipd-1\\windows-amd64')
+  api.path.mock_add_paths(
+      '[CACHE]\\CIPDPkgs\\resolved-instance_id-of-latest----------' +
+      '\\infra\\files\\cipd-2\\windows-amd64')
+  api.windows_scripts_executor.download_available_packages()
+  api.windows_scripts_executor.execute_config(config)
+  api.path.mock_add_paths('[CACHE]\\WinPEImage\\media\\sources\\boot.wim')
 
 
 def GenTests(api):
-  PIN_CIPD_1_PASS = api.step_data(
-      'Pin all the cipd packages.cipd describe ' +
-      'infra/files/cipd-1/windows-amd64',
-      stdout=api.json.output({
-          'result': {
-              'pin': {
-                  'instance_id': 'cipd-1-instance-pin',
-                  'package': 'infra/files/cipd-1/windows-amd64'
-              },
-          }
-      }))
-
-  PIN_CIPD_2_PASS = api.step_data(
-      'Pin all the cipd packages.cipd describe ' +
-      'infra/files/cipd-2/windows-amd64',
-      stdout=api.json.output({
-          'result': {
-              'pin': {
-                  'instance_id': 'cipd-2-instance-pin',
-                  'package': 'infra/files/cipd-2/windows-amd64'
-              },
-          }
-      }))
-
   ACTION_ADD_CIPD_1 = common.Action(
       add_file=common.AddFile(
           name='add cipd-1',
@@ -78,54 +64,42 @@ def GenTests(api):
           dst='Windows\\Users\\',
       ))
 
-  yield (
-      api.test('Test cipd pin and download package', api.platform('win', 64)) +
-      api.properties(
-          wib.Image(
-              name='cipd-test',
-              arch=wib.ARCH_X86,
-              customizations=[
-                  wib.Customization(
-                      offline_winpe_customization=winpe
-                      .OfflineWinPECustomization(
-                          name='offline_winpe',
-                          offline_customization=[
-                              common.OfflineAction(
-                                  name='add files', actions=[ACTION_ADD_CIPD_1])
-                          ]))
-              ])) + api.post_process(StatusSuccess) +
-      api.post_process(DropExpectation))
+  image = 'cipd_test'
+  customization = 'cipd_add_file'
+  key = '835663538df204d1d6ba072b185850ba502e4520fddbfe2262562596511368af'
+
+  yield (api.test('Test cipd pin and download package', api.platform(
+      'win', 64)) + api.properties(
+          t.WPE_IMAGE(image, wib.ARCH_X86, customization, 'add pkg from cipd',
+                      [ACTION_ADD_CIPD_1])) +
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, 'x86', image, customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-1', 'windows-amd64', image,
+                         customization) + api.post_process(StatusSuccess) +
+         api.post_process(DropExpectation))
 
   yield (api.test(
       'Test cipd pin and download packages in single action',
-      api.platform('win', 64)
-  ) + api.properties(
-      wib.Image(
-          name='cipd-test',
-          arch=wib.ARCH_X86,
-          customizations=[
-              wib.Customization(
-                  offline_winpe_customization=winpe.OfflineWinPECustomization(
-                      name='offline_winpe',
-                      offline_customization=[
-                          common.OfflineAction(
-                              name='add files',
-                              actions=[ACTION_ADD_CIPD_1, ACTION_ADD_CIPD_2])
-                      ]))
-          ])) + PIN_CIPD_1_PASS + PIN_CIPD_2_PASS +
-         api.post_process(StatusSuccess) + api.post_process(DropExpectation))
+      api.platform('win', 64)) + api.properties(
+          t.WPE_IMAGE(image, wib.ARCH_X86, customization, 'add pkg from cipd',
+                      [ACTION_ADD_CIPD_1, ACTION_ADD_CIPD_2])) +
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, 'x86', image, customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-1', 'windows-amd64', image,
+                         customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-2', 'windows-amd64', image,
+                         customization) + api.post_process(StatusSuccess) +
+         api.post_process(DropExpectation))
 
   yield (api.test(
       'Test cipd pin and download packages in multiple actions',
       api.platform('win', 64)
   ) + api.properties(
       wib.Image(
-          name='cipd-test',
+          name=image,
           arch=wib.ARCH_X86,
           customizations=[
               wib.Customization(
                   offline_winpe_customization=winpe.OfflineWinPECustomization(
-                      name='offline_winpe',
+                      name=customization,
                       offline_customization=[
                           common.OfflineAction(
                               name='add files-1',
@@ -133,5 +107,12 @@ def GenTests(api):
                           common.OfflineAction(
                               name='add files-2', actions=[ACTION_ADD_CIPD_1])
                       ]))
-          ])) + PIN_CIPD_1_PASS + PIN_CIPD_2_PASS +
-         api.post_process(StatusSuccess) + api.post_process(DropExpectation))
+          ])) +
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, 'x86', image, customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-1', 'windows-amd64', image,
+                         customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-1', 'windows-amd64 (2)',
+                         image, customization) +
+         t.ADD_CIPD_FILE(api, 'infra\\files\\cipd-2', 'windows-amd64', image,
+                         customization) + api.post_process(StatusSuccess) +
+         api.post_process(DropExpectation))
