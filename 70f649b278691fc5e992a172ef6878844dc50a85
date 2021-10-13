@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a607fdab_63ec835e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-13T19:11:07Z",
+      "side": 1,
+      "message": "Created https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1259714 to track this",
+      "parentUuid": "e872376b_6df356eb",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4371219e_68b31d60",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -102,6 +126,24 @@
       "writtenOn": "2021-10-13T05:58:03Z",
       "side": 1,
       "message": "Can you add a comment to say this is copied from the recipe side and that they should be kept in sync?",
+      "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3068d2_2a7e646d",
+        "filename": "appengine/findit/services/code_coverage/aggregation_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-13T19:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcdea9ae_c6448c01",
       "revId": "70f649b278691fc5e992a172ef6878844dc50a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
