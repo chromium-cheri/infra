@@ -160,6 +160,24 @@
       "parentUuid": "4803e465_1367b350",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f737101c_8fec6f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-13T17:33:55Z",
+      "side": 1,
+      "message": "If you want to ensure that it won\u0027t crash bots hard, then \n(1) download and run the latest cipd binary in your workstation.\nYou\u0027d have to create and download your own json key, but you should be able to see the data of your local computer in monarch, if the latest sysmon works properly.\n(2) once you have verified it from your workstation, I\u0027d deploy the package to a small set of bots. Years ago, when I released a new sysmon, I tweaked the puppet config to deploy the latest cipd onto a small set of bots.\n(3) I sometimes also sshed into a couple of bots, and manually hacked the local puppet config, and then run the puppet agent to let it download and run the sysmon. I no longer have fresh memory for all the tweaks and hacks I did, but I believe that it\u0027s still doable.",
+      "parentUuid": "708e2dcf_8aab3d6f",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
