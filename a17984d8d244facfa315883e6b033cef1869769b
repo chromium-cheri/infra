@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82bfe66f_08f339a3",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-13T22:45:55Z",
+      "side": 1,
+      "message": "\u003e \"initailizes\" is a possible misspelling of \"initializes\".\n\nPlease fix.",
+      "parentUuid": "59f5018f_614710d1",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "a17984d8d244facfa315883e6b033cef1869769b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
