@@ -16,6 +16,92 @@
       "message": "Otabek, I have addressed the review comments. Can you please review this? \n\nThis has been tested on DUT with attached labstation and good servo, and completes with success. ",
       "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf57c20_f0d27378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:46:20Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98877452_b06dfc0a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:46:20Z",
+      "side": 1,
+      "message": "please make all description as sentence. Started from Upper case and finished with period.\n\n```\n// Filesystem path for the servo device.\n```\napplied for all fields.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc23dd08_8ac48a41",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:46:20Z",
+      "side": 1,
+      "message": "\u0027has minimum required data\u0027? we do not check if it is working as we can just check if it detected by system.",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aed40ac_afb778c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:46:20Z",
+      "side": 1,
+      "message": "if you want to use vars out of condition then you can \n1) call out of condition \n```\ndevicePath, err :\u003d getRootServoPath(ctx, runner, servoSerial)\nif err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"get root servo\").Err()\n}\nreturn readDeviceInfo(ctx, runner, devicePath), nil\n```\n2) use else\n```\nif devicePath, err :\u003d getRootServoPath(ctx, runner, servoSerial); err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"get root servo\").Err()\n} else {\n   return readDeviceInfo(ctx, runner, devicePath), nil\n}\n```\n\nthat is your chose. please do not create them separate as in increase the code.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
