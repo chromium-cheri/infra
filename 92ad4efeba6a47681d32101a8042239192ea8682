@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4f66ab_f056c999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-13T07:10:25Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "92ad4efeba6a47681d32101a8042239192ea8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28cca022_8a8cae23",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-13T07:10:25Z",
+      "side": 1,
+      "message": "nit: please drop this prefix, it repeats the package name.\ngo/go-style/decisions#repetitive-in-context",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "92ad4efeba6a47681d32101a8042239192ea8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727d85ec_5dc86351",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-13T07:10:25Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "92ad4efeba6a47681d32101a8042239192ea8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfff755_ce336f57",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-13T07:10:25Z",
+      "side": 1,
+      "message": "nit: RegisterTaskClass\n(note the removal of the \u0027s\u0027 after Task)\n\nDon\u0027t worry about fixing this typo for the resultingester task class, one of my CLs that implements clustering ingestion is already doing that and we will just generate merge conflicts:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3220109",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "92ad4efeba6a47681d32101a8042239192ea8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4173c5f_08a371f6",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-13T07:10:25Z",
+      "side": 1,
+      "message": "In general, I preference towards LUCI\u0027s errors.New() as this captures the stack trace and works for errors that are not parameterised. But as this is going to get replaced anyway, don\u0027t worry about fixing.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "92ad4efeba6a47681d32101a8042239192ea8682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
