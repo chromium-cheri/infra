@@ -7,6 +7,7 @@ package resultcollector
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"golang.org/x/sync/errgroup"
 	"golang.org/x/sync/semaphore"
@@ -60,6 +61,7 @@ func Schedule(ctx context.Context, inv *rdbpb.Invocation, rdbHost, builder strin
 			IsPreSubmit:               isPreSubmit,
 			ContributedToClSubmission: contributedToCLSubmission,
 		},
+		Delay: time.Hour,
 	})
 }
 
