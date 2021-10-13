@@ -191,6 +191,7 @@ const defaultConfig = `
 				"cros_ssh",
 				"servo_host_servod_init",
 				"servo_root_present",
+				"servo_verify_topology",
 				"servod_echo",
 				"servo_detect_usbkey"
 			],
@@ -210,6 +211,11 @@ const defaultConfig = `
 					"exec_timeout": {
 						"seconds":7300
 					}
+				}, 
+				"servo_verify_topology" : {
+					"docs": ["This action verifies whether the servo topology is correct"],
+					"allow_fail_after_recovery": true,
+					"dependencies" : ["servo_root_present"]
 				}
 			},
 			"allow_fail": true
