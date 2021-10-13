@@ -52,6 +52,24 @@
       "parentUuid": "9a333718_8c485706",
       "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd1755c_8a6f793c",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-13T23:58:03Z",
+      "side": 1,
+      "message": "We can, if we make markdown.Generator write to a buffer. I have thought about that idea first but didn\u0027t find an in-memory writer implementation in python std, which can pass to markdown.Generator. If we have to implement the writer anyway, an in-memory writer is not simpler than current implementation. Also read whole file into memory will use more memory although I don\u0027t think that\u0027s a problem.",
+      "parentUuid": "96a25796_bcba55fa",
+      "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
