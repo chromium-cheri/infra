@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f764c3f_9b0d82ea",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T22:39:08Z",
+      "side": 1,
+      "message": "nit: separate them into different import group",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca74e76_32043ed2",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T22:39:08Z",
+      "side": 1,
+      "message": "Not a big deal, but maybe we could choose the scope differently depends on the intended behavior?",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
