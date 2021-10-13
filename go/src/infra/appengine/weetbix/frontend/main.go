@@ -248,8 +248,9 @@ func main() {
 
 		// Pub/Sub subscription endpoints.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
-		resultingester.RegisterTasksClass()
-
+		if err := resultingester.RegisterTaskClass(srv); err != nil {
+			return errors.Annotate(err, "register result ingester").Err()
+		}
 		return nil
 	})
 }
