@@ -45,6 +45,7 @@ func main() {
 			cmdFetchDurations(&authOpt),
 			cmdCreateModel(&authOpt),
 			cmdSelect(),
+			cmdGenSteFilters(&authOpt),
 
 			{}, // a separator
 			authcli.SubcommandLogin(authOpt, "auth-login", false),
