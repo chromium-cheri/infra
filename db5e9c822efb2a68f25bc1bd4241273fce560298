@@ -46,6 +46,30 @@
       },
       "revId": "db5e9c822efb2a68f25bc1bd4241273fce560298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fffbe5_bc3d2aeb",
+        "filename": "appengine_module/testing_utils/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-10-13T23:42:16Z",
+      "side": 0,
+      "message": "Ah, it\u0027s simply that the endpoints library doesn\u0027t have a Python 3 version. None of the code that uses it will work in Python 3. I could alternatively put the import inside another `if six.PY2:` if that is more obvious.",
+      "parentUuid": "19ffc31a_64f5f1cc",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "db5e9c822efb2a68f25bc1bd4241273fce560298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
