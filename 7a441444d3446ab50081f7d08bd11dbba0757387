@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f66b536_965454d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-10-13T19:29:40Z",
+      "side": 1,
+      "message": "For the branded flavor, would it be an issue to be under a public CIPD path? Also, where will it be fetched? From internal source?\n\nFor the revisions, how often does the package needs to be updated? If it always needs the latest (seems so?), then we have no other choice than keep as it is.",
+      "parentUuid": "54cca502_1eb18e64",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
@@ -213,6 +231,30 @@
       "side": 1,
       "message": "How is that done?",
       "parentUuid": "89b9e667_5655a607",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396b6087_05e308ba",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-10-13T19:29:40Z",
+      "side": 1,
+      "message": "infra/infra 3pp packagers will put all packages under the CIPD path \"infra/3pp/\" so it should have the ACL already.\n\nBut again, I am not sure if it would be an issue to put branded updater (not in this CL) under a public CIPD path.",
+      "parentUuid": "54812a7e_ac914151",
       "range": {
         "startLine": 11,
         "startChar": 22,
