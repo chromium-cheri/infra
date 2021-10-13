@@ -34,6 +34,24 @@
       "parentUuid": "881da3b4_f6106d1d",
       "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a25796_bcba55fa",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-13T23:07:17Z",
+      "side": 1,
+      "message": "I see. Why not just read the entirety of self._file on line 245 then (just self._file.read()) ? If the lengths are different then they should compare as not equal.",
+      "parentUuid": "9a333718_8c485706",
+      "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
