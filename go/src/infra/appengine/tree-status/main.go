@@ -104,7 +104,7 @@ func indexPage(ctx *router.Context) {
 		"IsDevAppServer": info.IsDevAppServer(c),
 		"IsStaging":      isStaging,
 		"XsrfToken":      tok,
-		"AnalyticsID":    analytics.ID(c),
+		"AnalyticsID":    analytics.Snippet(c),
 		"User":           user.Email(),
 		"LogoutUrl":      logoutURL,
 		"LoginUrl":       loginURL,
