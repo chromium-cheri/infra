@@ -22,6 +22,30 @@
       },
       "revId": "c49a9a2cef02e2e80eb9b85a80173f3713d2a73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54208907_e12820ac",
+        "filename": "recipes/recipes/windows_image_builder/offline_winpe_customization.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-13T22:22:23Z",
+      "side": 1,
+      "message": "We will have online and offline customization messages for winpe and Os but thats the full extent of it",
+      "parentUuid": "f2eed0f3_da22684f",
+      "range": {
+        "startLine": 19,
+        "startChar": 52,
+        "endLine": 19,
+        "endChar": 54
+      },
+      "revId": "c49a9a2cef02e2e80eb9b85a80173f3713d2a73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
