@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c8e764_ce6ef83d",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/factory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-13T20:39:22Z",
+      "side": 1,
+      "message": "Ah, my bad.",
+      "parentUuid": "f659f294_49881387",
+      "revId": "741d8e4b8d91a2ce6c7665a1f93819e654fd9ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35904d40_8bd9e919",
