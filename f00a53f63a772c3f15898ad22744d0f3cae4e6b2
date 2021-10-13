@@ -178,6 +178,24 @@
       "parentUuid": "708e2dcf_8aab3d6f",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cf6b05_2b8aec9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-10-13T17:50:17Z",
+      "side": 1,
+      "message": "During image creation, the single puppet execution that happens isn\u0027t aware of any pool that\u0027s being used since a) there\u0027s no relevant bot in that context and b) that same image will be used across multiple pools. So any pool-specific puppet query doesn\u0027t apply in that case. Hence why you should stick to non-gce bots for the purpose of testing these canary deployments.\n\nAs for why the metrics aren\u0027t showing up on the non-gce canary bots, it appears something happened around Sept 1st at which point they stopped reporting the basic uptime metric:\nhttp://shortn/_2EooYSVTRx\n\nSo something\u0027s probably broken in the pipeline. Though what it is, I can\u0027t guess. That will take some investigating.",
+      "parentUuid": "f737101c_8fec6f1c",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
