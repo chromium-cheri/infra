@@ -12,46 +12,99 @@ class GCSManager:
     and generate a pinned config for the downloaded artifacts.
   """
 
-  def __init__(self, step, gsutil, path, mfile, cache):
+  def __init__(self, step, gsutil, path, mfile, raw_io, cache):
     self._step = step
     self._gsutil = gsutil
     self._cache = cache
     self._path = path
     self._file = mfile
+    self._raw_io = raw_io
     self._pending_uploads = {}
+    self._pending_downloads = {}
+    self._pkg_record = []
 
-  def download_packages(self, name, config):
-    """ download_packages downloads all the gcs refs """
-    with self._step.nest(name):
-      # Download all the artifacts
-      helper.iter_src(config, self.download_package)
-
-  def download_package(self, src):
-    """ download_package downloads a given src to disk if it is a gcs_src."""
+  def record_package(self, src):
     if src.WhichOneof('src') == 'gcs_src':
-      pkg = src.gcs_src
-      if not self._path.exists(self._cache.join(pkg.bucket, pkg.source)):
-        self._gsutil.download(pkg.bucket, pkg.source,
-                              self._cache.join(pkg.bucket, pkg.source))
+      self._pkg_record.append(src)
+
+  def pin_packages(self):
+    for src in self._pkg_record:
+      url = self.get_orig(self.get_gs_url(src.gcs_src))
+      if url:
+        # found the original file. Pin to the correct src
+        b, s = self.get_bucket_source(url)
+        src.gcs_src.bucket = b
+        src.gcs_src.source = s
+        self._pending_downloads[url] = src
+        self._pkg_record.remove(src)
+
+  def get_orig(self, url):
+    """ goes through the metadata to determine original object """
+    res = self._gsutil.stat(
+        url,
+        name='stat {}'.format(url),
+        stdout=self._raw_io.output(),
+        ok_ret='any')
+    ret_code = res.exc_result.retcode
+    if ret_code == 0:
+      text = res.stdout
+      orig_url = url
+      for line in text.split('\n'):
+        if 'orig:' in line:
+          orig_url = line.replace('orig:', '').strip()
+          return orig_url
+    return ''
+
+  def download_packages(self):
+    """ download_packages downloads all the gcs refs """
+    for url, pkg in self._pending_downloads.items():
+      src = pkg.gcs_src
+      self._gsutil.download(
+          src.bucket,
+          src.source,
+          self.get_local_src(src),
+          name='download gs://{}/{}'.format(src.bucket, src.source))
+      del self._pending_downloads[url]
 
   def get_local_src(self, gcs_src):
     return self._cache.join(gcs_src.bucket,
                             helper.conv_to_win_path(gcs_src.source))
 
-  def record_upload(self, gcs_src, local_src=''):
-    if local_src == '':  # pragma: no cover
-      self._pending_uploads[self.get_local_src(gcs_src)] = gcs_src
+  def get_gs_url(self, gcs_src):
+    return 'gs://{}/{}'.format(gcs_src.bucket, gcs_src.source)
+
+  def get_local_path_from_gs_url(self, url):
+    path = url.replace('gs://', '')
+    return helper.conv_to_win_path(str(self._cache.join(path)))
+
+  def get_bucket_source(self, url):
+    bs = url.replace('gs://', '')
+    tokens = bs.split('/')
+    bucket = tokens[0]
+    source = bs.replace(bucket + '/', '')
+    return bucket, source
+
+  def record_upload(self, gcs_src, orig_url=''):
+    if orig_url == '':
+      # if link to the original is not given
+      orig_url = self.get_gs_url(gcs_src)
+    if orig_url in self._pending_uploads.keys():
+      # add to list of srcs to upload
+      self._pending_uploads[orig_url].append(gcs_src)
     else:
-      self._pending_uploads[local_src] = gcs_src
+      self._pending_uploads[orig_url] = [gcs_src]
 
   def upload_packages(self):
     with self._step.nest('Upload all pending gcs artifacts'):
-      for pkg_path, pkg in self._pending_uploads.items():
-        if self._path.exists(pkg_path):
-          self._gsutil.upload(pkg_path, pkg.bucket, pkg.source)
-          # Copy the file to local cache and avoid having to download it again
-          local_cache = self.get_local_src(pkg)
-          if not self._path.exists(local_cache):
-            self._file.copy('cp {} to cache'.format(pkg_path), pkg_path,
-                            local_cache)
-          del self._pending_uploads[pkg_path]
+      for pkg_url, pkgs in self._pending_uploads.items():
+        for pkg in pkgs:
+          local_path = self.get_local_path_from_gs_url(pkg_url)
+          # check if the package is available for upload
+          if self._path.exists(local_path):
+            self._gsutil.upload(
+                local_path,
+                pkg.bucket,
+                pkg.source,
+                metadata={'orig': pkg_url},
+                name='upload gs://{}/{}'.format(pkg.bucket, pkg.source))
+        del self._pending_uploads[pkg_url]

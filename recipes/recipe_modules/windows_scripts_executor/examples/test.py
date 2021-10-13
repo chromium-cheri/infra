@@ -26,11 +26,11 @@ PROPERTIES = wib.Image
 
 
 def RunSteps(api, image):
-  api.windows_scripts_executor.module_init()
-  api.windows_scripts_executor.pin_wib_config(image)
-  api.windows_scripts_executor.save_config_to_disk(image)
-  api.windows_scripts_executor.download_wib_artifacts(image)
-  api.windows_scripts_executor.execute_wib_config(image, '<---config-hash--->')
+  api.windows_scripts_executor.init(image)
+  api.windows_scripts_executor.pin_all_sources()
+  api.windows_scripts_executor.gen_cannonical_configs(image)
+  api.windows_scripts_executor.download_wib_artifacts()
+  api.windows_scripts_executor.execute_wib_config(image)
   api.path.mock_add_paths('[CACHE]\\WinPEImage\\media\\sources\\boot.wim')
   api.windows_scripts_executor.upload_wib_artifacts()
 
@@ -39,6 +39,7 @@ def GenTests(api):
   image = 'win10_2013_x64'
   cust_name = 'offline_winpe_2013_x64'
   arch = 'x86'
+  key = '82db41f183c1addbd1b7a2f9ec5a5e2cac46744a5a68f153dbf7ee76327cc491'
 
   # actions for adding files
   ACTION_ADD_STARTNET = common.Action(
@@ -78,6 +79,14 @@ def GenTests(api):
               ),),
           args=['-IgnoreCheck'],
       ))
+
+  HAPPY_PATH_IMAGE = t.WPE_IMAGE(image, wib.ARCH_X86, cust_name,
+                                 'network_setup',
+                                 [ACTION_ADD_STARTNET, ACTION_ADD_DOT3SVC])
+  HAPPY_PATH_IMAGE.customizations[
+      0].offline_winpe_customization.dest.bucket = 'test-bucket'
+  HAPPY_PATH_IMAGE.customizations[
+      0].offline_winpe_customization.dest.source = 'out/gce_winpe_rel.wim'
 
   yield (api.test('Fail win image folder creation', api.platform('win', 64)) +
          # generate image with add starnet action
@@ -129,7 +138,7 @@ def GenTests(api):
          api.properties(
              t.WPE_IMAGE(image, wib.ARCH_X86, cust_name, 'network_setup',
                          [ACTION_ADD_DOT3SVC])) +
-         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, arch, image,
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image,
                                         cust_name) +  # mock {de}init steps
          t.ADD_CIPD_FILE(
              api,
@@ -143,7 +152,7 @@ def GenTests(api):
          api.properties(
              t.WPE_IMAGE(image, wib.ARCH_X86, cust_name, 'network_setup',
                          [ACTION_ADD_STARTNET])) +
-         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, arch, image,
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image,
                                         cust_name) +  # mock {de}init steps
          t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/startnet.cmd',
                         'HEAD') +  # pin the startnet refs
@@ -160,7 +169,7 @@ def GenTests(api):
          api.properties(
              t.WPE_IMAGE(image, wib.ARCH_X86, cust_name, 'wmi_setup',
                          [ACTION_INSTALL_WMI])) +
-         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, arch, image,
+         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, key, arch, image,
                                         cust_name) +  # mock {de}init steps
          t.INSTALL_FILE(api, 'install_winpe_wmi', image,
                         cust_name) +  # install file from cipd
@@ -168,11 +177,8 @@ def GenTests(api):
 
   yield (api.test('Happy path', api.platform('win', 64)) +
          # generate image with add starnet action
-         api.properties(
-             t.WPE_IMAGE(image, wib.ARCH_X86, cust_name, 'network_setup',
-                         [ACTION_ADD_STARTNET, ACTION_ADD_DOT3SVC])) +
-         t.MOCK_WPE_INIT_DEINIT_SUCCESS(api, arch, image,
-                                        cust_name) +  # mock {de}init steps
+         api.properties(HAPPY_PATH_IMAGE) + t.MOCK_WPE_INIT_DEINIT_SUCCESS(
+             api, key, arch, image, cust_name) +  # mock {de}init steps
          t.GIT_PIN_FILE(api, 'HEAD', 'windows/artifacts/startnet.cmd',
                         'HEAD') +  # pin the startnet file to current refs
          t.GIT_FETCH_FILE(api, 'ef70cb069518e6dc3ff24bfae7f195de5099c377',
