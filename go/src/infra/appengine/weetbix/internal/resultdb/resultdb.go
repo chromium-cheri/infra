@@ -52,8 +52,36 @@ func NewClient(ctx context.Context, host string) (*Client, error) {
 	}, nil
 }
 
+//// QueryTestVariants queries test variants with any unexpected results.
+//func (c *Client) QueryTestVariants(ctx context.Context, invName string) (tvs []*rdbpb.TestVariant, err error) {
+//	pageToken := ""
+//
+//	for {
+//		rsp, err := c.client.QueryTestVariants(ctx, &rdbpb.QueryTestVariantsRequest{
+//			Invocations: []string{invName},
+//			Predicate: &rdbpb.TestVariantPredicate{
+//				Status: rdbpb.TestVariantStatus_UNEXPECTED_MASK,
+//			},
+//			PageSize:  1000, // Maximum page size.
+//			PageToken: pageToken,
+//		})
+//		if err != nil {
+//			return tvs, err
+//		}
+//
+//		tvs = append(tvs, rsp.TestVariants...)
+//		pageToken = rsp.GetNextPageToken()
+//		if pageToken == "" {
+//			// No more test variants with unexpected results.
+//			break
+//		}
+//	}
+//
+//	return tvs, nil
+//}
+
 // QueryTestVariants queries test variants with any unexpected results.
-func (c *Client) QueryTestVariants(ctx context.Context, invName string) (tvs []*rdbpb.TestVariant, err error) {
+func (c *Client) QueryTestVariants(ctx context.Context, invName string, f func([]*rdbpb.TestVariant) error) error {
 	pageToken := ""
 
 	for {
@@ -66,10 +94,13 @@ func (c *Client) QueryTestVariants(ctx context.Context, invName string) (tvs []*
 			PageToken: pageToken,
 		})
 		if err != nil {
-			return tvs, err
+			return err
 		}
 
-		tvs = append(tvs, rsp.TestVariants...)
+		if err = f(rsp.TestVariants); err != nil {
+			return err
+		}
+
 		pageToken = rsp.GetNextPageToken()
 		if pageToken == "" {
 			// No more test variants with unexpected results.
@@ -77,7 +108,7 @@ func (c *Client) QueryTestVariants(ctx context.Context, invName string) (tvs []*
 		}
 	}
 
-	return tvs, nil
+	return nil
 }
 
 // GetInvocation retrieves the invocation.
