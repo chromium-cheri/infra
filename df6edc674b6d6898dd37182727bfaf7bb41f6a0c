@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18f8bcf_58e70788",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 0,
+      "message": "i think old name is better as that is path to the hub not the hub at self. probably  there can be something else",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "df6edc674b6d6898dd37182727bfaf7bb41f6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

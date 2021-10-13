@@ -16,6 +16,298 @@
       "message": "Otabek, this is the CL for servo topology verification.\n\nThe code change ins complete. I am trying to find a DUT on which I can test it. I will send it over for review as soon as I have tested this. ",
       "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae67878_de141d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "sorry for many comments",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abed5124_3856a960",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 214,
+        "endChar": 7
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e157951_802ac758",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "`servo topology has expected components in the setup.`",
+      "range": {
+        "startLine": 216,
+        "startChar": 48,
+        "endLine": 216,
+        "endChar": 73
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88286fd_a4db4da3",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "it should not fail.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c93073_5cf041c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "please add example what is the tail. or not make a const",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f625dc5e_566cc4cf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "please do not use global variables. For moblab the lib will be part of service and parallel execution will be in place",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eccfbd89_2a3f43fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "can we replace it with `servo`?\n```\nlog.Debug(ctx, \"Read Device Info: %s\", servo)\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 240
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22162d8d_6a51b7e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "create struct to return this data or return them as two values.",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502da8b6_33329433",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "retrieveServoWithChildren?\n\ni think we will have another method to find all root servos later.",
+      "range": {
+        "startLine": 223,
+        "startChar": 5,
+        "endLine": 223,
+        "endChar": 23
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c415bdb_6a3ceff2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "`[]*ConnectedServo` will work fine",
+      "range": {
+        "startLine": 224,
+        "startChar": 14,
+        "endLine": 224,
+        "endChar": 33
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886c5f43_d92914fd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "please add comment what it is doing.",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a73ae2_b5dbd6f0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "you do not need scope it just use `d.serial`",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 18
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b979d82c_dea927b5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "you can just use `d` it will work as well.",
+      "range": {
+        "startLine": 243,
+        "startChar": 66,
+        "endLine": 243,
+        "endChar": 68
+      },
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dde7bd4_d450bd70",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T16:48:28Z",
+      "side": 1,
+      "message": "Please add examples. \n\noriginal has some help description. probably we can copy with adjustment to keep knowledge. https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/cros/servo/topology/servo_topology.py;l\u003d241",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
