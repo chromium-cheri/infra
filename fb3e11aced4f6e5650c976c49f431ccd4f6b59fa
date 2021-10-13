@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f32666_80ac0a4f",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-13T21:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b82aa9_71bcaee9",
+      "revId": "fb3e11aced4f6e5650c976c49f431ccd4f6b59fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd06b10_dad681e8",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-30T17:44:42Z",
       "side": 1,
       "message": "since this def is for and contains only action related defs, should it be windows_image_actions instead of common?",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "fb3e11aced4f6e5650c976c49f431ccd4f6b59fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab10f699_5d72041c",
+        "filename": "recipes/recipes/windows_image_builder/windows_image_common.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-13T21:42:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd06b10_dad681e8",
       "range": {
         "startLine": 7,
         "startChar": 44,
