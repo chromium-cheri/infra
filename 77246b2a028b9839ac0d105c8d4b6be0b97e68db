@@ -16,6 +16,69 @@
       "message": "Otabek, I made the suggested changes. \n\nI am having trouble in testing this because \"cros_ssh\" consistently fails on the DUTs I tried. I might be doing something wrong.\n\nI find a different DUT and again try to test this. Meanwhile I will proceed with the other verifiers in parallel. ",
       "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c79f9b_59e7e2fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T23:35:23Z",
+      "side": 1,
+      "message": "% comments \n\ni think other part look very good\n",
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f11cb8_085a158f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T23:35:23Z",
+      "side": 1,
+      "message": "NewServoTopology or New or ReadServoTopology other option?",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3ea415_524a1e5a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T23:35:23Z",
+      "side": 1,
+      "message": "just wonder why do we need Initialize if this method is what return everything and can return ServoTopology for us?",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 30
+      },
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
