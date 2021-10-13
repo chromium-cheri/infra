@@ -142,6 +142,24 @@
       "parentUuid": "838f9779_f7a11c3a",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708e2dcf_8aab3d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-13T17:21:50Z",
+      "side": 1,
+      "message": "I sshed on to build189-m7 and manually run the sysmon with DEBUG logging level.\n\nSeems none of the canary nodes are reporting/collecting metrics, the other bots are not canary nodes that running the latest sysmon (or can I manually upgrade that?)",
+      "parentUuid": "4803e465_1367b350",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
