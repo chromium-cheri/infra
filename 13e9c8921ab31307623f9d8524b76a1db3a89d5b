@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0bf798_b0c0d5bc",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T15:17:08Z",
+      "side": 1,
+      "message": "Thank you, done.",
+      "parentUuid": "9e35bc20_bf2d40e9",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "13e9c8921ab31307623f9d8524b76a1db3a89d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42511bcf_5fa9599a",

@@ -72,6 +72,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54cca502_1eb18e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T15:17:08Z",
+      "side": 1,
+      "message": "This is the first of a collection of updater-related packages (it seemed easiest to start with Chromium on mac). The idea is to bundle a version of the updater into the Chromium src for both testing and deployment purposes.\n\nIIUC, we\u0027ll want the following updater flavors available:\nBundled updaters:\n - GoogleUpdater (Windows, 32-bit, for testing in branded builds)\n - ChromiumUpdater (Windows, 32-bit, for testing in unbranded builds)\n - Google Update.app (Mac, Universal, for testing \u0026 bundling into branded builds)\n - Chromium Update.app (Mac, amd64, for testing in unbranded builds on amd64 systems)\n - Chromium Update.app (Mac, arm64, for testing in unbranded builds on arm64 systems)\n\n(Eventually we might add Linux as well.)\n\nSo, my thinking was to put these all in /updater, but we could split by /chromium I think, unless \"PS: we don\u0027t have any chromium/src 3pp builders for mac platform yet :(\" means we can\u0027t?\n \nThe testing in all cases is various CQ/CI automated tests on updater↔browser integration points.\n\nOn mac, we will also be bundling Google Update.app into the browser build. This is so that Chrome can install the update when it runs, and will replace the current solution of a human checking in the updater as a .tbz in CLs like https://chrome-internal-review.googlesource.com/c/chrome/deps/googlemac/+/4081071 . Does that help?\n\n\u003e Also, it seems that this 3pp package will have a new revision for every 3pp build.\nYes, I think there will be a lot of revisions, if that is a problem maybe we\u0027ll need to think of something new?\n\nAnyways, I really appreciate your help here, I\u0027m not familiar with this area.",
+      "parentUuid": "116b1a57_4c895e57",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d842dbad_74f9218d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T15:17:08Z",
+      "side": 1,
+      "message": "Sorry for the delay all, and thank you again for your help.",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
@@ -119,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cc37383_67c84dd4",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T15:17:08Z",
+      "side": 1,
+      "message": "I looked at some of those, but overall they seemed more complex than the shell script. I can switch it if you want.",
+      "parentUuid": "173cc156_8320dea2",
+      "range": {
+        "startLine": 3,
+        "startChar": 40,
+        "endLine": 3,
+        "endChar": 42
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89b9e667_5655a607",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
@@ -130,6 +189,30 @@
       "writtenOn": "2021-09-27T19:26:00Z",
       "side": 1,
       "message": "You might need to set up proper ACL for the 3pp builder on this prefix.",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54812a7e_ac914151",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T15:17:08Z",
+      "side": 1,
+      "message": "How is that done?",
+      "parentUuid": "89b9e667_5655a607",
       "range": {
         "startLine": 11,
         "startChar": 22,
