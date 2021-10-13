@@ -124,6 +124,24 @@
       "parentUuid": "648219c7_a5db2687",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4803e465_1367b350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-13T17:03:03Z",
+      "side": 1,
+      "message": "Where did you find the tsmon log in [2]?\nFirst of all, I don\u0027t see build189-m7 in the presence metric at http://shortn/_4KXRB7o7kh.\n\nIt means that the bot was not reporting metrics even before this patch. It\u0027s possible that it is having other independent issues, not related to this change. I\u0027d recommend using one of the bots reporting the presence metric.",
+      "parentUuid": "838f9779_f7a11c3a",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
