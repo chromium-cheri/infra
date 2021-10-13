@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfecab18_06c93e05",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T18:31:50Z",
+      "side": 1,
+      "message": "runner or run or r but not storaeg reader as it is not read storage it just wrap run for you.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "47e26ded2679ee2a87ecac850f12ec79b45b09e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd455db_11aae8fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T18:31:50Z",
+      "side": 1,
+      "message": "i think you can just pass down the reader and it will read it instead read it here and analysis in another place.",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "47e26ded2679ee2a87ecac850f12ec79b45b09e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

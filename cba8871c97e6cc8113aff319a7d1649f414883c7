@@ -954,6 +954,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53fe327f_9711594f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T18:31:50Z",
+      "side": 1,
+      "message": "you just need \n```\nvar storageStateMap \u003d map[storage.StorageState]tlw.HardwareState{\n\tstorage.StorageStateNormal:    tlw.HardwareStateNormal,\n\tstorage.StorageStateWarning:   tlw.HardwareStateAcceptable,\n\tstorage.StorageStateCritical:  tlw.HardwareStateNeedReplacement,\n\tstorage.StorageStateUndefined: tlw.HardwareStateUnspecified,\n}\n```",
+      "parentUuid": "71c88e73_f844c5e1",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "cba8871c97e6cc8113aff319a7d1649f414883c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aefdadd4_401e730e",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
         "patchSetId": 2
