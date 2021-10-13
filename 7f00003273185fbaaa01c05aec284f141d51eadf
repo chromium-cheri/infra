@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01285be_89638757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:58:25Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "7f00003273185fbaaa01c05aec284f141d51eadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4749fbb_e70a94b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:58:25Z",
+      "side": 1,
+      "message": "you can create with ref insted to create it everytime\n```\ncrypto :\u003d \u0026cryptoHomeStatus{}\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "7f00003273185fbaaa01c05aec284f141d51eadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dc6d6f_b13bb28e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:58:25Z",
+      "side": 1,
+      "message": "please remove",
+      "revId": "7f00003273185fbaaa01c05aec284f141d51eadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557d509b_f80f3a35",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/crypto_home_status.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T01:58:25Z",
+      "side": 1,
+      "message": "//crpto home/cryptohome/",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "7f00003273185fbaaa01c05aec284f141d51eadf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
