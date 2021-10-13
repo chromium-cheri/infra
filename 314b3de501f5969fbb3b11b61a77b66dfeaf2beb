@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73aa2811_ef3535fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "It\u0027s not a nit or anything, but chromium is not needed here really.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7954011c_c09d913b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "nit: \"unexpected test failures\"?",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8794d281_27d882dc",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "Will this be the only different field for results from different test result systems?\n\nIf yes: maybe add a prefix to refer to the system? I.e, \"systems/{system_name}/invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}\"\n\nIf no, maybe define a message for resultdb failure and make it a oneof here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f1c7ab_c20b2e42",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "use luci.resultdb.v1.Variant here? \n\nFYI that\u0027s what I\u0027ve been using at https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto;l\u003d93;drc\u003d4a66ea5278f363f68e96002e67d90ada549fd817\n\nSame for failure reason",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedd1262_815bb864",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "WDYM \"explained\"?",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fef34d4_69ee559a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "nit: contains",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcceea5_7e7a3371",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "why one-based here and zero-based for chuck_index?",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83740a44_d38029cd",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "this test variant\u0027s results? same below.",
+      "range": {
+        "startLine": 74,
+        "startChar": 67,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb88b4d_c9665bc7",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "Skips are filtered out in the result ingestion/collection stages.",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 24
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31983601_e9c854bc",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "What\u0027s the relationship between this and is_exonerated? Could you add a comment to explain?",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023901be_3be748b8",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/proto/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-13T19:18:36Z",
+      "side": 1,
+      "message": "Nit: cq_run_id?\n\nAlso I think maybe we should use \"cv\" instead of \"cq\" (since luci-change-verifier is replacing CQDaemon), or \"try\" to be more generic.",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "314b3de501f5969fbb3b11b61a77b66dfeaf2beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
