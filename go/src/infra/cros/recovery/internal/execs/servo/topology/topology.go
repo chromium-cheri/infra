@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
+	"strings"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -51,6 +52,13 @@ const (
 	SERVO_C2D2_TYPE        = "c2d2"
 	SERVO_SERVO_MICRO_TYPE = "servo_micro"
 	SERVO_SWEETBERRY_TYPE  = "sweetberry"
+
+	// This is the character that delimits the prefix that represents
+	// base-name of servo hub path
+	servoTailSplitter = "."
+
+	// This command finds the complete path of files named 'serial'
+	serialFindCMD = "find %s/* -name serial"
 )
 
 // Mapping of various vid-pid values to servo types.
@@ -62,6 +70,14 @@ var vidPidServoTypes = map[string]string{
 	"18d1:5041": SERVO_C2D2_TYPE,
 	"18d1:5020": SERVO_SWEETBERRY_TYPE,
 }
+
+// The root servo as determined by reading the servo details from file
+// system.
+var RootServo *ConnectedServo
+
+// The servo children as determined by reading the servo details from
+// file system.
+var Children [](*ConnectedServo)
 
 // ConnectedServo represents a servo device that is connected to a
 // servo-host.
@@ -79,19 +95,19 @@ type ConnectedServo struct {
 	// for the servo device.
 	vidPid string
 	// This is the complete hub path for a servo device.
-	hubPath string
+	hub string
 	// This is the version of servo device.
 	version string
 }
 
 // String representation of ConnectedServo instance.
 func (c *ConnectedServo) String() string {
-	return fmt.Sprintf("path %q, product %q, serial %q, deviceType %q, vidPid %q, hubPath %q, version %q", c.path, c.product, c.serial, c.deviceType, c.vidPid, c.hubPath, c.version)
+	return fmt.Sprintf("path %q, product %q, serial %q, deviceType %q, vidPid %q, hub %q, version %q", c.path, c.product, c.serial, c.deviceType, c.vidPid, c.hub, c.version)
 }
 
-// IsGood checks whether a ConnectedServo has minimum required data
+// IsGood checks whether a ConnectedServo has minimum required data.
 func (c *ConnectedServo) IsGood(ctx context.Context) bool {
-	return c.serial != "" && c.deviceType != "" && c.hubPath != ""
+	return c.serial != "" && c.deviceType != "" && c.hub != ""
 }
 
 // GetRootServo fetches the root-servo for a given servo serial
@@ -122,7 +138,7 @@ func readDeviceInfo(ctx context.Context, runner execs.Runner, devicePath string)
 	if err = servo.convertVidPidToServoType(); err != nil {
 		log.Debug(ctx, "Read Device Info: %q", err)
 	}
-	servo.hubPath, err = readServoFs(ctx, runner, servo.path, servoHubFileName)
+	servo.hub, err = readServoFs(ctx, runner, servo.path, servoHubFileName)
 	if err != nil {
 		log.Debug(ctx, "Read Device Info: %q", err)
 	}
@@ -134,7 +150,7 @@ func readDeviceInfo(ctx context.Context, runner execs.Runner, devicePath string)
 	if err != nil {
 		log.Debug(ctx, "Read Device Info: %q", err)
 	}
-	log.Debug(ctx, "Read Device Info: servoPath %q, servoSerial %q, servoVidPid %q, servoType %q, servoHub %q, servoVersion %q, servoProduct %q", servo.path, servo.serial, servo.vidPid, servo.deviceType, servo.hubPath, servo.version, servo.product)
+	log.Debug(ctx, "Read Device Info: servoPath %q, servoSerial %q, servoVidPid %q, servoType %q, servoHub %q, servoVersion %q, servoProduct %q", servo.path, servo.serial, servo.vidPid, servo.deviceType, servo.hub, servo.version, servo.product)
 	return servo
 }
 
@@ -190,4 +206,56 @@ func (c *ConnectedServo) convertVidPidToServoType() error {
 		return errors.Reason("convert vid pid to servo type: servo type for vidPid %q does not exist", c.vidPid).Err()
 	}
 	return nil
+}
+
+// Initialize the topology details, such as the root servo, and servo
+// children.
+func Initialize(ctx context.Context, runner execs.Runner, servoSerial string) error {
+	var err error
+	RootServo, Children, err = retrieveAllDevices(ctx, runner, servoSerial)
+	if err != nil {
+		return errors.Annotate(err, "initialize").Err()
+	}
+	return nil
+}
+
+// Retrieve all the servo devices on a host.
+func retrieveAllDevices(ctx context.Context, runner execs.Runner, servoSerial string) (*ConnectedServo, [](*ConnectedServo), error) {
+	var children [](*ConnectedServo)
+	var rootServo *ConnectedServo
+	servoHub, err := findServoHub(ctx, runner, servoSerial)
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "retrieve all devices").Err()
+	}
+	v, err := runner(ctx, fmt.Sprintf(serialFindCMD, servoHub))
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "retrieve all devices").Err()
+	}
+	for _, device := range strings.Split(v, "\n") {
+		d := readDeviceInfo(ctx, runner, filepath.Dir(device))
+		if d.IsGood(ctx) {
+			if (*d).serial == servoSerial {
+				rootServo = d
+			} else {
+				children = append(children, d)
+			}
+		} else {
+			log.Info(ctx, "Retrieve All Devices: %q is missing some data", *d)
+		}
+
+	}
+	return rootServo, children, nil
+}
+
+// Find the servo hub path. This is the directory that contains
+// details within subdirectries about all avilable servo devices.
+func findServoHub(ctx context.Context, runner execs.Runner, servoSerial string) (string, error) {
+	rootServoPath, err := getRootServoPath(ctx, runner, servoSerial)
+	if err != nil {
+		return "", errors.Annotate(err, "find servo hub").Err()
+	}
+	basePath, servoTail := filepath.Dir(rootServoPath), filepath.Base(rootServoPath)
+	log.Debug(ctx, "Find Servo Hub: basePath %q, servoTail %q", basePath, servoTail)
+	servoHubTail := strings.Split(servoTail, servoTailSplitter)
+	return filepath.Join(basePath, strings.Join(servoHubTail[:len(servoHubTail)-1], servoTailSplitter)), nil
 }
