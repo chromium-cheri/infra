@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f35d7f9_831e65e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-13T20:00:32Z",
+      "side": 1,
+      "message": "For the branded one, we would take the latest publicly-released updater binary from Omaha servers. In addition, that binary is built entirely from open source (no dependency on internal repos). I think either of those is sufficient to illustrate there\u0027s no concern about leaking secret code through a public CIPD path; let me know if you think otherwise.\n\nRevision frequency:\nUnbranded \u0026 Windows: It would be fine to have these be infrequent (1/month?).\nBranded on Mac: The frequency of a new version will be low (1 / month or less frequent) but we want to pick it up with fairly low latency (\u003c 1 day, ideally).\n\nI didn\u0027t see a good way to have the unbranded ones rev less frequently (but still automatically) though. Any suggestions?",
+      "parentUuid": "2f66b536_965454d3",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
