@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"math/rand"
 	"runtime/debug"
 	"time"
 
@@ -14,6 +15,7 @@ import (
 
 	"infra/cros/hwid"
 	ufspb "infra/unifiedfleet/api/v1/models"
+	"infra/unifiedfleet/app/config"
 	"infra/unifiedfleet/app/model/configuration"
 	"infra/unifiedfleet/app/util"
 )
@@ -43,15 +45,19 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 		return nil, err
 	}
 
+	hwidServerOk := rand.Float32() < config.Get(ctx).GetHwidServiceTrafficRatio()
 	if hwidEnt == nil {
+		if !hwidServerOk {
+			logging.Infof(ctx, "Throttling traffic to HWID server")
+			return nil, nil
+		}
 		hwidEntNew, err = cacheHwidData(ctx, c, hwid)
 		if err != nil {
 			return nil, err
 		}
 	} else {
-		now := time.Now().UTC()
-		lastUpdated := hwidEnt.Updated
-		if now.After(lastUpdated.Add(cacheAge)) {
+		cacheExpired := time.Now().UTC().After(hwidEnt.Updated.Add(cacheAge))
+		if hwidServerOk && cacheExpired {
 			hwidEntNew, err = cacheHwidData(ctx, c, hwid)
 			if err != nil {
 				logging.Warningf(ctx, "Error querying from HWID server. Falling back to existing HWID data: %s", err)
@@ -61,6 +67,10 @@ func GetHwidDataV1(ctx context.Context, c hwid.ClientInterface, hwid string) (da
 
 	if hwidEntNew != nil {
 		hwidEnt = hwidEntNew
+	}
+
+	if hwidEnt == nil {
+		return nil, nil
 	}
 
 	data, err = configuration.ParseHwidDataV1(hwidEnt)
