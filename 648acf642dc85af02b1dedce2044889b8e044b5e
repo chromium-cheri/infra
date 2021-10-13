@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bace818b_815a938a",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-10-13T23:47:58Z",
+      "side": 1,
+      "message": "Let\u0027s add a todo to remove JavaScript once the migration is completed (or file a bug)",
+      "revId": "648acf642dc85af02b1dedce2044889b8e044b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7e15d2_8702bbc4",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-10-13T23:47:58Z",
+      "side": 1,
+      "message": "I think this can be part of bot_update:\n\nhttps://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/gclient/config.py",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "648acf642dc85af02b1dedce2044889b8e044b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
