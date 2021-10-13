@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "843066d1_c76dea62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T19:58:54Z",
+      "side": 1,
+      "message": "Otabek, I made the suggested changes. \n\nI am having trouble in testing this because \"cros_ssh\" consistently fails on the DUTs I tried. I might be doing something wrong.\n\nI find a different DUT and again try to test this. Meanwhile I will proceed with the other verifiers in parallel. ",
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

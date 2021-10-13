@@ -22,6 +22,30 @@
       },
       "revId": "df6edc674b6d6898dd37182727bfaf7bb41f6a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c2a358_f802d416",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T19:58:54Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e18f8bcf_58e70788",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "df6edc674b6d6898dd37182727bfaf7bb41f6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
