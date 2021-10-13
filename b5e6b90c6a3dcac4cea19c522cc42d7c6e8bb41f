@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458ecf53_9dce9b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T09:26:52Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for servo topology verification.\n\nThe code change ins complete. I am trying to find a DUT on which I can test it. I will send it over for review as soon as I have tested this. ",
+      "revId": "b5e6b90c6a3dcac4cea19c522cc42d7c6e8bb41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
