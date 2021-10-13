@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a17110_0b8e74a4",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/factory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-13T18:14:20Z",
+      "side": 1,
+      "message": "Can we reuse this? https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/rpc/client.go",
+      "revId": "741d8e4b8d91a2ce6c7665a1f93819e654fd9ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35904d40_8bd9e919",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-13T18:14:20Z",
+      "side": 1,
+      "message": "nit: comment line length https://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#comment-line-length",
+      "range": {
+        "startLine": 24,
+        "startChar": 77,
+        "endLine": 24,
+        "endChar": 89
+      },
+      "revId": "741d8e4b8d91a2ce6c7665a1f93819e654fd9ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c218b1_54654894",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-13T18:14:20Z",
+      "side": 1,
+      "message": "nit: comment line length also.",
+      "revId": "741d8e4b8d91a2ce6c7665a1f93819e654fd9ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720d6175_281cb64b",
+        "filename": "go/src/infra/cros/cmd/labservice/internal/ufs/ufs_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-13T18:14:20Z",
+      "side": 1,
+      "message": "Add the function name here. \nhttps://g3doc.corp.google.com/go/g3doc/style/decisions.md?cl\u003dhead#identify-the-function",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "741d8e4b8d91a2ce6c7665a1f93819e654fd9ae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
