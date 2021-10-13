@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9951db1_6b99387f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "you can add thei action to the plan as part of CL and some description can still be part of each action. \n\nso we will know that we did not lost any knowledge.",
+      "parentUuid": "e767178f_34a44d3b",
+      "revId": "00807c0613759bf16022223a733c8c3f24d4cf18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff98ca58_ded0fb05",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
         "patchSetId": 1

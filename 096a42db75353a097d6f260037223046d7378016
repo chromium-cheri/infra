@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cc1289_81f05690",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "please keep one empty line between title and description.\n\ntitle need to be simple and short. i think that is the reason why we wanted one action per CL :) to make it easier to describe in title of CL.",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c92c7cf_0d25e96a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "just though that probably we need to extract them as const?",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc7f375_45cdaa83",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "same",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61086a3_babeca6f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "just runner or run or `r`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9382a2c_197544df",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "you need one runner per resource in one action. not need to re-create many times. \nmode the line on top so you can use it for all executions.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b402d5f_107b66b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e64498d_550ff72a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "can we use matchCrosSystemValueToExpectation help function for that?",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd461755_52438039",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7b28b3_bd1fac79",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "why this logic is not inside ReadFirmwareManifest other wise we need call it just ParseFirmwareManifest as reading is here.\n\nI vote to move it down",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc6ea09_7aae40d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "belong to commend above",
+      "range": {
+        "startLine": 67,
+        "startChar": 65,
+        "endLine": 67,
+        "endChar": 77
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190af1f9_962eab78",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "formating issue. please double check CL in UI before send for review.",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aad8271_3aa90382",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "please use less data if they are not used in the test.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec377370_b6515f4e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "please make less data if they are not used in the test.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6192153e_296699ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-13T02:24:55Z",
+      "side": 1,
+      "message": "nit: i think that is fro each test separate.",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 28
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
