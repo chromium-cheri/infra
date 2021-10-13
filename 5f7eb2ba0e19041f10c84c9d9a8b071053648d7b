@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51a03dd_e56c2291",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-13T22:17:24Z",
+      "side": 1,
+      "message": "separate this change to another CL?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e942c8b_fa7d360e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-13T22:17:24Z",
+      "side": 1,
+      "message": "the logic here becomes very hard to understand. Should be simplified like:\n\nif hwidServerOK \u0026\u0026 (hwidEnt \u003d\u003d nil || cacheExpired) {\n    hwidEnt \u003d fetch from hwid server\n}\nreturn configuration.ParseHwidDataV1(hwidEnt)\n\n\nParseHwidDataV1 should return (nil, nil) if the input is nil, (nil, error) if the input is invalid, (data, nil) if everything goes fine",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46de95cc_c56e6a3c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-13T22:17:24Z",
+      "side": 1,
+      "message": "just if got \u003d\u003d nil?",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 301,
+        "endChar": 55
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
