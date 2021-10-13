@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e288230b_249fb19d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T08:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98877452_b06dfc0a",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc23dd08_8ac48a41",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0824256a_69f9e43e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T08:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc23dd08_8ac48a41",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aed40ac_afb778c9",
@@ -94,6 +142,54 @@
       "writtenOn": "2021-10-13T01:46:20Z",
       "side": 1,
       "message": "if you want to use vars out of condition then you can \n1) call out of condition \n```\ndevicePath, err :\u003d getRootServoPath(ctx, runner, servoSerial)\nif err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"get root servo\").Err()\n}\nreturn readDeviceInfo(ctx, runner, devicePath), nil\n```\n2) use else\n```\nif devicePath, err :\u003d getRootServoPath(ctx, runner, servoSerial); err !\u003d nil {\n\treturn nil, errors.Annotate(err, \"get root servo\").Err()\n} else {\n   return readDeviceInfo(ctx, runner, devicePath), nil\n}\n```\n\nthat is your chose. please do not create them separate as in increase the code.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f7af25_daf56828",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T08:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aed40ac_afb778c9",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "6a346f0995a8276895a41d6d5cdf0aae803b4dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b9aa35_082947ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-13T08:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aed40ac_afb778c9",
       "range": {
         "startLine": 100,
         "startChar": 1,
