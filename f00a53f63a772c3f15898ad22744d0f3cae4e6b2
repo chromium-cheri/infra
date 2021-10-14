@@ -232,6 +232,24 @@
       "parentUuid": "7ba8e8d1_80c98cfa",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbf6da0_09b1757b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-14T23:09:49Z",
+      "side": 1,
+      "message": "ah, nice finding, Kuan. Could you share the ts_mon config? The particular CL requires to use a new prodxmon endpoint, and I\u0027m afraid that ts-mon.json is still having the old endpoint of prodxmon.",
+      "parentUuid": "69d5bf93_9fda7dae",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
