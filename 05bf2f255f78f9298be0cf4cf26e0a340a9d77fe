@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ddc253_f116f81b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f570ba_6805202c",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "224418b0_95241500",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c1d7e8_1c1d1a45",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "224418b0_95241500",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00bd842e_030d9c08",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-14T18:33:12Z",
       "side": 1,
       "message": "cacheExpired :\u003d false",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee045ff_29fa7284",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00bd842e_030d9c08",
       "range": {
         "startLine": 48,
         "startChar": 1,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5656b841_cad69e12",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "This is to fetch from the HWID server. If nothing is returned, I fall back to what was received from datastore.",
+      "parentUuid": "21151537_6e127df2",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5de4249_a8405df2",
         "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
         "patchSetId": 5
@@ -106,6 +202,30 @@
       "writtenOn": "2021-10-14T18:33:12Z",
       "side": 1,
       "message": "no need",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bedf66a_2356b22e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "I need this one because fetchHwidData can return nil. I only want to set hwidEnt to hwidEntNew if there is something fetched. Otherwise, I want to use the existing data from datastore.",
+      "parentUuid": "a5de4249_a8405df2",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ac8e8c_973ad9d6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "91506e19_2791b895",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 32
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2c30197_8f945aa3",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-10-14T18:33:12Z",
       "side": 1,
       "message": "you don\u0027t need to use cmp.Diff? just compare got and nil",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 3
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b507de6_815bd2ac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:06:20Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "b2c30197_8f945aa3",
       "range": {
         "startLine": 301,
         "startChar": 0,
