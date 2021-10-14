@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c9295b5_7e0bf4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-14T00:59:45Z",
+      "side": 1,
+      "message": "Regarding the number of revisions -- can you clarify how often the package content will actually change? That is, if \"latest\" returns a different version than on the previous build, does that mean there were definitely changes that affect the output of this package?",
+      "parentUuid": "1f35d7f9_831e65e6",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "I looked at some of those, but overall they seemed more complex than the shell script. I can switch it if you want.",
       "parentUuid": "173cc156_8320dea2",
+      "range": {
+        "startLine": 3,
+        "startChar": 40,
+        "endLine": 3,
+        "endChar": 42
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4490a6bf_09c397bf",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-14T00:59:45Z",
+      "side": 1,
+      "message": "That\u0027s fine -- I just wanted to make sure you were aware of the existing work.",
+      "parentUuid": "3cc37383_67c84dd4",
       "range": {
         "startLine": 3,
         "startChar": 40,
