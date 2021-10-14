@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ae1826_2ac2c13d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-14T14:39:42Z",
+      "side": 1,
+      "message": "Branded: yes. Unbranded: I\u0027m not sure. My understanding is there will be a new revision for each archival build of chromium, and the package itself depends on /base, /chrome/updater, a handful of /components/foo, etc, which may or may not have had CLs since the previous archival build. I would expect the hash of the package to change.",
+      "parentUuid": "6c9295b5_7e0bf4c6",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
