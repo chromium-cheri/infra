@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61b9a854_b0617e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-10-14T17:05:08Z",
+      "side": 1,
+      "message": "Got it. For the location, then putting it here could be good as it already has all the needed platforms. @bryner, please let me know if you have a different thought.",
+      "parentUuid": "40ae1826_2ac2c13d",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
