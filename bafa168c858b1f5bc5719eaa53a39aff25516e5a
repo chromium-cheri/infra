@@ -66,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4fb284b_6f9839fe",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T09:29:40Z",
+      "side": 1,
+      "message": "Can you point me to the part of the doc you\u0027re referring to? :) (not saying you\u0027re wrong, I just don\u0027t remember it.)\n\nThe most obvious candidate for promotion up one level is the partition time (by definition must be consistent for the chunk) and then the realm and presubmit run ID, although this might constrain future implementations from bunching multiple builds into one chunk.",
+      "parentUuid": "25ef5aff_8aae58bd",
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cb8c584_4ed70fd2",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
         "patchSetId": 1
