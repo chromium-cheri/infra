@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1b3692_8c1fc31c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-10-14T22:29:16Z",
+      "side": 1,
+      "message": "Sorry for the slow review again, crazy busy couple of days.",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0be4b7_94af43c5",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-10-14T22:29:16Z",
+      "side": 1,
+      "message": "Weird casing on these. Is this required by the BigQuery client?",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
