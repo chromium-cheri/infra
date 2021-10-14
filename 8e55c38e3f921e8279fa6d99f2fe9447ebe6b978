@@ -70,6 +70,24 @@
       "parentUuid": "96a25796_bcba55fa",
       "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fecc2e_0cac5138",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-14T00:11:33Z",
+      "side": 1,
+      "message": "Sorry, I was missing the key fact that write() is called multiple times.\n\nI do think it\u0027s worth a comment explaining why we need the extra check in done(), and maybe also one in write() about verifying the output chunk by chunk.",
+      "parentUuid": "2cd1755c_8a6f793c",
+      "revId": "8e55c38e3f921e8279fa6d99f2fe9447ebe6b978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
