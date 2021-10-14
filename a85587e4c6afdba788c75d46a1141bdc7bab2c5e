@@ -51,6 +51,24 @@
       "parentUuid": "bc0be4b7_94af43c5",
       "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337bc63d_8cc7630f",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-14T23:00:09Z",
+      "side": 1,
+      "message": "I hit cancel while writing that but I guess it kept the change. I realized while testing it that it wasn\u0027t actually filling out these fields so it is necessary to keep them public since the bigquery uses reflection (introspection?) to fill this out",
+      "parentUuid": "51c3b7b0_89d60366",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
