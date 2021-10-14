@@ -564,6 +564,27 @@ SPECS.update({
         ),
         SourceOrPrebuilt(
             'opencv_python',
+            '4.5.3.56.mac_x64',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools',
+                    'wheel',
+                    'scikit-build',
+                    'cmake',
+                ],
+                local=[
+                    SourceOrPrebuilt(
+                        'numpy',
+                        '1.20.3',
+                    ),
+                ]),
+            only_plat=[
+                'mac-x64',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
+            'opencv_python',
             '4.5.3.56',
             build_deps=BuildDependencies(
                 remote=[
@@ -584,9 +605,10 @@ SPECS.update({
                         },
                     ),
                 ]),
-            packaged=[],
+            packaged=(),
             skip_plat=[
                 'linux-arm64-py3',
+                'mac-x64',
             ],
             pyversions=['py3'],
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
