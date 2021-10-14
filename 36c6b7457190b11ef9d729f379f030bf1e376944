@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e34ca67_326e98f2",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-14T16:19:23Z",
+      "side": 1,
+      "message": "I combined the current config and the config in the pastebin you shared. So I added the new actions from the plan in the pastebin into the current config.go.\n\nIf you think I should only use the plan from the pastebin, and remove the actions in old config (don\u0027t are not there in the pastebin), I will do so.",
+      "parentUuid": "a01f969f_818a167e",
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec70713d_564b349a",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-14T16:08:58Z",
       "side": 1,
       "message": "I think i was wrong about having it here by default. let remove it.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d943888_85461477",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-14T16:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec70713d_564b349a",
       "range": {
         "startLine": 213,
         "startChar": 4,
