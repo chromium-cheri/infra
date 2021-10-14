@@ -16,6 +16,40 @@
       "message": "Otabek, I made the suggested change. Can you please have a look? ",
       "revId": "b95089de38cf3e2c2e3088396ae4c1987147b313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a51b8ab_814cdb27",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-14T16:25:57Z",
+      "side": 1,
+      "message": "please fix formating",
+      "revId": "b95089de38cf3e2c2e3088396ae4c1987147b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2b1248_dd767348",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-14T16:25:57Z",
+      "side": 1,
+      "message": "same",
+      "revId": "b95089de38cf3e2c2e3088396ae4c1987147b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

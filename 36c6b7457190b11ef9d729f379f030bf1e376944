@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c541b26c_e31b57db",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-14T16:25:57Z",
+      "side": 1,
+      "message": "I wanted to say that servo_host_info cannot be after servo_root_present.\n\nIn new plan servo_root_present is part of servo_components_check. \n\nplease take the plan we build and then check if existing parts already in that or not and please adjust them if needed.",
+      "parentUuid": "0e34ca67_326e98f2",
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec70713d_564b349a",
         "filename": "go/src/infra/cros/recovery/config.go",
         "patchSetId": 1
