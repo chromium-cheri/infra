@@ -196,6 +196,24 @@
       "parentUuid": "f737101c_8fec6f1c",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba8e8d1_80c98cfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-14T18:50:29Z",
+      "side": 1,
+      "message": "All canary nodes dropped on Sep 1st at same time: http://shortn/_56qczLmxjO\n\n\u003e You\u0027d have to create and download your own json key, but you should be able to see the data of your local computer in monarch, if the latest sysmon works properly.\nI did create a new testing service account and download my own json key, and running sysmon on my local machine:\ncipd install infra/monitoring/sysmon/mac-amd64 expe1EAA_18UuopJYj0Osp5uzR2rTfDBTnMXNJsf97gC -root .\n./sysmon --log-level debug -ts-mon-flush manual -ts-mon-config-file ts-mon.json --ts-mon-credentials key.json\nThen query the max unix_time: \nFetch(Raw(\u0027monarch.acquisitions.NetworkDevice\u0027, \u0027/chrome/infra/dev/unix_time\u0027), {\u0027hostname\u0027: RegexpMatch(\u0027autogen:kuanhuang-testing\u0027)})\n| Window(Align(\u00271d\u0027))\n| GroupBy([], Max())\n\nI confirmed that expe1EAA_18UuopJYj0Osp5uzR2rTfDBTnMXNJsf97gC[1] is the first version that failing to report metrics.\n\nHow does CIPD Instance ID managed? Guessing: if the binary didn\u0027t changed, the uploaded package will continue use a same instance ID? If so, https://crrev.com/c/3132702 might be the CL that actually changed sysmon and causing the issue?\n \n[1] https://chrome-infra-packages.appspot.com/p/infra/monitoring/sysmon/mac-amd64/+/expe1EAA_18UuopJYj0Osp5uzR2rTfDBTnMXNJsf97gC",
+      "parentUuid": "82cf6b05_2b8aec9a",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
