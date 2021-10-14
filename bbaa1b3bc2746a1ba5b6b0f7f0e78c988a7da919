@@ -16,6 +16,109 @@
       "message": "PTAL",
       "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fd7a87_4c0892f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T03:36:13Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd71accd_5450615a",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T03:36:13Z",
+      "side": 1,
+      "message": "Maybe add a comment that f is called for each page rather than once with all test variants?",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e54203c_0a4c02fc",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T03:36:13Z",
+      "side": 1,
+      "message": "nit: \":\u003d\" could also be used here as the variable declaration is local to the if-statement.",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151b6d44_34768274",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T03:36:13Z",
+      "side": 1,
+      "message": "Would this not be more correct (if this ever started to return multiple pages?):\ntvs \u003d append(tvs, res...)",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578c248f_acda158a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-14T03:36:13Z",
+      "side": 1,
+      "message": "Consider adding a comment to the effect that the callback is called for each page of test variants, rather than for all at once.",
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
