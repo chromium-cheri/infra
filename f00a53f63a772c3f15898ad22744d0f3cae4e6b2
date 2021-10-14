@@ -214,6 +214,24 @@
       "parentUuid": "82cf6b05_2b8aec9a",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d5bf93_9fda7dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-10-14T22:31:26Z",
+      "side": 1,
+      "message": "Nice find; that CL definitely does look suspicious. Maybe try reverting it locally + building locally + scp the binary over on a canary bot + run it manually?",
+      "parentUuid": "7ba8e8d1_80c98cfa",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
