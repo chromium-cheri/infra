@@ -286,6 +286,24 @@
       "parentUuid": "f08c5dbc_aadaa9d3",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d93637_a48977f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2021-10-14T23:18:34Z",
+      "side": 1,
+      "message": "Thanks, just confirmed https://crrev.com/c/3132702 is the cause. After reverting (it\u0027s in DEPS, so I just revert the patch) sysmon is reporting metrics again.\n\n~/infra/infra/go/src/go.chromium.org/luci$ cat f83d98e.diff | patch -R -p1\n~/infra/infra/go/src/infra/monitoring/sysmon$ go run cmd/sysmon/main.go --log-level debug -ts-mon-flush manual -ts-mon-config-file ts-mon.json --ts-mon-credentials key.json",
+      "parentUuid": "7137ea40_ace35014",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
