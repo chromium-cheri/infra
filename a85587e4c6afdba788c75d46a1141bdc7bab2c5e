@@ -33,6 +33,24 @@
       "message": "Weird casing on these. Is this required by the BigQuery client?",
       "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c3b7b0_89d60366",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-14T22:58:20Z",
+      "side": 1,
+      "message": "I thought that was why it was in here but I just tested without and it must have had something to do with the protobuf stuff I was testing at one point",
+      "parentUuid": "bc0be4b7_94af43c5",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

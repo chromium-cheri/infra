@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0fbf0a_1c208105",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-14T22:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c6a967_507ac3c2",
+      "revId": "2e68324c8a9568a0bc6ca13b3958444f3856bc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea04d93_944e2aa3",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Should rename the project itself to quick run, but yeah I think they could be lumped into one.",
       "parentUuid": "aea04d93_944e2aa3",
+      "revId": "2e68324c8a9568a0bc6ca13b3958444f3856bc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cc379a_6c0076f6",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-14T22:58:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfda3095_79270c68",
       "revId": "2e68324c8a9568a0bc6ca13b3958444f3856bc44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
