@@ -16,6 +16,46 @@
       "message": "Otabek, this is the CL that introduces the servo config that we created based on the plan.\n\nI needed to create these additional actions, because they were mentioned as conditions/dependencies but were not defined:\n\"servo_lid_open\"\n\"servo_type_c\",\n\"is_not_servo_v3\"\n\"servo_v4_type_a\"\n\"servo_topology\"\n\"is_dual_setup\"\n\"servod_set_main_device\"\n\"servo_v4_type_c\"\n\"servo_fw_update\"\n\"servo_warm_reset_pin\"\n\"dut_has_cros_ec\"\n\"reboot\"\n\"servo_cold_reset_pin\"\n\"servod_read_servo_type\"\n\"servod_restart_dut\"\n\nWithout these, the loader for the configuration wasn\u0027t working.\n\nAs of this commit, the configuration is being successfully loaded during mallet execution.\n\nCan you kindly review this?\n",
       "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01f969f_818a167e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-14T16:08:58Z",
+      "side": 1,
+      "message": "looks like it not match to the plan we made with you. https://paste.googleplex.com/6425107535757312\n\nIs the plan here is new draft?\n\nI though we will keep list of critical actions and merge action in action group to keep some configs which came from realization.",
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec70713d_564b349a",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-14T16:08:58Z",
+      "side": 1,
+      "message": "I think i was wrong about having it here by default. let remove it.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 24
+      },
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
