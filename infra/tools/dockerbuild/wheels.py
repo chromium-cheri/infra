@@ -584,12 +584,40 @@ SPECS.update({
                         },
                     ),
                 ]),
-            packaged=[],
+            packaged=(),
             skip_plat=[
                 'linux-arm64-py3',
+                'mac-x64-py3',
             ],
+            patch_version='chromium.1',
             pyversions=['py3'],
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
+        ),
+        SourceOrPrebuilt(
+            'opencv_python',
+            '4.5.3.56',
+            build_deps=BuildDependencies(
+                remote=[
+                    'setuptools',
+                    'wheel',
+                    'scikit-build',
+                    'cmake',
+                ],
+                local=[
+                    SourceOrPrebuilt(
+                        'numpy',
+                        '1.20.3',
+                        packaged=[
+                            'mac-x64-cp38',
+                        ],
+                        arch_map={'mac-x64-cp38': _NUMPY_MAC_x64},
+                    ),
+                ]),
+            only_plat=[
+                'mac-x64-py3',
+            ],
+            patch_version='mac_x64.chromium.1',
+            pyversions=['py3'],
         ),
         SourceOrPrebuilt(
             'pandas',
