@@ -20,6 +20,7 @@ import (
 	"infra/cros/cmd/phosphorus/internal/botcache"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/location"
 	"infra/cros/cmd/phosphorus/internal/skylab_local_state/ufs"
+	"infra/cros/cmd/phosphorus/internal/tls"
 	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/inventory/autotest/labels"
 	ufspb "infra/unifiedfleet/api/v1/models"
@@ -128,7 +129,8 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 		if err != nil {
 			return err
 		}
-		hostInfo := getFullHostInfo(dut, dutState)
+		dutTopoExp := request.Config.dut_topology_experiment
+		hostInfo := getFullHostInfo(dut, dutState, dutTopoExp)
 		if err := writeHostInfo(resultsDir, *dut.GetCommon().Hostname, hostInfo); err != nil {
 			return err
 		}
@@ -257,6 +259,18 @@ func hostInfoFromDutInfo(dut *inventory.DeviceUnderTest) *skylab_local_state.Aut
 	return &i
 }
 
+// getDUTTopology fetches the DUT topology from the inventory server
+func getDUTTopology(dut *inventory.DeviceUnderTest) *skylab_local_state.AutotestHostInfo {
+	bt, err := tls.NewBackgroundTLS()
+	if err != nil {
+		return nil, errors.Annotate(err, "get DUT topology").Err()
+	}
+	defer bt.Close()
+	var topoRequest *labapi.GetDutTopologyRequest
+	topo := bt.GetDutTopology(topoRequest)
+	return &topo
+}
+
 // addDutStateToHostInfo adds provisionable labels and attributes from
 // the bot state to the host info labels and attributes.
 func addDutStateToHostInfo(hostInfo *skylab_local_state.AutotestHostInfo, dutState *lab_platform.DutState) {
@@ -281,10 +295,13 @@ func writeHostInfo(resultsDir string, dutName string, i *skylab_local_state.Auto
 }
 
 // getFullHostInfo aggregates data from local and admin services state into one hostinfo object
-func getFullHostInfo(dut *inventory.DeviceUnderTest, dutState *lab_platform.DutState) *skylab_local_state.AutotestHostInfo {
-	hostInfo := hostInfoFromDutInfo(dut)
-
-	addDutStateToHostInfo(hostInfo, dutState)
+func getFullHostInfo(dut *inventory.DeviceUnderTest, dutState *lab_platform.DutState, dutTopoExp bool) *skylab_local_state.AutotestHostInfo {
+	if dutTopoExp {
+		hostInfo := getDUTTopology(dut)
+	} else {
+		hostInfo := hostInfoFromDutInfo(dut)
+		addDutStateToHostInfo(hostInfo, dutState)
+	}
 	return hostInfo
 }
 
