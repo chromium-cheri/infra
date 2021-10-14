@@ -22,6 +22,30 @@
       },
       "revId": "195db4b598e51e04eeb3171b24a3d43eb86b562f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77926652_6a99c427",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T20:26:21Z",
+      "side": 1,
+      "message": "Done. This is the only other in this file.",
+      "parentUuid": "b63f92b2_6fd405f7",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 32
+      },
+      "revId": "195db4b598e51e04eeb3171b24a3d43eb86b562f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
