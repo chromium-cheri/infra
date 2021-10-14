@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a6e15e_04744f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-14T09:03:01Z",
+      "side": 1,
+      "message": "Otabek, this is the CL that introduces the servo config that we created based on the plan.\n\nI needed to create these additional actions, because they were mentioned as conditions/dependencies but were not defined:\n\"servo_lid_open\"\n\"servo_type_c\",\n\"is_not_servo_v3\"\n\"servo_v4_type_a\"\n\"servo_topology\"\n\"is_dual_setup\"\n\"servod_set_main_device\"\n\"servo_v4_type_c\"\n\"servo_fw_update\"\n\"servo_warm_reset_pin\"\n\"dut_has_cros_ec\"\n\"reboot\"\n\"servo_cold_reset_pin\"\n\"servod_read_servo_type\"\n\"servod_restart_dut\"\n\nWithout these, the loader for the configuration wasn\u0027t working.\n\nAs of this commit, the configuration is being successfully loaded during mallet execution.\n\nCan you kindly review this?\n",
+      "revId": "36c6b7457190b11ef9d729f379f030bf1e376944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
