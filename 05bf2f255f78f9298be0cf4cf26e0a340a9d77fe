@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "518afc99_c064c44b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5656b841_cad69e12",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5de4249_a8405df2",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "I need this one because fetchHwidData can return nil. I only want to set hwidEnt to hwidEntNew if there is something fetched. Otherwise, I want to use the existing data from datastore.",
       "parentUuid": "a5de4249_a8405df2",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "05bf2f255f78f9298be0cf4cf26e0a340a9d77fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ce9ec1_d61860fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T19:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bedf66a_2356b22e",
       "range": {
         "startLine": 60,
         "startChar": 0,
