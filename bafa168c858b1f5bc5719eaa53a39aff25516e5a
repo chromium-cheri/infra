@@ -49,6 +49,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25ef5aff_8aae58bd",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-14T08:14:29Z",
+      "side": 1,
+      "message": "The design factored out the common fields into the top level chunk, but that isn\u0027t happening here.  Has that design been dropped, or is it to be added later?",
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb8c584_4ed70fd2",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-14T08:14:29Z",
+      "side": 1,
+      "message": "What happens if there is an ID collision?  Can we set the write to fail if a file with the same name already exists?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee56dd1_b7bad264",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-14T08:14:29Z",
+      "side": 1,
+      "message": "Should you check this assumption with an if statement before assigning here?",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e16b7af_25adf90a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-14T08:14:29Z",
+      "side": 1,
+      "message": "Maybe we should make a more central location for these to live?  it reads a bit wierdly that the ProjectRe is in the clustering module...",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d197a2a6_a1176920",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/constants.go",
         "patchSetId": 1
