@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed9dbc5_41cb6337",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-14T03:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd71accd_5450615a",
+      "range": {
+        "startLine": 55,
+        "startChar": 70,
+        "endLine": 55,
+        "endChar": 71
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e54203c_0a4c02fc",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-14T03:36:13Z",
       "side": 1,
       "message": "nit: \":\u003d\" could also be used here as the variable declaration is local to the if-statement.",
+      "range": {
+        "startLine": 72,
+        "startChar": 9,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6879abd9_09edbb68",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-14T03:55:26Z",
+      "side": 1,
+      "message": "I think it\u0027s fine? This is not a declaration but an assignment.",
+      "parentUuid": "2e54203c_0a4c02fc",
       "range": {
         "startLine": 72,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830de2d9_6d9d3688",
+        "filename": "go/src/infra/appengine/weetbix/internal/resultdb/resultdb_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-14T03:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151b6d44_34768274",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "578c248f_acda158a",
@@ -117,6 +189,24 @@
       "writtenOn": "2021-10-14T03:36:13Z",
       "side": 1,
       "message": "Consider adding a comment to the effect that the callback is called for each page of test variants, rather than for all at once.",
+      "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629fabb1_7cf23f4d",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-14T03:55:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578c248f_acda158a",
       "revId": "bbaa1b3bc2746a1ba5b6b0f7f0e78c988a7da919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
