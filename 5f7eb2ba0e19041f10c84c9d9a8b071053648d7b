@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679b32ef_b33d50c7",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T02:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51a03dd_e56c2291",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e942c8b_fa7d360e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143ef70e_e75d2934",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T02:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e942c8b_fa7d360e",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46de95cc_c56e6a3c",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-13T22:17:24Z",
       "side": 1,
       "message": "just if got \u003d\u003d nil?",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 301,
+        "endChar": 55
+      },
+      "revId": "5f7eb2ba0e19041f10c84c9d9a8b071053648d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fafcd1c_e3eacfc3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/hwid_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-10-14T02:27:58Z",
+      "side": 1,
+      "message": "For proto diff comparison, it needs to be instantiated as the type first then set to nil. e.g. `var want *ufspb.HwidData \u003d nil`",
+      "parentUuid": "46de95cc_c56e6a3c",
       "range": {
         "startLine": 301,
         "startChar": 2,
