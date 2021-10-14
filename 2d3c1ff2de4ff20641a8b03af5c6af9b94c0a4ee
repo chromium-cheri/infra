@@ -117,6 +117,30 @@
       },
       "revId": "2d3c1ff2de4ff20641a8b03af5c6af9b94c0a4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc4919f_2e580bbd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-14T17:58:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we should. We do not ensure that the hostname accurately represents the location at any point. We have a way to update location using hostname. It is possible to move the device to a different location without changing hostname. You cannot however delete the asset if it is assigned to a host.",
+      "parentUuid": "64564de5_d07af9c6",
+      "range": {
+        "startLine": 410,
+        "startChar": 16,
+        "endLine": 410,
+        "endChar": 27
+      },
+      "revId": "2d3c1ff2de4ff20641a8b03af5c6af9b94c0a4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
