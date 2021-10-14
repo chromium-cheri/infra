@@ -16,6 +16,23 @@
       "message": "Also note I added a small optional arg \"min-run-count\" to help protect new tests from being added to the list",
       "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b9d93c_1fad1fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-14T23:18:44Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m an owner to approve this CL.\n\nWDYT to add a OWNERS file in https://chromium.googlesource.com/infra/infra/+/refs/changes/23/3221723/6/go/src/infra/rts/? That can be done in a future CL. ",
+      "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
