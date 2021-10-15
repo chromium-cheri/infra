@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ef400a0_a1592c56",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-15T06:31:27Z",
+      "side": 1,
+      "message": "As discussed in the meeting, if this ever returns error, the variant will never be updated again.",
+      "revId": "cd7112eec6b109576a75ab8bae035acba613615e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c64b2e6_3683b3db",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
         "patchSetId": 1
