@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94d0ea2_90a9c6cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-15T23:35:24Z",
+      "side": 1,
+      "message": "\u003e \"verifing\" is a possible misspelling of \"verifying\".\n\nPlease fix.",
+      "parentUuid": "5f7a0e69_202f67fe",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "a53d39b245f8ba233070e713aa1699842eb5696d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
