@@ -314,7 +314,6 @@ const defaultConfig = `
 					"conditions": [
 						"is_not_servo_v3"
 					],
-					"exec_name":"sample_pass",
 					"exec_extra_args": [
 						"min_child:1"
 					]
