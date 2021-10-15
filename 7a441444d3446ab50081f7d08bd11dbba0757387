@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77e88023_688574cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-15T03:29:38Z",
+      "side": 1,
+      "message": "If this is just repackaging things, it may not matter whether the Mac package is actually created on a Mac. See for example https://source.chromium.org/chromium/chromium/src/+/main:ios/third_party/native_closure_compiler/3pp/3pp.pb . I\u0027d lean towards putting the spec in chromium/src 3pp if possible since it seems to relate most directly to that.\n\nI\u0027m still unclear on the situation with number of revisions. The 3pp builders run every few hours (at least for infra -- hypan@ is it the same for chromium?) and I think it might become problematic to create new CIPD packages at that frequency. Adding iannucci@ who might have more to say on this.",
+      "parentUuid": "61b9a854_b0617e63",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
