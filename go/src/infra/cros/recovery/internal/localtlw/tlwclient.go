@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"os/exec"
 	"strconv"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
@@ -94,9 +95,22 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) er
 	return ping(resourceName, count)
 }
 
+// Come counter for now need to replace to random port.
+// TODO find the way.
+var p = int(2200)
+
 // Run executes command on device by SSH related to resource name.
 func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *tlw.RunResult {
-	host := net.JoinHostPort(resourceName, strconv.Itoa(22))
+	p = p + 1
+	cmd := exec.Command("ssh", "-L", fmt.Sprintf("%d:localhost:22", p), fmt.Sprintf("root@%s", resourceName))
+	cmd.Start()
+	log.Info(ctx, "HAHAHA started")
+	done := make(chan error, 1)
+	go func() {
+		done <- cmd.Wait()
+	}()
+	defer cmd.Process.Kill()
+	host := net.JoinHostPort("localhost", strconv.Itoa(p))
 	return ssh.Run(ctx, c.sshPool, host, command)
 }
 
