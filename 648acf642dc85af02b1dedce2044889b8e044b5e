@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0e613d_0a46861c",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-10-15T00:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bace818b_815a938a",
+      "revId": "648acf642dc85af02b1dedce2044889b8e044b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a7e15d2_8702bbc4",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-13T23:47:58Z",
       "side": 1,
       "message": "I think this can be part of bot_update:\n\nhttps://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/gclient/config.py",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "648acf642dc85af02b1dedce2044889b8e044b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12468766_50af8ecc",
+        "filename": "recipes/recipes/gerrit_plugins.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-10-15T00:45:34Z",
+      "side": 1,
+      "message": "Done, https://crrev.com/c/3224087\n\nled\nwct: https://ci.chromium.org/raw/build/logs.chromium.org/infra/led/gavinmak_google.com/888c864417e229a009872c2cbddfa98913fbe01ba3e56ab6938a08f8a65ef79b/+/build.proto?server\u003dchromium-swarm.appspot.com \nkarma: https://ci.chromium.org/raw/build/logs.chromium.org/infra/led/gavinmak_google.com/d2a75c6147b803f652f23ec27d1c48aeeaeb4f4d15a1e1f86de73ef83f4e9e7c/+/build.proto?server\u003dchromium-swarm.appspot.com",
+      "parentUuid": "2a7e15d2_8702bbc4",
       "range": {
         "startLine": 85,
         "startChar": 0,
