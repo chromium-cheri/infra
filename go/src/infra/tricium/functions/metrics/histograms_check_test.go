@@ -597,7 +597,7 @@ func TestHistogramsCheck(t *testing.T) {
 		So(results, ShouldResemble, []*tricium.Data_Comment{
 			{
 				Category:             category + "/Removed",
-				Message:              removedHistogramError,
+				Message:              fmt.Sprintf(removedHistogramError, [1]string{"Test.Histogram2"}),
 				Path:                 "rm/remove_histogram.xml",
 				ShowOnUnchangedLines: true,
 			},
