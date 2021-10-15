@@ -22,6 +22,30 @@
       },
       "revId": "a707c5d7ffe82680c1564cfa9296788912ea3e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be6275b_3d4613c9",
+        "filename": "go/src/infra/cros/internal/manifestutil/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-10-15T20:59:15Z",
+      "side": 1,
+      "message": "Golly, that\u0027s a fine lookin\u0027 regex there. I think I pushing for xpath queries, I forget why that wasn\u0027t feasible...",
+      "parentUuid": "40b264e3_b35acae2",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "a707c5d7ffe82680c1564cfa9296788912ea3e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
