@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa644795_9a216a7e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-15T23:25:38Z",
+      "side": 1,
+      "message": "makeAddShivasFlags already has this code, which should handle re-serialization to shivas.\n\n```\n        if c.deploySkipDownloadImage {\n                out[\"deploy-skip-download-image\"] \u003d []string{}\n        }\n        if c.deploySkipInstallFirmware {\n                out[\"deploy-skip-install-firmware\"] \u003d []string{}\n        }\n        if c.deploySkipInstallOS {\n                out[\"deploy-skip-install-os\"] \u003d []string{}\n        }\n```\n\nYou should be good to go.",
+      "revId": "1a066d0c7b9b1ce6540fda04f03453ae9c2de99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
