@@ -199,6 +199,7 @@ const defaultConfig = `
 				"servo_fw_updated",
 				"servo_host_servod_init",
 				"servo_root_present",
+				"servo_verify_topology",
 				"servod_echo",
 				"servod_get_serialname",
 				"servod_servo_pd",
@@ -550,6 +551,10 @@ const defaultConfig = `
 				},
 				"servod_restart_dut": {
 					"exec_name":"sample_pass"
+				}, 
+				"servo_verify_topology" : {
+					"docs": ["This action verifies whether servo topology has expected components in the setup"],
+					"dependencies" : ["servo_root_present"]
 				}
 			},
 			"allow_fail": true
