@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096da976_e55a136a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f764c3f_9b0d82ea",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca74e76_32043ed2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T22:39:08Z",
       "side": 1,
       "message": "Not a big deal, but maybe we could choose the scope differently depends on the intended behavior?",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf6b1384_b0425e27",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Ack. I did this mainly because I thought there was no reason to request ScopeFullControl. However, I am not sure there is much security benefit (if any) to this so I would rather not complicate the use of this type because of it.",
+      "parentUuid": "9ca74e76_32043ed2",
       "range": {
         "startLine": 51,
         "startChar": 28,
@@ -82,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8813c830_c8dff023",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "As discussed -- this is as per design, the bit you are thinking of is in a follow-up CL and relates to clustering state.",
+      "parentUuid": "b4fb284b_6f9839fe",
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb8c584_4ed70fd2",
@@ -95,6 +161,30 @@
       "writtenOn": "2021-10-14T08:14:29Z",
       "side": 1,
       "message": "What happens if there is an ID collision?  Can we set the write to fail if a file with the same name already exists?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005fa5c1_2c43e110",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Done.\n\nIf ID generation is working correctly, the chance we would see a collision in the lifetime of this system (with 128-bits of randomness) is excruciatingly remote. As such, this is mostly defensive coding w.r.t. IDs not generating correctly (poor system randomness or such).\n\nAnyway, it is easy to add this check, so I will do so.",
+      "parentUuid": "6cb8c584_4ed70fd2",
       "range": {
         "startLine": 79,
         "startChar": 1,
@@ -128,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dcd6322_941ffa62",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee56dd1_b7bad264",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 31
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e16b7af_25adf90a",
@@ -151,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa6ec4e_91ec5a36",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/chunkstore/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e16b7af_25adf90a",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d197a2a6_a1176920",
@@ -164,6 +302,24 @@
       "writtenOn": "2021-10-14T06:22:39Z",
       "side": 1,
       "message": "Add copyright header.",
+      "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f17f35c_93b8fc1b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/constants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-15T03:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d197a2a6_a1176920",
       "revId": "bafa168c858b1f5bc5719eaa53a39aff25516e5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
