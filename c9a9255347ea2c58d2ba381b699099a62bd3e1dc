@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feca73d4_8881ab0e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2021-10-15T14:20:28Z",
+      "side": 1,
+      "message": "Can you add a unit test that would cover this functionality change?",
+      "revId": "c9a9255347ea2c58d2ba381b699099a62bd3e1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
