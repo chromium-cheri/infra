@@ -304,6 +304,24 @@
       "parentUuid": "7137ea40_ace35014",
       "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50e997a_1525f3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-15T03:40:48Z",
+      "side": 1,
+      "message": "Thanks for the update. I landed https://crrev.com/c/3225002 with a fix. It should work, if a bot has the latest sysmon pkg. Let me know if you find any other issues.",
+      "parentUuid": "71d93637_a48977f4",
+      "revId": "f00a53f63a772c3f15898ad22744d0f3cae4e6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
