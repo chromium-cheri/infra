@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fcf9665_a70a7f6e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T21:54:30Z",
+      "side": 1,
+      "message": "I think this error should cause the current task to be retried.",
+      "parentUuid": "9ef400a0_a1592c56",
+      "revId": "cd7112eec6b109576a75ab8bae035acba613615e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c64b2e6_3683b3db",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
         "patchSetId": 1
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "Yeah, it seems like a somewhat unlikely event, but if it happens repeatedly, it will set off what is effectively a fork bomb.\n\nOne approach may be to generate a unique token that you save on the TestVariant when you schedule a new update task. That unique token is also passed to the update task. If an update task runs and it finds it does not have the same token as that saved on the row, it identifies itself as duplicate and aborts.\n\nThere are probably also alternative strategies.",
       "parentUuid": "eb4e6c3d_919404d5",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "cd7112eec6b109576a75ab8bae035acba613615e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32e9be73_feb18c6a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T21:54:30Z",
+      "side": 1,
+      "message": "Used transactional task + enqueue timestamp (as the token).",
+      "parentUuid": "beedaa7c_1b7e18de",
       "range": {
         "startLine": 40,
         "startChar": 0,
