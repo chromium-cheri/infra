@@ -16,6 +16,23 @@
       "message": "I added a special patch version mac_x64.chromium.1 for this. It\u0027s just randomly choosed because I don\u0027t have any better idea. Do you have any suggestion?",
       "revId": "aa5cef5bfbbbdc9960d3d7fd15636ea1321c2c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b4e7ae_8d2564ac",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-15T03:11:29Z",
+      "side": 1,
+      "message": "This is really unfortunate because it\u0027ll force everyone to do match_tag conditional in this specs, right?\n\nI wonder if we could cheat and keep this as a single wheel, making the numpy version be a conditional on the platform. WDYT?",
+      "revId": "aa5cef5bfbbbdc9960d3d7fd15636ea1321c2c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
