@@ -198,6 +198,7 @@ const defaultConfig = `
 				"servo_components_check",
 				"servo_fw_updated",
 				"servo_host_servod_init",
+				"servo_root_present",
 				"servod_echo",
 				"servod_get_serialname",
 				"servod_servo_pd",
