@@ -272,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a720cc83_9b744884",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T16:32:43Z",
+      "side": 1,
+      "message": "I believe it needs to match the names in the query (but also be accessible hence the capitalization) I don\u0027t know explicitly if snake case is the convention for bigquery but I think I\u0027m stuck violating one of the conventions. I can rename both or maybe add a comment",
+      "parentUuid": "aa4065f1_0c8fd57c",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f10da9_801a71a0",
         "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
         "patchSetId": 6
