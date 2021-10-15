@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a388453_2dc50f1f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-15T23:40:59Z",
+      "side": 1,
+      "message": "\u003e \"incase\" is a possible misspelling of \"in case\".\n\nPlease fix.",
+      "parentUuid": "6f39e503_37dfd120",
+      "range": {
+        "startLine": 529,
+        "startChar": 65,
+        "endLine": 529,
+        "endChar": 71
+      },
+      "revId": "50ba77264d758c61c948227fda3b0915c4c9f93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
