@@ -1,0 +1,58 @@
+import sys
+sys.path.insert(
+    0, "/usr/local/google/home/pasthana/google-cloud-sdk/lib/googlecloudsdk")
+sys.path.insert(
+    0,
+    "/usr/local/google/home/pasthana/google-cloud-sdk/platform/google_appengine"
+)
+
+#remove stray google module from sys path
+if 'google' in sys.modules:
+  del sys.modules['google']
+
+#confirm that local sdk is imported properly
+try:
+  import dev_appserver
+  dev_appserver.fix_sys_path()
+except ImportError:
+  print('Please make sure the App Engine SDK is in your PYTHONPATH.')
+  raise
+
+from model.wf_config import FinditConfig
+from google.appengine.ext.remote_api import remote_api_stub
+
+remote_api_stub.ConfigureRemoteApiForOAuth('findit-for-me.appspot.com',
+                                           '/_ah/remote_api')
+
+from google.appengine.ext import ndb
+from model.code_coverage import SummaryCoverageData
+
+query = SummaryCoverageData.query()
+more = True
+cursor = None
+page_size = 50
+while more:
+  results, cursor, more = query.fetch_page(
+      page_size,
+      start_cursor=cursor,
+      config=ndb.ContextOptions(use_cache=False))
+  new_entities = []
+  old_keys = []
+  for x in results:
+    old_keys.append(x.key)
+    key = str(x.key.id())
+    key_parts = key.split('$')
+    if len(key_parts) == 8:
+      new_key = '%s$0' % key
+      report = SummaryCoverageData(
+          id=new_key,
+          gitiles_commit=x.gitiles_commit,
+          data_type=x.data_type,
+          bucket=x.bucket,
+          builder=x.builder,
+          path=x.path,
+          data=x.data,
+          modifier_id=0)
+      new_entities.append(report)
+  ndb.put_multi(new_entities)
+  ndb.delete_multi(old_keys)
