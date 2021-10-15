@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a6d6c7_606068a0",
+        "filename": "go/src/infra/tools/migrator/repo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-15T23:14:39Z",
+      "side": 1,
+      "message": "I plan to have function related to sending CLs here (or something...)",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "1daae0dda3862ecafc2889ca46eadf34d3f69ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
