@@ -6,6 +6,7 @@ package analyzedtestvariants
 
 import (
 	"context"
+	"time"
 
 	"cloud.google.com/go/spanner"
 
@@ -28,6 +29,19 @@ func Read(ctx context.Context, ks spanner.KeySet, f func(*pb.AnalyzedTestVariant
 			return f(tv)
 		},
 	)
+}
+
+// ReadNextUpdateTaskEnqueueTime reads the NextUpdateTaskEnqueueTime from the
+// requested test variant.
+func ReadNextUpdateTaskEnqueueTime(ctx context.Context, k spanner.Key) (time.Time, error) {
+	row, err := span.ReadRow(ctx, "AnalyzedTestVariants", k, []string{"NextUpdateTaskEnqueueTime"})
+	if err != nil {
+		return time.Time{}, err
+	}
+
+	var t time.Time
+	err = row.Column(0, &t)
+	return t, err
 }
 
 // QueryTestVariantsByBuilder queries AnalyzedTestVariants with unexpected
