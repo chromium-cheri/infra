@@ -113,6 +113,36 @@ def assert_sorted(section_type, *builders):
 
 SPECS = {}
 
+from .wheel_wheel import ConditionalWheel
+
+
+def select_numpy(_system, wheel):
+  if wheel.plat.name.startswith('mac-x64'):
+    return Prebuilt(
+        'numpy',
+        '1.20.3',
+        ['mac-x64-cp38'],
+        arch_map={
+            'mac-x64-cp38': _NUMPY_MAC_x64,
+        },
+        pyversions=['py3'],
+    )
+  return SourceOrPrebuilt(
+      'numpy',
+      '1.21.1',
+      packaged=[
+          'mac-arm64-cp38',
+      ],
+      arch_map={
+          'mac-arm64-cp38': _NUMPY_MAC_ARM,
+      },
+      skip_plat=[
+          'mac-x64-py3',
+          'mac-x64-cp38',
+      ],
+      pyversions=['py3'],
+  )
+
 # When adding a wheel, please add it to the appropriate section.
 
 # SourceOrPrebuilts. These are for packages on PyPi which have prebuilts for
@@ -573,21 +603,17 @@ SPECS.update({
                     'cmake',
                 ],
                 local=[
-                    SourceOrPrebuilt(
+                    ConditionalWheel(
                         'numpy',
-                        '1.21.1',
-                        packaged=[
-                            'mac-arm64-cp38',
-                        ],
-                        arch_map={
-                            'mac-arm64-cp38': _NUMPY_MAC_ARM,
-                        },
+                        '1.2x.supported.1',
+                        select_numpy,
                     ),
                 ]),
-            packaged=[],
+            packaged=(),
             skip_plat=[
                 'linux-arm64-py3',
             ],
+            patch_version='chromium.1',
             pyversions=['py3'],
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
         ),
