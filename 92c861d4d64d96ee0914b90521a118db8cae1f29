@@ -16,6 +16,24 @@
       "message": "Otabek, this is a very small config change. I added back the servo root verifier action. The verifier implementation for this had already been done in the CL for servo root verifier. \n\nThe previous CL for introducing the various servo verifier actions in the config did not include the servo root verifier. The current CL adds it back. \n\nCan you please review this? ",
       "revId": "92c861d4d64d96ee0914b90521a118db8cae1f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8683e095_42f5c382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-15T20:28:01Z",
+      "side": 1,
+      "message": "I am setting this back as WIP - it seems this action does not need to be added directly since it will get invoked indirectly as a dependency for \"servo_components_check\" -\u003e \"servo_topology\". \n\nI will check this and will abandon this if it is not required.",
+      "parentUuid": "f8162cfa_2fd8ead2",
+      "revId": "92c861d4d64d96ee0914b90521a118db8cae1f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
