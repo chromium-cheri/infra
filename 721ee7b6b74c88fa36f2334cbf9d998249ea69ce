@@ -33,6 +33,24 @@
       "message": "I don\u0027t think I\u0027m an owner to approve this CL.\n\nWDYT to add a OWNERS file in https://chromium.googlesource.com/infra/infra/+/refs/changes/23/3221723/6/go/src/infra/rts/? That can be done in a future CL. ",
       "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b76c9d_5d5a6cff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:14:44Z",
+      "side": 1,
+      "message": "I like this idea, not sure what wheels have to turn to make it happen. I\u0027m adding Erik to the review as a code owner. Not sure what wheels we have to turn to get this to happen?",
+      "parentUuid": "65b9d93c_1fad1fd3",
+      "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
