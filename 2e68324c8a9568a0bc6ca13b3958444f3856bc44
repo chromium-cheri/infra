@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e0d636_56fec9cb",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8960d73b_90f06b80",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "2e68324c8a9568a0bc6ca13b3958444f3856bc44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea04d93_944e2aa3",

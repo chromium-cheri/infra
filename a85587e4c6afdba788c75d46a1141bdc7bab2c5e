@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5962d5_9c3c4926",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ed6fd4_b01f5a19",
+      "range": {
+        "startLine": 43,
+        "startChar": 92,
+        "endLine": 43,
+        "endChar": 110
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c014302_7dbebd14",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-14T23:18:44Z",
       "side": 1,
       "message": "Do you need to validate from and to are in required format? Or is that OK to skip?",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a380e8_404fc77b",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "It looks like the command libraries are handling this with \"r.Flags.Var(luciflag.Date(\u0026r.endTime)\" in cmdGenSteFilters and gives a nice error when it\u0027s not formatted properly (I pulled this from the rts framework so it\u0027s news to me too)",
+      "parentUuid": "0c014302_7dbebd14",
       "range": {
         "startLine": 94,
         "startChar": 1,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "698cd9a1_565ec00c",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e84b7f2_df23e6e9",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d10e893e_413ce94a",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-10-14T23:18:44Z",
       "side": 1,
       "message": "Nit: do you plan to use it out of this package?",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 16
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b49bb6_4f88f0fd",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "Looks like only the fields of this needed to be public",
+      "parentUuid": "d10e893e_413ce94a",
       "range": {
         "startLine": 175,
         "startChar": 5,
@@ -180,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29681463_f5d0586a",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f10da9_801a71a0",
+      "range": {
+        "startLine": 185,
+        "startChar": 10,
+        "endLine": 185,
+        "endChar": 11
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0799ddae_2fcc435a",
@@ -193,6 +307,24 @@
       "writtenOn": "2021-10-14T23:18:44Z",
       "side": 1,
       "message": "From readQuery(), only the rows with zero fail_count are needed, maybe add the filter here?",
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9dfe46_88f89f76",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2021-10-15T00:05:59Z",
+      "side": 1,
+      "message": "I added the filter here but I\u0027d prefer to leave it local too to keep it more obvious and it\u0027s not significant performance cost",
+      "parentUuid": "0799ddae_2fcc435a",
       "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
