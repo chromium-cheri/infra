@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9d7ae9_f0941d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-15T16:15:53Z",
+      "side": 1,
+      "message": "Contents lgtm. One question on whether we\u0027d need to split this CL.",
+      "revId": "cd2b796d5f057365c7f3cd758c1eef15ffecc6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275288e3_fed18d7f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-15T16:15:53Z",
+      "side": 1,
+      "message": "Should we land `appengine/findit/model/code_coverage.py` for the added field and run the refill, before changing queries in other files? (So there will actually be data with `PostsubmitReport.modifier_id \u003d\u003d 0`).",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 52
+      },
+      "revId": "cd2b796d5f057365c7f3cd758c1eef15ffecc6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
