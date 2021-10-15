@@ -51,6 +51,24 @@
       "parentUuid": "65b9d93c_1fad1fd3",
       "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b47d94f_22432bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T02:06:51Z",
+      "side": 1,
+      "message": "The OWNERS file is automatically added.",
+      "parentUuid": "36b76c9d_5d5a6cff",
+      "revId": "721ee7b6b74c88fa36f2334cbf9d998249ea69ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

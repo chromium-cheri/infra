@@ -249,6 +249,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa4065f1_0c8fd57c",
+        "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-15T02:06:51Z",
+      "side": 1,
+      "message": "Nit: The convention is golang is to use camelcase.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "a85587e4c6afdba788c75d46a1141bdc7bab2c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f10da9_801a71a0",
         "filename": "go/src/infra/rts/cmd/stable-test-exclusion/gen_ste_filters.go",
         "patchSetId": 6
