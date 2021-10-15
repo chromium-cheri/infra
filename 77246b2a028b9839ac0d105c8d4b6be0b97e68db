@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9a0a9c_8d3589b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-15T22:35:10Z",
+      "side": 1,
+      "message": "Removed this as this method was not doing anything - its functionality got absorbed into the one below.",
+      "parentUuid": "76f11cb8_085a158f",
+      "range": {
+        "startLine": 219,
+        "startChar": 5,
+        "endLine": 219,
+        "endChar": 15
+      },
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3ea415_524a1e5a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-13T23:35:23Z",
       "side": 1,
       "message": "just wonder why do we need Initialize if this method is what return everything and can return ServoTopology for us?",
+      "range": {
+        "startLine": 230,
+        "startChar": 5,
+        "endLine": 230,
+        "endChar": 30
+      },
+      "revId": "77246b2a028b9839ac0d105c8d4b6be0b97e68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954fe83d_93140f16",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-15T22:35:10Z",
+      "side": 1,
+      "message": "Indeed! I have changed this method to return the ServoTopology. Now, this will be used directly, thus eliminating the need for Initialize.",
+      "parentUuid": "0c3ea415_524a1e5a",
       "range": {
         "startLine": 230,
         "startChar": 5,
