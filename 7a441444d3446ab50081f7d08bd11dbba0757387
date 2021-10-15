@@ -215,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1510324_c35d7a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-15T16:34:19Z",
+      "side": 1,
+      "message": "This one can run anywhere that has `unzip`, correct. (The branded one will need `hdiutil` so that has to be done on a mac.) If I do move this to chromium/src 3pp, do I need to adjust the platform_re expressions? (And if so, how does that square with the package prefix?)\n\nLooking at the data more, it might be possible to cut down on the number of revisions by doing something more complicated in the fetch script, like issuing a bunch of requests to list the contents of the bucket and then picking one not based on LAST_CHANGE. I will explore this a bit.",
+      "parentUuid": "77e88023_688574cc",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
