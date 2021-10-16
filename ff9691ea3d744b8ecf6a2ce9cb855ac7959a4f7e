@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f452a957_ea2e388c",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:24:09Z",
+      "side": 1,
+      "message": "This can be accomplished with filepath.Base (https://pkg.go.dev/path/filepath#Base) which does not return an error",
+      "revId": "ff9691ea3d744b8ecf6a2ce9cb855ac7959a4f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde2349b_ed43d0ad",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:24:09Z",
+      "side": 1,
+      "message": "not necessarily more concise, but you can get the extension of a file using filepath.Ext: https://pkg.go.dev/path/filepath#Ext",
+      "revId": "ff9691ea3d744b8ecf6a2ce9cb855ac7959a4f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
