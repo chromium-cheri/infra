@@ -198,6 +198,7 @@ const defaultConfig = `
 				"servo_components_check",
 				"servo_fw_updated",
 				"servo_host_servod_init",
+				"servod_remote_echo",
 				"servod_echo",
 				"servod_get_serialname",
 				"servod_servo_pd",
@@ -291,7 +292,6 @@ const defaultConfig = `
 					"dependencies": [
 						"cros_ssh",
 						"root_present_servo_v3",
-						"servo_v4_root_present",
 						"servo_topology"
 					],
 					"exec_name":"sample_pass"

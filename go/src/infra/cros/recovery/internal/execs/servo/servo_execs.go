@@ -50,6 +50,15 @@ func servodStopActionExec(ctx context.Context, args *execs.RunArgs, actionArgs [
 	return nil
 }
 
+func servodRemoteEchoExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	cmd := fmt.Sprintf("dut-control -p %d serialname", args.DUT.ServoHost.ServodPort)
+	r := args.Access.Run(ctx, args.DUT.ServoHost.Name, cmd)
+	if r.ExitCode != 0 {
+		return errors.Reason("servo remote echo: failed with code: %d and %q", r.ExitCode, r.Stderr).Err()
+	}
+	return nil
+}
+
 func servodRestartActionExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	if err := servodStopActionExec(ctx, args, actionArgs); err != nil {
 		log.Debug(ctx, "Servod restart: fail stop servod. Error: %s", err)
@@ -184,4 +193,5 @@ func init() {
 	execs.Register("servo_detect_usbkey", servoDetectUSBKey)
 	execs.Register("servo_audit_usbkey", servoAuditUSBKey)
 	execs.Register("servo_v4_root_present", isRootServoPresentExec)
+	execs.Register("servod_remote_echo", servodRemoteEchoExec)
 }
