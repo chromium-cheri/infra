@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f86f36_bbf26da1",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:34:01Z",
+      "side": 1,
+      "message": "when is this necessary? I don\u0027t see dashes in the example.",
+      "range": {
+        "startLine": 242,
+        "startChar": 3,
+        "endLine": 242,
+        "endChar": 49
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b0e473_fd1c6fcd",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:34:01Z",
+      "side": 1,
+      "message": "It\u0027s not terrible practice to just have `defer file.Close()` immediately after the Open statement (and ignore the error). At least that\u0027s what we do elsewhere in our Golang.",
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee577ac_5b230717",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:34:01Z",
+      "side": 1,
+      "message": "why does this return \"tasks\"? Is the idea to filter out ones that have already been uploaded? if so, maybe a better function name would be `filterTasksAlreadyUploaded` or something similar rather than `batchCheckIf...`, which seems more passive.",
+      "range": {
+        "startLine": 262,
+        "startChar": 57,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5817a013_1a50a690",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-16T00:34:01Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "range": {
+        "startLine": 263,
+        "startChar": 18,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
