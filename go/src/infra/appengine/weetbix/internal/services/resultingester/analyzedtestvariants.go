@@ -68,6 +68,7 @@ func createOrUpdateAnalyzedTestVariants(ctx context.Context, realm, builder stri
 					continue
 				}
 				ms = append(ms, m)
+
 			} else {
 				if atv.Status == pb.AnalyzedTestVariantStatus_FLAKY {
 					// The saved analyzed test variant is a known flake, any status of the new

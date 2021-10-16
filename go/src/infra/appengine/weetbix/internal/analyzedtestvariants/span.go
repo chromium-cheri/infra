@@ -30,6 +30,19 @@ func Read(ctx context.Context, ks spanner.KeySet, f func(*pb.AnalyzedTestVariant
 	)
 }
 
+// ReadNextUpdateTaskEnqueueTime reads the NextUpdateTaskEnqueueTime from the
+// requested test variant.
+func ReadNextUpdateTaskEnqueueTime(ctx context.Context, k spanner.Key) (spanner.NullTime, error) {
+	row, err := span.ReadRow(ctx, "AnalyzedTestVariants", k, []string{"NextUpdateTaskEnqueueTime"})
+	if err != nil {
+		return spanner.NullTime{}, err
+	}
+
+	var t spanner.NullTime
+	err = row.Column(0, &t)
+	return t, err
+}
+
 // QueryTestVariantsByBuilder queries AnalyzedTestVariants with unexpected
 // results on the given builder.
 func QueryTestVariantsByBuilder(ctx context.Context, realm, builder string, f func(*pb.AnalyzedTestVariant) error) error {

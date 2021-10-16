@@ -9,6 +9,7 @@ import (
 
 	"cloud.google.com/go/spanner"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/testutil"
@@ -49,16 +50,13 @@ func TestAnalyzedTestVariantSpan(t *testing.T) {
 		testutil.MustApply(ctx, ms...)
 
 		Convey(`TestRead`, func() {
-			ctx, cancel := span.ReadOnlyTransaction(ctx)
-			defer cancel()
-
 			ks := spanner.KeySets(
 				spanner.Key{realm, "ninja://test1", "variantHash1"},
 				spanner.Key{realm, "ninja://test1", "variantHash2"},
 				spanner.Key{realm, "ninja://test-not-exists", "variantHash1"},
 			)
 			atvs := make([]*pb.AnalyzedTestVariant, 0)
-			err := Read(ctx, ks, func(atv *pb.AnalyzedTestVariant) error {
+			err := Read(span.Single(ctx), ks, func(atv *pb.AnalyzedTestVariant) error {
 				So(atv.Realm, ShouldEqual, realm)
 				atvs = append(atvs, atv)
 				return nil
@@ -68,16 +66,35 @@ func TestAnalyzedTestVariantSpan(t *testing.T) {
 		})
 
 		Convey(`TestQueryTestVariantsByBuilder`, func() {
-			ctx, cancel := span.ReadOnlyTransaction(ctx)
-			defer cancel()
-
 			atvs := make([]*pb.AnalyzedTestVariant, 0)
-			err := QueryTestVariantsByBuilder(ctx, realm, builder, func(atv *pb.AnalyzedTestVariant) error {
+			err := QueryTestVariantsByBuilder(span.Single(ctx), realm, builder, func(atv *pb.AnalyzedTestVariant) error {
 				atvs = append(atvs, atv)
 				return nil
 			})
 			So(err, ShouldBeNil)
 			So(len(atvs), ShouldEqual, 2)
+		})
+
+		Convey(`ReadNextUpdateTaskEnqueueTime`, func() {
+			Convey(`null`, func() {
+				t, err := ReadNextUpdateTaskEnqueueTime(span.Single(ctx), spanner.Key{realm, "ninja://test1", "variantHash1"})
+				So(err, ShouldBeNil)
+				So(t.IsNull(), ShouldBeTrue)
+			})
+
+			Convey(`with time`, func() {
+				now := clock.Now(ctx)
+				m := insert.AnalyzedTestVariant(realm, "ninja://test_has_enqtime", "variantHash1", status,
+					map[string]interface{}{
+						"NextUpdateTaskEnqueueTime": now,
+					})
+				testutil.MustApply(ctx, m)
+				t, err := ReadNextUpdateTaskEnqueueTime(span.Single(ctx), spanner.Key{realm, "ninja://test_has_enqtime", "variantHash1"})
+				So(err, ShouldBeNil)
+				So(t.IsNull(), ShouldBeFalse)
+				So(t.Time, ShouldEqual, now)
+			})
+
 		})
 	})
 }
