@@ -251,6 +251,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a76c87e_3fc65ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-17T23:09:18Z",
+      "side": 1,
+      "message": "re: creating a mac platform without a mac bot, see the native_closure_compiler spec I linked. Basically yes, it\u0027s a hack, but you could set universal: true to avoid it appending the linux platform to the package name, then make sure the package name itself indicates that it\u0027s for Mac. Any other platforms would need their own specs if you did it this way.\n\nI\u0027m just trying to nudge this towards the chromium 3pp builders as the most appropriate location. If it\u0027s too complicated though, I won\u0027t block you on it.",
+      "parentUuid": "ed5501c8_2523a368",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
