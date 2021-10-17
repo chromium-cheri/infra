@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd3f479_affe5098",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-17T22:59:05Z",
+      "side": 1,
+      "message": "Could we use a more descriptive name than sub/subs? and/or add a comment to explain what\u0027s going on? I don\u0027t think it\u0027s immediately obvious how \"subs\" is different from \"deps\".",
+      "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d95259_43ef7991",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-17T22:59:05Z",
+      "side": 1,
+      "message": "This should definitely have a comment explaining why we\u0027re doing this.",
+      "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
