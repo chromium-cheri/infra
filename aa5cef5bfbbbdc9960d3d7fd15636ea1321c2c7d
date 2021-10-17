@@ -51,6 +51,24 @@
       "parentUuid": "b8b4e7ae_8d2564ac",
       "revId": "aa5cef5bfbbbdc9960d3d7fd15636ea1321c2c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8efa0fd_d4c984b7",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-17T22:05:46Z",
+      "side": 1,
+      "message": "Discussed offline: Add ConditionalWheel",
+      "parentUuid": "74259a95_6a9e2860",
+      "revId": "aa5cef5bfbbbdc9960d3d7fd15636ea1321c2c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
