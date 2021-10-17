@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6148d9a5_c4cf849b",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-17T23:46:49Z",
+      "side": 1,
+      "message": "Coment added. The dep_wheel may include multiple wheels or being changed. I agree something confusing happened here (That\u0027s why I wrote it wrong at the first place assuming dep_wheel would be unchanged). Do you think this comment is enough for explaining what happened here?",
+      "parentUuid": "4cd3f479_affe5098",
+      "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0d95259_43ef7991",
         "filename": "infra/tools/dockerbuild/wheels.py",
         "patchSetId": 14
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-17T22:59:05Z",
       "side": 1,
       "message": "This should definitely have a comment explaining why we\u0027re doing this.",
+      "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78cd4f7_8a849e5b",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-17T23:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d95259_43ef7991",
       "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
