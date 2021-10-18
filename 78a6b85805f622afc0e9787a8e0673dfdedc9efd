@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14db2c50_21a46f7c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-18T10:16:49Z",
+      "side": 1,
+      "message": "nit: delete?",
+      "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc141b8_f190acc0",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-18T10:16:49Z",
+      "side": 1,
+      "message": "nit/optional: By checking the token on the row in a different transaction to the row update, you in theory create the possibility of a race condition. (The token on the row could change between here and the updateTestVariant call below, and then a task other than the one authorised to update the test variant row would update the row.)\n\nI\u0027m marking this optional as this is only me being pedantic, but I\u0027m a fan of constructing things in a way that makes them simple to reason about and eliminates the possibility of any funny things happening.",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9de619_e6e8a63e",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-18T10:16:49Z",
+      "side": 1,
+      "message": "nit/optional: Me being pedantic again, but timestamps are generally speaking not good sources of tokens. This is because they are prone to collisions (e.g. if two tasks run at the same time, or approximately similar times, in the presence of clock drift), whereas the chance of collision on a GUID or other ~\u003e\u003d128-bits entropy source would be so remote as to not warrant consideration.\n\nAgain, I think the chance of a collision is low, and the impact in case of collision is low, but using timestamps makes me think whereas if a GUID or \u003e\u003d128-bits of high-quality randomness was used I wouldn\u0027t have to think as it is safe by construction...",
+      "range": {
+        "startLine": 151,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 42
+      },
+      "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85389e49_f335acb4",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-18T10:16:49Z",
+      "side": 1,
+      "message": "nit: Note that your clock is subject to clock drift. I am not sure if this matters.\n\nUsing spanner commit time would ensure the time on the row is always increasing and would ensure readers of the table can\u0027t see strange artefacts (like row B updating after row A, but B\u0027s StatusUpdateTime is before A\u0027s). And usually it is free. (And you have enabled it in your schema!)",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

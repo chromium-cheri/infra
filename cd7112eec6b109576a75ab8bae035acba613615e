@@ -188,6 +188,30 @@
       },
       "revId": "cd7112eec6b109576a75ab8bae035acba613615e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2c6205_d96192ad",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-18T10:16:49Z",
+      "side": 1,
+      "message": "Thanks, I think this new implementation would be fairly effective at mitigating that uncontrolled task creation scenario.",
+      "parentUuid": "32e9be73_feb18c6a",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "cd7112eec6b109576a75ab8bae035acba613615e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
