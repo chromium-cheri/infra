@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6118e647_10260509",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:28Z",
+      "side": 1,
+      "message": "I replaced the strings.split() call with filepath.Base() since it makes it easier to read. I am going to continue with the function though. The check for a return of \".\" still would need to happen as that would indicate some sort of error has happened. Thanks for pointing me more in the direction of the filepath package though, it definitely makes these operations simpler and safer.",
+      "parentUuid": "f452a957_ea2e388c",
+      "revId": "ff9691ea3d744b8ecf6a2ce9cb855ac7959a4f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde2349b_ed43d0ad",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-16T00:24:09Z",
       "side": 1,
       "message": "not necessarily more concise, but you can get the extension of a file using filepath.Ext: https://pkg.go.dev/path/filepath#Ext",
+      "revId": "ff9691ea3d744b8ecf6a2ce9cb855ac7959a4f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091046e_3646283f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde2349b_ed43d0ad",
       "revId": "ff9691ea3d744b8ecf6a2ce9cb855ac7959a4f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
