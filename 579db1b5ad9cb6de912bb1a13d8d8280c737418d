@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8f14b8_3950580c",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2021-10-18T17:59:05Z",
+      "side": 1,
+      "message": "Sure, right now we don\u0027t have unittests for all the commands, will do this in a follow-up CLs",
+      "parentUuid": "be1867b5_ea049d73",
+      "revId": "579db1b5ad9cb6de912bb1a13d8d8280c737418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0c544d92_5650c3f1",
