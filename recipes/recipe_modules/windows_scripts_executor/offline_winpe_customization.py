@@ -34,11 +34,11 @@ class OfflineWinPECustomization(customization.Customization):
 
     # record all the sources
     wpec = self._customization.offline_winpe_customization
-    self.record_package(wpec.source)
+    self._source.record_download(wpec.source)
     if wpec:
       for off_action in wpec.offline_customization:
         for action in off_action.actions:
-          self.record_package(helper.get_src_from_action(action))
+          self._source.record_download(helper.get_src_from_action(action))
 
   def name(self):
     return self._name
@@ -64,8 +64,8 @@ class OfflineWinPECustomization(customization.Customization):
     wpec = self._customization.offline_winpe_customization
     if wpec and len(wpec.offline_customization) > 0:
       with self._step.nest('offline winpe customization ' + wpec.name):
-        src = self.get_local_src(wpec.source)
-        if str(self.get_local_src(wpec.source)) == '':
+        src = self._source.get_local_src(wpec.source)
+        if not src:
           src = self._workdir.join('media', 'sources', 'boot.wim')
         self.init_win_pe_image(self._arch, src, self._workdir)
         try:
@@ -119,15 +119,15 @@ class OfflineWinPECustomization(customization.Customization):
         self._file.copy(
             name='Copy output to destination',
             source=src,
-            dest=self._gcs.get_local_src(default_src))
+            dest=self._source.get_local_src(sources.Src(gcs_src=default_src)))
         # upload the output to default bucket for offline_winpe_customization
-        self._gcs.record_upload(default_src)
+        self._source.record_upload(default_src)
         # upload to any custom destinations that might be given
         cust = self._customization.offline_winpe_customization
         custom_destination = cust.dest
         if custom_destination.bucket and custom_destination.source:
-          self._gcs.record_upload(custom_destination,
-                                  self._gcs.get_gs_url(default_src))
+          self._source.record_upload(custom_destination,
+                                     self._source.get_url(default_src))
 
   def perform_winpe_action(self, action):
     """Performs the given action"""
@@ -136,7 +136,7 @@ class OfflineWinPECustomization(customization.Customization):
       return self.add_file(action.add_file)
 
     if a == 'add_windows_package':
-      src = self.get_local_src(action.add_windows_package.src)
+      src = self._source.get_local_src(action.add_windows_package.src)
       return self.add_windows_package(action.add_windows_package, src)
 
     #TODO(actodd): Add tests and remove "no cover" tag

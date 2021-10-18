@@ -25,6 +25,12 @@ def get_build_offline_customization(oc):
   return common.OfflineAction(actions=acts)
 
 
+def ensure_dirs(m_file, dirs):
+  """ ensure_dirs ensures that the correct dirs are created on the bot"""
+  for d in dirs:
+    m_file.ensure_directory('Ensure {}'.format(d), d)
+
+
 def get_build_actions(action):
   if action.WhichOneof('action') == 'add_file':
     return common.Action(

@@ -940,33 +940,29 @@ Ensures that the WinPE add-on is available.
 
 PYTHON_VERSION_COMPATIBILITY: PY2
 
-#### **class [WindowsPSExecutorAPI](/recipes/recipe_modules/windows_scripts_executor/api.py#16)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [WindowsPSExecutorAPI](/recipes/recipe_modules/windows_scripts_executor/api.py#13)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
 API for using Windows PowerShell scripts.
 
-&mdash; **def [download\_available\_packages](/recipes/recipe_modules/windows_scripts_executor/api.py#112)(self):**
+&mdash; **def [download\_available\_packages](/recipes/recipe_modules/windows_scripts_executor/api.py#76)(self):**
 
 downlad the src refs that are pinned 
 
-&mdash; **def [ensure\_dirs](/recipes/recipe_modules/windows_scripts_executor/api.py#81)(self, dirs):**
-
-ensure_dirs ensures that the correct dirs are created on the bot
-
-&mdash; **def [execute\_config](/recipes/recipe_modules/windows_scripts_executor/api.py#119)(self, config):**
+&mdash; **def [execute\_config](/recipes/recipe_modules/windows_scripts_executor/api.py#81)(self, config):**
 
 Executes the windows image builder user config.
 
-&mdash; **def [gen\_cannonical\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#94)(self, config):**
+&mdash; **def [gen\_cannonical\_configs](/recipes/recipe_modules/windows_scripts_executor/api.py#58)(self, config):**
 
-&mdash; **def [init](/recipes/recipe_modules/windows_scripts_executor/api.py#29)(self, config):**
+&mdash; **def [init](/recipes/recipe_modules/windows_scripts_executor/api.py#24)(self, config):**
 
 init initailizes all the dirs and sub modules required.
 
-&mdash; **def [pin\_available\_sources](/recipes/recipe_modules/windows_scripts_executor/api.py#87)(self):**
+&mdash; **def [pin\_available\_sources](/recipes/recipe_modules/windows_scripts_executor/api.py#53)(self):**
 
 pin_wib_config pins the given config to current refs.
 
-&mdash; **def [upload\_wib\_artifacts](/recipes/recipe_modules/windows_scripts_executor/api.py#125)(self):**
+&mdash; **def [upload\_wib\_artifacts](/recipes/recipe_modules/windows_scripts_executor/api.py#87)(self):**
 
 Upload available artifacts 
 ### *recipe_modules* / [windows\_sdk](/recipes/recipe_modules/windows_sdk)
@@ -1472,7 +1468,7 @@ This recipe runs windows offline builder for a given user config.
 
 PYTHON_VERSION_COMPATIBILITY: PY2
 
-&mdash; **def [RunSteps](/recipes/recipe_modules/windows_scripts_executor/examples/add_windows_package.py#30)(api, config):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/windows_scripts_executor/examples/add_windows_package.py#31)(api, config):**
 ### *recipes* / [windows\_scripts\_executor:examples/cipd\_test](/recipes/recipe_modules/windows_scripts_executor/examples/cipd_test.py)
 
 [DEPS](/recipes/recipe_modules/windows_scripts_executor/examples/cipd_test.py#16): [windows\_scripts\_executor](#recipe_modules-windows_scripts_executor), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
@@ -1507,7 +1503,7 @@ PYTHON_VERSION_COMPATIBILITY: PY2
 
 PYTHON_VERSION_COMPATIBILITY: PY2
 
-&mdash; **def [RunSteps](/recipes/recipe_modules/windows_scripts_executor/examples/test.py#33)(api, config):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/windows_scripts_executor/examples/test.py#34)(api, config):**
 ### *recipes* / [windows\_sdk:examples/full](/recipes/recipe_modules/windows_sdk/examples/full.py)
 
 [DEPS](/recipes/recipe_modules/windows_sdk/examples/full.py#5): [windows\_sdk](#recipe_modules-windows_sdk), [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step]

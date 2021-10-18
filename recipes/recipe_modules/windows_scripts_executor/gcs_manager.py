@@ -24,7 +24,7 @@ class GCSManager:
     self._pkg_record = []
 
   def record_package(self, src):
-    if src.WhichOneof('src') == 'gcs_src':
+    if src and src.WhichOneof('src') == 'gcs_src':
       self._pkg_record.append(src)
 
   def pin_packages(self):
@@ -62,13 +62,13 @@ class GCSManager:
       self._gsutil.download(
           src.bucket,
           src.source,
-          self.get_local_src(src),
+          self.get_local_src(pkg),
           name='download gs://{}/{}'.format(src.bucket, src.source))
       del self._pending_downloads[url]
 
-  def get_local_src(self, gcs_src):
-    return self._cache.join(gcs_src.bucket,
-                            helper.conv_to_win_path(gcs_src.source))
+  def get_local_src(self, src):
+    return self._cache.join(src.gcs_src.bucket,
+                            helper.conv_to_win_path(src.gcs_src.source))
 
   def get_gs_url(self, gcs_src):
     return 'gs://{}/{}'.format(gcs_src.bucket, gcs_src.source)
