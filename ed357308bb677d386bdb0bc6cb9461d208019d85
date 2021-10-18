@@ -16,6 +16,29 @@
       "message": "Nice, fast turnaround!",
       "revId": "ed357308bb677d386bdb0bc6cb9461d208019d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997d2eae_696ec02e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-10-18T23:26:26Z",
+      "side": 1,
+      "message": "We will need to mount much more:\n\nhttps://source.corp.google.com/chromeos_internal/chromeos-admin/docker/skylab_drone/config/ssp_deploy_shadow_config.json;l\u003d1?q\u003dshadow_config.json\u0026sq\u003d\n\nthis will always be here: (on drone) /usr/local/autotest/ssp_deploy_shadow_config.json. This should be dynamically read/mounted per test\n\n\nThe logic on how to handle this file is defined here (in python)\n\nhttps://source.corp.google.com/chromeos_public/infra/autotest-drone/utils/run_docker.py;l\u003d135 \n\nL135--L181\n\nPLs reach out for anything needed on this",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "ed357308bb677d386bdb0bc6cb9461d208019d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
