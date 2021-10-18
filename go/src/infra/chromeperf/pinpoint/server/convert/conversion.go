@@ -200,6 +200,9 @@ func JobToValues(job *proto.JobSpec, userEmail string) (url.Values, error) {
 		return nil, errors.Reason("unsupported arguments in JobSpec").
 			InternalReason("args type is %v", args).Err()
 	}
+
+	v.Set("priority", job.priority)
+
 	return v, nil
 }
 
