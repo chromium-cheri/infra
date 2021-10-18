@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96677f46_bdf90164",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1103654
+      },
+      "writtenOn": "2021-10-18T14:35:28Z",
+      "side": 1,
+      "message": "I find it\u0027s better to write the full message string in the text expectation. That way, you\u0027re not just duplicating the logic of the file being tested (which could lead to the same bug in both) and also makes it clear to the reader of the test code what the actual message should be.\n\nDo you mind substituting this with the full message?",
+      "range": {
+        "startLine": 600,
+        "startChar": 30,
+        "endLine": 600,
+        "endChar": 37
+      },
+      "revId": "beeb5d4c78a8b0c57d05a1f5d850138937caf158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
