@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04753b22_73b0336f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure myself but this was a carry over from the old upload_symbols.py \nhttp://cs/chromeos_public/chromite/scripts/upload_symbols.py?l\u003d352\n\nI\u0027ve never seen the dashes myself but I figured maybe theres some edge case where this happens.",
+      "parentUuid": "48f86f36_bbf26da1",
+      "range": {
+        "startLine": 242,
+        "startChar": 3,
+        "endLine": 242,
+        "endChar": 49
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b0e473_fd1c6fcd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-16T00:34:01Z",
       "side": 1,
       "message": "It\u0027s not terrible practice to just have `defer file.Close()` immediately after the Open statement (and ignore the error). At least that\u0027s what we do elsewhere in our Golang.",
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5adc8b4_5fb9403a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b0e473_fd1c6fcd",
       "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84282b7f_b8b3f406",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:42Z",
+      "side": 1,
+      "message": "Yeah essentially if we try to upload an already uploaded symbol crash will respond with a message(error possibly) of duplicate upload. This filters out those symbols. I used your suggested function name to make this more clear.",
+      "parentUuid": "1ee577ac_5b230717",
+      "range": {
+        "startLine": 262,
+        "startChar": 57,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5817a013_1a50a690",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-16T00:34:01Z",
       "side": 1,
       "message": "nit: formatting",
+      "range": {
+        "startLine": 263,
+        "startChar": 18,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "73c192f7dda85f7bd9e51c61ea1ee46a877bd06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9051035a_a6140cad",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-18T18:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5817a013_1a50a690",
       "range": {
         "startLine": 263,
         "startChar": 18,
