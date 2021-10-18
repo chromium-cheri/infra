@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1867b5_ea049d73",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-18T17:43:43Z",
+      "side": 1,
+      "message": "This does not block this CL.\n\nConsider adding a file add_dut_cmd_test.go that will set up an instance of the addDUT struct with full deploy on and off and test the result of `makeAddShivasFlags`.",
+      "revId": "579db1b5ad9cb6de912bb1a13d8d8280c737418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c544d92_5650c3f1",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_shivas_flags.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-18T17:43:43Z",
+      "side": 1,
+      "message": "Good catch!",
+      "revId": "579db1b5ad9cb6de912bb1a13d8d8280c737418d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
