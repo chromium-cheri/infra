@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369388da_76dd7dac",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-18T06:52:16Z",
+      "side": 1,
+      "message": "Do we need a bug or some other reminder to check this when we do ChromeOS?",
+      "range": {
+        "startLine": 91,
+        "startChar": 28,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "9267012d45f96cd0981be5d8ab5b2e863dbc9202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
