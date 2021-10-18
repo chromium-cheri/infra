@@ -11,7 +11,7 @@ STAGING_APPID := "findit-for-me-staging"
 PROTOC := "../../cipd/protoc"
 PROTO_PATH ?= "model/proto/"
 FINDIT_MODULES := default frontend waterfall-backend auto-action-backend findit-backend
-CODE_COVERAGE_MODULES := code-coverage-frontend code-coverage-backend code-coverage-feature-coverage-worker
+CODE_COVERAGE_MODULES := code-coverage-feature-coverage-worker
 FLAKE_PORTAL_MODULES := flake-detection-backend disabled-test-backend
 LOCAL_VERSION := `$(INFRAPYTHON) $(GAE_PY) version`
 LOCAL_HASH := `git rev-parse --short HEAD`
@@ -115,7 +115,7 @@ deploy-coverage-prod: test
 	@echo "New version is https://$(LOCAL_VERSION)-dot-code-coverage-frontend-"\
 	"dot-$(APPID).appspot.com/p/chromium/coverage"
 
-deploy-coverage-staging: test
+deploy-coverage-staging: 
 	@$(INFRAPYTHON) $(GAE_PY) upload -A $(STAGING_APPID) $(CODE_COVERAGE_MODULES);
 	@echo "New version is https://$(LOCAL_VERSION)-dot-code-coverage-frontend-"\
 	"dot-$(STAGING_APPID).appspot.com/p/chromium/coverage"
