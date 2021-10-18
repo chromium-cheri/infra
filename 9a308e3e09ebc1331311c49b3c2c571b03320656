@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc7aa79_2e1cf12e",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-18T00:16:17Z",
+      "side": 1,
+      "message": "Yes, it definitely helps!",
+      "parentUuid": "6148d9a5_c4cf849b",
+      "revId": "9a308e3e09ebc1331311c49b3c2c571b03320656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d95259_43ef7991",
