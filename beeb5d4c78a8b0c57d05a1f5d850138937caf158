@@ -22,6 +22,30 @@
       },
       "revId": "beeb5d4c78a8b0c57d05a1f5d850138937caf158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8edf143_5572594e",
+        "filename": "go/src/infra/tricium/functions/metrics/histograms_check_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1522409
+      },
+      "writtenOn": "2021-10-18T15:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96677f46_bdf90164",
+      "range": {
+        "startLine": 600,
+        "startChar": 30,
+        "endLine": 600,
+        "endChar": 37
+      },
+      "revId": "beeb5d4c78a8b0c57d05a1f5d850138937caf158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
