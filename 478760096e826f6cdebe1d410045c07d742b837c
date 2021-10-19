@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ab4ede_eb4ece8b",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-10-19T23:49:44Z",
+      "side": 1,
+      "message": "Go nit: if these actually need to be exported, they need godoc. If they don\u0027t need to be exported, they should start with lowercase",
+      "revId": "478760096e826f6cdebe1d410045c07d742b837c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9c6e40_e9f31a59",
+        "filename": "go/src/infra/chromeperf/pinpoint/cli/experiment_telemetry_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-10-19T23:49:44Z",
+      "side": 1,
+      "message": "doesn\u0027t need to be exported",
+      "revId": "478760096e826f6cdebe1d410045c07d742b837c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a1d736_2b47dfdf",
+        "filename": "go/src/infra/chromeperf/pinpoint/pinpoint.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2021-10-19T23:49:44Z",
+      "side": 1,
+      "message": "pls add a comment describing what this field is for",
+      "revId": "478760096e826f6cdebe1d410045c07d742b837c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
