@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8975f3b6_0ff290ce",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-19T21:39:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bfecab18_06c93e05",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "47e26ded2679ee2a87ecac850f12ec79b45b09e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd455db_11aae8fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T18:31:50Z",
       "side": 1,
       "message": "i think you can just pass down the reader and it will read it instead read it here and analysis in another place.",
+      "range": {
+        "startLine": 37,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "47e26ded2679ee2a87ecac850f12ec79b45b09e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d9b033_23ffe82c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-19T21:39:00Z",
+      "side": 1,
+      "message": "if we pass down the reader, then it would be very hard to do the UNIT Test on the function ReadSMARTInfo because the only way to unit test this function is through different output from the DUT.\n\nIf we just pass in the reader, we don\u0027t know what is the expected output look like, since running on different DUT would produce different cmd output result.",
+      "parentUuid": "abd455db_11aae8fb",
       "range": {
         "startLine": 37,
         "startChar": 20,
