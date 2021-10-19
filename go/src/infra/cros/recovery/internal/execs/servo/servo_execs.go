@@ -177,6 +177,22 @@ func isRootServoPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs
 	return nil
 }
 
+// Verify that the root servo is enumerated/present on the host.
+func servoVerifyTopologySingleChild(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	runner := args.NewRunner(args.DUT.ServoHost.Name)
+	servoTopology, err := topology.RetrieveServoTopology(ctx, runner, args.DUT.ServoHost.Servo.SerialNumber)
+	if err != nil {
+		return errors.Annotate(err, "servo verify topology").Err()
+	}
+	if servoTopology.Root == nil {
+		return errors.Reason("servo verify topology: root servo not found").Err()
+	}
+	if len(servoTopology.Children) == 0 {
+		return errors.Reason("servo verify topology: no child found").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -184,4 +200,5 @@ func init() {
 	execs.Register("servo_detect_usbkey", servoDetectUSBKey)
 	execs.Register("servo_audit_usbkey", servoAuditUSBKey)
 	execs.Register("servo_v4_root_present", isRootServoPresentExec)
+	execs.Register("servo_topology_single_child", servoVerifyTopologySingleChild)
 }
