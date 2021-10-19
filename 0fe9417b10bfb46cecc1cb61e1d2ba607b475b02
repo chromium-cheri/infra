@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050e22e5_e9ed7bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-19T00:28:54Z",
+      "side": 1,
+      "message": "go.sum should not be modified in this CL. You probably have outdated checkout. Run \"gclient sync\" to update it.",
+      "revId": "0fe9417b10bfb46cecc1cb61e1d2ba607b475b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abe6a73_55b8b67b",
