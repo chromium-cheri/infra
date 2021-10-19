@@ -39,6 +39,30 @@
       },
       "revId": "02aba22bc6c3a9b4c7a0940ed53c8a962eb2cba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8012ba7_72544017",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-10-19T16:15:54Z",
+      "side": 1,
+      "message": "Can you join without an argument on the right hand side? I\u0027ll just test \u0027ends with\u0027.",
+      "parentUuid": "8a23d26b_3239ffb4",
+      "range": {
+        "startLine": 91,
+        "startChar": 48,
+        "endLine": 91,
+        "endChar": 75
+      },
+      "revId": "02aba22bc6c3a9b4c7a0940ed53c8a962eb2cba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
