@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e995d8_8428d100",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3585c50d_7560a5ab",
+      "range": {
+        "startLine": 115,
+        "startChar": 13,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19230e2c_c30a6c0b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-19T01:11:19Z",
       "side": 1,
       "message": "FYI, compared to \nhttps://chromium-review.googlesource.com/c/infra/infra/+/3219428/5\nthe code is inconsistent as to whether spanner time or system time is being used for populating this field.",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 55
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a612da6c_f9eab2df",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "it should use CommitTimestamp, changed update_test_variant.go.",
+      "parentUuid": "19230e2c_c30a6c0b",
       "range": {
         "startLine": 163,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "207b0af2_c61bbdae",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27d4c00_85f116f3",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 43
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51205310_07369a0d",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72f5c05_7064a986",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51205310_07369a0d",
+      "range": {
+        "startLine": 162,
+        "startChar": 3,
+        "endLine": 162,
+        "endChar": 31
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c744566_7c6e3a11",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-10-19T01:11:19Z",
       "side": 1,
       "message": "nit: prefer to drop this assertion and actually verify the one CollectTestResult task below?",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 168,
+        "endChar": 51
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac28b1c1_b4a9e09c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Added verification on the CollectTestResults task while keep this check.",
+      "parentUuid": "0c744566_7c6e3a11",
       "range": {
         "startLine": 168,
         "startChar": 3,
@@ -179,6 +299,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658fc601_a294d3a0",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c6881a_d325f250",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 22
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55758ee_0ee3711b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3573ebe_eb2abced",
+      "range": {
+        "startLine": 169,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f143b8c5_8707dcb9",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-10-19T01:11:19Z",
       "side": 1,
       "message": "nit: This is redundant, ShouldResemble does the length check already.",
+      "range": {
+        "startLine": 179,
+        "startChar": 3,
+        "endLine": 179,
+        "endChar": 47
+      },
+      "revId": "c7864a9cb342d10be6c76cd7bcb94479a82943f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a231bf_c7ccdcb9",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T21:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f143b8c5_8707dcb9",
       "range": {
         "startLine": 179,
         "startChar": 3,
