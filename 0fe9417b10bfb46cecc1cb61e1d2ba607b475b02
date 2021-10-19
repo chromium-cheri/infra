@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccd121c_254112a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-19T00:35:32Z",
+      "side": 1,
+      "message": "Weird thing was I had done the `gclient sync` then `go mod tidy` and got that diff. Just went back and repeated it and it removed the diff.",
+      "parentUuid": "050e22e5_e9ed7bfd",
+      "revId": "0fe9417b10bfb46cecc1cb61e1d2ba607b475b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abe6a73_55b8b67b",
