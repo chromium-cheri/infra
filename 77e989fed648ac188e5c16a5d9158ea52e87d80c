@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc009177_8c73ad5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-19T17:56:14Z",
+      "side": 1,
+      "message": "\u003e \"verifing\" is a possible misspelling of \"verifying\".\n\nI keep editing it in gerrit but forgetting to do it on my local machine.",
+      "parentUuid": "76e1372b_d7b7e24d",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "77e989fed648ac188e5c16a5d9158ea52e87d80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
