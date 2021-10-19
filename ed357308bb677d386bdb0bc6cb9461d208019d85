@@ -39,6 +39,30 @@
       },
       "revId": "ed357308bb677d386bdb0bc6cb9461d208019d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9840473d_49c65e86",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-19T16:36:25Z",
+      "side": 1,
+      "message": "Added logic to parse the SSP configs, PTAL.",
+      "parentUuid": "997d2eae_696ec02e",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 38
+      },
+      "revId": "ed357308bb677d386bdb0bc6cb9461d208019d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
