@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03db48a_fd29053f",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/gcs_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-19T19:29:14Z",
+      "side": 1,
+      "message": "if it\u0027s not gcs src, I think it will fail silently? Could we add logs or sth to explicitly point out it fails due to invalid src?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "025c2370d7f6135dbbeedc9204078f2f553bac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14838d6_764ef835",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/gcs_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-19T19:29:14Z",
+      "side": 1,
+      "message": "gcs?",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "025c2370d7f6135dbbeedc9204078f2f553bac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422eed80_c4539555",
+        "filename": "recipes/recipes/windows_image_builder/sources.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-19T19:29:14Z",
+      "side": 1,
+      "message": "could we have an example in the comment?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "025c2370d7f6135dbbeedc9204078f2f553bac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
