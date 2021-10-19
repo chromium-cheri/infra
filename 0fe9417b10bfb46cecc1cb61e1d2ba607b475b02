@@ -16,6 +16,23 @@
       "message": "Adding owners for infra/infra",
       "revId": "0fe9417b10bfb46cecc1cb61e1d2ba607b475b02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abe6a73_55b8b67b",
+        "filename": "go/src/infra/go.sum",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-10-19T00:28:37Z",
+      "side": 1,
+      "message": "while i enjoy seeing removals here, why is the go.sum changing in this CL?",
+      "revId": "0fe9417b10bfb46cecc1cb61e1d2ba607b475b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
