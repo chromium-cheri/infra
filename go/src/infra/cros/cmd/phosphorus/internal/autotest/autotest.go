@@ -87,7 +87,8 @@ func AutoservCommand(c Config, cmd *AutoservArgs) *exec.Cmd {
 		args = append(args, "-m", strings.Join(cmd.Hosts, ","))
 	}
 	if cmd.ImageStorageServer != "" {
-		args = append(args, "--image-storage-server", cmd.ImageStorageServer)
+		// TODO(engeg@): Remove as soon as autotest is fixed.
+		args = append(args, "--image-storage-server", cmd.ImageStorageServer+"/")
 	}
 	if len(cmd.JobLabels) != 0 {
 		args = append(args, "--job-labels", strings.Join(cmd.JobLabels, ","))
