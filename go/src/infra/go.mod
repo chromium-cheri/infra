@@ -30,6 +30,7 @@ require (
 	github.com/golang/protobuf v1.5.2
 	github.com/google/cel-go v0.7.3
 	github.com/google/go-cmp v0.5.6
+	github.com/google/go-containerregistry v0.6.0
 	github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
 	github.com/google/subcommands v1.2.0
 	github.com/google/uuid v1.3.0
@@ -52,7 +53,6 @@ require (
 	github.com/sergi/go-diff v1.2.0
 	github.com/shirou/gopsutil v2.20.10-0.20201018091616-3202231bcdbd+incompatible
 	github.com/smartystreets/goconvey v1.6.4
-	github.com/spf13/cobra v1.2.1 // indirect
 	github.com/waigani/diffparser v0.0.0-20190828052634-7391f219313d
 	go.chromium.org/chromiumos/config/go v0.0.0-20211012171127-50826c369fec
 	go.chromium.org/chromiumos/infra/proto/go v0.0.0-00010101000000-000000000000
