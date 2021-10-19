@@ -22,6 +22,30 @@
       },
       "revId": "3425cdcdd801ac215c5da3f18305257dd7f310de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f826ce5_34038c27",
+        "filename": "go/src/infra/appengine/weetbix/configs/projects/chromium/chops-weetbix-dev-template.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-19T09:18:29Z",
+      "side": 1,
+      "message": "I don\u0027t think so. Our lowest priority level is P3, but if we filed all P3 bugs I think we would send a lot of spam.\n\nOur logic has been to only file for high-impact issues (e.g. P0), and to track those issues until the issue is actually resolved. For other issues, the user has to manually file.",
+      "parentUuid": "88260d1f_ad630ff1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "3425cdcdd801ac215c5da3f18305257dd7f310de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
