@@ -287,6 +287,7 @@ message JobSpec {
   // A batch identifier links multiple jobs together.
   string batch_id = 11;
 
+  int32 priority = 12;
   // TODO(crbug/1059667): Fill this out with more details like priority, other
   // constraints, when relevant.
 }
