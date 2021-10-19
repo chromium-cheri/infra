@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d3fe82_b4582d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-19T18:05:39Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "95a8e6c3ab627f6d462f642c7c8386848fe12c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee287f9_74e612af",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-19T18:05:39Z",
+      "side": 1,
+      "message": "deploySkipRecoveryMode",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 19
+      },
+      "revId": "95a8e6c3ab627f6d462f642c7c8386848fe12c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
