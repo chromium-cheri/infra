@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73608102_690aaa2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-19T01:30:14Z",
+      "side": 1,
+      "message": "The script is quite slow. I guess it\u0027s caused by gclient calling vpython :/",
+      "revId": "80006ccbcaf6287c36de428ed5de5302542e6444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
