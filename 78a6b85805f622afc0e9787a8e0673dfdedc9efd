@@ -192,6 +192,30 @@
       },
       "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99791094_819c48b1",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-19T20:55:55Z",
+      "side": 1,
+      "message": "Ah, just realized that this is StatusUpdateTime, not NextUpdateTaskEnqueueTime, yeah it should use commit timestamp.\n\nWill update in https://chromium-review.googlesource.com/c/infra/infra/+/3227834",
+      "parentUuid": "d659ac35_2d02905a",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "78a6b85805f622afc0e9787a8e0673dfdedc9efd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
