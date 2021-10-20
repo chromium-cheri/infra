@@ -46,6 +46,30 @@
       },
       "revId": "3425cdcdd801ac215c5da3f18305257dd7f310de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d7894c_f041aeda",
+        "filename": "go/src/infra/appengine/weetbix/configs/projects/chromium/chops-weetbix-dev-template.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T01:34:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t work longer term, to match the current exoneration approach we will probably need bugs for some relatively low impact failures.\n\nLeave as is for now though, we can revisit it when we have some data.",
+      "parentUuid": "5f826ce5_34038c27",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 20
+      },
+      "revId": "3425cdcdd801ac215c5da3f18305257dd7f310de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
