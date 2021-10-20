@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/router"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"infra/appengine/weetbix/internal/services/resultingester"
 	"infra/appengine/weetbix/internal/tasks/taskspb"
@@ -62,22 +63,22 @@ func BuildbucketPubSubHandler(ctx *router.Context) {
 }
 
 func pubSubHandlerImpl(ctx context.Context, request *http.Request) error {
-	build, err := extractBuild(request)
+	task, err := extractIngestionTask(request)
 
 	switch {
 	case err != nil:
 		return errors.Annotate(err, "failed to extract build").Err()
 
-	case build == nil:
+	case task == nil:
 		// Ignore.
 		return nil
 
 	default:
-		return resultingester.Schedule(ctx, nil, build)
+		return resultingester.Schedule(ctx, task)
 	}
 }
 
-func extractBuild(r *http.Request) (*taskspb.Build, error) {
+func extractIngestionTask(r *http.Request) (*taskspb.IngestTestResults, error) {
 	// Sent by pubsub.
 	// This struct is just convenient for unwrapping the json message.
 	// See https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/pubsub.py;l=178;drc=78ce3aa55a2e5f77dc05517ef3ec377b3f36dc6e.
@@ -104,10 +105,17 @@ func extractBuild(r *http.Request) (*taskspb.Build, error) {
 	case message.Build.Status != bbv1.StatusCompleted:
 		// Received build that hasn't completed yet, ignore it.
 		return nil, nil
+	case message.Build.CreatedTs == 0:
+		return nil, errors.New("build did not have created timestamp specified")
 	}
 
-	return &taskspb.Build{
-		Id:   message.Build.Id,
-		Host: message.Hostname,
+	createTime := bbv1.ParseTimestamp(message.Build.CreatedTs)
+	return &taskspb.IngestTestResults{
+		CvRun: nil,
+		Build: &taskspb.Build{
+			Id:   message.Build.Id,
+			Host: message.Hostname,
+		},
+		PartitionTime: timestamppb.New(createTime),
 	}, nil
 }
