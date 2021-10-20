@@ -49,7 +49,6 @@ require (
 	github.com/pkg/profile v1.6.0
 	github.com/prometheus/common v0.30.0 // indirect
 	github.com/prometheus/procfs v0.7.3 // indirect
-	github.com/sergi/go-diff v1.2.0
 	github.com/shirou/gopsutil v2.20.10-0.20201018091616-3202231bcdbd+incompatible
 	github.com/smartystreets/goconvey v1.6.4
 	github.com/spf13/cobra v1.2.1 // indirect
