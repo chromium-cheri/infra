@@ -16,6 +16,23 @@
       "message": "Adding Robbie for approval on go.mod change (suggested by go vet during `git cl upload`).",
       "revId": "a594306d98397b1181944881809e7e841028943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba354ff1_693a932a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-20T22:00:04Z",
+      "side": 1,
+      "message": "I think you need to `go mod tidy` as well",
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
