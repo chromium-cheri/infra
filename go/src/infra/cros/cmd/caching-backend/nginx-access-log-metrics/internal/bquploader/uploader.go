@@ -86,7 +86,7 @@ func (u *Uploader) Close() {
 }
 
 func (u *Uploader) upload() {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
 	u.recordsMu.Lock()
@@ -94,6 +94,7 @@ func (u *Uploader) upload() {
 	u.records = make([]interface{}, 0, 1000)
 	u.recordsMu.Unlock()
 
+	log.Printf("bquploader: putting %d record(s) to BigQuery", len(toUpload))
 	if err := u.inserter.Put(ctx, toUpload); err != nil {
 		log.Printf("bquploader: put %d record(s) to BigQuery failed: %s", len(toUpload), err)
 	} else {
