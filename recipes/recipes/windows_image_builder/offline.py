@@ -78,7 +78,7 @@ def RunSteps(api, inputs):
   api.windows_scripts_executor.pin_wib_config(config)
 
   # write the config to disk
-  api.windows_scripts_executor.save_config_to_disk(config)
+  key = api.windows_scripts_executor.save_config_to_disk(config)
 
   #TODO(anushruth): Check if the build can be skipped
 
@@ -86,7 +86,8 @@ def RunSteps(api, inputs):
   api.windows_adk.ensure()
 
   api.windows_scripts_executor.download_wib_artifacts(config)
-  api.windows_scripts_executor.execute_wib_config(config)
+  api.windows_scripts_executor.execute_wib_config(config, key)
+  api.windows_scripts_executor.upload_wib_artifacts()
 
 
 def GenTests(api):
