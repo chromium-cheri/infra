@@ -269,6 +269,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ed7c434_1558a328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-20T03:06:34Z",
+      "side": 1,
+      "message": "See my comment below regarding the package creation interval -- let\u0027s not worry about optimizing that if it\u0027s just going to be every few hours. But can you estimate what the byte size will be of the package?",
+      "parentUuid": "7a76c87e_3fc65ab7",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
@@ -423,6 +441,30 @@
       "side": 1,
       "message": "infra/infra 3pp packagers will put all packages under the CIPD path \"infra/3pp/\" so it should have the ACL already.\n\nBut again, I am not sure if it would be an issue to put branded updater (not in this CL) under a public CIPD path.",
       "parentUuid": "54812a7e_ac914151",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ba7e12_c2d77d2b",
+        "filename": "3pp/updater/chromium/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-20T03:06:34Z",
+      "side": 1,
+      "message": "You can set an ACL via the cipd command-line tool, \"cipd acl-edit\" (see also acl-list and acl-check). I\u0027m happy to help with that once we have agreed on which builders will run these, which will determine the package path.",
+      "parentUuid": "396b6087_05e308ba",
       "range": {
         "startLine": 11,
         "startChar": 22,
