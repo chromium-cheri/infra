@@ -251,7 +251,7 @@ func main() {
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
 
 		// Register task queue tasks.
-		resultingester.RegisterTasksClass()
+		resultingester.RegisterTaskClass()
 		resultcollector.RegisterTaskClass()
 
 		return nil

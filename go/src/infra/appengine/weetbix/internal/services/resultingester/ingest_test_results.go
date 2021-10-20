@@ -27,8 +27,8 @@ const (
 	resultIngestionQueue     = "result-ingestion"
 )
 
-// RegisterTasksClass registers the task class for tq dispatcher.
-func RegisterTasksClass() {
+// RegisterTaskClass registers the task class for tq dispatcher.
+func RegisterTaskClass() {
 	tq.RegisterTaskClass(tq.TaskClass{
 		ID:        resultIngestionTaskClass,
 		Prototype: &taskspb.IngestTestResults{},
