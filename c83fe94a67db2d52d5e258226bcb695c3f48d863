@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4302f6e_d0711c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-20T20:15:12Z",
+      "side": 1,
+      "message": "It turns out this doesn\u0027t remove some other indirect dependencies... I think it\u0027s still worth removing dead code, but unfortunately won\u0027t address the gopls issue.",
+      "revId": "c83fe94a67db2d52d5e258226bcb695c3f48d863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
