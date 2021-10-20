@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90404b91_8c3469af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-20T06:09:00Z",
+      "side": 1,
+      "message": "Note that the tasks without partition_time will be retried over and over (maybe we should configure the queue to give up a task if it has been retried for n times, but we don\u0027t have that now). So you need to manually remove them from the queue, or just purge the queue.",
+      "parentUuid": "51709894_2ceba063",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "fb23bbc9f4d747f3a61379ee869243f77c6d2d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3bf193_f16a3c29",
