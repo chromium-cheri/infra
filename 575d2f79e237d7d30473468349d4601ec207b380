@@ -16,6 +16,40 @@
       "message": "Hey, Garry, this is the parent cl for the cl:3228200\n we discussed today. I have been corresponding with Otabek on this cl before. \n\nWould love your opinion on this, thanks!\n",
       "revId": "575d2f79e237d7d30473468349d4601ec207b380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42666ed_21b4ddcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-20T23:38:41Z",
+      "side": 1,
+      "message": "SGTM % nit",
+      "revId": "575d2f79e237d7d30473468349d4601ec207b380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521ccfb9_f3b26be4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/storage/storage_smart.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-20T23:38:41Z",
+      "side": 1,
+      "message": "nit: Rename to parseSMARTInfo, since this function actually take an raw SMART info as input instead of read it from the DUT.",
+      "revId": "575d2f79e237d7d30473468349d4601ec207b380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
