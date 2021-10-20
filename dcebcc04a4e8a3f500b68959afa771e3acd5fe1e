@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03176d6c_094b9eea",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef95421d_65ceae00",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 261,
+        "endChar": 61
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed59a197_6df277c3",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-23T05:33:33Z",
       "side": 1,
       "message": "I find this example confusing. SubCluster is a key value pair, but the dictionary used in the example seems to suggest that it can have multiple keys.",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 91
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d6c735_a3f6a32a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed59a197_6df277c3",
       "range": {
         "startLine": 181,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da194d5_a66b3508",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c79e2e5_3ed3d3b8",
+      "range": {
+        "startLine": 189,
+        "startChar": 16,
+        "endLine": 189,
+        "endChar": 49
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96fcff7_1036dc5c",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91293fd8_6f56fa1c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96fcff7_1036dc5c",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb43694_77c7d52e",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-23T05:33:33Z",
       "side": 1,
       "message": "We don\u0027t need to check both here. Given how the values are initialised. The following values are always the same.\na.values.length \u003d\u003d b.values.length \u003d\u003d subClusters.length",
+      "range": {
+        "startLine": 201,
+        "startChar": 24,
+        "endLine": 201,
+        "endChar": 67
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58963113_7cd3787a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Just defensive programming here in case someone changes the defnition in the future. It should be going away soon anyway, so removed for now.",
+      "parentUuid": "bcb43694_77c7d52e",
       "range": {
         "startLine": 201,
         "startChar": 24,
@@ -169,6 +289,54 @@
       "writtenOn": "2021-09-24T03:54:02Z",
       "side": 1,
       "message": "as above, I believe clusters should be namespaced by project",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fa2e2e_3d0b64d5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc687f6_0eb70451",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "dcebcc04a4e8a3f500b68959afa771e3acd5fe1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3df881_b30fd706",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-20T03:13:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58d366b_d59fd1fc",
       "range": {
         "startLine": 52,
         "startChar": 12,
