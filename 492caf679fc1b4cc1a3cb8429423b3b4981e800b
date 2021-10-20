@@ -33,6 +33,24 @@
       "message": "Wait this was not the right fix:\n\ncheckTask was called in a transaction in https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go;l\u003d124;drc\u003d7b8b1b25b748779a429c3edb9e62dd2e76b6ba1a\n",
       "revId": "492caf679fc1b4cc1a3cb8429423b3b4981e800b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d98ca45_7ad5ec02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-20T06:25:04Z",
+      "side": 1,
+      "message": "The right fix is to add the Single transaction at L51",
+      "parentUuid": "f845f28d_1784b85b",
+      "revId": "492caf679fc1b4cc1a3cb8429423b3b4981e800b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
