@@ -89,11 +89,13 @@ func Schedule(ctx context.Context, realm, testID, variantHash string, enqTime ti
 func checkTask(ctx context.Context, task *taskspb.UpdateTestVariant) (pb.AnalyzedTestVariantStatus, error) {
 	var status pb.AnalyzedTestVariantStatus
 	var enqTime spanner.NullTime
-	err := analyzedtestvariants.Read(ctx, spanner.KeySets(toSpannerKey(task.TestVariantKey)), func(atv *pb.AnalyzedTestVariant, t spanner.NullTime) error {
+	keySet := spanner.KeySets(toSpannerKey(task.TestVariantKey))
+	f := func(atv *pb.AnalyzedTestVariant, t spanner.NullTime) error {
 		status = atv.Status
 		enqTime = t
 		return nil
-	})
+	}
+	err := analyzedtestvariants.Read(span.Single(ctx), keySet, f)
 	switch {
 	case err != nil:
 		return pb.AnalyzedTestVariantStatus_STATUS_UNSPECIFIED, err
