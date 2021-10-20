@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c7c497_c7505ff1",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/examples/gcs_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-20T22:32:56Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "89513b97_1b80d45c",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "025c2370d7f6135dbbeedc9204078f2f553bac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a14838d6_764ef835",
