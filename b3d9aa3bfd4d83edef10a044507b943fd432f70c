@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5192a16_bb2d3205",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-20T00:30:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8cb7049_b515e3fe",
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2871b97_f377dc42",
@@ -319,6 +337,30 @@
       "side": 1,
       "message": "The string here is not the name of the reserved tag. Instead, it\u0027s the target tag name. For example, for the reserved tag \"canary\", if we move it to image \"drone:official-1\", the string here will be \"official-1\".\n\nThough we still could use a reserved tag name as the key, but it will make the code more complex because sometimes we need the reservedTag object also.",
       "parentUuid": "e10f6e1f_a1ad02f1",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 17
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41919fb_95b3f745",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-20T00:30:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07a9a937_af2a44ca",
       "range": {
         "startLine": 194,
         "startChar": 6,
@@ -671,6 +713,30 @@
       "side": 1,
       "message": "I did some refactoring that this anonymous function is simple, so may be no need to pull out.",
       "parentUuid": "c7c23739_822f38ad",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "b3d9aa3bfd4d83edef10a044507b943fd432f70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd92a70e_3e653215",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-20T00:30:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00f8fb91_a9fb952a",
       "range": {
         "startLine": 61,
         "startChar": 5,
