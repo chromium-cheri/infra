@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51709894_2ceba063",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-20T04:11:29Z",
+      "side": 1,
+      "message": "Saves writing, reviewing and landing an extra CL... and as we are in dev, the data loss shouldn\u0027t matter.",
+      "parentUuid": "4649fd13_0f56b9aa",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "fb23bbc9f4d747f3a61379ee869243f77c6d2d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3bf193_f16a3c29",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-20T03:38:38Z",
       "side": 1,
       "message": "Changing builds to IngestionTask will cause trouble when adding CV pubsub handling logic. So I\u0027d suggest not to do that. How about just returning the  createTime along with *taskspb.Build and error?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "fb23bbc9f4d747f3a61379ee869243f77c6d2d46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5067ebad_2fb2e15f",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-20T04:11:29Z",
+      "side": 1,
+      "message": "Done. Not sure I understand why yet as it looks like this method can only be used for receiving bb pub/sub requests, but this is a simple change so I\u0027ll just do it.",
+      "parentUuid": "3b3bf193_f16a3c29",
       "range": {
         "startLine": 81,
         "startChar": 5,
