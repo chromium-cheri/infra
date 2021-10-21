@@ -7,6 +7,7 @@ package app
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"io/ioutil"
 	"net/http"
@@ -14,8 +15,11 @@ import (
 	"time"
 
 	bbv1 "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
+	cvv1 "go.chromium.org/luci/cv/api/v1"
 	"go.chromium.org/luci/server/tq"
+	"google.golang.org/protobuf/encoding/protojson"
 
+	"infra/appengine/weetbix/internal/cv"
 	"infra/appengine/weetbix/internal/testutil"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -24,21 +28,24 @@ import (
 	_ "infra/appengine/weetbix/internal/services/resultingester"
 )
 
-func makeReq(build bbv1.LegacyApiCommonBuildMessage) io.ReadCloser {
-	bmsg := struct {
-		Build    bbv1.LegacyApiCommonBuildMessage `json:"build"`
-		Hostname string                           `json:"hostname"`
-	}{build, "hostname"}
-	bm, _ := json.Marshal(bmsg)
-
+func makeReq(blob []byte) io.ReadCloser {
 	msg := struct {
 		Message struct {
 			Data []byte
 		}
 		Attributes map[string]interface{}
-	}{struct{ Data []byte }{Data: bm}, nil}
+	}{struct{ Data []byte }{Data: blob}, nil}
 	jmsg, _ := json.Marshal(msg)
 	return ioutil.NopCloser(bytes.NewReader(jmsg))
+}
+
+func makeBBReq(build bbv1.LegacyApiCommonBuildMessage) io.ReadCloser {
+	bmsg := struct {
+		Build    bbv1.LegacyApiCommonBuildMessage `json:"build"`
+		Hostname string                           `json:"hostname"`
+	}{build, "hostname"}
+	bm, _ := json.Marshal(bmsg)
+	return makeReq(bm)
 }
 
 func TestHandleBuild(t *testing.T) {
@@ -55,8 +62,8 @@ func TestHandleBuild(t *testing.T) {
 				Status:    bbv1.StatusCompleted,
 				CreatedTs: bbv1.FormatTimestamp(time.Now()),
 			}
-			r := &http.Request{Body: makeReq(buildExp)}
-			err := pubSubHandlerImpl(ctx, r)
+			r := &http.Request{Body: makeBBReq(buildExp)}
+			err := bbPubSubHandlerImpl(ctx, r)
 			So(err, ShouldBeNil)
 		})
 
@@ -68,9 +75,67 @@ func TestHandleBuild(t *testing.T) {
 				Status:    bbv1.StatusCompleted,
 				CreatedTs: bbv1.FormatTimestamp(time.Now()),
 			}
-			r := &http.Request{Body: makeReq(buildExp)}
-			err := pubSubHandlerImpl(ctx, r)
+			r := &http.Request{Body: makeBBReq(buildExp)}
+			err := bbPubSubHandlerImpl(ctx, r)
 			So(err, ShouldBeNil)
+		})
+	})
+}
+
+func makeCVRunReq(psRun *cvv1.PubSubRun) io.ReadCloser {
+	blob, _ := protojson.Marshal(psRun)
+	return makeReq(blob)
+}
+
+func makeCVFullRunReq(runID string) io.ReadCloser {
+	return makeCVRunReq(&cvv1.PubSubRun{
+		Id:     fmt.Sprintf("projects/%s/runs/%s", chromiumProject, runID),
+		Status: cvv1.Run_SUCCEEDED,
+	})
+}
+
+func TestHandleCVRun(t *testing.T) {
+	t.Parallel()
+	ctx := testutil.TestingContext()
+	ctx, _ = tq.TestingContext(ctx, nil)
+
+	Convey(`Test CVPubSubHandler`, t, func() {
+		Convey(`non chromium cv run is ignored`, func() {
+			psRun := &cvv1.PubSubRun{
+				Id:     "projects/fake/runs/run_id",
+				Status: cvv1.Run_SUCCEEDED,
+			}
+			r := &http.Request{Body: makeCVRunReq(psRun)}
+			processed, err := cvPubSubHandlerImpl(ctx, r)
+			So(err, ShouldBeNil)
+			So(processed, ShouldBeFalse)
+		})
+
+		Convey(`failed chromium cv run is ignored`, func() {
+			psRun := &cvv1.PubSubRun{
+				Id:     "projects/chromium/runs/run_id",
+				Status: cvv1.Run_CANCELLED,
+			}
+			r := &http.Request{Body: makeCVRunReq(psRun)}
+			processed, err := cvPubSubHandlerImpl(ctx, r)
+			So(err, ShouldBeNil)
+			So(processed, ShouldBeFalse)
+		})
+
+		Convey(`chromium cv dry_run is ignored`, func() {
+			ctx := cv.UseFakeClient(ctx)
+			r := &http.Request{Body: makeCVFullRunReq("id_dry_run")}
+			processed, err := cvPubSubHandlerImpl(ctx, r)
+			So(err, ShouldBeNil)
+			So(processed, ShouldBeFalse)
+		})
+
+		Convey(`successful chromium cv full_run is processed`, func() {
+			ctx := cv.UseFakeClient(ctx)
+			r := &http.Request{Body: makeCVFullRunReq("id_full_run")}
+			processed, err := cvPubSubHandlerImpl(ctx, r)
+			So(err, ShouldBeNil)
+			So(processed, ShouldBeTrue)
 		})
 	})
 }
