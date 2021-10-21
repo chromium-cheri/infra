@@ -6,9 +6,13 @@ package cv
 
 import (
 	"context"
+	"strings"
 
-	cvv0 "go.chromium.org/luci/cv/api/v0"
 	"google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	"go.chromium.org/luci/common/clock"
+	cvv0 "go.chromium.org/luci/cv/api/v0"
 )
 
 // FakeClient provides a fake implementation of cvv0.RunsClient for testing.
@@ -21,5 +25,31 @@ func UseFakeClient(ctx context.Context) context.Context {
 
 // GetRun mocks cvv0.RunsClient.GetRun RPC.
 func (fc *FakeClient) GetRun(ctx context.Context, req *cvv0.GetRunRequest, opts ...grpc.CallOption) (*cvv0.Run, error) {
-	return &cvv0.Run{}, nil
+	switch {
+	case strings.HasSuffix(req.Id, "dry_run"):
+		return &cvv0.Run{
+			Id:         req.Id,
+			Mode:       "DRY_RUN",
+			CreateTime: timestamppb.New(clock.Now(ctx)),
+		}, nil
+	case strings.HasSuffix(req.Id, "full_run"):
+		return &cvv0.Run{
+			Id:         req.Id,
+			Mode:       "FULL_RUN",
+			CreateTime: timestamppb.New(clock.Now(ctx)),
+			Tryjobs: []*cvv0.Tryjob{
+				{
+					Result: &cvv0.Tryjob_Result{
+						Backend: &cvv0.Tryjob_Result_Buildbucket_{
+							Buildbucket: &cvv0.Tryjob_Result_Buildbucket{
+								Id: 11,
+							},
+						},
+					},
+				},
+			},
+		}, nil
+	default:
+		return &cvv0.Run{}, nil
+	}
 }
