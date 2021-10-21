@@ -355,6 +355,64 @@ func isGscToolPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs [
 	return nil
 }
 
+// isProvisionInfoPresentInInvExec confirms there exist provision info stored in the inventory for the DUT.
+func isProvisionInfoPresentInInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if args.DUT.ProvisionedInfo == nil {
+		return errors.Reason("provision info present in inventory: not exits").Err()
+	}
+	return nil
+}
+
+const (
+	// Postfix -cheetsth to distinguish ChromeOS build during Cheets provisioning.
+	cheets_suffix = "-cheetsth"
+)
+
+// matchCrosVersionToInvExec matches the cros-version match version on the DUT.
+func matchCrosVersionToInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	osFromDUT, err := releaseBuildPath(ctx, args.ResourceName, args)
+	if err != nil {
+		log.Warning(ctx, "cannot get release build path from DUT")
+		return nil
+	}
+	osFromInv := args.DUT.ProvisionedInfo.CrosVersion
+	if osFromInv == "" {
+		log.Debug(ctx, "No exsiting chromeos version label detected")
+		return nil
+	}
+	// known cases where the version label will not match the original
+	// CHROMEOS_RELEASE_BUILDER_PATH setting:
+	// * Tests for the `arc-presubmit` append "-cheetsth" to the label.
+	if strings.HasSuffix(osFromInv, cheets_suffix) {
+		log.Debug(ctx, "chromeos label with %s suffix detected, this suffix will be ignored when comparing label.", cheets_suffix)
+		endingIndex := len(osFromInv) - len(cheets_suffix)
+		osFromInv = osFromInv[:endingIndex]
+	}
+	log.Debug(ctx, "OS version from DUT: %s; OS version cached in label: %s", osFromDUT, osFromInv)
+	if osFromDUT != osFromInv {
+		return errors.Reason("match cros version to inventory: no match").Err()
+	}
+	return nil
+}
+
+// matchJobRepoURLVersionToInvExec confirms the label/inventory's job_repo_url field contains cros-version on the DUT.
+// if job_repo url is empty, then skipping this check.
+func matchJobRepoURLVersionToInvExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	jobRepoUrlFromInv := args.DUT.ProvisionedInfo.JobRepoURL
+	if jobRepoUrlFromInv == "" {
+		log.Debug(ctx, "job repo url is empty, skipping check")
+		return nil
+	}
+	osFromDUT, err := releaseBuildPath(ctx, args.ResourceName, args)
+	if err != nil {
+		return errors.Annotate(err, "match cros version to inventory").Err()
+	}
+	if !strings.Contains(jobRepoUrlFromInv, osFromDUT) {
+		return errors.Reason("match job repo url version to inventory: chromeos image on the DUT does not match to job_repo_url from label").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -377,4 +435,7 @@ func init() {
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)
 	execs.Register("cros_wait_for_system", waitForSystemExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
+	execs.Register("cros_is_provision_info_present_in_inventory", isProvisionInfoPresentInInvExec)
+	execs.Register("cros_match_cros_version_to_inventory", matchCrosVersionToInvExec)
+	execs.Register("cros_match_job_repo_url_version_to_inventory", matchJobRepoURLVersionToInvExec)
 }
