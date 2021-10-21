@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ba4502_c703fc12",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-21T01:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5353e24_e012b0b9",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119d7d43_4cce45c0",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-10-21T00:27:42Z",
       "side": 1,
       "message": "nit: imo 1.1.0",
+      "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4969f1_dec2947e",
+        "filename": "go/src/infra/cmd/gaedeploy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-21T01:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119d7d43_4cce45c0",
       "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
