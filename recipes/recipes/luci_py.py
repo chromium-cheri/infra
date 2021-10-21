@@ -217,7 +217,9 @@ def _step_swarming_bot_tests(api, changes):
   bot_dir = api.path['checkout'].join('luci', 'appengine', 'swarming',
                                       'swarming_bot')
   with api.step.nest('swarming bot'):
-    _step_run_py_tests(api, bot_dir)
+    # There are no Windows bots with Python2 Swarming daemon.
+    if api.platform.is_linux or api.platform.is_mac:
+      _step_run_py_tests(api, bot_dir)
     _step_run_py_tests(api, bot_dir, python3=True)
 
 
