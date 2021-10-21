@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1c925319994b7dae72b151a016978701cc18ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a668490_be502f4a",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-21T06:27:39Z",
+      "side": 1,
+      "message": "@meiring, could you check if rerunning the task could affect clustering ingestion?",
+      "revId": "1c925319994b7dae72b151a016978701cc18ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
