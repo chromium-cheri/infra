@@ -287,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "461ede9b_bf772c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-21T19:29:39Z",
+      "side": 1,
+      "message": "Size: ~5 MB (currently ~3 MB but let\u0027s assume some organic growth).\n\nFrequency: I went ahead and adjusted the script so that we should update about monthly now.\n\nPlatform: I\u0027m happy to move it if we agree it should be moved. (Haiyang, do you agree I should move it?)",
+      "parentUuid": "6ed7c434_1558a328",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
