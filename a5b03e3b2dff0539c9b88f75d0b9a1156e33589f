@@ -16,6 +16,24 @@
       "message": "skip this on windows too?",
       "revId": "a5b03e3b2dff0539c9b88f75d0b9a1156e33589f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f84db02_fdda6dec",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-21T04:58:55Z",
+      "side": 1,
+      "message": "As we don\u0027t support python client, it\u0027s fine to skip this, too.\n\nDone",
+      "parentUuid": "fc9b168b_b2a2d2f6",
+      "revId": "a5b03e3b2dff0539c9b88f75d0b9a1156e33589f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
