@@ -154,8 +154,8 @@ func extractBuildAndCreateTime(r *http.Request) (*taskspb.Build, time.Time, erro
 	return build, createTime, nil
 }
 
-// CVPubSubHandler accepts and process VC Pub/Sub messages.
-func CVPubSubHandler(ctx *router.Context) {
+// CVRunPubSubHandler accepts and process VC Pub/Sub messages.
+func CVRunPubSubHandler(ctx *router.Context) {
 	status := "unknown"
 	defer func() {
 		// Closure for late binding.

@@ -99,7 +99,7 @@ func TestHandleCVRun(t *testing.T) {
 	ctx := testutil.TestingContext()
 	ctx, _ = tq.TestingContext(ctx, nil)
 
-	Convey(`Test CVPubSubHandler`, t, func() {
+	Convey(`Test CVRunPubSubHandler`, t, func() {
 		Convey(`non chromium cv run is ignored`, func() {
 			psRun := &cvv1.PubSubRun{
 				Id:     "projects/fake/runs/run_id",
