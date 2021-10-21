@@ -2,15 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package cros
+package power
 
 import (
 	"context"
 	"strconv"
 	"strings"
 
-	"go.chromium.org/luci/common/errors"
 	"infra/cros/recovery/internal/execs"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // powerSupplyInfo holds info from power_supply_info.
@@ -97,6 +98,17 @@ func (p *powerSupplyInfo) BatteryLevel() (float64, error) {
 		return -1, errors.Reason("battery level: no battery's percentage info found").Err()
 	}
 	return -1, errors.Reason("battery level: no battery").Err()
+}
+
+// ReadBatteryPath returns path to battery properties on the DUT.
+func (p *powerSupplyInfo) ReadBatteryPath() (string, error) {
+	if battery, ok := p.powerInfo["Battery"]; ok {
+		if batteryPath, ok := battery["path"]; ok {
+			return batteryPath, nil
+		}
+		return "", errors.Reason("read battery path: no battery's path info found").Err()
+	}
+	return "", errors.Reason("read battery path: no battery").Err()
 }
 
 // getPowerSupplyInfoInMap is a helper function to get power supply information for ReadPowerInfo().
