@@ -13,7 +13,9 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
+	"infra/cros/recovery/internal/execs/cros/battery"
 	"infra/cros/recovery/internal/log"
+	"infra/cros/recovery/tlw"
 )
 
 const (
@@ -264,6 +266,24 @@ func isGscToolPresentExec(ctx context.Context, args *execs.RunArgs, actionArgs [
 	return nil
 }
 
+// auditBatteryExec confirms that it is able to audit battery info
+// and mark the DUT if it needs replacement.
+func auditBatteryExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	b, err := battery.ReadBatteryInfo(ctx, args)
+	if err != nil {
+		log.Debug(ctx, "(Not critical) %s", err.Error())
+	}
+	hardwareState := b.HardwareState
+	if hardwareState == tlw.HardwareStateUnspecified {
+		return errors.Reason("audit battery: dut battery did not detected or state cannot extracted").Err()
+	}
+	if hardwareState == tlw.HardwareStateNeedReplacement {
+		log.Info(ctx, "Detected issue with storage on the DUT.")
+		args.DUT.Battery.State = tlw.HardwareStateNeedReplacement
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_ping", pingExec)
 	execs.Register("cros_ssh", sshExec)
@@ -280,4 +300,5 @@ func init() {
 	execs.Register("cros_is_not_virtual_machine", isNotVirtualMachineExec)
 	execs.Register("cros_wait_for_system", waitForSystemExec)
 	execs.Register("cros_is_gsc_tool_present", isGscToolPresentExec)
+	execs.Register("cros_audit_battery", auditBatteryExec)
 }
