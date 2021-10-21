@@ -33,6 +33,230 @@
       "message": "I think you need to `go mod tidy` as well",
       "revId": "a594306d98397b1181944881809e7e841028943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74d97b2_9d0d5559",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "no need to use pointer here?",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d8d3ee_21446e25",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3d49e8_b5c3b158",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28036aa_68564134",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "err?",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d24868_3f78ff72",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "better to import this in separate block?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50f0ba0_67869741",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "no need to use pointer?",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5066b2_be1db03d",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "no need to be pointer?",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0ee668_471051a6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e491edb9_ddd9b4cc",
+        "filename": "go/src/infra/cros/internal/docker/docker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "better to move this to bottom?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a890372a_06abf7d0",
+        "filename": "go/src/infra/cros/internal/docker/docker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-21T02:01:07Z",
+      "side": 1,
+      "message": "`var ... bytes.Buffer`?",
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
