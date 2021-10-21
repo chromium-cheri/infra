@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809ca7b2_79253628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T00:27:42Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5353e24_e012b0b9",
+        "filename": "go/src/infra/cmd/gaedeploy/cache/cache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T00:27:42Z",
+      "side": 1,
+      "message": "I would maybe elaborate that this is actually an intended usecase; Specifically gaedeploy must generate yaml files within the tarball directory because of gcloud requirements, and it does so using randomized names.",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119d7d43_4cce45c0",
+        "filename": "go/src/infra/cmd/gaedeploy/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-10-21T00:27:42Z",
+      "side": 1,
+      "message": "nit: imo 1.1.0",
+      "revId": "bc1dae2731e162f4db8646acecfd7b3e9ab67600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
