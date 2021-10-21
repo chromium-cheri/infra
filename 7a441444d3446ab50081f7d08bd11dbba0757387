@@ -323,6 +323,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5080abe_22180fa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116066
+      },
+      "writtenOn": "2021-10-21T19:52:42Z",
+      "side": 1,
+      "message": "OK great. To make sure I understand, I should add it hereabouts?: https://source.chromium.org/chromium/chromium/src/+/main:third_party/updater/\n\nAnd I\u0027ll assume for now I have to use universal:true.",
+      "parentUuid": "1e1f77d5_4017f21c",
+      "revId": "7a441444d3446ab50081f7d08bd11dbba0757387",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce1b317_354f9092",
         "filename": "3pp/updater/chromium/3pp.pb",
         "patchSetId": 2
