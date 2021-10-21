@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99d98d6_2eeeaba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "I ran `go mod tidy` and didn\u0027t get any diffs. I did git pull before, so should be up to date, let me know if others are seeing diffs in the go.mod. (And maybe a tidy go.mod should be enforced by a PRESUBMIT?)",
+      "parentUuid": "ba354ff1_693a932a",
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74d97b2_9d0d5559",
@@ -81,6 +99,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd503f04_3d7d8d79",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d8d3ee_21446e25",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734ff8dd_6ec8327e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74d97b2_9d0d5559",
+      "range": {
+        "startLine": 138,
+        "startChar": 20,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3d49e8_b5c3b158",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-10-21T02:01:07Z",
       "side": 1,
       "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349d323a_1b55591e",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3d49e8_b5c3b158",
       "range": {
         "startLine": 144,
         "startChar": 1,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe206a3_d9506d4a",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "I had used mkdirErr so it didn\u0027t get confused with the err in the outer block. Changed to err, b/c I don\u0027t have a strong preference. Is there any reference on preferred style for these cases?",
+      "parentUuid": "b28036aa_68564134",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33d24868_3f78ff72",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-10-21T02:01:07Z",
       "side": 1,
       "message": "better to import this in separate block?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 53
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed781cf_90db296b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Put in lower block. Can this be enforced with `goimports -local`?",
+      "parentUuid": "33d24868_3f78ff72",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39af71a2_0e1d4a8f",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50f0ba0_67869741",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5066b2_be1db03d",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-10-21T02:01:07Z",
       "side": 1,
       "message": "no need to be pointer?",
+      "range": {
+        "startLine": 122,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9da6726_b9a5b451",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5066b2_be1db03d",
       "range": {
         "startLine": 122,
         "startChar": 9,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c0f810_bbcf0f83",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0ee668_471051a6",
+      "range": {
+        "startLine": 154,
+        "startChar": 32,
+        "endLine": 154,
+        "endChar": 33
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e491edb9_ddd9b4cc",
@@ -242,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d98ed4_8802ae7a",
+        "filename": "go/src/infra/cros/internal/docker/docker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done, similar comment to above, maybe this could be enforced automatically by goimports?",
+      "parentUuid": "e491edb9_ddd9b4cc",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a890372a_06abf7d0",
@@ -255,6 +489,24 @@
       "writtenOn": "2021-10-21T02:01:07Z",
       "side": 1,
       "message": "`var ... bytes.Buffer`?",
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd763475_e1764c00",
+        "filename": "go/src/infra/cros/internal/docker/docker_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-21T17:27:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a890372a_06abf7d0",
       "revId": "a594306d98397b1181944881809e7e841028943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
