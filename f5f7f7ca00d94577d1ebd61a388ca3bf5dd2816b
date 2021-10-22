@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd995b5a_5e063fb0",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T00:09:48Z",
+      "side": 1,
+      "message": "Remove tailing space.\n\nAlso, it is a valid case a DUT doesn\u0027t have cros_version and job_repo_url, e.g. after a drone push or these info cleaned up by a previous repair task. We shouldn\u0027t consider it as a failure on cros_check_provision_labels.",
+      "range": {
+        "startLine": 584,
+        "startChar": 52,
+        "endLine": 584,
+        "endChar": 53
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494492ae_b18557ee",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T00:09:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 585,
+        "startChar": 45,
+        "endLine": 585,
+        "endChar": 46
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
