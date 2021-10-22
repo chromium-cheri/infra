@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7d9ba1_11e72cff",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T01:28:33Z",
+      "side": 1,
+      "message": "\u003e \"inforamtion\" is a possible misspelling of \"information\".\n\nPlease fix.",
+      "parentUuid": "2591fcee_6c3f3c57",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc282a5c_16ba6538",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T01:28:33Z",
+      "side": 1,
+      "message": "Any background why we need retry here?",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1966c60_9d9e8086",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T01:28:33Z",
+      "side": 1,
+      "message": "This is outside of ReadBatteryInfo scope, to make it more clear for reader you may want:\n\nYou don\u0027t need HardwareState in batteryInfo.\n\nfunc DetermineHardwareStatus(...)...{\n    info :\u003d b.readBatteryInfo(...)\n    ....doing the logic to decide battery hardware state...\n    return batteryHardwareState\n    \nand inside auditBatteryExec:\nhardwareState \u003d b.DetermineHardwareStatus(...)",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
