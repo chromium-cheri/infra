@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9309cbca_8c89d46a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power/power_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-22T01:28:40Z",
+      "side": 1,
+      "message": "It looks like you added the function in this CL but not using it until the next CL in the chain. Better to keep it with the next CL so it have the full context.",
+      "revId": "58207dd5f76b0ec7b7c5de4705e6e825f0555025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
