@@ -2,7 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from PB.recipes.infra.windows_image_builder import (offline_winpe_customization
+                                                    as winpe)
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
+from PB.recipes.infra.windows_image_builder import actions
+from PB.recipes.infra.windows_image_builder import sources
 
 from recipe_engine.post_process import DropExpectation, StatusFailure
 from recipe_engine.post_process import StatusSuccess, StepCommandRE
@@ -49,54 +53,65 @@ def GenTests(api):
       api.gitiles.make_encoded_file('select volume S'))
 
   # actions for adding files
-  ACTION_ADD_STARTNET = wib.Action(
-      add_file=wib.AddFile(
+  ACTION_ADD_STARTNET = actions.Action(
+      add_file=actions.AddFile(
           name='add_startnet_file',
-          src=wib.Src(
-              git_src=wib.GITSrc(
+          src=sources.Src(
+              git_src=sources.GITSrc(
                   repo='chromium.dev',
                   ref='HEAD',
                   src='windows/artifacts/startnet.cmd'),),
           dst='Windows\\System32',
       ))
 
-  ACTION_ADD_DISKPART = wib.Action(
-      add_file=wib.AddFile(
+  ACTION_ADD_DISKPART = actions.Action(
+      add_file=actions.AddFile(
           name='add_diskpart_file',
-          src=wib.Src(
-              git_src=wib.GITSrc(
+          src=sources.Src(
+              git_src=sources.GITSrc(
                   repo='chromium.dev',
                   ref='HEAD',
                   src='windows/artifacts/diskpart.txt'),),
           dst='Windows\\System32',
       ))
 
-  yield (api.test('Add git src in action', api.platform('win', 64)) +
-         api.properties(
-             wib.Image(
-                 name='win10Img',
-                 arch=wib.ARCH_X86,
-                 offline_winpe_customization=wib.OfflineCustomization(
-                     name='offWpeCust',
-                     offline_customization=[
-                         wib.OfflineAction(
-                             name='action-1', actions=[ACTION_ADD_STARTNET])
-                     ]))) + PIN_FILE_STARTNET_PASS + FETCH_FILE_STARTNET_PASS +
+  yield (api.test(
+      'Add git src in action', api.platform('win', 64)
+  ) + api.properties(
+      wib.Image(
+          name='win10Img',
+          arch=wib.ARCH_X86,
+          customizations=[
+              wib.Customization(
+                  offline_winpe_customization=winpe.OfflineWinPECustomization(
+                      name='offWpeCust',
+                      offline_customization=[
+                          actions.OfflineAction(
+                              name='action-1', actions=[ACTION_ADD_STARTNET])
+                      ]))
+          ])) + PIN_FILE_STARTNET_PASS + FETCH_FILE_STARTNET_PASS +
          api.post_process(StatusSuccess) +  # recipe should pass
          api.post_process(DropExpectation))
 
-  yield (api.test('Add multiple git src in action', api.platform('win', 64)) +
-         api.properties(
-             wib.Image(
-                 name='win10Img',
-                 arch=wib.ARCH_X86,
-                 offline_winpe_customization=wib.OfflineCustomization(
-                     name='offWpeCust',
-                     offline_customization=[
-                         wib.OfflineAction(
-                             name='action-1',
-                             actions=[ACTION_ADD_STARTNET, ACTION_ADD_DISKPART])
-                     ]))) + PIN_FILE_STARTNET_PASS + FETCH_FILE_STARTNET_PASS +
-         PIN_FILE_DISKPART_PASS + FETCH_FILE_DISKPART_PASS +
-         api.post_process(StatusSuccess) +  # recipe should pass
-         api.post_process(DropExpectation))
+  yield (
+      api.test('Add multiple git src in action', api.platform('win', 64)) +
+      api.properties(
+          wib.Image(
+              name='win10Img',
+              arch=wib.ARCH_X86,
+              customizations=[
+                  wib.Customization(
+                      offline_winpe_customization=winpe
+                      .OfflineWinPECustomization(
+                          name='offWpeCust',
+                          offline_customization=[
+                              actions.OfflineAction(
+                                  name='action-1',
+                                  actions=[
+                                      ACTION_ADD_STARTNET, ACTION_ADD_DISKPART
+                                  ])
+                          ]))
+              ])) + PIN_FILE_STARTNET_PASS + FETCH_FILE_STARTNET_PASS +
+      PIN_FILE_DISKPART_PASS + FETCH_FILE_DISKPART_PASS +
+      api.post_process(StatusSuccess) +  # recipe should pass
+      api.post_process(DropExpectation))

@@ -334,6 +334,7 @@ SPECS.update({
                 'GEVENT_NO_LIBUV_BUILD': '1',
             },
             pyversions=['py2'],
+            patch_version='chromium.1',
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -664,6 +665,7 @@ SPECS.update({
             skip_plat=[
                 'linux-arm64-py3',
             ],
+            patch_version='chromium.1',
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
@@ -1000,8 +1002,12 @@ SPECS.update({
             'pillow',
             '8.3.1',
             [
-                'manylinux-x64-py3', 'manylinux-x64-py3.9', 'mac-x64-cp38',
-                'mac-arm64-cp38', 'windows-x64-py3'
+                'manylinux-x64-py3',
+                'manylinux-x64-py3.9',
+                'mac-x64-cp38',
+                'mac-arm64-cp38',
+                'windows-x64-py3',
+                'windows-x86-py3',
             ],
         ),
         Prebuilt('pynacl', '1.2.1', ['manylinux-x64', 'mac-x64']),

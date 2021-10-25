@@ -3,6 +3,10 @@
 # found in the LICENSE file.
 
 from PB.recipes.infra.windows_image_builder import windows_image_builder as wib
+from PB.recipes.infra.windows_image_builder import (offline_winpe_customization
+                                                    as winpe)
+from PB.recipes.infra.windows_image_builder import actions
+from PB.recipes.infra.windows_image_builder import sources
 
 from recipe_engine.post_process import DropExpectation, StatusFailure
 from recipe_engine.post_process import StatusSuccess, StepCommandRE
@@ -133,37 +137,36 @@ def GenTests(api):
       }}))
 
   # actions for adding files
-  ACTION_ADD_STARTNET = wib.Action(
-      add_file=wib.AddFile(
+  ACTION_ADD_STARTNET = actions.Action(
+      add_file=actions.AddFile(
           name='add_startnet_file',
-          src=wib.Src(
-              git_src=wib.GITSrc(
+          src=sources.Src(
+              git_src=sources.GITSrc(
                   repo='chromium.dev',
                   ref='HEAD',
                   src='windows/artifacts/startnet.cmd'),),
           dst='Windows\\System32',
       ))
 
-  ACTION_ADD_DOT3SVC = wib.Action(
-      add_file=wib.AddFile(
+  ACTION_ADD_DOT3SVC = actions.Action(
+      add_file=actions.AddFile(
           name='add winpe-dot3svc',
-          src = wib.Src(
-              cipd_src=wib.CIPDSrc(
-              package='infra_internal/labs/drivers/' +
-              'microsoft/windows_adk/winpe/' + 'winpe-dot3svc',
-              refs='latest',
-              platform='windows-amd64',
-              ),
-          ),
+          src=sources.Src(
+              cipd_src=sources.CIPDSrc(
+                  package='infra_internal/labs/drivers/' +
+                  'microsoft/windows_adk/winpe/' + 'winpe-dot3svc',
+                  refs='latest',
+                  platform='windows-amd64',
+              ),),
           dst='Windows\\System32\\',
       ))
 
   # actions for installing windows packages
-  ACTION_INSTALL_WMI = wib.Action(
-      add_windows_package=wib.AddWindowsPackage(
+  ACTION_INSTALL_WMI = actions.Action(
+      add_windows_package=actions.AddWindowsPackage(
           name='install_winpe_wmi',
-          src=wib.Src(
-              cipd_src=wib.CIPDSrc(
+          src=sources.Src(
+              cipd_src=sources.CIPDSrc(
                   package='infra_internal/labs/drivers/' +
                   'microsoft/windows_adk/winpe/winpe-wmi',
                   refs='latest',
@@ -203,85 +206,107 @@ def GenTests(api):
       ])
 
 
-  yield (
-      api.test('Fail win image folder creation', api.platform('win', 64)) +
-      api.properties(
-          wib.Image(
-              name='win10_2013_x64',
-              arch=wib.ARCH_X86,
-              offline_winpe_customization=wib.OfflineCustomization(
-                  name='offline_winpe_2013_x64',
-                  offline_customization=[
-                      wib.OfflineAction(
-                          name='network_setup', actions=[ACTION_ADD_STARTNET])
-                  ]))) +
-      PIN_FILE_STARTNET_PASS +  # pin the startnet file to current refs
-      FETCH_FILE_STARTNET_PASS +  # fetch the startnet file from gitiles
-      GEN_WPE_MEDIA_FAIL +  # Fail to create a winpe media folder
-      api.post_process(StatusFailure) +  # recipe should fail
-      api.post_process(DropExpectation))
-
-  yield (api.test('Missing arch in config', api.platform('win', 64)) +
+  yield (api.test('Fail win image folder creation', api.platform('win', 64)) +
          api.properties(
              wib.Image(
                  name='win10_2013_x64',
-                 offline_winpe_customization=wib.OfflineCustomization(
-                     name='offline_winpe_2013_x64',))) +
+                 arch=wib.ARCH_X86,
+                 customizations=[
+                     wib.Customization(
+                         offline_winpe_customization=winpe
+                         .OfflineWinPECustomization(
+                             name='offline_winpe_2013_x64',
+                             offline_customization=[
+                                 actions.OfflineAction(
+                                     name='network_setup',
+                                     actions=[ACTION_ADD_STARTNET])
+                             ]))
+                 ])) +
+         PIN_FILE_STARTNET_PASS +  # pin the startnet file to current refs
+         FETCH_FILE_STARTNET_PASS +  # fetch the startnet file from gitiles
+         GEN_WPE_MEDIA_FAIL +  # Fail to create a winpe media folder
          api.post_process(StatusFailure) +  # recipe should fail
          api.post_process(DropExpectation))
 
   yield (
-      api.test('Fail add file step', api.platform('win', 64)) + api.properties(
+      api.test('Missing arch in config', api.platform('win', 64)) +
+      api.properties(
           wib.Image(
               name='win10_2013_x64',
-              arch=wib.ARCH_X86,
-              offline_winpe_customization=wib.OfflineCustomization(
-                  name='offline_winpe_2013_x64',
-                  offline_customization=[
-                      wib.OfflineAction(
-                          name='network_setup', actions=[ACTION_ADD_STARTNET])
-                  ]))) + GEN_WPE_MEDIA_PASS + MOUNT_WIM_PASS +
-      PIN_FILE_STARTNET_PASS +  # pin the git file to current refs
-      FETCH_FILE_STARTNET_PASS +  # fetch the file from gitiles
-      ADD_FILE_STARTNET_FAIL +  # Fail to add file
-      UMOUNT_WIM_PASS +  # Unmount the wim
-      UMOUNT_PP_DISCARD +  # Discard the changes made to wim
-      api.post_process(StatusFailure) +  # recipe fails
+              customizations=[
+                  wib.Customization(
+                      offline_winpe_customization=winpe.
+                      OfflineWinPECustomization(name='offline_winpe_2013_x64',))
+              ])) + api.post_process(StatusFailure) +  # recipe should fail
       api.post_process(DropExpectation))
 
-  yield (
-      api.test('Add file from cipd', api.platform('win', 64)) + api.properties(
-          wib.Image(
-              name='win10_2013_x64',
-              arch=wib.ARCH_X86,
-              offline_winpe_customization=wib.OfflineCustomization(
-                  name='offline_winpe_2013_x64',
-                  offline_customization=[
-                      wib.OfflineAction(
-                          name='network_setup', actions=[
-                              ACTION_ADD_DOT3SVC,
-                          ])
-                  ]))) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
-      MOUNT_WIM_PASS +  # mount the generated wim
-      ADD_FILE_CIPD_PASS +  # add the file from cipd
-      DEINIT_WIM_ADD_CFG_TO_ROOT_PASS +  # add cfg to the root of image
-      UMOUNT_WIM_PASS +  # Unmount the wim
-      UMOUNT_PP_SAVE +  # Check if the changes are saved to wim
-      api.post_process(StatusSuccess) + api.post_process(DropExpectation))
+  yield (api.test('Fail add file step', api.platform('win', 64)) +
+         api.properties(
+             wib.Image(
+                 name='win10_2013_x64',
+                 arch=wib.ARCH_X86,
+                 customizations=[
+                     wib.Customization(
+                         offline_winpe_customization=winpe
+                         .OfflineWinPECustomization(
+                             name='offline_winpe_2013_x64',
+                             offline_customization=[
+                                 actions.OfflineAction(
+                                     name='network_setup',
+                                     actions=[ACTION_ADD_STARTNET])
+                             ]))
+                 ])) + GEN_WPE_MEDIA_PASS + MOUNT_WIM_PASS +
+         PIN_FILE_STARTNET_PASS +  # pin the git file to current refs
+         FETCH_FILE_STARTNET_PASS +  # fetch the file from gitiles
+         ADD_FILE_STARTNET_FAIL +  # Fail to add file
+         UMOUNT_WIM_PASS +  # Unmount the wim
+         UMOUNT_PP_DISCARD +  # Discard the changes made to wim
+         api.post_process(StatusFailure) +  # recipe fails
+         api.post_process(DropExpectation))
+
+  yield (api.test('Add file from cipd', api.platform('win', 64)) +
+         api.properties(
+             wib.Image(
+                 name='win10_2013_x64',
+                 arch=wib.ARCH_X86,
+                 customizations=[
+                     wib.Customization(
+                         offline_winpe_customization=winpe
+                         .OfflineWinPECustomization(
+                             name='offline_winpe_2013_x64',
+                             offline_customization=[
+                                 actions.OfflineAction(
+                                     name='network_setup',
+                                     actions=[
+                                         ACTION_ADD_DOT3SVC,
+                                     ])
+                             ]))
+                 ])) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
+         MOUNT_WIM_PASS +  # mount the generated wim
+         ADD_FILE_CIPD_PASS +  # add the file from cipd
+         DEINIT_WIM_ADD_CFG_TO_ROOT_PASS +  # add cfg to the root of image
+         UMOUNT_WIM_PASS +  # Unmount the wim
+         UMOUNT_PP_SAVE +  # Check if the changes are saved to wim
+         api.post_process(StatusSuccess) + api.post_process(DropExpectation))
 
   yield (
       api.test('Add file from git', api.platform('win', 64)) + api.properties(
           wib.Image(
               name='win10_2013_x64',
               arch=wib.ARCH_X86,
-              offline_winpe_customization=wib.OfflineCustomization(
-                  name='offline_winpe_2013_x64',
-                  offline_customization=[
-                      wib.OfflineAction(
-                          name='network_setup', actions=[
-                              ACTION_ADD_STARTNET,
-                          ])
-                  ]))) + PIN_FILE_STARTNET_PASS +  # pin the startnet refs
+              customizations=[
+                  wib.Customization(
+                      offline_winpe_customization=winpe
+                      .OfflineWinPECustomization(
+                          name='offline_winpe_2013_x64',
+                          offline_customization=[
+                              actions.OfflineAction(
+                                  name='network_setup',
+                                  actions=[
+                                      ACTION_ADD_STARTNET,
+                                  ])
+                          ]))
+              ])) + PIN_FILE_STARTNET_PASS +  # pin the startnet refs
       FETCH_FILE_STARTNET_PASS +  # fetch the startnet file
       GEN_WPE_MEDIA_PASS +  # successfully gen winpe media
       MOUNT_WIM_PASS +  # mount the wim
@@ -291,19 +316,23 @@ def GenTests(api):
       UMOUNT_PP_SAVE +  # Check unmount didn't discard the changes
       api.post_process(StatusSuccess) + api.post_process(DropExpectation))
 
-  yield (api.test('Install package from cipd', api.platform('win', 64)) +
-         api.properties(
-             wib.Image(
-                 name='win10_2013_x64',
-                 arch=wib.ARCH_X86,
-                 offline_winpe_customization=wib.OfflineCustomization(
-                     name='offline_winpe_2013_x64',
-                     offline_customization=[
-                         wib.OfflineAction(
-                             name='wmi_setup', actions=[
-                                 ACTION_INSTALL_WMI,
-                             ])
-                     ]))) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
+  yield (api.test(
+      'Install package from cipd', api.platform('win', 64)
+  ) + api.properties(
+      wib.Image(
+          name='win10_2013_x64',
+          arch=wib.ARCH_X86,
+          customizations=[
+              wib.Customization(
+                  offline_winpe_customization=winpe.OfflineWinPECustomization(
+                      name='offline_winpe_2013_x64',
+                      offline_customization=[
+                          actions.OfflineAction(
+                              name='wmi_setup', actions=[
+                                  ACTION_INSTALL_WMI,
+                              ])
+                      ]))
+          ])) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
          MOUNT_WIM_PASS +  # mount the generated wim
          INSTALL_FILE_WMI_PASS +  # install file from cipd
          DEINIT_WIM_ADD_CFG_TO_ROOT_PASS +  # Add the cfg to the root of image
@@ -315,16 +344,19 @@ def GenTests(api):
       wib.Image(
           name='win10_2013_x64',
           arch=wib.ARCH_X86,
-          offline_winpe_customization=wib.OfflineCustomization(
-              name='offline_winpe_2013_x64',
-              offline_customization=[
-                  wib.OfflineAction(
-                      name='network_setup',
-                      actions=[
-                          ACTION_ADD_STARTNET,
-                          ACTION_ADD_DOT3SVC,
-                      ])
-              ]))) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
+          customizations=[
+              wib.Customization(
+                  offline_winpe_customization=winpe.OfflineWinPECustomization(
+                      name='offline_winpe_2013_x64',
+                      offline_customization=[
+                          actions.OfflineAction(
+                              name='network_setup',
+                              actions=[
+                                  ACTION_ADD_STARTNET,
+                                  ACTION_ADD_DOT3SVC,
+                              ])
+                      ]))
+          ])) + GEN_WPE_MEDIA_PASS +  # generate the winpe media
          MOUNT_WIM_PASS +  # mount the generated wim
          PIN_FILE_STARTNET_PASS +  # pin the startnet file to current refs
          FETCH_FILE_STARTNET_PASS +  # fetch the startnet file
