@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t exit with 0 now even if there is no diff.",
       "revId": "2e53402156359c4fb23c84b46cb21a8b71221978",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0584df1_5a8f6358",
+        "filename": "recipes/recipes/luci_py.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-25T05:54:19Z",
+      "side": 1,
+      "message": "Added ok_ret\u003d\u0027any\u0027",
+      "parentUuid": "17f0dd78_2df2fb9e",
+      "revId": "2e53402156359c4fb23c84b46cb21a8b71221978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
