@@ -243,6 +243,7 @@ def _step_swarming_ui_tests(api, changes):
 
 
 def _steps_check_diffs_on_ui_assets(api):
+  api.step('build assets', ['make', 'format'])
   api.step('build assets', ['make', 'release'])
   diff_check = api.git('diff', '--exit-code', ok_ret='any')
   if diff_check.retcode != 0:
