@@ -16,6 +16,40 @@
       "message": "Otabek, this CL is about servo firmware update verifier. Please let me know if this needs to be split into more than one CLs. \n\nI thought it appropriate to review this whole change for this verifier in one chunk, so created a single CL. But I will be happy to split this if needed. \n\nThis isn\u0027t yet tested - the problem with getting ssh to work persists. I will test this once the SSH issue gets fixed. ",
       "revId": "f4ffbc5572738c6a3badecae06c6f97eeda55379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3f646e_36fd0bb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:06:49Z",
+      "side": 1,
+      "message": "let me update you offline before review your code as info can change it.",
+      "revId": "f4ffbc5572738c6a3badecae06c6f97eeda55379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94323bea_095ded14",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:06:49Z",
+      "side": 1,
+      "message": "let move this part to the servo_updater.go",
+      "revId": "f4ffbc5572738c6a3badecae06c6f97eeda55379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
