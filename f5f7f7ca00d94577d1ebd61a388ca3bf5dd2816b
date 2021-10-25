@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c68f8dc_27bc3c00",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T21:19:23Z",
+      "side": 1,
+      "message": "provisionInfo has to be created always. if not then we will have issue. probably we need rename `cros_is_provision_info_present_in_inventory` to `cros_init_provision_info` to create it if not present.",
+      "parentUuid": "fd995b5a_5e063fb0",
+      "range": {
+        "startLine": 584,
+        "startChar": 52,
+        "endLine": 584,
+        "endChar": 53
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "494492ae_b18557ee",
         "filename": "go/src/infra/cros/recovery/config.go",
         "patchSetId": 1
@@ -42,6 +66,69 @@
         "startChar": 45,
         "endLine": 585,
         "endChar": 46
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995555b3_0793f231",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T21:19:23Z",
+      "side": 1,
+      "message": "please move them to labels_execs.go",
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0241be1c_5162974d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T21:19:23Z",
+      "side": 1,
+      "message": "it is always present.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857558fe_baae95f9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T21:19:23Z",
+      "side": 1,
+      "message": "if we cannot read from DUT then we have issue. please generate error",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 12
       },
       "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
