@@ -193,6 +193,24 @@ func servoVerifyTopologySingleChild(ctx context.Context, args *execs.RunArgs, ac
 	return nil
 }
 
+// Verify that the servo firmware is up-to-date.
+func servoVerifyFirmwareUpdate(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	runner := args.NewRunner(args.DUT.ServoHost.Name)
+	devices, err := topology.ListOfDevices(ctx, runner, args.DUT.ServoHost.Servo.SerialNumber)
+	if err != nil {
+		errors.Annotate(err, "servo verify firmware update").Err()
+	}
+	for _, d := range devices {
+		if d.IsGood(ctx) {
+			updater := ServoFirmwareUpdaterFactories[d.DeviceType()].Create(args.DUT, d)
+			if updater.NeedsUpdate(ctx, runner, false, args.DUT.ServoHost.Servo.FirmwareChannel) {
+				return errors.Reason("servo verify firmware update: servo needs update").Err()
+			}
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -201,4 +219,5 @@ func init() {
 	execs.Register("servo_audit_usbkey", servoAuditUSBKey)
 	execs.Register("servo_v4_root_present", isRootServoPresentExec)
 	execs.Register("servo_topology_single_child", servoVerifyTopologySingleChild)
+	execs.Register("servo_fw_updated", servoVerifyFirmwareUpdate)
 }
