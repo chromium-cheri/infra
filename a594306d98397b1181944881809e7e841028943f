@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa1add3d_76899ed8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-25T00:42:33Z",
+      "side": 1,
+      "message": "Sorry, I couldn\u0027t find any reference for this. I think this is just my preference to use err for error type variable.",
+      "parentUuid": "3fe206a3_d9506d4a",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "a594306d98397b1181944881809e7e841028943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33d24868_3f78ff72",
