@@ -3,6 +3,103 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51fab736_18c785fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "```\nrecovery: Add action cros_audit_battery\n```\nplease keep empty line between title and description",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d286b45_cde50acd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "please include link to the verify/repair action which you try to migrate.",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5b8bf8_4bd5bc86",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "please add description to understand what for this info.",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a2e1b5_1f0c5dbc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "same\n\nplease move it upper as public is good to show the first.",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803a926b_d27610da",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "that is normal for audit check. please rename to auditCapacityNormalLevel and auditCapacityAcceptableLevel\n\nplease move them close to usage.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c7d9ba1_11e72cff",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
         "patchSetId": 3
@@ -27,6 +124,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "630fe3b4_43776b02",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "```\nReadCapacityInfo(ctx context.Context, reader Reader) *CapacityInfo\n\ntype CapacityInfo struct {\n    ChargeFull int\n    ChargeFullDesign int\n    CycleCount int\n}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e86781_d370c7a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "i think just return the capacity level is good for this function.",
+      "range": {
+        "startLine": 40,
+        "startChar": 65,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc282a5c_16ba6538",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
         "patchSetId": 3
@@ -44,6 +187,116 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88a4c525_8c5324f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "original retry was just to retry to check if host has access. I think in this case we can try once as we have access to the DUT.",
+      "parentUuid": "fc282a5c_16ba6538",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58632756_89c8b25a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "please return error as ignore of issue have to be one level upper.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad80a0fb_bf188910",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b38880d_7b7dba64",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "please extract to the constants with detail of the files.",
+      "range": {
+        "startLine": 59,
+        "startChar": 60,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d882f5f1_aaac2cf9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 64,
+        "startChar": 66,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1966c60_9d9e8086",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
         "patchSetId": 3
@@ -55,6 +308,69 @@
       "writtenOn": "2021-10-22T01:28:33Z",
       "side": 1,
       "message": "This is outside of ReadBatteryInfo scope, to make it more clear for reader you may want:\n\nYou don\u0027t need HardwareState in batteryInfo.\n\nfunc DetermineHardwareStatus(...)...{\n    info :\u003d b.readBatteryInfo(...)\n    ....doing the logic to decide battery hardware state...\n    return batteryHardwareState\n    \nand inside auditBatteryExec:\nhardwareState \u003d b.DetermineHardwareStatus(...)",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9c18bc_035ba5c4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "readFile? and it is just function where you need tporide entire file path before.",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84b726b_6e202377",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "please make it as function\n```\nDetermineBatteryState(ctx context.Context, chargeFull, chargeFullDesign int) tlw.HardwareState\n```",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395ecd2a_593e7b00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:46:08Z",
+      "side": 1,
+      "message": "logic is try to read from the DUT and if fail it will read from servo side. please update logic before review \n\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/battery_validator.py;l\u003d18",
       "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
