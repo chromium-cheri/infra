@@ -16,6 +16,24 @@
       "message": "Ready for review.\n\nI ran some basic performance tests, which involved testing each of 10,000 rules (our design assumption) against each of 10,000 failures, with REGEXP match against the test name and reason (code commented out in the tests file).\n\nThis took about ~10 seconds to run on my cloudtop (Intel Xeon, 2 GHz). This appears to suggest in the ballpark of 200 assembly instructions per comparison. This seems surprisingly fast for a brute-force approach (although it may be noted the regexes could be slower if the reason or test name to match against grows.)",
       "revId": "94e4cc1b25d93e6543130c9cbafff98265e7646c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545b7be0_12917c26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-25T23:01:26Z",
+      "side": 1,
+      "message": "I had some doubts overnight and checked again, and yes, it was a bit too good to be true 😊.\n\nI fixed a few bugs in my test (including an \u0027\u003d\u0027 instead of \u0027LIKE\u0027) and used a more conservative 1 KB length for test name and reason. I also made the test a proper go Benchmark.\n\nThis leads to 22ms to match 1000 rules against 1 failure. Let\u0027s talk further at stand-up this morning, I have a few ideas.",
+      "parentUuid": "694ed975_a6d2d725",
+      "revId": "94e4cc1b25d93e6543130c9cbafff98265e7646c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
