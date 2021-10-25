@@ -107,6 +107,21 @@ func (c *ConnectedServo) TopologyItem() *tlw.ServoTopologyItem {
 	}
 }
 
+// Return the serial number for a connected servo instance.
+func (c *ConnectedServo) Serial() string {
+	return c.serial
+}
+
+// Return the device-type for a connected servo instance.
+func (c *ConnectedServo) DeviceType() string {
+	return c.deviceType
+}
+
+// Return the version for a connected servo instance.
+func (c *ConnectedServo) Version() string {
+	return c.version
+}
+
 // String representation of ConnectedServo instance.
 func (c *ConnectedServo) String() string {
 	return fmt.Sprintf("path %q, product %q, serial %q, deviceType %q, vidPid %q, hub %q, version %q", c.path, c.product, c.serial, c.deviceType, c.vidPid, c.hubPath, c.version)
