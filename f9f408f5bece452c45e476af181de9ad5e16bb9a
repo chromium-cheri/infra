@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad0e973_1e29eeff",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done. Use switch..case to make it more structured.",
+      "parentUuid": "fe0cbd96_d1a9e6e4",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2351d16_8aae67ae",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-25T00:17:38Z",
       "side": 1,
       "message": "This will be immediately overwritten right?  Missing return (but would also need a HTTP response)?",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37aa2e14_0f7c6fbb",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2351d16_8aae67ae",
       "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cfb4d9_05b0a15f",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64c0b3d1_0f145c55",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "792432cf_03f95d3a",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa9ed4c_6a838d46",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "792432cf_03f95d3a",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73eb882a_e4cabd02",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-10-25T00:17:38Z",
       "side": 1,
       "message": "Optional: It is surprising that this filtering is in the \"extract\" method.  Maybe move it to another method?",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8ee763_75956552",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73eb882a_e4cabd02",
       "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb337b2_f811f2fd",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d128f006_b2995f6e",
+      "range": {
+        "startLine": 263,
+        "startChar": 28,
+        "endLine": 263,
+        "endChar": 42
+      },
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9932e4c8_3637422b",
@@ -122,6 +236,24 @@
       "writtenOn": "2021-10-25T00:17:38Z",
       "side": 1,
       "message": "The more complex logic seems to be whether tasks are scheduled, particularly when there are errors in some and others are processed successfully.  Can you add tests for these?",
+      "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9640be_8e662829",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T19:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9932e4c8_3637422b",
       "revId": "f9f408f5bece452c45e476af181de9ad5e16bb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
