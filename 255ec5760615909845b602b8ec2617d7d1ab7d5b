@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b8c475_bdeb0465",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T23:31:25Z",
+      "side": 1,
+      "message": "Lisense header?",
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb1a8db_4648896a",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T23:31:25Z",
+      "side": 1,
+      "message": "High level comment: This module has defined many structs, and it\u0027ll help readers to understand what does each one parse by adding comments contain examples.",
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb4edef_8c0950ef",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T23:31:25Z",
+      "side": 1,
+      "message": "Should UseIdentifier be private? Since validator itself is private.",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c240df6b_79797ed1",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-25T23:31:25Z",
+      "side": 1,
+      "message": "Looks like there\u0027s a containing circle: boolExpr -\u003e boolTerm -\u003e boolFactor -\u003e boolPrimary -\u003e boolItem -\u003e boolExpr\n\nIs that intended?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
