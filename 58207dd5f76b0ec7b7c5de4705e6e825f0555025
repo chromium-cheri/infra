@@ -16,6 +16,24 @@
       "message": "It looks like you added the function in this CL but not using it until the next CL in the chain. Better to keep it with the next CL so it have the full context.",
       "revId": "58207dd5f76b0ec7b7c5de4705e6e825f0555025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c8e6ac_b117dd4b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/power/power_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T20:48:53Z",
+      "side": 1,
+      "message": "+1, plus it is not used yet",
+      "parentUuid": "9309cbca_8c89d46a",
+      "revId": "58207dd5f76b0ec7b7c5de4705e6e825f0555025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
