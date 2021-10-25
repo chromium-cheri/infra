@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad5918ce_94be3f65",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_repo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-25T19:28:06Z",
+      "side": 1,
+      "message": "Yes, it returns the repo name. But here we only use it for logging purpose.",
+      "parentUuid": "47f4b85c_fbedc8a2",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a45df6f_1cb7dcfc",
         "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-20T00:30:45Z",
       "side": 1,
       "message": "For main the doc comment can be like\n\n// Command tag_manager ...\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#package-comments",
+      "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abd3b4b_09785cf5",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-25T19:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a45df6f_1cb7dcfc",
       "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-20T00:30:45Z",
       "side": 1,
       "message": "The way the data is group here is still weird.  There are two \"objects\" here, the repo-as-an-interface which can be mocked out, and the logic to be applied to the repo.  You have appConfig.Apply(tags), where appConfig is the repo+official tag pattern, which is part of the logic to be applied, and tags is the other part of the logic to be applied.  The naming for things are weird too:  Why does the app config contain the repo interface?  Why does the tag contain tag policy (as opposed to tag policy containing tags)?\n\nTrying to get a step closer:\n\n managerConfig :\u003d []struct{\n   repo ImageRepo\n   appConfig *appConfig\n }{\n  {\n   \u0026gcrRepo{...}, \n   \u0026appConfig{\n    officialTagRegex: ...,\n    policies: []tagPolicy{\n     \u0026maxDistancePolicy{\"canary\", \"latest-official\", 0},\n     \u0026maxDistancePolicy{\"prod\", \"canary\", 1},\n    },\n   }\n  }\n }\n \n for _, c :\u003d range managerConfig {\n  c.appConfig.Apply(c.repo)\n }\n \n // Config for how a Docker app is managed\n type appConfig struct {\n   officialTagRegex ...\n   policies []tagPolicy\n }\n \n func (a appConfig) Apply(r ImageRepo) error {\n  for _, p :\u003d range a.policies {\n   a.ensureOnOfficial(r, p.TagName())\n   p.EnforcePolicy(r)\n   ...\n  }\n }\n \n type tag string // optional\n \n // Policy for how a reserved tag is managed\n type tagPolicy interface {\n   // Name of tag the policy is managing.\n   TagName() tag\n   EnforcePolicy(ImageRepo) error\n }\n \n type maxDistancePolicy struct {\n   tagToManage tag\n   tagToFollow tag\n   maxDistance int\n }\n \nApologies if I overlooked an important restriction",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece63e12_f0e4e314",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-25T19:28:06Z",
+      "side": 1,
+      "message": "I made some changes and hopefully it is better.",
+      "parentUuid": "a8912a39_6861c418",
       "range": {
         "startLine": 52,
         "startChar": 3,
