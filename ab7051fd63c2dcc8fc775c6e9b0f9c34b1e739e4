@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b62c9c0_e65f4ec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:01:34Z",
+      "side": 1,
+      "message": "Sorry for missing points",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b719b1a_c8491c8b",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:01:34Z",
+      "side": 1,
+      "message": "please add `\"is_not_dual_setup\"`",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df91fd17_e60a1419",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:01:34Z",
+      "side": 1,
+      "message": "need to think how we will update topology in the DUT.\n\nmaybe we can add option here to update it when needed or not.",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974eae1d_84e2f893",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:01:34Z",
+      "side": 1,
+      "message": "need verify based on action args (look to the config `\"min_child:1\"`)",
+      "range": {
+        "startLine": 190,
+        "startChar": 35,
+        "endLine": 190,
+        "endChar": 36
+      },
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a305bf_3588f327",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-25T19:01:34Z",
+      "side": 1,
+      "message": "rename based on previous comment",
+      "range": {
+        "startLine": 203,
+        "startChar": 17,
+        "endLine": 203,
+        "endChar": 44
+      },
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
