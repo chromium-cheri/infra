@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accf4148_c38d8282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-25T02:32:58Z",
+      "side": 1,
+      "message": "Otabek, this CL is about servo firmware update verifier. Please let me know if this needs to be split into more than one CLs. \n\nI thought it appropriate to review this whole change for this verifier in one chunk, so created a single CL. But I will be happy to split this if needed. \n\nThis isn\u0027t yet tested - the problem with getting ssh to work persists. I will test this once the SSH issue gets fixed. ",
+      "revId": "f4ffbc5572738c6a3badecae06c6f97eeda55379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
