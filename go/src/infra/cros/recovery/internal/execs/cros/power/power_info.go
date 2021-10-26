@@ -100,6 +100,17 @@ func (p *powerSupplyInfo) BatteryLevel() (float64, error) {
 	return -1, errors.Reason("battery level: no battery").Err()
 }
 
+// ReadBatteryPath returns path to battery properties on the DUT.
+func (p *powerSupplyInfo) ReadBatteryPath() (string, error) {
+	if battery, ok := p.powerInfo["Battery"]; ok {
+		if batteryPath, ok := battery["path"]; ok {
+			return batteryPath, nil
+		}
+		return "", errors.Reason("read battery path: no battery's path info found").Err()
+	}
+	return "", errors.Reason("read battery path: no battery").Err()
+}
+
 // getPowerSupplyInfoInMap is a helper function to get power supply information for ReadPowerInfo().
 func getPowerSupplyInfoInMap(rawOutput string) map[string]map[string]string {
 	info := make(map[string]map[string]string)
