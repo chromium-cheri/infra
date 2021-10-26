@@ -27,7 +27,7 @@ class CIPDManager:
     self._pkg_record = []
 
   def record_package(self, src):
-    if src.WhichOneof('src') == 'cipd_src':
+    if src and src.WhichOneof('src') == 'cipd_src':
       self._pkg_record.append(src)
 
   def pin_packages(self):

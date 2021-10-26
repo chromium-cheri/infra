@@ -26,6 +26,12 @@ def get_build_offline_customization(oc):
   return actions.OfflineAction(actions=acts)
 
 
+def ensure_dirs(m_file, dirs):
+  """ ensure_dirs ensures that the correct dirs are created on the bot"""
+  for d in dirs:
+    m_file.ensure_directory('Ensure {}'.format(d), d)
+
+
 def get_build_actions(action):
   """ get_build_actions returns a actions.Action object same as given action
       but with name string reset"""
