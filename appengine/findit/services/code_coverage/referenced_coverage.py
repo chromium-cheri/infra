@@ -22,23 +22,6 @@ from services.code_coverage import diff_util
 
 _PAGE_SIZE = 100
 
-# List of builders for which coverage metrics to be exported.
-# These should be ci builders.
-_SOURCE_BUILDERS = [
-    'linux-code-coverage'
-    'win10-code-coverage',
-    'android-code-coverage',
-    'android-code-coverage-native',
-    'ios-simulator-code-coverage',
-    'linux-chromeos-code-coverage',
-    'linux-code-coverage_unit',
-    'win10-code-coverage_unit',
-    'android-code-coverage_unit',
-    'android-code-coverage-native_unit',
-    'ios-simulator-code-coverage_unit',
-    'linux-chromeos-code-coverage_unit',
-]
-
 _CHROMIUM_SERVER_HOST = 'chromium.googlesource.com'
 _CHROMIUM_GERRIT_HOST = 'chromium-review.googlesource.com'
 _CHROMIUM_PROJECT = 'chromium/src'
@@ -216,14 +199,17 @@ def _ExportDirSummaryCoverage(directories_coverage, postsubmit_report,
   _FlushEntities(entities, total, last=True)
 
 
-def _CreateReferencedCoverage(postsubmit_report):
+def _CreateReferencedCoverage(modifier_id, postsubmit_report):
   """Creates coverage entities referenced against a past commit.
 
   Args:
+    modifier_id(int): id of the CoverageReportModifier
+        object corresponding to the reference commit
     postsubmit_report(PostsubmitReport): Full codebase report which acts as
                         input to the algorithm.
   """
 
+  reference_commit = CoverageReportModifier.Get(modifier_id).reference_commit
   for reference_commit, modifier_id in _GetActiveReferenceCommits().items():
     # Fetch file coverage entities corresponding to the full codebase report
     query = FileCoverageData.query(
@@ -282,11 +268,7 @@ def _CreateReferencedCoverage(postsubmit_report):
       referenced_report.put()
 
 
-def _GetAllowedBuilders():
-  return _SOURCE_BUILDERS
-
-
-def CreateReferencedCoverage():
+def CreateReferencedCoverage(modifier_id, builder):
   # NDB caches each result in the in-context cache while accessing.
   # This is problematic as due to the size of the result set,
   # cache grows beyond the memory quota. Turn this off to prevent oom errors.
@@ -296,13 +278,12 @@ def CreateReferencedCoverage():
   # https://github.com/googlecloudplatform/datastore-ndb-python/issues/156#issuecomment-110869490
   context = ndb.get_context()
   context.set_cache_policy(False)
-  for builder in _GetAllowedBuilders():
-    # Fetch latest full codebase coverage report for the builder
-    query = PostsubmitReport.query(
-        PostsubmitReport.gitiles_commit.server_host == _CHROMIUM_SERVER_HOST,
-        PostsubmitReport.gitiles_commit.project == _CHROMIUM_PROJECT,
-        PostsubmitReport.bucket == 'ci', PostsubmitReport.builder == builder,
-        PostsubmitReport.visible == True, PostsubmitReport.modifier_id ==
-        0).order(-PostsubmitReport.commit_timestamp)
-    report = query.fetch(limit=1)[0]
-    _CreateReferencedCoverage(report)
+  # Fetch latest full codebase coverage report for the builder
+  query = PostsubmitReport.query(
+      PostsubmitReport.gitiles_commit.server_host == _CHROMIUM_SERVER_HOST,
+      PostsubmitReport.gitiles_commit.project == _CHROMIUM_PROJECT,
+      PostsubmitReport.bucket == 'ci', PostsubmitReport.builder == builder,
+      PostsubmitReport.visible == True, PostsubmitReport.modifier_id ==
+      0).order(-PostsubmitReport.commit_timestamp)
+  report = query.fetch(limit=1)[0]
+  _CreateReferencedCoverage(modifier_id, report)
