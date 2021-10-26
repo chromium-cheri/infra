@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b354076e_e027ab2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T11:20:04Z",
+      "side": 1,
+      "message": "For the structure of CL descriptions, maybe follow the following template (\u003chashtag\u003e maybe \"DevTools\"):\n\n[\u003chashtag\u003e] Short title starting with action word.\n\nMore detailed description with possibly several paragraphs. Max\n80 char line length. Maybe referring to expected follow up CLs.\nNo review guidance here though. This should come as message.\n\nBug: \u003ctracker bug number\u003e\nNo new line after this... all the footer tags are in same paragraph, e.g. Change-Id below or things like `No-Try: true` if needed.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea97ae69_facf92ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T11:20:04Z",
+      "side": 1,
+      "message": "I\u0027m starting high-level now. Since this will be a lengthy code-review, could you start by planning what you expect from the reviewers for now? E.g. should we first have a high-level look or already look for details? Is this already finished, or is there still work left for the first version?",
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a50e81_896b3602",
+        "filename": "appengine_py3/devtools_frontend_assets/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T11:20:04Z",
+      "side": 1,
+      "message": "You\u0027ll need the chromium.org emails here, since this is public domain.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
