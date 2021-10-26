@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8b53e1a_975915c4",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T23:08:57Z",
+      "side": 1,
+      "message": "clar: How will other projects configure ingestion of their builds?",
+      "parentUuid": "662751dd_f7dbfa40",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce18945_8316c8f4",
         "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
         "patchSetId": 4
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I have some questions:\n1. What do you plan to get from the failed CQ runs? \n2. How do you plan to handle the noises caused by the bad CLs?\n3. Do you need failed full runs only? Or also dry runs?",
       "parentUuid": "d2933406_0236b6cf",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 19
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4a297f_03344eef",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T23:08:57Z",
+      "side": 1,
+      "message": "1. The test failures.\n2. For clustering: In Chrome OS noise was not a significant issue. But we can tune these as needed depending on the noise we see.  One obvious path of progression if noise is an issue: Number of CQ attempts rejected -\u003e Number of distinct CLs rejected -\u003e Number of distinct authors\u0027 CLs rejected. The latter two avoid an issue with the code in one particular CL from moving the metric by more than one.\n3. I don\u0027t have a strong opinion. My bias is to make all the data available, and perhaps add a field tracking whether a result was part of a submission, (failed) full run or a dry run. Then we can experiment with the analysis to identify what works best.",
+      "parentUuid": "85be33a7_517122f5",
       "range": {
         "startLine": 264,
         "startChar": 0,
