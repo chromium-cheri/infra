@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef69dadd_951d7e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:32:04Z",
+      "side": 1,
+      "message": "I\u0027d like to use this first version to\n * setup the end-to-end deployment flow via LUCI CD to the staging environment,\n * validate the setup within the chrome infrastructure, and\n * support the security review process for the production deployment.\n\nThere are still some features missing, which I do not think are critical right now, and also depend on some design decisions, e.g.\n * Support for legacy Chrome version 27.x.x.x (static file serving)\n * Some of the optimisations which are discussed in the design document\n \nI think, a high-level look would be sufficient for now, since we will iterate on this version again before it is deployed in production.",
+      "parentUuid": "ea97ae69_facf92ed",
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1a50e81_896b3602",
