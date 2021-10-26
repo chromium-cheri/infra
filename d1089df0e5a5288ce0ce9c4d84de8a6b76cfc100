@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86512f4_c16f7bc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T07:06:43Z",
+      "side": 1,
+      "message": "Still reviewing, but looks good so far",
+      "revId": "d1089df0e5a5288ce0ce9c4d84de8a6b76cfc100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c1e75d_60e7d8dd",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T07:06:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 70,
+        "startChar": 53,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "d1089df0e5a5288ce0ce9c4d84de8a6b76cfc100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cc2d44_7f44e1da",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T07:06:43Z",
+      "side": 1,
+      "message": "nit: asserts",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "d1089df0e5a5288ce0ce9c4d84de8a6b76cfc100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484de224_71a74c1f",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T07:06:43Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to handle escaping?  Maybe add a TODO or something.",
+      "range": {
+        "startLine": 456,
+        "startChar": 19,
+        "endLine": 456,
+        "endChar": 59
+      },
+      "revId": "d1089df0e5a5288ce0ce9c4d84de8a6b76cfc100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
