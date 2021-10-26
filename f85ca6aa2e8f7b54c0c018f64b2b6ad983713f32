@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a3d8f49_03f94b49",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T03:59:01Z",
+      "side": 1,
+      "message": "The planned usage on this verdict is to join with ResultDB or Buildbucket tables. But I think it should be fine adding status here.",
+      "parentUuid": "3a569ede_19b29469",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1019a4eb_72b82ab9",
         "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
         "patchSetId": 2
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fccb8d46_a2d4f24a",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T03:59:01Z",
+      "side": 1,
+      "message": "I don\u0027t think so, because:\n1. Different projects should have different tables: actually it\u0027s even possible that different realms would have different tables, but I don\u0027t think we could enforce that.\n2. if the user absolutely wants to, they can parse realm to get the project.",
+      "parentUuid": "1019a4eb_72b82ab9",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0659c94d_a49ef0b8",
         "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
         "patchSetId": 2
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-26T02:21:19Z",
       "side": 1,
       "message": "@meiring didn\u0027t want to depend on resultdb protos, is this an exception?",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c507562_9170131a",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T03:59:01Z",
+      "side": 1,
+      "message": "I copied it directly from https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto, which used resultdb protos before the discussion...\n\nI still don\u0027t see the point of redefining the same protos in weetbix, but I can change it to make the protos consistent.\n\nWhich means analyzed_test_variant.proto should be changed to, but in a separate CL.",
+      "parentUuid": "0659c94d_a49ef0b8",
       "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
