@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42a81de_f4ddd200",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-26T20:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7878134e_2532e4ab",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "20c3fb571b995688946e131fad7da1dd12000a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac3655f_0ddc2366",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-26T19:30:08Z",
       "side": 1,
       "message": "Is this to be removed since we have reference_commit, modifier_id as method input? |_GetActiveReferenceCommits| looks also not needed in this file.",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 76
+      },
+      "revId": "20c3fb571b995688946e131fad7da1dd12000a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed30733e_05439a30",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-26T20:22:13Z",
+      "side": 1,
+      "message": "This was mistakenly left. Fixed",
+      "parentUuid": "2ac3655f_0ddc2366",
       "range": {
         "startLine": 213,
         "startChar": 2,
