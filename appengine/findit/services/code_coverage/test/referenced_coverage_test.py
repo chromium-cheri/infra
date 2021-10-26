@@ -20,10 +20,6 @@ from services import bigquery_helper
 
 class ReferencedCoverageTest(WaterfallTestCase):
 
-  @mock.patch.object(
-      referenced_coverage,
-      '_GetAllowedBuilders',
-      return_value=['linux-code-coverage'])
   @mock.patch.object(GitilesRepository, 'GetSource')
   def testFileModifiedSinceReferenceCommit_FileCoverageGetsCreated(
       self, mock_file_content, *_):
@@ -59,7 +55,7 @@ class ReferencedCoverageTest(WaterfallTestCase):
     latest_content = 'line1\nline2\nline3\nline4\nline5'
     mock_file_content.side_effect = [latest_content, content_at_feature_commit]
 
-    referenced_coverage.CreateReferencedCoverage()
+    referenced_coverage.CreateReferencedCoverage(123, 'linux-code-coverage')
 
     entity = FileCoverageData.Get(
         server_host='chromium.googlesource.com',
@@ -86,10 +82,6 @@ class ReferencedCoverageTest(WaterfallTestCase):
             'revision': 'rev'
         })
 
-  @mock.patch.object(
-      referenced_coverage,
-      '_GetAllowedBuilders',
-      return_value=['linux-code-coverage'])
   @mock.patch.object(GitilesRepository, 'GetSource')
   def testFileModifiedSinceReferenceCommit_DirSummaryGetsCreated(
       self, mock_file_content, *_):
@@ -125,7 +117,7 @@ class ReferencedCoverageTest(WaterfallTestCase):
     latest_content = 'line1\nline2\nline3\nline4\nline5'
     mock_file_content.side_effect = [latest_content, content_at_feature_commit]
 
-    referenced_coverage.CreateReferencedCoverage()
+    referenced_coverage.CreateReferencedCoverage(123, 'linux-code-coverage')
 
     entity1 = SummaryCoverageData.Get(
         server_host='chromium.googlesource.com',
@@ -187,10 +179,6 @@ class ReferencedCoverageTest(WaterfallTestCase):
             'files': []
         })
 
-  @mock.patch.object(
-      referenced_coverage,
-      '_GetAllowedBuilders',
-      return_value=['linux-code-coverage'])
   @mock.patch.object(GitilesRepository, 'GetSource')
   def testFileModifiedSinceReferenceCommit_PostsubmitReportGetsCreated(
       self, mock_file_content, *_):
@@ -226,7 +214,7 @@ class ReferencedCoverageTest(WaterfallTestCase):
     latest_content = 'line1\nline2\nline3\nline4\nline5'
     mock_file_content.side_effect = [latest_content, content_at_feature_commit]
 
-    referenced_coverage.CreateReferencedCoverage()
+    referenced_coverage.CreateReferencedCoverage(123, 'linux-code-coverage')
 
     entity = PostsubmitReport.Get(
         server_host='chromium.googlesource.com',
@@ -242,10 +230,6 @@ class ReferencedCoverageTest(WaterfallTestCase):
         'name': 'line'
     }])
 
-  @mock.patch.object(
-      referenced_coverage,
-      '_GetAllowedBuilders',
-      return_value=['linux-code-coverage'])
   @mock.patch.object(GitilesRepository, 'GetSource')
   def testFileUnmodifiedSinceReferenceCommit(self, mock_file_content, *_):
     CoverageReportModifier(reference_commit='past_commit', id=123).put()
@@ -280,7 +264,7 @@ class ReferencedCoverageTest(WaterfallTestCase):
     latest_content = 'line1\nline2\nline3\nline4\nline5'
     mock_file_content.side_effect = [latest_content, content_at_feature_commit]
 
-    referenced_coverage.CreateReferencedCoverage()
+    referenced_coverage.CreateReferencedCoverage(123, 'linux-code-coverage')
 
     entity = FileCoverageData.Get(
         server_host='chromium.googlesource.com',
