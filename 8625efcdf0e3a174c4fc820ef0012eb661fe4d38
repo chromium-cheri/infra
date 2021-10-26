@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09078e8_9079e1d3",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-26T20:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25e6162_2cd4172e",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "8625efcdf0e3a174c4fc820ef0012eb661fe4d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b60547b2_56c3903f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-26T19:23:08Z",
       "side": 1,
       "message": "nit: Please remove empty space.",
+      "range": {
+        "startLine": 169,
+        "startChar": 65,
+        "endLine": 169,
+        "endChar": 66
+      },
+      "revId": "8625efcdf0e3a174c4fc820ef0012eb661fe4d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb55a57e_9bf25292",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-10-26T20:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b60547b2_56c3903f",
       "range": {
         "startLine": 169,
         "startChar": 65,
