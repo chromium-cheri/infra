@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "accd7cf8_30985545",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:06:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b354076e_e027ab2e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea97ae69_facf92ed",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -83,6 +107,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66de9816_8ad6967b",
+        "filename": "appengine_py3/devtools_frontend_assets/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:06:53Z",
+      "side": 1,
+      "message": "Who else would typically be owner, if 16 owners (?) are required?",
+      "parentUuid": "a1a50e81_896b3602",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea797960_14ef5c05",
+        "filename": "appengine_py3/devtools_frontend_assets/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:06:53Z",
+      "side": 1,
+      "message": "Dependencies are currently declared twice: Within `.vpython3` (for PRESUBMIT checks) and `requirements.txt` (for deployment).\n\nThis is sub-optimal\n* for maintenance reasons\n* due to version gaps (vpython wheels \u0026 its dependencies are manually maintained [1] and partly outdated)\n\nHowever, we might not be allowed to use the GAE platform `python38`, since the platform maintenance is not BCID compliant. Dependency management for the supported `google` platform is very different and might influence this topic too.\n\n[1] https://chromium.googlesource.com/infra/infra/+/main/infra/tools/dockerbuild/wheels.md",
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ea998c4_96a26d69",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 7
@@ -94,6 +159,30 @@
       "writtenOn": "2021-10-26T12:54:11Z",
       "side": 1,
       "message": "nit: BytesIO is a context manager too, I think",
+      "range": {
+        "startLine": 93,
+        "startChar": 17,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af84dbdf_574f8c50",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea998c4_96a26d69",
       "range": {
         "startLine": 93,
         "startChar": 17,
@@ -117,6 +206,30 @@
       "writtenOn": "2021-10-26T12:54:11Z",
       "side": 1,
       "message": "you do not close this; also a context manager, no?",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb482058_3a557d4a",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-26T14:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9503b56_374608a3",
       "range": {
         "startLine": 104,
         "startChar": 12,
