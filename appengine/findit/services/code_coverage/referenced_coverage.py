@@ -22,23 +22,6 @@ from services.code_coverage import diff_util
 
 _PAGE_SIZE = 100
 
-# List of builders for which coverage metrics to be exported.
-# These should be ci builders.
-_SOURCE_BUILDERS = [
-    'linux-code-coverage'
-    'win10-code-coverage',
-    'android-code-coverage',
-    'android-code-coverage-native',
-    'ios-simulator-code-coverage',
-    'linux-chromeos-code-coverage',
-    'linux-code-coverage_unit',
-    'win10-code-coverage_unit',
-    'android-code-coverage_unit',
-    'android-code-coverage-native_unit',
-    'ios-simulator-code-coverage_unit',
-    'linux-chromeos-code-coverage_unit',
-]
-
 _CHROMIUM_SERVER_HOST = 'chromium.googlesource.com'
 _CHROMIUM_GERRIT_HOST = 'chromium-review.googlesource.com'
 _CHROMIUM_PROJECT = 'chromium/src'
@@ -114,23 +97,6 @@ def _GetReferencedFileCoverage(file_coverage, modified_lines):
         'revision': file_coverage.gitiles_commit.revision
     }
     return data
-
-
-def _GetActiveReferenceCommits():
-  """Returns commits against which coverage is to be generated.
-
-  Returns value is a dict where key is reference commit and and value is the
-  id of the corresponding CoverageReportModifier.
-  """
-  query = CoverageReportModifier.query(
-      CoverageReportModifier.server_host == _CHROMIUM_SERVER_HOST,
-      CoverageReportModifier.project == _CHROMIUM_PROJECT,
-      CoverageReportModifier.is_active == True,
-      CoverageReportModifier.reference_commit != None)
-  commits = {}
-  for x in query.fetch():
-    commits[x.reference_commit] = x.key.id()
-  return commits
 
 
 def _GetFileContentAtCommit(file_path, revision):
@@ -216,77 +182,74 @@ def _ExportDirSummaryCoverage(directories_coverage, postsubmit_report,
   _FlushEntities(entities, total, last=True)
 
 
-def _CreateReferencedCoverage(postsubmit_report):
+def _CreateReferencedCoverage(modifier_id, postsubmit_report):
   """Creates coverage entities referenced against a past commit.
 
   Args:
+    modifier_id(int): id of the CoverageReportModifier
+        object corresponding to the reference commit
     postsubmit_report(PostsubmitReport): Full codebase report which acts as
                         input to the algorithm.
   """
 
-  for reference_commit, modifier_id in _GetActiveReferenceCommits().items():
-    # Fetch file coverage entities corresponding to the full codebase report
-    query = FileCoverageData.query(
-        FileCoverageData.gitiles_commit.server_host ==
-        postsubmit_report.gitiles_commit.server_host,
-        FileCoverageData.gitiles_commit.project ==
-        postsubmit_report.gitiles_commit.project,
-        FileCoverageData.gitiles_commit.ref ==
-        postsubmit_report.gitiles_commit.ref,
-        FileCoverageData.gitiles_commit.revision ==
-        postsubmit_report.gitiles_commit.revision,
-        FileCoverageData.bucket == postsubmit_report.bucket,
-        FileCoverageData.builder == postsubmit_report.builder,
-        FileCoverageData.modifier_id == 0)
-    more = True
-    cursor = None
-    referenced_file_coverage = []
-    while more:
-      results, cursor, more = query.fetch_page(_PAGE_SIZE, start_cursor=cursor)
-      for file_coverage in results:
-        content_at_latest = _GetFileContentAtCommit(
-            file_coverage.path, file_coverage.gitiles_commit.revision)
-        assert content_at_latest
+  reference_commit = CoverageReportModifier.Get(modifier_id).reference_commit
+  # Fetch file coverage entities corresponding to the full codebase report
+  query = FileCoverageData.query(
+      FileCoverageData.gitiles_commit.server_host ==
+      postsubmit_report.gitiles_commit.server_host,
+      FileCoverageData.gitiles_commit.project ==
+      postsubmit_report.gitiles_commit.project,
+      FileCoverageData.gitiles_commit.ref ==
+      postsubmit_report.gitiles_commit.ref,
+      FileCoverageData.gitiles_commit.revision ==
+      postsubmit_report.gitiles_commit.revision,
+      FileCoverageData.bucket == postsubmit_report.bucket,
+      FileCoverageData.builder == postsubmit_report.builder,
+      FileCoverageData.modifier_id == 0)
+  more = True
+  cursor = None
+  referenced_file_coverage = []
+  while more:
+    results, cursor, more = query.fetch_page(_PAGE_SIZE, start_cursor=cursor)
+    for file_coverage in results:
+      content_at_latest = _GetFileContentAtCommit(
+          file_coverage.path, file_coverage.gitiles_commit.revision)
+      assert content_at_latest
 
-        content_at_reference_commit = _GetFileContentAtCommit(
-            file_coverage.path, reference_commit)
-        referenced_coverage = _GetReferencedFileCoverage(
-            file_coverage,
-            _GetModifiedLinesSinceCommit(content_at_latest,
-                                         content_at_reference_commit))
-        if referenced_coverage:
-          referenced_file_coverage.append(referenced_coverage)
+      content_at_reference_commit = _GetFileContentAtCommit(
+          file_coverage.path, reference_commit)
+      referenced_coverage = _GetReferencedFileCoverage(
+          file_coverage,
+          _GetModifiedLinesSinceCommit(content_at_latest,
+                                       content_at_reference_commit))
+      if referenced_coverage:
+        referenced_file_coverage.append(referenced_coverage)
 
-    referenced_directory_coverage, _ = (
-        aggregation_util.get_aggregated_coverage_data_from_files(
-            referenced_file_coverage))
-    _ExportFileCoverage(referenced_file_coverage, postsubmit_report,
-                        modifier_id)
-    _ExportDirSummaryCoverage(referenced_directory_coverage, postsubmit_report,
-                              modifier_id)
-    # Create a top level PostsubmitReport entity with visible = True
-    if referenced_directory_coverage:
-      referenced_report = PostsubmitReport.Create(
-          server_host=postsubmit_report.gitiles_commit.server_host,
-          project=postsubmit_report.gitiles_commit.project,
-          ref=postsubmit_report.gitiles_commit.ref,
-          revision=postsubmit_report.gitiles_commit.revision,
-          bucket=postsubmit_report.bucket,
-          builder=postsubmit_report.builder,
-          commit_timestamp=postsubmit_report.commit_timestamp,
-          manifest=postsubmit_report.manifest,
-          summary_metrics=referenced_directory_coverage['//']['summaries'],
-          build_id=postsubmit_report.build_id,
-          visible=True,
-          modifier_id=modifier_id)
-      referenced_report.put()
-
-
-def _GetAllowedBuilders():
-  return _SOURCE_BUILDERS
+  referenced_directory_coverage, _ = (
+      aggregation_util.get_aggregated_coverage_data_from_files(
+          referenced_file_coverage))
+  _ExportFileCoverage(referenced_file_coverage, postsubmit_report, modifier_id)
+  _ExportDirSummaryCoverage(referenced_directory_coverage, postsubmit_report,
+                            modifier_id)
+  # Create a top level PostsubmitReport entity with visible = True
+  if referenced_directory_coverage:
+    referenced_report = PostsubmitReport.Create(
+        server_host=postsubmit_report.gitiles_commit.server_host,
+        project=postsubmit_report.gitiles_commit.project,
+        ref=postsubmit_report.gitiles_commit.ref,
+        revision=postsubmit_report.gitiles_commit.revision,
+        bucket=postsubmit_report.bucket,
+        builder=postsubmit_report.builder,
+        commit_timestamp=postsubmit_report.commit_timestamp,
+        manifest=postsubmit_report.manifest,
+        summary_metrics=referenced_directory_coverage['//']['summaries'],
+        build_id=postsubmit_report.build_id,
+        visible=True,
+        modifier_id=modifier_id)
+    referenced_report.put()
 
 
-def CreateReferencedCoverage():
+def CreateReferencedCoverage(modifier_id, builder):
   # NDB caches each result in the in-context cache while accessing.
   # This is problematic as due to the size of the result set,
   # cache grows beyond the memory quota. Turn this off to prevent oom errors.
@@ -296,13 +259,12 @@ def CreateReferencedCoverage():
   # https://github.com/googlecloudplatform/datastore-ndb-python/issues/156#issuecomment-110869490
   context = ndb.get_context()
   context.set_cache_policy(False)
-  for builder in _GetAllowedBuilders():
-    # Fetch latest full codebase coverage report for the builder
-    query = PostsubmitReport.query(
-        PostsubmitReport.gitiles_commit.server_host == _CHROMIUM_SERVER_HOST,
-        PostsubmitReport.gitiles_commit.project == _CHROMIUM_PROJECT,
-        PostsubmitReport.bucket == 'ci', PostsubmitReport.builder == builder,
-        PostsubmitReport.visible == True, PostsubmitReport.modifier_id ==
-        0).order(-PostsubmitReport.commit_timestamp)
-    report = query.fetch(limit=1)[0]
-    _CreateReferencedCoverage(report)
+  # Fetch latest full codebase coverage report for the builder
+  query = PostsubmitReport.query(
+      PostsubmitReport.gitiles_commit.server_host == _CHROMIUM_SERVER_HOST,
+      PostsubmitReport.gitiles_commit.project == _CHROMIUM_PROJECT,
+      PostsubmitReport.bucket == 'ci', PostsubmitReport.builder == builder,
+      PostsubmitReport.visible == True, PostsubmitReport.modifier_id ==
+      0).order(-PostsubmitReport.commit_timestamp)
+  report = query.fetch(limit=1)[0]
+  _CreateReferencedCoverage(modifier_id, report)
