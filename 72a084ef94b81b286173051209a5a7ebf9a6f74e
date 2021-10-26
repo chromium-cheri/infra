@@ -16,6 +16,41 @@
       "message": "Hi Vadim,\n\nWhat is the process to get this 3rd party dependency reviewed/approved? It is licensed under an MIT license.\n\nPatrick",
       "revId": "72a084ef94b81b286173051209a5a7ebf9a6f74e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfac48d_36ec0e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T01:11:26Z",
+      "side": 1,
+      "message": "There\u0027s no formal process I\u0027m aware of. I\u0027m in OWNERS only to prevent confused people from rolling back go.sum because their local checkout is outdated.\n\nInformally, if the package is non-trivial, has few extra dependencies, have a lot of users (e.g. stars on github), and we don\u0027t already have a package with a similar functionality on go.mod, then it is good enough. https://github.com/alecthomas/participle passes all these checks.",
+      "parentUuid": "10364918_e46dd678",
+      "revId": "72a084ef94b81b286173051209a5a7ebf9a6f74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c2c30d_fc3168a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-26T01:11:26Z",
+      "side": 1,
+      "message": "go.mod lgtm, haven\u0027t looked at the rest",
+      "revId": "72a084ef94b81b286173051209a5a7ebf9a6f74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
