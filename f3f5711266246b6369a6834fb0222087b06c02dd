@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a66585_b1218e7b",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "I moved the cvHost next to bbHost for now.",
+      "parentUuid": "730c3951_5e68ae1d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 38
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0fe0f0_7c2eec09",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662751dd_f7dbfa40",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this belongs to project config. It may belong to a config for pubsub allowlist, but so far it seems fine to just keep it as a const.",
+      "parentUuid": "3c0fe0f0_7c2eec09",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bce18945_8316c8f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-26T05:04:32Z",
       "side": 1,
       "message": "nit: prefer to expand CV to \"LUCI Change Verifier\".",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5765b224_09d4a7fc",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce18945_8316c8f4",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85be33a7_517122f5",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "I have some questions:\n1. What do you plan to get from the failed CQ runs? \n2. How do you plan to handle the noises caused by the bad CLs?\n3. Do you need failed full runs only? Or also dry runs?",
+      "parentUuid": "d2933406_0236b6cf",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 19
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "233a5793_d7c71e75",
         "filename": "go/src/infra/appengine/weetbix/app/pubsub_test.go",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2021-10-26T05:04:32Z",
       "side": 1,
       "message": "I think it would be great to assert the content of the created task.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28a6238_5f35648d",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233a5793_d7c71e75",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27e96fa_b7a1d853",
+        "filename": "go/src/infra/appengine/weetbix/internal/cv/fake.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacb1fc3_cc572503",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7651ea24_7a6733e7",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-10-26T05:04:32Z",
       "side": 1,
       "message": "Can we refactor the generation of this struct out into a separate method?",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 5
+      },
+      "revId": "f3f5711266246b6369a6834fb0222087b06c02dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905dbd95_61a8bc84",
+        "filename": "go/src/infra/appengine/weetbix/internal/cv/fake.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T21:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7651ea24_7a6733e7",
       "range": {
         "startLine": 40,
         "startChar": 12,
