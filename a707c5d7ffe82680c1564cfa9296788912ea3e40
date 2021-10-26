@@ -46,6 +46,30 @@
       },
       "revId": "a707c5d7ffe82680c1564cfa9296788912ea3e40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8430e3cc_f3fbb4cc",
+        "filename": "go/src/infra/cros/internal/manifestutil/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-26T16:27:27Z",
+      "side": 1,
+      "message": "I recall us discussing the standard Golang XML parser, not xpath queries. xpath queries look promising but I think I\u0027ll save the larger refactor of this file for a separate CL. This change adheres to the current approach/style so I feel OK submitting it as is.",
+      "parentUuid": "6be6275b_3d4613c9",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 75
+      },
+      "revId": "a707c5d7ffe82680c1564cfa9296788912ea3e40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
