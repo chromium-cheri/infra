@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9835aab_65bdb73e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fab736_18c785fd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d286b45_cde50acd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "please include link to the verify/repair action which you try to migrate.",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00fcd10d_aeb075fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d286b45_cde50acd",
       "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2c7dda_48fbfe96",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a5b8bf8_4bd5bc86",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a2e1b5_1f0c5dbc",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "same\n\nplease move it upper as public is good to show the first.",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeb8500_dc2fb73c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5a2e1b5_1f0c5dbc",
       "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae50239_b2ccc0fc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "803a926b_d27610da",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c7d9ba1_11e72cff",
@@ -112,6 +214,30 @@
       "side": 1,
       "message": "\u003e \"inforamtion\" is a possible misspelling of \"information\".\n\nPlease fix.",
       "parentUuid": "2591fcee_6c3f3c57",
+      "range": {
+        "startLine": 39,
+        "startChar": 56,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07067a7b_8ab5b81f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7d9ba1_11e72cff",
       "range": {
         "startLine": 39,
         "startChar": 56,
@@ -168,6 +294,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21e7420_943225b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e86781_d370c7a1",
+      "range": {
+        "startLine": 40,
+        "startChar": 65,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11eb6cd1_8e9bc59d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Included inside the batteryInfo, and according to Garry\u0027s suggestion, move the logic of determining hardwareState outside of this ReadBatteryInfo function.",
+      "parentUuid": "630fe3b4_43776b02",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc282a5c_16ba6538",
@@ -203,6 +377,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4056515a_25af081f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88a4c525_8c5324f4",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58632756_89c8b25a",
@@ -216,6 +408,30 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "please return error as ignore of issue have to be one level upper.",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4428527_8475168d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58632756_89c8b25a",
       "range": {
         "startLine": 45,
         "startChar": 3,
@@ -249,6 +465,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1dcce82_4aa50216",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad80a0fb_bf188910",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b38880d_7b7dba64",
@@ -262,6 +502,30 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "please extract to the constants with detail of the files.",
+      "range": {
+        "startLine": 59,
+        "startChar": 60,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e95dc97_fda5e4f8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b38880d_7b7dba64",
       "range": {
         "startLine": 59,
         "startChar": 60,
@@ -295,6 +559,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fd59ae_056b744f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d882f5f1_aaac2cf9",
+      "range": {
+        "startLine": 64,
+        "startChar": 66,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1966c60_9d9e8086",
@@ -312,6 +600,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66d8e23_445b6edf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1966c60_9d9e8086",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be9c18bc_035ba5c4",
@@ -325,6 +631,30 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "readFile? and it is just function where you need tporide entire file path before.",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55ebee7_d947c8c3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "The way it is designed is to avoid duplication when reading the chargeFull value and the chargeFullDesign value. Since the only difference is the filename. therefore, this method is called readBatteryValueFromFile, as in read chargeFull/chargeFullDesign value from battery file.",
+      "parentUuid": "be9c18bc_035ba5c4",
       "range": {
         "startLine": 81,
         "startChar": 22,
@@ -358,6 +688,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45970483_31864baf",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84b726b_6e202377",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395ecd2a_593e7b00",
@@ -371,6 +725,24 @@
       "writtenOn": "2021-10-25T20:46:08Z",
       "side": 1,
       "message": "logic is try to read from the DUT and if fail it will read from servo side. please update logic before review \n\nhttps://source.corp.google.com/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/battery_validator.py;l\u003d18",
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718cc57d_ec1e53e6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-26T19:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395ecd2a_593e7b00",
       "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
