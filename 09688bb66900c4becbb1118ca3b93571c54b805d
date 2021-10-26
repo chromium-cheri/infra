@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eea02e6_57be41f8",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d043c0ca_049aa157",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40887bcd_a575eca6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-20T23:21:25Z",
       "side": 1,
       "message": "it looks to me that this cfg_key should be a class-level variable.\n\nself.config_key should be set inside save_config_to_disk(), and are used repeatedly in other class functions, instead of passing it to all sub functions.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb7c47a_7ebf555d",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40887bcd_a575eca6",
       "range": {
         "startLine": 86,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f565c9_f97a1ee0",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "510cc072_47aee39a",
+      "range": {
+        "startLine": 102,
+        "startChar": 51,
+        "endLine": 102,
+        "endChar": 55
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295416aa_bd6cac86",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-20T23:21:25Z",
       "side": 1,
       "message": "name it as a variable? this is used several times",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 71
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687b24d8_686ae9e9",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295416aa_bd6cac86",
       "range": {
         "startLine": 33,
         "startChar": 31,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a74fe_4f887467",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6386dd_df40e4fb",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8eaa1be_06363f9a",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-10-20T23:21:25Z",
       "side": 1,
       "message": "why this is needed?",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa318e3e_21d737ed",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "To avoid uploading the same file twice",
+      "parentUuid": "d8eaa1be_06363f9a",
       "range": {
         "startLine": 57,
         "startChar": 10,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75466d2e_d29c9918",
+        "filename": "recipes/recipes/windows_image_builder/offline_winpe_customization.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "changed to image_src",
+      "parentUuid": "8205c613_1aa379b7",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b51eb2_6df745bd",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-10-20T23:21:25Z",
       "side": 1,
       "message": "image_dest",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "09688bb66900c4becbb1118ca3b93571c54b805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1535467_376a02f4",
+        "filename": "recipes/recipes/windows_image_builder/offline_winpe_customization.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-26T01:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b51eb2_6df745bd",
       "range": {
         "startLine": 27,
         "startChar": 17,
