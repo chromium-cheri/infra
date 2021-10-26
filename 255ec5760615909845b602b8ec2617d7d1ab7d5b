@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9386a82a_842d2039",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T01:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b8c475_bdeb0465",
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8242d1_fa9155c0",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T01:37:08Z",
+      "side": 1,
+      "message": "I have added the EBNF grammar in the comment and one example. I think having the overview is probably more useful as it helps synthesise how all the rules work together.",
+      "parentUuid": "4bb1a8db_4648896a",
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb4edef_8c0950ef",
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6a7c49_c3c31b4a",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T01:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb4edef_8c0950ef",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c240df6b_79797ed1",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-10-25T23:31:25Z",
       "side": 1,
       "message": "Looks like there\u0027s a containing circle: boolExpr -\u003e boolTerm -\u003e boolFactor -\u003e boolPrimary -\u003e boolItem -\u003e boolExpr\n\nIs that intended?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "255ec5760615909845b602b8ec2617d7d1ab7d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1ab9c0_200897bf",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/rules/lang.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T01:37:08Z",
+      "side": 1,
+      "message": "Yes, this nesting is intended and allows the user to control the order operators are applied using parentheses (\"()\"). E.g. (A OR B) AND (C OR D). See the EBNF grammar at the top of the file.",
+      "parentUuid": "c240df6b_79797ed1",
       "range": {
         "startLine": 81,
         "startChar": 5,
