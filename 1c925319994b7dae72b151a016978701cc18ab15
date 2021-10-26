@@ -33,6 +33,24 @@
       "message": "@meiring, could you check if rerunning the task could affect clustering ingestion?",
       "revId": "1c925319994b7dae72b151a016978701cc18ab15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41789699_c6dfcfa2",
+        "filename": "go/src/infra/appengine/weetbix/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-26T05:04:32Z",
+      "side": 1,
+      "message": "In the current implementation it is fine (the identifiers and content of each chunk to be ingested is deterministic given the buildbucket build to ingest, and if a chunk already exists we skip it). And I think we deal with the race conditions this introduces (multiple tasks attempting to insert same chunk at same time) fine.\n\nNonetheless, I wonder if we should set some Cloud Tasks Deduplication IDs anyway? (optional)\nhttps://cloud.google.com/tasks/docs/reference/rpc/google.cloud.tasks.v2#createtaskrequest",
+      "parentUuid": "9a668490_be502f4a",
+      "revId": "1c925319994b7dae72b151a016978701cc18ab15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
