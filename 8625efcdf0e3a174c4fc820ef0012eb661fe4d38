@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd90f6f6_c9a37ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-26T19:23:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8625efcdf0e3a174c4fc820ef0012eb661fe4d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25e6162_2cd4172e",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-26T19:23:08Z",
+      "side": 1,
+      "message": "A dict?",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "8625efcdf0e3a174c4fc820ef0012eb661fe4d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60547b2_56c3903f",
+        "filename": "appengine/findit/services/code_coverage/referenced_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-10-26T19:23:08Z",
+      "side": 1,
+      "message": "nit: Please remove empty space.",
+      "range": {
+        "startLine": 169,
+        "startChar": 65,
+        "endLine": 169,
+        "endChar": 66
+      },
+      "revId": "8625efcdf0e3a174c4fc820ef0012eb661fe4d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
