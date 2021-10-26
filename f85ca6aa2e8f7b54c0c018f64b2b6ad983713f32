@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a569ede_19b29469",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T02:21:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a status for the verdict?",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1019a4eb_72b82ab9",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T02:21:19Z",
+      "side": 1,
+      "message": "Do we need project as well?",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0659c94d_a49ef0b8",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-26T02:21:19Z",
+      "side": 1,
+      "message": "@meiring didn\u0027t want to depend on resultdb protos, is this an exception?",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
