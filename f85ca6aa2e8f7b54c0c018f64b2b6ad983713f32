@@ -140,6 +140,24 @@
       "parentUuid": "2c507562_9170131a",
       "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e4b05e_1d0757c0",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-26T22:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60af1e95_73c4fc56",
+      "revId": "f85ca6aa2e8f7b54c0c018f64b2b6ad983713f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
