@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfb0cba_66fc3d84",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-26T00:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b719b1a_c8491c8b",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df91fd17_e60a1419",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-25T19:01:34Z",
       "side": 1,
       "message": "need to think how we will update topology in the DUT.\n\nmaybe we can add option here to update it when needed or not.",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f2384e_7821de81",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-26T00:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df91fd17_e60a1419",
       "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fefadfa_8b71a9b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-26T00:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "974eae1d_84e2f893",
+      "range": {
+        "startLine": 190,
+        "startChar": 35,
+        "endLine": 190,
+        "endChar": 36
+      },
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0a305bf_3588f327",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-10-25T19:01:34Z",
       "side": 1,
       "message": "rename based on previous comment",
+      "range": {
+        "startLine": 203,
+        "startChar": 17,
+        "endLine": 203,
+        "endChar": 44
+      },
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7aab2f1_8e6a051f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-26T00:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0a305bf_3588f327",
       "range": {
         "startLine": 203,
         "startChar": 17,
