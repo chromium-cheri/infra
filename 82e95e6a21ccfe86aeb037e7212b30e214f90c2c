@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7288c8a_9ec7249a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Duplicate, see below.",
+      "parentUuid": "52464ee6_a616a9d2",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06efb5f8_2cffaaae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Deleted the bit about BigQuery and added one sentence. Is that clearer?\n\nTo be clear, I am referring to the fact I have added an analysis.Client type, which provides methods to query cluster analysis, not that I have used bqutil to construct a bigquery Client object.",
+      "parentUuid": "5b8d6c46_7542f7c7",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ead17ab6_a4f259b2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-27T20:50:22Z",
       "side": 1,
       "message": "nit: fix imports",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139e4b39_01553317",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ead17ab6_a4f259b2",
       "range": {
         "startLine": 10,
         "startChar": 1,
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f82414e_6209f3b1",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c2d06fd_4a8e2309",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71733c2c_62e7ad17",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-10-27T20:50:22Z",
       "side": 1,
       "message": "Nit: Use a helper function to do this?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267b35bd_12c2059c",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71733c2c_62e7ad17",
       "range": {
         "startLine": 128,
         "startChar": 0,
@@ -133,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a611bc82_828b497d",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "The nil and empty slices are not semantically equivalent when it comes to converting them to JSON (as the frontend does). That\u0027s why Matthew converted the other implementation to return to an empty slice in an earlier CL.",
+      "parentUuid": "63cc4fec_1fd13fef",
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50a2385e_42961aa8",
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc04634_2292d25e",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "I considered this when implementing, but given there are only three examples, I think it is overall less complex and more understandable to leave them as string constants.",
+      "parentUuid": "50a2385e_42961aa8",
+      "range": {
+        "startLine": 169,
+        "startChar": 18,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25d184fa_d678d958",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-10-27T20:50:22Z",
       "side": 1,
       "message": "The select clause of this query is similar to the above query. Consider to extract it to a common place?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f39334_a90a71c4",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T22:52:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25d184fa_d678d958",
       "range": {
         "startLine": 186,
         "startChar": 0,
