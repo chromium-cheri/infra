@@ -16,6 +16,86 @@
       "message": "Otabek, I have made the suggested changes. Kindly have a look. ",
       "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708840b9_a56a5c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T23:40:13Z",
+      "side": 1,
+      "message": "do i need look to it?",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83473e89_09e9991c",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T23:40:13Z",
+      "side": 1,
+      "message": "SysfsPath? to make clear which path we have,",
+      "range": {
+        "startLine": 469,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50bf64b_938e1281",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T23:40:13Z",
+      "side": 1,
+      "message": "FwVersion? as we can have some hw version/id vs fw which we have on the device.",
+      "range": {
+        "startLine": 471,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 8
+      },
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8e91d3_40bae512",
+        "filename": "go/src/infra/cros/recovery/tlw/servo_topology_item.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T23:40:13Z",
+      "side": 1,
+      "message": "I think methods can be part of the interface.go or we can make both of them as help function in the topology package.",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
