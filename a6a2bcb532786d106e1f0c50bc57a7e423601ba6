@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f60e80f5_df3bce50",
+        "filename": "appengine_py3/devtools_frontend_assets/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "Where is the 16 from? I don\u0027t know about any specific number of owners requirement.\n\nThere are currently these top-level owners:\nhttps://source.chromium.org/chromium/infra/infra/+/main:OWNERS\n\nBut we can set no-parent, to own this exclusively? This should be a conscious decision added to the design doc.",
+      "parentUuid": "66de9816_8ad6967b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea797960_14ef5c05",
         "filename": "appengine_py3/devtools_frontend_assets/README.md",
         "patchSetId": 7

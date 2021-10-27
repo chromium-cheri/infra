@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5920624f_e67aee23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "A couple of comments... didn\u0027t get to the main fail yet. Will look tomorrow.",
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ed3220_1c78e449",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "nit: All source files should have copyright headers.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8db785_aade1188",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "How fast are those tests? I wonder if there\u0027s a test suite for general longer python tests running in CI. How do other apps do it?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "095c2828_8400ad77",
@@ -89,6 +152,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be33ecc7_cc46711c",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "Are those used in multiple files? If not maybe just move their definition here for readability?",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 74
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e85de0b1_50ab3d46",
         "filename": "appengine_py3/devtools_frontend_assets/startup_checks.py",
         "patchSetId": 10
@@ -105,6 +191,75 @@
         "startChar": 33,
         "endLine": 17,
         "endChar": 41
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29dd2d29_5c54a5d6",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "Overloaded term: We have an app called buildbucket. We should differentiate from this. Maybe BuildStorageBucket or RemoteStorageBucket, to differentiate also from the upper? Not sure if that\u0027s the intention though.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa96f53b_c88e6b46",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "nit: All caps?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878e6dcf_de57f6e0",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T14:31:40Z",
+      "side": 1,
+      "message": "nit: keep move test between the other two to have the same order as in the source file.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 36
       },
       "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
