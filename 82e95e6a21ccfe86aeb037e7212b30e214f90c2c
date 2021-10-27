@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8d6c46_7542f7c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "I think this CL does more than adding bq client? I mean it also adds the queries.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52464ee6_a616a9d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "I think this CL does more than adding bq client? I mean it also adds the queries.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead17ab6_a4f259b2",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "nit: fix imports",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2d06fd_4a8e2309",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "public types needs comments. Same for Counts.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71733c2c_62e7ad17",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "Nit: Use a helper function to do this?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63cc4fec_1fd13fef",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "Nit: \"var clusters []*ClusterSummary\" ?\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a2385e_42961aa8",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "looks like fieldPrefix can be derived from sqlPrefix (or vise versa). Maybe add a helper function to do it? It\u0027ll also help preventing potential typos.",
+      "range": {
+        "startLine": 169,
+        "startChar": 18,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d184fa_d678d958",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-27T20:50:22Z",
+      "side": 1,
+      "message": "The select clause of this query is similar to the above query. Consider to extract it to a common place?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 47
+      },
+      "revId": "82e95e6a21ccfe86aeb037e7212b30e214f90c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
