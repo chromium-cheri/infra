@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "054eedb337cff99b10da809ba597b0f489fb6b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e52d6f_583ab25a",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-27T04:33:11Z",
+      "side": 1,
+      "message": "Weetbix variant analysis",
+      "range": {
+        "startLine": 48,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "054eedb337cff99b10da809ba597b0f489fb6b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
