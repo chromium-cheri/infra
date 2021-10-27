@@ -1318,7 +1318,14 @@ class TestAnalysisAPITest(wf_testcase.TestCase):
     mock_rerun_build.create_time.FromDatetime(datetime(2019, 4, 30))
     mock_trigger_build.return_value = mock_rerun_build
 
-    self.analysis_api.RerunBasedAnalysis(self.context, self.build_id)
+    context = Context(
+        luci_project_name='chromeos',
+        gitiles_host=self.gitiles_host,
+        gitiles_project=self.gitiles_project,
+        gitiles_ref=self.gitiles_ref,
+        gitiles_id=self.gitiles_id)
+
+    self.analysis_api.RerunBasedAnalysis(context, self.build_id)
     self.assertTrue(mock_trigger_build.called)
 
     analysis = TestFailureAnalysis.GetVersion(self.build_id)
