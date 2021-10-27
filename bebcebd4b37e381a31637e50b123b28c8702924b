@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbda99f_c2650c55",
+        "filename": "go/src/infra/cros/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-10-27T23:16:54Z",
+      "side": 1,
+      "message": "I believe there is a difference between --mount and `-v` (volume). Mount for file, volume for volume. And they cannot be interchanged (I think, from my testing a few months ago)\n\n\nSee:\n\nhttps://source.corp.google.com/chromeos_public/src/platform/dev/test/container/utils/run_docker.py;l\u003d210?q\u003drun_docker.py\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2F\n\nAlso note the `ro` flag when needed",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "bebcebd4b37e381a31637e50b123b28c8702924b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
