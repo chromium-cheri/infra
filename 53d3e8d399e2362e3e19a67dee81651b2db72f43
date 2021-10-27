@@ -16,6 +16,24 @@
       "message": "This is actually different from the suggestion, which is to only do auto action if heuristic and rerun analyses have the same results.\n\nCould you check Findit data on SoM? I.e. if SoM shows Findit v2 messages regularly (I think it should show v2 messages, but not sure if they are regular enough), then maybe it\u0027s worth running the rerun analysis in the absence of suspects, and show the findings on SoM, but don\u0027t do auto action.\n\nOtherwise +1 to this CL.",
       "revId": "53d3e8d399e2362e3e19a67dee81651b2db72f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f913ba81_17638568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-10-27T04:01:01Z",
+      "side": 1,
+      "message": "Good call. SoM does show some result from Findit, but it\u0027s hard to tell they are from v1 or v2, as Findit does combine the result from v1 and v2 and show to SoM: https://source.corp.google.com/chromium_infra/appengine/findit/endpoint_api.py;l\u003d947?q\u003dAnalyzeLuciBuildFailures\u0026ct\u003dos.\n\nBut I do agree that there is value in finishing the bisection, even if we eventually don\u0027t take action on them. I\u0027ll update the CL.",
+      "parentUuid": "5d7ba86b_5df8a5d8",
+      "revId": "53d3e8d399e2362e3e19a67dee81651b2db72f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
