@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bdc5565_053da62a",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T18:24:16Z",
+      "side": 1,
+      "message": "Talked with Otabek, we will remove this cros_is_provision_info_present_in_inventory check. We will make sure the provision info will always be there after the flush by adding logic in the recovery.go.",
+      "parentUuid": "2c68f8dc_27bc3c00",
+      "range": {
+        "startLine": 584,
+        "startChar": 52,
+        "endLine": 584,
+        "endChar": 53
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494492ae_b18557ee",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-10-22T00:09:48Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 585,
+        "startChar": 45,
+        "endLine": 585,
+        "endChar": 46
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61bef58_c7171be2",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T18:24:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494492ae_b18557ee",
       "range": {
         "startLine": 585,
         "startChar": 45,
@@ -88,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71c3737_d452601b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T18:24:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "995555b3_0793f231",
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0241be1c_5162974d",
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ec04c4_910c7a73",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T18:24:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0241be1c_5162974d",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 1
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857558fe_baae95f9",
@@ -124,6 +214,30 @@
       "writtenOn": "2021-10-25T21:19:23Z",
       "side": 1,
       "message": "if we cannot read from DUT then we have issue. please generate error",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "f5f7f7ca00d94577d1ebd61a388ca3bf5dd2816b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0de40e_cc630b17",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T18:24:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "857558fe_baae95f9",
       "range": {
         "startLine": 375,
         "startChar": 2,
