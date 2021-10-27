@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8182f02b_a4783436",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T19:05:46Z",
+      "side": 1,
+      "message": "Add actions to match provision labels with DUT.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "faf4a29d3617de9c59fa165e79dc62e875dd5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57eb3c17_0a77ea4d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T19:05:46Z",
+      "side": 1,
+      "message": "please fix this format too.",
+      "range": {
+        "startLine": 573,
+        "startChar": 1,
+        "endLine": 573,
+        "endChar": 27
+      },
+      "revId": "faf4a29d3617de9c59fa165e79dc62e875dd5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78131d88_b1cfbd01",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T19:05:46Z",
+      "side": 1,
+      "message": "please format and check format after pushing to gerrit.",
+      "range": {
+        "startLine": 584,
+        "startChar": 45,
+        "endLine": 584,
+        "endChar": 46
+      },
+      "revId": "faf4a29d3617de9c59fa165e79dc62e875dd5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b537761d_99989548",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T19:05:46Z",
+      "side": 1,
+      "message": "let make it info level",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "faf4a29d3617de9c59fa165e79dc62e875dd5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e70969e_85ee9b23",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/labels_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T19:05:46Z",
+      "side": 1,
+      "message": "let make it info level",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "faf4a29d3617de9c59fa165e79dc62e875dd5f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
