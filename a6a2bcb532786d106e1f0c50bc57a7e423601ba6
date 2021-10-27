@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694f76cd_815bf181",
+        "filename": "appengine_py3/devtools_frontend_assets/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-27T15:09:44Z",
+      "side": 1,
+      "message": "I got this wrong from the label \"Submit requirements\" of the CL. It states \"Code owners: 14 missing\", but it only means that there are 0/14 owners assigned as code reviewers\".",
+      "parentUuid": "f60e80f5_df3bce50",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea797960_14ef5c05",
