@@ -16,6 +16,224 @@
       "message": "Otabek, this is the CL for servo firmware update verifier.\n\nDue to some changes in upstream commit, this commit result in a new CL instead of just an update to the previous CL about firmware update. I will abandon that other CL.\n\nKindly have a look at this. \n",
       "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f953b78d_622e0045",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "servo_fw_need_update? and the methods name",
+      "range": {
+        "startLine": 276,
+        "startChar": 17,
+        "endLine": 276,
+        "endChar": 33
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2983b0_3381b112",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "example adn do we need it as constant?",
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f5590d_6f62871c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "can we split it will logging why we do not need run update?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 147
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5245592_7330bf9a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "that is separate condition for action.",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beaa3629_12537244",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "that is separate condition for action.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e70508_62583956",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "just use latestVersionFromUpdater directly here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4fcd48_051344c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "we do not need it as old logic.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bbb410_436b4d33",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "please add example of result we parsing here,",
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a7c230_825a279a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "that is old path we should not use it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cd3472_2ceb687f",
+        "filename": "go/src/infra/cros/recovery/tlw/servo_topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-27T22:21:18Z",
+      "side": 1,
+      "message": "please make it as helper in topology package. TLW is better to keep only as proto level and not expose any testing or action logic here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
