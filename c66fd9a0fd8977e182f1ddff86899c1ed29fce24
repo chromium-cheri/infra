@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d739054_e018c324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-10-27T09:55:48Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for servo firmware update verifier.\n\nDue to some changes in upstream commit, this commit result in a new CL instead of just an update to the previous CL about firmware update. I will abandon that other CL.\n\nKindly have a look at this. \n",
+      "revId": "c66fd9a0fd8977e182f1ddff86899c1ed29fce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
