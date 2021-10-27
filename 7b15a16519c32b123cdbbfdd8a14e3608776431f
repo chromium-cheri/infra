@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13445d1_e416a8e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-27T19:44:24Z",
+      "side": 1,
+      "message": "It looks like we\u0027re not handling this case in upper level(auditBatteryExec). I feel you don\u0027t actually need HardwareState in batteryInfo since this is the only case we use it, and you can just return b here and check b.BatteryPath \u003d\u003d \"\" again in upper level to set tlw.HardwareStateNotDetected state.",
+      "revId": "7b15a16519c32b123cdbbfdd8a14e3608776431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
