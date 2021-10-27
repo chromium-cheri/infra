@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0b7029_ed9795b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5cc1289_81f05690",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c92c7cf_0d25e96a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5807148_8611e51c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c92c7cf_0d25e96a",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc7f375_45cdaa83",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "same",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd5db82_b7bb895d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fc7f375_45cdaa83",
       "revId": "096a42db75353a097d6f260037223046d7378016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +152,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a86d4ce_a3ab36d8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d61086a3_babeca6f",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641163d6_4f4a424f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9382a2c_197544df",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b402d5f_107b66b9",
@@ -111,6 +213,30 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5bcf6e_cde5ef92",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b402d5f_107b66b9",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0e6c48_22fba184",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e64498d_550ff72a",
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd461755_52438039",
@@ -151,6 +295,30 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a239586a_4f9678b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd461755_52438039",
       "range": {
         "startLine": 61,
         "startChar": 1,
@@ -184,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba36408_7abd2422",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Change the name to ParseFirmwareManifest.\n\nAs in my other cls and discussed, for the testing purpose of the ParseFirmwareManifest function, this function will need to simulate taking different cmd output in various conditions. \n\nTherefore, we cannot directly pass in the args, and inside the ParseFirmwareManifest, we do args.Run() because this will only give us one output on this one dut only. So we will lose the purpose of testing the different behavior of the ParseFirmwareManifest function.",
+      "parentUuid": "8a7b28b3_bd1fac79",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc6ea09_7aae40d7",
@@ -197,6 +389,30 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "belong to commend above",
+      "range": {
+        "startLine": 67,
+        "startChar": 65,
+        "endLine": 67,
+        "endChar": 77
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e48802b_fe4e1db4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc6ea09_7aae40d7",
       "range": {
         "startLine": 67,
         "startChar": 65,
@@ -230,6 +446,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e12363_d7c84051",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "190af1f9_962eab78",
+      "range": {
+        "startLine": 97,
+        "startChar": 14,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aad8271_3aa90382",
@@ -243,6 +483,30 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "please use less data if they are not used in the test.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3522fbe_13389d8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9aad8271_3aa90382",
       "range": {
         "startLine": 109,
         "startChar": 5,
@@ -276,6 +540,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03adf2b5_68c7ccc1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec377370_b6515f4e",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6192153e_296699ad",
@@ -289,6 +577,30 @@
       "writtenOn": "2021-10-13T02:24:55Z",
       "side": 1,
       "message": "nit: i think that is fro each test separate.",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 28
+      },
+      "revId": "096a42db75353a097d6f260037223046d7378016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accb63b9_7ea807b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6192153e_296699ad",
       "range": {
         "startLine": 191,
         "startChar": 1,

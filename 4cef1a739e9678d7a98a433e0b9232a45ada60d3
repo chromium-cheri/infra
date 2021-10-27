@@ -265,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce80b05_8e6d80d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-10-27T22:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a36c28f_5ed0d53c",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "4cef1a739e9678d7a98a433e0b9232a45ada60d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71c4ba43_b9e2520a",
