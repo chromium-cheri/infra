@@ -1438,17 +1438,22 @@ class AnalysisAPI(object):
         analysis_errors.append(None)
         continue
 
+      # No culprit found for these failures, analysis continues.
+      all_culprits_found = False
+
       rerun_commit = self._GetSuspectToRerun(
           context, failures, last_passed_commit, first_failed_commit,
           commit_position_to_git_hash_map)
-      if not rerun_commit:
+
+      # For chromium, we only take action if the result of heuristic analysis
+      # is confirmed to be the culprit. If there is no suspect to rerun, just
+      # bail out the analysis.
+      if not rerun_commit and context.luci_project_name != "chromium":
         # In the absence of suspects, perform regular bisection
         rerun_commit = self._BisectGitilesCommit(
             context, last_passed_commit, first_failed_commit,
             commit_position_to_git_hash_map)
 
-      # No culprit found for these failures, analysis continues.
-      all_culprits_found = False
       if not rerun_commit:
         # TODO (crbug.com/957760): Properly recover failed analysis.
         analysis_error = (
