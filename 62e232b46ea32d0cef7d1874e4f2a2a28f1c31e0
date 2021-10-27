@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd6a6da_df15dd1d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-27T07:06:39Z",
+      "side": 1,
+      "message": "Changed the endpoint collection identifiers to plural because of the \"MUST\" on\naip.dev/122 (\"Collection identifiers\").\n\nHaving the resource ID over two parts is a bit uncommon (and probably violates a \"should\" on that page), so feel free to suggest alternatives. \n\n- I considered \"projects/\u003cproject\u003e/clusterAlgorithms/\u003calgorithm\u003e/clusters/\u003cclusterid\u003e\" but thought it was weird in conjunction with a \"projects/\u003cproject\u003e/clusters\" endpoint.\n- I considered concatenating the algorithm and ID with a \u0027-\u0027 but decided against this as: (1) it adds more work on both sides and (2) \u0027-\u0027 is technically an allowed character in the algorithm name so it felt a tad ugly, and (3) non \u0027-\u0027 characters for concatenation seemed non-standard.",
+      "range": {
+        "startLine": 281,
+        "startChar": 18,
+        "endLine": 281,
+        "endChar": 64
+      },
+      "revId": "62e232b46ea32d0cef7d1874e4f2a2a28f1c31e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
