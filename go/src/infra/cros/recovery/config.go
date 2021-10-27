@@ -359,8 +359,7 @@ const defaultConfig = `
 					],
 					"recovery_actions": [
 						"servo_fw_update"
-					],
-					"exec_name":"sample_pass"
+					]
 				},
 				"servod_get_serialname": {
 					"docs":[
