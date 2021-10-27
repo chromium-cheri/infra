@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f523e17_bc7f0d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2021-10-27T19:17:49Z",
+      "side": 1,
+      "message": "NB: I haven\u0027t tested this beyond just observing the CQ passed. Is there other testing you all need, or should we just land it and see if the builds succeed? This is needed to unblock an NDK update in BoringSSL CI, now that we\u0027ve switched from managing our own cmake builds to 3pp.\n\nFigured since the ticket\u0027s been open for a while, it\u0027d be easier for me to just upload a CL. :-)",
+      "revId": "8202d0f719d47d43a17ecf86e6dc0f07b2541ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
