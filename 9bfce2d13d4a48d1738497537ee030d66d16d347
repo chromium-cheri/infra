@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00e02f9_40cc069f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-10-28T18:55:54Z",
+      "side": 1,
+      "message": "As I mentioned in the chat, I think it\u0027d be better to set r.captureOutput with False, instead.",
+      "revId": "9bfce2d13d4a48d1738497537ee030d66d16d347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
