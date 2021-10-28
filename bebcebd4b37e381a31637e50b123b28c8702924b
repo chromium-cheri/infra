@@ -22,6 +22,30 @@
       },
       "revId": "bebcebd4b37e381a31637e50b123b28c8702924b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d52fa8_70d5817e",
+        "filename": "go/src/infra/cros/internal/docker/docker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2021-10-28T00:33:40Z",
+      "side": 1,
+      "message": "From https://docs.docker.com/storage/bind-mounts/#choose-the--v-or---mount-flag:\n\n\"\"\"\nIn general, --mount is more explicit and verbose. The biggest difference is that the -v syntax combines all the options together in one field, while the --mount syntax separates them. Here is a comparison of the syntax for each flag.\nTip: New users should use the --mount syntax. Experienced users may be more familiar with the -v or --volume syntax, but are encouraged to use --mount, because research has shown it to be easier to use.\n\"\"\"\n\nand from https://docs.docker.com/storage/bind-mounts/#differences-between--v-and---mount-behavior:\n\n\"\"\"\nBecause the -v and --volume flags have been a part of Docker for a long time, their behavior cannot be changed. This means that there is one behavior that is different between -v and --mount.\n\nIf you use -v or --volume to bind-mount a file or directory that does not yet exist on the Docker host, -v creates the endpoint for you. It is always created as a directory.\n\nIf you use --mount to bind-mount a file or directory that does not yet exist on the Docker host, Docker does not automatically create it for you, but generates an error.\n\"\"\"\n\nSo the main difference is -v creates a dir on the host if it does not exist. We do this for SSP shadow config if `force_create` is set: http://cs/chops_infra_internal/infra/go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go;l\u003d163;rcl\u003d5cee4250f33823d68b466f7b66555bc52ccf4979, otherwise return an error.",
+      "parentUuid": "8bbda99f_c2650c55",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "bebcebd4b37e381a31637e50b123b28c8702924b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
