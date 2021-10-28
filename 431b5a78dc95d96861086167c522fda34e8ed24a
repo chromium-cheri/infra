@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d8e39a_0eb49b94",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-28T02:29:33Z",
+      "side": 1,
+      "message": "remove?",
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd538061_350d4350",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-28T02:29:33Z",
+      "side": 1,
+      "message": "I feel it is better to use sha256",
+      "range": {
+        "startLine": 871,
+        "startChar": 14,
+        "endLine": 871,
+        "endChar": 17
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23af1ed6_d3c48cbb",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-10-28T02:29:33Z",
+      "side": 1,
+      "message": "better to use python3 syntax like you do in L1175?",
+      "range": {
+        "startLine": 995,
+        "startChar": 4,
+        "endLine": 996,
+        "endChar": 40
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
