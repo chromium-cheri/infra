@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd14fd4_d511e3a9",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-28T22:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57facab1_87081f83",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7bc40b0_01327464",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae16c88_03812e42",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-28T22:44:46Z",
+      "side": 1,
+      "message": "Done. I removed the time parameter.",
+      "parentUuid": "f7bc40b0_01327464",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1535c9d_861dfdca",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-11T18:30:29Z",
       "side": 1,
       "message": "what do you think about action_%s % actionName or something to make key more clear to say\n\noptions\naction:actionName\naction|actionName",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce5b665_0f327727",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-28T22:44:46Z",
+      "side": 1,
+      "message": "I like it. I am going with the first one.",
+      "parentUuid": "c1535c9d_861dfdca",
       "range": {
         "startLine": 117,
         "startChar": 3,
