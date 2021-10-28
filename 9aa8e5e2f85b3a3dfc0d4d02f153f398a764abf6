@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef5d8ca_48829959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-28T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d83d32_5e05a6a9",
+      "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fa2b928_1efae02f",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-27T01:11:49Z",
       "side": 1,
       "message": "I think you\u0027re better off not wrapping the repo in ImageList and treating them as separate objects.  The only thing you use remote for in ImageList (I think?) is tagRemote/untagRemote which only involves the remote and not ImageList at all.  (The repo name you can just store as a string in ImageList)",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b6c8b4_d3632f99",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-28T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa2b928_1efae02f",
       "range": {
         "startLine": 224,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "833ce4b4_c366b79b",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-28T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eba110f_5367b97c",
+      "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3591e3cd_a0ed23bf",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7e415c_6d68bbce",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-28T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3591e3cd_a0ed23bf",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 35
+      },
+      "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeda02be_e9e3cb8a",
@@ -94,6 +178,24 @@
       "writtenOn": "2021-10-27T01:11:49Z",
       "side": 1,
       "message": "Probably want to capture some error so we exit non-zero?",
+      "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8152c152_f67f5178",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-10-28T16:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeda02be_e9e3cb8a",
       "revId": "9aa8e5e2f85b3a3dfc0d4d02f153f398a764abf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
