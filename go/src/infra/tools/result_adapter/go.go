@@ -89,7 +89,7 @@ func goTestJsonToTestRecords(ctx context.Context, data []byte) map[string]*TestR
 			}
 		}
 
-		currentRecord.ingest(tEvt, parent)
+		currentRecord.ingest(ctx, tEvt, parent)
 	}
 	return records
 }
@@ -191,7 +191,7 @@ type TestRecord struct {
 // Tests running in parallel may cause test2json to associate the output of one
 // with a different test as all simultaneous tests in the same package race for
 // access to stdout.
-func (tr *TestRecord) ingest(te *TestEvent, parent *TestRecord) {
+func (tr *TestRecord) ingest(ctx context.Context, te *TestEvent, parent *TestRecord) {
 	if te.Test == "" {
 		tr.IsPackage = true
 	}
@@ -205,7 +205,7 @@ func (tr *TestRecord) ingest(te *TestEvent, parent *TestRecord) {
 	case "run":
 		tr.Started = te.Time
 	case "output":
-		fmt.Print(te.Output)
+		logging.Infof(ctx, te.Output)
 		if parent == nil {
 			tr.Output.WriteString(te.Output)
 		} else {
