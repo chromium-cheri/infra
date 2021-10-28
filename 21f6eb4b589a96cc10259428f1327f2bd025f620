@@ -365,6 +365,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac05f5e8_971f96dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:38:34Z",
+      "side": 1,
+      "message": "i think that is \u003c\u003d ?",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "21f6eb4b589a96cc10259428f1327f2bd025f620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58d9301e_8ad596b2",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
         "patchSetId": 9
