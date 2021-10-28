@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3029151d_4d51851b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "Have you tried to run it in main lab?",
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4a739c_9902bace",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "first step is set state repair failed http://go/paste/5445499181072384\n\nplease try to be close to the plan we did.",
+      "range": {
+        "startLine": 572,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 19
+      },
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0514bf24_02e27da9",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "let move it up before device_system_info",
+      "range": {
+        "startLine": 577,
+        "startChar": 4,
+        "endLine": 577,
+        "endChar": 31
+      },
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beaf6529_cdcbab98",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "extra tab?",
+      "range": {
+        "startLine": 583,
+        "startChar": 20,
+        "endLine": 583,
+        "endChar": 21
+      },
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464398dd_0b9f1ad5",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 599,
+        "startChar": 32,
+        "endLine": 599,
+        "endChar": 35
+      },
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaae2ff9_bd1fbee0",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T23:09:10Z",
+      "side": 1,
+      "message": "let use sample_pass when action ready and will not be changes and sample_fail when it is not ready. To not keep us we can allow it to fail. I think it is good to add docs that action is not ready or not-implemented",
+      "range": {
+        "startLine": 680,
+        "startChar": 18,
+        "endLine": 680,
+        "endChar": 29
+      },
+      "revId": "2f41b8b3a101f30a07d9b6fdde3e5a0d2ddde087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
