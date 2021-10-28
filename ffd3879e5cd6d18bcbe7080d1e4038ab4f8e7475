@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7051d78b_1427ad58",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-28T20:55:42Z",
+      "side": 1,
+      "message": "\u003e \"reponse\" is a possible misspelling of \"response\".\n\nPlease fix.",
+      "parentUuid": "6a2128bd_73f14fe9",
+      "range": {
+        "startLine": 200,
+        "startChar": 38,
+        "endLine": 200,
+        "endChar": 45
+      },
+      "revId": "ffd3879e5cd6d18bcbe7080d1e4038ab4f8e7475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d991d5_5ac2d6ea",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-10-28T20:55:42Z",
+      "side": 1,
+      "message": "\u003e \"repsonse\" is a possible misspelling of \"response\".\n\nPlease fix.",
+      "parentUuid": "33080da5_ef5e9d15",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "ffd3879e5cd6d18bcbe7080d1e4038ab4f8e7475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
