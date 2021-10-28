@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ea53d3_317ea0e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:48:45Z",
+      "side": 1,
+      "message": "wrong bug?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db256da7_a5968d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:48:45Z",
+      "side": 1,
+      "message": "I feel it\u0027s very hard to review this CL. Generally it could be split to several sub CLs, e.g.\n\nupdate cipd manager\nupdate gcs manager\nupdate git manager\nsimplify the generation of configs\nrename some functions\ndecouple general customization \u0026 offline_customization\n...\n\ngo/small-cls has some general advices.\n",
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03891813_4236d5a5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:48:45Z",
+      "side": 1,
+      "message": "use offwinpecust.OfflineWinPECustomization(\n            cust,\n            arch\u003darch,\n            scripts\u003dself._scripts,\n            configs\u003dself._configs_dir,\n            step\u003dself.m.step,\n            path\u003dself.m.path,\n            powershell\u003dself.m.powershell,\n            m_file\u003dself.m.file,\n            cipd\u003dself._cipd,\n            git\u003dself._git,\n            gcs\u003dself._gcs)\n            \ndirectly",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0213c5_99c52a11",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:48:45Z",
+      "side": 1,
+      "message": "offline_customization?",
+      "range": {
+        "startLine": 22,
+        "startChar": 36,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e495e4cc_b44e61ff",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:48:45Z",
+      "side": 1,
+      "message": "what does it mean?",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
