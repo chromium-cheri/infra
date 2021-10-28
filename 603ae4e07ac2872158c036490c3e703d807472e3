@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6161d0_d4aaa7a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "```\nrecovery: Add 2 firmware exec verify functions \n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f601c473_2f60582d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033f5b67_507f9be5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_execs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "you can move for one line down and use the same runner for that. it is good to print err if it will happened as well.",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795b2204_4d6f01e2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "please make it a const",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba144fa_41b7978f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "please do not use code names as test data.",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3693331e_d110d8e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/firmware_update_info_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:18:09Z",
+      "side": 1,
+      "message": "i think it should break the marshaling the object?\n\nfro that case you can make example data simplier\n```\n{\"model1\": {}}\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "603ae4e07ac2872158c036490c3e703d807472e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
