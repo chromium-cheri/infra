@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53eb947_103915b8",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-10-28T02:10:35Z",
+      "side": 1,
+      "message": "\u003e \"Seach\" is a possible misspelling of \"Search\".\n\nPlease fix.",
+      "parentUuid": "61e5dec8_24c76aeb",
+      "range": {
+        "startLine": 970,
+        "startChar": 5,
+        "endLine": 970,
+        "endChar": 10
+      },
+      "revId": "f8bae5a8c07852ed336a0d6f22c612b08d74feaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
