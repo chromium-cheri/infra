@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c530b6c6_45cdcc96",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T23:41:31Z",
+      "side": 0,
+      "message": "this cannot be removed, as if c.location \u003d\u003d \"\", utils.GetLocation() will return error",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 60
+      },
+      "revId": "893ad7a7eb297ccaa075b7829916ce773fcf68d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

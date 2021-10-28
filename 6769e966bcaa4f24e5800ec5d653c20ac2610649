@@ -46,6 +46,30 @@
       },
       "revId": "6769e966bcaa4f24e5800ec5d653c20ac2610649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20068ee_b5a5b87c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T23:41:31Z",
+      "side": 1,
+      "message": "so\n\nif location \u003d\u003d \"\", other fields can be set and get respected ONLY.\nif location !\u003d \"\", other fields cannot be set.\nif location \u003d\u003d clearFieldValue, other fields cannot be set.\n\ncould we add it to comment?",
+      "parentUuid": "bd6a48eb_b385e017",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 2
+      },
+      "revId": "6769e966bcaa4f24e5800ec5d653c20ac2610649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
