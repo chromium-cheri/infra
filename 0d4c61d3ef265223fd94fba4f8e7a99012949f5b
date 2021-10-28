@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225cec4e_23185e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:53:50Z",
+      "side": 1,
+      "message": "LGTM % improve the readability by adding comments, especially list the types of parameters.",
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab6d36d_45ef3355",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:53:50Z",
+      "side": 1,
+      "message": "add comment for this parameter, especially its type. Python doesn\u0027t force the type of variable, which requires comment to add more readability. \n\nSame for other classes which change the type of src. Explicitly specifing its type helps reading.",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a8177a_b1fdd1d6",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:53:50Z",
+      "side": 1,
+      "message": "add comment for the entire file",
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f9c702_6e10f959",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:53:50Z",
+      "side": 1,
+      "message": "add comment",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
