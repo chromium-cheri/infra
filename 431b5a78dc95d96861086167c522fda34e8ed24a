@@ -83,6 +83,99 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a20c051_0fb6aa7c",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "dd538061_350d4350",
+      "range": {
+        "startLine": 871,
+        "startChar": 14,
+        "endLine": 871,
+        "endChar": 17
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4090de9_092a69ab",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "open(..., \u0027b\u0027)\n\nIt is open as \u0027t\u0027 by default. It matters on Windows.",
+      "range": {
+        "startLine": 873,
+        "startChar": 7,
+        "endLine": 873,
+        "endChar": 42
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387ef09f_141f1393",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "with all given tags",
+      "range": {
+        "startLine": 970,
+        "startChar": 35,
+        "endLine": 970,
+        "endChar": 50
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c126bee3_53587be5",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "\u003chash\u003e \n\n(\u003csha1\u003e is outdated comment, it is not sha1 any longer)",
+      "range": {
+        "startLine": 980,
+        "startChar": 41,
+        "endLine": 980,
+        "endChar": 45
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23af1ed6_d3c48cbb",
         "filename": "build/build.py",
         "patchSetId": 7
@@ -106,6 +199,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20bc11c7_4f003f15",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "This will not really work on production builders. They build and upload in two separate steps:\n\n  ./build.py\n  ./build.py --no-rebuild --upload --tags ...\n\nSo during the upload, on_change_tags will always be [].",
+      "range": {
+        "startLine": 1162,
+        "startChar": 6,
+        "endLine": 1165,
+        "endChar": 54
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ff12dfb_a827d765",
         "filename": "build/build.py",
         "patchSetId": 7
@@ -122,6 +238,52 @@
         "startChar": 30,
         "endLine": 1173,
         "endChar": 40
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0689448_bb51d122",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "This will stop adding \"git_revision:...\" tags to vpython CIPD package, effectively breaking existing workflow. Right now you can take any infra.git revision, and get the matching vpython CIPD package.\n\nInstead all `tags` should be applied to whatever instances were discovered by `search_pkg` (probably only the first one, just to be safe... there should be only one anyway).",
+      "range": {
+        "startLine": 1177,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 18
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da3b882_de3cdaab",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-10-28T17:56:13Z",
+      "side": 1,
+      "message": "this doesn\u0027t include on_change_tags",
+      "range": {
+        "startLine": 1183,
+        "startChar": 12,
+        "endLine": 1183,
+        "endChar": 16
       },
       "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
