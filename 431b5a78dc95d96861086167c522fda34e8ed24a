@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41817fa2_f2d32fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-28T03:00:59Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the build script. Let me add Vadim as a reviewer.",
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66d8e39a_0eb49b94",
@@ -14,6 +31,29 @@
       "writtenOn": "2021-10-28T02:29:33Z",
       "side": 1,
       "message": "remove?",
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f67dab3d_8ea56b5b",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-28T03:00:59Z",
+      "side": 1,
+      "message": "What does the data contain?\nIs it ok to generate tag here? There are some pkg_data[\u0027data\u0027].append(...) later in this function.",
+      "range": {
+        "startLine": 186,
+        "startChar": 26,
+        "endLine": 186,
+        "endChar": 30
+      },
       "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +98,29 @@
         "startLine": 995,
         "startChar": 4,
         "endLine": 996,
+        "endChar": 40
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff12dfb_a827d765",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-10-28T03:00:59Z",
+      "side": 1,
+      "message": "better to print search result?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 30,
+        "endLine": 1173,
         "endChar": 40
       },
       "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
