@@ -16,6 +16,23 @@
       "message": "Thanks for your feedback @machenbach and @liviurau, it is incorporated in the recent patchset",
       "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b51c989_a3bcc942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-10-28T11:37:50Z",
+      "side": 1,
+      "message": "Hi Simon, it\u0027d be great if you can have a glance at this CL for features which I might have missed for the DevTools use case (there are some features which are not yet included though (https://docs.google.com/document/d/1-WRhJpEYSvneK6sFK-0Kg3adY9a5-MxrEFl8czVjxZE/edit#bookmark\u003did.lg67uphz9c4n):\n\n* Fallback to the most recent minor version if patch version does not exist\n* Static version serving for version 27.0.1453.93 via \"/static/27.0.1453.93/\u003cpath\u003e\"\n",
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
