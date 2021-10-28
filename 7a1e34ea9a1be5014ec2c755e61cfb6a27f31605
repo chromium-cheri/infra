@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70977af_20fa56d5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-10-28T20:22:45Z",
+      "side": 1,
+      "message": "can it be sth not self._workdir?",
+      "range": {
+        "startLine": 164,
+        "startChar": 60,
+        "endLine": 164,
+        "endChar": 67
+      },
+      "revId": "7a1e34ea9a1be5014ec2c755e61cfb6a27f31605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
