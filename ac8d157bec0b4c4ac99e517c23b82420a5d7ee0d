@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "445a6028_1dbdea7e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-28T22:45:41Z",
+      "side": 1,
+      "message": "Do you want to move this function to Karte? I think this is a good place for it.",
+      "parentUuid": "39d56d6d_f150f678",
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8baa486_e42eab51",
         "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
         "patchSetId": 10
