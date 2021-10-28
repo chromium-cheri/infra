@@ -667,6 +667,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c0e30bc_0584c0fb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:36:37Z",
+      "side": 1,
+      "message": "just use runner here and rename methog to readFile() as it is already part of batteryInfo.",
+      "parentUuid": "c55ebee7_d947c8c3",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c84b726b_6e202377",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
         "patchSetId": 3
