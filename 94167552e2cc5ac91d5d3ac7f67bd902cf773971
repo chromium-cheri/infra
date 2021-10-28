@@ -16,6 +16,24 @@
       "message": "Is this the right way to do this, or does 3pp have another story for this sort of situation?",
       "revId": "94167552e2cc5ac91d5d3ac7f67bd902cf773971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5c73ad_b66146ea",
+        "filename": "3pp/cmake/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-10-28T06:26:05Z",
+      "side": 1,
+      "message": "This is what I\u0027d recommend, it\u0027s similar to https://chromium-review.googlesource.com/c/infra/infra/+/3247614",
+      "parentUuid": "af1dc0db_ce56c10e",
+      "revId": "94167552e2cc5ac91d5d3ac7f67bd902cf773971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
