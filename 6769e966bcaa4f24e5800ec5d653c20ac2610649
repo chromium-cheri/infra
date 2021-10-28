@@ -22,6 +22,30 @@
       },
       "revId": "6769e966bcaa4f24e5800ec5d653c20ac2610649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6a48eb_b385e017",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/asset/update_asset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-10-28T23:05:53Z",
+      "side": 1,
+      "message": "So the reason we set location to nil here is because we are not doing a full update, but a partial update. If nothing is updated, line 154 generates no mask for that field. The failure for `shivas update asset -name C266335 -location chromeos6-row17-rack24-host1` happened because we were not doing the check at line 202 and the correct location was being overwritten.",
+      "parentUuid": "690b0fbb_9b8df4f5",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 2
+      },
+      "revId": "6769e966bcaa4f24e5800ec5d653c20ac2610649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
