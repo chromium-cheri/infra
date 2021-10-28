@@ -16,6 +16,24 @@
       "message": "As I mentioned in the chat, I think it\u0027d be better to set r.captureOutput with False, instead.",
       "revId": "9bfce2d13d4a48d1738497537ee030d66d16d347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190010f1_f134b9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2021-10-28T19:32:29Z",
+      "side": 1,
+      "message": "This wouldn\u0027t work as this would print raw json output instead of the actual tests\u0027 outputs, and I suspect it would not capture the output and thus not be able to parse the results and send them to the sink.",
+      "parentUuid": "e00e02f9_40cc069f",
+      "revId": "9bfce2d13d4a48d1738497537ee030d66d16d347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
