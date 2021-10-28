@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b34ab54_f13511f2",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-10-28T17:00:54Z",
+      "side": 1,
+      "message": "For consistency, it should be \n\n\t\"cloud.google.com/go/bigquery\"\n\t\"google.golang.org/api/iterator\"\n\n\t\"go.chromium.org/luci/common/errors\"\n\n\t\"infra/appengine/weetbix/internal/bqutil\"\n\t\"infra/appengine/weetbix/internal/config\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "7a6d816b6d5aa08ffcf3adbd6da786809c63d580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
