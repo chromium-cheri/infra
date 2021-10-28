@@ -91,6 +91,30 @@
       },
       "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73142d6a_9577c39b",
+        "filename": "go/src/infra/cros/karte/internal/filterexp/expression.go",
+        "patchSetId": 35
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-28T22:16:14Z",
+      "side": 1,
+      "message": "I\u0027m making the errors more consistent in another CL: https://chromium-review.googlesource.com/c/infra/infra/+/3171200",
+      "parentUuid": "f31f8f3b_75b94f9f",
+      "range": {
+        "startLine": 92,
+        "startChar": 15,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "81207a4cc5f35d846f23b8a178f2fbb9e6f9939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
