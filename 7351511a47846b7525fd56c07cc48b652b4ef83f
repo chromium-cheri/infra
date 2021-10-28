@@ -33,6 +33,138 @@
       "message": "Hi Simon, it\u0027d be great if you can have a glance at this CL for features which I might have missed for the DevTools use case (there are some features which are not yet included though (https://docs.google.com/document/d/1-WRhJpEYSvneK6sFK-0Kg3adY9a5-MxrEFl8czVjxZE/edit#bookmark\u003did.lg67uphz9c4n):\n\n* Fallback to the most recent minor version if patch version does not exist\n* Static version serving for version 27.0.1453.93 via \"/static/27.0.1453.93/\u003cpath\u003e\"\n",
       "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9126c29a_3213817d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "Still in the middle... just sending over the next increment.",
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a156e3_70b86930",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "Question to devtools team: Is it possible to have a single version, but need to differentiate between Chrome and Chromium? E.g. the different zip upload locations for dev and official.",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1999849_37e9e2d7",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "Could you comment what \"does not exist\" means? Would this be a standard case if folks query the app with non-existing versions or could that happen for an existing version and hence indicate an internal error?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703455d4_959adf31",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "Quite a lot of frontend in this path... But I guess that\u0027s how it looks like? Just double checking.",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be7e1b9_ed608575",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "Please ensure that there\u0027s no security vulnerability for zip opening. Are relative paths permitted? Since we just look into the zip for an existing file, I assume this can\u0027t be fooled... but I wanted to double check. E.g. if someone passes ../../../../sys-folder as file name or similar. Then line 100 would just bail out.\n\nFor additional robustness, maybe disallow relative file paths? E.g. if someone else in the future optimizes the check away?",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4ceaf2_64da9b36",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-28T14:34:30Z",
+      "side": 1,
+      "message": "As above: Is this a standard case? I.e. misuse of the endpoint with odd filenames?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
