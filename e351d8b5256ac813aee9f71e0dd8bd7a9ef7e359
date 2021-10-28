@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09fdd71_f0831e10",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/index.spec.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-28T05:50:23Z",
+      "side": 1,
+      "message": "why change from first to last?",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a8c9c9_89fce821",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-28T05:50:23Z",
+      "side": 1,
+      "message": "It might be better to remove this section when there is no failure reason?\n\nA test ID isn\u0027t really an \"Example Failure\"",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 70
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76168d63_338a5c51",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-28T05:50:23Z",
+      "side": 1,
+      "message": "I know this was here before, but this is better as @state() than @property()",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
