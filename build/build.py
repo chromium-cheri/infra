@@ -84,6 +84,10 @@ class BuildException(Exception):
   """Raised on errors during package build step."""
 
 
+class SearchException(Exception):
+  """Raised on errors during package search step."""
+
+
 class UploadException(Exception):
   """Raised on errors during package upload step."""
 
@@ -166,13 +170,21 @@ class PackageDef(collections.namedtuple(
       pkg_vars: dict with variables passed to cipd as -pkg-var.
 
     Returns:
-      (Path to filtered package definition YAML, list of generated files).
+      (Path to filtered package definition YAML, list of generated files,
+       list of on change tags).
     """
     pkg_def = copy.deepcopy(self.pkg_def)
     gen_files = []
+    on_change_tags = []
 
     bat_files = [
       d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
+    ]
+
+    on_change_tags = [
+        get_on_change_tag(self.pkg_root, d, pkg_vars)
+        for d in pkg_def['data']
+        if d.get('upload_on_change')
     ]
 
     for cp in pkg_def.get('copies', ()):
@@ -221,7 +233,7 @@ class PackageDef(collections.namedtuple(
         os.path.dirname(self.path), self.name + '.processed_yaml')
     with open(out_path, 'w') as f:
       json.dump(pkg_def, f)
-    return out_path, gen_files
+    return out_path, gen_files, on_change_tags
 
 
 # Carries modifications for go-related env vars and cwd.
@@ -292,11 +304,11 @@ def generate_bat_shim(pkg_root, target_rel):
   bat_path = os.path.join(base_dir, bat_name)
   with open(bat_path, 'w') as fd:
     fd.write('\n'.join([  # python turns \n into CRLF
-    '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,),
-    '@shift',
-    '@%CIPD_EXE_SHIM% %*',
-    ''
-  ]))
+        '@set CIPD_EXE_SHIM="%%~dp0%s"' % (target_name,),
+        '@shift',
+        '@%CIPD_EXE_SHIM% %*',
+        '',
+    ]))
   return bat_path
 
 
@@ -854,6 +866,16 @@ def is_targeting_windows(pkg_vars):
   return pkg_vars['platform'].startswith('windows-')
 
 
+def get_on_change_tag(root, pkg_data, pkg_vars):
+  """Get the tag for detecting package on change"""
+  h = hashlib.md5()
+  data_file = render_path(pkg_data['file'], pkg_vars)
+  with open(os.path.join(root, data_file)) as f:
+    for chunk in iter(lambda: f.read(4096), b""):
+      h.update(chunk)
+  return ':'.join(['on_change', data_file, 'md5', h.hexdigest()])
+
+
 def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   """Invokes CIPD client to build a package.
 
@@ -864,7 +886,7 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     package_vars: dict with variables to pass as -pkg-var to cipd.
 
   Returns:
-    {'package': <name>, 'instance_id': <sha1>}
+    ({'package': <name>, 'instance_id': <sha1>}, [<on_change_tag>,...])
 
   Raises:
     BuildException on error.
@@ -878,7 +900,7 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   # Parse the definition and filter/extend it before passing to CIPD. This
   # process may generate additional files that are put into the package. We
   # delete them afterwards to avoid polluting GOBIN.
-  processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
+  processed_yaml, tmp_files, on_change_tags = pkg_def.preprocess(package_vars)
 
   try:
     # Build the package.
@@ -896,7 +918,8 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     # Expected result is {'package': 'name', 'instance_id': 'sha1'}
     info = json_output['result']
     print '%s %s' % (info['package'], info['instance_id'])
-    return info
+    print on_change_tags
+    return info, on_change_tags
   finally:
     for f in [processed_yaml] + tmp_files:
       os.remove(f)
@@ -941,6 +964,38 @@ def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
       service_url, info['package'], info['instance_id'])
   print '%s %s' % (info['package'], info['instance_id'])
   return info
+
+
+def search_pkg(cipd_exe, pkg_name, service_url, tags, service_account):
+  """Seach existing cipd packages with givern tag.
+
+  Args:
+    cipd_exe: path to cipd client binary to use.
+    pkg_name: name of the cipd package.
+    service_url: URL of a package repository service.
+    tags: tags to search in the package repository.
+    service_account: path to *.json file with service account to use.
+
+  Returns:
+    [{'package': <name>, 'instance_id': <sha1>}]
+
+  Raises:
+    SearchException on error.
+  """
+  print_title('Searching: %s by on_change tags %s' % (pkg_name, tags))
+
+  args = ['-service-url', service_url]
+  for tag in tags:
+    args.extend(['-tag', tag])
+  if service_account:
+    args.extend(['-service-account-json', service_account])
+  args.append(pkg_name)
+  exit_code, json_output = run_cipd(cipd_exe, 'search', args)
+  if exit_code:
+    print
+    print >> sys.stderr, 'FAILED! ' * 10
+    raise SearchException('Failed to search the CIPD package, see logs')
+  return json_output['result']
 
 
 def get_build_out_file(package_out_dir, pkg_def):
@@ -1104,13 +1159,21 @@ def run(
     out_file = get_build_out_file(package_out_dir, pkg_def)
     try:
       info = None
+      on_change_tags = []
       if build:
-        info = build_pkg(cipd_exe, pkg_def, out_file, package_vars)
+        info, on_change_tags = build_pkg(cipd_exe, pkg_def, out_file,
+                                         package_vars)
       if upload:
         if pkg_def.uses_python_env and not builder:
           print ('Not uploading %s, since it uses a system Python enviornment '
                  'and that enviornment is only valid on builders.' % (
                    pkg_def.name,))
+          continue
+
+        if on_change_tags and search_pkg(cipd_exe, info['package'], service_url,
+                                         on_change_tags, service_account_json):
+          print('Not uploading %s, since all change tags are present.' %
+                (pkg_def.name,))
           continue
 
         info = upload_pkg(
