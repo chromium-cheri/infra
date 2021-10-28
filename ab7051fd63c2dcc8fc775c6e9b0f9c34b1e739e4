@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18305e72_9735a22f",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:07:06Z",
+      "side": 1,
+      "message": "I think we need specify that we update data to inventory? (DUT)",
+      "parentUuid": "c5f2384e_7821de81",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "974eae1d_84e2f893",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
         "patchSetId": 11

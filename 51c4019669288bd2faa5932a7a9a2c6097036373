@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b4bf526_1ab17866",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:07:06Z",
+      "side": 1,
+      "message": "that is not always true. But we can use it sa default. yes. then probably we need function to parse args with this splitter here and have it separate from this CL",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462e60b8_880e74cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:07:06Z",
+      "side": 1,
+      "message": "just thinking we have some logic to detect if servo changes but info was not updated in setup do you think we need it?",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a3a0a7_ea49ae7f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-28T00:07:06Z",
+      "side": 1,
+      "message": "we need specify default value in case argument is not provided. and it is good separate parse arguments from usage them. I think",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83473e89_09e9991c",
         "filename": "go/src/infra/cros/recovery/tlw/interface.go",
         "patchSetId": 12
