@@ -87,7 +87,7 @@ func (c *Client) DownloadPackage(ctx context.Context, name, instanceId string) (
 		PackageName: name,
 		InstanceID:  instanceId,
 	}
-	packages := common.PinSliceBySubdir{name: common.PinSlice{pin}}
+	packages := common.PinSliceBySubdir{"": common.PinSlice{pin}}
 	if _, err := c.client.EnsurePackages(ctx, packages, &cipd.EnsureOptions{
 		Paranoia: cipd.CheckIntegrity,
 	}); err != nil {
