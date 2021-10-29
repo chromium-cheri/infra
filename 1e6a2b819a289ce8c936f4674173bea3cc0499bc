@@ -16,6 +16,86 @@
       "message": "PTAL",
       "revId": "1e6a2b819a289ce8c936f4674173bea3cc0499bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ed8d48_0532503a",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/test_variant_analysis_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-29T05:55:24Z",
+      "side": 1,
+      "message": "Mention the permissions that they will need to grant Weetbix to this table?",
+      "revId": "1e6a2b819a289ce8c936f4674173bea3cc0499bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e16ccf_3173ebfa",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/test_variant_analysis_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-29T05:55:24Z",
+      "side": 1,
+      "message": "I\u0027m uneasy about this, I think either add the predicate now, or drop the idea.  Adding a predicate later that needs to be set a certain way to preserve existing functionality seems like a migration problem in the making",
+      "revId": "1e6a2b819a289ce8c936f4674173bea3cc0499bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62f4efc_839cf061",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/test_variant_analysis_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-29T05:55:24Z",
+      "side": 1,
+      "message": "e.g. verdicts in the last 6 hours.\n\nI think the wording is a little abstract, an example will make it more clear.",
+      "range": {
+        "startLine": 34,
+        "startChar": 51,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "1e6a2b819a289ce8c936f4674173bea3cc0499bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3b016b_32291f62",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/validate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-10-29T05:55:24Z",
+      "side": 1,
+      "message": "super nit: re would be a more conventional name for this",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "1e6a2b819a289ce8c936f4674173bea3cc0499bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
