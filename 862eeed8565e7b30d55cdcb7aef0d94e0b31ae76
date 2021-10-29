@@ -1,0 +1,428 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272c3f21_cb1ee877",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "food for thought, but I almost wonder if you could move the symbol generation logic into e.g. `generate.go` and the upload logic into e.g. `upload.go` -- might make it easier for future devs to make changes to this tool.",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a122b245_3897b748",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "Intentional? Other files have the license formatted as you did previously.",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c0e329_e186eb93",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "Reading filterTasksAlreadyUploaded below, I realized I have no idea what kind of response `responseBody` is for. Is it possible to name these structs more descriptively?",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9696fd_9e94cfd6",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "nit: since apiSymbolFileDefinition is used by apiBody, perhaps those two structs should go next to one another, and then responseStatusPair can be placed next to apiSymbolFileDefinitionBulkEndpoint?",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802dde99_f881f42d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "(Also commented in test file) You should avoid using global variables to mocks -- this prevents your tests from being run in parallel using t.Parallel(). Instead, these variables should be passed as parameters in some capacity (perhaps wrapped by a single struct).",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbb16e0_46c862a6",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "This function does more than \"create the upload URL\" -- it makes the request, parses the response, and updates the uploadInfo variable. Could you give it a more accurate name?",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2e68e0_a0f596df",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "perhaps you could use some combination of `url.Parse` and `path.Join` so that we\u0027re not dependent on whether the crashUrl ends with a `/` or not.",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533374a1_6819229d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "this seems like an implementation detail that the createUploadUrl function shouldn\u0027t have to worry about -- could you change httpRequest to accept a value of `nil` for this parameter, and handle the empty io.Reader creation internally?",
+      "range": {
+        "startLine": 137,
+        "startChar": 66,
+        "endLine": 137,
+        "endChar": 87
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73580960_bdb29b20",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "would it be better to affirmatively check for the correct status code, e.g. `if response.StatusCode !\u003d 200`?",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1089efac_3a1e4f08",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "Same comment as above wrt testing, I really shot myself in the foot using global variables for testing -- branch_util tests got really long and when I went to parallelize them I had to do a big refactor. Much better to use some sort of client (which could not only implement `upload` but also contain the global variables above (like the raw http client)).",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 230,
+        "endChar": 67
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9946fb7a_28fa5c1b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "nit: same comment as above -- is all this function doing is uploading? Or is there more logic (e.g. generation) happening here?",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 231,
+        "endChar": 11
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ad6284_61ac4e2d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "you don\u0027t check statusCode here or in the next two if blocks. Should we proceed if err \u003d\u003d nil but statusCode \u003d\u003d -1?",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4de41c_c8f6ad95",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "remove (same for others)",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 18
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f7e70c_68ad78ed",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "Should this (and similar subsequent calls) be LogErr?",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984d82fd_b84d77fc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 260,
+        "startChar": 14,
+        "endLine": 260,
+        "endChar": 16
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d79757d_f4830019",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of deferring non-error logging until you\u0027re sure you\u0027ve succeeded? Is there no purpose in logging the information otherwise?",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12728142_3fad1187",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "you don\u0027t need trailing newlines for LogOut/LogErr (assuming you copied these functions from other existing CLIs)",
+      "range": {
+        "startLine": 305,
+        "startChar": 67,
+        "endLine": 305,
+        "endChar": 69
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027e58d5_799d23d3",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "No longer necessary because of the immediate Close() below.",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f75ec0_33d74107",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 473,
+        "startChar": 52,
+        "endLine": 473,
+        "endChar": 63
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d562e15_a2c0aff4",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-10-29T14:51:01Z",
+      "side": 1,
+      "message": "You should avoid using global variables to mocks -- this prevents your tests from being run in parallel using t.Parallel(). Instead, this client should be passed thru as a parameter in some capacity.",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
