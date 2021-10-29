@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c5804a_0d9ea2bb",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/cypress/integration/index.spec.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-29T06:03:21Z",
+      "side": 1,
+      "message": "Done.\n\nWas working around an earlier bug where test IDs weren\u0027t being populated and the largest cluster was the blank (and unclickable) test ID cluster.",
+      "parentUuid": "a09fdd71_f0831e10",
+      "range": {
+        "startLine": 27,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a8c9c9_89fce821",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42d4f6f_c8651002",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-29T06:03:21Z",
+      "side": 1,
+      "message": "Changed the heading to \"cluster definition\" to reflect the content. The current implementation is also putting test ID in this box.\n\nI agree this is all a bit clunky, but I don\u0027t want to make too many UI changes in this CL. Feel free to update the layout when you add the examples, or we can get around to it later.",
+      "parentUuid": "94a8c9c9_89fce821",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 70
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76168d63_338a5c51",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-28T05:50:23Z",
       "side": 1,
       "message": "I know this was here before, but this is better as @state() than @property()",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "e351d8b5256ac813aee9f71e0dd8bd7a9ef7e359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6348551d_d26804b5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-10-29T06:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76168d63_338a5c51",
       "range": {
         "startLine": 13,
         "startChar": 5,
