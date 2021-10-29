@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6bd082_d3c5c60f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-10-29T18:35:14Z",
+      "side": 1,
+      "message": "Please add more information to the commit message. We are delaying evaluation of the `err` variable in defer blocks by wrapping it in a `func(){ ... }`.",
+      "revId": "e9e55b8a666a6164e399fe68757bcf5ee40e937b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
