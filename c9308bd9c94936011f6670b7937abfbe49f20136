@@ -33,6 +33,24 @@
       "message": "I think this should return a non-nil. In this scenario, the wifi was expected to be present, and the verifier did not find any evidence about it. So, the verifier needs to indicate this through non-nil error return.\n\nOtabek, does this make sense from the intended behavior of verifiers?",
       "revId": "c9308bd9c94936011f6670b7937abfbe49f20136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f44eab_6204a617",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T18:31:14Z",
+      "side": 1,
+      "message": "+1, if something is not good we need set it as fail",
+      "parentUuid": "9f1fd743_e22484ab",
+      "revId": "c9308bd9c94936011f6670b7937abfbe49f20136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
