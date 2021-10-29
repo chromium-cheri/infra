@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133aba06_195b0bde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-29T04:06:31Z",
+      "side": 1,
+      "message": "It seems not a valid run? -name flag doesn\u0027t exist.",
+      "revId": "bd1f0a37518b2cc9e61e84488afc6a0c4425c3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794a386e_b272c287",
+        "filename": "go/src/infra/cros/karte/cli/createaction.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-10-29T04:06:31Z",
+      "side": 1,
+      "message": "Just want to make sure, so it is a valid as long as any of these field are non-empty?",
+      "revId": "bd1f0a37518b2cc9e61e84488afc6a0c4425c3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
