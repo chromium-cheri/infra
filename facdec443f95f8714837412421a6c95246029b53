@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b72d763_ac71a471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181219
+      },
+      "writtenOn": "2021-10-29T21:59:38Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "facdec443f95f8714837412421a6c95246029b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7932b96a_76c7941f",
+        "filename": "go/src/infra/chromeperf/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1181219
+      },
+      "writtenOn": "2021-10-29T21:59:38Z",
+      "side": 1,
+      "message": "Line references can be problematic, as line numbers can change as the target file is updated. Safer to give a file reference plus text to describe the location in the file to change.",
+      "range": {
+        "startLine": 27,
+        "startChar": 542,
+        "endLine": 27,
+        "endChar": 550
+      },
+      "revId": "facdec443f95f8714837412421a6c95246029b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
