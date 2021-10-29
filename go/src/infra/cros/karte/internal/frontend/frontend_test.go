@@ -27,11 +27,13 @@ func TestCreateAction(t *testing.T) {
 	k := NewKarteFrontend()
 	resp, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 		Action: &kartepb.Action{
+			Name: "",
 			Kind: "ssh-attempt",
 		},
 	})
 	expected := &kartepb.Action{
-		Name: "",
+		// The name is randomly generated. We expect to see the name that we actually saw.
+		Name: resp.GetName(),
 		Kind: "ssh-attempt",
 	}
 	if err != nil {
