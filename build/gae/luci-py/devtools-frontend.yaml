@@ -1,0 +1,7 @@
+name: luci-py/devtools-frontend
+extends: ../base.yaml
+
+contextdir: ../../../appengine_py3/devtools_frontend_assets
+
+sources:
+  - ../../../appengine_py3/devtools_frontend_assets
