@@ -16,6 +16,23 @@
       "message": "Can you add more to the description describing why we\u0027re doing this?",
       "revId": "48b9403c98177b734b6141ed612843869c83dfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dae5134_3e0ea96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2021-10-29T19:24:28Z",
+      "side": 1,
+      "message": "LGTM assuming you document why we\u0027re making this change.",
+      "revId": "48b9403c98177b734b6141ed612843869c83dfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
