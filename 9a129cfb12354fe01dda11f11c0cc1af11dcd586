@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95a9382_f7d4f8ad",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "\u0027plan_%s\u0027 % planName? or plan|%s",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09ecb8d_48f890fd",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "\u0027action_%s\u0027 % actionName? or action|%s",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 13
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1939ecc2_4de9334e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "method with providing time?",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 57
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26a2233_50c0a56b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "sorry for question: we can create it on recoevery RunArgs level and call from there to here right? as we want to collect some metrics above the engine?\n\n(not related to the CL, just idea)",
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e798c4e_e5e3bd22",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "nit: That is metric-name or name?",
+      "range": {
+        "startLine": 65,
+        "startChar": 72,
+        "endLine": 65,
+        "endChar": 76
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b1fab9_1e5089d7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-10-29T02:19:59Z",
+      "side": 1,
+      "message": "that has to be part of RunArgs so not need to pass.",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
