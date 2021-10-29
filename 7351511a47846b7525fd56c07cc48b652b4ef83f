@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21ea54c5_2bdc0adf",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-10-29T05:17:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to ever ship Chromium DevTools remotely:\n  * We only release/ship Chrome, which should use Chrome DevTools\n  * A manually built Chromium would still work with a Chrome DevTools",
+      "parentUuid": "90a156e3_70b86930",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1999849_37e9e2d7",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 11
