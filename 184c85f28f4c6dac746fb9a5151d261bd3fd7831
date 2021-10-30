@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc9eabb_a3fb697c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_repo.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ad5918ce_94be3f65",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a45df6f_1cb7dcfc",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "I made some changes and hopefully it is better.",
       "parentUuid": "a8912a39_6861c418",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "184c85f28f4c6dac746fb9a5151d261bd3fd7831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c42661_c0b6c6c6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ece63e12_f0e4e314",
       "range": {
         "startLine": 52,
         "startChar": 3,

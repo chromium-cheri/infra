@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc157ca_d5ad61e0",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_list.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Strongly recommend unit tests for ImageList, it doesn\u0027t have external service dependencies (so easy to fake inputs) and it has complicated methods which is better to test than check visually for edge cases.",
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cec825_52726937",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_list.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "s/an/a",
+      "range": {
+        "startLine": 205,
+        "startChar": 24,
+        "endLine": 205,
+        "endChar": 25
+      },
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8acd22_99ffce8f",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_list.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "weird how you have l here and len(slice) below\n\nMake consistent.\n\nIMO just use len(slice) and let the compiler handle it.",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 16
+      },
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db41e310_53b1af87",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Just move all of this logic into c.updateRemote(repo)?  Everything starting from repo.list(), can be done inside c.updateRemote().\n\nand/or rename it to c.apply(repo)\n\nFrom here it\u0027s not clear what the difference between apply() and updateRemote() is, and it\u0027s not providing much value having those two separate methods at this level.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3a030b_a79d35c6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Does it make sense to have multiple policies?  Seems like each reserved tag should only have one policy controlling it.  If we need \"two\" policies, we can merge them into one combined policy.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889edd32_599494cd",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "You have some global state here. var prod \u003d reservedTag{} is a package level global var, so if the config gets changed to\n\n\t\t{\n\t\t\t\u0026gcrRepo{\"gcr.io/chromeos-drone-images/drone\", auth},\n\t\t\tnewAppConfig(`^\\d{8}T\\d{6}-chromeos-test$`, canary, prod),\n\t\t},\n\t\t{\n\t\t\t\u0026gcrRepo{\"gcr.io/cros-lab-servers/k8s-metrics\", auth},\n\t\t\tnewAppConfig(`^\\d{8}T\\d{6}$`, canary, prod),\n\t\t},\n\t\t\nYou end up with shared state being accessed concurrently.\n\nIf you\u0027re going to define a global var like var prod \u003d reservedTag{}, it should be a stateless, \"constant\"-like value.\n\nMy suggestion for fixing it:\n\nSeparate it into two types: the constant type that has the name/policies/target and the stateful type with oldDigest/images\n\nMove the logic onto the stateful type and have the stateful type wrap the constant type.\n\nin data, have appConfig with the constant type, and when we start applying appConfig to repo we create the stateful type.\n\nFor names, suggest reservedTag for the constant type and tagApplier for the stateful",
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1db6b7_60007a4c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/reserved_tag.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-10-30T00:38:52Z",
+      "side": 1,
+      "message": "Make this a string, you don\u0027t need any of the state and policies of reservedTag for how you use tagToFollow",
+      "range": {
+        "startLine": 140,
+        "startChar": 13,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "23e5157f6544455dd576ef71a488d41eef06e84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
