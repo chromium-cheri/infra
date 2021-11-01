@@ -70,6 +70,16 @@ def RunSteps(api, go_version_variant):
                               for f in files):
             api.python('python cq tests', 'test.py',
                        ['test', 'infra_internal/services/cq'])
+        if internal and (api.platform.is_linux or api.platform.is_mac) and any(
+            f.startswith('infra_internal/appengine/chromiumdash')
+            for f in files):
+          # TODO(https://crbug.com/1147793): Test Chromium Dash in Py3.
+          cwd = api.path['checkout'].join('appengine', 'chromiumdash')
+          with api.context(cwd=cwd):
+            api.python(
+                'chromiumdash python3 tests',
+                '-m', ['unittest', 'discover', '-p', '"*_test.py"'],
+                venv=True)
 
       if not internal and api.platform.is_linux and api.platform.bits == 64:
         # TODO(phajdan.jr): should we make recipe tests run on other platforms?
@@ -174,6 +184,9 @@ def GenTests(api):
     test('infra_internal_with_cq', internal=True) +
     diff('infra_internal/services/cq/cq.py')
   )
+
+  yield (test('infra_internal_with_chromium_dash', internal=True) +
+         diff('infra_internal/appengine/chromiumdash/foo.py'))
 
   yield (
     test('only_cipd_build') +
