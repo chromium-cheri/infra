@@ -92,8 +92,8 @@ type BootstrapConfig struct {
 //     file.
 func (b *PropertyBootstrapper) GetBootstrapConfig(ctx context.Context, input *Input) (*BootstrapConfig, error) {
 	var config *BootstrapConfig
-	switch x := input.properties.ConfigProject.(type) {
-	case *BootstrapProperties_TopLevelProject_:
+	switch x := input.propsProperties.ConfigProject.(type) {
+	case *BootstrapPropertiesProperties_TopLevelProject_:
 		var err error
 		if config, err = b.getTopLevelConfig(ctx, input, x.TopLevelProject); err != nil {
 			return nil, err
@@ -108,14 +108,14 @@ func (b *PropertyBootstrapper) GetBootstrapConfig(ctx context.Context, input *In
 	}
 
 	config.buildProperties = input.buildProperties
-	if err := b.getPropertiesFromFile(ctx, input.properties.PropertiesFile, config); err != nil {
-		return nil, errors.Annotate(err, "failed to get properties from properties file %s", input.properties.PropertiesFile).Err()
+	if err := b.getPropertiesFromFile(ctx, input.propsProperties.PropertiesFile, config); err != nil {
+		return nil, errors.Annotate(err, "failed to get properties from properties file %s", input.propsProperties.PropertiesFile).Err()
 	}
 
 	return config, nil
 }
 
-func (b *PropertyBootstrapper) getTopLevelConfig(ctx context.Context, input *Input, topLevel *BootstrapProperties_TopLevelProject) (*BootstrapConfig, error) {
+func (b *PropertyBootstrapper) getTopLevelConfig(ctx context.Context, input *Input, topLevel *BootstrapPropertiesProperties_TopLevelProject) (*BootstrapConfig, error) {
 	ref := topLevel.Ref
 	change := findMatchingGerritChange(input.changes, topLevel.Repo)
 	if change != nil {
