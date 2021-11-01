@@ -63,7 +63,9 @@ def _CreateSampleManifest():
   ]
 
 
-def _CreateSamplePostsubmitReport(manifest=None, builder='linux-code-coverage'):
+def _CreateSamplePostsubmitReport(manifest=None,
+                                  builder='linux-code-coverage',
+                                  modifier_id=0):
   """Returns a sample PostsubmitReport for testing purpose.
 
   Note: only use this method if the exact values don't matter.
@@ -80,6 +82,7 @@ def _CreateSamplePostsubmitReport(manifest=None, builder='linux-code-coverage'):
       manifest=manifest,
       summary_metrics=_CreateSampleCoverageSummaryMetric(),
       build_id=123456789,
+      modifier_id=modifier_id,
       visible=True)
 
 
@@ -1269,7 +1272,7 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     path = '//dir/test.cc'
     platform = 'linux'
 
-    report = _CreateSamplePostsubmitReport()
+    report = _CreateSamplePostsubmitReport(modifier_id=123)
     report.put()
 
     file_coverage_data = _CreateSampleFileCoverageData(modifier_id=123)

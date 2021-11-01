@@ -1336,8 +1336,9 @@ class ServeCodeCoverageData(BaseHandler):
                 ['ui_name'],
             'metrics':
                 code_coverage_util.GetMetricsBasedOnCoverageTool(
-                    _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                    ['coverage_tool']),
+                    coverage_tool=_GetPostsubmitPlatformInfoMap(luci_project)
+                    [platform]['coverage_tool'],
+                    is_default_postsubmit_report=True),
             'data':
                 data,
             'data_type':
@@ -1386,8 +1387,6 @@ class ServeCodeCoverageData(BaseHandler):
     list_reports = self.request.get('list_reports', 'False').lower() == 'true'
     path = self.request.get('path')
     test_suite_type = self.request.get('test_suite_type', 'any')
-    reference_mode = self.request.get('reference_mode',
-                                      'False').lower() == 'true'
     modifier_id = int(self.request.get('modifier_id', '0'))
 
     logging.info('host=%s', host)
@@ -1397,7 +1396,6 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('path=%s', path)
     logging.info('platform=%s', platform)
     logging.info('test_suite_type=%s' % test_suite_type)
-    logging.info('reference_mode=%s' % str(reference_mode))
     logging.info('modifier_id=%d' % modifier_id)
 
     configs = _GetAllowedGitilesConfigs()
@@ -1428,7 +1426,7 @@ class ServeCodeCoverageData(BaseHandler):
           PostsubmitReport.gitiles_commit.server_host == host,
           PostsubmitReport.bucket == bucket,
           PostsubmitReport.builder == builder, PostsubmitReport.visible == True,
-          PostsubmitReport.modifier_id == 0).order(
+          PostsubmitReport.modifier_id == modifier_id).order(
               -PostsubmitReport.commit_timestamp)
       entities = query.fetch(limit=1)
       report = entities[0]
@@ -1441,7 +1439,8 @@ class ServeCodeCoverageData(BaseHandler):
           ref=ref,
           revision=revision,
           bucket=bucket,
-          builder=builder)
+          builder=builder,
+          modifier_id=modifier_id)
       if not report:
         return BaseHandler.CreateError('Report record not found', 404)
 
@@ -1492,7 +1491,8 @@ class ServeCodeCoverageData(BaseHandler):
           data_type=data_type,
           path=path,
           bucket=bucket,
-          builder=builder)
+          builder=builder,
+          modifier_id=modifier_id)
       if not entity:
         warning = (
             'Path "%s" does not exist in this report, defaulting to root' %
@@ -1507,7 +1507,8 @@ class ServeCodeCoverageData(BaseHandler):
             data_type=data_type,
             path=path,
             bucket=bucket,
-            builder=builder)
+            builder=builder,
+            modifier_id=modifier_id)
 
     def _GetLineToData(report, path, metadata):
       """Returns coverage data per line in a file.
@@ -1602,16 +1603,15 @@ class ServeCodeCoverageData(BaseHandler):
                 path_root,
             'metrics':
                 code_coverage_util.GetMetricsBasedOnCoverageTool(
-                    _GetPostsubmitPlatformInfoMap(luci_project)[platform]
-                    ['coverage_tool']),
+                    coverage_tool=_GetPostsubmitPlatformInfoMap(luci_project)
+                    [platform]['coverage_tool'],
+                    is_default_postsubmit_report=modifier_id == 0),
             'data':
                 data,
             'data_type':
                 data_type,
             'test_suite_type':
                 test_suite_type,
-            'reference_mode':
-                reference_mode,
             'path_parts':
                 path_parts,
             'platform_select':

@@ -65,11 +65,16 @@ class MissingChangeDataException(Exception):
   pass
 
 
-def GetMetricsBasedOnCoverageTool(coverage_tool):  # pragma: no cover
+def GetMetricsBasedOnCoverageTool(
+    coverage_tool, is_default_postsubmit_report):  # pragma: no cover
   """Gets a list of metrics for the given coverage tool.
 
   Args:
     coverage_tool(str): Name of the coverage tool, such as clang and jacoco.
+    is_default_postsubmit_report(bool): Whether metrics are being shown for
+        default full codebase reports or not. This is because for cases where
+        default postsubmit reports are modified as per a CoverageReportModifier,
+        only 'line' coverage metrics are supported.
 
   Returns:
     A list of dict of following format:
@@ -77,7 +82,9 @@ def GetMetricsBasedOnCoverageTool(coverage_tool):  # pragma: no cover
     and detail is an explanation of what the metric stands for.
   """
   metrics = []
-  if coverage_tool == 'clang':
+  if not is_default_postsubmit_report:
+    metrics = ['line']
+  elif coverage_tool == 'clang':
     metrics = ['line', 'function', 'region']
   elif coverage_tool == 'v8':
     metrics = ['line']
