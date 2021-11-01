@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05958ed3_d0440478",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1341399
+      },
+      "writtenOn": "2021-11-01T23:02:54Z",
+      "side": 1,
+      "message": "Where is the defined structure for TimeRange?",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "274d686a734426b539993a765877197ff51c685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a46a80b9_9e701e78",
         "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
         "patchSetId": 6
