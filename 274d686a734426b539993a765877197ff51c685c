@@ -62,6 +62,29 @@
       },
       "revId": "274d686a734426b539993a765877197ff51c685c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d92273b9_a6b5a1da",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1341399
+      },
+      "writtenOn": "2021-11-01T23:00:06Z",
+      "side": 1,
+      "message": "Just a remind to setting the partition configuration for the new table will make query to this table scan less bytes and perform faster.",
+      "range": {
+        "startLine": 71,
+        "startChar": 28,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "274d686a734426b539993a765877197ff51c685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
