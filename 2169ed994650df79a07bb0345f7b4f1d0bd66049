@@ -689,6 +689,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9123f7_5b4dbb49",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-01T22:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c0e30bc_0584c0fb",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "2169ed994650df79a07bb0345f7b4f1d0bd66049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84b726b_6e202377",
