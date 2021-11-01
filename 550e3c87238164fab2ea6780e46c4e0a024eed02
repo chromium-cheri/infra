@@ -219,6 +219,24 @@
       "message": "can we add one test to check that we do not allowed to provide the name or it is over kill?",
       "revId": "550e3c87238164fab2ea6780e46c4e0a024eed02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcf2812_7cae34d6",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T18:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ca2bcb5_de5ae120",
+      "revId": "550e3c87238164fab2ea6780e46c4e0a024eed02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
