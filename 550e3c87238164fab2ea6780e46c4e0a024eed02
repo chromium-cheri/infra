@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2256acd7_a1a147cf",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T18:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c63834_6b64cc11",
+      "range": {
+        "startLine": 306,
+        "startChar": 22,
+        "endLine": 306,
+        "endChar": 52
+      },
+      "revId": "550e3c87238164fab2ea6780e46c4e0a024eed02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804c6dcb_9312e3ef",
@@ -100,6 +124,30 @@
       "writtenOn": "2021-10-29T18:52:13Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 342,
+        "startChar": 22,
+        "endLine": 342,
+        "endChar": 53
+      },
+      "revId": "550e3c87238164fab2ea6780e46c4e0a024eed02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84611468_97ec4121",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T18:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "804c6dcb_9312e3ef",
       "range": {
         "startLine": 342,
         "startChar": 22,
