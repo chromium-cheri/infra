@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4063a82e_d358a8b8",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T17:02:38Z",
+      "side": 1,
+      "message": "I think it would be better to have a block like this at the start of the body of the for loop.\n\n```\nif ir !\u003d 0 {\n   log.Debug(...)\n}\n```",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c514c7da_36ae5bfd",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T17:02:38Z",
+      "side": 1,
+      "message": "Please add a variable `failOK :\u003d plan.GetAllowFail()` up here.",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294fdb1a_20a0bb1a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T17:02:38Z",
+      "side": 1,
+      "message": "Please use a variable instead of extracting allow-fail repeatedly.",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b158b4a_62d89c9f",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-01T17:02:38Z",
+      "side": 1,
+      "message": "Please document that this variable is used in a defer block.",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
