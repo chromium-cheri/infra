@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09733598_35ec7a38",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-01T18:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4063a82e_d358a8b8",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c514c7da_36ae5bfd",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-01T17:02:38Z",
       "side": 1,
       "message": "Please add a variable `failOK :\u003d plan.GetAllowFail()` up here.",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e781505_ac60a5bf",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-01T18:34:34Z",
+      "side": 1,
+      "message": "commented in other one.",
+      "parentUuid": "c514c7da_36ae5bfd",
       "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7010330b_c3b09f2b",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-01T18:34:34Z",
+      "side": 1,
+      "message": "I think creating extra variable will complicate reading. That is just proto getter to read field. per plan we usually has one resource so it will used once.",
+      "parentUuid": "294fdb1a_20a0bb1a",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b158b4a_62d89c9f",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-11-01T17:02:38Z",
       "side": 1,
       "message": "Please document that this variable is used in a defer block.",
+      "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d46cc49_4ce93da2",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-01T18:34:34Z",
+      "side": 1,
+      "message": "good catch. I missed it after first refactoring.",
+      "parentUuid": "6b158b4a_62d89c9f",
       "revId": "38a78b77bb0b169b9c7a34d7a0f3a2b1e5892ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
