@@ -9,7 +9,8 @@ from . import helper
 
 class Source:
 
-  def __init__(self, cache, step, path, m_file, raw_io, cipd, gsutil, gitiles):
+  def __init__(self, cache, step, path, m_file, raw_io, cipd, gsutil, gitiles,
+               git):
     # dir to store CIPD downloaded packages
     cipd_dir = cache.join('CIPDPkgs')
     # dir to store GIT downloaded packages
@@ -23,7 +24,8 @@ class Source:
     self._cipd = cipd_manager.CIPDManager(step, cipd, path, cipd_dir)
     self._gcs = gcs_manager.GCSManager(step, gsutil, path, m_file, raw_io,
                                        gcs_dir)
-    self._git = git_manager.GITManager(step, gitiles, m_file, path, git_dir)
+    self._git = git_manager.GITManager(step, gitiles, git, m_file, path,
+                                       git_dir)
 
   def record_download(self, src):
     self._gcs.record_package(src)
