@@ -16,6 +16,24 @@
       "message": "Seems we won\u0027t reach this block since ReadBatteryInfo now return errors when DeviceDirPath \u003d\u003d \"\". Do we have a generic state when ReadBatteryInfo error out?",
       "revId": "c55ea2e254afa28cb3ac7d41a717e6e52e38244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162c72c5_cd085e29",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-01T23:42:43Z",
+      "side": 1,
+      "message": "Sorry I missed it. I talked with Otabek, we will delete this block. And then just se the battery state to be unspecified for the generic error return case.",
+      "parentUuid": "8c54408f_02be8151",
+      "revId": "c55ea2e254afa28cb3ac7d41a717e6e52e38244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
