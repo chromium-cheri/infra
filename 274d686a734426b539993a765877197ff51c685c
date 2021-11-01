@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cbb1a0_cb4659f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341399
+      },
+      "writtenOn": "2021-11-01T22:04:23Z",
+      "side": 1,
+      "message": "I have reviewed the 2 proto file and OK with it. \nHave a side question for the name field. CL LGTM.",
+      "revId": "274d686a734426b539993a765877197ff51c685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb1635b_d6443663",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1341399
+      },
+      "writtenOn": "2021-11-01T22:04:23Z",
+      "side": 1,
+      "message": "How did you produce this URL_ESCAPED_TEST_ID?\nAre you using tag.test_name?\n\nDoes case matter? Should REALM and URL_ESCAPED_TEST_ID be capital case?\nAsking this as the all_variant table I need to create might need to create same field to join with this table.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "274d686a734426b539993a765877197ff51c685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46a80b9_9e701e78",
+        "filename": "go/src/infra/appengine/weetbix/proto/bq/test_variant_row.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1341399
+      },
+      "writtenOn": "2021-11-01T22:04:23Z",
+      "side": 1,
+      "message": "I like this change. Previous dummy table stores the invocation lists, and I found it\u0027s hard to find out the builds that contains Flaky results from the other ones that contain consistently passing results.",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "274d686a734426b539993a765877197ff51c685c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
