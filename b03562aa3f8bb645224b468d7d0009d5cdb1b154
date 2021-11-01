@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f755f2f_23980be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-11-01T20:19:23Z",
+      "side": 1,
+      "message": "I had to shelve this to make some progress on my Q3 OKRs, but I\u0027m circling back around to this again. I\u0027ve updated my infra_internal, run gclient sync and then did make deploy_staging and the cloud build fails: https://console.cloud.google.com/cloud-build/builds/f1a7789c-87ae-4c7a-8bb6-7bad1ba77158?project\u003d408214842030\n\nI\u0027m guessing you don\u0027t experience a similar failure?",
+      "parentUuid": "5e845bef_739347a9",
+      "revId": "b03562aa3f8bb645224b468d7d0009d5cdb1b154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4358bb5_63a6d605",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
         "patchSetId": 1
