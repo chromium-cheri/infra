@@ -1,0 +1,45 @@
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package testvariantbqexporter
+
+import (
+	"cloud.google.com/go/bigquery"
+	"github.com/golang/protobuf/descriptor"
+	desc "github.com/golang/protobuf/protoc-gen-go/descriptor"
+
+	"infra/appengine/weetbix/internal/bqutil"
+	bqpb "infra/appengine/weetbix/proto/bq"
+	pb "infra/appengine/weetbix/proto/v1"
+)
+
+const rowMessage = "weetbix.bq.TestVariantRow"
+
+var tableMetadata *bigquery.TableMetadata
+
+func init() {
+	var err error
+	var schema bigquery.Schema
+	if schema, err = generateRowSchema(); err != nil {
+		panic(err)
+	}
+	tableMetadata = &bigquery.TableMetadata{
+		TimePartitioning: &bigquery.TimePartitioning{
+			Type:  bigquery.DayPartitioningType,
+			Field: "partition_time",
+		},
+		// Relax ensures no fields are marked "required".
+		Schema: schema.Relax(),
+	}
+}
+
+func generateRowSchema() (schema bigquery.Schema, err error) {
+	fd, _ := descriptor.MessageDescriptorProto(&bqpb.TestVariantRow{})
+	fdfs, _ := descriptor.MessageDescriptorProto(&pb.FlakeStatistics{})
+	fdsp, _ := descriptor.MessageDescriptorProto(&pb.StringPair{})
+	fdtmd, _ := descriptor.MessageDescriptorProto(&pb.TestMetadata{})
+	fdtr, _ := descriptor.MessageDescriptorProto(&pb.TimeRange{})
+	fdset := &desc.FileDescriptorSet{File: []*desc.FileDescriptorProto{fd, fdfs, fdsp, fdtmd, fdtr}}
+	return bqutil.GenerateSchema(fdset, rowMessage)
+}
