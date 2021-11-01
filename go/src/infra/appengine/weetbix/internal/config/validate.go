@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"time"
 
 	protov1 "github.com/golang/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -18,7 +19,13 @@ import (
 	"infra/appengine/weetbix/pbutil"
 )
 
-const maxHysteresisPercent = 1000
+const (
+	maxHysteresisPercent = 1000
+
+	// bqCronJobDuration is the duration of a bq export job.
+	// As of Nov, 2021, the job runs once per day.
+	bqCronJobDuration = 24 * time.Hour
+)
 
 var (
 	// https://cloud.google.com/storage/docs/naming-buckets
@@ -100,6 +107,15 @@ func validateBigQueryTable(ctx *validation.Context, tCfg *BigQueryExport_BigQuer
 	validateStringConfig(ctx, "table_name", tCfg.Table, tableRE)
 }
 
+func validateRowTimeWindow(ctx *validation.Context, du *durationpb.Duration) {
+	ctx.Enter("row_time_window")
+	defer ctx.Exit()
+	validateDuration(ctx, "duration", du)
+	if du != nil && du.AsDuration() > bqCronJobDuration {
+		ctx.Errorf("row_time_window must no be greater than bq export job duration")
+	}
+}
+
 func validateBigQueryExport(ctx *validation.Context, bqCfg *BigQueryExport) {
 	ctx.Enter("bigquery_export")
 	defer ctx.Exit()
@@ -113,6 +129,7 @@ func validateBigQueryExport(ctx *validation.Context, bqCfg *BigQueryExport) {
 	if err := pbutil.ValidateAnalyzedTestVariantPredicate(bqCfg.Predicate); err != nil {
 		ctx.Errorf(fmt.Sprintf("%s", err))
 	}
+	validateRowTimeWindow(ctx, bqCfg.RowTimeWindow)
 }
 
 func validateTestVariantAnalysisConfig(ctx *validation.Context, tvCfg *TestVariantAnalysisConfig) {

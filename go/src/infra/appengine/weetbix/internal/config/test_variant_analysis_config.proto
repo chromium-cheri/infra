@@ -29,6 +29,16 @@ message BigQueryExport {
   // Use predicate to query test variants that should be exported to
   // BigQuery table.
   weetbix.v1.AnalyzedTestVariantPredicate predicate = 2;
+
+  // Time window of a row.
+  //
+  // Each row describes the test variant's status and flakiness statistics
+  // within a time range. Row_duration specifies how long this time range is.
+  //
+  // Must not be greater than the bq export cron job duration.
+  // I.e. if the cron job runs once per day, then the time window must be smaller
+  // than or equal to a day.
+  google.protobuf.Duration row_time_window = 3;
 }
 
 // Configurations for UpdateTestVariant task.

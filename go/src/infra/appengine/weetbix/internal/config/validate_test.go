@@ -321,6 +321,21 @@ func TestProjectConfigValidator(t *testing.T) {
 						})
 					})
 				})
+
+				Convey("RowTimeWindow", func() {
+					Convey("empty not allowed", func() {
+						bqe.RowTimeWindow = nil
+						So(validate(cfg), ShouldErrLike, `empty duration is not allowed`)
+					})
+					Convey("must be greater than 0", func() {
+						bqe.RowTimeWindow = durationpb.New(-time.Hour)
+						So(validate(cfg), ShouldErrLike, `duration is less than 0`)
+					})
+					Convey("must be less than bq export job duration", func() {
+						bqe.RowTimeWindow = durationpb.New(48 * time.Hour)
+						So(validate(cfg), ShouldErrLike, `row_time_window must no be greater than bq export job duration`)
+					})
+				})
 			})
 		})
 	})
