@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b114de_6ceb4688",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-02T23:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e75935_3cd37f77",
+      "range": {
+        "startLine": 69,
+        "startChar": 33,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0559850a_b487313b",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-02T23:40:40Z",
+      "side": 1,
+      "message": "Ah thought I dropped it... i guess I only did that in the dependent CL. Done.",
+      "parentUuid": "d0dbbb66_1e8f32fe",
+      "range": {
+        "startLine": 69,
+        "startChar": 42,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "522974e9_1a40c99f",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-02T23:32:27Z",
       "side": 1,
       "message": "clar: any reason why this is nullable and InvocationCreationTime is not?\n(still not in production, so we can wipe the table if it suits?)",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 38
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5cc574_ef24729c",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-02T23:40:40Z",
+      "side": 1,
+      "message": "Yeah I was worried about dev data. But I agree with you so adding not null back.\n\nTo be clearly, I don\u0027t think we need wipe the data, just that when adding the fields to dev, I could set it without \"not null\", but in prod set it with \"not null.\"",
+      "parentUuid": "522974e9_1a40c99f",
       "range": {
         "startLine": 113,
         "startChar": 29,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e0d303b_24157318",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-02T23:40:40Z",
+      "side": 1,
+      "message": "I wouldn\u0027t need it. Will you need it in any way? If no I\u0027ll drop it.",
+      "parentUuid": "7c8cd776_f9c2416a",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 71
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3a0e0b7_df995330",
         "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2021-11-02T23:32:27Z",
       "side": 1,
       "message": "clar: This index does not seem used in this CL. Why are we adding it?",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18396fed_02545c9c",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-02T23:40:40Z",
+      "side": 1,
+      "message": "This is needed for the bqexport query in the depending CL.",
+      "parentUuid": "a3a0e0b7_df995330",
       "range": {
         "startLine": 135,
         "startChar": 27,
