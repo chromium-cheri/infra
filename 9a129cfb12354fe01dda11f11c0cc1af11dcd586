@@ -227,6 +227,30 @@
       },
       "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513bdcf8_5a231a9f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T17:18:45Z",
+      "side": 1,
+      "message": "We only need the swarming task for now. I agree, if we need more information from RunArgs, let\u0027s pass the whole thing, but right now we don\u0027t need it.",
+      "parentUuid": "a3b1fab9_1e5089d7",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
