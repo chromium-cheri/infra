@@ -259,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b0ac28_cd2e2f52",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T17:31:35Z",
+      "side": 1,
+      "message": "I moved the implementation. Done.",
+      "parentUuid": "af56c3c9_2a8dc901",
+      "revId": "ac8d157bec0b4c4ac99e517c23b82420a5d7ee0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8baa486_e42eab51",
