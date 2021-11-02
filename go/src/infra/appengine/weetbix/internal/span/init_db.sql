@@ -105,6 +105,9 @@ CREATE TABLE Verdicts (
   --Creation time of the invocation containing this verdict.
   InvocationCreationTime TIMESTAMP NOT NULL,
 
+  -- Finalization time of the invocation containing this verdict.
+  InvocationFinalizationTime TIMESTAMP,
+
   -- List of colon-separated key-value pairs, where key is the cluster algorithm
   -- and value is the cluster id.
   -- key can be repeated.
@@ -119,6 +122,14 @@ INTERLEAVE IN PARENT AnalyzedTestVariants ON DELETE CASCADE;
 -- Used by finding most recent verdicts to calculate flakiness statistics.
 CREATE NULL_FILTERED INDEX VerdictsByTInvocationCreationTime
  ON Verdicts (Realm, TestId, VariantHash, InvocationCreationTime DESC);
+
+-- Used by finding most recent verdicts of a test variant to calculate status.
+CREATE NULL_FILTERED INDEX VerdictsByKeyAndFinalizationTime
+ ON Verdicts (Realm, TestId, VariantHash, InvocationFinalizationTime DESC);
+
+-- Used by finding most recent verdicts to construct test variant rows to export.
+CREATE NULL_FILTERED INDEX VerdictsByInvocationFinalizationTime
+ ON Verdicts (InvocationFinalizationTime DESC, Realm, TestId, VariantHash);
 
 -- BugClusters contains the bugs tracked by Weetbix, and the failure clusters
 -- they are associated with.
