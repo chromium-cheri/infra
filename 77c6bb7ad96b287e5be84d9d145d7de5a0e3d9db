@@ -16,6 +16,24 @@
       "message": "let hold till the doc https://docs.google.com/document/d/1MxyMkeIWC-3H882j1bVEbdCHtd4AUWZ8B9uzxYzmejg/edit# is not finalized.",
       "revId": "77c6bb7ad96b287e5be84d9d145d7de5a0e3d9db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beece69_07e24db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T17:35:16Z",
+      "side": 1,
+      "message": "I think that is okay. The doc describes the goal of the backfiller and its limitations (it looks at the device health profile and only the device health profile). I think we can move forward and resolve issues in the CLs.",
+      "parentUuid": "1edbeb7f_b9257658",
+      "revId": "77c6bb7ad96b287e5be84d9d145d7de5a0e3d9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
