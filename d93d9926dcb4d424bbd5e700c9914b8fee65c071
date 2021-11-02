@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b978f2d5_f900223b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "Finally done with a full round. I\u0027ll wait for some replies, then I\u0027ll look at all replies.",
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b17419_423d04d4",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "What\u0027s the lifespan of this? Should this be turned into a memcache version or similar?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b909d807_e7c28d33",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "If this is a git hash, maybe enforce this to fail early otherwise? E.g. using an assert and checking a proper-git-hash regrexp?",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 50
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6082080_d48e1383",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "Is this an anonymous request? How many such requests are we making? Is this already handled the same way in the old code?\n\nAny risk that we might get blocked on too many requests, which would be an argument to use a service account and an authenticated request?",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f663230c_85aaf3f4",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "I assume the @ sign is in there by design already in the old version? Any idea why it is needed?",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 25
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19aa77f9_73f12e52",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "And is this needed? E.g. does the app need to ensure it can connect to chromiumdash? I can see that this script calls the startup_checks.run() behind an env variable above. Should it better be an entry point then?\n\nAre this condition and the env var in line 26 mutually exclusive?",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e315a6b_ec29dd9b",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "How hard would it be to test one level deeper and just mock out the request to ChromiumDash? There are some interesting bits in that function, e.g. the expected response structure and some error handling.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725be0e7_72d15a6e",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "nit: I\u0027d split the different paragraphs below into single tests.",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b3982f_115f5e8e",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T14:08:48Z",
+      "side": 1,
+      "message": "Just curious: Do we support any such files?",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
