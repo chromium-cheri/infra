@@ -155,6 +155,30 @@
       },
       "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43de5674_b85b5dfc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T17:15:03Z",
+      "side": 1,
+      "message": "It is called kind in Karte. I want to keep the naming consistent. Let\u0027s defer possible renames to later CLs.",
+      "parentUuid": "3e798c4e_e5e3bd22",
+      "range": {
+        "startLine": 65,
+        "startChar": 72,
+        "endLine": 65,
+        "endChar": 76
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
