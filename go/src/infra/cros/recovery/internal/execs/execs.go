@@ -12,9 +12,16 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/logger/metrics"
 	"infra/cros/recovery/tlw"
+)
+
+const (
+	// This character separates the name and values for extra
+	// arguments defined for actions.
+	ActionArgsSplitter = ":"
 )
 
 // exec represents an execution function of the action.
@@ -88,4 +95,24 @@ func (args RunArgs) NewRunner(host string) Runner {
 		return strings.TrimSpace(r.Stdout), nil
 	}
 	return runner
+}
+
+// ParseActionArgs parses the action arguments using the splitter, and
+// returns a map of the key and values. If ignoreErrors is false, the
+// function returns and error if it finds any mal-formed action
+// argument.
+func ParseActionArgs(ctx context.Context, actionArgs []string, splitter string, ignoreErrors bool) (map[string]string, error) {
+	argsMap := make(map[string]string)
+	for _, a := range actionArgs {
+		actionArg := strings.Split(a, ActionArgsSplitter)
+		if len(actionArg) != 2 {
+			log.Debug(ctx, "Parse Action Args: malformed action arg %q", a)
+			if !ignoreErrors {
+				return nil, errors.Reason("parse action args: malformed action arg %q", a).Err()
+			}
+			continue
+		}
+		argsMap[actionArg[0]] = argsMap[actionArg[0]]
+	}
+	return argsMap, nil
 }
