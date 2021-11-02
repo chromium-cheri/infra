@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858b29fa_79fa45fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T01:52:12Z",
+      "side": 1,
+      "message": "I verified this change locally. `make build` invokes `npm` eventually. I get some deprecation warnings about using `bower`, but no errors.",
+      "revId": "85327c0d612b7d3e716cbbb8adb2b08dd052dc1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
