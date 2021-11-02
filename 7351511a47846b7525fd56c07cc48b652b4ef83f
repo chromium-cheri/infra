@@ -124,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a72956c_709e8864",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T08:35:40Z",
+      "side": 1,
+      "message": "In this case, the file does not exist in the local bucket (yet) which we use as a cache bucket.\n\nAs soon as a file got extracted at least once from the remote archive, it will be added to this bucket and subsequent requests to the same file will be served from the local bucket directly instead of being extracted.",
+      "parentUuid": "e1999849_37e9e2d7",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "703455d4_959adf31",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 11
@@ -135,6 +159,30 @@
       "writtenOn": "2021-10-28T14:34:30Z",
       "side": 1,
       "message": "Quite a lot of frontend in this path... But I guess that\u0027s how it looks like? Just double checking.",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec4ed6d_95d6a317",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T08:35:40Z",
+      "side": 1,
+      "message": "Yes, that is the nested path within the devtools-frontend.zip, likely due to the standardised definition within the Chrome build process.\n\nCurrently, the zip files do not contain any files outside this base_dir.",
+      "parentUuid": "703455d4_959adf31",
       "range": {
         "startLine": 97,
         "startChar": 18,
@@ -170,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d15ede4e_ca834a93",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T08:35:40Z",
+      "side": 1,
+      "message": "AFAIK, the following applies for python\u0027s zip library:\n\n* The archive is stored in memory only, defining its own filesystem\n* Zip files contain an index over all files (table of contents)\n* When opening a zip file, the library adds all existing files to an internal mapping table (filepath -\u003e zipinfo instance)\n* If accessing any other file not within the mapping table, a KeyError is raised. This includes any non-normalised path: zip.open(\u0027sub/file.txt\u0027) !\u003d zip.open(\u0027sub/../sub/file.txt\u0027)\n\nSaying that, we do not need the validation in line 100. Checking for a KeyError while opening the file is sufficient since the zipfile library is already checking for existence of the exact string being passed in.\n\nAs an authoritative note: The python 2 GAE sdk had a very similar feature already [1], which was deprecated with the switch to python 3.\n\nFrom a bug-reporting point of view, the zip library seems to be stable. Some security bugs affect the extraction part if malicious archives are extracted, but not the process of extraction itself [2].\n\n\n[1] https://cloud.google.com/appengine/docs/standard/python/refdocs/modules/google/appengine/ext/zipserve\n\n[2] https://bugs.python.org/issue?@startwith\u003d50\u0026@pagesize\u003d50\u0026@columns\u003did,activity,title,creator,assignee,status,type\u0026@sort\u003d-activity\u0026@filter\u003d\u0026@search_text\u003dzipfile\u0026status\u003d-1,1,2,3",
+      "parentUuid": "1be7e1b9_ed608575",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d4ceaf2_64da9b36",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 11
@@ -181,6 +253,30 @@
       "writtenOn": "2021-10-28T14:34:30Z",
       "side": 1,
       "message": "As above: Is this a standard case? I.e. misuse of the endpoint with odd filenames?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f43079_d4e93818",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T08:35:40Z",
+      "side": 1,
+      "message": "It does not happen often, but sometimes users (or more likely bots) are requesting non-existing files. In those cases, the resource does not exist and a 404 is returned.",
+      "parentUuid": "8d4ceaf2_64da9b36",
       "range": {
         "startLine": 101,
         "startChar": 0,
