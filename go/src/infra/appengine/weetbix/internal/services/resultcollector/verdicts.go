@@ -48,6 +48,7 @@ func insertVerdict(task *taskspb.CollectTestResults, tv *rdbpb.TestVariant) *spa
 		"Realm":                        inv.Realm,
 		"InvocationId":                 invId,
 		"InvocationCreationTime":       inv.CreateTime,
+		"InvocationFinalizationTime":   inv.FinalizeTime,
 		"TestId":                       tv.TestId,
 		"VariantHash":                  tv.VariantHash,
 		"Status":                       deriveVerdictStatus(tv),
