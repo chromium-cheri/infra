@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc33441b_a9883be5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-02T16:14:11Z",
+      "side": 1,
+      "message": "Sure, though I changed this to DefaultSplitter. Later, in a different CL, we use this, and the caller has an option of specifying a different splitter also. \n\nHence, mentioning this as \"Default\" looks appropriate.",
+      "parentUuid": "eca3cba7_3874eec3",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "86d85575f27e6a7ed65c2f24778934c5204d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abd974a0_acb26ef7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-02T15:28:38Z",
       "side": 1,
       "message": "if not split to 2 set just set the param with empty value.\n```\nargsMap[actionArg[0]] \u003d \"\"\n```\nthis way you do not need skip or generate error as if you did not found some thing it is ok.",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "86d85575f27e6a7ed65c2f24778934c5204d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e50b7e_54894f54",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-02T16:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abd974a0_acb26ef7",
       "range": {
         "startLine": 109,
         "startChar": 20,
