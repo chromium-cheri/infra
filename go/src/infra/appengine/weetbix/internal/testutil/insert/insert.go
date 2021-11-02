@@ -36,12 +36,13 @@ func AnalyzedTestVariant(realm, tId, vHash string, status pb.AnalyzedTestVariant
 // Verdict returns a spanner mutation that inserts a Verdicts row.
 func Verdict(realm, tId, vHash, invID string, status pb.VerdictStatus, invTime time.Time, extraValues map[string]interface{}) *spanner.Mutation {
 	values := map[string]interface{}{
-		"Realm":                  realm,
-		"TestId":                 tId,
-		"VariantHash":            vHash,
-		"InvocationId":           invID,
-		"Status":                 int64(status),
-		"InvocationCreationTime": invTime,
+		"Realm":                      realm,
+		"TestId":                     tId,
+		"VariantHash":                vHash,
+		"InvocationId":               invID,
+		"Status":                     int64(status),
+		"InvocationCreationTime":     invTime,
+		"InvocationFinalizationTime": invTime.Add(time.Hour),
 	}
 	updateDict(values, extraValues)
 	return spanner.InsertMap("Verdicts", values)
