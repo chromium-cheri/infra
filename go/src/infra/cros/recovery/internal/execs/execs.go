@@ -17,6 +17,12 @@ import (
 	"infra/cros/recovery/tlw"
 )
 
+const (
+	// This character separates the name and values for extra
+	// arguments defined for actions.
+	ActionArgsSplitter = ":"
+)
+
 // exec represents an execution function of the action.
 // The single exec can be associated with one or more actions.
 type ExecFunction func(ctx context.Context, args *RunArgs, actionArgs []string) error
