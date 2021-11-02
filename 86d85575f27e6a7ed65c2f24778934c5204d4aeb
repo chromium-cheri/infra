@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffea04f_9ce5ba1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-02T15:28:38Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "86d85575f27e6a7ed65c2f24778934c5204d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca3cba7_3874eec3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-02T15:28:38Z",
+      "side": 1,
+      "message": "splitter?",
+      "range": {
+        "startLine": 107,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "86d85575f27e6a7ed65c2f24778934c5204d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd974a0_acb26ef7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-02T15:28:38Z",
+      "side": 1,
+      "message": "if not split to 2 set just set the param with empty value.\n```\nargsMap[actionArg[0]] \u003d \"\"\n```\nthis way you do not need skip or generate error as if you did not found some thing it is ok.",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 25
+      },
+      "revId": "86d85575f27e6a7ed65c2f24778934c5204d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
