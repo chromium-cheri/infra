@@ -476,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2c4065_80c96083",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T15:51:47Z",
+      "side": 1,
+      "message": "Fixed. Thanks! How can I test if the change will affect other packages?",
+      "parentUuid": "a0689448_bb51d122",
+      "range": {
+        "startLine": 1177,
+        "startChar": 10,
+        "endLine": 1177,
+        "endChar": 18
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da3b882_de3cdaab",
@@ -489,6 +513,30 @@
       "writtenOn": "2021-10-28T17:56:13Z",
       "side": 1,
       "message": "this doesn\u0027t include on_change_tags",
+      "range": {
+        "startLine": 1183,
+        "startChar": 12,
+        "endLine": 1183,
+        "endChar": 16
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8168933a_50230954",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T15:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da3b882_de3cdaab",
       "range": {
         "startLine": 1183,
         "startChar": 12,
