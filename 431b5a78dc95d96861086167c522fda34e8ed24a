@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d725ae7e_47ed7382",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d8e39a_0eb49b94",
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f67dab3d_8ea56b5b",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-10-28T03:00:59Z",
       "side": 1,
       "message": "What does the data contain?\nIs it ok to generate tag here? There are some pkg_data[\u0027data\u0027].append(...) later in this function.",
+      "range": {
+        "startLine": 186,
+        "startChar": 26,
+        "endLine": 186,
+        "endChar": 30
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6292a6_e1460ae5",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "move it into the upload part.",
+      "parentUuid": "f67dab3d_8ea56b5b",
       "range": {
         "startLine": 186,
         "startChar": 26,
@@ -105,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebc28f8_5c634dfc",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd538061_350d4350",
+      "range": {
+        "startLine": 871,
+        "startChar": 14,
+        "endLine": 871,
+        "endChar": 17
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4090de9_092a69ab",
@@ -118,6 +184,30 @@
       "writtenOn": "2021-10-28T17:56:13Z",
       "side": 1,
       "message": "open(..., \u0027b\u0027)\n\nIt is open as \u0027t\u0027 by default. It matters on Windows.",
+      "range": {
+        "startLine": 873,
+        "startChar": 7,
+        "endLine": 873,
+        "endChar": 42
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195b6f71_da149437",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4090de9_092a69ab",
       "range": {
         "startLine": 873,
         "startChar": 7,
@@ -151,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e5f165_febf4564",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387ef09f_141f1393",
+      "range": {
+        "startLine": 970,
+        "startChar": 35,
+        "endLine": 970,
+        "endChar": 50
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c126bee3_53587be5",
@@ -164,6 +278,30 @@
       "writtenOn": "2021-10-28T17:56:13Z",
       "side": 1,
       "message": "\u003chash\u003e \n\n(\u003csha1\u003e is outdated comment, it is not sha1 any longer)",
+      "range": {
+        "startLine": 980,
+        "startChar": 41,
+        "endLine": 980,
+        "endChar": 45
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70204a1a_8a0cafd5",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c126bee3_53587be5",
       "range": {
         "startLine": 980,
         "startChar": 41,
@@ -199,6 +337,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "386fc10b_dc8da96e",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "print(\"xxx\", file\u003dsys.stderr) is not compatible with python2 style print. \n\n__future__.print_function require changing all print in the code. Maybe in a seperate CL?",
+      "parentUuid": "23af1ed6_d3c48cbb",
+      "range": {
+        "startLine": 995,
+        "startChar": 4,
+        "endLine": 996,
+        "endChar": 40
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20bc11c7_4f003f15",
         "filename": "build/build.py",
         "patchSetId": 7
@@ -210,6 +372,30 @@
       "writtenOn": "2021-10-28T17:56:13Z",
       "side": 1,
       "message": "This will not really work on production builders. They build and upload in two separate steps:\n\n  ./build.py\n  ./build.py --no-rebuild --upload --tags ...\n\nSo during the upload, on_change_tags will always be [].",
+      "range": {
+        "startLine": 1162,
+        "startChar": 6,
+        "endLine": 1165,
+        "endChar": 54
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d3134a_86ceb45e",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "move into upload",
+      "parentUuid": "20bc11c7_4f003f15",
       "range": {
         "startLine": 1162,
         "startChar": 6,
@@ -233,6 +419,30 @@
       "writtenOn": "2021-10-28T03:00:59Z",
       "side": 1,
       "message": "better to print search result?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 30,
+        "endLine": 1173,
+        "endChar": 40
+      },
+      "revId": "431b5a78dc95d96861086167c522fda34e8ed24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3442e8_a96582b3",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-02T14:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff12dfb_a827d765",
       "range": {
         "startLine": 1173,
         "startChar": 30,
