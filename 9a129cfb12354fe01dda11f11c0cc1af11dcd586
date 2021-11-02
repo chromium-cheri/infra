@@ -251,6 +251,24 @@
       },
       "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f4cf2e_03aaedc0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-02T17:22:17Z",
+      "side": 1,
+      "message": "Hmm. Good point. Yes we can create the metrics earlier so that we can collect metrics on the recoverylib engine as well.\n\nI think we need to decide, for the engine, what job the logging should do and what job karte should do.",
+      "parentUuid": "a26a2233_50c0a56b",
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
