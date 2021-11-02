@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e905936b_06df7020",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T01:55:24Z",
+      "side": 1,
+      "message": "It is already logged loudly by the top exception handler",
+      "parentUuid": "4ffb7743_044c32f3",
+      "range": {
+        "startLine": 614,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 13
+      },
+      "revId": "aefbe4d29b86b4f1a5e06f2c2ea2f54d8e2c9d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3631fe_38c0c0ea",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-02T01:49:59Z",
       "side": 1,
       "message": "I don\u0027t suppose we can see \"X-Appengine-TaskRetryCount\" here?",
+      "range": {
+        "startLine": 615,
+        "startChar": 26,
+        "endLine": 615,
+        "endChar": 33
+      },
+      "revId": "aefbe4d29b86b4f1a5e06f2c2ea2f54d8e2c9d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0631739_f880f4fd",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T01:55:24Z",
+      "side": 1,
+      "message": "we can pipe it through but maybe in another CL",
+      "parentUuid": "2a3631fe_38c0c0ea",
       "range": {
         "startLine": 615,
         "startChar": 26,
