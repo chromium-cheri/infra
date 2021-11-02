@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9667d658_282da5e2",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-02T19:16:34Z",
+      "side": 1,
+      "message": "It probably skips formatting the string if the logging level is not high enough.",
+      "parentUuid": "9f23fc51_b397db95",
+      "range": {
+        "startLine": 625,
+        "startChar": 42,
+        "endLine": 625,
+        "endChar": 44
+      },
+      "revId": "430b27d11889fcb0fbdfa28529047cb6c2e5977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a242a7_02f3048e",
