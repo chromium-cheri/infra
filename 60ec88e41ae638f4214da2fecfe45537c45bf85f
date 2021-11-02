@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a5336a1_6fcac9bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-02T10:03:23Z",
+      "side": 1,
+      "message": "Changed string text to make it more explicit",
+      "parentUuid": "a4884a1c_5791040a",
+      "range": {
+        "startLine": 9,
+        "startChar": 142,
+        "endLine": 9,
+        "endChar": 159
+      },
+      "revId": "60ec88e41ae638f4214da2fecfe45537c45bf85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef8fe646_23fe2867",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -64,6 +88,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b975f0c1_38cdd985",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-02T10:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21d3ae1_f8d93e63",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "60ec88e41ae638f4214da2fecfe45537c45bf85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0ec358_a7ba4a52",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-02T10:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21d3ae1_f8d93e63",
+      "range": {
+        "startLine": 69,
+        "startChar": 19,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "60ec88e41ae638f4214da2fecfe45537c45bf85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751865c3_88618008",
@@ -77,6 +149,30 @@
       "writtenOn": "2021-11-01T21:27:12Z",
       "side": 1,
       "message": "Maybe include text like \"new code\" to make it clearer?",
+      "range": {
+        "startLine": 140,
+        "startChar": 80,
+        "endLine": 140,
+        "endChar": 100
+      },
+      "revId": "60ec88e41ae638f4214da2fecfe45537c45bf85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5f6204_148bad67",
+        "filename": "appengine/findit/ui/elements/cats-app.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-02T10:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751865c3_88618008",
       "range": {
         "startLine": 140,
         "startChar": 80,
