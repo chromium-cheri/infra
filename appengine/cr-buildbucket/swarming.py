@@ -630,12 +630,16 @@ def _create_swarming_task(build):
         task_def,
         err.response,
     )
+
+    # Note that `err.response` could be None if ALL retries of the RPC time out.
+    response = err.response.replace('`', '"') if err.response else '<timeout>'
+
     _end_build(
         build_id,
         common_pb2.INFRA_FAILURE,
         (
             'Swarming task creation API responded with HTTP %d%s: `%s`' %
-            (err.status_code, extra_err, err.response.replace('`', '"'))
+            (err.status_code, extra_err, response)
         ),
         end_time=utils.utcnow(),
     )
