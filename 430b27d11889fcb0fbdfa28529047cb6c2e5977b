@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f23fc51_b397db95",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-02T19:08:55Z",
+      "side": 1,
+      "message": "For some reason logging.error was OK with this, but you\u0027re right",
+      "parentUuid": "fb6178c5_3b05f9ac",
+      "range": {
+        "startLine": 625,
+        "startChar": 42,
+        "endLine": 625,
+        "endChar": 44
+      },
+      "revId": "430b27d11889fcb0fbdfa28529047cb6c2e5977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a242a7_02f3048e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-02T18:59:37Z",
       "side": 1,
       "message": "err.response is not None\n\nI won\u0027t be super surprised if Swarming sometimes returns HTTP 500 with empty bodies.",
+      "range": {
+        "startLine": 636,
+        "startChar": 7,
+        "endLine": 636,
+        "endChar": 19
+      },
+      "revId": "430b27d11889fcb0fbdfa28529047cb6c2e5977b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f1ae92_ec0fcab1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-02T19:08:55Z",
+      "side": 1,
+      "message": "good call",
+      "parentUuid": "a3a242a7_02f3048e",
       "range": {
         "startLine": 636,
         "startChar": 7,
