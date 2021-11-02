@@ -34,6 +34,24 @@
       "parentUuid": "8c54408f_02be8151",
       "revId": "c55ea2e254afa28cb3ac7d41a717e6e52e38244f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0913601a_ea1da63e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery_execs.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-02T00:33:00Z",
+      "side": 1,
+      "message": "SG, thanks for apply all comments.",
+      "parentUuid": "162c72c5_cd085e29",
+      "revId": "c55ea2e254afa28cb3ac7d41a717e6e52e38244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
