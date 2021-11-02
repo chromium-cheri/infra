@@ -309,6 +309,30 @@
       },
       "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160bc178_f5deefb7",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Good point! I have added .info() for scenarios where users can modify the url and will receive a 404, and .warn() for scenarios where we have some internal misalignment (artefact zip not found).",
+      "parentUuid": "316d2c89_71e4b3c8",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

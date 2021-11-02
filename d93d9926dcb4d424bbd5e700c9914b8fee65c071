@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af76f4f_f29300ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Thanks for your feedback! I have added some code changes and comments, see below.",
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b17419_423d04d4",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21eb508f_b1377a1e",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "It will exist for the life of an GAE instance. In the current project, instances only exist for a couple of minutes (which is a bit strange, they could live much longer).\n\nIf instances have this short lifespan, requests should be cached in memcache / redis (and internally as well to reduce cache lookup times for each single request).\n\nThe result for invalid revisions should also cached, but with a much shorter lifespan to avoid flooding the chromium dash api.",
+      "parentUuid": "a0b17419_423d04d4",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b909d807_e7c28d33",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 13
@@ -54,6 +95,30 @@
       "writtenOn": "2021-11-02T14:08:48Z",
       "side": 1,
       "message": "If this is a git hash, maybe enforce this to fail early otherwise? E.g. using an assert and checking a proper-git-hash regrexp?",
+      "range": {
+        "startLine": 114,
+        "startChar": 20,
+        "endLine": 114,
+        "endChar": 50
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f7c70b_7dbe05d6",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "b909d807_e7c28d33",
       "range": {
         "startLine": 114,
         "startChar": 20,
@@ -89,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3e4e08f_2324844a",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Yes, currently it is anonymous, but we should check with the chromium dash team (https://crbug.com/1266023).\n\nThe existing code does not need the version since it is not requesting the files from the chrome-unsigned bucket.",
+      "parentUuid": "b6082080_d48e1383",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f663230c_85aaf3f4",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 13
@@ -100,6 +189,30 @@
       "writtenOn": "2021-11-02T14:08:48Z",
       "side": 1,
       "message": "I assume the @ sign is in there by design already in the old version? Any idea why it is needed?",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 25
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39cf6bc_96de1fc4",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Not really. I assume it was introduced so that revision numbers can be more easily identified, e.g. `grep -w \"@$REVISION\"`.",
+      "parentUuid": "f663230c_85aaf3f4",
       "range": {
         "startLine": 184,
         "startChar": 24,
@@ -135,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dff7a70_f94609a6",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "The startup checks are a way to ensure that the app is configured correctly either for local development or deployment. Additionally, they are supposed to provide hints how to fix a potential invalid configuration.\n\nValidating the connection to chromiumdash makes sense for e.g. scenarios where network policies are changed (an app might not be allowed to initiate requests to external resources anymore). In those cases, errors are raised at app startup time, and not later when users trying to request a resource.\n\n\u003e Should it better be an entry point then? Are this condition and the env var in line 26 mutually exclusive?\n\nYes, while not harmful if called twice, it is not a good practice. GAE apps can only have one entrypoint per service, so I moved startup_checks.run() the server start routine.",
+      "parentUuid": "19aa77f9_73f12e52",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e315a6b_ec29dd9b",
         "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
         "patchSetId": 13
@@ -146,6 +283,30 @@
       "writtenOn": "2021-11-02T14:08:48Z",
       "side": 1,
       "message": "How hard would it be to test one level deeper and just mock out the request to ChromiumDash? There are some interesting bits in that function, e.g. the expected response structure and some error handling.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f283993_5a1bf4fd",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "I have added more detailed tests for get_version_from_revision. To keep the test_serve_rev method simple, I would mock the method within this test though.",
+      "parentUuid": "5e315a6b_ec29dd9b",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -181,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c03a842_8538d456",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Each test initiates a new test client, which requires some time. Therefore, it might make sense to keep it in one method.",
+      "parentUuid": "725be0e7_72d15a6e",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69b3982f_115f5e8e",
         "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
         "patchSetId": 13
@@ -192,6 +377,30 @@
       "writtenOn": "2021-11-02T14:08:48Z",
       "side": 1,
       "message": "Just curious: Do we support any such files?",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c778b227_e380d232",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-02T17:53:33Z",
+      "side": 1,
+      "message": "Currently we do not have such files. Though, zip supports utf-8, and since we build this for i18n, it might make sense to ensure that our intermediate processing keeps supporting it.",
+      "parentUuid": "69b3982f_115f5e8e",
       "range": {
         "startLine": 91,
         "startChar": 6,
