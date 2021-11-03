@@ -16,6 +16,115 @@
       "message": "Otabek, this is the CL for servod remote echo. Can you kindly review this? ",
       "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfd7dc2_4d508a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:07:50Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f39b0b5_3c67487e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:07:50Z",
+      "side": 1,
+      "message": "please set ad dependency of servod_echo",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1da80f_b5579f5e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:07:50Z",
+      "side": 1,
+      "message": "it should not take longer than 10 seconds fro v4 and 30 for v3. why we set 120?",
+      "range": {
+        "startLine": 560,
+        "startChar": 17,
+        "endLine": 560,
+        "endChar": 20
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa85a6d_78a3008c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:07:50Z",
+      "side": 1,
+      "message": "servodHostCheckupCmd?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a47fb6c_72fcc197",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:07:50Z",
+      "side": 1,
+      "message": "nit: already part of error. do we need it?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
