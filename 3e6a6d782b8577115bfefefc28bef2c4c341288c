@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df846293_654bf220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T16:44:44Z",
+      "side": 1,
+      "message": "Impl of b/201428359: Phosphorus calls the Inventory server to fetch the proto (when DUT topology experiment is enabled, dev only - cs/chromeos_internal/infra/config/testplatform/test_runner/main.star?l\u003d189). Uploading to test with crosfleet.",
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
