@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2364c247_75007621",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T18:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de65369c_56af36d8",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee764078_e6a88b3c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-03T04:16:40Z",
       "side": 1,
       "message": "string?",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5ecbb2_9a80e3c1",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T18:56:29Z",
+      "side": 1,
+      "message": "No. It\u0027s Path type from recipe_engine/path module",
+      "parentUuid": "ee764078_e6a88b3c",
       "range": {
         "startLine": 21,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2a5642_a27f6278",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T18:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc572a1b_0a90d421",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c96f28b_502612af",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-03T04:16:40Z",
       "side": 1,
       "message": "follow the previous func name, gen_canonical_config?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f6e66c_cee17502",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T18:56:29Z",
+      "side": 1,
+      "message": "Changed to get_cannonical_cfg. Because it returns the canonical cfg unlike gen_cannonical_cfg which doesn\u0027t return anything but writes config to disk",
+      "parentUuid": "7c96f28b_502612af",
       "range": {
         "startLine": 43,
         "startChar": 6,
