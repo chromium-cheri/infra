@@ -56,6 +56,30 @@
       },
       "revId": "ab2b5bc3c5ce00d6cfc8ba74696f7709256d4c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40067293_d2face3c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-03T17:45:50Z",
+      "side": 1,
+      "message": "Good catch! Thank you! The documentation in the function for how to use it would have been wrong.",
+      "parentUuid": "df76d558_3100db95",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "ab2b5bc3c5ce00d6cfc8ba74696f7709256d4c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
