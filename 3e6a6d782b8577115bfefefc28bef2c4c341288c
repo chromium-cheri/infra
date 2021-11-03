@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "885f7e30_9a4d39a0",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T22:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2fa2464_e3685bb3",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc37b6a_46048dc8",

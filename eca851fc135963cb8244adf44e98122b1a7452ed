@@ -78,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a1d9d5a0_479e9dec",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T22:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b2d09b4_f47f41f8",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f449fbe3_575cd255",
         "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
         "patchSetId": 6
@@ -89,6 +113,30 @@
       "writtenOn": "2021-11-03T22:00:11Z",
       "side": 1,
       "message": "If you just make the constant a string that is probably cleaner in this case? Although having it as an int is probably more...correct somehow. Your call either way, seems like a micro-nit.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994de9ac_244f31e5",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T22:13:56Z",
+      "side": 1,
+      "message": "Agreed that the \"correctness\" of having port be an int doesn\u0027t warrant importing a whole new package, done.",
+      "parentUuid": "f449fbe3_575cd255",
       "range": {
         "startLine": 30,
         "startChar": 33,
