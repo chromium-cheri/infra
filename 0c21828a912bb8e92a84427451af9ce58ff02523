@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09d9f59_19285815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T15:14:47Z",
+      "side": 1,
+      "message": "LGTM.\n\nPlease wait to hear from Otabek if he has any opinion about the tags for negative error codes (i.e. whether these codes have a standard meaning within ChromeOS). ",
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eea1a73_3b7306d4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T15:14:47Z",
+      "side": 1,
+      "message": "I am fine with this change, just wanted to check if this was done for a reason.",
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9203f522_cabcf5b1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T15:14:47Z",
+      "side": 1,
+      "message": "Exit codes such as 127 have a well known meaning. Is there a standard meaning for other codes such as -1 etc mentioned here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
