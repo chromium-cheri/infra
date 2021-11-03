@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6720af71_d58bcbe7",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T22:49:18Z",
+      "side": 1,
+      "message": "\u003e \"Inforation\" is a possible misspelling of \"Information\".\n\nPlease fix.",
+      "parentUuid": "c2d1dbd4_a006791c",
+      "range": {
+        "startLine": 131,
+        "startChar": 22,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "bf32b21ce1e95e17f2f5ff1735cc7cf57b9318be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
