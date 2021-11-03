@@ -16,6 +16,70 @@
       "message": "Thanks for the feedback! I made those changes but now am seeing phosphorus load running more more slowly locally",
       "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e26105d_d14e6f7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T22:00:11Z",
+      "side": 1,
+      "message": "(resolved offline; seems like the slower runtime is from things WAI)",
+      "parentUuid": "ac2467d2_0c7f3972",
+      "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2d09b4_f47f41f8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T22:00:11Z",
+      "side": 1,
+      "message": "Ideally this would be left private (i.e. lowercase) since we don\u0027t really want any caller accessing this value directly?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f449fbe3_575cd255",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T22:00:11Z",
+      "side": 1,
+      "message": "If you just make the constant a string that is probably cleaner in this case? Although having it as an int is probably more...correct somehow. Your call either way, seems like a micro-nit.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "eca851fc135963cb8244adf44e98122b1a7452ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
