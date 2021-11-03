@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfdf2d4_8b50236b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:25:10Z",
+      "side": 1,
+      "message": "Also please update https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/README.md#package-definition",
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5bfd71f_b03d60df",
