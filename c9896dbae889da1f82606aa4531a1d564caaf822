@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "665ecb58_59d0cbee",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-03T00:05:11Z",
+      "side": 1,
+      "message": "No, I don\u0027t need this (right now, anyway).",
+      "parentUuid": "6e0d303b_24157318",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 71
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a0e0b7_df995330",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "This is needed for the bqexport query in the depending CL.",
       "parentUuid": "a3a0e0b7_df995330",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "c9896dbae889da1f82606aa4531a1d564caaf822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f737d1_32f64f90",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-03T00:05:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18396fed_02545c9c",
       "range": {
         "startLine": 135,
         "startChar": 27,
