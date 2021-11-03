@@ -16,6 +16,75 @@
       "message": "Impl of b/201428359: Phosphorus calls the Inventory server to fetch the proto (when DUT topology experiment is enabled, dev only - cs/chromeos_internal/infra/config/testplatform/test_runner/main.star?l\u003d189). Uploading to test with crosfleet.",
       "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fa2464_e3685bb3",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T17:03:50Z",
+      "side": 1,
+      "message": "Might be useful to output this to stdout for now?",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 36
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc37b6a_46048dc8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T17:03:50Z",
+      "side": 1,
+      "message": "Nit: make 1485 a constant?",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63043df_07be61e5",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-03T17:03:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to call this here; deferring Close() would mean we close the connection at the end of the function even if the client is created and returned successfully.\n\nThe caller of this NewClient() function should be the one closing the connection after we are finished with the client.\n\nSee https://source.corp.google.com/chromium_infra/go/src/infra/cros/cmd/phosphorus/internal/tls/background.go;l\u003d29,43 for how the TLS API implements this via a separate Close() function (they also stop the server itself which we won\u0027t need to do).",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
