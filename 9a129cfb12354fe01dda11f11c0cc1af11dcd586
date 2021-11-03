@@ -269,6 +269,30 @@
       "parentUuid": "a26a2233_50c0a56b",
       "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b555bd7_a568f7cd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:40:20Z",
+      "side": 1,
+      "message": "let just remove swarmingTaskID param here and later CL will provide this info somehow from RunArgs. we can talk about that offline.\n\nI think we do not have this value and if we will have it then it will be comming from recovery level.",
+      "parentUuid": "513bdcf8_5a231a9f",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "9a129cfb12354fe01dda11f11c0cc1af11dcd586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

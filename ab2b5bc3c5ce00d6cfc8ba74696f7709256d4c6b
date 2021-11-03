@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508dde53_3586ba4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:40:20Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "ab2b5bc3c5ce00d6cfc8ba74696f7709256d4c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2e532b_0fb0e0f0",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:40:20Z",
+      "side": 1,
+      "message": "please set planName to test if it applied",
+      "revId": "ab2b5bc3c5ce00d6cfc8ba74696f7709256d4c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df76d558_3100db95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:40:20Z",
+      "side": 1,
+      "message": "to defer err var initialization.\n```\nfunc(){ loser(ctx, err)}()\n```",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "ab2b5bc3c5ce00d6cfc8ba74696f7709256d4c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
