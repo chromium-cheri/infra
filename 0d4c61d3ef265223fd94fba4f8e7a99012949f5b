@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01de893_f1894b95",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/gcs_manager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T04:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab6d36d_45ef3355",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a8177a_b1fdd1d6",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2266fcbe_3883fd69",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T04:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a8177a_b1fdd1d6",
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f9c702_6e10f959",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-10-28T20:53:50Z",
       "side": 1,
       "message": "add comment",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "0d4c61d3ef265223fd94fba4f8e7a99012949f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1eadd6f_c2936cd6",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/sources.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T04:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f9c702_6e10f959",
       "range": {
         "startLine": 12,
         "startChar": 21,
