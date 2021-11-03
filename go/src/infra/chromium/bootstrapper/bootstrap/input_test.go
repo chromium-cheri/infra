@@ -142,6 +142,16 @@ func TestInput(t *testing.T) {
 				So(build.Input.Properties.Fields, ShouldContainKey, "$bootstrap/exe")
 			})
 
+			Convey("with $bootstrap/properties if PropertiesOptional is set", func() {
+				opts := InputOptions{PropertiesOptional: true}
+				delete(build.Input.Properties.Fields, "$bootstrap/properties")
+
+				input, err := opts.NewInput(build)
+				So(err, ShouldBeNil)
+				So(input.propertiesOptional, ShouldBeTrue)
+				So(input.propsProperties, ShouldBeNil)
+			})
+
 			Convey("with commit set if build has commit", func() {
 				build.Input.GitilesCommit = &buildbucketpb.GitilesCommit{
 					Host:    "fake-host",
