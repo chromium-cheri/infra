@@ -18,6 +18,155 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea8cf32_d35887d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f418cc1_41467fd7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "please provide more details message,\n\nnit: CmdNotFoundTag - \u003e SSHErrorCLINotFound?",
+      "range": {
+        "startLine": 81,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57af0151_dd7eccc0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "SSHErrorInternal? and for others too? just idea to think about that.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09116500_6e770127",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "`internal error (negative exits code)`",
+      "range": {
+        "startLine": 87,
+        "startChar": 61,
+        "endLine": 87,
+        "endChar": 75
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb1ffa5_64162892",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "`fail to create ssh session (-1)`",
+      "range": {
+        "startLine": 90,
+        "startChar": 68,
+        "endLine": 90,
+        "endChar": 82
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762de97f_3f5cdd8e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "`session is down, but the server sends no confirmation of the exit status (-2)`",
+      "range": {
+        "startLine": 93,
+        "startChar": 72,
+        "endLine": 93,
+        "endChar": 86
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297e4312_845e8f59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "please apply based on examples and apply the names for tags names if needed.",
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eea1a73_3b7306d4",
@@ -37,6 +186,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33c0c902_30031e93",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "we need to use link to void copy the whole instance always.",
+      "parentUuid": "8eea1a73_3b7306d4",
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9203f522_cabcf5b1",
         "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
         "patchSetId": 5
@@ -48,6 +215,30 @@
       "writtenOn": "2021-11-03T15:14:47Z",
       "side": 1,
       "message": "Exit codes such as 127 have a well known meaning. Is there a standard meaning for other codes such as -1 etc mentioned here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 0
+      },
+      "revId": "0c21828a912bb8e92a84427451af9ce58ff02523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef3fe08_cd628f21",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:30:20Z",
+      "side": 1,
+      "message": "look here https://source.corp.google.com/chromium_infra/go/src/infra/cros/recovery/internal/localtlw/ssh/ssh.go;l\u003d90",
+      "parentUuid": "9203f522_cabcf5b1",
       "range": {
         "startLine": 116,
         "startChar": 0,
