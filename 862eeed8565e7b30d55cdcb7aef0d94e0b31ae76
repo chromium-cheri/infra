@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7f575d_9549b8d8",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7f0cd1_52017def",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22c0e329_e186eb93",
@@ -118,6 +136,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5657b04_7b4b9979",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22088785_4e7963b4",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c7b488_6338fdaf",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22088785_4e7963b4",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb960824_e8198b2d",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22088785_4e7963b4",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c9696fd_9e94cfd6",
@@ -153,6 +243,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a04c22a_ffcd5890",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f766a5_97f6981c",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "802dde99_f881f42d",
@@ -184,6 +292,24 @@
       "side": 1,
       "message": "Gotcha yeah, can do. That I think will also solve a previous comment you made about moving the logic out of Run() so that the builder can have an end-to-end test.",
       "parentUuid": "802dde99_f881f42d",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7739a6_910779e5",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbad5ab_8eaf572f",
       "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +351,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "2fbb16e0_46c862a6",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 20
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288df3ae_2a017e9b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6230a242_2e919fd1",
       "range": {
         "startLine": 132,
         "startChar": 5,
@@ -284,6 +434,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf780241_e76c1e36",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "So i decided against going through with this, namely because I would be forming the URL but then using the string again because http.NewRequest uses a string for url. Thoughts?",
+      "parentUuid": "dfb36f60_6ff8c3bb",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "533374a1_6819229d",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 11
@@ -319,6 +493,30 @@
       "side": 1,
       "message": "Yeah that can work. Will do!",
       "parentUuid": "533374a1_6819229d",
+      "range": {
+        "startLine": 137,
+        "startChar": 66,
+        "endLine": 137,
+        "endChar": 87
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6023c11_15bde0ef",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f100eadb_f2944d15",
       "range": {
         "startLine": 137,
         "startChar": 66,
@@ -376,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb14489c_af9a1980",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e463443_e731d600",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1089efac_3a1e4f08",
@@ -413,6 +635,30 @@
       "side": 1,
       "message": "I think I might need a bit more info on how parallelizing test\u0027s work this, in terms of logic, is the only spot in the builder where we do parallel stuff. I also needs to remove that line though because this function isn\u0027t a var anymore just the httpclient above.",
       "parentUuid": "1089efac_3a1e4f08",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 230,
+        "endChar": 67
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc647056_5ce4075a",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Following back on this since I didn\u0027t answer the last point. I had attempted to make this part of an interface implemented by taskConfig but I ran into issues with mocking it out. I hadn\u0027t considered adding in the mocked http client through the config. That is a really good idea I could explore further.",
+      "parentUuid": "3f359c43_3006ba4c",
       "range": {
         "startLine": 230,
         "startChar": 3,
@@ -599,6 +845,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8cfcdd_3d28823b",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51a5de2a_f5332a1f",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "984d82fd_b84d77fc",
@@ -693,6 +957,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d323944_c43e966c",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc31f2be_57edd7a4",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12728142_3fad1187",
@@ -730,6 +1018,30 @@
       "side": 1,
       "message": "Oh perfect I didn\u0027t know that. Yeah this is the same LogOut/Err as from other similar Golang applications. Will remove.",
       "parentUuid": "12728142_3fad1187",
+      "range": {
+        "startLine": 305,
+        "startChar": 67,
+        "endLine": 305,
+        "endChar": 69
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967e502e_4059da07",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df2054c_aa4b8850",
       "range": {
         "startLine": 305,
         "startChar": 67,
@@ -834,6 +1146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dea19df_6c6d8b45",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f3c8aa_ac40086f",
+      "range": {
+        "startLine": 473,
+        "startChar": 52,
+        "endLine": 473,
+        "endChar": 63
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d562e15_a2c0aff4",
@@ -865,6 +1201,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "6d562e15_a2c0aff4",
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a3dbfc_4577a83f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-03T21:02:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd4afe3_4162a161",
       "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
