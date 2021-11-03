@@ -16,6 +16,86 @@
       "message": "Otabek, this is the CL for firmware update verifier. Can you please review this? \n\nI have tested this on DUT chromeos1-row2-rack4-host3. For that DUT, the FwVersion is empty, and the verifier detects that to be the condition for requiring firmware update. Please let me know if you need me to send you the execution log for this. \n\nI have addressed all the review comments that you had suggested in https://crrev.com/c/3246680\n\nI needed to change the upstream commit and rebase my changes. That created a new CL instead of adding a patch. I will abandon the above CL. ",
       "revId": "bc394206543155b0300adbaa38edef5aa921caad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b87f095_b1126f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:50:17Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a3bdf4_c72e772d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:50:17Z",
+      "side": 1,
+      "message": "that is like do update always we do not need it here. in pythin i made it as it was mixed with other conditions which now. is part of conditions. So, I want to say please remove it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 59,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da541981_253bbd56",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:50:17Z",
+      "side": 1,
+      "message": "please print the type of device",
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51056026_9f141c15",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T16:50:17Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 63
+      },
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
