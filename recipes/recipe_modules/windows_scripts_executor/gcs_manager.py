@@ -36,7 +36,7 @@ class GCSManager:
     """ record_upload records the given src into a list if it is a gcs_src
         src: Src is a proto object that refers to a gcs_src ref
     """
-    if src.WhichOneof('src') == 'gcs_src':
+    if src and src.WhichOneof('src') == 'gcs_src':
       self._pkg_record.append(src)
 
   def pin_packages(self):

@@ -37,7 +37,7 @@ class CIPDManager:
     """ record_package records the given src for download. If it is a cipd_src
         src: Src object representing cipd_src object.
     """
-    if src.WhichOneof('src') == 'cipd_src':
+    if src and src.WhichOneof('src') == 'cipd_src':
       self._pkg_record.append(src)
 
   def pin_packages(self):

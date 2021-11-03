@@ -43,6 +43,15 @@ def get_build_offline_customization(offline_customization):
   return actions.OfflineAction(actions=acts)
 
 
+def ensure_dirs(m_file, dirs):
+  """ ensure_dirs ensures that the given dirs are created on the bot
+      m_file: ref to recipe_engine/file module object
+      dirs: list of paths to dirs that need to be ensured
+  """
+  for d in dirs:
+    m_file.ensure_directory('Ensure {}'.format(d), d)
+
+
 def get_build_actions(action):
   """ get_build_actions returns a actions.Action object same as given action
       but with name string reset
