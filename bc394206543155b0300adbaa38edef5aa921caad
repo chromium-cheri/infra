@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d396748_01d06b30",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T21:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a3bdf4_c72e772d",
+      "range": {
+        "startLine": 39,
+        "startChar": 59,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da541981_253bbd56",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4699202c_6ea6b860",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T21:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da541981_253bbd56",
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51056026_9f141c15",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-11-03T16:50:17Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 63
+      },
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f9d648_0f0749e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/topology/topology.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T21:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51056026_9f141c15",
       "range": {
         "startLine": 258,
         "startChar": 0,
