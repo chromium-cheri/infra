@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2c51f2_3320fb3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T13:54:28Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for firmware update verifier. Can you please review this? \n\nI have tested this on DUT chromeos1-row2-rack4-host3. For that DUT, the FwVersion is empty, and the verifier detects that to be the condition for requiring firmware update. Please let me know if you need me to send you the execution log for this. \n\nI have addressed all the review comments that you had suggested in https://crrev.com/c/3246680\n\nI needed to change the upstream commit and rebase my changes. That created a new CL instead of adding a patch. I will abandon the above CL. ",
+      "revId": "bc394206543155b0300adbaa38edef5aa921caad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
