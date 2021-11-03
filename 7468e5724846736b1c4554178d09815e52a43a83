@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c177ef1f_5757d9ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "You can test this by uploading individual packages to chrome-infra-packages-dev.appspot.com:\n\n  cd build\n  ./build.py vpython --upload --service-url https://chrome-infra-packages-dev.appspot.com\n  ./build.py led --upload --service-url https://chrome-infra-packages-dev.appspot.com\n  \nI\u0027ve granted mdb/chrome-troopers permission to upload stuff to infra/ there: https://chrome-infra-packages-dev.appspot.com/p/infra",
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bfd71f_b03d60df",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "Let\u0027s return only the first one or None. If everything is working correctly, there should be at most one. And if something is broken, tagging all duplicate packages in \"for pkg in existed_pkgs\" would only make brokenness worse.",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 980,
+        "endChar": 48
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec160b8_c9df3458",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "package",
+      "range": {
+        "startLine": 1002,
+        "startChar": 23,
+        "endLine": 1002,
+        "endChar": 31
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08fe483d_958596dd",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "let not return anything, it\u0027s not useful information",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1012,
+        "endChar": 48
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1044e8c_00ffa757",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "this is not search",
+      "range": {
+        "startLine": 1015,
+        "startChar": 4,
+        "endLine": 1015,
+        "endChar": 19
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4e66ae_2a1c6aee",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "tag",
+      "range": {
+        "startLine": 1029,
+        "startChar": 37,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750d18eb_6a784376",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-03T23:24:39Z",
+      "side": 1,
+      "message": "is it the same kind of info as returned by upload_pkg? I think it would be better to use `pkg` here.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 62,
+        "endLine": 1218,
+        "endChar": 74
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
