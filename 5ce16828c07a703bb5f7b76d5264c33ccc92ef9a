@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d8a339a_602f5b0d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T17:57:21Z",
+      "side": 1,
+      "message": "...ServoComponents...",
+      "range": {
+        "startLine": 1673,
+        "startChar": 5,
+        "endLine": 1673,
+        "endChar": 38
+      },
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959122d4_089ac715",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T17:57:21Z",
+      "side": 1,
+      "message": "why not return nil?",
+      "range": {
+        "startLine": 1675,
+        "startChar": 2,
+        "endLine": 1675,
+        "endChar": 19
+      },
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c1a27f5_991fb1e0",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -37,6 +83,29 @@
       "writtenOn": "2021-11-03T16:09:45Z",
       "side": 1,
       "message": "you can init it at the beginning and use as result if topology is empty.",
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481860a0_df8a5d72",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T17:57:21Z",
+      "side": 1,
+      "message": "var a []string\n...\n\n\nplease follow golang\u0027s best practice: https://g3doc.corp.google.com/go/g3doc/style/best-practices.md?cl\u003dhead#vardecls",
+      "range": {
+        "startLine": 1678,
+        "startChar": 1,
+        "endLine": 1678,
+        "endChar": 30
+      },
       "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
