@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a4f39e_70292aa5",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Sure. The new parameter \"persist_topology\" serves this purpose.",
+      "parentUuid": "18305e72_9735a22f",
+      "revId": "ab7051fd63c2dcc8fc775c6e9b0f9c34b1e739e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "974eae1d_84e2f893",

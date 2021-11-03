@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8ff3bc_8a2864bd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4bf526_1ab17866",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "462e60b8_880e74cb",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-10-28T00:07:06Z",
       "side": 1,
       "message": "just thinking we have some logic to detect if servo changes but info was not updated in setup do you think we need it?",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfe6c09_5a924b2e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Now, the parameter \"persist_topology\" is passed from config, and if set to \"true\", the topology is persisted. \n\nSo we don\u0027t check whether anything on servo changed, we just persist it if the flag is passed. This will take care of persisting the servo. \n\nI am not sure about whether we need to additionally check if any servo details changed, but I will be happy to address it if you think detecting changes before persisting will add any value.",
+      "parentUuid": "462e60b8_880e74cb",
       "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00458b18_80b1607a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Sure, I have introduced the use of default values, and have also separated the parsing of arguments from their usage.",
+      "parentUuid": "96a3a0a7_ea49ae7f",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83473e89_09e9991c",
@@ -99,6 +153,30 @@
       "writtenOn": "2021-10-27T23:40:13Z",
       "side": 1,
       "message": "SysfsPath? to make clear which path we have,",
+      "range": {
+        "startLine": 469,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 5
+      },
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7f68f3_3d46c855",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83473e89_09e9991c",
       "range": {
         "startLine": 469,
         "startChar": 1,
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b304d542_cf301f87",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50bf64b_938e1281",
+      "range": {
+        "startLine": 471,
+        "startChar": 1,
+        "endLine": 471,
+        "endChar": 8
+      },
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8e91d3_40bae512",
@@ -145,6 +247,24 @@
       "writtenOn": "2021-10-27T23:40:13Z",
       "side": 1,
       "message": "I think methods can be part of the interface.go or we can make both of them as help function in the topology package.",
+      "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f622c412_aea6ffb7",
+        "filename": "go/src/infra/cros/recovery/tlw/servo_topology_item.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T09:12:59Z",
+      "side": 1,
+      "message": "Sure, I have removed this file, and these methods (IsGood etc) have been removed from servo topology items. \n\nAdding these to topology.go was causing cycles in imports because servo_execs.go imports the topology package. So I created a new package + file called utils/utils.go instead of adding in topology package.",
+      "parentUuid": "ff8e91d3_40bae512",
       "revId": "51c4019669288bd2faa5932a7a9a2c6097036373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
