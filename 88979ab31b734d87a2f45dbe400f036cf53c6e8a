@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afee3c7e_1c512415",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T18:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7122b501_e7983e45",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beac1722_a5738c1a",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-11-03T17:01:55Z",
       "side": 1,
       "message": "topologyMinChildCountDefaultValue",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8035c41a_8cbe47dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T18:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beac1722_a5738c1a",
       "range": {
         "startLine": 49,
         "startChar": 1,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d92387e_666fc06d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T18:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23c370a_066414a1",
+      "range": {
+        "startLine": 192,
+        "startChar": 14,
+        "endLine": 192,
+        "endChar": 37
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beda9e1c_78b80a38",
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bedb2e_1a17bf95",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T18:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beda9e1c_78b80a38",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a827f893_d264b222",
@@ -158,6 +254,24 @@
       "writtenOn": "2021-11-03T17:01:55Z",
       "side": 1,
       "message": "not related to this CL i think we will need another methods for future\n\nexecs.ReadBoolActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (bool, error)\nexecs.ReadStringActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (string, error)\nexecs.ReadIntActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (string, error)\n...",
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53fd9c32_eef890b5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T18:26:52Z",
+      "side": 1,
+      "message": "Sure, I have made a note of this, and I will address this in a separate CL.",
+      "parentUuid": "a827f893_d264b222",
       "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
