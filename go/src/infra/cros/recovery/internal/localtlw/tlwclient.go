@@ -22,6 +22,7 @@ import (
 
 	"infra/cros/dutstate"
 	tlwio "infra/cros/recovery/internal/localtlw/io"
+	"infra/cros/recovery/internal/localtlw/proxy"
 	"infra/cros/recovery/internal/localtlw/rpm"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/localtlw/ssh"
@@ -96,8 +97,9 @@ func (c *tlwClient) Ping(ctx context.Context, resourceName string, count int) er
 
 // Run executes command on device by SSH related to resource name.
 func (c *tlwClient) Run(ctx context.Context, resourceName, command string) *tlw.RunResult {
-	host := net.JoinHostPort(resourceName, strconv.Itoa(22))
-	return ssh.Run(ctx, c.sshPool, host, command)
+	t := proxy.New(resourceName, 22)
+	defer t.Close()
+	return ssh.Run(ctx, c.sshPool, t.Address(), command)
 }
 
 // InitServod initiates servod daemon on servo-host.
@@ -114,8 +116,10 @@ func (c *tlwClient) InitServod(ctx context.Context, req *tlw.InitServodRequest) 
 	if servo == nil {
 		return errors.Reason("init servod %q: servo is not found", req.Resource).Err()
 	}
+	t := proxy.New(servo.GetServoHostname(), 22)
+	defer t.Close()
 	s, err := c.servodPool.Get(
-		net.JoinHostPort(servo.GetServoHostname(), strconv.Itoa(22)),
+		t.Address(),
 		servo.GetServoPort(),
 		func() ([]string, error) {
 			return dutinfo.GenerateServodParams(dd, req.Options)
@@ -144,8 +148,9 @@ func (c *tlwClient) StopServod(ctx context.Context, resourceName string) error {
 		log.Debug(ctx, "Stop servod %q: servo is not specified", resourceName)
 		return nil
 	}
-	host := net.JoinHostPort(servo.GetServoHostname(), strconv.Itoa(22))
-	s, err := c.servodPool.Get(host, servo.GetServoPort(), nil)
+	t := proxy.New(servo.GetServoHostname(), 22)
+	defer t.Close()
+	s, err := c.servodPool.Get(t.Address(), servo.GetServoPort(), nil)
 	if err != nil {
 		return errors.Annotate(err, "stop servod %q", resourceName).Err()
 	}
@@ -183,7 +188,11 @@ func (c *tlwClient) CallServod(ctx context.Context, req *tlw.CallServodRequest) 
 		log.Debug(ctx, "Call servod %q: servo is not specified", req.Resource)
 		return nil
 	}
+	// I cannot set proxy for all calls so we nee manually run proxy from terminal.
+	// ssh -L 2900:localhost:22 root@<yourservo-host>
+	// Example: ssh -L 2900:localhost:22 root@chromeos1-row4-rack1-host4-servo
 	host := net.JoinHostPort(servo.GetServoHostname(), strconv.Itoa(22))
+	host = "localhost:2900"
 	s, err := c.servodPool.Get(
 		host, servo.GetServoPort(), func() ([]string, error) {
 			return dutinfo.GenerateServodParams(dd, req.Options)
