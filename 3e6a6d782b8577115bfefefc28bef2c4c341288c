@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c23910_c516ff70",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T21:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc37b6a_46048dc8",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63043df_07be61e5",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-11-03T17:03:50Z",
       "side": 1,
       "message": "I don\u0027t think we want to call this here; deferring Close() would mean we close the connection at the end of the function even if the client is created and returned successfully.\n\nThe caller of this NewClient() function should be the one closing the connection after we are finished with the client.\n\nSee https://source.corp.google.com/chromium_infra/go/src/infra/cros/cmd/phosphorus/internal/tls/background.go;l\u003d29,43 for how the TLS API implements this via a separate Close() function (they also stop the server itself which we won\u0027t need to do).",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "3e6a6d782b8577115bfefefc28bef2c4c341288c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d429b3ea_4dae0477",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/inv/inv.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2021-11-03T21:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63043df_07be61e5",
       "range": {
         "startLine": 28,
         "startChar": 0,
