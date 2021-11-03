@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9771fd7c_8dfab1a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ea53d3_317ea0e2",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "db256da7_a5968d16",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcf5138_b9bb6795",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03891813_4236d5a5",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d0213c5_99c52a11",
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42cb749_e6807723",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0213c5_99c52a11",
+      "range": {
+        "startLine": 22,
+        "startChar": 36,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e495e4cc_b44e61ff",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-28T20:48:45Z",
       "side": 1,
       "message": "what does it mean?",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "77854a48c52f312b3a7ffb0ddd88c0b69ac8be0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521f60ed_7129c046",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/helper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Added more comments",
+      "parentUuid": "e495e4cc_b44e61ff",
       "range": {
         "startLine": 31,
         "startChar": 10,

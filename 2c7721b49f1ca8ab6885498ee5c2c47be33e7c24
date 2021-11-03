@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63403ff_e600a787",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Add comments to indicate that we write back config for each customization",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "2c7721b49f1ca8ab6885498ee5c2c47be33e7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c75395_21e59ea5",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/customization.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Add types",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "2c7721b49f1ca8ab6885498ee5c2c47be33e7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554b6a8e_3ff82f89",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "Move to customization.py",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "2c7721b49f1ca8ab6885498ee5c2c47be33e7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249722cb_c0f7992f",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-03T03:11:40Z",
+      "side": 1,
+      "message": "rename to get_canon_config. Add comment to show that name is removed to maintain hash uniqueness",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "2c7721b49f1ca8ab6885498ee5c2c47be33e7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
