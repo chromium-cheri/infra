@@ -100,6 +100,11 @@ func TestSpan(t *testing.T) {
 					So(err, ShouldErrLike, "project must be valid")
 				})
 			})
+			Convey(`With invalid Rule Definition`, func() {
+				r.RuleDefinition = "invalid"
+				err := testCreate(r)
+				So(err, ShouldErrLike, "rule definition is not valid")
+			})
 			Convey(`With invalid Bug`, func() {
 				r.Bug = ""
 				err := testCreate(r)
