@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0906110d_497e6b3d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T19:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f39b0b5_3c67487e",
+      "range": {
+        "startLine": 213,
+        "startChar": 5,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1da80f_b5579f5e",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-03T17:07:50Z",
       "side": 1,
       "message": "it should not take longer than 10 seconds fro v4 and 30 for v3. why we set 120?",
+      "range": {
+        "startLine": 560,
+        "startChar": 17,
+        "endLine": 560,
+        "endChar": 20
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da891727_96193042",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T19:48:05Z",
+      "side": 1,
+      "message": "Done, I have changed this to 30.",
+      "parentUuid": "6f1da80f_b5579f5e",
       "range": {
         "startLine": 560,
         "startChar": 17,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5876110f_ff3407a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T19:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa85a6d_78a3008c",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a47fb6c_72fcc197",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-11-03T17:07:50Z",
       "side": 1,
       "message": "nit: already part of error. do we need it?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 78
+      },
+      "revId": "3694933b22e4fa471b9403db7294ec5c83e3c1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3529ac9e_5b62ea59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-03T19:48:05Z",
+      "side": 1,
+      "message": "I have removed this.\n\nThis was introduced during testing to allow me to trace the code-flow in the output. I let it remain there in case it will be beneficial for debugging after deployment, but it is not very critical and I have removed it.",
+      "parentUuid": "0a47fb6c_72fcc197",
       "range": {
         "startLine": 257,
         "startChar": 2,
