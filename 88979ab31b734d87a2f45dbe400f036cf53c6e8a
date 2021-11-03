@@ -34,6 +34,132 @@
       "parentUuid": "d9be079d_68a069c3",
       "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0de0426_c83c2715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7122b501_e7983e45",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "topologyMinChildArg",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beac1722_a5738c1a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "topologyMinChildCountDefaultValue",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23c370a_066414a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "```\nIsItemGood\n```",
+      "range": {
+        "startLine": 192,
+        "startChar": 14,
+        "endLine": 192,
+        "endChar": 37
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beda9e1c_78b80a38",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "please move down close to where you use it.",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a827f893_d264b222",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-03T17:01:55Z",
+      "side": 1,
+      "message": "not related to this CL i think we will need another methods for future\n\nexecs.ReadBoolActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (bool, error)\nexecs.ReadStringActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (string, error)\nexecs.ReadIntActionArgs(ctx, actionArgs, \"action_key\" execs.DefaultSplitter) (string, error)\n...",
+      "revId": "88979ab31b734d87a2f45dbe400f036cf53c6e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
