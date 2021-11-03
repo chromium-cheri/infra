@@ -16,6 +16,23 @@
       "message": "Yes, this is good, but I _just_ added \"use_python3\" on https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#luci.recipe which might be a better way to do this; I\u0027m about to roll that version of lucicfg out right now (and add it to the g3docs for this migration).  Do you want to wait for that?",
       "revId": "70fa67c54f1a34a676bd4ca90648d63b7cf7cc36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d46195c_7fa5c554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-03T05:10:25Z",
+      "side": 1,
+      "message": "(either way this lgtm)",
+      "revId": "70fa67c54f1a34a676bd4ca90648d63b7cf7cc36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
