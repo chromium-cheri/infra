@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68d0204_2720649c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T04:16:40Z",
+      "side": 1,
+      "message": "overall looks good, but the format of all the docstring needs to be changed to sth like https://source.corp.google.com/chromium_infra/recipes/recipe_modules/docker/api.py;l\u003d54.\n\nGenerally it should follow https://www.python.org/dev/peps/pep-0257/.",
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de65369c_56af36d8",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/api.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T04:16:40Z",
+      "side": 1,
+      "message": "could we use a XX.YY format to represent this type? not sure where to look up this image proto object.",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee764078_e6a88b3c",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T04:16:40Z",
+      "side": 1,
+      "message": "string?",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc572a1b_0a90d421",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T04:16:40Z",
+      "side": 1,
+      "message": "return self._powershell(name, command, logs\u003dlogs, args\u003dlist(args))?",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c96f28b_502612af",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-03T04:16:40Z",
+      "side": 1,
+      "message": "follow the previous func name, gen_canonical_config?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "e0e988ef8ac852016ba8f7426196053c34a222fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
