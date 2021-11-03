@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cfd972_c3d81ac3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-03T18:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8a339a_602f5b0d",
+      "range": {
+        "startLine": 1673,
+        "startChar": 5,
+        "endLine": 1673,
+        "endChar": 38
+      },
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "959122d4_089ac715",
@@ -84,6 +108,30 @@
       "writtenOn": "2021-11-03T17:57:21Z",
       "side": 1,
       "message": "why not return nil?",
+      "range": {
+        "startLine": 1675,
+        "startChar": 2,
+        "endLine": 1675,
+        "endChar": 19
+      },
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96cc76f0_6c3bd73a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-03T18:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959122d4_089ac715",
       "range": {
         "startLine": 1675,
         "startChar": 2,
@@ -148,6 +196,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7c1a27f5_991fb1e0",
+      "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f19922_8ed230c1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-03T18:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "481860a0_df8a5d72",
+      "range": {
+        "startLine": 1678,
+        "startChar": 1,
+        "endLine": 1678,
+        "endChar": 30
+      },
       "revId": "5ce16828c07a703bb5f7b76d5264c33ccc92ef9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
