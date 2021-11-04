@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52448103_e8719955",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T21:16:28Z",
+      "side": 1,
+      "message": "why we want to keep both gitiles and git? are they both used to download files from git?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "78b41474c0bad1c76860ac7e09fef1489111c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
