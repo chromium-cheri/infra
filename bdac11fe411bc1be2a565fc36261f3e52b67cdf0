@@ -33,6 +33,23 @@
       "message": "Hi, Otabek, could you review this cl? Thanks",
       "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5c7b82_b1ac5c6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-04T21:01:10Z",
+      "side": 1,
+      "message": "Hi, Vineet and Otabek,\n\nThis is really similar to the audit_bluetooth verifier that was landed yesterday. \n\nThanks,\nDavid",
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
