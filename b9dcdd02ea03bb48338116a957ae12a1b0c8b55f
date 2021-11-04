@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677218a4_db6ed275",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-04T01:07:58Z",
+      "side": 1,
+      "message": "Mine is on v3.17.3, did you updated your env?",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "b9dcdd02ea03bb48338116a957ae12a1b0c8b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67813607_39032d0d",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-04T01:07:58Z",
+      "side": 1,
+      "message": "Assuming this is unintended, remove the tailing space.",
+      "range": {
+        "startLine": 3,
+        "startChar": 28,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "b9dcdd02ea03bb48338116a957ae12a1b0c8b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
