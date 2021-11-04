@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5bca59_bfef963f",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "Changed it to filterDuplicatesRequestBody. It keeps the filter in it but also removes the function name from the struct.",
+      "parentUuid": "5b3fa131_27069715",
+      "revId": "1b9f0d326be3b08aa542cb8be1b48de6e1b2a856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6baedd_3a2f0b5e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-04T17:22:40Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 5
+      },
+      "revId": "1b9f0d326be3b08aa542cb8be1b48de6e1b2a856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df758a0e_c518fc60",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6baedd_3a2f0b5e",
       "range": {
         "startLine": 243,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea9be6c_515c6b66",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a42f8217_34555372",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 2
+      },
+      "revId": "1b9f0d326be3b08aa542cb8be1b48de6e1b2a856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61908d35_483ffd16",
@@ -77,6 +143,24 @@
       "writtenOn": "2021-11-04T17:22:40Z",
       "side": 1,
       "message": "remove",
+      "revId": "1b9f0d326be3b08aa542cb8be1b48de6e1b2a856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553b4aa6_358de787",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61908d35_483ffd16",
       "revId": "1b9f0d326be3b08aa542cb8be1b48de6e1b2a856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

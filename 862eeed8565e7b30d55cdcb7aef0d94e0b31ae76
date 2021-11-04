@@ -811,6 +811,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3c7397_1e9f8217",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "Status code in this case is being used for the success message. \n\nIt\u0027s good to remove since it\u0027ll only ever be used if it was a 200 status code. I had this in before since I was making status codes as failures when `\u003e 399` but since a failure is when `!\u003d 200` it\u0027s not needed.",
+      "parentUuid": "5205007d_1da96866",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc4de41c_c8f6ad95",
@@ -1148,6 +1172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4cf452_0c473c51",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "I think the git issues I had reverted those removals. Fixed.",
+      "parentUuid": "605ab171_f00001fb",
+      "range": {
+        "startLine": 305,
+        "startChar": 67,
+        "endLine": 305,
+        "endChar": 69
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027e58d5_799d23d3",
@@ -1209,6 +1257,30 @@
       "side": 1,
       "message": "Not sure if you intentionally left this. Fine either way.",
       "parentUuid": "386a84da_2844a8cb",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac4f30c_c5001bbf",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-04T19:34:19Z",
+      "side": 1,
+      "message": "I removed it but I think it got reverted when during some of the git issues I had. Fixed now.",
+      "parentUuid": "8b40aebd_51cdb894",
       "range": {
         "startLine": 437,
         "startChar": 2,
