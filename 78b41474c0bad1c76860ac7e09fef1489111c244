@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf75719_bcc1074b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:32:51Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "78b41474c0bad1c76860ac7e09fef1489111c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81214ca2_7a790d86",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:32:51Z",
+      "side": 1,
+      "message": "#gitiles is depot tools module instance to pin the sources to refs",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "78b41474c0bad1c76860ac7e09fef1489111c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba3b053_ad4525b7",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/git_manager.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:32:51Z",
+      "side": 1,
+      "message": "# git is depot tools module instance to download artifacts.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "78b41474c0bad1c76860ac7e09fef1489111c244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52448103_e8719955",
