@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a76dbb_966f1f0c",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-04T16:48:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9388aca7_471e8fd1",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84a3460_dcae7ac8",
@@ -260,6 +284,30 @@
       "side": 1,
       "message": "`get_local_path` returns the storage path of a specific file within the local bucket. This path is needed for setting and retrieving a file from the cache.\n\nThe join in this line creates the path for the requested file within the downloaded zip archive, so I would keep it separate.",
       "parentUuid": "cc677ea8_6cb60bd5",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61bf5a7_3bee8000",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-04T16:48:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "70647dc6_782afa10",
       "range": {
         "startLine": 98,
         "startChar": 6,
