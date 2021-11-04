@@ -50,6 +50,132 @@
       "message": "Hi, Vineet and Otabek,\n\nThis is really similar to the audit_bluetooth verifier that was landed yesterday. \n\nThanks,\nDavid",
       "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b689823_1442d2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929e915e_a80229b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "please log the state.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3aa9b1_6adffa79",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "please log that we set state HardwareStateNeedReplacement",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235b9c95_44c51451",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "`hardware is not detected` as state is part of the log but not error message\n\nor we can combine errors for both state in one at the end",
+      "range": {
+        "startLine": 43,
+        "startChar": 43,
+        "endLine": 43,
+        "endChar": 80
+      },
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6a174b_ac48d42c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "please log that we set state HardwareStateNotDetected",
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1faed465_64614263",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/wifi_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-04T21:34:27Z",
+      "side": 1,
+      "message": "`hardware is not detected` as state is part of the log but not error message",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "bdac11fe411bc1be2a565fc36261f3e52b67cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
