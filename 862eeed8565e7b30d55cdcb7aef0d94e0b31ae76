@@ -456,6 +456,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80128d83_b23c9ebc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-04T17:22:40Z",
+      "side": 1,
+      "message": "Chatted offline. SG.",
+      "parentUuid": "cf780241_e76c1e36",
+      "range": {
+        "startLine": 134,
+        "startChar": 37,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533374a1_6819229d",
@@ -765,6 +789,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5205007d_1da96866",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-04T17:22:40Z",
+      "side": 1,
+      "message": "Sorry, still a bit confused here.\nFirst, you don\u0027t use statusCode at all, so why bother capturing the value -- couldn\u0027t you just do `_, err :\u003d crashRetrieveUploadInformation(\u0026uploadInfo, crash)`?\n\nThe code on line 138 reads:\n```\nif err !\u003d nil || response \u003d\u003d nil {\n  return -1, err\n}\n```\nIf err \u003d\u003d nil and response \u003d\u003d nil, crashRetrieveUploadInformation will return -1, nil. uploadInfo won\u0027t have anything in it. Why would you proceed with the rest of the workflow rather than fail here? Don\u0027t you need uploadInfo?",
+      "parentUuid": "87151a57_f0d23d9c",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc4de41c_c8f6ad95",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 11
@@ -981,6 +1029,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba9f99c_302acbf7",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-04T17:22:40Z",
+      "side": 1,
+      "message": "Got it, nice one.",
+      "parentUuid": "4d323944_c43e966c",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12728142_3fad1187",
@@ -1054,6 +1126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "605ab171_f00001fb",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-04T17:22:40Z",
+      "side": 1,
+      "message": "Looks like the newlines are still there",
+      "parentUuid": "967e502e_4059da07",
+      "range": {
+        "startLine": 305,
+        "startChar": 67,
+        "endLine": 305,
+        "endChar": 69
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027e58d5_799d23d3",
         "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
         "patchSetId": 11
@@ -1089,6 +1185,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "027e58d5_799d23d3",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "862eeed8565e7b30d55cdcb7aef0d94e0b31ae76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b40aebd_51cdb894",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-04T17:22:40Z",
+      "side": 1,
+      "message": "Not sure if you intentionally left this. Fine either way.",
+      "parentUuid": "386a84da_2844a8cb",
       "range": {
         "startLine": 437,
         "startChar": 2,
