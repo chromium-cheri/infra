@@ -13,8 +13,17 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/lab_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
+
 	"infra/libs/skylab/inventory"
 )
+
+var baseExpectedLabels = []string{"conductive:False"}
+
+func addBaseExpectedLabels(oldLabels []string) []string {
+	labels := append(baseExpectedLabels, oldLabels...)
+	sort.Strings(labels)
+	return labels
+}
 
 func TestDutInfoToHostInfoConversion(t *testing.T) {
 	Convey("When a DUT info is converted to a host info the result is correct.", t, func() {
@@ -43,17 +52,19 @@ func TestDutInfoToHostInfoConversion(t *testing.T) {
 		// There's no guarantee on the order.
 		sort.Strings(got.Labels)
 
+		testLabels := []string{
+			"board:dummy_board",
+			"device-sku:dummy_sku",
+			"os:cros",
+			"platform:dummy_board",
+		}
+
 		want := &skylab_local_state.AutotestHostInfo{
 			Attributes: map[string]string{
 				"dummy_key": "dummy_value",
 				"sku":       "dummy_sku",
 			},
-			Labels: []string{
-				"board:dummy_board",
-				"device-sku:dummy_sku",
-				"os:cros",
-				"platform:dummy_board",
-			},
+			Labels:            addBaseExpectedLabels(testLabels),
 			SerializerVersion: 1,
 		}
 
