@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4029317d_eca6ba6d",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T18:59:48Z",
+      "side": 1,
+      "message": "TestConvertEmtpyLabels?",
+      "range": {
+        "startLine": 248,
+        "startChar": 5,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138bd4bd_9e03cb1c",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T18:59:48Z",
+      "side": 1,
+      "message": "you don\u0027t need this check anymore as it\u0027s actually involved in the following prettyConfig.Compare check.",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 2
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ab5ff0_d48c209f",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T18:59:48Z",
+      "side": 1,
+      "message": "use baseExpectedLabels directly? no need to have inline variables.",
+      "range": {
+        "startLine": 256,
+        "startChar": 33,
+        "endLine": 256,
+        "endChar": 37
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
