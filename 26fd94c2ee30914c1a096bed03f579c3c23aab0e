@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b75104_ecae426b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:29:39Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "26fd94c2ee30914c1a096bed03f579c3c23aab0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa923cbc_e63c7ee6",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:29:39Z",
+      "side": 1,
+      "message": "directly use []string{\n\t\t\t\"board:dummy_board\",\n\t\t\t\"device-sku:dummy_sku\",\n\t\t\t\"os:cros\",\n\t\t\t\"platform:dummy_board\",\n\t\t}\n\t\t\nno need to have inline variable generally",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 54
+      },
+      "revId": "26fd94c2ee30914c1a096bed03f579c3c23aab0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
