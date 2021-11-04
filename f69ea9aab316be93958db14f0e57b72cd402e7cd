@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f79234_af9879d6",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-04T23:18:35Z",
+      "side": 1,
+      "message": "if not, this def doesn\u0027t have a return?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "f69ea9aab316be93958db14f0e57b72cd402e7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
