@@ -25,6 +25,7 @@ func newApplication() *cli.Application {
 		Title: "Labpack repair launching program",
 		Commands: []*subcommands.Command{
 			cmd.Buildbucket,
+			cmd.Local,
 		},
 	}
 }
