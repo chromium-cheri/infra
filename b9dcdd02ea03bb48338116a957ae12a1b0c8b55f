@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "016f8746_a8795bdf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-04T17:40:10Z",
+      "side": 1,
+      "message": "I have attempted a few times to update my environment, but I keep getting v3.17.0. Can we use v3.17.0 for now?",
+      "parentUuid": "677218a4_db6ed275",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "b9dcdd02ea03bb48338116a957ae12a1b0c8b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67813607_39032d0d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-04T01:07:58Z",
       "side": 1,
       "message": "Assuming this is unintended, remove the tailing space.",
+      "range": {
+        "startLine": 3,
+        "startChar": 28,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "b9dcdd02ea03bb48338116a957ae12a1b0c8b55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "391f47c1_11c7227b",
+        "filename": "go/src/infra/cros/karte/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-04T17:40:10Z",
+      "side": 1,
+      "message": "Yes. I added this space so I could make a non-empty commit and rebase it lower in my stack.",
+      "parentUuid": "67813607_39032d0d",
       "range": {
         "startLine": 3,
         "startChar": 28,
