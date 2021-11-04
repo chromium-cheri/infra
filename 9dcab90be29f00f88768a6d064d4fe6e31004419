@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3a3629_8233ba10",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-04T20:17:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "05f8d611_ff2c8b05",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "9dcab90be29f00f88768a6d064d4fe6e31004419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28f3a227_98dfaddb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-04T18:59:48Z",
       "side": 0,
       "message": "why not directly add \"conductive:False\" here? \n\nif you do want to extract it, you could have a func called addBaseExpectedLabels(oldLabels) and add conductive label there.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "9dcab90be29f00f88768a6d064d4fe6e31004419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74952067_252f780b",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/skylab_local_state/cmd/load_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-04T20:17:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "28f3a227_98dfaddb",
       "range": {
         "startLine": 55,
         "startChar": 4,

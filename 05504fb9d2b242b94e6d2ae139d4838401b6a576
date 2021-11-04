@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942ae2ad_3e752db8",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-04T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4029317d_eca6ba6d",
+      "range": {
+        "startLine": 248,
+        "startChar": 5,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138bd4bd_9e03cb1c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c340a088_c5247680",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-04T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "138bd4bd_9e03cb1c",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 2
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27ab5ff0_d48c209f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-04T18:59:48Z",
       "side": 1,
       "message": "use baseExpectedLabels directly? no need to have inline variables.",
+      "range": {
+        "startLine": 256,
+        "startChar": 33,
+        "endLine": 256,
+        "endChar": 37
+      },
+      "revId": "05504fb9d2b242b94e6d2ae139d4838401b6a576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97ded77_aee2e2a0",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/labels/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-04T20:17:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27ab5ff0_d48c209f",
       "range": {
         "startLine": 256,
         "startChar": 33,
