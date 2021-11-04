@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41931ae3_f343a711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2021-11-04T22:06:54Z",
+      "side": 1,
+      "message": "Will wait to submit until crrev.com/c/3259421 lands in production.",
+      "revId": "dc2e2c7464b90619fcc4a1b32c067d7a708a3ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
