@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1cbcaa_d6537fc9",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/failure.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-04T02:17:55Z",
+      "side": 1,
+      "message": "FailuresFromProtos? (missing s at the end?)",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "586092e1fcf36e4606891524e9d977bb6bee207f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
