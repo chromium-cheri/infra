@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3701c776_ee2c506b",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-04T03:20:22Z",
+      "side": 1,
+      "message": "do you need to change the ordering as well?",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "d0a71d70596dce09c79d5116e6e4cb7aa2a84dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e4d8fdf_8ef4c431",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-04T03:20:22Z",
+      "side": 1,
+      "message": "should you also check that the example failure matches the created failure association rule by executing it?",
+      "revId": "d0a71d70596dce09c79d5116e6e4cb7aa2a84dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e5bdf6_4bd13a32",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugclusters/updater.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-04T03:20:22Z",
+      "side": 1,
+      "message": "update comment?",
+      "range": {
+        "startLine": 265,
+        "startChar": 13,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "d0a71d70596dce09c79d5116e6e4cb7aa2a84dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
