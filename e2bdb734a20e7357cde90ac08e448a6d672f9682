@@ -16,6 +16,24 @@
       "message": "probably @state for this\n\n(@property exposes it as an attribute on the HTML tag, which in this case we don\u0027t want)",
       "revId": "e2bdb734a20e7357cde90ac08e448a6d672f9682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c91514b_3ae88090",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bugs_table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-04T09:38:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe47bae_c9780f06",
+      "revId": "e2bdb734a20e7357cde90ac08e448a6d672f9682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
