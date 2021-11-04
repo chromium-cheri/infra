@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba422c57_4a3bd879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3dfdf2d4_8b50236b",
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74a81745_9c22455f",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-04T01:29:32Z",
       "side": 1,
       "message": "better to use multiple of https://docs.python.org/3/library/hashlib.html#hashlib.hash.block_size\n?",
+      "range": {
+        "startLine": 875,
+        "startChar": 37,
+        "endLine": 875,
+        "endChar": 41
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772ea4df_7e353cd5",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a81745_9c22455f",
       "range": {
         "startLine": 875,
         "startChar": 37,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd4293c_fa3376d8",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5bfd71f_b03d60df",
+      "range": {
+        "startLine": 980,
+        "startChar": 4,
+        "endLine": 980,
+        "endChar": 48
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec160b8_c9df3458",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-03T23:24:39Z",
       "side": 1,
       "message": "package",
+      "range": {
+        "startLine": 1002,
+        "startChar": 23,
+        "endLine": 1002,
+        "endChar": 31
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea62382_ec1f70f2",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec160b8_c9df3458",
       "range": {
         "startLine": 1002,
         "startChar": 23,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a46318_dd63f6cb",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fe483d_958596dd",
+      "range": {
+        "startLine": 1011,
+        "startChar": 2,
+        "endLine": 1012,
+        "endChar": 48
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1044e8c_00ffa757",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-11-03T23:24:39Z",
       "side": 1,
       "message": "this is not search",
+      "range": {
+        "startLine": 1015,
+        "startChar": 4,
+        "endLine": 1015,
+        "endChar": 19
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5770d16_ccda20d7",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Oops, sorry.",
+      "parentUuid": "c1044e8c_00ffa757",
       "range": {
         "startLine": 1015,
         "startChar": 4,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e837024_cd08ece4",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4e66ae_2a1c6aee",
+      "range": {
+        "startLine": 1029,
+        "startChar": 37,
+        "endLine": 1029,
+        "endChar": 43
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750d18eb_6a784376",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-11-03T23:24:39Z",
       "side": 1,
       "message": "is it the same kind of info as returned by upload_pkg? I think it would be better to use `pkg` here.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 62,
+        "endLine": 1218,
+        "endChar": 74
+      },
+      "revId": "7468e5724846736b1c4554178d09815e52a43a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2e08f1_a63392d5",
+        "filename": "build/build.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-04T06:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750d18eb_6a784376",
       "range": {
         "startLine": 1218,
         "startChar": 62,
