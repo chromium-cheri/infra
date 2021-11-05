@@ -54,15 +54,19 @@ const (
 
 	// This value represents the string accepted by commands such as
 	// dut-control for setting the cold-reset on a DUT to "on"
-	coldResetOnValue = "on"
+	resetOnValue = "on"
 
 	// This value represents the string accepted by commands such as
 	// dut-control for setting the cold-reset on a DUT to "offn"
-	coldResetOffValue = "off"
+	resetOffValue = "off"
 
 	// This command is accepted by servod, and is used to get, or set
 	// the value of cold_reset.
 	coldResetCmd = "cold_reset"
+
+	// This command is accepted by servod, and is used to get, or set
+	// the value of warm_reset.
+	warmResetCmd = "warm_reset"
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -308,19 +312,39 @@ func servoFirmwareNeedsUpdateExec(ctx context.Context, args *execs.RunArgs, acti
 // Verify that servo-micro/flex cable is connected, using the
 // cold-reset signal.
 func servoColdResetPinExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	res, err := ServodCallGet(ctx, args, coldResetCmd)
+	err := servoResetPinHelper(ctx, args, actionArgs, coldResetCmd)
 	if err != nil {
-		return errors.Annotate(err, "servo cold reset pin exec: could not obtain the value of cold reset from servod").Err()
+		return errors.Annotate(err, "servo cold reset pin exec").Err()
 	}
-	coldResetValue := res.Value.GetString_()
-	if coldResetValue == "" {
-		return errors.Reason("servo cold reset pin exec: the value returned for cold reset is empty").Err()
+	return nil
+}
+
+// Verify that servo-micro/flex cable is connected, using the
+// warm-reset signal.
+func servoWarmResetPinExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	err := servoResetPinHelper(ctx, args, actionArgs, warmResetCmd)
+	if err != nil {
+		return errors.Annotate(err, "servo warm reset pin exec").Err()
 	}
-	log.Debug(ctx, "Servo Cold Reset Pin Exec: cold reset value is %q.", coldResetValue)
-	if coldResetValue == coldResetOnValue {
-		res, err = ServodCallSet(ctx, args, coldResetCmd, coldResetOffValue)
+	return nil
+}
+
+// Verify that servo-micro/flex cable is connected, using the
+// warm-reset signal.
+func servoResetPinHelper(ctx context.Context, args *execs.RunArgs, actionArgs []string, resetCmd string) error {
+	res, err := ServodCallGet(ctx, args, resetCmd)
+	if err != nil {
+		return errors.Annotate(err, "servo reset pin helper: could not obtain the value of %q from servod", resetCmd).Err()
+	}
+	resetValue := res.Value.GetString_()
+	if resetValue == "" {
+		return errors.Reason("servo reset pin helper: the value returned for %q is empty", resetCmd).Err()
+	}
+	log.Debug(ctx, "Servo Reset Pin Helper: %q value is %q.", resetCmd, resetValue)
+	if resetValue == resetOnValue {
+		res, err = ServodCallSet(ctx, args, resetCmd, resetOffValue)
 		if err != nil {
-			return errors.Annotate(err, "servo cold reset pin exec: could not set cold_reset to off").Err()
+			return errors.Annotate(err, "servo reset pin helepr: could not set %q to off", resetCmd).Err()
 		}
 	}
 	return nil
@@ -337,4 +361,5 @@ func init() {
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
 	execs.Register("servo_cold_reset_pin", servoColdResetPinExec)
+	execs.Register("servo_warm_reset_pin", servoWarmResetPinExec)
 }

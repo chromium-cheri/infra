@@ -536,9 +536,6 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
-				"servo_warm_reset_pin": {
-					"exec_name":"sample_pass"
-				},
 				"dut_has_cros_ec": {
 					"exec_name":"sample_pass"
 				},
