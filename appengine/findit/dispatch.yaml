@@ -2,12 +2,6 @@ dispatch:
   - url: "*/robots.txt"
     module: default
 
-  - url: "*/coverage/task/feature-coverage*"
-    module: code-coverage-feature-coverage-worker
-
-  - url: "*/coverage/cron/*"
-    module: code-coverage-backend
-
   - url: "*/coverage/task/*"
     module: code-coverage-backend
 
@@ -38,6 +32,11 @@ dispatch:
   - url: "*/waterfall/*"
     module: frontend
 
+  - url: "*/coverage/task/feature-coverage*"
+    module: code-coverage-feature-coverage-worker
+
+  - url: "*/coverage/cron/*"
+    module: code-coverage-backend
   # With the current chops url schema /p/PROJECT/feature, we can't always add a
   # routing rule for each new project, because the limit of routing rule is 20.
   # https://cloud.google.com/appengine/docs/standard/python/reference/dispatch-yaml#limits
@@ -54,16 +53,7 @@ dispatch:
   #
   # If a change is needed, we can add a url redirection handler in the default
   # module, and register a (old_url_regex, new_url_pattern) there.
-  - url: "*/p/chromium/coverage*"
-    module: code-coverage-frontend
-
-  - url: "*/p/fuchsia/coverage*"
-    module: code-coverage-frontend
-
-  - url: "*/p/openscreen/coverage*"
-    module: code-coverage-frontend
-
-  - url: "*/p/cros/coverage*"
+  - url: "*/coverage/p/*"
     module: code-coverage-frontend
 
   # TODO(crbug.com/924573): Remove once the migration is done.
