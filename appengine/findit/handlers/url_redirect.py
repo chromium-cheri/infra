@@ -23,8 +23,6 @@ _REDIRECTION_MAPPING = {
     'findit-for-me.appspot.com': {
         'hostname': 'analysis.chromium.org',
         'url-mappings': {
-            '/coverage':
-                '/p/chromium/coverage',
             '/flake/occurrences':
                 '/p/chromium/flake-portal/flakes/occurrences',
             '/flake/report':
