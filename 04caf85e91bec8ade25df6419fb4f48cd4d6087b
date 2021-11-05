@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae552465_23a56a3d",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-05T17:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa28dbe5_b78b2140",
+      "revId": "04caf85e91bec8ade25df6419fb4f48cd4d6087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1a94a3_4f7793c3",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-05T06:47:05Z",
       "side": 1,
       "message": "please annotate.",
+      "range": {
+        "startLine": 54,
+        "startChar": 14,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "04caf85e91bec8ade25df6419fb4f48cd4d6087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e4dcc4_f2ff09dd",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-05T17:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1a94a3_4f7793c3",
       "range": {
         "startLine": 54,
         "startChar": 14,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e963a4f_0dd13226",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-05T17:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c4a4107_1a11bda0",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "04caf85e91bec8ade25df6419fb4f48cd4d6087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6874eb5e_87c9c9fd",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86934d63_8ba74d13",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-05T17:47:45Z",
+      "side": 1,
+      "message": "I need to allow backfilling.",
+      "parentUuid": "6874eb5e_87c9c9fd",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 78
+      },
+      "revId": "04caf85e91bec8ade25df6419fb4f48cd4d6087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6a5287_0aac1702",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-11-05T06:47:05Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "04caf85e91bec8ade25df6419fb4f48cd4d6087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b13e4c_089b1389",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-05T17:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe6a5287_0aac1702",
       "range": {
         "startLine": 88,
         "startChar": 14,
