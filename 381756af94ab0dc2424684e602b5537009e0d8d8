@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27582de2_22f8b0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-05T02:14:12Z",
+      "side": 1,
+      "message": "Otabek, this is the CL for warm_reset.\n\nI have not yet tested this, as well as the cold_reset CL. I thought to first complete these changes since the code change is very similar.\n\nI will revisit the proxy issue for accessing servod, and will test these CLs next. ",
+      "revId": "381756af94ab0dc2424684e602b5537009e0d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
