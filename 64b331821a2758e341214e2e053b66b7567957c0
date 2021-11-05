@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb75468d_ecf29df1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-05T01:06:01Z",
+      "side": 1,
+      "message": "Otabek, this commit is ready - however during testing I discovered that connection to servod using xmlrpc does not work (looks like similar to the proxy issues for which we use the work around).\n\nFor the same reason, even the servod_echo action does not work. \n\nI will solve that problem and complete the testing. I thought I should send this over to you as a WIP for now. ",
+      "revId": "64b331821a2758e341214e2e053b66b7567957c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
