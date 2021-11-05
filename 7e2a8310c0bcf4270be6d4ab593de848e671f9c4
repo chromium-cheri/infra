@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a543fd12_e08dd30a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-05T06:38:55Z",
+      "side": 1,
+      "message": "i think it has to be \n```\ndefer fund(){ ....}()\n```\n\ni think you forgot last parentheses after function",
+      "revId": "7e2a8310c0bcf4270be6d4ab593de848e671f9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
