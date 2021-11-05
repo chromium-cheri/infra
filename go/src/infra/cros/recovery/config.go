@@ -545,9 +545,6 @@ const defaultConfig = `
 				"reboot":{
 					"exec_name":"sample_pass"
 				},
-				"servo_cold_reset_pin": {
-					"exec_name":"sample_pass"
-				},
 				"servod_read_servo_type": {
 					"exec_name":"sample_pass"
 				},
