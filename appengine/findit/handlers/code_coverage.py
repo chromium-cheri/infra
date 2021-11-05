@@ -60,7 +60,7 @@ _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
 _SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 
 # The regex to extract the luci project name from the url path.
-_LUCI_PROJECT_REGEX = re.compile(r'^/p/(.+)/coverage.*')
+_LUCI_PROJECT_REGEX = re.compile(r'^/coverage/p/(.+)')
 
 
 def _GetAllowedGitilesConfigs():
@@ -1389,7 +1389,7 @@ class ServeCodeCoverageData(BaseHandler):
 
     def _GetLuciProject(path):
       match = _LUCI_PROJECT_REGEX.match(path)
-      return match.group(1) if match else None
+      return match.group(1).split('/')[0] if match else None
 
     luci_project = _GetLuciProject(self.request.path)
     if not luci_project:
