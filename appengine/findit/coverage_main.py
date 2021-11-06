@@ -8,12 +8,13 @@ import gae_ts_mon
 
 from gae_libs import appengine_util
 
-from handlers import code_coverage
+from handlers import code_coverage_monolith
+from handlers.code_coverage import update_postsubmit_report
 
 # Feaure coverage worker module.
 feature_coverage_worker_handler_mappings = [
     ('.*/coverage/task/feature-coverage.*',
-     code_coverage.ExportFeatureCoverageMetrics),
+     code_coverage_monolith.ExportFeatureCoverageMetrics),
 ]
 feature_coverage_worker_application = webapp2.WSGIApplication(
     feature_coverage_worker_handler_mappings, debug=False)
@@ -23,22 +24,24 @@ if appengine_util.IsInProductionApp():
 
 # "code-coverage-backend" module.
 code_coverage_backend_handler_mappings = [
-    ('.*/coverage/task/fetch-source-file', code_coverage.FetchSourceFile),
-    ('.*/coverage/task/process-data/.*', code_coverage.ProcessCodeCoverageData),
+    ('.*/coverage/task/fetch-source-file',
+     code_coverage_monolith.FetchSourceFile),
+    ('.*/coverage/task/process-data/.*',
+     code_coverage_monolith.ProcessCodeCoverageData),
     ('.*/coverage/cron/files-absolute-coverage',
-     code_coverage.ExportFilesAbsoluteCoverageMetricsCron),
+     code_coverage_monolith.ExportFilesAbsoluteCoverageMetricsCron),
     ('.*/coverage/task/files-absolute-coverage',
-     code_coverage.ExportFilesAbsoluteCoverageMetrics),
+     code_coverage_monolith.ExportFilesAbsoluteCoverageMetrics),
     ('.*/coverage/cron/all-feature-coverage',
-     code_coverage.ExportAllFeatureCoverageMetricsCron),
+     code_coverage_monolith.ExportAllFeatureCoverageMetricsCron),
     ('.*/coverage/task/all-feature-coverage',
-     code_coverage.ExportAllFeatureCoverageMetrics),
+     code_coverage_monolith.ExportAllFeatureCoverageMetrics),
     ('.*/coverage/cron/referenced-coverage',
-     code_coverage.CreateReferencedCoverageMetricsCron),
+     code_coverage_monolith.CreateReferencedCoverageMetricsCron),
     ('.*/coverage/task/referenced-coverage',
-     code_coverage.CreateReferencedCoverageMetrics),
+     code_coverage_monolith.CreateReferencedCoverageMetrics),
     ('.*/coverage/task/postsubmit-report/update',
-     code_coverage.UpdatePostsubmitReport),
+     update_postsubmit_report.UpdatePostsubmitReport),
 ]
 code_coverage_backend_web_application = webapp2.WSGIApplication(
     code_coverage_backend_handler_mappings, debug=False)
@@ -48,14 +51,15 @@ if appengine_util.IsInProductionApp():
 # "code-coverage-frontend" module.
 code_coverage_frontend_handler_mappings = [
     # TODO(crbug.com/924573): Migrate to '.*/coverage/api/coverage-data'.
-    ('/coverage/api/coverage-data', code_coverage.ServeCodeCoverageData),
+    ('/coverage/api/coverage-data', code_coverage_monolith.ServeCodeCoverageData
+    ),
     # These mappings are separated so that ts_mon data (e.g. latency) is
     # groupable by view. (instead of a single entry like .*/coverage.*)
-    ('.*/coverage', code_coverage.ServeCodeCoverageData),
-    ('.*/coverage/referenced', code_coverage.ServeCodeCoverageData),
-    ('.*/coverage/component', code_coverage.ServeCodeCoverageData),
-    ('.*/coverage/dir', code_coverage.ServeCodeCoverageData),
-    ('.*/coverage/file', code_coverage.ServeCodeCoverageData),
+    ('.*/coverage', code_coverage_monolith.ServeCodeCoverageData),
+    ('.*/coverage/referenced', code_coverage_monolith.ServeCodeCoverageData),
+    ('.*/coverage/component', code_coverage_monolith.ServeCodeCoverageData),
+    ('.*/coverage/dir', code_coverage_monolith.ServeCodeCoverageData),
+    ('.*/coverage/file', code_coverage_monolith.ServeCodeCoverageData),
 ]
 code_coverage_frontend_web_application = webapp2.WSGIApplication(
     code_coverage_frontend_handler_mappings, debug=False)
