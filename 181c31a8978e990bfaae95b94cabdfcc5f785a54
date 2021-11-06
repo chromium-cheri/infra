@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01f95ba_dbb5beca",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-06T00:15:29Z",
+      "side": 1,
+      "message": "This was plain text stored in chromite another non-internal repo. \n\nAdditional verification will need to happen to make sure it\u0027s on our rubik bots. I signed into the bot that this builder would run on but was locked out of that directory.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "181c31a8978e990bfaae95b94cabdfcc5f785a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
