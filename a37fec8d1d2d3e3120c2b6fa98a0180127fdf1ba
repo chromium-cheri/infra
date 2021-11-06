@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f410577_e5dbf95c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:10:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a37fec8d1d2d3e3120c2b6fa98a0180127fdf1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2d239d_f8d0e171",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:10:07Z",
+      "side": 1,
+      "message": "Please remove trailing space.",
+      "range": {
+        "startLine": 36,
+        "startChar": 52,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "a37fec8d1d2d3e3120c2b6fa98a0180127fdf1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
