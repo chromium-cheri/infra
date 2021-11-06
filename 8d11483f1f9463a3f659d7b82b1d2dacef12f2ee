@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aad5071_28f48120",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "exec?",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ad4da1_743567d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "could i ask to add test for that.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2819dc_dddecdd3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "there is can be more args you just need check if you have the one you need.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f778ac4_28ee640b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "please check if the state is present\n```\nv, ok:\u003d map[\"key\"]\nif !ok {\n   panic()\n}\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66c16d0_bac4a27c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "please add trim as well to avoid empty strings or something like that.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcc862c_d1045c7e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_state_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-06T00:08:01Z",
+      "side": 1,
+      "message": "please print previous state to the log",
+      "revId": "8d11483f1f9463a3f659d7b82b1d2dacef12f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
