@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55ba90c_48e3bdd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:02:00Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "c3f0367e3fde32c30c759186236a9d9d29929133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bcb7de_b93af3df",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:02:00Z",
+      "side": 1,
+      "message": "nit: This could be \"[^/]\" to match non \"/\" characters. Then we don\u0027t need to split by \"/\" in matched result,",
+      "range": {
+        "startLine": 63,
+        "startChar": 49,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "c3f0367e3fde32c30c759186236a9d9d29929133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1993a459_88521e32",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:02:00Z",
+      "side": 1,
+      "message": "Can we use clearer logging? e.g. \n```\n\u0027luci_project\u003d%s\u0027, luci_project\n```",
+      "range": {
+        "startLine": 1404,
+        "startChar": 17,
+        "endLine": 1404,
+        "endChar": 29
+      },
+      "revId": "c3f0367e3fde32c30c759186236a9d9d29929133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ed1d1a_ce956f30",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-06T06:02:00Z",
+      "side": 1,
+      "message": "Is this duplicated? It looks |luci_project| is not changed.",
+      "range": {
+        "startLine": 1646,
+        "startChar": 0,
+        "endLine": 1646,
+        "endChar": 30
+      },
+      "revId": "c3f0367e3fde32c30c759186236a9d9d29929133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
