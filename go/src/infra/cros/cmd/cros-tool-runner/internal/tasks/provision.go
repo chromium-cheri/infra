@@ -30,34 +30,22 @@ import (
 	"infra/cros/cmd/cros-tool-runner/internal/provision"
 )
 
-// Run executes the provisioning for requested devices.
-func Run(authOpts auth.Options) *subcommands.Command {
+// Provision executes the provisioning for requested devices.
+func Provision(authOpts auth.Options) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: "run [-in-json in_path.json] [-out-json out_path.json]",
+		UsageLine: "provision -input input.json -output output.json",
 		ShortDesc: "Run provisioning for ChromeOS devices",
 		LongDesc: `Run provisioning for ChromeOS devices
 
 Tool used to perfrom provisioning OS, components and FW to ChromeOS device specified by ProvisionState.
-
-Supporting two ways to execute provisioning.
-1) Provide ProvisionCliInput as jsonproto structure in JSON file. (provision_cli.proto)
-	Usage: cros-tool-runner run -in-json your_in.json -out-json your_out.json
-2) Provide all required detail in command line interface.
-	Usage: cros-tool-runner run -dut-name your_device_name -cros chrome_os_dir_path [-prevent-reboot] [-dut-service-docker-image repo:tag] [-provision-service-docker-image repo:tag]
 `,
 		CommandRun: func() subcommands.CommandRun {
 			c := &runCmd{}
 			c.authFlags.Register(&c.Flags, authOpts)
 			// Used to provide input by files.
-			c.Flags.StringVar(&c.inputPath, "in-json", "", "Path that contains JSON file. Used together with '-out-json'.")
-			c.Flags.StringVar(&c.outputPath, "out-json", "", "Path that will contain JSON file. Used together with '-in-json'.")
-
-			// Used to provide by manually.
-			c.Flags.StringVar(&c.dutName, "dut-name", "", "Name of provisioning device.")
-			c.Flags.StringVar(&c.crosImagePath, "cros", "", "Path for system image directory.")
-			c.Flags.BoolVar(&c.preventReboot, "prevent-reboot", false, "Prevent reboot during install system image.")
-			c.Flags.StringVar(&c.dutServiceDockerImage, "dut-service-docker-image", "", "The name of dut-service docker image. Example: 'gcr.io/chromeos-bot/dutserver:your_version'.")
-			c.Flags.StringVar(&c.provisionServiceDockerImage, "provision-service-docker-image", "", "The name of provision-service docker image. Example: 'gcr.io/chromeos-bot/provisionserver:your_version'.")
+			c.Flags.StringVar(&c.inputPath, "input", "", "Path that contains JSON file")
+			c.Flags.StringVar(&c.outputPath, "output", "", "Path that will contain JSON file. Used together with '-in-json'.")
+			c.Flags.StringVar(&c.outputPath, "images", "", "Path that will contain JSON file. Used together with '-in-json'.")
 			return c
 		},
 	}
