@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ddc3e5_0e90b6b3",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:34:24Z",
+      "side": 1,
+      "message": "Ignore, I didn\u0027t see the other file which has a stub for this method.",
+      "parentUuid": "6e5b3019_7d431735",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60f9d1c_472a2c61",
