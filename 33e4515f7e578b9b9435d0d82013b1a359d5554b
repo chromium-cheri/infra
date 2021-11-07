@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc8e832_3febaf2b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "This seems a bit excessive... at 2MB per batch, this is saying you will have up to 250 batches in memory. This is probably more than is useful for smoothing the production and consumption of batches. I don\u0027t think it should be a goal to exhaust all of the available instance memory.\n\nAlso note that each AppEngine instance will receive up to 10 concurrent requests, so you can have ten times this 500 MB limit being used at once:\nhttps://cloud.google.com/appengine/docs/standard/go/config/appref#max_concurrent_requests\nI think a limit of 10-20MB should be sufficient (?)",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbb4bd6_67ce149c",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "nit/naming: maybe just Options (the package is already about a BigQuery export, so that part seems redundant.)",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100b51d7_1471fe35",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "clar: does this need to be public?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 9
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625180ef_632002f5",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "optional: consider dropping the pointer (given this should never be nil?)",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5b3019_7d431735",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "Move this call to the next CL, so that the code will compile if you land this CL. (?)",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60f9d1c_472a2c61",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/schema.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-07T23:33:12Z",
+      "side": 1,
+      "message": "clar: How did you determine these fields (and this order?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
