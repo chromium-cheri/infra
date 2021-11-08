@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb3cdfa_1133e769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-08T20:29:35Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "5a877ae514f813a990c962f460b1483a07c48bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623dc391_f6426d78",
+        "filename": "go/src/infra/cros/cmd/labpack/internal/steps/steps.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-08T20:29:35Z",
+      "side": 1,
+      "message": "i think you need update it to new path. simple way to run generate and see if it generated to right place",
+      "range": {
+        "startLine": 9,
+        "startChar": 21,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "5a877ae514f813a990c962f460b1483a07c48bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
