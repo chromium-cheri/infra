@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2443f6_1e7ee0ad",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T22:12:18Z",
+      "side": 1,
+      "message": "note that buildbucket is assuming a pretty accurate server-controlled (i.e. always adheres to ntp) clock for its use of this trick. If you\u0027re getting timestamps from an outside clock, you\u0027ll have to make sure that outside source is always producing sensible data.",
+      "range": {
+        "startLine": 42,
+        "startChar": 58,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe1c1e5_ca269687",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T22:12:18Z",
+      "side": 1,
+      "message": "FYI, https://go.chromium.org/luci/common/clock exists to make time mostly-testable in Go programs.",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6236baa8_3fe06634",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T22:12:18Z",
+      "side": 1,
+      "message": "holy dang, that\u0027s a lot of bits... if you\u0027ve actually got nanosecond precision timestamps coming in then I would guess that you don\u0027t need that much disambiguation here...",
+      "range": {
+        "startLine": 158,
+        "startChar": 85,
+        "endLine": 158,
+        "endChar": 89
+      },
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f792d07b_c8a619b0",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T22:12:18Z",
+      "side": 1,
+      "message": "Note that `uuid.UUID()` probably uses crypto-rand under the hood, which can definitely run out of entropy and will produce errors, depending on the rate of entity creation here. I recommend using math-rand (specifically\nhttps://go.chromium.org/luci/common/data/rand/mathrand for testability) and then using a transaction to do a Get\u0026\u0026Put to guarantee uniqueness.",
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
