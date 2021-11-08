@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19ea00c_fd43c7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-08T22:01:49Z",
+      "side": 1,
+      "message": "Hey folks, this CL does not work yet (I am trying to figure out how the mock LUCI auth works for the unit test). I also have not commented everything that I should comment. For context, a lot of this code is copied from Skylab Swarming Worker.\n\nPlease keep this in mind if you review this CL before I remove the WIP tag. Thank you.",
+      "revId": "3c5994ef91fbf2909bfd10f44e1cf96e37f2ce6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
