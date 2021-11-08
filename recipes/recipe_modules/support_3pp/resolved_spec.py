@@ -302,13 +302,35 @@ class ResolvedSpec(object):
 
     # self < other if other depends on self, OR
     #              if other uses self as a tool
-    if self in other.all_possible_deps_and_tools:
+    if self in other.all_possible_deps_and_tools:  # pragma: no cover
       return -1
 
     # self > other if self depends on other, OR
     #              if self uses other as a tool
-    if other in self.all_possible_deps_and_tools:
+    if other in self.all_possible_deps_and_tools:  # pragma: no cover
       return 1
 
     # Otherwise sort by #deps and package name.
-    return past_cmp(self._sort_tuple, other._sort_tuple)
+    return past_cmp(self._sort_tuple, other._sort_tuple)  # pragma: no cover
+
+  # Python 3 versions of the above.
+  def __eq__(self, other):  # pragma: no cover
+    return self.__cmp__(other) == 0
+
+  def __ne__(self, other):  # pragma: no cover
+    return self.__cmp__(other) != 0
+
+  def __lt__(self, other):  # pragma: no cover
+    return self.__cmp__(other) < 0
+
+  def __le__(self, other):  # pragma: no cover
+    return self.__cmp__(other) <= 0
+
+  def __gt__(self, other):  # pragma: no cover
+    return self.__cmp__(other) > 0
+
+  def __ge__(self, other):  # pragma: no cover
+    return self.__cmp__(other) >= 0
+
+  def __hash__(self):  # pragma: no cover
+    return hash(self._sort_tuple)
