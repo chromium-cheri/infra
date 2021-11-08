@@ -78,4 +78,10 @@ message Action {
 
   // The client version is the version of the entity creating the Action entry, e.g. "0.0.1".
   string version = 13;
+
+  // The mode is the version that the client is running in (e.g. "local").
+  string mode = 14;
+
+  // ClientRunningInProd is true if and only if the client that produced this event is the production version. Note that non-production clients can still run against production DUTs.
+  bool clientRunningInProd = 15;
 }
