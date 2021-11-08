@@ -14,7 +14,7 @@ class UpdatePostsubmitReport(BaseHandler):
   def HandlePost(self):
     luci_project = self.request.get('luci_project')
     platform = self.request.get('platform')
-    platform_info_map = utils.GetPostsubmitPlatformInfoMap(luci_project)
+    platform_info_map = utils._GetPostsubmitPlatformInfoMap(luci_project)
     if platform not in platform_info_map:
       return BaseHandler.CreateError('Platform: %s is not supported' % platform,
                                      400)
