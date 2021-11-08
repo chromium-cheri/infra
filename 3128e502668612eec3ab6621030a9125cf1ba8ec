@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf53a5fa_85d067db",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-08T22:31:01Z",
+      "side": 1,
+      "message": "Addressing in separate CL: https://chromium-review.googlesource.com/c/infra/infra/+/3268863.\n\nAlso, as it currently stands, the exact meaning of the timestamp is inconsistent.\n\nFor things that have a creation time (actions), I use the creation time. For things that don\u0027t have the creation time (observations), I use the ingestion time.\n\nI don\u0027t trust the creation time to be completely accurate since it is reported by the client.\n\nWould it be best to remove that inconsistency and just always use the ingestion time?",
+      "parentUuid": "6236baa8_3fe06634",
+      "range": {
+        "startLine": 158,
+        "startChar": 85,
+        "endLine": 158,
+        "endChar": 89
+      },
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f792d07b_c8a619b0",
         "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
         "patchSetId": 7
@@ -83,6 +107,24 @@
       "writtenOn": "2021-11-08T22:12:18Z",
       "side": 1,
       "message": "Note that `uuid.UUID()` probably uses crypto-rand under the hood, which can definitely run out of entropy and will produce errors, depending on the rate of entity creation here. I recommend using math-rand (specifically\nhttps://go.chromium.org/luci/common/data/rand/mathrand for testability) and then using a transaction to do a Get\u0026\u0026Put to guarantee uniqueness.",
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45956d1f_4adbf4e1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-08T22:31:01Z",
+      "side": 1,
+      "message": "Addressing in separate CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3268863",
+      "parentUuid": "f792d07b_c8a619b0",
       "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
