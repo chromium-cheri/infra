@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ca802e_02e0a4e1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-08T23:17:00Z",
+      "side": 1,
+      "message": "Ah okay, I\u0027m mostly treating the ID as an index that I get for free (but can\u0027t change after the record is created). Most of the queries I can perform against Karte that are interesting will use the end_time (which is related to the create_time by the fact that an event has a maximum lifetime that was we just assume up front). I think, based on these factors, it makes sense to set up the ID this way.",
+      "parentUuid": "4d2443f6_1e7ee0ad",
+      "range": {
+        "startLine": 42,
+        "startChar": 58,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "3128e502668612eec3ab6621030a9125cf1ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe1c1e5_ca269687",
