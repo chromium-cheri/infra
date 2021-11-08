@@ -83,6 +83,13 @@
           <ul>
             <template is="dom-repeat" items="[[extension.reason.tests]]" as="test" sort="_sortTests">
               <li id="test_results">
+                <button id="copy-disable-command"
+                        on-tap$="[[_copyDisableCommandToClipboard(test.test_name)]]"
+                        alt="Disable this test"
+                        title="Copy a command to run from the root of a chromium/src checkout to disable this test.">
+                  <iron-icon class="copy-disable-command-icon" icon="copy" />
+                  Disable<sup>BETA</sup>
+                </button>
                 <a target="_blank" href$="[[_linkForTest(extension.reason, test.test_name)]]">
                   [[test.test_name]]
                 </a>
