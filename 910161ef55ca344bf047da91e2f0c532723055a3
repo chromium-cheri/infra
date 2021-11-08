@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0bed49_ea5f8e41",
+        "filename": "appengine/findit/handlers/code_coverage/fetch_source_file.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-08T05:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1bc956_d6ca8d66",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "910161ef55ca344bf047da91e2f0c532723055a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d14e92e_a0867d3c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-08T00:45:06Z",
       "side": 1,
       "message": "I don\u0027t see cloudstorage being imported in this file, does this even work? Have you tested on staging?",
+      "range": {
+        "startLine": 140,
+        "startChar": 7,
+        "endLine": 140,
+        "endChar": 19
+      },
+      "revId": "910161ef55ca344bf047da91e2f0c532723055a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81dbb82_6146ec6a",
+        "filename": "appengine/findit/handlers/code_coverage/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-08T05:31:22Z",
+      "side": 1,
+      "message": "fixed and tested",
+      "parentUuid": "9d14e92e_a0867d3c",
       "range": {
         "startLine": 140,
         "startChar": 7,
