@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f628c23_2f9f119e",
+        "filename": "appengine/findit/handlers/code_coverage/update_postsubmit_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2021-11-08T00:54:41Z",
+      "side": 1,
+      "message": "should be made public.",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "8491a13eeab3be5bb8c83d078370db0c308ee338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
