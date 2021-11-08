@@ -1,5 +1,6 @@
 .PHONY: labpack
 labpack:
+	go test ./...
 	go build -o labpack -- .
 
 .PHONY: test
