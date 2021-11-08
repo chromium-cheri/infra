@@ -13,6 +13,7 @@ import (
 	"bytes"
 	"context"
 	b64 "encoding/base64"
+	"flag"
 	"fmt"
 	"io"
 	"log"
@@ -37,6 +38,16 @@ import (
 // LuciexeProtocolPassthru should always be set to false in checked-in code.
 // Only set it to true for development purposes.
 const LuciexeProtocolPassthru = false
+
+type args struct {
+	logdogAnnotationURL string
+}
+
+func parseArgs() *args {
+	a := &args{}
+	flag.StringVar(&a.logdogAnnotationURL, "logdog-annotation-url", "", "LogDog annotation URL, of the form lodgod://HOST/PROJECT/PREFIX/+/annotations")
+	return a
+}
 
 func main() {
 	log.SetPrefix(fmt.Sprintf("%s: ", filepath.Base(os.Args[0])))
