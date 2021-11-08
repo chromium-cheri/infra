@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3adbc8c6_adc156bb",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-08T22:43:58Z",
+      "side": 1,
+      "message": "If you have 500MB of data to shift in 10 minutes, I am sceptical that keeping it all in memory will make it meaningfully faster than keeping only 10%. Ultimately buffering exists only to smooth flow -- the bottleneck will come either from the producing or consuming end.\n\nAssuming flow of 10MB/s and write/RPC latency of 5s, 50MB of buffering should be sufficient. Under these assumptions, the job would finish in less than a minute -- and I understand our deadline is hourly?\n\nWhat performance did you see at 10-20MB? What if we try another limit, like 50MB?",
+      "parentUuid": "ec1b91ce_650ce132",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9dbb4bd6_67ce149c",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
         "patchSetId": 7
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "I talked with cassiez@ separately and this is what she requested.\n\nSpecifically we partition the table by day, so clustering by partition_time  will allow more finely grained sorting. As for \"realm\", \"test_id\", \"variant_hash\", they are the keys of test variants.",
       "parentUuid": "d60f9d1c_472a2c61",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 72
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efee87f_63c5d97b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/schema.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-08T22:43:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "547a2c61_c7885c37",
       "range": {
         "startLine": 38,
         "startChar": 20,
