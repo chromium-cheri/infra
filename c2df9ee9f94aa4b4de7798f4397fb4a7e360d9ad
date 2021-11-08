@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476d2fe8_12d0dc64",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-08T23:27:27Z",
+      "side": 1,
+      "message": "yep, it is - this steals a bit of crypo randomness to seed the internal math/rand instance. Golang itself doesn\u0027t seed math/rand at all (see top of doc https://pkg.go.dev/math/rand).",
+      "revId": "c2df9ee9f94aa4b4de7798f4397fb4a7e360d9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
