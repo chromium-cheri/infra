@@ -491,6 +491,9 @@ SPECS.update({
             '4.6.3',
             env={
                 'CFLAGS': '-O2 -g -fPIC',
+                # This is necessary to prevent the build system from forcing
+                # x86_64 on Mac.
+                'LDFLAGS': '',
                 'STATIC_DEPS': 'true',
                 'LIBXML2_VERSION': '2.9.10',
                 'LIBXSLT_VERSION': '1.1.34',
@@ -1595,6 +1598,7 @@ SPECS.update({
                 'windows-x86', 'windows-x86-py3', 'windows-x64',
                 'windows-x64-py3'
             ],
+            patch_version='chromium.1',
         ),
     )
 })
