@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7f974c_e97b31c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-11-08T22:40:42Z",
+      "side": 1,
+      "message": "I have two nit comment. Please take a look. Thanks.",
+      "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95a33f3_3fdd2abb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-11-08T22:40:42Z",
+      "side": 1,
+      "message": "createDutService should not be in provision.go. Probably we should put it in go/src/infra/cros/cmd/cros-tool-runner/internal/dutservice/dut.go\n\nIf you don\u0027t want to mve it in this CL, please add a To-Do in comment and I will take care of it in b/199935172. thanks.",
+      "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3f0923_7dca3851",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-11-08T22:40:42Z",
+      "side": 1,
+      "message": "Please add a TODO comment here, and I will move to somewhere all service can use when I work on b/199935172. Thanks.",
+      "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
