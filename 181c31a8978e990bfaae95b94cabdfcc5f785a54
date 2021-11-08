@@ -46,6 +46,30 @@
       },
       "revId": "181c31a8978e990bfaae95b94cabdfcc5f785a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c57f0e_0328c1dd",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-08T17:31:35Z",
+      "side": 1,
+      "message": "Ahh ok that makes sense. Thanks for checking that!",
+      "parentUuid": "a726ba9e_236019bc",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "181c31a8978e990bfaae95b94cabdfcc5f785a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
