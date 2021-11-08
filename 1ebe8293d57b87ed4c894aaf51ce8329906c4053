@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b416afc_d6f83df0",
+        "filename": "go/src/infra/cmd/package_index/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-11-08T21:57:58Z",
+      "side": 1,
+      "message": "could this be an array instead?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "1ebe8293d57b87ed4c894aaf51ce8329906c4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
