@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4c9505_806f2c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T20:33:26Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is needed by https://chromium-review.googlesource.com/c/infra/infra/+/3267107.\nPlease prioritize reviewing this CL, since I\u0027d like to land this and let it run before bq export to get the PreviousStatus field polulated.",
+      "revId": "53e6406fa92ee94b9f1fe06d162903c6a5d4df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
