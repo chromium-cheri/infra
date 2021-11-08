@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ba3ea8_0f36b482",
+        "filename": "appengine/findit/findit_v2/services/gerrit_actions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T23:33:55Z",
+      "side": 1,
+      "message": "Should here be \"change_id\" as well?",
+      "range": {
+        "startLine": 85,
+        "startChar": 58,
+        "endLine": 85,
+        "endChar": 74
+      },
+      "revId": "a862365d52bf4c432dbe4fb4f7cb61efcbb7b823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
