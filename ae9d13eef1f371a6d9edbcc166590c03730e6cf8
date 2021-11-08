@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1603b89_21d3c0dd",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-08T20:37:50Z",
+      "side": 1,
+      "message": "do we have option to set it somehow based on input? like\n```\nlabpack localexe and then it can be diff parts\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "ae9d13eef1f371a6d9edbcc166590c03730e6cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d67a917_67985453",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-08T20:37:50Z",
+      "side": 1,
+      "message": "input expect some data. please look to internalRun()\n\nif that is just introduce switch then let keep the code of switch and fail when use local.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "ae9d13eef1f371a6d9edbcc166590c03730e6cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
