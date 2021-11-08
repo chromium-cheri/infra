@@ -22,6 +22,30 @@
       },
       "revId": "f69ea9aab316be93958db14f0e57b72cd402e7cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea6bd3e_b713bc24",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-08T21:58:17Z",
+      "side": 1,
+      "message": "I don\u0027t expect this function being called at all without the self._key being set. We cannot upload an output without pinning the sources and generating the key. I\u0027ve added a return statement to return None. But it\u0027s currently not covered by any tests as this is not in possible failure path due to the nature of the execution.",
+      "parentUuid": "89f79234_af9879d6",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "f69ea9aab316be93958db14f0e57b72cd402e7cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
