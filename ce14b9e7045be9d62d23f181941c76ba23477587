@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45dd1ba_82932c20",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T22:48:19Z",
+      "side": 1,
+      "message": "Naming nit: maybe ruleIDs or something? I can only relate Idents to indentations, not identifiers.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e404d0_3f77a596",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T22:48:19Z",
+      "side": 1,
+      "message": "Move to the beginning of the file?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 41
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da6434e_aef64b89",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T22:48:19Z",
+      "side": 1,
+      "message": "spanner.NullBool?",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ea2245_ed669b8b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T22:48:19Z",
+      "side": 1,
+      "message": "spanner.NullTime?",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
