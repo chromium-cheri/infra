@@ -56,4 +56,15 @@ message Action {
 
   // This is the last time that the particular Karte record was updated on the Karte side.
   google.protobuf.Timestamp update_time = 11;
+
+  // The client is the name of the entity creating the Action entry, e.g. "paris".
+  string client = 12;
+
+  // The client version is the version of the entity creating the Action entry, e.g. "0.0.1".
+  string version = 13;
+
+  // Mode contains is the mode for the client that produced a given Karte record.
+  // The mode contains information on how the test was invoked and what environment it
+  // was run in.
+  string mode = 14;
 }
