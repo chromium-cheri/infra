@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac45f785_dc01f2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-08T22:56:30Z",
+      "side": 1,
+      "message": "Oops I lose track of this CL. Sorry for the delay in review.",
+      "revId": "e1c819cf25c796129d52a6bb0a59ee18a10302b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bdd9d9_6c01379f",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-11-08T22:56:30Z",
+      "side": 1,
+      "message": "nit-nit: If this is only used in test, can we just move it to main_test.go?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "e1c819cf25c796129d52a6bb0a59ee18a10302b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
