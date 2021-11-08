@@ -8,15 +8,16 @@
 <script src="bower_components/webcomponentsjs/webcomponents-loader.js"></script>
 
 <script>
-window.xsrfToken = '{{.XsrfToken}}';
+  window.xsrfToken = '{{.XsrfToken}}';
 
-function loadNonVulcanized() {
-  var link = document.createElement('link');
-  link.rel = 'import';
-  link.href = 'elements/som-app/som-app.html';
-  document.documentElement.appendChild(link);
-}
+  function loadNonVulcanized() {
+    var link = document.createElement('link');
+    link.rel = 'import';
+    link.href = 'elements/som-app/som-app.html';
+    document.documentElement.appendChild(link);
+  }
 </script>
+<script src="lit_elements/bundle.js"></script>
 <link rel="import" href="elements/som-app/som-app.vulcanized.html" onerror="loadNonVulcanized()">
 <style>
   html {
@@ -51,30 +52,34 @@ function loadNonVulcanized() {
 <som-app user="{{.User}}" trees-json="{{.Trees}}" logout-url="{{.LogoutUrl}}"></som-app>
 
 <script>
-  (function(i,s,o,g,r,a,m){i['CrDXObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-})(window,document,'script','https://storage.googleapis.com/chops-feedback/feedback.js','crdx');
+  (function (i, s, o, g, r, a, m) {
+    i['CrDXObject'] = r; i[r] = i[r] || function () {
+      (i[r].q = i[r].q || []).push(arguments)
+    }, a = s.createElement(o),
+      m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://storage.googleapis.com/chops-feedback/feedback.js', 'crdx');
 
-crdx('setFeedbackButtonLink', 'https://goto.google.com/som-bug');
+  crdx('setFeedbackButtonLink', 'https://goto.google.com/som-bug');
 
-{{if not .IsDevAppServer}}
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  { { if not.IsDevAppServer} }
+  (function (i, s, o, g, r, a, m) {
+    i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+      (i[r].q = i[r].q || []).push(arguments)
+    }, i[r].l = 1 * new Date(); a = s.createElement(o),
+      m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
 
   ga('create', '{{.AnalyticsID}}', 'auto');
   ga('send', 'pageview');
 
   // Track client-side navigations as individual page views.
-  window.addEventListener('location-changed', function() {
+  window.addEventListener('location-changed', function () {
     ga('set', 'page', window.location.pathname);
     ga('send', 'pageview');
   });
-{{else}}
-  let ga = function(i,s,o,g,r,a,m) {
+  { {else } }
+  let ga = function (i, s, o, g, r, a, m) {
     console.log('dev mode ga:', i, s, o, g, r, a, m);
   };
-{{end}}
+  { { end } }
 </script>

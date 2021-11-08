@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"io/ioutil"
 	"net/http"
 	"strings"
 
@@ -129,6 +130,26 @@ func indexPage(ctx *router.Context) {
 	if err != nil {
 		logging.Errorf(c, "while rendering index: %s", err)
 	}
+}
+
+func litBundle(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	bundle, err := ioutil.ReadFile("./lit_elements/bundle.js")
+	if err != nil {
+		logging.Errorf(c, "error reading lit_elements/bundle.js: %v", err)
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+	}
+	ctx.Writer.Write(bundle)
+}
+
+func litMap(ctx *router.Context) {
+	c, w := ctx.Context, ctx.Writer
+	bundle, err := ioutil.ReadFile("./lit_elements/bundle.js.map")
+	if err != nil {
+		logging.Errorf(c, "error reading lit_elements/bundle.js.map: %v", err)
+		errStatus(c, w, http.StatusInternalServerError, err.Error())
+	}
+	ctx.Writer.Write(bundle)
 }
 
 // base is the root of the middleware chain.
@@ -301,6 +322,8 @@ func init() {
 	r.GET("/_cron/annotations/refresh/", basemw, refreshAnnotationsHandler)
 	r.GET("/_cron/alerts/flush_old/", basemw, handler.FlushOldAlertsHandler)
 	r.POST("/_/clientmon", basemw, handler.PostClientMonHandler)
+	r.GET("/lit_elements/bundle.js", basemw, litBundle)
+	r.GET("/lit_elements/bundle.js.map", basemw, litMap)
 
 	// Ingore reqeuests from builder-alerts rather than 404.
 	r.GET("/alerts", standard.Base(), noopHandler)
@@ -319,6 +342,7 @@ func init() {
 	http.DefaultServeMux.Handle("/logos/", r)
 	http.DefaultServeMux.Handle("/alerts", r)
 	http.DefaultServeMux.Handle("/alertdiff/", r)
+	http.DefaultServeMux.Handle("/lit_elements/", r)
 
 	http.DefaultServeMux.Handle("/", rootRouter)
 }

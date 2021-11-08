@@ -14,16 +14,18 @@ node_deps:
 bower_deps: node_deps
 	npx bower install
 
-format:
-	clang-format -i elements/**/*.js -style=file
-
 lint:
 	polylint -i elements/som-app/som-app.html
 
-build: bower_deps
+typecheck: node_deps
+	npm run types
+
+build: bower_deps typecheck
+	npm run build
 	$(VULCANIZE_PATH) elements/som-app/som-app.html -o elements/som-app/som-app.vulcanized.html --inline-scripts
 
 clean:
+	rm lit_elements/bundle.js*
 	rm elements/som-app/som-app.vulcanized.html
 
 wct: bower_deps
