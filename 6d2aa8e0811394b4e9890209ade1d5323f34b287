@@ -16,6 +16,24 @@
       "message": "clock.Now(ctx) works too",
       "revId": "6d2aa8e0811394b4e9890209ade1d5323f34b287",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b8e6ac_b6d0bdf2",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-08T23:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c51eabc_4e80621d",
+      "revId": "6d2aa8e0811394b4e9890209ade1d5323f34b287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
