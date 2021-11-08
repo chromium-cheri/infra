@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77cc34e0_404f8093",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-08T23:38:52Z",
+      "side": 1,
+      "message": "I changed the buffer to be 200MB - as I mentioned I\u0027ll set the max_concurrent_requests of the bq export queue to be 1 so we\u0027ll never run 10 bq export tasks currently.\n\nAlso IIRC the task deadline is 10min.",
+      "parentUuid": "3adbc8c6_adc156bb",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "33e4515f7e578b9b9435d0d82013b1a359d5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9dbb4bd6_67ce149c",
         "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/export_rows.go",
         "patchSetId": 7
