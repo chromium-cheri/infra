@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12074e5e_23048705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-11-08T18:10:53Z",
+      "side": 1,
+      "message": "Updating the MySQL user to be monorail-mysql. I intend to submit after this week\u0027s deployment.",
+      "revId": "45d98175b042c5ea66e9cde99336334f75dd2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
