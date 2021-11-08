@@ -7,15 +7,16 @@ package algorithms
 import (
 	"encoding/hex"
 	"errors"
-	"time"
 
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms/failurereason"
+	"infra/appengine/weetbix/internal/clustering/algorithms/rulesalgorithm"
 	"infra/appengine/weetbix/internal/clustering/algorithms/testname"
+	"infra/appengine/weetbix/internal/clustering/rules/cache"
 )
 
-// Algorithm represents the interface that each clustering algorithm must
-// implement.
+// Algorithm represents the interface that each clustering algorithm
+// generating suggested clusters must implement.
 type Algorithm interface {
 	// Name returns the identifier of the clustering algorithm.
 	Name() string
@@ -24,7 +25,7 @@ type Algorithm interface {
 	// at most 16 bytes.
 	Cluster(failure *clustering.Failure) []byte
 	// FailureAssociationRule returns a failure association rule that
-	// captures the definition of cluster containing the given example.
+	// captures the definition of the cluster containing the given example.
 	FailureAssociationRule(example *clustering.Failure) string
 	// ClusterDescription returns a description of the cluster, for use when
 	// filing bugs, with the help of the given example failure.
@@ -41,35 +42,33 @@ type Algorithm interface {
 // (I.E. DO NOT simply delete "+ <myalgorithm>.AlgorithmVersion"
 // when deleting an algorithm without rolling its value (plus one)
 // into the constant.)
-const AlgorithmsVersion = 1 + failurereason.AlgorithmVersion + testname.AlgorithmVersion
+const AlgorithmsVersion = 1 + failurereason.AlgorithmVersion +
+	testname.AlgorithmVersion + rulesalgorithm.AlgorithmVersion
 
-// algorithms is the set of clustering algorithms known to Weetbix.
+// suggestingAlgorithms is the set of clustering algorithms used by
+// Weetbix to generate suggested clusters.
 // When this an algorithm is added or removed from the set,
 // or when an algorithm is updated, ensure the AlgorithmsVersion
 // above increments.
-var algorithms = []Algorithm{
+var suggestingAlgorithms = []Algorithm{
 	&failurereason.Algorithm{},
 	&testname.Algorithm{},
 }
 
-// ClusterResults represents the results of clustering test failures.
-type ClusterResults struct {
-	// RuleVersion is the version of failure association rules used
-	// to cluster test results. This is the Spanner commit timestamp
-	// of the most recent failure association rule used in clustering.
-	RuleVersion time.Time
-	// Clusters each test result is in, one slice of ClusterIDs
-	// for each test result.
-	Clusters [][]*clustering.ClusterID
-}
+// rulesAlgorithm is the rules-based clustering algorithm used by
+// Weetbix. When this algorithm is changed, ensure the AlgorithmsVersion
+// above increments.
+var rulesAlgorithm = rulesalgorithm.Algorithm{}
 
 // Cluster clusters the given test failures using all registered
-// clustering algorithms.
-func Cluster(failures []*clustering.Failure) *ClusterResults {
+// clustering algorithms and the specified set of failure association
+// rules.
+func Cluster(ruleset *cache.Ruleset, failures []*clustering.Failure) clustering.ClusterResults {
 	var result [][]*clustering.ClusterID
 	for _, f := range failures {
 		var ids []*clustering.ClusterID
-		for _, a := range algorithms {
+		// Suggested clusters.
+		for _, a := range suggestingAlgorithms {
 			id := a.Cluster(f)
 			if id == nil {
 				continue
@@ -79,25 +78,37 @@ func Cluster(failures []*clustering.Failure) *ClusterResults {
 				ID:        hex.EncodeToString(id),
 			})
 		}
+
+		// Rule-based clusters.
+		ids = append(ids, rulesAlgorithm.Cluster(ruleset, f)...)
+
 		result = append(result, ids)
 	}
-	return &ClusterResults{
-		// TODO(crbug.com/1243174): Set when failure association rules
-		// are implemented.
-		RuleVersion: time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC),
-		Clusters:    result,
+
+	algorithmNames := make(map[string]struct{})
+	algorithmNames[rulesalgorithm.AlgorithmName] = struct{}{}
+	for _, a := range suggestingAlgorithms {
+		algorithmNames[a.Name()] = struct{}{}
+	}
+
+	return clustering.ClusterResults{
+		AlgorithmsVersion: AlgorithmsVersion,
+		RuleVersion:       ruleset.RulesVersion,
+		Algorithms:        algorithmNames,
+		Clusters:          result,
 	}
 }
 
-// ErrAlgorithmNotExist is returned if a clusterID is passed whose
-// clustering algorithm is not supported. This may indicate the algorithm
+// ErrAlgorithmNotExist is returned if an algorithm with the given
+// name does not exist. This may indicate the algorithm
 // is newer or older than the current version.
 var ErrAlgorithmNotExist = errors.New("algorithm does not exist")
 
-// ByName returns the algorithm with the given name. If the algorithm
-// does not exist, ErrAlgorithmNotExist is returned.
-func ByName(algorithm string) (Algorithm, error) {
-	for _, a := range algorithms {
+// SuggestingAlgorithmByName returns the algorithm for generating
+// suggested clusters with the given name. If the algorithm does
+// not exist, ErrAlgorithmNotExist is returned.
+func SuggestingAlgorithmByName(algorithm string) (Algorithm, error) {
+	for _, a := range suggestingAlgorithms {
 		if a.Name() == algorithm {
 			return a, nil
 		}
