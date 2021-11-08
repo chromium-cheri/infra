@@ -22,6 +22,30 @@
       },
       "revId": "a862365d52bf4c432dbe4fb4f7cb61efcbb7b823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c4a776_e79d5ead",
+        "filename": "appengine/findit/findit_v2/services/gerrit_actions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-08T23:50:12Z",
+      "side": 1,
+      "message": "I think it should still be review_change_id, per\nhttps://source.corp.google.com/chromium_infra/appengine/findit/findit_v2/services/gerrit_actions.py;l\u003d18?q\u003dChangeInfoAndClientFromCommit\nand\nhttps://source.corp.google.com/chops_infra_internal/infra/appengine/findit/services/git.py;l\u003d112?q\u003dGetCodeReviewInfoForACommit",
+      "parentUuid": "57ba3ea8_0f36b482",
+      "range": {
+        "startLine": 85,
+        "startChar": 58,
+        "endLine": 85,
+        "endChar": 74
+      },
+      "revId": "a862365d52bf4c432dbe4fb4f7cb61efcbb7b823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
