@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b961d99a_4e48e5c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-08T23:50:14Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d010fbd0e7ce77e264b287c60ba55b1f80cbcb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a441d063_e4c0990b",
+        "filename": "go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-08T23:50:14Z",
+      "side": 1,
+      "message": "clar: why not use bigquery.NullTimestamp?\nhttps://pkg.go.dev/cloud.google.com/go/bigquery#NullTimestamp",
+      "range": {
+        "startLine": 258,
+        "startChar": 28,
+        "endLine": 258,
+        "endChar": 46
+      },
+      "revId": "d010fbd0e7ce77e264b287c60ba55b1f80cbcb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
