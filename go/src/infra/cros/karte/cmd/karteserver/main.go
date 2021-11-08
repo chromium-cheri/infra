@@ -9,6 +9,7 @@ package main
 // application starts.
 
 import (
+	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/server/cfgmodule"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -21,6 +22,9 @@ import (
 
 // Transfer control to the LUCI server
 func main() {
+	// TODO(gregorynisbet): Is this really necessary?
+	mathrand.SeedRandomly()
+
 	// See https://bugs.chromium.org/p/chromium/issues/detail?id=1242998 for details.
 	// TODO(gregorynisbet): Remove this once new behavior is default.
 	datastore.EnableSafeGet()
