@@ -22,6 +22,30 @@
       },
       "revId": "181c31a8978e990bfaae95b94cabdfcc5f785a54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a726ba9e_236019bc",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-08T16:31:49Z",
+      "side": 1,
+      "message": "You need to run `sudo su - chrome-bot` once logged in to switch to the correct account.\n\nIt looks like the key is in place:\n```\nchrome-bot@chromeos-release-stagingorch-us-central1-b-x8-0-14q9:(Linux 18.04):/creds/api_keys$ ls\napi_key-chromeos-crash-uploader\n```",
+      "parentUuid": "b01f95ba_dbb5beca",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "181c31a8978e990bfaae95b94cabdfcc5f785a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
