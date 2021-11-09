@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eaf43a_d649695b",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T22:58:58Z",
+      "side": 1,
+      "message": "please set examples to understand the modes.\nis it set of values? can it be enum?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "e6526cb62bf26829780dfa44aaf532f895630e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
