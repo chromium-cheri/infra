@@ -16,6 +16,92 @@
       "message": "LGTM, but I\u0027d definitely recommend waiting for Weiwei to review since he actually knows about this stuff.",
       "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a06c76f_10402e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-09T06:04:54Z",
+      "side": 1,
+      "message": "Is there a demo for this?",
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55bd886_537aa918",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-09T06:04:54Z",
+      "side": 1,
+      "message": "Unless I missed something, in the current implementation, we don\u0027t mutate the tree object.\nAnd usually, the convention is that no object should be mutated. When we need to change a property, we just create a new one.\ne.g.\n```\ntree \u003d {\n   ...tree,\n   newProp: \u0027new-value\u0027,\n}\n```\nSo I don\u0027t think we need this TODO statement.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a6ba80_ee7b406e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-09T06:04:54Z",
+      "side": 1,
+      "message": "!\u003d\u003d",
+      "range": {
+        "startLine": 56,
+        "startChar": 47,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0eae84_cee16cec",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-09T06:04:54Z",
+      "side": 1,
+      "message": "can we fix the indentation here?\nis this formatted by the linter?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
