@@ -22,6 +22,30 @@
       },
       "revId": "a30378534e1e3a8f9962eef628adaf1a41124361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c5dcb3_d74e0c7f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-09T00:42:24Z",
+      "side": 1,
+      "message": "Yes, it is testable in a weak sense. If you replace the random number generator inside `ctx` with a fake one, then you will get deterministic behavior for the UUID function.\n\nThe mathrand package https://pkg.go.dev/go.chromium.org/luci/common/data/rand/mathrand has an interface that the system (weak) random number generator satisfies, but you can replace it in tests.",
+      "parentUuid": "1ca3f31c_fe6cd666",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "a30378534e1e3a8f9962eef628adaf1a41124361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
