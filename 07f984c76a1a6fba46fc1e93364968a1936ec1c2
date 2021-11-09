@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbd69c29_b5ffd4cb",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T20:59:31Z",
+      "side": 1,
+      "message": "I made a big change to the code in order to make it easier for reader. The changes are:\n1. Drop the struct of reserved_tag and just use a string instead.\n2. Create a new struct image.OfficialList to have better encapsulation.\n\nSorry for the big change.",
+      "parentUuid": "c4f92552_2fb5408a",
+      "revId": "07f984c76a1a6fba46fc1e93364968a1936ec1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de860b02_99e284d5",
         "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_repo.go",
         "patchSetId": 10
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-04T23:37:17Z",
       "side": 1,
       "message": "missing space",
+      "range": {
+        "startLine": 21,
+        "startChar": 14,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "07f984c76a1a6fba46fc1e93364968a1936ec1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea27c947_67f7a4f8",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/image_repo.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T20:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de860b02_99e284d5",
       "range": {
         "startLine": 21,
         "startChar": 14,
@@ -54,6 +96,30 @@
       "writtenOn": "2021-11-04T23:37:17Z",
       "side": 1,
       "message": "Could use log.SetPrefix",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "07f984c76a1a6fba46fc1e93364968a1936ec1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "283a1eb5_1e292edb",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T20:59:31Z",
+      "side": 1,
+      "message": "It will add the prefix to all the log lines which is not very useful I think.",
+      "parentUuid": "68b89a26_c66ae378",
       "range": {
         "startLine": 28,
         "startChar": 14,
