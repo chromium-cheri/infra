@@ -1,0 +1,34 @@
+class MockedBlob:
+
+  def __init__(self, bucket, blob_name):
+    self.bucket = bucket
+    self.blob_name = blob_name
+    self.byte_content = None
+
+  @classmethod
+  def from_content(cls, byte_content):
+    blob = cls(None, None)
+    blob.byte_content = byte_content
+    return blob
+
+  def upload_from_string(self, content):
+    if isinstance(content, str):
+      content = content.encode("utf-8")
+
+    self.byte_content = content
+    self.bucket.blobs[self.blob_name] = self
+
+  def download_as_bytes(self):
+    return self.byte_content
+
+
+class MockedBucket:
+
+  def __init__(self, initial_blobs=None):
+    self.blobs = initial_blobs or {}
+
+  def get_blob(self, blob_name):
+    return self.blobs.get(blob_name)
+
+  def blob(self, name):
+    return MockedBlob(self, name)
