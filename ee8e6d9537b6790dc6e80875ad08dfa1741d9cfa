@@ -16,6 +16,24 @@
       "message": "what is going to call it and why?\n\nplease create separate to achieving goals so it will be understand of the gaol of your changes.",
       "revId": "ee8e6d9537b6790dc6e80875ad08dfa1741d9cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39aff856_514701b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-09T23:28:15Z",
+      "side": 1,
+      "message": "I changed the API. I am creating a slow API that the `karte` command line tool will be able to call to persist a single datastore record to BigQuery if it does not already exist.\n\nThe intended use case of this API is a) Karte dev use and b) Backfilling historical data.",
+      "parentUuid": "446da3f3_6ba48daa",
+      "revId": "ee8e6d9537b6790dc6e80875ad08dfa1741d9cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
