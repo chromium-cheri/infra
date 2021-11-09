@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc320696_383c0ce5",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde3a494_ba36b78d",
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135b794d_0fc213fa",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-09T04:07:10Z",
       "side": 1,
       "message": "Name colliding with the Ruleset struct? It may be fine though...",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0d8bef_6c1584c5",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "135b794d_0fc213fa",
       "range": {
         "startLine": 30,
         "startChar": 21,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c295745_28303406",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/cache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e1f196_533e1058",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 59
+      },
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a183850_0cf7462b",
@@ -77,6 +143,24 @@
       "writtenOn": "2021-11-09T04:07:10Z",
       "side": 1,
       "message": "nit: licence header",
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c423cf_186a9e35",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/ruleset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a183850_0cf7462b",
       "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8832b854_aa996831",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/ruleset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9cb5b4_1985ed79",
+      "range": {
+        "startLine": 72,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9048dc8d_e009bed3",
@@ -164,6 +272,30 @@
       "writtenOn": "2021-11-09T04:07:10Z",
       "side": 1,
       "message": "space?",
+      "range": {
+        "startLine": 76,
+        "startChar": 67,
+        "endLine": 76,
+        "endChar": 71
+      },
+      "revId": "28c9be518a88861018f619a8c0c2dd9df3531485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f821a3_4949de0d",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/cache/ruleset.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T04:14:00Z",
+      "side": 1,
+      "message": "inserted \u0027of\u0027. Done.",
+      "parentUuid": "9048dc8d_e009bed3",
       "range": {
         "startLine": 76,
         "startChar": 67,
