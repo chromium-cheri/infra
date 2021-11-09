@@ -39,6 +39,30 @@
       },
       "revId": "df8c1748439585f3f6779f1afe73a0f8c14b25e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3effe7_0336b5ed",
+        "filename": "recipes/recipe_modules/windows_scripts_executor/offline_winpe_customization.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-09T01:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed8fdde3_fbc7c42d",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "df8c1748439585f3f6779f1afe73a0f8c14b25e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
