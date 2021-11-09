@@ -95,6 +95,7 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 
 // PersistAction persists a single action.
 func (k *karteFrontend) PersistAction(ctx context.Context, req *kartepb.PersistActionRequest) (*kartepb.PersistActionResponse, error) {
+	_, _ = newActionEntitiesQuery("", "")
 	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
 }
 
