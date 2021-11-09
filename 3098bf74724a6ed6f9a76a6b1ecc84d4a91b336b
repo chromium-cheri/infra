@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f052e7a4_4b34690f",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:26:15Z",
+      "side": 1,
+      "message": "I wonder if the existence check for \u0027mac_bundle\u0027 in pkg_def` is sufficient, and this is not necessary.",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442523ac_78e08cc9",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -152,6 +175,24 @@
       "side": 1,
       "message": "No for swarming.",
       "parentUuid": "18dce707_2786074c",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34067fe2_b86809b0",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:26:15Z",
+      "side": 1,
+      "message": "I think the dict {}.get(sys_arch.lower()) requires `arm64` key.\nBut how is this related to code signing?",
+      "parentUuid": "0831eca1_9e820ac0",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
