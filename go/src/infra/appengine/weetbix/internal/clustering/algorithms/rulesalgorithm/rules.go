@@ -2,6 +2,7 @@ package rulesalgorithm
 
 import (
 	"fmt"
+	"time"
 
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/rules/cache"
@@ -23,22 +24,38 @@ const AlgorithmVersion = 1
 // of an algorithm has a different name.
 var AlgorithmName = fmt.Sprintf("rules-v%v", AlgorithmVersion)
 
-// Cluster clusters the given test failure and returns its cluster IDs.
-func (a *Algorithm) Cluster(ruleset *cache.Ruleset, failure *clustering.Failure) []*clustering.ClusterID {
+// Cluster incrementally (re-)clusters the given test failure, returning the
+// matching algorithm-defined cluster IDs. The passed existing rules version
+// and existing IDs should be the ruleset.RulesVersion and cluster IDs of the
+// last call to Cluster (likely made on a different machine and software
+// version).
+//
+// If clustering has not been performed previously, existingRulesVersion should
+// be rules.StartingEpoch and existingIDs the empty set.
+func (a *Algorithm) Cluster(ruleset *cache.Ruleset, existingRulesVersion time.Time, existingIDs map[string]struct{}, failure *clustering.Failure) map[string]struct{} {
 	values := map[string]string{
 		"test":   failure.TestID,
 		"reason": failure.Reason.GetPrimaryErrorMessage(),
 	}
 
-	var clusters []*clustering.ClusterID
-	for _, r := range ruleset.Rules {
-		if r.Expr.Evaluate(values) {
-			id := &clustering.ClusterID{
-				Algorithm: AlgorithmName,
-				ID:        r.RuleID,
-			}
-			clusters = append(clusters, id)
+	newIDs := make(map[string]struct{})
+	for id := range existingIDs {
+		// Keep matches with rules that are still active.
+		if ruleset.IsRuleActive(id) {
+			newIDs[id] = struct{}{}
 		}
 	}
-	return clusters
+
+	// For efficiency, only match new rules.
+	newRules := ruleset.ActiveRulesUpdatedSince(existingRulesVersion)
+	for _, r := range newRules {
+		// The rule has been updated. Delete any existing match
+		// and re-match.
+		delete(newIDs, r.RuleID)
+
+		if r.Expr.Evaluate(values) {
+			newIDs[r.RuleID] = struct{}{}
+		}
+	}
+	return newIDs
 }
