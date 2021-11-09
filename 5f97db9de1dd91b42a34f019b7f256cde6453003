@@ -34,6 +34,46 @@
       "parentUuid": "91a8503d_b6debb6e",
       "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c994b2a_ead7ed0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-09T03:14:27Z",
+      "side": 1,
+      "message": "LGTM, modulo the comment and the failed test.",
+      "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c26ef3_b6dd73a1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-09T03:14:27Z",
+      "side": 1,
+      "message": "Do we need to put test name in a quote or something, in case it has special characters?",
+      "range": {
+        "startLine": 256,
+        "startChar": 51,
+        "endLine": 256,
+        "endChar": 59
+      },
+      "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
