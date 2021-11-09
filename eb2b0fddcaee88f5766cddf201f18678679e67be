@@ -33,6 +33,23 @@
       "message": "Hold on, patchset 15 is new and large... Guess I\u0027ll review this as well first. My last review was until 14.",
       "revId": "eb2b0fddcaee88f5766cddf201f18678679e67be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac979765_6657fe0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T10:41:15Z",
+      "side": 1,
+      "message": "Thanks for the review, I have added a new patch set reflecting the changes and changed to a more modular approach for retrieving versions and files.",
+      "revId": "eb2b0fddcaee88f5766cddf201f18678679e67be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

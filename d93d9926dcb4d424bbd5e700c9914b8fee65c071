@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8948c1_a89890bd",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T10:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f528028_bc9bc97c",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 78
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b17419_423d04d4",
@@ -308,6 +332,30 @@
       "writtenOn": "2021-11-09T09:44:53Z",
       "side": 1,
       "message": "nit: This is a brittle contract. Chromium dash might not be aware of this exact use. E.g. someone might change a small detail in this message at some point. Though I guess someone can rather easily debug this on our end and fix it here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 35,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de16836_ed182e21",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T10:41:15Z",
+      "side": 1,
+      "message": "Instead of raising an exception, the next patchset is only logging an error if the message differs.",
+      "parentUuid": "0c190506_4c1d18dd",
       "range": {
         "startLine": 128,
         "startChar": 35,
