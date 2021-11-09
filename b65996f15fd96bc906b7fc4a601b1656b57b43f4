@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90340cf_d2302d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "General comment, similar to my comment on the tag manager CL.  You tend to add methods to types and include lots of fields on a type, in a way where that type doesn\u0027t have a clear identity.\n\nThe main code smells here is that if a type\u0027s methods is modifying internal state, that type should be a \"black box\" state machine.  The methods provide an API for mutating the state hidden by the type (OOP Encapsulation principle).  Your image type hides some state that is modified, but it also has some public fields that get unmarshaled into, so it\u0027s confusing.  The unmarshaled config and the image resolution should be separate.\n\nIf a type has public fields to be set, like a proto, that\u0027s generally the only thing it should be doing.  No other mutable state, no extra methods.",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701e5f7_69e0f44d",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "Suggest dash instead of underscore for binary names (although our consistency is iffy)",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44cadfb_dee3f5f4",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "Suggest making this a function not method, called like\n\nresolveImages(a.Images, auth)",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38179dd_d4551bbe",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "Suggest making this a function not method, called like\n\nimageMap ... \u003d resolveImages(...)\ngenYaml(..., imageMap)",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36705fa5_6c2bbe4f",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "Recommend not using this single struct for both the initial YAML unmarshal and the resolve image.  Two different responsibility so make two types.",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 178,
+        "endChar": 10
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aaa0cec_811661e7",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "Why is this called gerrit?  It looks like a generic netrc http client",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c319d664_1f007bb3",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "download what?",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d37702_497edfaa",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "container registry?",
+      "range": {
+        "startLine": 316,
+        "startChar": 43,
+        "endLine": 316,
+        "endChar": 63
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2d4034_76aa94dd",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-09T01:21:48Z",
+      "side": 1,
+      "message": "needs comment",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
