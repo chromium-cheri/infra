@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cec227_f1210d6e",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "Changed to Identifiers.",
+      "parentUuid": "d45dd1ba_82932c20",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 10
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f652b9b0_b082c4d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T02:43:40Z",
       "side": 1,
       "message": "Minor point - this will be a negative value right? Is there going to be any problems with signed -\u003e unsigned conversions?",
+      "range": {
+        "startLine": 35,
+        "startChar": 30,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a46a7f5_2875bd36",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "I assume you are referring to the UNIX epoch in 1970 and time representations which use this as the epoch.\n\nI think the specific time representation does not matter to us as we don\u0027t deal with it directly, and any such details are behind the abstraction of the time.Time type (which we interact with using methods like .After()). The important thing is we stay within the limits of that abstraction, in this case:\n- Cloud Spanner allows times from year 1 to year 9999 (https://cloud.google.com/spanner/docs/data-types#timestamp_type), and \n- For go time, the zero value is January 1, year 1 (https://pkg.go.dev/time#Time), and the representable range extends for millions of years (limit is +/- 2^63 seconds).\n\nSo this is well within the range of both types.",
+      "parentUuid": "f652b9b0_b082c4d9",
       "range": {
         "startLine": 35,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6b97d0_782c2719",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "Nice suggestion, done.",
+      "parentUuid": "d48b66cf_382bec60",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e404d0_3f77a596",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-08T22:48:19Z",
       "side": 1,
       "message": "Move to the beginning of the file?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 41
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7d0404_d754b6af",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "No longer relevant given Matthew\u0027s suggestion.",
+      "parentUuid": "86e404d0_3f77a596",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7048cb21_b7cc8882",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2da6434e_aef64b89",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 20
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14ea2245_ed669b8b",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-11-08T22:48:19Z",
       "side": 1,
       "message": "spanner.NullTime?",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 27
+      },
+      "revId": "ce14b9e7045be9d62d23f181941c76ba23477587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a14b9e_ebf3f1f7",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T03:46:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14ea2245_ed669b8b",
       "range": {
         "startLine": 175,
         "startChar": 17,
