@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0451f705_10c1bfd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:59:37Z",
+      "side": 1,
+      "message": "I tried my best answering questions. But since I\u0027m not expert on the build pipeline, some of my comments may not be correct.",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa74bd7_7d49e050",
@@ -89,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26c44a58_30727a35",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:59:37Z",
+      "side": 1,
+      "message": "Why is go/bin dir related to making bundle?\nFWIU, making a bundle and signing happen after building go binary.\n\n\u003e can we symbol link vpython2 and vpython3 to vpython\n\nI\u0027m not sure your proposal. Can you elaborate the layout?",
+      "parentUuid": "03c9ea41_8aa1c697",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -123,6 +158,29 @@
       "writtenOn": "2021-11-09T05:59:54Z",
       "side": 1,
       "message": "This won\u0027t work on the try bot as we don\u0027t have production signing identity on the try bot. But I\u0027m not sure if there is any try job build vpython package?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc345f95_29f1ca9b",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:59:37Z",
+      "side": 1,
+      "message": "nit: would be better to add a comment about the directory layout.",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 23
+      },
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +251,52 @@
       "side": 1,
       "message": "I think the dict {}.get(sys_arch.lower()) requires `arm64` key.\nBut how is this related to code signing?",
       "parentUuid": "0831eca1_9e820ac0",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef75cd24_f707663a",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:59:37Z",
+      "side": 1,
+      "message": "How about specifying a raw plist here instead of only key value pairs?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a351626_7dca2385",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-09T06:59:37Z",
+      "side": 1,
+      "message": "How about specifying codesign command itself rather than specifying these options partially?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 90
+      },
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
