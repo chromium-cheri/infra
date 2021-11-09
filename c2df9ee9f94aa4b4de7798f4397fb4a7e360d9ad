@@ -52,6 +52,24 @@
       "parentUuid": "1550c4f0_8458c70d",
       "revId": "c2df9ee9f94aa4b4de7798f4397fb4a7e360d9ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe001e95_f723fe6d",
+        "filename": "go/src/infra/cros/karte/cmd/karteserver/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-09T00:39:32Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "941cf9bf_30ca480a",
+      "revId": "c2df9ee9f94aa4b4de7798f4397fb4a7e360d9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
