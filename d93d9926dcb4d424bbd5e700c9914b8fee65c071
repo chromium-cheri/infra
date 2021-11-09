@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f528028_bc9bc97c",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Sadly within GetPylint it runs on all files if an empty list is passed. Hence this complicated check here seems required 😞\n\nnit: Maybe inline the expression of run_pylint?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 78
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0b17419_423d04d4",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 13
@@ -72,6 +95,30 @@
       "side": 1,
       "message": "It will exist for the life of an GAE instance. In the current project, instances only exist for a couple of minutes (which is a bit strange, they could live much longer).\n\nIf instances have this short lifespan, requests should be cached in memcache / redis (and internally as well to reduce cache lookup times for each single request).\n\nThe result for invalid revisions should also cached, but with a much shorter lifespan to avoid flooding the chromium dash api.",
       "parentUuid": "a0b17419_423d04d4",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f363c7_1f365f68",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Could you add a todo entry in the code to indicate this? Our usual format is:\n\n# TODO(bug link): text of todo.",
+      "parentUuid": "21eb508f_b1377a1e",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -178,6 +225,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c78dd3b3_a1889873",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "THanks, I think this is fine for the first version. For future versions we can either use what chromium-dash uses in the back or have alternative lookup implementations.",
+      "parentUuid": "e3e4e08f_2324844a",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c190506_4c1d18dd",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "nit: This is a brittle contract. Chromium dash might not be aware of this exact use. E.g. someone might change a small detail in this message at some point. Though I guess someone can rather easily debug this on our end and fix it here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 35,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f663230c_85aaf3f4",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 13
@@ -270,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8721b465_adbbf276",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4dff7a70_f94609a6",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e315a6b_ec29dd9b",
@@ -307,6 +425,30 @@
       "side": 1,
       "message": "I have added more detailed tests for get_version_from_revision. To keep the test_serve_rev method simple, I would mock the method within this test though.",
       "parentUuid": "5e315a6b_ec29dd9b",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d05773d_0f8deb64",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f283993_5a1bf4fd",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -364,6 +506,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a69fb5_a4a026ca",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9c03a842_8538d456",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b3982f_115f5e8e",
@@ -401,6 +567,54 @@
       "side": 1,
       "message": "Currently we do not have such files. Though, zip supports utf-8, and since we build this for i18n, it might make sense to ensure that our intermediate processing keeps supporting it.",
       "parentUuid": "69b3982f_115f5e8e",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23a036a_b0b26842",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c778b227_e380d232",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8857ae96_95767000",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c778b227_e380d232",
       "range": {
         "startLine": 91,
         "startChar": 6,

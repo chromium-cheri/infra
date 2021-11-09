@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fffbe5_496d1a6b",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21ea54c5_2bdc0adf",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1999849_37e9e2d7",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "In this case, the file does not exist in the local bucket (yet) which we use as a cache bucket.\n\nAs soon as a file got extracted at least once from the remote archive, it will be added to this bucket and subsequent requests to the same file will be served from the local bucket directly instead of being extracted.",
       "parentUuid": "e1999849_37e9e2d7",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd03bdd1_ff5c7dd1",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a72956c_709e8864",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -230,6 +278,30 @@
       "side": 1,
       "message": "AFAIK, the following applies for python\u0027s zip library:\n\n* The archive is stored in memory only, defining its own filesystem\n* Zip files contain an index over all files (table of contents)\n* When opening a zip file, the library adds all existing files to an internal mapping table (filepath -\u003e zipinfo instance)\n* If accessing any other file not within the mapping table, a KeyError is raised. This includes any non-normalised path: zip.open(\u0027sub/file.txt\u0027) !\u003d zip.open(\u0027sub/../sub/file.txt\u0027)\n\nSaying that, we do not need the validation in line 100. Checking for a KeyError while opening the file is sufficient since the zipfile library is already checking for existence of the exact string being passed in.\n\nAs an authoritative note: The python 2 GAE sdk had a very similar feature already [1], which was deprecated with the switch to python 3.\n\nFrom a bug-reporting point of view, the zip library seems to be stable. Some security bugs affect the extraction part if malicious archives are extracted, but not the process of extraction itself [2].\n\n\n[1] https://cloud.google.com/appengine/docs/standard/python/refdocs/modules/google/appengine/ext/zipserve\n\n[2] https://bugs.python.org/issue?@startwith\u003d50\u0026@pagesize\u003d50\u0026@columns\u003did,activity,title,creator,assignee,status,type\u0026@sort\u003d-activity\u0026@filter\u003d\u0026@search_text\u003dzipfile\u0026status\u003d-1,1,2,3",
       "parentUuid": "1be7e1b9_ed608575",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6c23cc_0d15bcf8",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "Ack, I was just wondering if a second line of defense is cheap and helpful or maintenance-prone. E.g. a small extra check might be cheaper than all the research to proof that it\u0027s not needed. Also for future reviewers and auditors.\n\nBut I agree that in-memory file system should be safe right now.",
+      "parentUuid": "d15ede4e_ca834a93",
       "range": {
         "startLine": 98,
         "startChar": 13,

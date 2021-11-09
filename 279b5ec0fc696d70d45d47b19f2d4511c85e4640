@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28efd54b_63e259d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "I think we\u0027re close to stage this. Though, please give all reviewers some time.\n\nI revisited all my comments and all deltas after my last review. My new comments are mostly nits. Some might be in older patchsets though...",
+      "revId": "279b5ec0fc696d70d45d47b19f2d4511c85e4640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245166fb_c8af600e",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "nit: alphasort",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "279b5ec0fc696d70d45d47b19f2d4511c85e4640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4066b9ba_f95681ae",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "nit: Maybe move 2 lines down to keep sorted.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "279b5ec0fc696d70d45d47b19f2d4511c85e4640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad4056a_714baab9",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks_test.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T09:44:53Z",
+      "side": 1,
+      "message": "nit: keep sorted and organized. startup_checks is local and should be in separate paragraph. pytest and requests could go together with other python library imports?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "279b5ec0fc696d70d45d47b19f2d4511c85e4640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
