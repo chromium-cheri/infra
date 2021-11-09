@@ -32,6 +32,7 @@ func main() {
 
 	server.Main(nil, modules, func(srv *server.Server) error {
 		logging.Infof(srv.Context, "Starting server.")
+
 		logging.Infof(srv.Context, "Installing Services.")
 		frontend.InstallServices(srv.PRPC)
 
