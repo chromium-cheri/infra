@@ -94,7 +94,9 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 }
 
 // PersistActions takes a range of actions and persists all the actions in that range.
-func (k *karteFrontend) PersistActions(ctx context.Context, req *kartepb.PersistActionsRequest) (*kartepb.PersistActionsResponse, error) {
+func (k *karteFrontend) PersistAction(ctx context.Context, req *kartepb.PersistActionRequest) (*kartepb.PersistActionResponse, error) {
+	// TODO(gregorynisbet):
+	_, _ = newActionEntitiesQuery("", "")
 	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
 }
 
