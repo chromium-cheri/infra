@@ -16,6 +16,75 @@
       "message": "Otabek, can you kindly review this?\n\nThis could not be tested locally due to ssh issues. Once this gets merged, I will dest it from drone. ",
       "revId": "0314eba6697a7851beca69128a52235854bee6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398de4c2_5c6673d4",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T22:50:28Z",
+      "side": 1,
+      "message": "I think that need to be like \n```\n\"servo_cold_reset_pin\": {\n\t\"exec_extra_args\": [\n\t\t\"command:cold_reset\"\n\t\t\"expected_value:on\"\n\t],\n\t\"exec_name\":\"servo_pin_connected_onoff\"\n},\n```\n\nso you running any command provided and be sure you got what you expected if no then you set to expected value and then recheck.",
+      "range": {
+        "startLine": 441,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 6
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63edd3f_90c547d6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T22:50:28Z",
+      "side": 1,
+      "message": "that is part of exec so we can keep them close to it.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc8d621_a59a0bd4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T22:50:28Z",
+      "side": 1,
+      "message": "this should not be here as they need to be part of action",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
