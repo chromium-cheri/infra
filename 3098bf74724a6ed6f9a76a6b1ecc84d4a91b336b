@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c9ea41_8aa1c697",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-09T05:59:54Z",
+      "side": 1,
+      "message": "The design is moving the vpython into app bundle but I found that will pollute the go/bin directory. jwata@ can we symbol link vpython2 and vpython3 to vpython instead of moving the binary?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fd7f20_c95364b1",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-09T05:59:54Z",
+      "side": 1,
+      "message": "This won\u0027t work on the try bot as we don\u0027t have production signing identity on the try bot. But I\u0027m not sure if there is any try job build vpython package?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18dce707_2786074c",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-09T05:59:54Z",
+      "side": 1,
+      "message": "I found we need this for mac-arm. Are we still using amd64 on mac-arm?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
