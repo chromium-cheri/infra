@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7d175f_86b02e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-09T19:48:20Z",
+      "side": 1,
+      "message": "Otabek, can you kindly review this?\n\nThis could not be tested locally due to ssh issues. Once this gets merged, I will dest it from drone. ",
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
