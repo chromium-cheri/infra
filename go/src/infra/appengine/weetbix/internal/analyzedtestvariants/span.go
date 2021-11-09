@@ -6,6 +6,8 @@ package analyzedtestvariants
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"cloud.google.com/go/spanner"
 
@@ -29,6 +31,36 @@ func Read(ctx context.Context, ks spanner.KeySet, f func(*pb.AnalyzedTestVariant
 			return f(tv, t)
 		},
 	)
+}
+
+// StatusInfo contains all the information related to a test variant's status changes.
+type StatusInfo struct {
+	Status                    pb.AnalyzedTestVariantStatus
+	StatusUpdateTime          time.Time
+	NextEnqueueTime           spanner.NullTime
+	PreviousStatuses          []pb.AnalyzedTestVariantStatus
+	PreviousStatusUpdateTimes []time.Time
+}
+
+// ReadStatus reads AnalyzedTestVariant rows by keys and returns the test variant's status related info.
+func ReadStatus(ctx context.Context, ks spanner.KeySet) (*StatusInfo, error) {
+	fields := []string{"Status", "StatusUpdateTime", "NextUpdateTaskEnqueueTime", "PreviousStatuses", "PreviousStatusUpdateTimes"}
+	var b spanutil.Buffer
+	si := &StatusInfo{}
+	var t spanner.NullTime
+	err := span.Read(ctx, "AnalyzedTestVariants", ks, fields).Do(
+		func(row *spanner.Row) error {
+			if err := b.FromSpanner(row, &si.Status, &t, &si.NextEnqueueTime, &si.PreviousStatuses, &si.PreviousStatusUpdateTimes); err != nil {
+				return err
+			}
+			if !t.Valid {
+				return fmt.Errorf("invalid status update time")
+			}
+			si.StatusUpdateTime = t.Time
+			return nil
+		},
+	)
+	return si, err
 }
 
 // ReadNextUpdateTaskEnqueueTime reads the NextUpdateTaskEnqueueTime from the
