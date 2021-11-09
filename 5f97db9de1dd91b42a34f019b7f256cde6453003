@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cb9dc5_34654d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-11-09T03:27:43Z",
+      "side": 1,
+      "message": "LGTM with one nit. (Drive-by review from chops-ui-reviewers@)",
+      "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18c26ef3_b6dd73a1",
@@ -71,6 +88,29 @@
         "startChar": 51,
         "endLine": 256,
         "endChar": 59
+      },
+      "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f8b6ca_12a5b8a9",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-11-09T03:27:43Z",
+      "side": 1,
+      "message": "Nit: These lets can be consts. (ES Lint can catch this, but isn\u0027t enabled for Sheriff-o-Matic IIUC)",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 7
       },
       "revId": "5f97db9de1dd91b42a34f019b7f256cde6453003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
