@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baa74bd7_7d49e050",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-09T06:08:50Z",
+      "side": 1,
+      "message": "`\u0027mac_bundle\u0027 in pkg_def`?",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442523ac_78e08cc9",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-09T06:08:50Z",
+      "side": 1,
+      "message": "`[\u0027data\u0027]`?",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03c9ea41_8aa1c697",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -14,6 +60,29 @@
       "writtenOn": "2021-11-09T05:59:54Z",
       "side": 1,
       "message": "The design is moving the vpython into app bundle but I found that will pollute the go/bin directory. jwata@ can we symbol link vpython2 and vpython3 to vpython instead of moving the binary?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd34c464_a7ea022e",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-09T06:08:50Z",
+      "side": 1,
+      "message": "use in?",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 31
+      },
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c30c18ba_fa1c80ca",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-09T06:08:50Z",
+      "side": 1,
+      "message": "pass ignore_errors to rmtree instead?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18dce707_2786074c",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -48,6 +134,24 @@
       "writtenOn": "2021-11-09T05:59:54Z",
       "side": 1,
       "message": "I found we need this for mac-arm. Are we still using amd64 on mac-arm?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0831eca1_9e820ac0",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-09T06:08:50Z",
+      "side": 1,
+      "message": "No for swarming.",
+      "parentUuid": "18dce707_2786074c",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
