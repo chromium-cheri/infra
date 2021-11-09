@@ -93,6 +93,11 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 	return req.GetObservation(), nil
 }
 
+// PersistActions takes a range of actions and persists all the actions in that range.
+func (k *karteFrontend) PersistActions(ctx context.Context, req *kartepb.PersistActionsRequest) (*kartepb.PersistActionsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
+}
+
 // ListActions lists the actions that Karte knows about.
 func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListActionsRequest) (*kartepb.ListActionsResponse, error) {
 	q, err := newActionEntitiesQuery(req.GetPageToken(), req.GetFilter())
