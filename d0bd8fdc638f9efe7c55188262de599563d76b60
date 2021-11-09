@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56c4cba_11c69042",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-09T19:31:12Z",
+      "side": 1,
+      "message": "Changed implementation to include generating labels for aliases. PTAL",
+      "revId": "d0bd8fdc638f9efe7c55188262de599563d76b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
