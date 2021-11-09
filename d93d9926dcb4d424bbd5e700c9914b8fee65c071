@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fc7557_6874f583",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "The version retrieval is refactored now and will be cached in the local bucket.",
+      "parentUuid": "21eb508f_b1377a1e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b909d807_e7c28d33",
@@ -236,6 +260,30 @@
       "writtenOn": "2021-11-09T09:44:53Z",
       "side": 1,
       "message": "THanks, I think this is fine for the first version. For future versions we can either use what chromium-dash uses in the back or have alternative lookup implementations.",
+      "parentUuid": "e3e4e08f_2324844a",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 64
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07126e35_ae5bdd19",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Since we are now storing the version for a specific revision in our local bucket, we only request once. Additionally, we have the confirmation that our usage quotas should be within the limits of the chromium dash project.",
       "parentUuid": "e3e4e08f_2324844a",
       "range": {
         "startLine": 126,
@@ -388,6 +436,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68363457_57467a44",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dff7a70_f94609a6",
+      "range": {
+        "startLine": 192,
+        "startChar": 69,
+        "endLine": 193,
+        "endChar": 73
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e315a6b_ec29dd9b",
@@ -459,6 +531,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1ea827_5bafccb4",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f283993_5a1bf4fd",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "725be0e7_72d15a6e",
@@ -519,6 +615,30 @@
       "writtenOn": "2021-11-09T09:44:53Z",
       "side": 1,
       "message": "Ack",
+      "parentUuid": "9c03a842_8538d456",
+      "range": {
+        "startLine": 63,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 20
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c32b6a2_d72a0570",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "9c03a842_8538d456",
       "range": {
         "startLine": 63,
@@ -614,6 +734,30 @@
       "writtenOn": "2021-11-09T09:44:53Z",
       "side": 1,
       "message": "Ack",
+      "parentUuid": "c778b227_e380d232",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "d93d9926dcb4d424bbd5e700c9914b8fee65c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeff11a_87395175",
+        "filename": "appengine_py3/devtools_frontend_assets/main_test.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "c778b227_e380d232",
       "range": {
         "startLine": 91,

@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f23de0_1d59112d",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T09:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c415ea_d4c93c08",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "f521ac603a99fcec7d480bdd46919682bea55e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "095c2828_8400ad77",
