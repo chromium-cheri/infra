@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ded3fba_39a4de58",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T01:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95a33f3_3fdd2abb",
+      "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3f0923_7dca3851",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-08T22:40:42Z",
       "side": 1,
       "message": "Please add a TODO comment here, and I will move to somewhere all service can use when I work on b/199935172. Thanks.",
+      "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb2d624_1058cba6",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/provision/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-09T01:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3f0923_7dca3851",
       "revId": "a0be9e0b477240a25b020298fe446847daf7bcbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
