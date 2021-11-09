@@ -56,7 +56,7 @@ _CHROMIUM_REPO = GitilesRepository(
     FinditHttpClient(
         # Don't log 404 as it is expected
         # e.g. a file can missing at a parent commit.
-        no_error_logging_statuses=[404]),
+        no_error_logging_statuses=[404, 429]),
     'https://%s/%s.git' % (_CHROMIUM_SERVER_HOST, _CHROMIUM_PROJECT))
 _EXPONENTIAL_BACKOFF_LIMIT_SECONDS = 2048
 
