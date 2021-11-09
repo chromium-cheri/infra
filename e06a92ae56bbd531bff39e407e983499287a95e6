@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17888b4_3293ffec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-09T11:08:31Z",
+      "side": 1,
+      "message": "Hi Vadim, it would be great if you could review this CL. It is part of a python 3 migration of an existing app [1].\n\nIt would be great if you could especially focus on my integration of\n * .vpython3 and requirements.txt (is there some better approach for managing dependencies; currently managed twice?), and\n * the tarball building [2] via LUCI CD\n\n\n[1] http://doc/1-WRhJpEYSvneK6sFK-0Kg3adY9a5-MxrEFl8czVjxZE#heading\u003dh.gc2gbfjma978\n[2] https://chromium-review.googlesource.com/c/infra/infra/+/3229364/16/build/gae/luci-py/devtools-frontend.yaml",
+      "revId": "e06a92ae56bbd531bff39e407e983499287a95e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
