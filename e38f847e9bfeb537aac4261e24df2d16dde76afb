@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cfccb9_1a2310c1",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/cluster.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T07:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b525fe1f_6aa2b142",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 12
+      },
+      "revId": "e38f847e9bfeb537aac4261e24df2d16dde76afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43f3316d_b452c5c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T04:04:39Z",
       "side": 1,
       "message": "Since it would be very bad for performance if we have more projects than cache capacity, can we make this a constant and assert against it when we read the project configuration?",
+      "range": {
+        "startLine": 26,
+        "startChar": 62,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "e38f847e9bfeb537aac4261e24df2d16dde76afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c381cc_0c55c586",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/ingestion/ingest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-09T07:36:43Z",
+      "side": 1,
+      "message": "Fair point. I have removed the cache size limit for now, as I think the limit is mostly arbitrary and is a trip hazard we don\u0027t need to set for ourselves.\n\nI think a more useful strategy may be to monitor the total number or size of rules we keep in memory and set an alert based on that. I think a logical place to export that metric may be periodically as part of the reclustering process (i.e. on a schedule, rather than on per-request or per-cache-refresh basis). I have added a TODO to the code to that effect.",
+      "parentUuid": "43f3316d_b452c5c7",
       "range": {
         "startLine": 26,
         "startChar": 62,
