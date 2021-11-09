@@ -23,6 +23,16 @@ go_build_environ:
 go_packages:
   - infra/tools/vpython
 root: ../../go/bin
+mac_bundle:
+  name: vpython
+  info:
+    CFBundleName: Chrome Infra Vpython
+    CFBundleExecutable: vpython
+    CFBundleIdentifier: org.chromium.infra.vpython
+    CFBundleInfoDictionaryVersion: '6.0'
+  sign:
+    identity: CA3E238D9C8162786742E006724EF81277F8F837
+    requirements: designated => identifier "org.chromium.infra.vpython" and anchor trusted
 posix_symlinks:
   - src: vpython
     dst: vpython3
@@ -35,6 +45,7 @@ copies:
       - windows-amd64
 data:
   - file: vpython${exe_suffix}
-    generate_bat_shim: true
     upload_on_change: true
+    generate_bat_shim: true
+    mac_bundled: ./
   - version_file: .versions/vpython${exe_suffix}.cipd_version
