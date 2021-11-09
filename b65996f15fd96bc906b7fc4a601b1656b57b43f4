@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c250129_e5e66934",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4701e5f7_69e0f44d",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a44cadfb_dee3f5f4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ed206c_0e72c663",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44cadfb_dee3f5f4",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38179dd_d4551bbe",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-11-09T01:21:48Z",
       "side": 1,
       "message": "Suggest making this a function not method, called like\n\nimageMap ... \u003d resolveImages(...)\ngenYaml(..., imageMap)",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d091ab_7f5fce44",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38179dd_d4551bbe",
       "range": {
         "startLine": 161,
         "startChar": 14,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29737768_b7e2d78f",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36705fa5_6c2bbe4f",
+      "range": {
+        "startLine": 178,
+        "startChar": 5,
+        "endLine": 178,
+        "endChar": 10
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aaa0cec_811661e7",
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d0e794_5cd51d52",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aaa0cec_811661e7",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c319d664_1f007bb3",
@@ -128,6 +230,24 @@
       "writtenOn": "2021-11-09T01:21:48Z",
       "side": 1,
       "message": "download what?",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d15db8_6174824c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Added more comments.",
+      "parentUuid": "c319d664_1f007bb3",
       "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e43cc29_619b4395",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "No. It\u0027s just a image repository.\n\nFor example: \u0027gcr.io\u0027 is a container registry. \u0027gcr.io/chromeos-drone-images/drone\u0027 is an image repository. \u0027gcr.io/chromeos-drone-images/drone:latest\u0027 is an image.",
+      "parentUuid": "57d37702_497edfaa",
+      "range": {
+        "startLine": 316,
+        "startChar": 43,
+        "endLine": 316,
+        "endChar": 63
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad2d4034_76aa94dd",
         "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
         "patchSetId": 2
@@ -168,6 +312,24 @@
       "writtenOn": "2021-11-09T01:21:48Z",
       "side": 1,
       "message": "needs comment",
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96afc659_ad27364b",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-09T23:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2d4034_76aa94dd",
       "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
