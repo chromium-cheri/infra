@@ -15,13 +15,16 @@ import (
 	"infra/appengine/weetbix/internal/analysis/clusteredfailures"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/algorithms/failurereason"
+	"infra/appengine/weetbix/internal/clustering/algorithms/rulesalgorithm"
 	"infra/appengine/weetbix/internal/clustering/algorithms/testname"
 	"infra/appengine/weetbix/internal/clustering/chunkstore"
+	"infra/appengine/weetbix/internal/clustering/rules"
 	"infra/appengine/weetbix/internal/testutil"
 	bqpb "infra/appengine/weetbix/proto/bq"
 	pb "infra/appengine/weetbix/proto/v1"
 
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/server/caching"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -33,6 +36,8 @@ import (
 func TestIngest(t *testing.T) {
 	Convey(`With Ingestor`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
+		ctx = caching.WithEmptyProcessCache(ctx) // For rules cache.
+
 		chunkStore := chunkstore.NewFakeClient()
 		clusteredFailures := clusteredfailures.NewFakeClient()
 		analysis := analysis.NewClusteringHandler(clusteredFailures)
@@ -77,6 +82,12 @@ func TestIngest(t *testing.T) {
 			}
 		}
 
+		// This rule should match failures used in this test.
+		rule := rules.NewRule(100).WithProject(opts.Project).WithRuleDefinition(`reason LIKE "Failure reason%"`).Build()
+		rules.SetRulesForTesting(ctx, []*rules.FailureAssociationRule{
+			rule,
+		})
+
 		Convey(`Ingest one failure`, func() {
 			const uniqifier = 1
 			const testRunCount = 1
@@ -91,7 +102,9 @@ func TestIngest(t *testing.T) {
 			setRegexpClustered(regexpCF)
 			testnameCF := expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTestRun, resultNum)
 			setTestNameClustered(testnameCF)
-			expectedCFs := []*bqpb.ClusteredFailureRow{regexpCF, testnameCF}
+			ruleCF := expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTestRun, resultNum)
+			setRuleClustered(ruleCF, rule)
+			expectedCFs := []*bqpb.ClusteredFailureRow{regexpCF, testnameCF, ruleCF}
 
 			Convey(`Unexpected failure`, func() {
 				tv.Results[0].Result.Status = rdbpb.TestStatus_FAIL
@@ -139,6 +152,7 @@ func TestIngest(t *testing.T) {
 
 				regexpCF.Variant = nil
 				testnameCF.Variant = nil
+				ruleCF.Variant = nil
 
 				testIngestion(tvs, expectedCFs)
 				So(len(chunkStore.Blobs), ShouldEqual, 1)
@@ -156,6 +170,7 @@ func TestIngest(t *testing.T) {
 				opts.PresubmitRunID = nil
 				regexpCF.PresubmitRunId = nil
 				testnameCF.PresubmitRunId = nil
+				ruleCF.PresubmitRunId = nil
 
 				testIngestion(tvs, expectedCFs)
 				So(len(chunkStore.Blobs), ShouldEqual, 1)
@@ -173,6 +188,7 @@ func TestIngest(t *testing.T) {
 				}
 				testnameCF.IsExonerated = true
 				regexpCF.IsExonerated = true
+				ruleCF.IsExonerated = true
 
 				testIngestion(tvs, expectedCFs)
 				So(len(chunkStore.Blobs), ShouldEqual, 1)
@@ -194,7 +210,9 @@ func TestIngest(t *testing.T) {
 					setRegexpClustered(regexpCF)
 					testnameCF := expectedClusteredFailure(uniqifier, testRunsPerVariant, t, resultsPerTestRun, j)
 					setTestNameClustered(testnameCF)
-					testRunExp = append(testRunExp, regexpCF, testnameCF)
+					ruleCF := expectedClusteredFailure(uniqifier, testRunsPerVariant, t, resultsPerTestRun, j)
+					setRuleClustered(ruleCF, rule)
+					testRunExp = append(testRunExp, regexpCF, testnameCF, ruleCF)
 				}
 				expectedCFsByTestRun = append(expectedCFsByTestRun, testRunExp)
 				expectedCFs = append(expectedCFs, testRunExp...)
@@ -210,14 +228,14 @@ func TestIngest(t *testing.T) {
 			})
 			Convey(`Some test runs blocked and presubmit run not blocked`, func() {
 				// Let the last retry of the last test run pass.
-				tv.Results[3].Result.Status = rdbpb.TestStatus_PASS
+				tv.Results[testRunsPerVariant*resultsPerTestRun-1].Result.Status = rdbpb.TestStatus_PASS
 				// First test run should be blocked.
 				for _, exp := range expectedCFsByTestRun[0] {
 					exp.IsIngestedInvocationBlocked = false
 					exp.IsTestRunBlocked = true
 				}
-				// Second test run should not be blocked.
-				for _, exp := range expectedCFsByTestRun[1] {
+				// Last test run should not be blocked.
+				for _, exp := range expectedCFsByTestRun[testRunsPerVariant-1] {
 					exp.IsIngestedInvocationBlocked = false
 					exp.IsTestRunBlocked = false
 				}
@@ -239,7 +257,9 @@ func TestIngest(t *testing.T) {
 						setRegexpClustered(regexpCF)
 						testnameCF := expectedClusteredFailure(uniqifier, testRunsPerVariant, t, resultsPerTestRun, j)
 						setTestNameClustered(testnameCF)
-						expectedCFs = append(expectedCFs, regexpCF, testnameCF)
+						ruleCF := expectedClusteredFailure(uniqifier, testRunsPerVariant, t, resultsPerTestRun, j)
+						setRuleClustered(ruleCF, rule)
+						expectedCFs = append(expectedCFs, regexpCF, testnameCF, ruleCF)
 					}
 				}
 			}
@@ -262,6 +282,11 @@ func setRegexpClustered(e *bqpb.ClusteredFailureRow) {
 	e.ClusterId = hex.EncodeToString((&failurereason.Algorithm{}).Cluster(&clustering.Failure{
 		Reason: &pb.FailureReason{PrimaryErrorMessage: "Failure reason."},
 	}))
+}
+
+func setRuleClustered(e *bqpb.ClusteredFailureRow, rule *rules.FailureAssociationRule) {
+	e.ClusterAlgorithm = rulesalgorithm.AlgorithmName
+	e.ClusterId = rule.RuleID
 }
 
 func sortClusteredFailures(cfs []*bqpb.ClusteredFailureRow) {
