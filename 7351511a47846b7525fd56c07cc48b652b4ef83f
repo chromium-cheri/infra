@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8403e5f4_39f596bb",
+        "filename": "appengine_py3/devtools_frontend_assets/main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-11-09T12:00:37Z",
+      "side": 1,
+      "message": "Manually built chromium uses HEAD revision and for DevTools we use a revision of \"000000\". This means that locally built DevTools never pulls from the remote server.\n\nWe should make it easier for DevTools to use a specific revision/endpoint, but we need to fix that on the DevTools side.",
+      "parentUuid": "044c15aa_b0334f6a",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 58
+      },
+      "revId": "7351511a47846b7525fd56c07cc48b652b4ef83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1999849_37e9e2d7",
         "filename": "appengine_py3/devtools_frontend_assets/main.py",
         "patchSetId": 11
