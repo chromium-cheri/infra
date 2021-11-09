@@ -56,7 +56,7 @@ _CHROMIUM_REPO = GitilesRepository(
     FinditHttpClient(
         # Don't log 404 as it is expected
         # e.g. a file can missing at a parent commit.
-        no_error_logging_statuses=[404]),
+        no_error_logging_statuses=[404, 429]),
     'https://%s/%s.git' % (_CHROMIUM_SERVER_HOST, _CHROMIUM_PROJECT))
 _EXPONENTIAL_BACKOFF_LIMIT_SECONDS = 2048
 
@@ -474,6 +474,7 @@ def ExportFeatureCoverage(modifier_id, run_id):
               | interesting_lines)
         else:
           files_deleted_at_latest[builder].append(file_path)
+    logging.info("process commit %s", commit['feature_commit'])
   # Export feature coverage data to Datastore and Bigquery
   for builder, report in builder_to_latest_report.items():
     coverage_per_file, files_with_missing_coverage = _GetFeatureCoveragePerFile(
