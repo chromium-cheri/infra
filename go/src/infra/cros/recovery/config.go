@@ -188,6 +188,7 @@ const defaultConfig = `
 		},
 		"servo_repair":{
 			"critical_actions": [
+				"servo_storage_space",
 				"servo_host_info",
 				"servod_info",
 				"create_host",
@@ -561,6 +562,21 @@ const defaultConfig = `
 				},
 				"servod_echo": {
 					"dependencies" : ["servo_servod_echo_host"]
+				},
+				"servo_storage_space":{
+					"dependencies": [
+						"cros_stateful_partition_has_enough_storage_space"
+					],
+					"exec_name":"sample_pass"
+				},
+				"cros_stateful_partition_has_enough_storage_space":{
+					"docs":[
+						"check the stateful partition have enough disk space. The storage unit is in GB."
+					],
+					"exec_name":"cros_has_enough_storage_space",
+					"exec_extra_args":[
+						"/mnt/stateful_partition:0.5"
+					]
 				}
 			},
 			"allow_fail": true
