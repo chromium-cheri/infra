@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "189dd357_fc795336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-09T00:37:08Z",
+      "side": 1,
+      "message": "Just curious, is logdog still the recommended way to send some msg to builders to display? I thought milo should have sth more advanced for logs.",
+      "revId": "fb4aa5cc568e46eed0c86c699a312df2571839de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
