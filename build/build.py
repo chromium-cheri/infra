@@ -165,6 +165,9 @@ class PackageDef(collections.namedtuple(
       return not is_cross_compiling()
     return get_package_vars()['platform'] in platforms
 
+  def pkg_relpath(self, path):
+    return os.path.relpath(path, self.pkg_root).replace(os.sep, '/')
+
   def preprocess(self, pkg_vars):
     """Parses the definition and filters/extends it before passing to CIPD.
 
@@ -183,6 +186,46 @@ class PackageDef(collections.namedtuple(
       d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
     ]
 
+    if is_targeting_mac(pkg_vars) and pkg_def.get('mac_bundle'):
+      bundle_def = pkg_def['mac_bundle']
+      bundle = self.create_mac_bundle(bundle_def)
+      info_file = os.path.join(bundle['contents_root'], 'Info.plist')
+      pkg_def['data'].append({
+          'file': self.pkg_relpath(info_file),
+      })
+      gen_files.append(info_file)
+      for d in pkg_def.get('data'):
+        bundled_path = d.get('mac_bundled')
+        if bundled_path:
+          file_path = render_path(d['file'], pkg_vars)
+          src = os.path.join(self.pkg_root, file_path)
+          dst = os.path.join(bundle['files_root'], bundled_path,
+                             os.path.basename(file_path))
+          shutil.copy(src, dst)
+          pkg_def['data'].append({
+              'file': self.pkg_relpath(dst),
+          })
+          gen_files.append(dst)
+      gen_files.append(bundle['files_root'])
+      if bundle_def.get('sign'):
+        subprocess.check_call([
+            '/usr/bin/codesign',
+            '--deep',
+            '--force',
+            '--sign',
+            bundle_def['sign']['identity'],
+            '--requirements',
+            bundle_def['sign']['requirements'],
+            bundle['root'],
+        ])
+        sign_dir = os.path.join(bundle['contents_root'], '_CodeSignature')
+        sign_file = os.path.join(sign_dir, 'CodeResources')
+        pkg_def['data'].append({
+            'file': self.pkg_relpath(sign_file),
+        })
+        gen_files.append(sign_file)
+        gen_files.append(sign_dir)
+
     for cp in pkg_def.get('copies', ()):
       plat = cp.get('platforms')
       if plat and pkg_vars['platform'] not in plat:
@@ -191,7 +234,7 @@ class PackageDef(collections.namedtuple(
       shutil.copy(os.path.join(self.pkg_root, render_path(cp['src'], pkg_vars)),
                   dst)
       pkg_def['data'].append({
-        'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
+          'file': self.pkg_relpath(dst),
       })
       if cp.get('generate_bat_shim'):
         bat_files.append(cp['dst'])
@@ -208,7 +251,7 @@ class PackageDef(collections.namedtuple(
             os.path.join(self.pkg_root, render_path(sym['src'], pkg_vars)),
             dst)
         pkg_def['data'].append({
-          'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
+            'file': self.pkg_relpath(dst),
         })
         gen_files.append(dst)
 
@@ -219,7 +262,7 @@ class PackageDef(collections.namedtuple(
         bat_abs = generate_bat_shim(self.pkg_root, render_path(f, pkg_vars))
         # Make it part of the package definition (use slash paths there).
         pkg_def['data'].append({
-          'file': os.path.relpath(bat_abs, self.pkg_root).replace(os.sep, '/')
+            'file': self.pkg_relpath(bat_abs),
         })
         # Stage it for cleanup.
         gen_files.append(bat_abs)
@@ -240,6 +283,36 @@ class PackageDef(collections.namedtuple(
     ]
     pkg_path = render_path(self.pkg_def.get('package'), pkg_vars)
     return on_change_tags, pkg_path
+
+  def create_mac_bundle(self, bundle_def):
+    bundle_root = os.path.join(self.pkg_root, bundle_def['name'] + '.app')
+    try:
+      shutil.rmtree(bundle_root)
+    except OSError:
+      pass
+
+    contents_path = os.path.join(bundle_root, 'Contents')
+    os.makedirs(contents_path)
+
+    with open(os.path.join(contents_path, 'Info.plist'), 'w') as info_plist:
+      info_plist.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                       '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"\n'
+                       '"http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+                       '<plist version="1.0">\n'
+                       '<dict>\n')
+      for k, v in bundle_def['info'].items():
+        info_plist.write('\t\t<key>%s</key>\n'
+                         '\t\t<string>%s</string>\n' % (k, v))
+      info_plist.write('</dict>\n' '</plist>\n')
+
+    files_root = os.path.join(contents_path, 'MacOS')
+    os.mkdir(files_root)
+    return {
+        'root': bundle_root,
+        'files_root': files_root,
+        'contents_root': contents_path,
+    }
+
 
 # Carries modifications for go-related env vars and cwd.
 #
@@ -827,13 +900,14 @@ def get_host_package_vars():
 
   # amd64, 386, etc.
   platform_arch = {
-    'amd64': 'amd64',
-    'i386': '386',
-    'i686': '386',
-    'x86': '386',
-    'x86_64': 'amd64',
-    'armv6l': 'armv6l',
-    'armv7l': 'armv6l', # we prefer to use older instruction set for builds
+      'amd64': 'amd64',
+      'i386': '386',
+      'i686': '386',
+      'x86': '386',
+      'x86_64': 'amd64',
+      'arm64': 'arm64',
+      'armv6l': 'armv6l',
+      'armv7l': 'armv6l',  # we prefer to use older instruction set for builds
   }.get(sys_arch.lower())
   if not platform_arch:
     raise ValueError('Unknown machine arch: %s' % sys_arch)
@@ -881,6 +955,11 @@ def get_on_change_tag(root, pkg_data, pkg_vars):
   return ':'.join(['on_change', data_file, h.name, h.hexdigest()])
 
 
+def is_targeting_mac(pkg_vars):
+  """Returns true if 'platform' in pkg_vars indicates Mac."""
+  return pkg_vars['platform'].startswith('mac-')
+
+
 def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   """Invokes CIPD client to build a package.
 
@@ -926,7 +1005,10 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     return info
   finally:
     for f in [processed_yaml] + tmp_files:
-      os.remove(f)
+      if os.path.isdir(f):
+        os.removedirs(f)
+      else:
+        os.remove(f)
 
 
 def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
