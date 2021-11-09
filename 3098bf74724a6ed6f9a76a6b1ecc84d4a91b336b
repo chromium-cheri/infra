@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b71140_d3bb2aa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-09T22:18:50Z",
+      "side": 1,
+      "message": "Is it possible to generate the bundle without signing it? Can we teach build.py to accept the signing identity via a command line flag, and pass this flag only on production builders that do actual uploads (and make try builder etc. generate unsigned bundles, they aren\u0027t uploaded anywhere)? Hardcoding a concrete signing identity that depends on a build environment in *.yaml seems wrong.",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa74bd7_7d49e050",
