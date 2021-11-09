@@ -251,6 +251,16 @@ class SomExtensionBuildFailure extends Polymer.mixinBehaviors(
         modifiers.join('&');
   }
 
+  _handleCopyDisableCommandToClipboard(evt) {
+    let testName = evt.model.test.test_name;
+    let command = 'tools/disable_tests/disable ' + testName;
+
+    navigator.clipboard.writeText(command).then(function() {},
+        function(err) {
+          console.log(err);
+        });
+  }
+
   _linkForCL(cl) {
     return 'https://crrev.com/' + cl;
   }
