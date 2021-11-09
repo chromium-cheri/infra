@@ -195,7 +195,7 @@
       flush( () => {
         let item = element.$$('#test_results');
         assert.isNotNull(item);
-        assert.isTrue(item.children[1].href.endsWith(
+        assert.isTrue(item.children[2].href.endsWith(
             'search/?q=test.foo.bar.TestClass%20' +
             'function%3AtestThatJavaHasTheBestNames'));
         done();
