@@ -63,6 +63,30 @@
       },
       "revId": "53e6406fa92ee94b9f1fe06d162903c6a5d4df7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29e1421_ed6a62d7",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-09T18:17:40Z",
+      "side": 1,
+      "message": "Updated the fields and comments. Also PTAL https://chromium-review.googlesource.com/c/infra/infra/+/3267107, it\u0027s the CL where the fields are used.",
+      "parentUuid": "b7444b3b_5040dbec",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 70
+      },
+      "revId": "53e6406fa92ee94b9f1fe06d162903c6a5d4df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
