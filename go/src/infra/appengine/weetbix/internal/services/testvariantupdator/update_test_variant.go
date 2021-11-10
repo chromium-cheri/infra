@@ -120,9 +120,11 @@ func updateTestVariant(ctx context.Context, task *taskspb.UpdateTestVariant) err
 // in the row.
 func updateTestVariantStatus(ctx context.Context, task *taskspb.UpdateTestVariant, newStatus pb.AnalyzedTestVariantStatus) error {
 	tvKey := task.TestVariantKey
+	var oldStatus pb.AnalyzedTestVariantStatus
 	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+		var err error
 		// Get the old status, and check the token once again.
-		oldStatus, err := checkTask(ctx, task)
+		oldStatus, err = checkTask(ctx, task)
 		if err != nil {
 			return err
 		}
@@ -160,6 +162,12 @@ func updateTestVariantStatus(ctx context.Context, task *taskspb.UpdateTestVarian
 		}
 		return nil
 	})
+
+	// If the test variants in the realm need to be exported and
+	// this test variant's status changed from a status that satisfies
+	// BigQueryExport.Predicate, we need to do a one-off export of a row with
+	// time range from last export to the status update.
+	exportBQRowIfNeeded(ctx, tvKey, oldStatus)
 	return err
 }
 

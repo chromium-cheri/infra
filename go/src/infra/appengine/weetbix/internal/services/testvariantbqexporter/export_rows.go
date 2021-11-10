@@ -20,6 +20,8 @@ import (
 	"go.chromium.org/luci/server/caching"
 
 	"infra/appengine/weetbix/internal/bqutil"
+	"infra/appengine/weetbix/internal/config"
+	bqpb "infra/appengine/weetbix/proto/bq"
 	pb "infra/appengine/weetbix/proto/v1"
 )
 
@@ -64,6 +66,19 @@ func CreateBQExporter(options *Options) *BQExporter {
 	}
 }
 
+func CreateBQExporterFromConfig(realm string, bc config.BigQueryExport, timeRange *pb.TimeRange) *BQExporter {
+	return CreateBQExporter(
+		&testvariantbqexporter.BigQueryExport{
+			Realm:        realm,
+			CloudProject: bc.CloudProject,
+			Dataset:      bc.Dataset,
+			Table:        bc.Table,
+			Predicate:    bc.Predicate,
+			TimeRange:    timeRange,
+		},
+	)
+}
+
 func (b *BQExporter) createBQClient(ctx context.Context) error {
 	project, _ := realms.Split(b.options.Realm)
 	tr, err := auth.GetRPCTransport(ctx, auth.AsProject, auth.WithProject(project), auth.WithScopes(bigquery.Scope))
@@ -94,5 +109,28 @@ func (b *BQExporter) ExportRows(ctx context.Context) error {
 		return errors.Annotate(err, "export test variant rows").Err()
 	}
 
+	return nil
+}
+
+// ExportRow export one test variant row.
+func (b *BQExporter) ExportRow(ctx context.Context, tvr *bqpb.TestVariantRow) error {
+	err := b.createBQClient(ctx)
+	if err != nil {
+		return err
+	}
+
+	table := b.client.Dataset(b.BqExport.Dataset).Table(b.BqExport.Table)
+	if err = schemaApplyer.EnsureTable(ctx, table, tableMetadata); err != nil {
+		return errors.Annotate(err, "ensuring test variant table in dataset %q", b.BqExport.Dataset).Err()
+	}
+
+	row := &bq.Row{
+		Message:  tvr,
+		InsertID: bigquery.NoDedupeID,
+	}
+	inserter := bqutil.NewInserter(table, 1)
+	if err := inserter.Put(ctx, []*bqRow{row}); err != nil {
+		return errors.Annotate(err, "inserting test variant row").Err()
+	}
 	return nil
 }

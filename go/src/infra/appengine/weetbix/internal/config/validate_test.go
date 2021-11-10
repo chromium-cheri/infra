@@ -225,8 +225,8 @@ func TestProjectConfigValidator(t *testing.T) {
 
 	Convey("realm config", t, func() {
 		cfg := createProjectConfig()
-		So(len(cfg.Realms), ShouldEqual, 1)
-		realm := cfg.Realms[0]
+		So(len(cfg.RealmConfigs), ShouldEqual, 1)
+		realm := cfg.RealmConfigs[0]
 
 		Convey("realm name", func() {
 			Convey("must be specified", func() {
