@@ -192,6 +192,30 @@
       },
       "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822fc976_7376ec91",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-10T22:51:51Z",
+      "side": 1,
+      "message": "Milo uses gts to manage lints and auto formats.\nhttps://www.npmjs.com/package/gts\n\nBut let\u0027s not worry about it in this CL.",
+      "parentUuid": "90c6f40b_e4b376c5",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
