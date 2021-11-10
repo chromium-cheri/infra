@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package frontend
+package scalars
 
 import (
 	"testing"
@@ -17,7 +17,7 @@ func TestRoundTripTimeToTimestampToTime(t *testing.T) {
 	f := func(d time.Duration) bool {
 		var zero time.Time
 		x := zero.Add(d)
-		x2 := convertTimestampPtrToTime(convertTimeToTimestampPtr(x))
+		x2 := ConvertTimestampPtrToTime(ConvertTimeToTimestampPtr(x))
 		return x.Equal(x2)
 	}
 	if err := quick.Check(f, nil); err != nil {
