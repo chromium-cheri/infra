@@ -141,6 +141,30 @@
       },
       "revId": "fc83ef12b5bf7e7e0f29197cd76ae0b0dcff90b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79498ef3_dda1322c",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-10T22:38:35Z",
+      "side": 1,
+      "message": "I am trying to keep the BigQuery representation as flat as possible and to have it use simple types (mostly strings, a few numbers). I\u0027m doing this because TaskResultsSummary, which is another table I use sometimes, has a nested structure and this makes it more difficult to use than a flat structure would be.\n\nThis constraint does not apply to the RPC interface. However, I would like to keep the RPC interface and the BigQuery interface similar if it is possible to do so.",
+      "parentUuid": "1cbdcfe4_0e339c19",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "fc83ef12b5bf7e7e0f29197cd76ae0b0dcff90b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
