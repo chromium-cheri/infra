@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf6a6b7_36bb4f8f",
+        "filename": "go/src/infra/tools/migrator/internal/migratorpb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-10T02:04:14Z",
+      "side": 1,
+      "message": "should clarify; Does the first-matching ProjectTweaks apply? Or do all matching ProjectTweaks apply?\n\n(I\u0027d guess you intend just the first one)",
+      "revId": "fb6b2c2300dec35d691de6a238680f77547eb323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9aa779_63fa0763",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/tweaks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-10T02:04:14Z",
+      "side": 1,
+      "message": "ah, I guess it\u0027s all that apply then",
+      "revId": "fb6b2c2300dec35d691de6a238680f77547eb323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
