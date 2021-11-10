@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3333e9_74082cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-10T05:19:37Z",
+      "side": 1,
+      "message": "lgtm after comments resolved",
+      "revId": "caf6432a077eb33f7b97206758c87e0b204354e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6407f09b_a5852537",
+        "filename": "appengine/findit/handlers/code_coverage/serve_coverage.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-10T05:19:37Z",
+      "side": 1,
+      "message": "Should this be in import or removed?",
+      "range": {
+        "startLine": 3,
+        "startChar": 28,
+        "endLine": 3,
+        "endChar": 57
+      },
+      "revId": "caf6432a077eb33f7b97206758c87e0b204354e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca166d9a_a8e13a4b",
+        "filename": "appengine/findit/handlers/code_coverage/test/serve_coverage_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-10T05:19:37Z",
+      "side": 1,
+      "message": "Duplicate #?",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "caf6432a077eb33f7b97206758c87e0b204354e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
