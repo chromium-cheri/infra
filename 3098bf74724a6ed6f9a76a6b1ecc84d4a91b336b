@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a583512_c1c55cb9",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T07:43:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fa908a1_b60df281",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442523ac_78e08cc9",
@@ -291,6 +315,24 @@
       "side": 1,
       "message": "Because the script (build.py) is running in GOBIN.\n\nFor example, the comment for preprocess says:\n\n  # Parse the definition and filter/extend it before passing to CIPD. This\n  # process may generate additional files that are put into the package. We\n  # delete them afterwards to avoid polluting GOBIN.\n\nI don\u0027t know wether it still matters, but I\u0027m trying to perserve the same behaviour.\n\n\n\u003e I\u0027m not sure your proposal. Can you elaborate the layout?\n\nLooks like this:\n.\n├── vpython\n├── vpython2 -\u003e vpython.app/Contents/MacOS/vpython\n├── vpython3 -\u003e vpython.app/Contents/MacOS/vpython\n└── vpython.app\n    └── Contents\n        ├── Info.plist\n        ├── MacOS\n        │   └── vpython\n        └── _CodeSignature\n            └── CodeResources",
       "parentUuid": "26c44a58_30727a35",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9076c28c_94b403ff",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T07:43:20Z",
+      "side": 1,
+      "message": "So you want to link from ./Contents/MacOS/vpython -\u003e vpython?\nI\u0027m not sure if that\u0027s possible to sign. I guess the binary needs to exist in the bundle, though.\nCan you try it on your machine?",
+      "parentUuid": "5c75fb72_728064ed",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -532,6 +574,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "655b3fb8_f480908b",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T07:43:20Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not sure how mac-arm64 vpython is built now.\nIs it built on Intel Mac or ARM Mac?\n\nI was just wondering why this change wasn\u0027t necessary when it started supporting mac-arm64 Go builds, and is necessary now.",
+      "parentUuid": "4be2b195_0510031a",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef75cd24_f707663a",
         "filename": "build/packages/vpython.yaml",
         "patchSetId": 3
@@ -614,6 +674,30 @@
       "side": 1,
       "message": "Changed. Does using an array to specify all options look better?",
       "parentUuid": "9a351626_7dca2385",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0167165_b1da4b19",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T07:43:20Z",
+      "side": 1,
+      "message": "My preference is to specify a full command as a string. But the array also should be fine in terms of flexibility.",
+      "parentUuid": "65d98b44_9876cc90",
       "range": {
         "startLine": 33,
         "startChar": 2,
