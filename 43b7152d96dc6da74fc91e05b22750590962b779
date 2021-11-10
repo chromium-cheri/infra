@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e717bcb2_982b14ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-10T01:02:14Z",
+      "side": 1,
+      "message": "Otabek, can you kindly review this CL?\n\nTo test this, I need to be able to connect to servod. I will do this after the merge, when I will be able to create swarming tasks using mallet. ",
+      "revId": "43b7152d96dc6da74fc91e05b22750590962b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
