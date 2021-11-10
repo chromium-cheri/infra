@@ -189,27 +189,13 @@ const defaultConfig = `
 		"servo_repair":{
 			"critical_actions": [
 				"servo_host_info",
-				"servod_info",
-				"create_host",
 				"cros_ssh",
-				"servo_v3_uptime",
-				"lock_labstation",
 				"has_enough_disk_space",
-				"servo_components_check",
-				"servo_fw_need_update",
 				"servo_host_servod_init",
+				"servod_remote_echo",
 				"servod_echo",
 				"servod_get_serialname",
-				"servod_servo_pd",
-				"servod_read_servo_type",
-				"servo_cr50_checks",
-				"servo_connection_pins",
-				"servo_ppdut5",
-				"servod_set_main_device",
-				"servo_ec_check",
-				"servo_testlab_enabled",
 				"servo_detect_usbkey",
-				"servo_audit_usbkey",
 				"servo_servod_echo_host"
 			],
 			"actions": {
@@ -297,7 +283,6 @@ const defaultConfig = `
 					"dependencies": [
 						"cros_ssh",
 						"root_present_servo_v3",
-						"servo_v4_root_present",
 						"servo_topology"
 					],
 					"exec_name":"sample_pass"
@@ -579,27 +564,16 @@ const defaultConfig = `
 		},
 		"bluetooth_peer_repair":{
 			"critical_actions": [
-				"btpeer_state_broken",
-				"cros_ssh",
-				"btpeer_state_working"
+				"sample_pass"
 			],
 			"actions": {},
 			"allow_fail": true
 		},
 		"cros_repair":{
 			"critical_actions": [
-				"dut_state_repair_failed",
 				"cros_ssh",
-				"internal_storage",
-				"last_provision_successful",
-				"device_system_info",
 				"has_python",
-				"device_enrollment",
-				"power_info",
-				"tpm_info",
-				"tools_checks",
-				"hardware_audit",
-				"firmware_check"
+				"power_info"
             ],
             "actions": {
 				"cros_ssh":{
