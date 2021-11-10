@@ -22,6 +22,30 @@
       },
       "revId": "e6526cb62bf26829780dfa44aaf532f895630e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ddaf41_44b23fa0",
+        "filename": "go/src/infra/cros/karte/api/bigquery/action.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-10T22:47:36Z",
+      "side": 1,
+      "message": "Yes, it is a set of values. However, this proto just controls the BigQuery schema. I want to use strings as much as possible so that the data is self-describing.\n\nI added some examples.",
+      "parentUuid": "77eaf43a_d649695b",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "e6526cb62bf26829780dfa44aaf532f895630e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
