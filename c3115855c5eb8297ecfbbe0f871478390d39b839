@@ -16,6 +16,24 @@
       "message": "Cursory look here, but should there be a `else` involved? What happens if we match neither of these clauses?",
       "revId": "c3115855c5eb8297ecfbbe0f871478390d39b839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4299d9ae_603727c4",
+        "filename": "go/src/infra/cros/cmd/setup_project/setup_project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-10T16:31:22Z",
+      "side": 1,
+      "message": "Then we fall through to the next `if err !\u003d nil` block which will return the error outright instead of failing softly.",
+      "parentUuid": "526eea7f_d5a2a4ea",
+      "revId": "c3115855c5eb8297ecfbbe0f871478390d39b839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
