@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94db5286_3c986bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-10T19:24:10Z",
+      "side": 1,
+      "message": "I just uploaded it to staging: https://45192-03c7529-tainted-mwarton-som-dot-sheriff-o-matic-staging.appspot.com/chromium/alerttable",
+      "parentUuid": "8a06c76f_10402e15",
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c55bd886_537aa918",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-09T06:04:54Z",
       "side": 1,
       "message": "Unless I missed something, in the current implementation, we don\u0027t mutate the tree object.\nAnd usually, the convention is that no object should be mutated. When we need to change a property, we just create a new one.\ne.g.\n```\ntree \u003d {\n   ...tree,\n   newProp: \u0027new-value\u0027,\n}\n```\nSo I don\u0027t think we need this TODO statement.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c750d872_85a65e7d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-10T19:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55bd886_537aa918",
       "range": {
         "startLine": 11,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59027d1_609bfbaf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-10T19:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a6ba80_ee7b406e",
+      "range": {
+        "startLine": 56,
+        "startChar": 47,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0eae84_cee16cec",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-09T06:04:54Z",
       "side": 1,
       "message": "can we fix the indentation here?\nis this formatted by the linter?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "b1eece141d3ed53408bec84e8b229ef946a9519c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c6f40b_e4b376c5",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/lit_elements/som-table-view.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-10T19:24:10Z",
+      "side": 1,
+      "message": "The only formatting I have is vscode format on save.\n\nI tried the linter (make format), but not only did it produce hundreds of lines of diff, it broke the code such that SOM UI didn\u0027t work anymore (hence why I removed the command from the makefile in this CL).\n\nI tried a few formatters from vscode but none of them did anything to this block.  Do you have a particular formatter you recommend?",
+      "parentUuid": "2a0eae84_cee16cec",
       "range": {
         "startLine": 49,
         "startChar": 6,
