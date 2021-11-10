@@ -16,6 +16,24 @@
       "message": "Can this be moved into existing appengine/ directory?",
       "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfffe35b_f9a5c6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-10T10:46:19Z",
+      "side": 1,
+      "message": "The appengine/ directory has a PRESUBMIT.py file which works for py2 apps only. Combining py2 and py3 within the same PRESUBMIT.py file seems to be rather difficult and not best practice.\n\nThe existing py3 project appengine/chromium_status_py3/ is actually processed in a py2 presubmit environment. It is passing, because it is not using breaking py3 features like type annotations.",
+      "parentUuid": "5ce10346_13d8beed",
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
