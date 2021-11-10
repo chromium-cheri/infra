@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1004fd45_601d2258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "If we seperate the CFBundleIdentifier and requirements, we have to change both recipe and *.yaml for \u0027org.chromium.infra.vpython\u0027. Also the identity may related the Info.plist generated in bundle.\nBut using a flag to enable or disable the codesign sounds good (e.g. ./build.py --mac-codesign).",
+      "parentUuid": "51b71140_d3bb2aa2",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baa74bd7_7d49e050",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -83,6 +101,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fa908a1_b60df281",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "As I understand the script also runs on other platforms and we don\u0027t want to generate mac bundle for them. Do you mean we should add a seperate vpython_mac.yaml and only enable it on mac?",
+      "parentUuid": "f052e7a4_4b34690f",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56251076_7de4b298",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa74bd7_7d49e050",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442523ac_78e08cc9",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -94,6 +160,54 @@
       "writtenOn": "2021-11-09T06:08:50Z",
       "side": 1,
       "message": "`[\u0027data\u0027]`?",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ea26ac_cdf5bc11",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442523ac_78e08cc9",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd2fb3f_50ecabd3",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442523ac_78e08cc9",
       "range": {
         "startLine": 197,
         "startChar": 22,
@@ -141,6 +255,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c75fb72_728064ed",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Because the script (build.py) is running in GOBIN.\n\nFor example, the comment for preprocess says:\n\n  # Parse the definition and filter/extend it before passing to CIPD. This\n  # process may generate additional files that are put into the package. We\n  # delete them afterwards to avoid polluting GOBIN.\n\nI don\u0027t know wether it still matters, but I\u0027m trying to perserve the same behaviour.\n\n\n\u003e I\u0027m not sure your proposal. Can you elaborate the layout?\n\nLooks like this:\n.\n├── vpython\n├── vpython2 -\u003e vpython.app/Contents/MacOS/vpython\n├── vpython3 -\u003e vpython.app/Contents/MacOS/vpython\n└── vpython.app\n    └── Contents\n        ├── Info.plist\n        ├── MacOS\n        │   └── vpython\n        └── _CodeSignature\n            └── CodeResources",
+      "parentUuid": "26c44a58_30727a35",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -152,6 +284,30 @@
       "writtenOn": "2021-11-09T06:08:50Z",
       "side": 1,
       "message": "use in?",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 31
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee4466f_f9824076",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd34c464_a7ea022e",
       "range": {
         "startLine": 210,
         "startChar": 9,
@@ -179,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e16c5c_838b8bff",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "There is.",
+      "parentUuid": "05fd7f20_c95364b1",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc345f95_29f1ca9b",
@@ -202,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47ba421_ada7c3c5",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc345f95_29f1ca9b",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 23
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c30c18ba_fa1c80ca",
@@ -215,6 +413,24 @@
       "writtenOn": "2021-11-09T06:08:50Z",
       "side": 1,
       "message": "pass ignore_errors to rmtree instead?",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d308bdd5_9be42776",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30c18ba_fa1c80ca",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +490,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4be2b195_0510031a",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "If I understand correctly the code signing need to be run on mac-arm for vpython built for mac-arm?",
+      "parentUuid": "34067fe2_b86809b0",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef75cd24_f707663a",
         "filename": "build/packages/vpython.yaml",
         "patchSetId": 3
@@ -285,6 +519,30 @@
       "writtenOn": "2021-11-09T06:59:37Z",
       "side": 1,
       "message": "How about specifying a raw plist here instead of only key value pairs?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdf71be_4a66c712",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Looks fine to me. I thought we can generate CFBundleExecutable or CFBundleIdentifier in python if we have a kv list to reduce the complexity of yaml config, but it doesn\u0027t simplify that much.",
+      "parentUuid": "ef75cd24_f707663a",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -308,6 +566,30 @@
       "writtenOn": "2021-11-09T06:59:37Z",
       "side": 1,
       "message": "How about specifying codesign command itself rather than specifying these options partially?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d98b44_9876cc90",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T07:07:28Z",
+      "side": 1,
+      "message": "Changed. Does using an array to specify all options look better?",
+      "parentUuid": "9a351626_7dca2385",
       "range": {
         "startLine": 33,
         "startChar": 2,
