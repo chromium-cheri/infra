@@ -87,6 +87,24 @@
       "parentUuid": "849c6d5f_629fab36",
       "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b766f64d_e2fef0d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-10T01:57:23Z",
+      "side": 1,
+      "message": "Are you planning to create a new cloud project for the new Findit? Or this renaming is only about what to call for the new code? \n\nIf it\u0027s the former, agreed that it needs a new name. If it\u0027s the latter, I don\u0027t think it matters much? In fact the go code resides in a different repo from the py code, so imo reusing \"findit\" should be fine.",
+      "parentUuid": "19bb5afe_1839d48a",
+      "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
