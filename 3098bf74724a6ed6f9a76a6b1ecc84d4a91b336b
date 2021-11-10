@@ -381,6 +381,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90fcbebd_3d18cf0b",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T08:22:31Z",
+      "side": 1,
+      "message": "Will the vpython at root be included in CIPD package?",
+      "parentUuid": "5189801d_f8daf376",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
@@ -646,6 +664,24 @@
       "side": 1,
       "message": "That\u0027s why I asked that, beacuase I can\u0027t clearly understand how we can build an mac-arm64 vpython without this. Anyway I will dig into the build to find out what happend here, thanks.",
       "parentUuid": "655b3fb8_f480908b",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec87328_d1f0b0a2",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-10T08:22:31Z",
+      "side": 1,
+      "message": "I see.\n\nbryner@, any idea?",
+      "parentUuid": "a1e515ad_fd0f4dea",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
