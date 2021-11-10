@@ -213,6 +213,30 @@
       },
       "revId": "fc83ef12b5bf7e7e0f29197cd76ae0b0dcff90b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4d6a3d_2f486b9c",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-10T22:52:26Z",
+      "side": 1,
+      "message": "Good point. I agree. I fixed the names of the fields so the client-related ones begin with `client_`.",
+      "parentUuid": "ffbac7d9_8be1ac9a",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "fc83ef12b5bf7e7e0f29197cd76ae0b0dcff90b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
