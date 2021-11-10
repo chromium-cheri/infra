@@ -26,6 +26,11 @@ const (
 	defaultSSHTimeout = time.Hour * 3
 )
 
+var SSHPORTS = map[string]int{
+	"chromeos1-row4-rack1-host4":       2200,
+	"chromeos1-row4-rack1-host4-servo": 2201,
+}
+
 // getSSHConfig provides default config for SSH.
 func SSHConfig() *ssh.ClientConfig {
 	return &ssh.ClientConfig{
