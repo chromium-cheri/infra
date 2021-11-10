@@ -105,6 +105,24 @@
       "parentUuid": "19bb5afe_1839d48a",
       "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ed34cd_f7ecd751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-10T03:20:56Z",
+      "side": 1,
+      "message": "\u003e Are you planning to create a new cloud project for the new Findit? Or this renaming is only about what to call for the new code? \n\nI\u0027m planning to create a new cloud project for the new Findit. One reason is because the findit-for-me project is currently hosting too many things from different teams (findit v1 + 2, flake portal, code coverage), so the customers are getting confused about what it really is. Also recently there was an outage on code coverage that affected findit.\n\nAnother reason is that having a separate project will help control the resources/ACL/running cost better.",
+      "parentUuid": "b766f64d_e2fef0d5",
+      "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
