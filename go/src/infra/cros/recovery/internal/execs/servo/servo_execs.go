@@ -51,6 +51,14 @@ const (
 	// This command, when executed from servo host, checks whether the
 	// servod process is responsive.
 	servodHostCheckupCmd = "dut-control -p %d serialname"
+
+	// This is the servod control for obtaining ppdut5 bus voltage in
+	// millivolts.
+	servodPPDut5Cmd = "ppdut5_mv"
+
+	// This is the threshold voltage value, and actual values lower
+	// than this indicate that DUT is not connected.
+	maxPPDut5MVWhenNotConnected = 500
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -293,6 +301,23 @@ func servoFirmwareNeedsUpdateExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+// Verify that the DUT is connected to Servo using the 'ppdut5_mv'
+// servod control.
+func servoLowPPDut5Exec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if _, err := ServodCallHas(ctx, args, servodPPDut5Cmd); err != nil {
+		return errors.Annotate(err, "servo low ppdut5 exec").Err()
+	}
+	res, err := ServodCallGet(ctx, args, servodPPDut5Cmd)
+	if err != nil {
+		return errors.Annotate(err, "servo low ppdut5 exec").Err()
+	}
+	voltageValue := res.Value.GetInt()
+	if voltageValue < maxPPDut5MVWhenNotConnected {
+		return errors.Reason("servo low ppdut5 exec: the ppdut5_mv value %d is lower than the threshold %d", voltageValue, maxPPDut5MVWhenNotConnected).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -303,4 +328,5 @@ func init() {
 	execs.Register("servo_topology_update", servoTopologyUpdateExec)
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
+	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
 }
