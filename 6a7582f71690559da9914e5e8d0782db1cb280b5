@@ -33,6 +33,24 @@
       "message": "Just wondering if we perhaps want to name this something else... it could get a little confusing having findit, findit v2 and now this also named findit.",
       "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58a55bc_de8ee04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-10T00:39:36Z",
+      "side": 1,
+      "message": "My initial reason to reuse the name Findit is that at the beginning this will inherit a lot of stuffs from Findit, therefore I used the same name.\n\nBut in the future, when we add new stuffs and enhancements to it, it may grow to something different. Besides, some people are associating the name Findit with the flake portal/code coverage tool. So I think it is reasonable to have a new name for it. I am thinking along the line of \"Culprit Finder\", but that name were taken.\n\n@mwarton: WDYT?",
+      "parentUuid": "43db32c9_e142ead5",
+      "revId": "6a7582f71690559da9914e5e8d0782db1cb280b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
