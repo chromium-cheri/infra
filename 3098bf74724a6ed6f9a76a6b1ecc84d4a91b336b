@@ -266,6 +266,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "199c4047_08ad1e6a",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T08:17:08Z",
+      "side": 1,
+      "message": "Oh, sorry. Forgot to commit the change.",
+      "parentUuid": "24a05184_1926385f",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c9ea41_8aa1c697",
@@ -333,6 +357,24 @@
       "side": 1,
       "message": "So you want to link from ./Contents/MacOS/vpython -\u003e vpython?\nI\u0027m not sure if that\u0027s possible to sign. I guess the binary needs to exist in the bundle, though.\nCan you try it on your machine?",
       "parentUuid": "5c75fb72_728064ed",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5189801d_f8daf376",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T08:17:08Z",
+      "side": 1,
+      "message": "./Contents/MacOS/vpython is a copy of vpython, not soft link. We do similar thing on windows that copy vpython to vpython3.",
+      "parentUuid": "9076c28c_94b403ff",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -586,6 +628,24 @@
       "side": 1,
       "message": "Actually, I\u0027m not sure how mac-arm64 vpython is built now.\nIs it built on Intel Mac or ARM Mac?\n\nI was just wondering why this change wasn\u0027t necessary when it started supporting mac-arm64 Go builds, and is necessary now.",
       "parentUuid": "4be2b195_0510031a",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e515ad_fd0f4dea",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-10T08:17:08Z",
+      "side": 1,
+      "message": "That\u0027s why I asked that, beacuase I can\u0027t clearly understand how we can build an mac-arm64 vpython without this. Anyway I will dig into the build to find out what happend here, thanks.",
+      "parentUuid": "655b3fb8_f480908b",
       "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
