@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc649bf_8cf13071",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T18:08:10Z",
+      "side": 1,
+      "message": "It can\u0027t be a constant. We need to be able to take its address. Go constants are, I think, purely a compile-time construction so it won\u0027t have an address.",
+      "parentUuid": "72e3560f_7ad9fbcc",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae631a7_18fcab36",
@@ -248,6 +272,30 @@
       "side": 1,
       "message": "it still can be together but i am ok with that.",
       "parentUuid": "e16a27d0_d7065473",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d415020_a09d142d",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T18:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f126864_c81a06f4",
       "range": {
         "startLine": 41,
         "startChar": 5,
