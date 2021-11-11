@@ -127,7 +127,7 @@ func validateTestVariantAnalysisConfig(ctx *validation.Context, tvCfg *TestVaria
 	}
 }
 
-func validateRealmConfig(ctx *validation.Context, rCfg *Realm) {
+func validateRealmConfigConfig(ctx *validation.Context, rCfg *RealmConfig) {
 	ctx.Enter(fmt.Sprintf("realm %s", rCfg.Name))
 	defer ctx.Exit()
 	if rCfg == nil {
@@ -153,7 +153,7 @@ func ValidateProjectConfig(ctx *validation.Context, cfg *ProjectConfig) {
 	validateMonorail(ctx, cfg.Monorail, cfg.BugFilingThreshold)
 	validateImpactThreshold(ctx, cfg.BugFilingThreshold, "bug_filing_threshold")
 	for _, rCfg := range cfg.Realms {
-		validateRealmConfig(ctx, rCfg)
+		validateRealmConfigConfig(ctx, rCfg)
 	}
 }
 
