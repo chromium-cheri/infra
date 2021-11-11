@@ -34,6 +34,64 @@
       "parentUuid": "5ce10346_13d8beed",
       "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d19ed6a_6b42b10a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-11T01:03:33Z",
+      "side": 1,
+      "message": "This is somewhat problematic... Python code in infra.git repository actually forms a single big tree which is tested by the top-level test.py script on presubmit builders (e.g. https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8830977109811847025/+/u/python_tests/stdout). In particular, there are no Python tests in PRESUBMIT.py and this CL is the first exception I\u0027m aware of.\n\nBut it appear test.py infrastructure currently doesn\u0027t support mixing py2 and py3 code and no one is working on it. So there\u0027s no other way :-/\n\nAn alternative is to keep code where it is, instead of moving it into infra.git, and setup a dedicated LUCI CD builder to build tarballs for automated deployment using code from that original repo. Is LUCI CD tarball builder the only reason you want to move code into infra.git or there are other reasons?",
+      "parentUuid": "bfffe35b_f9a5c6e1",
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb62d65_621ff2e2",
+        "filename": "appengine_py3/devtools_frontend_assets/app.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-11T01:03:33Z",
+      "side": 1,
+      "message": "You\u0027ll likely need to use luci_gae_vars mechanism in the future to supply different values for different environments, see https://source.chromium.org/search?q\u003dluci_gae_vars%20lang:yaml\u0026sq\u003d\u0026ss\u003dchromium\n\nIt allows allows to separate the source code (which is public) from configuration (which is generally not public). In particular I\u0027d advice you to move REMOTE_BUCKET_PATH into the configuration, so we can stop referring to desktop-5c0tCh in the source code (this reference looks extremely sketchy, though the value has already leaked https://source.chromium.org/chromium/chromium/src/+/main:chrome/test/chromedriver/support/release/release.sh?q\u003ddesktop-5c0tCh\u0026ss\u003dchromium).\n\nFull end-to-end example:\n1. Source code: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/tokenserver/appengine/frontend/app.yaml (notice it includes only configuration for -dev instance, to allow developers to upload to it directly).\n2. Prod configuration: https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/luci-token-server/prod/app.star#16\n\nThis can be done later though.",
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb830ea_d02b9ae1",
+        "filename": "build/gae/luci-py/devtools-frontend.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-11T01:03:33Z",
+      "side": 1,
+      "message": "infra/...\n\n(and also physically move the file to build/gae/infra directory)\n\n\nThis indicates the repository the code is originally in (luci-py is https://chromium.googlesource.com/infra/luci/luci-py/)",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
