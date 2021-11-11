@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8525b6d1_7c65ac76",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T18:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80359dd7_6891f1ed",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82abc6a0_f4253895",
@@ -438,6 +462,30 @@
       "writtenOn": "2021-11-11T02:34:51Z",
       "side": 1,
       "message": "nit: NewDefault -\u003e idstrategy.NewDefault() as it will be by default and if we need special for def then we create for dev?",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceed3ec8_13131e9e",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T18:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef9bccf_7547099d",
       "range": {
         "startLine": 72,
         "startChar": 5,
