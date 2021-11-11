@@ -220,7 +220,7 @@ def ADD_CIPD_FILE(api, pkg, platform, image, customization, success=True):
   return ADD_FILE(
       api, image, customization,
       '[CACHE]\\Pkgs\\CIPDPkgs\\resolved-instance_id-of-latest----------' +
-      '\\{}\\{}'.format(pkg, platform), success)
+      '\\{}\\{}\\*'.format(pkg, platform), success)
 
 
 def ADD_GCS_FILE(api, bucket, path, image, customization, success=True):
@@ -266,7 +266,7 @@ def CHECK_UMOUNT_WIM(api, image, customization, save=True):
   """
       Post check that the wim was unmounted with either save or discard
   """
-  args = ['.*'] * 11  # ignore matching the first 11 terms
+  args = ['.*'] * 11  # ignore matching the first 13 terms
   # check the last option
   if not save:
     args.append('-Discard')
