@@ -165,7 +165,7 @@ class PackageDef(collections.namedtuple(
       return not is_cross_compiling()
     return get_package_vars()['platform'] in platforms
 
-  def preprocess(self, pkg_vars):
+  def preprocess(self, temp_root, pkg_vars):
     """Parses the definition and filters/extends it before passing to CIPD.
 
     This process may generate additional files that are put into the package.
@@ -174,69 +174,92 @@ class PackageDef(collections.namedtuple(
       pkg_vars: dict with variables passed to cipd as -pkg-var.
 
     Returns:
-      (Path to filtered package definition YAML, list of generated files).
+      Path to filtered package definition YAML.
     """
     pkg_def = copy.deepcopy(self.pkg_def)
-    gen_files = []
+
+    pkg_def['root'] = temp_root
 
     bat_files = [
       d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
     ]
 
+    if is_targeting_mac(pkg_vars) and 'mac_bundle' in pkg_def:
+      bundle_def = pkg_def['mac_bundle']
+      bundle = create_mac_bundle(temp_root, bundle_def)
+      info_file = os.path.join(bundle['contents_root'], 'Info.plist')
+      pkg_def['data'].append({
+          'file': pkg_relpath(temp_root, info_file),
+      })
+      for d in bundle_def['data']:
+        file_path = render_path(d['file'], pkg_vars)
+        src = os.path.join(self.pkg_root, file_path)
+        dst = os.path.join(bundle['files_root'], d['path'],
+                           os.path.basename(file_path))
+        shutil.copy(src, dst)
+        pkg_def['data'].append({
+            'file': pkg_relpath(temp_root, dst),
+        })
+      if 'codesign' in bundle_def:
+        cmd = ['/usr/bin/codesign']
+        cmd.extend(bundle_def['codesign'])
+        cmd.append(bundle['root'])
+        subprocess.check_call(cmd)
+
+        sign_dir = os.path.join(bundle['contents_root'], '_CodeSignature')
+        sign_file = os.path.join(sign_dir, 'CodeResources')
+        pkg_def['data'].append({
+            'file': pkg_relpath(temp_root, sign_file),
+        })
+
     for cp in pkg_def.get('copies', ()):
       plat = cp.get('platforms')
       if plat and pkg_vars['platform'] not in plat:
         continue
-      dst = os.path.join(self.pkg_root, render_path(cp['dst'], pkg_vars))
+      dst = os.path.join(temp_root, render_path(cp['dst'], pkg_vars))
       shutil.copy(os.path.join(self.pkg_root, render_path(cp['src'], pkg_vars)),
                   dst)
       pkg_def['data'].append({
-        'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
+          'file': pkg_relpath(temp_root, dst),
       })
       if cp.get('generate_bat_shim'):
         bat_files.append(cp['dst'])
-      gen_files.append(dst)
 
     if not is_targeting_windows(pkg_vars):
       for sym in pkg_def.get('posix_symlinks', ()):
-        dst = os.path.join(self.pkg_root, render_path(sym['dst'], pkg_vars))
+        dst = os.path.join(temp_root, render_path(sym['dst'], pkg_vars))
         try:
           os.remove(dst)
         except OSError:
           pass
         os.symlink(
-            os.path.join(self.pkg_root, render_path(sym['src'], pkg_vars)),
-            dst)
+            os.path.join(temp_root, render_path(sym['src'], pkg_vars)), dst)
         pkg_def['data'].append({
-          'file': os.path.relpath(dst, self.pkg_root).replace(os.sep, '/')
+            'file': pkg_relpath(temp_root, dst),
         })
-        gen_files.append(dst)
 
     # Generate *.bat shims when targeting Windows.
     if is_targeting_windows(pkg_vars):
       for f in bat_files:
         # Generate actual *.bat.
-        bat_abs = generate_bat_shim(self.pkg_root, render_path(f, pkg_vars))
+        bat_abs = generate_bat_shim(temp_root, render_path(f, pkg_vars))
         # Make it part of the package definition (use slash paths there).
         pkg_def['data'].append({
-          'file': os.path.relpath(bat_abs, self.pkg_root).replace(os.sep, '/')
+            'file': pkg_relpath(temp_root, bat_abs),
         })
-        # Stage it for cleanup.
-        gen_files.append(bat_abs)
 
     # Keep generated yaml in the same directory to avoid rewriting paths.
-    out_path = os.path.join(
-        os.path.dirname(self.path), self.name + '.processed_yaml')
+    out_path = os.path.join(temp_root, self.name + '.processed_yaml')
+
     with open(out_path, 'w') as f:
       json.dump(pkg_def, f)
-    return out_path, gen_files
+    return out_path
 
   def on_change_info(self, pkg_vars):
     """Returns tags and path to check package changed."""
     on_change_tags = [
         get_on_change_tag(self.pkg_root, d, pkg_vars)
-        for d in self.pkg_def.get('data')
-        if d.get('upload_on_change')
+        for d in self.pkg_def.get('upload_on_change', [])
     ]
     pkg_path = render_path(
         self.pkg_def.get('package'), pkg_vars, replace_sep=False)
@@ -318,6 +341,41 @@ def generate_bat_shim(pkg_root, target_rel):
         '',
     ]))
   return bat_path
+
+
+def create_mac_bundle(pkg_root, bundle_def):
+  """
+  Generate the Mac Bundle structure.
+
+  something.app
+    Contents
+      Info.plist
+      MacOS
+        something
+      _CodeSignature # Generated by codesign
+        CodeResources
+  """
+  bundle_root = os.path.join(pkg_root, bundle_def['name'] + '.app')
+  shutil.rmtree(bundle_root, ignore_errors=True)
+
+  contents_path = os.path.join(bundle_root, 'Contents')
+  os.makedirs(contents_path)
+
+  with open(os.path.join(contents_path, 'Info.plist'), 'w') as info_plist:
+    info_plist.write(bundle_def['info'])
+
+  files_root = os.path.join(contents_path, 'MacOS')
+  os.mkdir(files_root)
+  return {
+      'root': bundle_root,
+      'files_root': files_root,
+      'contents_root': contents_path,
+  }
+
+
+def pkg_relpath(pkg_root, path):
+  """Returns the relative package path to root"""
+  return os.path.relpath(path, pkg_root).replace(os.sep, '/')
 
 
 def is_cross_compiling():
@@ -830,13 +888,14 @@ def get_host_package_vars():
 
   # amd64, 386, etc.
   platform_arch = {
-    'amd64': 'amd64',
-    'i386': '386',
-    'i686': '386',
-    'x86': '386',
-    'x86_64': 'amd64',
-    'armv6l': 'armv6l',
-    'armv7l': 'armv6l', # we prefer to use older instruction set for builds
+      'amd64': 'amd64',
+      'i386': '386',
+      'i686': '386',
+      'x86': '386',
+      'x86_64': 'amd64',
+      'arm64': 'arm64',
+      'armv6l': 'armv6l',
+      'armv7l': 'armv6l',  # we prefer to use older instruction set for builds
   }.get(sys_arch.lower())
   if not platform_arch:
     raise ValueError('Unknown machine arch: %s' % sys_arch)
@@ -884,6 +943,11 @@ def get_on_change_tag(root, pkg_data, pkg_vars):
   return ':'.join(['on_change', data_file, h.name, h.hexdigest()])
 
 
+def is_targeting_mac(pkg_vars):
+  """Returns true if 'platform' in pkg_vars indicates Mac."""
+  return pkg_vars['platform'].startswith('mac-')
+
+
 def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   """Invokes CIPD client to build a package.
 
@@ -905,12 +969,21 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
   if os.path.isfile(out_file):
     os.remove(out_file)
 
-  # Parse the definition and filter/extend it before passing to CIPD. This
-  # process may generate additional files that are put into the package. We
-  # delete them afterwards to avoid polluting GOBIN.
-  processed_yaml, tmp_files = pkg_def.preprocess(package_vars)
-
   try:
+    temp_root = tempfile.mkdtemp()
+
+    # Initialize build root. Copy all included files into the temp build root.
+    for d in pkg_def.pkg_def['data']:
+      if 'file' in d:
+        file_path = render_path(d['file'], package_vars)
+        src = os.path.join(pkg_def.pkg_root, file_path)
+        dst = os.path.join(temp_root, file_path)
+        shutil.copy(src, dst)
+
+    # Parse the definition and filter/extend it before passing to CIPD. This
+    # process may generate additional files that are put into the package.
+    processed_yaml = pkg_def.preprocess(temp_root, package_vars)
+
     # Build the package.
     args = ['-pkg-def', processed_yaml]
     for k, v in sorted(package_vars.items()):
@@ -928,8 +1001,7 @@ def build_pkg(cipd_exe, pkg_def, out_file, package_vars):
     print '%s %s' % (info['package'], info['instance_id'])
     return info
   finally:
-    for f in [processed_yaml] + tmp_files:
-      os.remove(f)
+    shutil.rmtree(temp_root, ignore_errors=True)
 
 
 def upload_pkg(cipd_exe, pkg_file, service_url, tags, update_latest_ref,
