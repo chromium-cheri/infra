@@ -453,6 +453,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10f12759_d4acdaa6",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-11T01:24:46Z",
+      "side": 1,
+      "message": "TBH I\u0027m not a fan of putting all this stuff directly into build.py at all. It is already extremely messy. I think it should be split into a separate layer:\n\n1. Teach build.py to execute some *arbitrary* script (defined in the *.yaml) after doing a regular build. Define some interface how this script is called (for example, \"the script is called with cwd set to a new temporary directory that will become the root of the package; all Go environment vars (including GOBIN) are populated\").\n2. Split vpython.yaml package definition into OSX and non-OSX variants (using \"platforms:\" as a selector).\n3. Write the signing script that copies vpython from GOBIN and does the singing, builds the bundle, etc.\n4. Modify vpython-osx.yaml to call that script as a post-build step.\n\n`upload_on_change` handling will also need to change. IIRC it currently depends on GOBIN staying intact between `build.py --build` and `build.py --upload`. Instead the build portion should produce some kind of a metadata file alongside the *.cipd package file it produces, and the upload portion should consume this metadata file (instead of redoing parts of the build step).",
+      "parentUuid": "b1f49748_2bd464ec",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
