@@ -212,6 +212,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e16a27d0_d7065473",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T17:46:27Z",
+      "side": 1,
+      "message": "We need separate methods for each type of entity because the way that we create IDs is different for observations (which use the current time) and actions (which do not use the current time).",
+      "parentUuid": "5bf44bc4_0504c0ab",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e20c5986_e88aaa8a",
         "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
         "patchSetId": 2
