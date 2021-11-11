@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a46241_b80fa543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-11-11T04:19:01Z",
+      "side": 1,
+      "message": "Can you expand on the reason a little bit, and clarify that we don\u0027t lose anything by using system libffi?",
+      "revId": "8f2df1511283086397f205420b69bf1621e1b73b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "104d1ffd_02506ec0",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-11-11T04:14:48Z",
       "side": 1,
       "message": "mark@ does this seem right to you from a mac compatibility perspective?",
+      "revId": "8f2df1511283086397f205420b69bf1621e1b73b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1183fb74_5f72f556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2021-11-11T04:19:01Z",
+      "side": 1,
+      "message": "Reading the bug, it sounds like a dependency mess. texinfo required for our purposes? texinfo doesn\u0027t build on mac-arm64? You\u0027re right, there\u0027s a lot of room for improvement. But this, system libffi, is a fine solution.",
       "revId": "8f2df1511283086397f205420b69bf1621e1b73b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
