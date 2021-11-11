@@ -9,6 +9,8 @@ package weetbix.internal.tasks;
 import "google/protobuf/timestamp.proto";
 import "go.chromium.org/luci/cv/api/v0/run.proto";
 import "go.chromium.org/luci/resultdb/proto/v1/invocation.proto";
+import "infra/appengine/weetbix/proto/v1/common.proto";
+import "infra/appengine/weetbix/proto/v1/predicate.proto";
 
 option go_package = "infra/appengine/weetbix/internal/tasks/taskspb";
 
@@ -73,4 +75,15 @@ message UpdateTestVariant {
   // The task will run only if this time matches the AnalyzedTestVariants row's
   // NextUpdateTaskEnqueueTime.
   google.protobuf.Timestamp enqueue_time = 2;
+}
+
+
+// Payload of ExportTestVariants task.
+message ExportTestVariants {
+  string realm = 1;
+  string cloud_project = 2;
+  string dataset = 3;
+  string table = 4;
+  weetbix.v1.AnalyzedTestVariantPredicate predicate = 5;
+  weetbix.v1.TimeRange time_range = 6;
 }
