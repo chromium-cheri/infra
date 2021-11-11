@@ -41,7 +41,7 @@ def RunSteps(api, inputs):
   with api.step.nest('read user config'):
     # download the configs repo
     api.gclient.set_config('infradata_config')
-    api.gclient.c.solutions[0].revision = 'origin/main'
+    api.gclient.c.solutions[0].revision = 'HEAD'
     with api.context(cwd=builder_named_cache):
       api.bot_update.ensure_checkout()
       api.gclient.runhooks()
