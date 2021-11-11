@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ca5f0b_25718986",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bigquery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "probably the file name is client.go?",
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1d5803_9fc939f3",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bigquery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "if that is for tests then please move to separate file.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1d6fd7_6366bec0",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bqctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "please make a const",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05fcc40_cf0b0ad2",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bqctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "same, please group them",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13349f6e_305c42b4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "is it do check if ctx has client?\n\nif yes, no need create incoming variable\n```\nbigquery.GetClient(ctx)\n```\n\nplease move close to usage.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573d0031_f9a74492",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:10Z",
+      "side": 1,
+      "message": "where do you insert?",
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
