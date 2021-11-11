@@ -16,6 +16,47 @@
       "message": "Demo: https://45192-03c7529-mwarton-cluster-table-dot-chops-weetbix-dev.appspot.com",
       "revId": "dd4ef2e870ab4b2e421c5df651e5478ccba16335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a441e8cd_5407b353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T23:42:46Z",
+      "side": 1,
+      "message": "When I used it, the initial state of the checkboxes seemed to be out of sync with what was actually displayed. Changing their state seemed to do nothing at first.",
+      "parentUuid": "e7b6a73e_5b793677",
+      "revId": "dd4ef2e870ab4b2e421c5df651e5478ccba16335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc277ec_4f5576cc",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T23:42:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure I agree with this part of the change... having cluster names at odds with their definition seems like a potential source of confusion. For example, if two test-name clusters have similar failure reasons, the user will see multiple clusters with the same name.\n\nI tend to think the cluster names should be left as-is for testname/reason suggested clusters, with the exception that we should plumb through some more meaningful description for a bug cluster from the back-end. For example, the name of the bug. (Originally this is the suggested cluster test name or failure reason, but later this may be modified by the user.)\n\nOr as an interim measure, use the type of the cluster to determine whether to display a test name or reason.",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 133
+      },
+      "revId": "dd4ef2e870ab4b2e421c5df651e5478ccba16335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
