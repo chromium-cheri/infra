@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
+
 DEPS = [
   'recipe_engine/buildbucket',
   'recipe_engine/cipd',
@@ -107,27 +109,22 @@ def RunSteps(api):
       api.buildbucket.set_buildbucket_host('%s.appspot.com' % bb_server)
       builds = []
       for mt, (bot, pool) in bots.items():
-        builds.append({
-            'bucket': 'luci.chromium.cron',
-            'parameters': {
-                'builder_name': 'Snapshots',
-                'properties': {'machine_type': mt},
-                'swarming': {
-                    'override_builder_cfg': {
-                        'dimensions': ['id:%s' % bot, 'pool:%s' % pool],
-                    },
-                },
-            },
-            'tags': {'machine_type': mt},
-        })
-      api.buildbucket.put(builds)
+        builds.append(
+            api.buildbucket.schedule_request(
+                builder='Snapshots',
+                bucket='luci.chromium.cron',
+                properties={'machine_type': mt},
+                dimensions=[
+                  common_pb2.RequestedDimension(key='id', value=bot),
+                  common_pb2.RequestedDimension(key='pool', value=pool),
+                ],
+                tags=api.buildbucket.tags(machine_type=mt),
+            ))
+      api.buildbucket.schedule(builds)
 
 
 def GenTests(api):
   yield api.test(
       'snapshot',
       api.platform('linux', 64),
-      api.buildbucket.ci_build(),
-      api.step_data(
-        'chromium-swarm-dev.buildbucket.put',
-        stdout=api.json.output({})))
+      api.buildbucket.ci_build())
