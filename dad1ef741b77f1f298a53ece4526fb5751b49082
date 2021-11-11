@@ -16,6 +16,23 @@
       "message": "PTAL; I think this is the last usage (maybe?) of the buildbucket CLI tool (at least in recipes...)",
       "revId": "dad1ef741b77f1f298a53ece4526fb5751b49082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a3117b_0bde1e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-11T08:37:42Z",
+      "side": 1,
+      "message": "+smut since you touched this recipe last (apparently? in 2018? Is it still needed?)",
+      "revId": "dad1ef741b77f1f298a53ece4526fb5751b49082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
