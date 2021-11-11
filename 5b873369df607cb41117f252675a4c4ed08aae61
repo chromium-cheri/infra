@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cece8b5_a2d7c9a6",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bigquery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ca5f0b_25718986",
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1d5803_9fc939f3",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-11T03:08:10Z",
       "side": 1,
       "message": "if that is for tests then please move to separate file.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffcc875_d670d07b",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bigquery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1d5803_9fc939f3",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b89f79_cf888ff1",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bqctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1d6fd7_6366bec0",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a05fcc40_cf0b0ad2",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-11-11T03:08:10Z",
       "side": 1,
       "message": "same, please group them",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ba6bd9_cb1f0525",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bqctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "They are grouped. Each key needs its own comment, this is as close together as they can be.",
+      "parentUuid": "a05fcc40_cf0b0ad2",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a0a09c_3464d574",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "Done. The client is not being used right now. I will move it closer to the usage once it is being used.",
+      "parentUuid": "13349f6e_305c42b4",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "573d0031_f9a74492",
@@ -123,6 +237,24 @@
       "writtenOn": "2021-11-11T03:08:10Z",
       "side": 1,
       "message": "where do you insert?",
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d87bef_fd51ebb4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:15:22Z",
+      "side": 1,
+      "message": "I\u0027m not inserting. Adding all the logic required to do the insert end to end will make the CL too big. I\u0027m including a comment describing where I am giving up.",
+      "parentUuid": "573d0031_f9a74492",
       "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
