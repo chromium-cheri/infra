@@ -471,6 +471,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47fd2b88_ec4208eb",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-11T02:27:52Z",
+      "side": 1,
+      "message": "\u003e Teach build.py to execute some *arbitrary* script (defined in the *.yaml) after doing a regular build. Define some interface how this script is called (for example, \"the script is called with cwd set to a new temporary directory that will become the root of the package; all Go environment vars (including GOBIN) are populated\").\n\nUsing a script will make cross-platform build difficult. Although in this case (codesign) we don\u0027t need considering cross-platform, I\u0027m not sure calling script will be useful as it can only be used for platform-specific case.\n\n\u003e Split vpython.yaml package definition into OSX and non-OSX variants (using \"platforms:\" as a selector).\n\nThat\u0027s reasonable. But this means every package need a codesign on Mac will create a *-osx.yaml variant.\n\n\u003e Write the signing script that copies vpython from GOBIN and does the singing, builds the bundle, etc.\n\nI\u0027m thinking copying files to temp dir can be the default behaviour of build.py and we can avoid tracking files changes during preprocess.",
+      "parentUuid": "10f12759_d4acdaa6",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
