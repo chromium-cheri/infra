@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea12c19b_bb6b3bdd",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/rulesalgorithm/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-11T07:40:35Z",
+      "side": 1,
+      "message": "What if an active previous matched rule has been updated?",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "d41082cfeb00064f80df5b7e2bd61344aaa94e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
