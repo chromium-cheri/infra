@@ -417,6 +417,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c700afb_e2cedf26",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-11T00:53:14Z",
+      "side": 1,
+      "message": "I see. I think that\u0027s confusing because users will see both executables signed and not-signed. More confusingly, ./vpython is not-signed and ./vpython3 is signed, while many places already use ./vpython, ./vpython3. So better to keep the original design if possible.\n\nWDYT?",
+      "parentUuid": "221c4397_3f311fed",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
