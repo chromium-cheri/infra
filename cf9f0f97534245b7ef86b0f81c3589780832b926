@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f8c0c2_dc658d8d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "please split to another CL",
+      "range": {
+        "startLine": 678,
+        "startChar": 6,
+        "endLine": 679,
+        "endChar": 28
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336c58d6_475e173e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "it is allowed to fail",
+      "range": {
+        "startLine": 691,
+        "startChar": 4,
+        "endLine": 691,
+        "endChar": 22
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c4642e_411c02b1",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "please check the state not init the servo.",
+      "range": {
+        "startLine": 697,
+        "startChar": 7,
+        "endLine": 697,
+        "endChar": 29
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3a5d7a_18a6241c",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "that is your exec_name if that action is verify",
+      "range": {
+        "startLine": 698,
+        "startChar": 7,
+        "endLine": 698,
+        "endChar": 29
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a54278_fbfd4abf",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "that belong to recovery process. i think you need design how it will look like before have CL fro them.",
+      "range": {
+        "startLine": 699,
+        "startChar": 6,
+        "endLine": 700,
+        "endChar": 38
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d35a89_508f34ae",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "servo\u0027s",
+      "range": {
+        "startLine": 706,
+        "startChar": 17,
+        "endLine": 706,
+        "endChar": 29
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66cb381_75036326",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "1) please move next to set servo state\n2) that is servo_has_expected_state or servo_match_state",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 42
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1995c5_390cd881",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "wrong statement as that is not part of functionality and can leave separate.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 82
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bd181f_6547eebc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "sound like we can have exec to check if tool present.\n\nthe action can provide name of app is dfu-programmer and fail if that is not present.\n\nthsi has to be part of cros execs",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06351463_e3f1d871",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "let convert it to the some exec \n```\nservo_set\nargs{\n  command:init_usb_keyboard\n  string_value:on\n}\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95ddacf_278f3deb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "lsusbAtmelCMD?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c1a738_0dadbd74",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "that belong to cros-execs",
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69662373_120104b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "that is not belong to here as it optimized in python but belong to place when you finished it",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16ede97_227da5bc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "`got the result` of what? please increame message. pythong i snot always is good standart",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12819c72_d72824c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "where is this const?",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e3709a_17cc8e8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_keyboard_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:09:52Z",
+      "side": 1,
+      "message": "that belong to cros-execs",
+      "revId": "cf9f0f97534245b7ef86b0f81c3589780832b926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
