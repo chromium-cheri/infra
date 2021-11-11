@@ -307,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9902d595_bc220d65",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T18:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82abc6a0_f4253895",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bf44bc4_0504c0ab",
