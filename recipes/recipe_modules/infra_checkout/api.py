@@ -191,7 +191,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
               'diff', '--name-only', 'HEAD', 'HEAD~',
               name='get change list',
               stdout=self.m.raw_io.output())
-        files = result.stdout.splitlines()
+        files = result.stdout.decode('utf-8').splitlines()
         if len(files) < 50:
           result.presentation.logs['change list'] = sorted(files)
         else:
