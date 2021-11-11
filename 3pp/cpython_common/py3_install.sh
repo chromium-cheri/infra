@@ -79,6 +79,7 @@ if [[ $_3PP_PLATFORM == mac* ]]; then
       host_cpu="x86_64"
   fi
   EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS --build=${host_cpu}-apple-darwin"
+  EXTRA_CONFIGURE_ARGS+=" --with-system-libffi"
 
   # Python 3.8 detects these functions at build time, which does not work when the binary
   # is run on older OS versions. Hardcode them to not be detected.
@@ -100,6 +101,8 @@ else
   # TODO(iannucci) This assumes we're building for linux under docker (which is
   # currently true).
   EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS --build=x86_64-linux-gnu"
+
+  EXTRA_CONFIGURE_ARGS+=" --without-system-libffi"
 
   # OpenSSL 1.1.1 depends on pthread, so it needs to come LAST. Python's
   # Makefile has BASEMODLIBS which is used last when linking the final
@@ -166,7 +169,7 @@ export CPPFLAGS
 # We're going to use our bootstrap python interpreter to generate our static
 # module list.
 if ! ./configure --prefix "$PREFIX" --host="$CROSS_TRIPLE" \
-  --disable-shared --without-system-ffi --enable-ipv6 \
+  --disable-shared --enable-ipv6 \
   --enable-py-version-override="$PY_VERSION" \
   --with-openssl="$DEPS_PREFIX" --with-libs="$WITH_LIBS" \
   --without-ensurepip \
