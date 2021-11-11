@@ -352,6 +352,24 @@
       "message": "please split to separate CL, as not related to the changes",
       "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9259ee_bb170831",
+        "filename": "go/src/infra/cros/karte/internal/scalars/convert_scalars_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T17:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e932f0_bb4c9b44",
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
