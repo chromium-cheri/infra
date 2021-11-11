@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b53265d_1a4715ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-11T00:26:45Z",
+      "side": 1,
+      "message": "\u003e \"Successfull\" is a possible misspelling of \"Successful\".\n\nPlease fix.",
+      "parentUuid": "5eb24818_0c468a7f",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "3c352c49b417cd542cc67f10af18643df84f652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
