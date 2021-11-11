@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3c0d37_83d2fa7b",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:42:07Z",
+      "side": 1,
+      "message": "just curios why ClientMode cannot be enum?",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "4091afa36b1eb96036bc56b4bd1799c4742db753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e5e238_ab3f13f8",
+        "filename": "go/src/infra/cros/karte/api/action.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T02:42:07Z",
+      "side": 1,
+      "message": "Just think about how it will refect in dev and staging servers.\n\nwhy not\n1) local/dev/prod/staging\n2) local/remove/client/server\n3) no enum and it just part of client_name\n\nJust think ing point as try to find what and how user will choose what to set.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 13
+      },
+      "revId": "4091afa36b1eb96036bc56b4bd1799c4742db753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
