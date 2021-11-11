@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 
+	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cros/recovery/internal/execs"
@@ -51,6 +52,29 @@ const (
 	// This command, when executed from servo host, checks whether the
 	// servod process is responsive.
 	servodHostCheckupCmd = "dut-control -p %d serialname"
+
+	// This servod control determines whether the ccd sbu voltage was
+	// floating between high and low (i.e. over 300mV and under
+	// 2500mV.
+	sbuVoltageFloatFaultCmd = "dut_sbu_voltage_float_fault"
+
+	// This represents the "on" value that a servod control can return
+	servodControlOn = "on"
+
+	// This represents the servod control 'SBU1 voltage level'.
+	servoDutSbu1Cmd = "servo_dut_sbu1_mv"
+
+	// This represents the servod control 'SBU2 voltage level'.
+	servoDutSbu2Cmd = "servo_dut_sbu2_mv"
+
+	// This represents the number of times we will attempt to collect
+	// SBU voltage to calculate the average value
+	// _TOTAL_CHECK_SBU_VOLTAGE = 10
+	SbuVoltateTotalCheckCount = 10
+
+	// The minimum SBU voltage required to successfully detect
+	// usb-device.
+	SbuThreshold = 2500.0
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -293,6 +317,88 @@ func servoFirmwareNeedsUpdateExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+// Verify that servo is able to detect CR50 using the SBU voltage
+// check.
+func servoCR50LowSBUExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	if !isSBUVoltageInCorrect(ctx, args) {
+		v, err := maximalAvgSbuValue(ctx, args)
+		if err != nil {
+			return errors.Reason("servo CR50 Low SBU Exec: could not comput the average SBU voltage value.").Err()
+		}
+		if v > 1 && v < SbuThreshold {
+			return errors.Reason("servo CR50 Low SBU Exec: CR50 not detected due to low SBU voltage").Err()
+		}
+	}
+	return nil
+}
+
+// Determine the average SBU voltage for the servod control specified
+// in the parameter.
+func averageSbuValue(ctx context.Context, args *execs.RunArgs, sbuControl string) (float32, error) {
+	var sbuVal float32
+	readSuccessCount := 0
+	for i := 0; i < SbuVoltateTotalCheckCount; i++ {
+		if val, err := readServodControl(ctx, args, sbuControl, true); err == nil {
+			sbuVal += float32(val.GetInt())
+			readSuccessCount += 1
+		}
+	}
+	if readSuccessCount == 0 {
+		return -1, errors.Reason("max sbu value: count not read %q even once, though this control is supported", servoDutSbu1Cmd).Err()
+	}
+	return sbuVal / float32(readSuccessCount), nil
+}
+
+// Determine the larger of the average SBU voltages for the controls
+// 'servo_dut_sbu1_mv' and 'servo_dut_sbu2_mv'.
+func maximalAvgSbuValue(ctx context.Context, args *execs.RunArgs) (float32, error) {
+	if _, err := ServodCallHas(ctx, args, servoDutSbu1Cmd); err != nil {
+		return -1, nil
+	}
+	s1, err := averageSbuValue(ctx, args, servoDutSbu1Cmd)
+	if err != nil {
+		return -1, errors.Annotate(err, "max sbu value").Err()
+	}
+	s2, err := averageSbuValue(ctx, args, servoDutSbu2Cmd)
+	if err != nil {
+		return -1, errors.Annotate(err, "max sbu value").Err()
+	}
+	maxVal := MaxFloat32(s1, s2)
+	log.Debug(ctx, "Max Sbu Value: the max SBU voltage value is :%f", maxVal)
+	return maxVal, nil
+}
+
+// Check if servo can be detected using SBU voltage.
+func isSBUVoltageInCorrect(ctx context.Context, args *execs.RunArgs) bool {
+	if _, err := ServodCallHas(ctx, args, sbuVoltageFloatFaultCmd); err != nil {
+		// the control is not supported by servod.
+		return false
+	}
+	val, err := readServodControl(ctx, args, sbuVoltageFloatFaultCmd, true)
+	if err != nil {
+		return true
+	}
+	if val.GetString_() != servodControlOn {
+		return true
+	}
+	return false
+}
+
+// Read and return the value of a servod control. If the control is
+// not supported, and error is returned.
+func readServodControl(ctx context.Context, args *execs.RunArgs, controlName string, assumeHas bool) (*xmlrpc.Value, error) {
+	if !assumeHas {
+		if _, err := ServodCallHas(ctx, args, controlName); err != nil {
+			return nil, errors.Annotate(err, "read servod control").Err()
+		}
+	}
+	res, err := ServodCallGet(ctx, args, controlName)
+	if err != nil {
+		return nil, errors.Annotate(err, "read servod control").Err()
+	}
+	return res.Value, nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -303,4 +409,5 @@ func init() {
 	execs.Register("servo_topology_update", servoTopologyUpdateExec)
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
+	execs.Register("servo_cr50_low_sbu", servoCR50LowSBUExec)
 }
