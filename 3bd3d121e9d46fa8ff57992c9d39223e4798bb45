@@ -16,6 +16,24 @@
       "message": "can we remove https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/mp/ too?",
       "revId": "3bd3d121e9d46fa8ff57992c9d39223e4798bb45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c358df_3cfeca96",
+        "filename": "recipes/recipes/snapshots/snapshot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-11T09:08:00Z",
+      "side": 0,
+      "message": "Probably?",
+      "parentUuid": "5ce1d4e5_2a09e6e1",
+      "revId": "3bd3d121e9d46fa8ff57992c9d39223e4798bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
