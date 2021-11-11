@@ -34,6 +34,24 @@
       "parentUuid": "5ce1d4e5_2a09e6e1",
       "revId": "3bd3d121e9d46fa8ff57992c9d39223e4798bb45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dee4ce_857e5e00",
+        "filename": "recipes/recipes/snapshots/snapshot.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-11T09:19:16Z",
+      "side": 0,
+      "message": "made https://crrev.com/c/3275045",
+      "parentUuid": "63c358df_3cfeca96",
+      "revId": "3bd3d121e9d46fa8ff57992c9d39223e4798bb45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
