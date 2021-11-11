@@ -74,6 +74,30 @@
       },
       "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8bf414_2bc3582f",
+        "filename": "go/src/infra/cros/karte/internal/errutil/errutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T21:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285aa9b7_4763e442",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
