@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fe178f_c1c3c048",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T00:04:00Z",
+      "side": 1,
+      "message": "Not this CL: this API feels a bit dangerous in that the caller may expect the whole AnalyzedTestVariant to be read, but only some fields are returned.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/proto/v1/analyzed_test_variant.proto?q\u003dAnalyzedTestVariant\u0026type\u003dcs",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 96
+      },
+      "revId": "32f080fc02dbac1e55adc11858b822b99e302fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6f5b8a_41e7fe80",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T00:04:00Z",
+      "side": 1,
+      "message": "nit/naming: StatusHistory?\n\nIn my mind \"StatusInfo\" does not say much more than \"Status\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "32f080fc02dbac1e55adc11858b822b99e302fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cfa953_1e6e2ef4",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T00:04:00Z",
+      "side": 1,
+      "message": "This field feels a bit out of place given the type name. When is it needed at the same time as the other status fields?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "32f080fc02dbac1e55adc11858b822b99e302fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe01519_c88af995",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/span.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T00:04:00Z",
+      "side": 1,
+      "message": "clar: Why have these multiple read methods? (instead of one method that returns the whole row?) I suspect the performance difference is negligible.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "32f080fc02dbac1e55adc11858b822b99e302fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
