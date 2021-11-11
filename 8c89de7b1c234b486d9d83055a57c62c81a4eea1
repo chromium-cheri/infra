@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db105bc_dd8de953",
+        "filename": "go/src/infra/appengine/weetbix/frontend/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T23:24:33Z",
+      "side": 1,
+      "message": "maybe this should be slightly less? if the task starts at 59 minutes after the hour, by the time your job starts, Truncating the current time may in fact produce the next hour?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "8c89de7b1c234b486d9d83055a57c62c81a4eea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
