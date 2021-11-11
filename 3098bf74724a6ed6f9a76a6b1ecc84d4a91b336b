@@ -435,6 +435,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1f49748_2bd464ec",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-11T01:03:14Z",
+      "side": 1,
+      "message": "The original design will pollute the GOBIN or at least make it difficult to recover. vadimsh@ does this still matters?",
+      "parentUuid": "9c700afb_e2cedf26",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
