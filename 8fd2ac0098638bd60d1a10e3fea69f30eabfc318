@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97506dcf_8509d1c8",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T17:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23cccfb_eee8a8c0",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ccaad95_7467d8ad",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-11T02:34:51Z",
       "side": 1,
       "message": "please split to separate CL, as not related to the changes",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 69
+      },
+      "revId": "8fd2ac0098638bd60d1a10e3fea69f30eabfc318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a297fa1c_cea67616",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-11T17:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccaad95_7467d8ad",
       "range": {
         "startLine": 293,
         "startChar": 2,
