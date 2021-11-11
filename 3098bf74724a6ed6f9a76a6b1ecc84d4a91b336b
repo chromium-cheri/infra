@@ -489,6 +489,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "634832a6_3c7bd44d",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-11T14:23:41Z",
+      "side": 1,
+      "message": "Update the CL.\n\n- Build all package in temp directory to avoid pollute GOBIN.\n- Move on_change_tags and mac_bundled outside the file list\n- Seperate vpython.yaml and vpython-mac.yaml\n\nChange it to WIP as we may need more discussion on the design.",
+      "parentUuid": "47fd2b88_ec4208eb",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
