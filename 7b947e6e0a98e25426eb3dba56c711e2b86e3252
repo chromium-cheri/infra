@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f50b37_d3a1b574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-11T22:11:33Z",
+      "side": 1,
+      "message": "As far as I understand the test.py, it only tests projects within infra, packages, and appengine. Testing for this new python3 app is handled within the project\u0027s PRESUBMIT.py at the moment, and not via test.py.\n\nDo you see other issues except of the testing? Are there downsides if tests are performed by the PRESUBMIT.py?\n\n\u003e Is LUCI CD tarball builder the only reason you want to move code into infra.git or there are other reasons?\n\nYes it is the only reason. tandrii@ suggested to move it to this repo so that we do not need more dependencies for the tarball builder, which in turn slows down the build process. The current repository is this one: https://chromium.googlesource.com/chromium/tools/chrome-devtools-frontend/+/refs/heads/main/gae/",
+      "parentUuid": "6d19ed6a_6b42b10a",
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4eb62d65_621ff2e2",
@@ -84,6 +102,30 @@
       "writtenOn": "2021-11-11T01:03:33Z",
       "side": 1,
       "message": "infra/...\n\n(and also physically move the file to build/gae/infra directory)\n\n\nThis indicates the repository the code is originally in (luci-py is https://chromium.googlesource.com/infra/luci/luci-py/)",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de865c84_802a5cc9",
+        "filename": "build/gae/luci-py/devtools-frontend.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-11T22:11:33Z",
+      "side": 1,
+      "message": "Moved and renamed.\n\nI have tried to adapt it from `luci-py/buildbucket-py.yaml`. Just for my understanding: Should this also be in infra with another prefix?",
+      "parentUuid": "4eb830ea_d02b9ae1",
       "range": {
         "startLine": 1,
         "startChar": 6,

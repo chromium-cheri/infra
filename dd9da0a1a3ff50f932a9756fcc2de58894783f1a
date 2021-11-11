@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a347c11d_277efc26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-11T22:11:33Z",
+      "side": 1,
+      "message": "Thanks for the details and your time vadimsh@. I have some follow-up questions where I\u0027d really appreciate your feedback.\n\nIn patchset 18, I have moved the devtools-frontend.yaml and only execute the PRESUBMIT.py tests for non-win32 platforms (in alignment with the py2 tests in test.py)",
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
