@@ -16,6 +16,52 @@
       "message": "PTAL.\n\n",
       "revId": "e651bc2b0cb52f56094acca646ad7e047ca0f9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e260819_d3dca967",
+        "filename": "go/src/infra/appengine/weetbix/frontend/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-11T05:09:50Z",
+      "side": 1,
+      "message": "why c/ here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "e651bc2b0cb52f56094acca646ad7e047ca0f9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b97297_7d8f6d0b",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-11T05:09:50Z",
+      "side": 1,
+      "message": "latest \u003d clock.Now().UTC().Truncate(time.Hour) ?",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "e651bc2b0cb52f56094acca646ad7e047ca0f9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
