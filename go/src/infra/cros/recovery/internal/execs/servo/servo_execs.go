@@ -293,6 +293,28 @@ func servoFirmwareNeedsUpdateExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+// confirmServoStateExec confirms the servo state is the same as the passed in argument from the configuration.
+//
+// format of the actionArgs: ["state:xxx"] where xxx is one of the predefined servo state.
+func confirmServoStateExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	stateMap := execs.ParseActionArgs(ctx, actionArgs, ":")
+	servoStateString, existed := stateMap["state"]
+	if !existed {
+		return errors.Reason("confirm servo state: missing servo state information in the argument").Err()
+	}
+	servoStateString = strings.TrimSpace(servoStateString)
+	if servoStateString == "" {
+		return errors.Reason("confirm servo state: the servo state string is empty").Err()
+	}
+	if servoStateString != strings.ToUpper(servoStateString) {
+		return errors.Reason("confirm servo state: the servo state string is in wrong format").Err()
+	}
+	if args.DUT.ServoHost.Servo.State != tlw.ServoState(servoStateString) {
+		return errors.Reason("confirm servo state: servo state mismatch: expected: %q, but got %q", servoStateString, args.DUT.ServoHost.Servo.State).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -303,4 +325,5 @@ func init() {
 	execs.Register("servo_topology_update", servoTopologyUpdateExec)
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
+	execs.Register("servo_confirm_servo_state", confirmServoStateExec)
 }
