@@ -599,7 +599,8 @@ const defaultConfig = `
 				"tpm_info",
 				"tools_checks",
 				"hardware_audit",
-				"firmware_check"
+				"firmware_check",
+				"servo_keyboard"
             ],
             "actions": {
 				"cros_ssh":{
@@ -674,8 +675,8 @@ const defaultConfig = `
 				},
 				"hardware_audit":{
 					"dependencies":[
-						"wifi_audit",
-						"bluetooth_audit"
+						"cros_audit_wifi",
+						"cros_audit_bluetooth"
 					],
 					"exec_name":"sample_pass"
 				},
@@ -687,6 +688,28 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
+				"servo_keyboard":{
+					"conditions":[
+						"servo_state_is_working",
+						"cros_is_servo_keyboard_image_supported"
+					],
+					"dependencies":[
+						"servo_host_servod_init",
+						"cros_init_usb_keyboard",
+						"cros_is_servo_keyboard_present",
+						"cros_is_servo_usb_wake_capable"
+					],
+					"exec_name":"sample_pass"
+				},
+				"servo_state_is_working":{
+					"docs":[
+						"check the DUT's servo state is ServoStateWorking."
+					],
+					"exec_name":"servo_confirm_servo_state",
+					"exec_extra_args":[
+						"state:WORKING"
+					]
+				},
 				"cros_rw_firmware_stable_verion":{
 					"dependencies":[
 						"cros_storage_writing",
@@ -694,18 +717,6 @@ const defaultConfig = `
 						"cros_is_rw_firmware_stable_version_available"
 					],
 					"exec_name":"sample_pass"
-				},
-				"wifi_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
-				},
-				"bluetooth_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
 				},
 				"cros_gsctool":{
 					"exec_name":"sample_pass"
