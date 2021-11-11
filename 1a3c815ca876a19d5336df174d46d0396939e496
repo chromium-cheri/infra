@@ -16,6 +16,24 @@
       "message": "This broke packager?\nhttps://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-packager-win-64/29185/overview",
       "revId": "1a3c815ca876a19d5336df174d46d0396939e496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad410f3_c37b9ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-11T00:56:42Z",
+      "side": 1,
+      "message": "\u003e Error: invalid package name: \"infra\\\\tools\\\\luci\\\\vpython\\\\windows-amd64\".\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8830952927787323105/+/u/cipd_-_upload_packages/stdout#L1755_0\n\nUsing package path as a package name is a problem on Windows?",
+      "parentUuid": "881754aa_eb7b2552",
+      "revId": "1a3c815ca876a19d5336df174d46d0396939e496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
