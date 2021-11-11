@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482134d2_c9f0154f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:21Z",
+      "side": 1,
+      "message": "why we need it?",
+      "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7ae562_226cf3a2",
+        "filename": "go/src/infra/cros/karte/internal/errutil/errutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:21Z",
+      "side": 1,
+      "message": "please move to errors package?",
+      "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285aa9b7_4763e442",
+        "filename": "go/src/infra/cros/karte/internal/errutil/errutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-11T03:08:21Z",
+      "side": 1,
+      "message": "i think in go we try to avoid Get/Set. So maybe just Message or ReadMessage?\n\nWhy we cannot do it inline?",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
