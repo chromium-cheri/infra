@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "061c97a2_cd718cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-11T23:43:14Z",
+      "side": 1,
+      "message": "Oops, meant to mark this comment unresolved.",
+      "parentUuid": "a441e8cd_5407b353",
+      "revId": "dd4ef2e870ab4b2e421c5df651e5478ccba16335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc277ec_4f5576cc",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
         "patchSetId": 1
