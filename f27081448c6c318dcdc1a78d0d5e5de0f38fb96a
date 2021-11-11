@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f913f4df_1bf145b9",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2021-11-11T23:52:54Z",
+      "side": 1,
+      "message": "I think you can use output_text here and remove .decode() below",
+      "range": {
+        "startLine": 107,
+        "startChar": 30,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "f27081448c6c318dcdc1a78d0d5e5de0f38fb96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
