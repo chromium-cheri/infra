@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b534f4_a844a04e",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T02:44:29Z",
+      "side": 1,
+      "message": "Sorry for missed this comment in previous reply, but it looks like you didn\u0027t use the observation here?",
+      "range": {
+        "startLine": 66,
+        "startChar": 61,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "c4a9feec06b1a4587e6d4b5abd5b30e1b2d851b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
