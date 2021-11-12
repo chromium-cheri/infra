@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08eaea9_37f609c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91c8d33_12b16ada",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "so that is your verify action, right? if yes please make it here.",
+      "range": {
+        "startLine": 699,
+        "startChar": 7,
+        "endLine": 699,
+        "endChar": 28
+      },
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01e0fb0_3426b474",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "pleaase add doc to describe why we need this tool.",
+      "range": {
+        "startLine": 714,
+        "startChar": 5,
+        "endLine": 714,
+        "endChar": 41
+      },
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921e1acb_e76cdd01",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "please add doc with what we doing here",
+      "range": {
+        "startLine": 720,
+        "startChar": 5,
+        "endLine": 720,
+        "endChar": 24
+      },
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd60dd3_95b7de13",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "please add doc with what we doing here",
+      "range": {
+        "startLine": 726,
+        "startChar": 5,
+        "endLine": 726,
+        "endChar": 26
+      },
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74ce7ad_9599351b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:23:08Z",
+      "side": 1,
+      "message": "please verify that name is provided and if not then fail.",
+      "range": {
+        "startLine": 282,
+        "startChar": 1,
+        "endLine": 282,
+        "endChar": 9
+      },
+      "revId": "4724fafa3a21fedddf6c9bcb459644c59ed7e842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
