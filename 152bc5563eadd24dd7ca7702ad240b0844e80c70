@@ -16,6 +16,24 @@
       "message": "format this?",
       "revId": "152bc5563eadd24dd7ca7702ad240b0844e80c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b29363_bed9b91e",
+        "filename": "infra_python.processed_yaml",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T02:37:16Z",
+      "side": 1,
+      "message": "Sorry, this shouldn\u0027t be included in the CL. Generated to wrong directory during tests. Removed.",
+      "parentUuid": "88febeee_09d7de16",
+      "revId": "152bc5563eadd24dd7ca7702ad240b0844e80c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
