@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b63582d_a91c21b2",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:24:56Z",
+      "side": 1,
+      "message": "I think both of them allowed to fail independently. please keep as separate actions and add decs for them.",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 678,
+        "endChar": 28
+      },
+      "revId": "8952075c15cd062a05a20b2235336bbbb0a12dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
