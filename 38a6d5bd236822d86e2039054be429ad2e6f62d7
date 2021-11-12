@@ -16,6 +16,23 @@
       "message": "Calling an error message cleaning function in places where the api key could be exposed.",
       "revId": "38a6d5bd236822d86e2039054be429ad2e6f62d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb37d9a_18d5f343",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-12T00:52:58Z",
+      "side": 1,
+      "message": "Add something behind this to give the test a little more robustness.",
+      "revId": "38a6d5bd236822d86e2039054be429ad2e6f62d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
