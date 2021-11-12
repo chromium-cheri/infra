@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7e10fe_27003fae",
+        "filename": "go/src/infra/cros/karte/internal/bigquery/bqctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T17:30:59Z",
+      "side": 1,
+      "message": "nit: group does not mean you will not have comments. example\n```\nconst (\n    // ProjectKey is the key used to store the current BigQuery project in the current context.\n    projectKey \u003d key(\"project key\")\n\n    // ClientKey is the key used to store the current client in the current context.\n    clientKey \u003d key(\"client key\")\n)\n```",
+      "parentUuid": "d5ba6bd9_cb1f0525",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "5b873369df607cb41117f252675a4c4ed08aae61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13349f6e_305c42b4",
