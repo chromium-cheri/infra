@@ -674,8 +674,8 @@ const defaultConfig = `
 				},
 				"hardware_audit":{
 					"dependencies":[
-						"wifi_audit",
-						"bluetooth_audit"
+						"cros_audit_wifi",
+						"cros_audit_bluetooth"
 					],
 					"exec_name":"sample_pass"
 				},
@@ -694,18 +694,6 @@ const defaultConfig = `
 						"cros_is_rw_firmware_stable_version_available"
 					],
 					"exec_name":"sample_pass"
-				},
-				"wifi_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
-				},
-				"bluetooth_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
 				},
 				"cros_gsctool":{
 					"exec_name":"sample_pass"
