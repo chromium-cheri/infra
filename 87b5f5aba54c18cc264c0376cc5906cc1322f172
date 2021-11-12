@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3574951_a4662910",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/runs/progresstoken.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-12T05:52:20Z",
+      "side": 1,
+      "message": "Maybe error instead?  if we hit these cases something is significantly wrong, correct?",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "87b5f5aba54c18cc264c0376cc5906cc1322f172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c848a8f4_b97422b2",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/runs/span.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-12T05:52:20Z",
+      "side": 1,
+      "message": "optional nit: deltaShardsReported :\u003d 0 to be explicit about it?",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "87b5f5aba54c18cc264c0376cc5906cc1322f172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
