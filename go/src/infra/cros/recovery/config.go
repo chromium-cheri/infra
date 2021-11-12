@@ -677,8 +677,8 @@ const defaultConfig = `
 				},
 				"hardware_audit":{
 					"dependencies":[
-						"wifi_audit",
-						"bluetooth_audit"
+						"wifi_check",
+						"bluetooth_check"
 					],
 					"exec_name":"sample_pass"
 				},
@@ -690,6 +690,20 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
+				"wifi_check":{
+					"dependencies":[
+						"cros_ssh"
+					],
+					"exec_name":"cros_audit_wifi",
+					"allow_fail": true
+				},
+				"bluetooth_check":{
+					"dependencies":[
+						"cros_ssh"
+					],
+					"exec_name":"cros_audit_bluetooth",
+					"allow_fail": true
+				},
 				"cros_rw_firmware_stable_verion":{
 					"dependencies":[
 						"cros_storage_writing",
@@ -698,39 +712,20 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
-				"wifi_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
-				},
-				"bluetooth_audit":{
-					"docs":[
-						"Not yet implemented."
-					],
-					"exec_name":"sample_fail"
-				},
 				"cros_gsctool":{
 					"exec_name":"sample_pass"
 				},
 				"battery_is_good":{
 					"conditions":[
 						"cros_is_battery_expected",
-						"cros_is_not_virtual_machine",
-						"cros_audit_battery"
+						"cros_is_not_virtual_machine"
 					],
 					"dependencies":[
 						"cros_storage_writing",
 						"cros_is_battery_present",
 						"cros_is_battery_chargable_or_good_level"
 					],
-					"exec_name":"sample_pass"
-				},
-				"cros_audit_battery":{
-					"docs":[
-						"Not yet implemented"
-					],
-					"exec_name":"sample_fail"
+					"exec_name":"cros_audit_battery"
 				},
 				"cros_tpm_fwver_match":{
 					"dependencies":[
