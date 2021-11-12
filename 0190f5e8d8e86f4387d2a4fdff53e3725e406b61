@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b522b7b_96ba1fb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "It needs to count down. The next version after \"zzzz\" is \"zzzy\". The reason I am doing this is so that the first item we list in a datastore query is always the most recent one. The \"next\" version will always be a lower string, which means that new records will always be sorted first which lets us keep the datastore queries simple and reduces the number of indices we need.",
+      "parentUuid": "a1f4d804_e923fcba",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b97ec113_c01b25a6",
         "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-12T03:17:28Z",
       "side": 1,
       "message": "do we need add version at the start?",
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c8b6f7_d30384a6",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "Excellent catch. Thank you! Fixed.",
+      "parentUuid": "b97ec113_c01b25a6",
       "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2021-11-12T03:17:28Z",
       "side": 1,
       "message": "does encode generate the same value  wih the same set or not? can we compare to expected value? (partially)",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612bfdf7_826f904d",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "The method encoded is deterministic. I have a few tests for it. Are there some more tests that I should add?",
+      "parentUuid": "36f4ff93_7bc114ed",
       "range": {
         "startLine": 64,
         "startChar": 21,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f43f7e6_4a0c5f3d",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/idstrategy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "The suffix is what determines the 00000000 at the end. The suffix, in the prod implementation, is random in order to prevent collisions.",
+      "parentUuid": "1ee96b38_b01bd04c",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe66e622_8f939315",
         "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
         "patchSetId": 3
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "768fba0b_22f612ea",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "Hundreds of millions of years in the future. I think that will give us enough breathing room.",
+      "parentUuid": "fe66e622_8f939315",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b39828df_e362fe98",
         "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
         "patchSetId": 3
@@ -123,6 +237,30 @@
       "writtenOn": "2021-11-12T03:17:28Z",
       "side": 1,
       "message": "i think you need use const or param?",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9431e6cc_b96cd655",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T17:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39828df_e362fe98",
       "range": {
         "startLine": 124,
         "startChar": 18,
