@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec1fc8c_d35c20d1",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-12T16:07:58Z",
+      "side": 1,
+      "message": "You\u0027ll do this in a follow-up CL?",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "38a6d5bd236822d86e2039054be429ad2e6f62d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fe2d41_53ab0299",
+        "filename": "go/src/infra/cros/cmd/upload_debug_symbols/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-11-12T16:07:58Z",
+      "side": 1,
+      "message": "I\u0027m a bit afraid of someone else adding to this builder down the line and forgetting to adhere to the existing cleanErrorMessage pattern. Do you think it\u0027s worth trying to override LogErr to always call cleanErrorMessage?",
+      "revId": "38a6d5bd236822d86e2039054be429ad2e6f62d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb37d9a_18d5f343",
