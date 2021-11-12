@@ -525,6 +525,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b18ecce7_7b1b028d",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T02:58:02Z",
+      "side": 1,
+      "message": "Realized we can use `dir` to include all files in vpython.app. Then I can test a post build script.\n\nAs Junji suggested, there are too many things happening in this CL. If we can agree build packages in a temp directory is generally a good idea, I\u0027m going to seperate a CL for that.",
+      "parentUuid": "97244a86_d91137c9",
+      "revId": "3098bf74724a6ed6f9a76a6b1ecc84d4a91b336b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd34c464_a7ea022e",
         "filename": "build/build.py",
         "patchSetId": 3
