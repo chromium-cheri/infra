@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93872c20_5dcc4e24",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-12T19:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c751c1_b3ff9d36",
+      "range": {
+        "startLine": 680,
+        "startChar": 7,
+        "endLine": 681,
+        "endChar": 23
+      },
+      "revId": "179d98c832f8d8d1f36ad8d43c5647c73be08aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475964da_1870b10e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-12T19:04:13Z",
       "side": 1,
       "message": "please use allow_fail_after_recovery",
+      "range": {
+        "startLine": 698,
+        "startChar": 5,
+        "endLine": 698,
+        "endChar": 23
+      },
+      "revId": "179d98c832f8d8d1f36ad8d43c5647c73be08aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b72f2df_85c2b391",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-12T19:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475964da_1870b10e",
       "range": {
         "startLine": 698,
         "startChar": 5,
