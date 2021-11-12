@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49938c7a_34424ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T00:02:47Z",
+      "side": 1,
+      "message": "I actually have the same thought, the util seems not add much convenience and may potentially interrupt someone\u0027s read process.",
+      "parentUuid": "482134d2_c9f0154f",
+      "revId": "80281bd4a3c9c07e63d6dab878b3d55388a52518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a7ae562_226cf3a2",
