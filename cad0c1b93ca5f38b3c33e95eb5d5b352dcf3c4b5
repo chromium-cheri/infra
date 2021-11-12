@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f5aefd_4362e61f",
+        "filename": "build/build.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T01:00:39Z",
+      "side": 1,
+      "message": "\u003e \"refering\" is a possible misspelling of \"referring\".\n\nPlease fix.",
+      "parentUuid": "a7384272_fb43b8c1",
+      "range": {
+        "startLine": 222,
+        "startChar": 50,
+        "endLine": 222,
+        "endChar": 58
+      },
+      "revId": "cad0c1b93ca5f38b3c33e95eb5d5b352dcf3c4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
