@@ -57,6 +57,30 @@
       },
       "revId": "8c89de7b1c234b486d9d83055a57c62c81a4eea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff88ebf_27b8a88b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-12T04:13:42Z",
+      "side": 1,
+      "message": "ywah I was using 59m then thought maybe it\u0027s not too much a problem to use 1h. Changed it to 55m.",
+      "parentUuid": "7db105bc_dd8de953",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "8c89de7b1c234b486d9d83055a57c62c81a4eea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
