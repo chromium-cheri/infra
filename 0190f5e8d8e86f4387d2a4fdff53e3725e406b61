@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f4d804_e923fcba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:17:28Z",
+      "side": 1,
+      "message": "why zzzz and not 0001?",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97ec113_c01b25a6",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:17:28Z",
+      "side": 1,
+      "message": "do we need add version at the start?",
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f4ff93_7bc114ed",
+        "filename": "go/src/infra/cros/karte/internal/idserialize/idserialize_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:17:28Z",
+      "side": 1,
+      "message": "does encode generate the same value  wih the same set or not? can we compare to expected value? (partially)",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe66e622_8f939315",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:17:28Z",
+      "side": 1,
+      "message": "qq: when it is?",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39828df_e362fe98",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:17:28Z",
+      "side": 1,
+      "message": "i think you need use const or param?",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
