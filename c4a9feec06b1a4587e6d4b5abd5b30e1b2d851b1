@@ -22,6 +22,30 @@
       },
       "revId": "c4a9feec06b1a4587e6d4b5abd5b30e1b2d851b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e388d0d_e9fbb818",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-12T03:38:18Z",
+      "side": 1,
+      "message": "True. That is intentional. Observations do not have timestamps so there\u0027s nothing I can use as the timestamp. Maybe we should change that?",
+      "parentUuid": "a9b534f4_a844a04e",
+      "range": {
+        "startLine": 66,
+        "startChar": 61,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "c4a9feec06b1a4587e6d4b5abd5b30e1b2d851b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
