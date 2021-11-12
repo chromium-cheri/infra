@@ -70,6 +70,24 @@
       "parentUuid": "7e05f5f6_9a211c93",
       "revId": "90cc58c3c590d8ac7c81df7df3e18425d925ab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5200f6_03ef1182",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T05:45:26Z",
+      "side": 1,
+      "message": "Oh, I see, thanks for clarification.",
+      "parentUuid": "1d7ac40f_0f386084",
+      "revId": "90cc58c3c590d8ac7c81df7df3e18425d925ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

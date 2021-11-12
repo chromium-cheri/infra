@@ -46,6 +46,30 @@
       },
       "revId": "c4a9feec06b1a4587e6d4b5abd5b30e1b2d851b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c46620_5135538b",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T05:45:26Z",
+      "side": 1,
+      "message": "Yea, still feel a bit wired that taking an argument but not use it, if it\u0027s meant to keep consistency with IDForAction, probably at least document it.",
+      "parentUuid": "2e388d0d_e9fbb818",
+      "range": {
+        "startLine": 66,
+        "startChar": 61,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "c4a9feec06b1a4587e6d4b5abd5b30e1b2d851b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
