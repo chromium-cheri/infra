@@ -69,6 +69,30 @@
       },
       "revId": "d41082cfeb00064f80df5b7e2bd61344aaa94e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cdb8ee_5f92ecac",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/rulesalgorithm/rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-12T02:37:07Z",
+      "side": 1,
+      "message": "I had that originally, but my IDE complained of unnecessary check, so I removed it.",
+      "parentUuid": "26b0cae8_d5691022",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "d41082cfeb00064f80df5b7e2bd61344aaa94e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
