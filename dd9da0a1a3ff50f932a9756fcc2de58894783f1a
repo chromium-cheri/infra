@@ -16,6 +16,138 @@
       "message": "Thanks for the details and your time vadimsh@. I have some follow-up questions where I\u0027d really appreciate your feedback.\n\nIn patchset 18, I have moved the devtools-frontend.yaml and only execute the PRESUBMIT.py tests for non-win32 platforms (in alignment with the py2 tests in test.py)",
       "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c54d32_8e9c720a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "Reviewed now https://chromium-review.googlesource.com/c/infra/infra/+/3229364/14..18 files.py and test. Rest is still ongoing.",
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f57261a_b1d1b800",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "Should the return type annotation not be the same as in the two subclasses? Union[bytes, SkipProvider]",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73e81b8_d24892e5",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "not str?",
+      "range": {
+        "startLine": 80,
+        "startChar": 40,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613b3311_edf72ddd",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "So this doesn\u0027t require a process_content implementation, because it doesn\u0027t cache, right? The base class provides a dummy implementation? Never used ABC...",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0f6470_d2cad95f",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "Does it make sense in this case to proceed to the lines below? How about:\nreturn None",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 23
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a35d935_744aed12",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T15:09:35Z",
+      "side": 1,
+      "message": "It is a bit convoluted as long as there\u0027s at most one method called here, which is also known in advance. Will this pipeline grow in the future?\n\nFILE_PROVIDER_PIPELINE[0].process_content",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 53
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
