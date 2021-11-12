@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee96b38_b01bd04c",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/idstrategy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-12T03:35:31Z",
+      "side": 1,
+      "message": "does any value without suffix will give the same value or it will be with shift?",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe66e622_8f939315",
         "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
         "patchSetId": 3
