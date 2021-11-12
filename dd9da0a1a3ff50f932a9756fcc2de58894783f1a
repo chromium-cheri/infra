@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a26e4b_f1717f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "While the pipeline pattern is convoluted for the file retrieval approach, I\u0027d like to keep it this way for two reasons:\n\n* Consistency: File retrieval follows the same pattern behaviour as version retrieval.\n* Flexibility: We have not decided on the final file retrieval process yet. If it turns out to become more complex, the pipeline approach makes it easy to support.\n",
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f57261a_b1d1b800",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-11-12T15:09:35Z",
       "side": 1,
       "message": "Should the return type annotation not be the same as in the two subclasses? Union[bytes, SkipProvider]",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41bcb06_d5a990e9",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "Could catch. I will try to add type checking to the PRESUBMIT.py so that this will be flagged earlier already.",
+      "parentUuid": "9f57261a_b1d1b800",
       "range": {
         "startLine": 29,
         "startChar": 29,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7663ace4_596a67a6",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "file_content should be of type bytes",
+      "parentUuid": "c73e81b8_d24892e5",
+      "range": {
+        "startLine": 80,
+        "startChar": 40,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "613b3311_edf72ddd",
@@ -94,6 +159,30 @@
       "writtenOn": "2021-11-12T15:09:35Z",
       "side": 1,
       "message": "So this doesn\u0027t require a process_content implementation, because it doesn\u0027t cache, right? The base class provides a dummy implementation? Never used ABC...",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726074a0_5fe2b9c1",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "Yes, exactly.\n\nThe RemoteBucketProvider derives from an ABC / abstract base class which itself cannot be instantiated.\n\nAdditionally, the base class has an abstract method get_file, while process_content is a dummy class. Therefore, children must implement get_file, and can optionally override process_content.",
+      "parentUuid": "613b3311_edf72ddd",
       "range": {
         "startLine": 94,
         "startChar": 6,
@@ -129,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76b8a468_7880198c",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "If we keep this approach of on-demand-downloading the zip files, we will need to cache the None response as well, likely within LocalBucketProvider.process_content which is called after this step only.\n\nSince this approach is not decided and depends on which changes we can do on the source bucket side, I have kept it this way for now to keep the pattern from the versioning pipeline.",
+      "parentUuid": "2d0f6470_d2cad95f",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 23
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a35d935_744aed12",
         "filename": "appengine_py3/devtools_frontend_assets/files.py",
         "patchSetId": 18
@@ -140,6 +253,30 @@
       "writtenOn": "2021-11-12T15:09:35Z",
       "side": 1,
       "message": "It is a bit convoluted as long as there\u0027s at most one method called here, which is also known in advance. Will this pipeline grow in the future?\n\nFILE_PROVIDER_PIPELINE[0].process_content",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 53
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0919c94c_157f172c",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-12T16:26:16Z",
+      "side": 1,
+      "message": "Depending on the performance results, we might want to cache some details in a separate datastore (redis, memcache) (e.g. file does not exist), which could be another pipe.\n\nWe likely need another pipe for versions before May 2021 since everything which is newer needs BCID, while older versions are less restrictive (and will probably taken from another source).\n\nAdditionally, the pipeline approach makes it easy in the future to support local development without bucket access by adding another local file pipe without changing the more complex retrieval logic.",
+      "parentUuid": "1a35d935_744aed12",
       "range": {
         "startLine": 173,
         "startChar": 2,
