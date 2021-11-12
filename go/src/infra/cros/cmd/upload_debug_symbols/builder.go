@@ -106,6 +106,8 @@ type crashClient interface {
 	Do(req *http.Request) (*http.Response, error)
 }
 
+// TODO(b/197010274): add function to strip CFI lines if file is too large
+
 // retrieveApiKey fetches the crash API key stored in the local keystore.
 func retrieveApiKey() (string, error) {
 	if _, err := os.Stat(keyPath); err != nil {
@@ -114,17 +116,27 @@ func retrieveApiKey() (string, error) {
 
 	file, err := os.Open(keyPath)
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("could not open file containing the API key")
 	}
 	defer file.Close()
 	apiKey, err := ioutil.ReadAll(file)
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("could not read key from file")
 	}
 	return string(apiKey), nil
 }
 
-// TODO(b/197010274): add function to strip CFI lines if file is too large
+// cleanErrorMessage searches the error message for the secret api key and
+// removes any usage if found.
+func cleanErrorMessage(err error, apikey string) error {
+	// Return error without the api key.
+	if strings.Contains(err.Error(), apikey) {
+		return fmt.Errorf(strings.ReplaceAll(err.Error(), apikey, "-HIDDEN-KEY-"))
+	}
+
+	// No secret key found in the error message.
+	return err
+}
 
 // httpRequest  builds the http request and executes it using the globally
 // defined Client variable.
@@ -197,7 +209,7 @@ func crashUploadSymbol(symbolPath, uploadUrl string, crash crashConnectionInfo) 
 
 // crashSubmitSymbolUpload confirms the upload with the crash service.
 func crashSubmitSymbolUpload(uploadKey string, task taskConfig, crash crashConnectionInfo) error {
-	// Crash endpoints with and without the keys obsfusicated.
+	// Crash endpoints with and without the keys hidden.
 	requestUrlWithoutKey := crash.url + "/uploads/"
 	requestUrlWithKey := fmt.Sprintf("%s%s:complete?key=%s", requestUrlWithoutKey, uploadKey, crash.key)
 
@@ -255,21 +267,24 @@ func upload(task *taskConfig, crash crashConnectionInfo) bool {
 	var uploadInfo crashUploadInformation
 	err := crashRetrieveUploadInformation(&uploadInfo, crash)
 	if err != nil {
-		LogOut("error: %s", err.Error())
+		err = cleanErrorMessage(err, crash.key)
+		LogErr("error: %s", err.Error())
 		return false
 	}
 	uploadLogger.Printf("%s: SUCCESS\n", crash.url)
 
 	err = crashUploadSymbol(task.symbolPath, uploadInfo.UploadUrl, crash)
 	if err != nil {
-		LogOut("error: %s", err.Error())
+		err = cleanErrorMessage(err, crash.key)
+		LogErr("error: %s", err.Error())
 		return false
 	}
 	uploadLogger.Printf("%s: SUCCESS\n", "https://storage.googleapis.com/crashsymboldropzone/")
 
 	err = crashSubmitSymbolUpload(uploadInfo.UploadKey, *task, crash)
 	if err != nil {
-		LogOut("error: %s", err.Error())
+		err = cleanErrorMessage(err, crash.key)
+		LogErr("error: %s", err.Error())
 		return false
 	}
 	uploadLogger.Printf("%s: SUCCESS\n", crash.url)
@@ -515,7 +530,6 @@ func filterTasksAlreadyUploaded(tasks []taskConfig, dryRun bool, crash crashConn
 	}
 	postBody, err := json.Marshal(symbols)
 	if err != nil {
-		LogErr(err.Error())
 		return nil, err
 	}
 
@@ -752,12 +766,14 @@ func (b *uploadDebugSymbols) Run(a subcommands.Application, args []string, env s
 
 	tasks, err := generateConfigs(symbolFiles, b.retryQuota, b.dryRun, crash)
 	if err != nil {
+		err = cleanErrorMessage(err, crash.key)
 		LogErr(err.Error())
 		return 1
 	}
 
 	retcode, err := uploadSymbols(tasks, b.workerCount, b.retryQuota, b.staging, crash)
 	if err != nil {
+		err = cleanErrorMessage(err, crash.key)
 		LogErr(err.Error())
 		return 1
 	}
