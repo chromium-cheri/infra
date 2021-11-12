@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7557d3bf_7ecea313",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T21:21:50Z",
+      "side": 1,
+      "message": "Trying to understand this part, is FineTime always pinned to fixed value(0) here?",
+      "revId": "f26f04c72fdf1a145279313e55720b4dea4160ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
