@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adacaaf4_d1ea241a",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f6a7a7_0093f0cc",
+      "range": {
+        "startLine": 358,
+        "startChar": 61,
+        "endLine": 358,
+        "endChar": 65
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9072ad_6bab54aa",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-11-11T15:18:02Z",
       "side": 1,
       "message": "I recommend separating a CL only for changing the working directory from GOBIN to temp dir, if Vadim agrees with the direction.",
+      "range": {
+        "startLine": 972,
+        "startChar": 0,
+        "endLine": 985,
+        "endChar": 64
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6b1ef7_78fc253c",
+        "filename": "build/build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "I agree. The change is much larger than I thought.",
+      "parentUuid": "bd9072ad_6bab54aa",
       "range": {
         "startLine": 972,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1569ce_2eb03a62",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c631e63_8dfc62b2",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85edfca_d5b09898",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c631e63_8dfc62b2",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e9d5c7_5925835f",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-11T15:18:02Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee616c0_41e83590",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1e9d5c7_5925835f",
       "range": {
         "startLine": 38,
         "startChar": 19,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef4a545_b8ac7517",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1088f9b6_c11b1493",
+      "range": {
+        "startLine": 46,
+        "startChar": 35,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210774d2_71f128ac",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-11-11T15:18:02Z",
       "side": 1,
       "message": "Is this necessary for linux and windows?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "94b31c7173b15c93ee230c690333939a0d2bcd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea7e169_cb9375e1",
+        "filename": "build/packages/vpython.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-12T00:23:36Z",
+      "side": 1,
+      "message": "No. Removed.",
+      "parentUuid": "210774d2_71f128ac",
       "range": {
         "startLine": 23,
         "startChar": 0,
