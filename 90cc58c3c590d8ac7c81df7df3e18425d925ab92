@@ -34,6 +34,24 @@
       "parentUuid": "f58d3e0d_2dea73e6",
       "revId": "90cc58c3c590d8ac7c81df7df3e18425d925ab92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e05f5f6_9a211c93",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-12T02:50:20Z",
+      "side": 1,
+      "message": "Ack, since it use for test only, could you move them to test file then?",
+      "parentUuid": "a6843a0d_12b7a5d5",
+      "revId": "90cc58c3c590d8ac7c81df7df3e18425d925ab92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
