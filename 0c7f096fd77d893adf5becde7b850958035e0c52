@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "0c7f096fd77d893adf5becde7b850958035e0c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bea1675_6d381695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-12T19:11:06Z",
+      "side": 1,
+      "message": "Verify that other RPCs are also available before submission",
+      "revId": "0c7f096fd77d893adf5becde7b850958035e0c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
