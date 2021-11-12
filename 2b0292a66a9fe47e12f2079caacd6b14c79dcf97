@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907509c5_0c4789a4",
+        "filename": "recipes/recipe_modules/support_3pp/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-11-12T04:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d67bf03_7186b2f8",
+      "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82e60f9_2f48b09b",
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e23f877_44e79d32",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-11-12T04:27:09Z",
+      "side": 1,
+      "message": "Removing this, there seems to be a bit of \"contagious unicode\", that is I\u0027ll get a diff like:\n\n     \"failure\": {\n       \"failure\": {},\n-      \"humanReason\": \"1 out of 3 aggregated steps failed: Step(\u0027building pkg/dep.run installation.install.sh [START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out [START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix\u0027) (retcode: 1)\"\n+      \"humanReason\": \"1 out of 3 aggregated steps failed: Step(u\u0027building pkg/dep.run installation.install.sh [START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/out [START_DIR]/3pp/wd/pkg/dep/linux-amd64/1.5.0-rc1/deps_prefix\u0027) (retcode: 1)\"\n     },\n     \"name\": \"$result\"\n   }\n   \nPresumably because the package name is now unicode, the \u0027building\u0027 message becomes unicode and so does this failure reason.\n\nWhat do you think -- accept the diff? ensure_str() for failure.humanReason?",
+      "parentUuid": "b82e60f9_2f48b09b",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08acfb43_cbfbe19d",
         "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
         "patchSetId": 1
@@ -71,6 +113,24 @@
       "writtenOn": "2021-11-10T20:11:19Z",
       "side": 1,
       "message": "I would instead switch to using https://docs.python.org/3/library/functools.html#functools.total_ordering\n\n(which is available in python2 as well)",
+      "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e724b1_ddedde36",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-11-12T04:27:09Z",
+      "side": 1,
+      "message": "Still looking at this but I wanted to get feedback on the above question.",
+      "parentUuid": "08acfb43_cbfbe19d",
       "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
