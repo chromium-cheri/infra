@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c07d70b_2cfadd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2021-11-12T00:43:11Z",
+      "side": 1,
+      "message": "The new line at the end of the key was threw the error which exposed the key. This trims it off the end if found.",
+      "revId": "c52d623d4f878bcdf56da405d5b7c0829922c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
