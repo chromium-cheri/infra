@@ -299,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c08869c_a99caa2b",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app_roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-12T02:14:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e43cc29_619b4395",
+      "range": {
+        "startLine": 316,
+        "startChar": 43,
+        "endLine": 316,
+        "endChar": 63
+      },
+      "revId": "b65996f15fd96bc906b7fc4a601b1656b57b43f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2d4034_76aa94dd",
