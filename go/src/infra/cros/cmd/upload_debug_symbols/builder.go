@@ -123,7 +123,10 @@ func retrieveApiKey() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("could not read key from file")
 	}
-	return string(apiKey), nil
+
+	// Trimming off the newline found attached to the key in the file.
+	trimmedKey := strings.TrimSuffix(string(apiKey), "\n")
+	return trimmedKey, nil
 }
 
 // cleanErrorMessage searches the error message for the secret api key and
