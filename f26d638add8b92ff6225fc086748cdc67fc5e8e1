@@ -68,6 +68,24 @@
       "parentUuid": "b70dbac6_5f0963d4",
       "revId": "f26d638add8b92ff6225fc086748cdc67fc5e8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799558e_213811a9",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-13T00:09:42Z",
+      "side": 1,
+      "message": "Can you link to the failure? I don\u0027t think it\u0027s WAI, but the error may give me more clues.",
+      "parentUuid": "d3e4caf5_4c71475e",
+      "revId": "f26d638add8b92ff6225fc086748cdc67fc5e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
