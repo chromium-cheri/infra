@@ -16,6 +16,23 @@
       "message": "It looks like https://chromium-review.googlesource.com/c/infra/infra/+/3278644 was missing this change.",
       "revId": "bca5cff5173432a5864159a9f01ff3f95c5e235d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0c25ae_61d29358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-11-13T04:32:28Z",
+      "side": 1,
+      "message": "I think I have to bypass CQ to stop the failing cycle.",
+      "revId": "bca5cff5173432a5864159a9f01ff3f95c5e235d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
