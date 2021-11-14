@@ -204,7 +204,7 @@ const defaultConfig = `
 				"servod_read_servo_type",
 				"servo_cr50_checks",
 				"servo_connection_pins",
-				"servo_ppdut5",
+				"servo_low_ppdut5",
 				"servod_set_main_device",
 				"servo_ec_check",
 				"servo_testlab_enabled",
@@ -214,11 +214,6 @@ const defaultConfig = `
 			],
 			"actions": {
 				"servo_host_servod_restart": {
-					"exec_timeout": {
-						"seconds": 120
-					}
-				},
-				"servo_host_servod_init": {
 					"exec_timeout": {
 						"seconds": 120
 					}
@@ -449,12 +444,11 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
-				"servo_ppdut5": {
+				"servo_low_ppdut5": {
 					"conditions": [
 						"is_not_servo_v3",
 						"servo_v4_type_a"
-					],
-					"exec_name":"sample_pass"
+					]
 				},
 				"servo_ec_check": {
 					"conditions": [
