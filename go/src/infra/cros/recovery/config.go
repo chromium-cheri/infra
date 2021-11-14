@@ -403,7 +403,10 @@ const defaultConfig = `
 						"is_not_servo_v3",
 						"servo_type_c"
 					],
-					"exec_name":"sample_pass"
+					"exec_extra_args": [
+						"cr50:low_sbu"
+					],
+					"exec_name":"servo_cr50_check"
 				},
 				"servo_cr50_enumerated": {
 					"docs": [
@@ -413,7 +416,10 @@ const defaultConfig = `
 						"is_not_servo_v3",
 						"servo_type_c"
 					],
-					"exec_name":"sample_pass"
+					"exec_extra_args": [
+						"cr50:off"
+					],
+					"exec_name":"servo_cr50_check"
 				},
 				"servo_cr50_console": {
 					"conditions": [
