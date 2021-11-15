@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb9bbac_e01dd69e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T09:33:29Z",
+      "side": 1,
+      "message": "Otabek, I have not yet tested this CL, I will set it for review when I have done so.\n\nThis CL introduced a single exec, that accepts the servod control name and corresponding expected value defined in config. So this exec will be reused from multiple actions that just required lookup of a servod control and matching its value.\n\nHere, I think that using the syntax \u003cservod_control:expected_value\u003e in the config looks compact and sufficient. This also allows for cases where we might need to check for multiple servod-controls, where each control will just be an extra_arg in the config. \n\nPlease let me know if you have any thoughts about this while I test this and set it for formal review. ",
+      "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
