@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09eb1701_138d0ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-15T06:46:46Z",
+      "side": 1,
+      "message": "why we need logdog inside labpack? b/193934420 feels not relevant to me for this change",
+      "parentUuid": "65b4e28c_3a445a00",
+      "revId": "fb4aa5cc568e46eed0c86c699a312df2571839de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08f603f3_dfdc2d3f",
         "filename": "go/src/infra/cros/cmd/labpack/main.go",
         "patchSetId": 4
