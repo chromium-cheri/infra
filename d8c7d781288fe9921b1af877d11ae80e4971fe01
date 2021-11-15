@@ -22,6 +22,30 @@
       },
       "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1637bfb6_bd3366cd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T22:00:25Z",
+      "side": 0,
+      "message": "is it to prevent cases when use provided serial but forgot to provide servo?\n\nLike that?\n```\nif c.servo \u003d\u003d \"\" \u0026\u0026 c.servoSerial \u003d\u003d \"\" {\n\treturn cmdlib.NewQuietUsageError(c.Flags, \"Need servo config to create a DUT\")\n}\n```\n\nIn you case we need report that servo is not provide but some other data provided?",
+      "parentUuid": "70c8b0bd_935d2cda",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
