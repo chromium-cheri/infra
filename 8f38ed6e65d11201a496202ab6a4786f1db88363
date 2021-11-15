@@ -16,6 +16,46 @@
       "message": "Otabek, I have addressed the review comments. Can you please review this? ",
       "revId": "8f38ed6e65d11201a496202ab6a4786f1db88363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8c0fb0_84425e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T17:37:43Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "8f38ed6e65d11201a496202ab6a4786f1db88363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987bbc32_c1dfa3b6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T17:37:43Z",
+      "side": 1,
+      "message": "please move to the servo.go and set As `ControlPPDut5Cmd` in future we will extract the servo.go as separate lib",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "8f38ed6e65d11201a496202ab6a4786f1db88363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
