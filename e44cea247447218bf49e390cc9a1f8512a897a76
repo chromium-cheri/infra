@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfccd60_5ef12cd4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T04:55:31Z",
+      "side": 1,
+      "message": "Surprisingly it does pass type check, I even ran tsc directly to check.\n\nI updated the type of the function argument, as the function does actually handle this case.",
+      "parentUuid": "b5cc0b16_6c08b096",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "e44cea247447218bf49e390cc9a1f8512a897a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c140b6b_20599bab",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7c2ced_a9781906",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T04:55:31Z",
+      "side": 1,
+      "message": "Yes, the server literally sets this to null, as it is NULL in the SQL row.",
+      "parentUuid": "7c140b6b_20599bab",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "e44cea247447218bf49e390cc9a1f8512a897a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3242c65d_15b7fdb7",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-15T03:22:28Z",
       "side": 1,
       "message": "If `clusters` in L220 could be null/undefined. Then we should use something like\n`Array\u003cArray\u003cSubCluster | undefined\u003e\u003e` here.\n\nBut see my other comments.",
+      "range": {
+        "startLine": 216,
+        "startChar": 39,
+        "endLine": 216,
+        "endChar": 58
+      },
+      "revId": "e44cea247447218bf49e390cc9a1f8512a897a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73668fa0_3c6383d4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T04:55:31Z",
+      "side": 1,
+      "message": "Changed it here as the function has been updated so should update the type as well.",
+      "parentUuid": "3242c65d_15b7fdb7",
       "range": {
         "startLine": 216,
         "startChar": 39,
