@@ -9,19 +9,19 @@ import { RouterLocation } from '@vaadin/router';
 @customElement('cluster-page')
 export class ClusterPage extends LitElement {
     @property({ attribute: false })
-    location: RouterLocation;
+    location!: RouterLocation;
 
     @state()
     cluster: Cluster | undefined;
 
     @property()
-    project: string;
+    project: string = '';
 
     @property()
-    clusterAlgorithm: string;
+    clusterAlgorithm: string = '';
 
     @property()
-    clusterID: string;
+    clusterID: string = '';
 
 
     connectedCallback() {
