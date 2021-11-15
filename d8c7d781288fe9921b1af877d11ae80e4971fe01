@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a79fee1_2bf5ebff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-15T23:54:31Z",
+      "side": 1,
+      "message": "LGTM % nit.",
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01aef58d_076d529f",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-15T23:54:31Z",
+      "side": 1,
+      "message": "Is qualified servo \"\" by default?",
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b263b5e9_14074ec5",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-15T23:54:31Z",
+      "side": 1,
+      "message": "Is this \"\" by default?",
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
