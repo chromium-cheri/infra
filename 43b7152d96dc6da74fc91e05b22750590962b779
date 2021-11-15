@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5141d407_7d122a36",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87389a1_6da9e838",
+      "range": {
+        "startLine": 447,
+        "startChar": 4,
+        "endLine": 447,
+        "endChar": 23
+      },
+      "revId": "43b7152d96dc6da74fc91e05b22750590962b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2191d146_364f5934",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-11-10T19:38:45Z",
       "side": 1,
       "message": "please add todo to add metrics to collect the value of the ppdut5_mv",
+      "revId": "43b7152d96dc6da74fc91e05b22750590962b779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ceaf8_b07913f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T06:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2191d146_364f5934",
       "revId": "43b7152d96dc6da74fc91e05b22750590962b779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
