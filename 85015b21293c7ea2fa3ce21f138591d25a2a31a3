@@ -16,6 +16,160 @@
       "message": "Otabek, can you kindly review this CL?\n\nIt adds the verifiers corresponding to _Cr50LowSBUVerifier and _Cr50OffVerifier.\n",
       "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b97357_10f0e853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "feel free to ping me anc we can talk about it.",
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06179b79_b5438c1b",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "Steps you need consider\n1) read 10 times\n2) get avg value\n3) compare if value lower then expected value\n4) if yes then panic",
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d899cb97_6d202198",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "As we will check that voltage already is good,\nthen here we just need chekc that dut_sbu_voltage_float_fault return off. we can use servo_get with expected value",
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7bcf14_89cb9613",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "please make it private.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb2764d_99870114",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "do you need this tag if expected only this one here because the exec name is called cr50.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 15
+      },
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c113826_3f9786f2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "this function need to return avg fro voltage based on 10 reading and the. provide avarage.",
+      "range": {
+        "startLine": 366,
+        "startChar": 17,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142e5fe7_a27c86e3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "please add todo to send metrics to the karte,",
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68750da_f85a48d9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T18:53:23Z",
+      "side": 1,
+      "message": "please treat it as separate issue.",
+      "revId": "85015b21293c7ea2fa3ce21f138591d25a2a31a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
