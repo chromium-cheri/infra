@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c8b0bd_935d2cda",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-15T21:51:00Z",
+      "side": 0,
+      "message": "return error if c.servoSerial !\u003d \"\" or servoSetup !\u003d \"\" or c.servoDockerContainer !\u003d \"\"",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
