@@ -33,6 +33,24 @@
       "message": "Verify that other RPCs are also available before submission",
       "revId": "0c7f096fd77d893adf5becde7b850958035e0c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17560f28_cd6d74eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346454
+      },
+      "writtenOn": "2021-11-15T21:35:55Z",
+      "side": 1,
+      "message": "We only allow user to remove and add dut for now. Update dut is not implemented yet. User can add dut already before the CL.",
+      "parentUuid": "5bea1675_6d381695",
+      "revId": "0c7f096fd77d893adf5becde7b850958035e0c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
