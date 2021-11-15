@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "592b7e72_08ec2949",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T06:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427640ba_579d9508",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "6e561ce137d38a48f3d50f2cd6666666e3d45d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a78ec707_11eaa4b4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-15T05:01:07Z",
       "side": 1,
       "message": "Maybe enable\n`\"strict\": true`\n\nThis will enable strictNullChecks, as well as\nnoImplicitAny, strictFunctionTypes, strictPropertyInitialization, noImplicitThis, alwaysStrict.\n\nBut this may break other part of the codebase. So maybe do it in another CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "6e561ce137d38a48f3d50f2cd6666666e3d45d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ae3e39_311a8b68",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/tsconfig.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-15T06:17:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a78ec707_11eaa4b4",
       "range": {
         "startLine": 9,
         "startChar": 8,
