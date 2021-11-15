@@ -158,9 +158,14 @@ func (tc *TaskCreator) setDUTStateRequest(serviceAccount, host, user, taskName, 
 	}
 }
 
-// RepairTask creates admin_repair task for particular DUT
-func (tc *TaskCreator) RepairTask(ctx context.Context, serviceAccount, host string, expirationSec int, cmd []string, logDogURL string) (*TaskInfo, error) {
-	return tc.schedule(ctx, tc.repairVerifyTaskRequest("admin_repair", "repair", serviceAccount, host, expirationSec, 90*60, cmd, logDogURL))
+// LegacyRepairTask creates legacy_admin_repair task for particular DUT
+func (tc *TaskCreator) LegacyRepairTask(ctx context.Context, serviceAccount, host string, expirationSec int, cmd []string, logDogURL string) (*TaskInfo, error) {
+	return tc.schedule(ctx, tc.repairVerifyTaskRequest("legacy_admin_repair", "repair", serviceAccount, host, expirationSec, 90*60, cmd, logDogURL))
+}
+
+// ParisRepairTask creates an admin_repair task that uses PARIS for the DUT in question.
+func (tc *TaskCreator) ParisRepairTask(ctx context.Context, serviceAccount, host string, expirationSec int, cmd []string, logDogURL string) (*TaskInfo, error) {
+	return tc.schedule(ctx, tc.repairVerifyTaskRequest("paris_admin_repair", "repair", serviceAccount, host, expirationSec, 90*60, cmd, logDogURL))
 }
 
 // VerifyTask creates admin_repair task for particular DUT
