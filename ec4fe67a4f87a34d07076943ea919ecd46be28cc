@@ -16,6 +16,52 @@
       "message": "Any place for documenting the behaviour change?",
       "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91af8e7d_abbf5f6f",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-15T04:00:40Z",
+      "side": 1,
+      "message": "add temp_root.",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 8
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88982569_bd9e9cc4",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-15T04:00:40Z",
+      "side": 1,
+      "message": "Just curious why you need the extra care even after you check the file existence at L314.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
