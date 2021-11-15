@@ -86,6 +86,24 @@
       "parentUuid": "d3e4caf5_4c71475e",
       "revId": "f26d638add8b92ff6225fc086748cdc67fc5e8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8722123_bffd0c30",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1407252
+      },
+      "writtenOn": "2021-11-15T17:43:21Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8830477336187152577/+/u/recipe_test/stdout\n\nI uploaded a patch that uses output_text without decode",
+      "parentUuid": "5799558e_213811a9",
+      "revId": "f26d638add8b92ff6225fc086748cdc67fc5e8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
