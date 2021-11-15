@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5348931_77b41d95",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-15T04:14:31Z",
+      "side": 1,
+      "message": "I see.\nThen, I think it\u0027s better to rename self.pkg_root because it\u0027s not package root anymore(?)\nDoes it make sense to rename self.pkg_root to self.build_root or self.go_root or something?",
+      "parentUuid": "454e3958_74a032c8",
+      "range": {
+        "startLine": 169,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91af8e7d_abbf5f6f",
         "filename": "build/build.py",
         "patchSetId": 1
