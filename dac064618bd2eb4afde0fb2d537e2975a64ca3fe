@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3200bfcc_77c0aa87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-11-15T21:48:43Z",
+      "side": 1,
+      "message": "final comments\n\nDo you need a build yaml file for this?\n\nSince it\u0027s best to assume that all binaries live in a global namespace (due to PATH and such), may be nice to add some prefix, e.g. skylab-k8s-management",
+      "revId": "dac064618bd2eb4afde0fb2d537e2975a64ca3fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
