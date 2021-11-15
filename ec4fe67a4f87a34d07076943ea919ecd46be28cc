@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454e3958_74a032c8",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-15T04:10:14Z",
+      "side": 1,
+      "message": "I want to make it clearly different from self.pkg_root. Not sure which is more readable, temp_pkg_root feels too long.",
+      "parentUuid": "e79bd775_d55bfcd1",
+      "range": {
+        "startLine": 169,
+        "startChar": 23,
+        "endLine": 169,
+        "endChar": 32
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91af8e7d_abbf5f6f",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97204ffb_2ac13f8a",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-15T04:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91af8e7d_abbf5f6f",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 8
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88982569_bd9e9cc4",
         "filename": "build/build.py",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-15T04:00:40Z",
       "side": 1,
       "message": "Just curious why you need the extra care even after you check the file existence at L314.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "ec4fe67a4f87a34d07076943ea919ecd46be28cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2366cf8e_d2d62ec4",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-15T04:10:14Z",
+      "side": 1,
+      "message": "After L314 we make sure file doesn\u0027t exist. And L318 create the parent directory for the file (`os.path.dirname(dst)`). The file does not exist while the parent directory may exist.",
+      "parentUuid": "88982569_bd9e9cc4",
       "range": {
         "startLine": 319,
         "startChar": 0,
