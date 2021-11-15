@@ -104,7 +104,14 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	c.qualifiedHostname = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.hostname)
 	c.qualifiedRack = site.MaybePrepend(site.Satlab, dockerHostBoxIdentifier, c.rack)
-	if c.servo == "" {
+	// Fro easy track we check if servo is expected to be supported.
+	hasServo := true
+	if c.servo == "" && c.servoSerial == "" {
+		fmt.Fprintf(os.Stderr, "setup is creating without servo.\n")
+		c.qualifiedServo = ""
+		c.servoDockerContainerName = ""
+		hasServo = false
+	} else if c.servo == "" {
 		// If no servo configuration is provided, use
 		// the docker_servod configuration
 		c.qualifiedServo = site.MaybePrepend(
@@ -177,11 +184,14 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 
 	// For Satlab,  default we skip certain deployment task such as
 	// downloading image, installing OS and firmware".
-	if !c.fullDeploy {
+	if !c.fullDeploy || !hasServo {
 		c.deploySkipDownloadImage = true
 		c.deploySkipInstallOS = true
 		c.deploySkipInstallFirmware = true
 		c.deploySkipRecoveryMode = true
+		if c.fullDeploy {
+			fmt.Fprintf(os.Stderr, "full deploy is not supported for setup without servo.\n")
+		}
 	} else {
 		c.deployActions = append(c.deployActions, "verify-recovery-mode")
 	}
