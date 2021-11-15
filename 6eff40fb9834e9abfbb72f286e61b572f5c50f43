@@ -16,6 +16,103 @@
       "message": "PTAL",
       "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27709a4c_a84145f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-15T04:18:44Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ec7357_d1907d8b",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-15T04:18:44Z",
+      "side": 1,
+      "message": "nit: this is a public function, please provide a comment.",
+      "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89487117_13c2da8d",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/project_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-15T04:18:44Z",
+      "side": 1,
+      "message": "nit: no config found for project %s",
+      "range": {
+        "startLine": 296,
+        "startChar": 25,
+        "endLine": 296,
+        "endChar": 53
+      },
+      "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65747f20_ffbb427c",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/realm_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-15T04:18:44Z",
+      "side": 1,
+      "message": "optional: realms.Split() calls this a global realm name, I wonder if we should do the same?",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d55c656_8712f3ac",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/realm_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-15T04:18:44Z",
+      "side": 1,
+      "message": "nit: this is a public function, please provide a comment.",
+      "revId": "6eff40fb9834e9abfbb72f286e61b572f5c50f43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
