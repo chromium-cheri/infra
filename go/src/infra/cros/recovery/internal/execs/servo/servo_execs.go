@@ -51,6 +51,22 @@ const (
 	// This command, when executed from servo host, checks whether the
 	// servod process is responsive.
 	servodHostCheckupCmd = "dut-control -p %d serialname"
+
+	// This value represents the string accepted by commands such as
+	// dut-control for setting the cold-reset on a DUT to "on"
+	resetOnValue = "on"
+
+	// This value represents the string accepted by commands such as
+	// dut-control for setting the cold-reset on a DUT to "offn"
+	resetOffValue = "off"
+
+	// This command is accepted by servod, and is used to get, or set
+	// the value of cold_reset.
+	coldResetCmd = "cold_reset"
+
+	// This command is accepted by servod, and is used to get, or set
+	// the value of warm_reset.
+	warmResetCmd = "warm_reset"
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -316,6 +332,62 @@ func servoSetExec(ctx context.Context, args *execs.RunArgs, actionArgs []string)
 	return nil
 }
 
+// Verify that servo-micro/flex cable is connected, by using the
+// warm_reset or cold_reset controls.
+func servoPinConnectedOnOffExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	for _, a := range actionArgs {
+		switch a {
+		case coldResetCmd:
+			// It is an error if the cold_reset control is not
+			// supported by servod.
+			if _, err := ServodCallHas(ctx, args, coldResetCmd); err != nil {
+				// servod does not support the 'cold_reset' control
+				return errors.Annotate(err, "servo pin connected on off exec").Err()
+			}
+			if err := servoResetPin(ctx, args, actionArgs, coldResetCmd); err != nil {
+				// the 'cold_reset' control detected that the DUT is not
+				// connected.
+				return errors.Annotate(err, "servo pin connected on off exec").Err()
+			}
+		case warmResetCmd:
+			// It is not critical that the warm_reset control is
+			// supported. Hence we just log this occurence as
+			// non-critical and move-on without reporting this as a
+			// verification failure by returning and error.
+			if _, err := ServodCallHas(ctx, args, warmResetCmd); err != nil {
+				// servod does not support the 'warm_reset' control
+				log.Info(ctx, "(Not Critical) Servo Pin Connected On Off Exec: %q is not supported", warmResetCmd)
+			} else if err := servoResetPin(ctx, args, actionArgs, warmResetCmd); err != nil {
+				// the 'warm_reset' control detected that the DUT is not
+				// connected.
+				return errors.Annotate(err, "servo pin connected on off exec").Err()
+			}
+		}
+	}
+	return nil
+}
+
+// Verify that servo-micro/flex cable is connected, using the
+// reset-command parameter.
+func servoResetPin(ctx context.Context, args *execs.RunArgs, actionArgs []string, resetCmd string) error {
+	res, err := ServodCallGet(ctx, args, resetCmd)
+	if err != nil {
+		return errors.Annotate(err, "servo reset pin: could not obtain the value of %q from servod", resetCmd).Err()
+	}
+	resetValue := res.Value.GetString_()
+	if resetValue == "" {
+		return errors.Reason("servo reset pin: the value returned for %q is empty", resetCmd).Err()
+	}
+	log.Debug(ctx, "Servo Reset Pin: %q value is %q.", resetCmd, resetValue)
+	if resetValue == resetOnValue {
+		res, err = ServodCallSet(ctx, args, resetCmd, resetOffValue)
+		if err != nil {
+			return errors.Annotate(err, "servo reset pin: could not set %q to off", resetCmd).Err()
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -327,4 +399,5 @@ func init() {
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
 	execs.Register("servo_set", servoSetExec)
+	execs.Register("servo_pin_connected_on_off_exec", servoPinConnectedOnOffExec)
 }

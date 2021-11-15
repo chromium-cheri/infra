@@ -445,6 +445,18 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
+				"servo_cold_reset_pin": {
+					"exec_extra_args": [
+						"cold_reset"
+					],
+					"exec_name":"servo_pin_connected_on_off_exec"
+				},
+				"servo_warm_reset_pin": {
+					"exec_extra_args": [
+						"warm_reset"
+					],
+					"exec_name":"servo_pin_connected_on_off_exec"
+				},
 				"servo_pwr_button_pin": {
 					"exec_extra_args": [
 						"except:board1,board2"
@@ -543,16 +555,10 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
-				"servo_warm_reset_pin": {
-					"exec_name":"sample_pass"
-				},
 				"dut_has_cros_ec": {
 					"exec_name":"sample_pass"
 				},
 				"reboot":{
-					"exec_name":"sample_pass"
-				},
-				"servo_cold_reset_pin": {
 					"exec_name":"sample_pass"
 				},
 				"servod_read_servo_type": {
