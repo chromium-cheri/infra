@@ -46,6 +46,30 @@
       },
       "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e60f89_e7fa0fdb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-11-15T22:21:56Z",
+      "side": 0,
+      "message": "Yeah. Because you are enforcing that if servo is not provided serial, setup and docker settings are not used. You need to report to the user that those will not be applied.\n\nSomething like: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go;l\u003d409",
+      "parentUuid": "1637bfb6_bd3366cd",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
