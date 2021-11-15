@@ -316,6 +316,28 @@ func servoSetExec(ctx context.Context, args *execs.RunArgs, actionArgs []string)
 	return nil
 }
 
+// Verify that the value of the servod control included in the
+// actionArgs matches the expected value also included in the
+// actionArgs.
+func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	for k, v := range argsMap {
+		log.Debug(ctx, "Servo Check Servod Control Exec: k:%q, v:%q", k, v)
+		if _, err := ServodCallHas(ctx, args, k); err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		res, err := ServodCallGet(ctx, args, k)
+		if err != nil {
+			return errors.Annotate(err, "servo reset pin: could not obtain the value of control %s from servod", k).Err()
+		}
+		controlValue := res.Value.GetString_()
+		if controlValue != v {
+			return errors.Reason("servo check servod control exec: for servod control %s, the real value %s differs from the expected value %s", k, controlValue, v).Err()
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -327,4 +349,5 @@ func init() {
 	execs.Register("servo_servod_echo_host", servoServodEchoHostExec)
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
 	execs.Register("servo_set", servoSetExec)
+	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 }

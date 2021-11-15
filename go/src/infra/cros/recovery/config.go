@@ -429,6 +429,12 @@ const defaultConfig = `
 					],
 					"exec_name":"sample_pass"
 				},
+				"cr50_testlab": {
+					"exec_extra_args": [
+						"cr50_testlab:on"
+					],
+					"exec_name":"servo_check_servod_control"
+				},
 				"servod_dut_controller": {
 					"conditions": [
 						"is_not_servo_v3"
