@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6430e9_bfc78a14",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-15T14:23:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f41bcb06_d5a990e9",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 59
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c73e81b8_d24892e5",

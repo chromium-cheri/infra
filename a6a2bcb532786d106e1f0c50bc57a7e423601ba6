@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bec2ae_f55d667a",
+        "filename": "appengine_py3/devtools_frontend_assets/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-15T14:23:19Z",
+      "side": 1,
+      "message": "Moved to https://crrev.com/c/3275979/8/gae_py3/README.md#19",
+      "parentUuid": "ea797960_14ef5c05",
+      "revId": "a6a2bcb532786d106e1f0c50bc57a7e423601ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea998c4_96a26d69",
