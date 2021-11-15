@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b816ed78_3edd8f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2021-11-15T23:04:40Z",
+      "side": 1,
+      "message": "lgtm but something like this list would prob be better served as a cmd-line arg that specified when invoking the binary ",
+      "revId": "aab4dd1a0bcd8aeffc5d501065f69f001536ea9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
