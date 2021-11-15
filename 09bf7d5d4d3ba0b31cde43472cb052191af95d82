@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8feaf38_5f9e6a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T19:04:59Z",
+      "side": 1,
+      "message": "% commnets\n\nThank you for addressed all comments. sorry it was many cycles",
+      "revId": "09bf7d5d4d3ba0b31cde43472cb052191af95d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a1bfc1_0a02af8c",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T19:04:59Z",
+      "side": 1,
+      "message": "let put it to the conditions as we have some DUts in the lab which does not have battery on  it even we expect it.",
+      "range": {
+        "startLine": 767,
+        "startChar": 6,
+        "endLine": 767,
+        "endChar": 31
+      },
+      "revId": "09bf7d5d4d3ba0b31cde43472cb052191af95d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
