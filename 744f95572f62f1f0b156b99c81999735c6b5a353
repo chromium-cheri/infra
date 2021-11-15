@@ -16,6 +16,52 @@
       "message": "Otabek, I have not yet tested this CL, I will set it for review when I have done so.\n\nThis CL introduced a single exec, that accepts the servod control name and corresponding expected value defined in config. So this exec will be reused from multiple actions that just required lookup of a servod control and matching its value.\n\nHere, I think that using the syntax \u003cservod_control:expected_value\u003e in the config looks compact and sufficient. This also allows for cases where we might need to check for multiple servod-controls, where each control will just be an extra_arg in the config. \n\nPlease let me know if you have any thoughts about this while I test this and set it for formal review. ",
       "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3d4492_12c237ac",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T17:11:31Z",
+      "side": 1,
+      "message": "```\n\"cr50_testlab\": {\n\t\"exec_extra_args\": [\n\t\t\"command:cr50_testlab\",\n\t\t\"expected_string_value:on\"\n\t],\n\t\"exec_name\":\"servo_check_servod_control\"\n},\n```\n\nIf expected value is not provided then that is just get with print log",
+      "range": {
+        "startLine": 432,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 6
+      },
+      "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb25515f_358abe24",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-15T17:11:31Z",
+      "side": 1,
+      "message": "can we make it like get with option to validate expected value?\n```\nservo_get\n```",
+      "range": {
+        "startLine": 352,
+        "startChar": 17,
+        "endLine": 352,
+        "endChar": 43
+      },
+      "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
