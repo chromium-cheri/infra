@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f112e0_6b1a7e5c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/bugs_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-15T22:37:23Z",
+      "side": 1,
+      "message": "nit: the type can be inferred when you assigned a default value.",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "d5417f3d1b0e1d7e7df3c5e92e9d9e6b79f89139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
