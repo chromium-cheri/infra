@@ -158,9 +158,9 @@ func (tc *TaskCreator) setDUTStateRequest(serviceAccount, host, user, taskName, 
 	}
 }
 
-// RepairTask creates admin_repair task for particular DUT
-func (tc *TaskCreator) RepairTask(ctx context.Context, serviceAccount, host string, expirationSec int, cmd []string, logDogURL string) (*TaskInfo, error) {
-	return tc.schedule(ctx, tc.repairVerifyTaskRequest("admin_repair", "repair", serviceAccount, host, expirationSec, 90*60, cmd, logDogURL))
+// LegacyRepairTask creates legacy_admin_repair task for particular DUT
+func (tc *TaskCreator) LegacyRepairTask(ctx context.Context, serviceAccount, host string, expirationSec int, cmd []string, logDogURL string) (*TaskInfo, error) {
+	return tc.schedule(ctx, tc.repairVerifyTaskRequest("legacy_admin_repair", "repair", serviceAccount, host, expirationSec, 90*60, cmd, logDogURL))
 }
 
 // VerifyTask creates admin_repair task for particular DUT
@@ -271,7 +271,9 @@ func (tc *TaskCreator) PrintResults(wr io.Writer, successMap map[string]*TaskInf
 		}
 	}
 	if len(successMap) > 0 {
-		fmt.Fprintf(wr, "\n### Successful created Swarming tasks - %d ###\n", len(successMap))
+		// We say "successfully created tasks" instead of "successfully created swarming tasks" because
+		// some tasks are buildbucket tasks.
+		fmt.Fprintf(wr, "\n### Successfully created tasks - %d ###\n", len(successMap))
 		for host, task := range successMap {
 			fmt.Fprintf(wr, "%s: %s\n", host, task.TaskURL)
 		}
