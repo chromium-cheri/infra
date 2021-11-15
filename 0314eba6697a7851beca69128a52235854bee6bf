@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a3a793_122c8e6d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T08:22:42Z",
+      "side": 1,
+      "message": "I have updated the name of the exec as suggested.\n\nI thought it might be cleaner to just mention the \"cold_reset\" or \"warm_reset\" here, and let the exec function take care of the \"off\" and \"on\" servod controls?\n\nI have made that change here to invite your comments about it.\n\nI thought that including just \"on\" will not be adequate, we will also need to mention \"off\", and then logic to parse the extra args will need to be added to the exec. It might be cleaner to remove both \"on\" and \"off\" here and just handle them in the exec.\n\nWhen I come across execs where we need to only check whether a specific servod control has the expected value, I will add that in the config and will also handle that through a single, common exec. But that is not the case with this exec, and I have not done that change here.\n\nI will be happy to revisit this if you thing this is not the right way to address this verifier.",
+      "parentUuid": "398de4c2_5c6673d4",
+      "range": {
+        "startLine": 441,
+        "startChar": 4,
+        "endLine": 446,
+        "endChar": 6
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a63edd3f_90c547d6",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6747c8e2_8ad233ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T08:22:42Z",
+      "side": 1,
+      "message": "I created this a package-level constant instead of function-level constant just in case we need to reuse these for other execs. \n\nPlease let me know if such a situation is unlikely, and I will move them to inside the exec function that uses them.",
+      "parentUuid": "a63edd3f_90c547d6",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc8d621_a59a0bd4",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-09T22:50:28Z",
       "side": 1,
       "message": "this should not be here as they need to be part of action",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "0314eba6697a7851beca69128a52235854bee6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa8f988_b155b52c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-15T08:22:42Z",
+      "side": 1,
+      "message": "This will be needed because we treat the cold_reset and warm_reset differently. It is an error if the cold_reset servod control is not supported, whereas it is non-critical condition if warm_reset is not present. \n\nSo in the exec we need to check which among the two controls we are dealing with, and accordingly handle it.",
+      "parentUuid": "3dc8d621_a59a0bd4",
       "range": {
         "startLine": 63,
         "startChar": 0,
