@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f684d4_81cddc20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:34:19Z",
+      "side": 1,
+      "message": "Please run `./build.py infra_python` before and after this change and:\n1. Verify hashes of produces CIPD packages are identical.\n2. Build times are not very different (I\u0027m afraid copying and deleting all files there may be too slow).",
+      "revId": "56fe557fa37c586198ff837e72d1ba12eea95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5a0cad_b0f8b75a",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:34:19Z",
+      "side": 1,
+      "message": "nit: Copies a file from src_root to dst_root if it doesn\u0027t exist there.",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 58
+      },
+      "revId": "56fe557fa37c586198ff837e72d1ba12eea95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99c6acf_452ca579",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:34:19Z",
+      "side": 1,
+      "message": "is this check necessary? In what cases destination files exist?",
+      "range": {
+        "startLine": 315,
+        "startChar": 2,
+        "endLine": 316,
+        "endChar": 10
+      },
+      "revId": "56fe557fa37c586198ff837e72d1ba12eea95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ddb78d_051ccbbf",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:34:19Z",
+      "side": 1,
+      "message": "symlinks\u003dTrue",
+      "range": {
+        "startLine": 325,
+        "startChar": 11,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "56fe557fa37c586198ff837e72d1ba12eea95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581723a7_e2a98148",
+        "filename": "build/build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-15T19:34:19Z",
+      "side": 1,
+      "message": "prefix\u003d\"build_py\"\n\n(so if crap starts accumulating in TEMPDIR, it is more obvious where it comes from)",
+      "range": {
+        "startLine": 932,
+        "startChar": 33,
+        "endLine": 932,
+        "endChar": 35
+      },
+      "revId": "56fe557fa37c586198ff837e72d1ba12eea95280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
