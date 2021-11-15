@@ -188,9 +188,12 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
         # Grab a list of changed files.
         with self.m.context(cwd=path.join(patch_root)):
           result = self.m.git(
-              'diff', '--name-only', 'HEAD', 'HEAD~',
+              'diff',
+              '--name-only',
+              'HEAD',
+              'HEAD~',
               name='get change list',
-              stdout=self.m.raw_io.output())
+              stdout=self.m.raw_io.output_text())
         files = result.stdout.splitlines()
         if len(files) < 50:
           result.presentation.logs['change list'] = sorted(files)
