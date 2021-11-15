@@ -16,6 +16,23 @@
       "message": "Otabek, can you kindly review this. ",
       "revId": "d49c53938df548537cdc4e3c8841211c1fbfd039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678167fb_eab89659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-15T19:16:11Z",
+      "side": 1,
+      "message": "Hi, Vineet,\n\nSorry I missed it, yes, it would be better I think to use the default const splitter.\n\nThanks,\nDavid",
+      "revId": "d49c53938df548537cdc4e3c8841211c1fbfd039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
