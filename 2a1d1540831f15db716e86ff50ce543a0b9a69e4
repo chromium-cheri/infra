@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e76b49bc_9e749d30",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:57:40Z",
+      "side": 1,
+      "message": "Maybe you could consider adding the logic of converting the Clusters column from and to spanner to https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/span/buffer.go?",
+      "parentUuid": "d735d2b5_49706c40",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c5753ce_9e63ecd3",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
         "patchSetId": 5
