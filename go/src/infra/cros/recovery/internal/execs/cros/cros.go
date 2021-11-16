@@ -168,3 +168,84 @@ func pathHasEnoughValue(ctx context.Context, args *execs.RunArgs, dutName string
 	log.Info(ctx, "Found %f (GB/inodes) >= %f (GB/inodes) of %s under %s on machine %s", free, minSpaceNeeded, typeOfSpace, path, dutName)
 	return nil
 }
+
+// runCmdFunc run the command on the DUT and determine it is in correct format.
+// If the format is correct, it returns the output.
+func runCmdAndDetermineOutputFunc(ctx context.Context, args *execs.RunArgs, cmd string) (string, error) {
+	r := args.NewRunner(args.ResourceName)
+	output, err := r(ctx, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "run cmd func").Err()
+	}
+	resultList := strings.Split(output, "\n")
+	if len(resultList) != 1 {
+		return "", errors.Reason("run cmd func: the output of the command %s is in wrong format", cmd).Err()
+	}
+	return strings.TrimSpace(resultList[0]), nil
+}
+
+const (
+	findPathCmd = "grep -l %s $(find %s -maxdepth 1 -name %s)"
+)
+
+// UsbDevicePath finds the path that contains the device by the specified VID/PID
+//   1) Get path to the unique idVendor file with VID
+//   2) Get path to the unique idProduct file with PID
+//   3) Get directions of both files and compare them
+//
+// @param basePath: Path to the directory where to look for the device.
+// @param vid: Vendor ID of the looking device.
+// @param pid: Product ID of the looking device.
+//
+// @returns: path to the folder of the device.
+func UsbDevicePath(ctx context.Context, args *execs.RunArgs, basePath string, vid string, pid string) (string, error) {
+	if basePath == "" {
+		basePath = "/sys/bus/usb/devices/*/"
+	} else {
+		basePath += "*/"
+	}
+	// find vid path:
+	vid_path, err := runCmdAndDetermineOutputFunc(ctx, args, fmt.Sprintf(findPathCmd, vid, basePath, "idVendor"))
+	if err != nil {
+		return "", errors.Annotate(err, "usb device path").Err()
+	}
+	// find pid path:
+	pid_path, err := runCmdAndDetermineOutputFunc(ctx, args, fmt.Sprintf(findPathCmd, pid, basePath, "idProduct"))
+	if err != nil {
+		return "", errors.Annotate(err, "usb device path").Err()
+	}
+	// check if both files locates in the same folder
+	return runCmdAndDetermineOutputFunc(ctx, args, fmt.Sprintf("LC_ALL=C comm -12 <(dirname %s) <(dirname %s)", vid_path, pid_path))
+}
+
+const (
+	findNICAddressFileFromPathCmd = "find %s/ | grep /net/ | grep /address"
+	correctMacAddressRegexpFormat = `^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$`
+)
+
+// macAddress get NIC mac address from the DUT.
+//
+// @param nic_path: Path to network device on the host
+func MacAddress(ctx context.Context, args *execs.RunArgs, nic_path string) (string, error) {
+	findNICAddressFileCmd := fmt.Sprintf(findNICAddressFileFromPathCmd, nic_path)
+	nicAddressFile, err := runCmdAndDetermineOutputFunc(ctx, args, findNICAddressFileCmd)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address").Err()
+	}
+	log.Info(ctx, "Found NIC address file: %q", nicAddressFile)
+	r := args.NewRunner(args.ResourceName)
+	macAddress, err := r(ctx, "cat "+nicAddressFile)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address").Err()
+	}
+	macAddressRegexp, err := regexp.Compile(correctMacAddressRegexpFormat)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address: regular expression for correct mac address cannot compile").Err()
+	}
+	if !macAddressRegexp.MatchString(macAddress) {
+		log.Info(ctx, "Incorrect format of the mac address: %s", macAddress)
+		return "", errors.Reason("mac address: incorrect format mac address found").Err()
+	}
+	log.Info(ctx, "Servo_v4 NIC mac address from DUT side: %s", macAddress)
+	return macAddress, nil
+}
