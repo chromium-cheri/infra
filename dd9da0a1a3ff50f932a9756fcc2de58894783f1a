@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b657265b_96ff9be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Added comments to Michael\u0027s CR \u0026 resolved comments which are relevant for this repo only.",
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "400f5891_68bc3dd0",
@@ -82,6 +99,30 @@
       "writtenOn": "2021-11-16T09:33:15Z",
       "side": 1,
       "message": "What\u0027s the problem on windows?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1963511a_c1fb7595",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "That is adapted from the existing GAE project test strategy. There should not be a problem with windows, but the target platform is a linux system, so there is no need to test on windows.\n\nSince we do not have windows builders in the new repository, I have removed this check in the new CL.",
+      "parentUuid": "400f5891_68bc3dd0",
       "range": {
         "startLine": 39,
         "startChar": 2,
@@ -422,6 +463,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16d92c8_6ee0dcb1",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6dec206_a3310595",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d06e026f_a3e9fb50",
@@ -435,6 +500,30 @@
       "writtenOn": "2021-11-16T09:33:15Z",
       "side": 1,
       "message": "nit: Some whitespace here and there... will check that in final version.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738dc2a5_3e4c5842",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d06e026f_a3e9fb50",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -468,6 +557,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b23955a_da6ba551",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "AFAICT, buckets are a list of blobs with a name. The folder structure is not part of the underlying file system, but only created based on the existing blobs to support navigation in a UI.\n\nPerformance-wise it should not make a difference (except of the additional slash which increases the blob name).",
+      "parentUuid": "98e3b143_0f4ebaf6",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87777e06_c5e81655",
@@ -481,6 +594,30 @@
       "writtenOn": "2021-11-16T09:33:15Z",
       "side": 1,
       "message": "nit: drop.",
+      "range": {
+        "startLine": 164,
+        "startChar": 53,
+        "endLine": 164,
+        "endChar": 56
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8af285_fd1cd40a",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87777e06_c5e81655",
       "range": {
         "startLine": 164,
         "startChar": 53,
@@ -514,6 +651,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6a083b_5eb00ac6",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "For chromiumdash, usage limitations have been discussed in https://crbug.com/1266023. There is no authentication required (or available for now).\n\nFor the chromium repository, we are only using this as a fallback if chromiumdash is not available and only a few times (\u003c5) per unknown revision. I added it as an open question to the design doc.",
+      "parentUuid": "20e96a66_0266f940",
+      "range": {
+        "startLine": 172,
+        "startChar": 17,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c201e3e1_2ec7f59d",
@@ -537,6 +698,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344d02cf_fa8e3f10",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "In average, chromiumdash is faster (~.16s) compared to gitiles (~.79s).",
+      "parentUuid": "c201e3e1_2ec7f59d",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ce0ee0_d6897af7",
@@ -550,6 +735,30 @@
       "writtenOn": "2021-11-16T09:33:15Z",
       "side": 1,
       "message": "Consider a regexp match instead:\n[0-9a-f]{40}\n\nhttps://regex101.com/r/6lELGd/1",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 15
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6250050e_4073be97",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04ce0ee0_d6897af7",
       "range": {
         "startLine": 231,
         "startChar": 0,

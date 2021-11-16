@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5b5a7158_62b11d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e7f50b37_d3a1b574",
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4eb62d65_621ff2e2",
         "filename": "appengine_py3/devtools_frontend_assets/app.yaml",
         "patchSetId": 17
@@ -126,6 +144,30 @@
       "side": 1,
       "message": "Moved and renamed.\n\nI have tried to adapt it from `luci-py/buildbucket-py.yaml`. Just for my understanding: Should this also be in infra with another prefix?",
       "parentUuid": "4eb830ea_d02b9ae1",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "7b947e6e0a98e25426eb3dba56c711e2b86e3252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43b6bde_456c1124",
+        "filename": "build/gae/luci-py/devtools-frontend.yaml",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2021-11-16T11:12:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de865c84_802a5cc9",
       "range": {
         "startLine": 1,
         "startChar": 6,
