@@ -16,6 +16,69 @@
       "message": "This should work nicely.",
       "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7001d9e3_f6744685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-16T22:42:59Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7969bdd_c8c8e820",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-16T22:42:59Z",
+      "side": 1,
+      "message": "could we just move this function out of UFS? to .. e.g. infra/cros/XXX\n\nthis\u0027s not sth that UFS has knowledge of.",
+      "range": {
+        "startLine": 1674,
+        "startChar": 5,
+        "endLine": 1674,
+        "endChar": 27
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00600b62_aa29cc78",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-16T22:42:59Z",
+      "side": 1,
+      "message": "oops, that\u0027s too tricky :)",
+      "range": {
+        "startLine": 1675,
+        "startChar": 28,
+        "endLine": 1675,
+        "endChar": 40
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
