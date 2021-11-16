@@ -10,6 +10,8 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+
+	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/resultdb/pbutil"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
@@ -31,7 +33,7 @@ func init() {
 
 func TestSchedule(t *testing.T) {
 	Convey(`TestSchedule`, t, func() {
-		ctx, skdr := tq.TestingContext(testutil.SpannerTestContext(t), nil)
+		ctx, skdr := tq.TestingContext(spantest.SpannerTestContext(t, testutil.CleanupDatabase), nil)
 
 		realm := "chromium:ci"
 		testID := "ninja://test"
@@ -56,7 +58,7 @@ func TestSchedule(t *testing.T) {
 
 func TestCheckTask(t *testing.T) {
 	Convey(`checkTask`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 		realm := "chromium:ci"
 		tID := "ninja://test"
 		vh := "varianthash"
@@ -100,7 +102,7 @@ func TestCheckTask(t *testing.T) {
 
 func TestUpdateTestVariantStatus(t *testing.T) {
 	Convey(`updateTestVariant`, t, func() {
-		ctx, skdr := tq.TestingContext(testutil.SpannerTestContext(t), nil)
+		ctx, skdr := tq.TestingContext(spantest.SpannerTestContext(t, testutil.CleanupDatabase), nil)
 		realm := "chromium:ci"
 		vh := "varianthash"
 		now := clock.Now(ctx).UTC()

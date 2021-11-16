@@ -11,6 +11,13 @@ import (
 	"testing"
 	"time"
 
+	"cloud.google.com/go/bigquery"
+	"google.golang.org/protobuf/proto"
+
+	"go.chromium.org/luci/common/spantest"
+	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server/span"
+
 	"infra/appengine/weetbix/internal/analysis"
 	"infra/appengine/weetbix/internal/bugs"
 	"infra/appengine/weetbix/internal/bugs/monorail"
@@ -23,16 +30,12 @@ import (
 	"infra/appengine/weetbix/internal/testutil"
 	pb "infra/appengine/weetbix/proto/v1"
 
-	"cloud.google.com/go/bigquery"
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/config/validation"
-	"go.chromium.org/luci/server/span"
-	"google.golang.org/protobuf/proto"
 )
 
 func TestRun(t *testing.T) {
 	Convey("Run bug updates", t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 
 		f := &monorail.FakeIssuesStore{
 			NextID:            100,

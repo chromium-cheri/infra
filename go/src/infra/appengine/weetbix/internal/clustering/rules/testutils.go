@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/bugs"

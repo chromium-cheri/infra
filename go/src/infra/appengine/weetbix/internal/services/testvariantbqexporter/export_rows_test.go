@@ -18,6 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/spantest"
 
 	"infra/appengine/weetbix/internal/span"
 	"infra/appengine/weetbix/internal/testutil"
@@ -51,7 +52,7 @@ func (i *mockFailInserter) PutWithRetries(ctx context.Context, src []*bq.Row) er
 
 func TestQueryTestVariantsToExport(t *testing.T) {
 	Convey(`queryTestVariantsToExport`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 		realm := "chromium:ci"
 		tID1 := "ninja://test1"
 		tID2 := "ninja://test2"

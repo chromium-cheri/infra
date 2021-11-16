@@ -11,6 +11,7 @@ import (
 	"cloud.google.com/go/spanner"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/tasks/taskspb"
@@ -23,7 +24,7 @@ import (
 
 func TestComputeTestVariantStatusFromVerdicts(t *testing.T) {
 	Convey(`ComputeTestVariantStatusFromVerdicts`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 
 		realm := "chromium:ci"
 		status := pb.AnalyzedTestVariantStatus_FLAKY

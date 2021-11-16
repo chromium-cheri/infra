@@ -7,9 +7,11 @@ package cache
 import (
 	"testing"
 
+	"go.chromium.org/luci/common/spantest"
+
 	"infra/appengine/weetbix/internal/testutil"
 )
 
 func TestMain(m *testing.M) {
-	testutil.SpannerTestMain(m)
+	spantest.SpannerTestMain(m, testutil.FindInitScript)
 }

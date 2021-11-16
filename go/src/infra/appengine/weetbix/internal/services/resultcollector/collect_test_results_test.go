@@ -11,6 +11,7 @@ import (
 	"cloud.google.com/go/spanner"
 	"github.com/golang/mock/gomock"
 
+	"go.chromium.org/luci/common/spantest"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
 	"go.chromium.org/luci/server/tq"
@@ -67,7 +68,7 @@ func TestSaveVerdicts(t *testing.T) {
 		ctl := gomock.NewController(t)
 		defer ctl.Finish()
 
-		mrc := resultdb.NewMockedClient(testutil.SpannerTestContext(t), ctl)
+		mrc := resultdb.NewMockedClient(spantest.SpannerTestContext(t, testutil.CleanupDatabase), ctl)
 		ctx := mrc.Ctx
 
 		realm := "chromium:ci"

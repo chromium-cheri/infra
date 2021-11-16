@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/clustering"
@@ -21,7 +22,7 @@ import (
 
 func TestSpanner(t *testing.T) {
 	Convey(`Create`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 		testCreate := func(e *Entry) error {
 			_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 				return Create(ctx, e)

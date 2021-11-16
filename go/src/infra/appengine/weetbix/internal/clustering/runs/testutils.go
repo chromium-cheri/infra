@@ -10,9 +10,9 @@ import (
 
 	"cloud.google.com/go/spanner"
 
-	"infra/appengine/weetbix/internal/testutil"
-
 	"go.chromium.org/luci/server/span"
+
+	"infra/appengine/weetbix/internal/testutil"
 )
 
 const testProject = "myproject"

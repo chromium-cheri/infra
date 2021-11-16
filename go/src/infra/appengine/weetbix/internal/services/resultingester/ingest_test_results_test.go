@@ -14,6 +14,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/spantest"
 	cvv0 "go.chromium.org/luci/cv/api/v0"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/caching"
@@ -98,7 +99,7 @@ func TestShouldIngestForTestVariants(t *testing.T) {
 
 func TestIngestTestResults(t *testing.T) {
 	Convey(`TestIngestTestResults`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 		ctx = caching.WithEmptyProcessCache(ctx) // For failure association rules cache.
 		ctx, skdr := tq.TestingContext(ctx, nil)
 		resultcollector.RegisterTaskClass()

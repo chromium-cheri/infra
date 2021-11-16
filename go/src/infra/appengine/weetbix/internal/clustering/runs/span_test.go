@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/server/span"
 
 	"infra/appengine/weetbix/internal/clustering/rules"
@@ -20,7 +21,7 @@ import (
 
 func TestSpan(t *testing.T) {
 	Convey(`With Spanner Test Database`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 
 		Convey(`Reads`, func() {
 			reference := time.Date(2020, time.January, 1, 1, 0, 0, 0, time.UTC)

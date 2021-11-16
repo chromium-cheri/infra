@@ -5,13 +5,15 @@
 package cache
 
 import (
-	"infra/appengine/weetbix/internal/clustering/rules"
-	"infra/appengine/weetbix/internal/testutil"
 	"testing"
 	"time"
 
 	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/common/spantest"
 	"go.chromium.org/luci/server/caching"
+
+	"infra/appengine/weetbix/internal/clustering/rules"
+	"infra/appengine/weetbix/internal/testutil"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -20,7 +22,7 @@ var cache = caching.RegisterLRUCache(50)
 
 func TestRulesCache(t *testing.T) {
 	Convey(`With Spanner Test Database`, t, func() {
-		ctx := testutil.SpannerTestContext(t)
+		ctx := spantest.SpannerTestContext(t, testutil.CleanupDatabase)
 		ctx, tc := testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
 		ctx = caching.WithEmptyProcessCache(ctx)
 
