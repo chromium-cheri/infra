@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9ce824_7920ba76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T00:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b522b7b_96ba1fb1",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b97ec113_c01b25a6",
@@ -177,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae860d46_08d83fca",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/idstrategy_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T00:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f43f7e6_4a0c5f3d",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe66e622_8f939315",
@@ -214,6 +262,30 @@
       "side": 1,
       "message": "Hundreds of millions of years in the future. I think that will give us enough breathing room.",
       "parentUuid": "fe66e622_8f939315",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "0190f5e8d8e86f4387d2a4fdff53e3725e406b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "693d62c5_52f4abc2",
+        "filename": "go/src/infra/cros/karte/internal/idstrategy/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T00:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768fba0b_22f612ea",
       "range": {
         "startLine": 109,
         "startChar": 1,
