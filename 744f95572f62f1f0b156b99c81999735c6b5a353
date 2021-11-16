@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcafa8c_d0c52fb3",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-16T00:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3d4492_12c237ac",
+      "range": {
+        "startLine": 432,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 6
+      },
+      "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb25515f_358abe24",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-15T17:11:31Z",
       "side": 1,
       "message": "can we make it like get with option to validate expected value?\n```\nservo_get\n```",
+      "range": {
+        "startLine": 352,
+        "startChar": 17,
+        "endLine": 352,
+        "endChar": 43
+      },
+      "revId": "744f95572f62f1f0b156b99c81999735c6b5a353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a471444_b8a5fcf5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-16T00:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb25515f_358abe24",
       "range": {
         "startLine": 352,
         "startChar": 17,
