@@ -6,6 +6,8 @@ syntax = "proto3";
 
 package weetbix.v1;
 
+import "google/protobuf/duration.proto";
+
 option go_package = "infra/appengine/weetbix/internal/config;config";
 
 // Config is the service-wide configuration data for Weetbix.
@@ -15,4 +17,13 @@ message Config {
 
   // The GCS bucket that chunk contents should be archived to.
   string chunk_gcs_bucket = 2;
+
+  // The number of workers to use when re-clustering. If this is unset
+  // or zero, reclustering is disabled.
+  int64 reclustering_workers = 3;
+
+  // The frequency by which to re-cluster. This must currently be a whole
+  // number of minutes to align with cron.yaml. If this is unset,
+  // reclustering is disabled.
+  google.protobuf.Duration reclustering_interval = 4;
 }
