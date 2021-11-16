@@ -7,6 +7,7 @@ package controller
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/golang/protobuf/proto"
@@ -1649,7 +1650,7 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 		if servo := dut.GetPeripherals().GetServo(); servo != nil {
 			servo.ServoType = meta.GetServoType()
 			servo.ServoTopology = meta.GetServoTopology()
-			servo.ServoComponent = extractServoComponentsFromTopology(meta.GetServoTopology())
+			servo.ServoComponent = extractServoComponents(meta.GetServoType(), meta.GetServoTopology())
 		}
 		// Periphrals cannot be nil for valid DUT
 		if dut.GetPeripherals() == nil {
@@ -1669,14 +1670,19 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 	return nil
 }
 
-// extractServoComponentsFromTopology extracts servo components from servo topology.
-func extractServoComponentsFromTopology(topology *chromeosLab.ServoTopology) []string {
-	var servoComponents []string
-	if m := topology.GetMain(); m != nil {
-		servoComponents = append(servoComponents, m.GetType())
-	}
+// extractServoComponents extracts servo components based on servo_type and servo_topology.
+// TODO(xianuowang): Move this funtion out of UFS since UFS doesn't have knowledge of
+// how this should works.
+func extractServoComponents(servoType string, topology *chromeosLab.ServoTopology) []string {
+	reg := regexp.MustCompile("_with_|_and_")
+	servoComponents := reg.Split(servoType, -1)
+	// If a servo has both servo_micro and ccd, but not configured as dual mode in servoSetup
+	// then it won't have ccd_cr50 in its servo_type, so we need to check servo topology to
+	// determine if a servo can provide power delivery capability.
 	for _, v := range topology.GetChildren() {
-		servoComponents = append(servoComponents, v.GetType())
+		if v.GetType() == "ccd_cr50" {
+			servoComponents = append(servoComponents, "power_delivery")
+		}
 	}
 	return servoComponents
 }
