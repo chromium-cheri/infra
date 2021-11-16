@@ -31,6 +31,7 @@ import (
 
 	"infra/appengine/weetbix/app"
 	"infra/appengine/weetbix/internal/analysis"
+	"infra/appengine/weetbix/internal/analyzedtestvariants"
 	"infra/appengine/weetbix/internal/bugs/updater"
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/rules"
@@ -314,6 +315,7 @@ func main() {
 		cron.RegisterHandler("read-config", config.Update)
 		cron.RegisterHandler("update-bugs", handlers.updateBugs)
 		cron.RegisterHandler("export-test-variants", testvariantbqexporter.ScheduleTasks)
+		cron.RegisterHandler("purge-test-variants", analyzedtestvariants.Purge)
 
 		// Pub/Sub subscription endpoints.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
