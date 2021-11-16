@@ -33,6 +33,24 @@
       "message": "is not the same as https://pkg.go.dev/strings#Compare ?",
       "revId": "455a062791dc32479cee52abfa8cded140429074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde84a7e_bbf550a2",
+        "filename": "go/src/infra/cros/karte/internal/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T18:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424bdbef_821f393b",
+      "revId": "455a062791dc32479cee52abfa8cded140429074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
