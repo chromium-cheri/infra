@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb8bd06_2ca04798",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-16T23:08:12Z",
+      "side": 1,
+      "message": "Yea I think the ask is fair, but in order to unblock test scheduling now, I added a todo here so we can address it later, WDYT?",
+      "parentUuid": "d7969bdd_c8c8e820",
+      "range": {
+        "startLine": 1674,
+        "startChar": 5,
+        "endLine": 1674,
+        "endChar": 27
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00600b62_aa29cc78",
@@ -117,6 +141,30 @@
       "writtenOn": "2021-11-16T22:59:25Z",
       "side": 1,
       "message": "There is a label in swarming label-power:AC_only that can be used to find such devices.  But correctly labeling that the servo can support PD, even if it won\u0027t be useful seems fine to me.",
+      "parentUuid": "ce9b084f_ab5188c6",
+      "range": {
+        "startLine": 1682,
+        "startChar": 3,
+        "endLine": 1682,
+        "endChar": 62
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a2416b_90f1c02e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-16T23:08:12Z",
+      "side": 1,
+      "message": "It added to address use case described in https://b.corp.google.com/issues/206485276#comment10",
       "parentUuid": "ce9b084f_ab5188c6",
       "range": {
         "startLine": 1682,
