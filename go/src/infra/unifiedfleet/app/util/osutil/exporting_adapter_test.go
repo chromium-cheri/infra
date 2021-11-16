@@ -594,6 +594,106 @@ common {
 }
 `
 
+const labstationProtoFromV2WithDutState = `
+common {
+	attributes {
+		key: "HWID",
+		value: "labstation_hwid",
+	}
+	attributes {
+		key: "powerunit_hostname",
+		value: "test_power_unit_name",
+	}
+	attributes {
+		key: "powerunit_outlet",
+		value: "test_power_unit_outlet2",
+	}
+	attributes {
+		key: "serial_number"
+		value: "labstation_serial"
+	}
+	id: "test_labstation"
+	hostname: "test_labstation_host"
+	serial_number: "labstation_serial"
+	labels {
+		arc: false
+		os_type: OS_TYPE_LABSTATION
+		self_serve_pools: "labstation_main"
+		model: "test_model"
+		board: "guado"
+		brand: ""
+		sku: ""
+        capabilities {
+          atrus: false
+          bluetooth: false
+          carrier: CARRIER_INVALID
+          detachablebase: false
+          fingerprint: false
+          flashrom: false
+          gpu_family: ""
+          graphics: ""
+          hotwording: false
+          internal_display: false
+          lucidsleep: false
+          modem: ""
+          power: "AC_only"
+          storage: ""
+          telephony: ""
+          webcam: false
+          touchpad: false
+          touchscreen: false
+        }
+        cr50_phase: CR50_PHASE_PVT
+        cr50_ro_keyid: "prod"
+        cr50_ro_version: ""
+        cr50_rw_keyid: ""
+        cr50_rw_version: ""
+        ec_type: EC_TYPE_INVALID
+        hwid_sku: ""
+		peripherals {
+          audio_board: false
+          audio_box: false
+          audio_loopback_dongle: false
+          chameleon: true
+          chameleon_type: CHAMELEON_TYPE_INVALID
+          conductive: false
+          huddly: false
+          mimo: false
+          servo: true
+          servo_state: BROKEN
+          smart_usbhub: false
+          stylus: false
+          camerabox: false
+          wificell: false
+          router_802_11ax: false
+		  working_bluetooth_btpeer: 3
+          storage_state: HARDWARE_NORMAL
+          servo_usb_state: HARDWARE_NEED_REPLACEMENT
+          battery_state: HARDWARE_UNKNOWN
+          wifi_state: HARDWARE_ACCEPTABLE
+          bluetooth_state: HARDWARE_NORMAL
+          rpm_state: WORKING
+		}
+		platform:""
+        test_coverage_hints {
+            chaos_dut: false
+            chaos_nightly: false
+            chromesign: false
+            hangout_app: false
+            meet_app: false
+            recovery_test: false
+            test_audiojack: false
+            test_hdmiaudio: false
+            test_usbaudio: false
+            test_usbprinting: false
+            usb_detect: false
+            use_lid: false
+        }
+        wifi_chip: ""
+	}
+}
+`
+
 func TestAdaptToV1DutSpec(t *testing.T) {
 	t.Parallel()
 
@@ -721,6 +821,32 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			Machine:             &labstationMachine,
 			DeviceConfig:        &labstationDevConfig,
 			ManufacturingConfig: &labstationManufacturingconfig,
+		}
+		d, err := AdaptToV1DutSpec(&extLabstaion)
+		So(err, ShouldBeNil)
+
+		s, err := inventory.WriteLabToString(&inventory.Lab{
+			Duts: []*inventory.DeviceUnderTest{d},
+		})
+		So(err, ShouldBeNil)
+		strLabstation, err := inventory.WriteLabToString(&inventory.Lab{
+			Duts: []*inventory.DeviceUnderTest{&labstation},
+		})
+		So(err, ShouldBeNil)
+		So(s, ShouldEqual, strLabstation)
+	})
+
+	Convey("Verify labstation with dut state v2 => v1", t, func() {
+		var labstation inventory.DeviceUnderTest
+		err := proto.UnmarshalText(labstationProtoFromV2WithDutState, &labstation)
+		So(err, ShouldBeNil)
+
+		extLabstaion := ufspb.ChromeOSDeviceData{
+			LabConfig:           &labstationLSE,
+			Machine:             &labstationMachine,
+			DeviceConfig:        &labstationDevConfig,
+			ManufacturingConfig: &labstationManufacturingconfig,
+			DutState:            &devUFSState,
 		}
 		d, err := AdaptToV1DutSpec(&extLabstaion)
 		So(err, ShouldBeNil)

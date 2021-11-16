@@ -663,6 +663,10 @@ func adaptV2LabstationToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.De
 		UseLid:          &falseValue,
 	}
 	setHwidData(labels, data.GetHwidData())
+
+	if data.GetDutState() != nil {
+		setDutState(labels, data.GetDutState())
+	}
 	labels.Variant = nil
 	setDutPools(labels, l.GetPools())
 	id := machine.GetName()
