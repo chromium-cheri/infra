@@ -2085,7 +2085,11 @@ SPECS.update({
             '6.2.2',
             ([
                 SourceOrPrebuilt(
-                    name, '6.2.2', pyversions=['py3'], packaged=[])
+                    name,
+                    '6.2.2',
+                    pyversions=['py3'],
+                    packaged=[],
+                    env={'LIBFFI_INCLUDEDIR': '=/usr/include/ffi'})
                 for name in ['pyobjc-core'] + [
                     'pyobjc-framework-%s' % (v,) for v in [
                         'libdispatch',
