@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dddc6a8_f081dcf1",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:34:33Z",
+      "side": 1,
+      "message": "nit: I\u0027d suggest to rename this \"ReadNextN\", otherwise readers may think it only returns the next entry.",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6accd3ec_106f21c1",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:34:33Z",
+      "side": 1,
+      "message": "Have you considered using a template to construct the query? For example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/test_variant_row.go;l\u003d522;drc\u003d4b4d8b20cd474bec3e4be8854cd4b871cde2b04e",
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
