@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a8212d_882b5d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-16T17:01:33Z",
+      "side": 1,
+      "message": "% comment",
+      "revId": "455a062791dc32479cee52abfa8cded140429074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424bdbef_821f393b",
+        "filename": "go/src/infra/cros/karte/internal/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-16T17:01:33Z",
+      "side": 1,
+      "message": "is not the same as https://pkg.go.dev/strings#Compare ?",
+      "revId": "455a062791dc32479cee52abfa8cded140429074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
