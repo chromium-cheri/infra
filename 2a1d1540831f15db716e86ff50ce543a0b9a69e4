@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63d50538_5a55998d",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:56:28Z",
+      "side": 1,
+      "message": "Nit: I feel that it\u0027s a convention to include the lower bound and exclude the upper bound. Is there any reason that you do the opposite?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dddc6a8_f081dcf1",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
         "patchSetId": 5
@@ -37,6 +60,52 @@
       "writtenOn": "2021-11-16T03:34:33Z",
       "side": 1,
       "message": "Have you considered using a template to construct the query? For example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/test_variant_row.go;l\u003d522;drc\u003d4b4d8b20cd474bec3e4be8854cd4b871cde2b04e",
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d735d2b5_49706c40",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:56:28Z",
+      "side": 1,
+      "message": "Please move this line out of it.Do so the buffer can be reused.\n\nBut stepping back, do you really need span.Query()? Looks like most of the columns are base types. The only special column Clusters has been taken care of by decodeClusters().",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5753ce_9e63ecd3",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-16T03:56:28Z",
+      "side": 1,
+      "message": "EstimateChunks?",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 17
+      },
       "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
