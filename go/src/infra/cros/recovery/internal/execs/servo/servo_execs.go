@@ -385,6 +385,71 @@ func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actio
 	return nil
 }
 
+const (
+	// Values presented as the string of the hex without 0x to match
+	// representation in sysfs (idVendor/idProduct).
+
+	// HUB vendor id
+	HUB_VID = "04b4"
+	// HUB product id
+	HUB_PID = "6502"
+	// NIC vendor id
+	NIC_VID = "0bda"
+	// NIC product id
+	NIC_PID = "8153"
+	// mac address command
+	macAddressServoCmd = "macaddr"
+)
+
+// servoAuditMacAddressExec retrieve and audits the mac address by comparing the mac address
+// cached in the servo side and the mac address from the DUT. In addition, it will attempt to
+// update the value of servo command "macaddr" to the mac address from DUT if these two are not equal.
+func servoAuditMacAddressExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// This part confirms the path to NIC is located in the path to HUB.
+	// eg.
+	// HUB: /sys/bus/usb/devices/1-1
+	// NIC: /sys/bus/usb/devices/1-1.1
+	hubPath, err := cros.UsbDevicePath(ctx, args, "", HUB_VID, HUB_PID)
+	if err != nil {
+		return errors.Annotate(err, "servo audit mac address").Err()
+	}
+	if hubPath == "" || hubPath == "." {
+		return errors.Reason("servo audit mac address: the servo_v4 hub path not detected from DUT").Err()
+	}
+	log.Debug(ctx, "Path to the servo_v4 HUB device: %s", hubPath)
+	nicPath, err := cros.UsbDevicePath(ctx, args, hubPath, NIC_VID, NIC_PID)
+	if err != nil {
+		return errors.Annotate(err, "servo audit mac address").Err()
+	}
+	if nicPath == "" || nicPath == "." {
+		return errors.Reason("servo audit mac address: the servo_v4 NIC not detected in HUB folder").Err()
+	}
+	log.Debug(ctx, "Path to the servo_v4 NIC device: %s", nicPath)
+	if hubPath == nicPath || !strings.HasPrefix(nicPath, hubPath) {
+		return errors.Reason("servo audit mac address: the servo_v4 nic path was detect out of servo_v4 hub path").Err()
+	}
+	// checking the mac address
+	macAddressFromDUT, err := cros.MacAddress(ctx, args, nicPath)
+	if err != nil {
+		return errors.Annotate(err, "servo audit mac address").Err()
+	}
+	cachedMacAddressFromServo, err := ServoGet(ctx, args, macAddressServoCmd)
+	if err != nil {
+		return errors.Annotate(err, "servo audit mac address").Err()
+	}
+	if cachedMacAddressFromServo == "" || cachedMacAddressFromServo != macAddressFromDUT {
+		err = servoSetExec(ctx, args, []string{"command:" + macAddressServoCmd, "string_value:" + macAddressFromDUT})
+		if err != nil {
+			log.Debug(ctx, `Fail to update "macaddr" to value: %s`, macAddressFromDUT)
+			return errors.Annotate(err, "servo audit mac address").Err()
+		}
+		log.Info(ctx, `Successfully updated the servo "macaddr" to be: %s`, macAddressFromDUT)
+		return nil
+	}
+	log.Info(ctx, `The servo "macaddr" does not need update.`)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -398,4 +463,5 @@ func init() {
 	execs.Register("servo_set", servoSetExec)
 	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
+	execs.Register("servo_audit_mac_address", servoAuditMacAddressExec)
 }
