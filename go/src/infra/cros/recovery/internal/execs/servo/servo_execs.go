@@ -385,6 +385,27 @@ func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actio
 	return nil
 }
 
+// servoCheckServodControlExistExec verify that the value of the servod control command included in the
+// actionArgs existed by calling the servod's ServodCallHas method.
+//
+// example format of the actionArgs:
+// ["command:..."]
+//
+// TODO: (yunzhiyu@): combine this with the existed vkjoshi@ 's implementation of the servoCheckServodControlExec
+// since the first part of the servoCheckServodControlExec logic is same as this method.
+func servoCheckServodControlExistExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	command, ok := argsMap[commandToken]
+	log.Debug(ctx, "Servo Check Servod Control exist: %s ok :%b", commandToken, ok)
+	if !ok {
+		return errors.Reason("servo check servod control exist: no command is mentioned for this action.").Err()
+	}
+	if _, err := ServodCallHas(ctx, args, command); err != nil {
+		return errors.Annotate(err, "servo check servod control exist").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -398,4 +419,5 @@ func init() {
 	execs.Register("servo_set", servoSetExec)
 	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
+	execs.Register("servo_check_servod_control_exist", servoCheckServodControlExistExec)
 }
