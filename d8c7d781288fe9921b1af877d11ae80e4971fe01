@@ -70,6 +70,30 @@
       },
       "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dbb522_9cde7ded",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-16T01:07:09Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "41e60f89_e7fa0fdb",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 3
+      },
+      "revId": "d8c7d781288fe9921b1af877d11ae80e4971fe01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
