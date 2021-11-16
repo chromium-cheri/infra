@@ -16,6 +16,24 @@
       "message": "Looks like just a straight rename?",
       "revId": "597975985c98a0133f74698978bb4cf6a90ac7ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883dbfa8_04242890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T19:10:11Z",
+      "side": 1,
+      "message": "It is a straight rename, but more changes are coming and this functionality is going into a common area so that multiple projects can use it.\n\nI\u0027m curious if this part of the tree is the right home for this functionality, ultimately I\u0027ll have a buildbucket client wrapper and functions for launching a repair builder.",
+      "parentUuid": "3fbe3459_8c819658",
+      "revId": "597975985c98a0133f74698978bb4cf6a90ac7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
