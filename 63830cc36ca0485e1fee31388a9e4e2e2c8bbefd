@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84668d0_1d55e862",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T20:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979ab2e7_813e20a6",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "63830cc36ca0485e1fee31388a9e4e2e2c8bbefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "232b11f7_a1e47b38",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "I meant that for some logs you create own actions to track the data and how often it happening.\n\nfeel free to resolve.",
       "parentUuid": "f0d244f7_a78196aa",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 107
+      },
+      "revId": "63830cc36ca0485e1fee31388a9e4e2e2c8bbefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e0e278_45a3ccf1",
+        "filename": "go/src/infra/cros/karte/internal/frontend/frontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T20:27:19Z",
+      "side": 1,
+      "message": "Done. I am adding a TODO for this.",
+      "parentUuid": "0abd5bd5_a65454f2",
       "range": {
         "startLine": 49,
         "startChar": 2,
