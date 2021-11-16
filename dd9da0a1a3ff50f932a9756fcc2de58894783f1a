@@ -52,6 +52,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a77e10_485725e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Finished my review on patchset 18. Will continue in new CL (but keeping those comments here for completeness).",
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400f5891_68bc3dd0",
+        "filename": "appengine_py3/devtools_frontend_assets/PRESUBMIT.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "What\u0027s the problem on windows?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f57261a_b1d1b800",
@@ -264,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745b3e9f_1fd0f788",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76b8a468_7880198c",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 23
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a35d935_744aed12",
@@ -306,6 +370,191 @@
         "startChar": 2,
         "endLine": 176,
         "endChar": 53
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419ad4b9_0e82e810",
+        "filename": "appengine_py3/devtools_frontend_assets/files.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0919c94c_157f172c",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 53
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dec206_a3310595",
+        "filename": "appengine_py3/devtools_frontend_assets/startup_checks.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Guess that\u0027s dropped in the final version?",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06e026f_a3e9fb50",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "nit: Some whitespace here and there... will check that in final version.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e3b143_0f4ebaf6",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "nit: Maybe long-term: How is the bucket look-up performance with a large number of objects in a flat hierarchy? Does it get poorer with more objects? In this case we might want an intermediate level, e.g. directories of first two chars of revision...",
+      "range": {
+        "startLine": 105,
+        "startChar": 11,
+        "endLine": 105,
+        "endChar": 44
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87777e06_c5e81655",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "nit: drop.",
+      "range": {
+        "startLine": 164,
+        "startChar": 53,
+        "endLine": 164,
+        "endChar": 56
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e96a66_0266f940",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Does this need to be (or could this be) authenticated? Also chromiumdash. Maybe put on TODO list in design doc.",
+      "range": {
+        "startLine": 172,
+        "startChar": 17,
+        "endLine": 172,
+        "endChar": 25
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c201e3e1_2ec7f59d",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Did you check which of the two has faster responses? I remember gitiles (i.e. chromium repository) is quite slow sometimes...",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ce0ee0_d6897af7",
+        "filename": "appengine_py3/devtools_frontend_assets/versions.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T09:33:15Z",
+      "side": 1,
+      "message": "Consider a regexp match instead:\n[0-9a-f]{40}\n\nhttps://regex101.com/r/6lELGd/1",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 15
       },
       "revId": "dd9da0a1a3ff50f932a9756fcc2de58894783f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
