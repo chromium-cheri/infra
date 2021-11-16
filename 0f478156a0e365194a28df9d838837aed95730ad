@@ -33,6 +33,24 @@
       "message": "NIT: please rename hasServo to something like `setupServoArguments`. A reader would not expect a method named `hasFoo` to have side effects.",
       "revId": "0f478156a0e365194a28df9d838837aed95730ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6a110a_055da11e",
+        "filename": "go/src/infra/cros/cmd/satlab/internal/components/dut/add_dut_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-16T01:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba7edf7_a1c21a72",
+      "revId": "0f478156a0e365194a28df9d838837aed95730ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
