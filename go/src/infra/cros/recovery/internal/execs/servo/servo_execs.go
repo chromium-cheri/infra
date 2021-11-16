@@ -63,6 +63,15 @@ const (
 	// This token represents the string in config extra arguments that
 	// conveys the expected string value for a servod command.
 	stringValueExtraArgToken = "expected_string_value"
+
+	// This token represents the string in config extra arguments that
+	// indicates whether it is essential for servod to support the
+	// corresponding control.
+	servodSupportEssentialToken = "servod_support_essential"
+
+	// This is the default value assumed about whether a servod
+	// control support is essential.
+	servodSupportEssentialDefaultValue = true
 )
 
 // NOTE: That is just fake execs for local testing during developing.
@@ -361,10 +370,17 @@ func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actio
 		return errors.Reason("servo check servod control exec: no command is mentioned for this action.").Err()
 	}
 	if _, err := ServodCallHas(ctx, args, command); err != nil {
-		// TODO (vkjoshi@): Allow for failure suppression through
-		// config extra args, if the servod does not support a
-		// command.
-		return errors.Annotate(err, "servo check servod control exec").Err()
+		servodSupportEssential := servodSupportEssentialDefaultValue
+		if _, ok := argsMap[servodSupportEssentialToken]; ok {
+			if servodSupportEssential, err2 := strconv.ParseBool(argsMap[servodSupportEssentialToken]); err2 != nil {
+				log.Debug(ctx, "Servo Check Servod Control Exec: (Non-Critical) the extra-arg %s from config is malformed boolean %s, parsing it as %t", servodSupportEssentialToken, argsMap[servodSupportEssentialToken], servodSupportEssential)
+			}
+		}
+		if servodSupportEssential {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		log.Debug(ctx, "Servo Check Servod Control Exec: servod control %s is not supported, but it is not essential either.")
+		return nil
 	}
 	log.Debug(ctx, "Servo Check Servod Control Exec: Command %s is supported by servod", command)
 	res, err := ServodCallGet(ctx, args, command)

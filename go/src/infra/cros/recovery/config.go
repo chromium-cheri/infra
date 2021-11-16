@@ -551,7 +551,12 @@ const defaultConfig = `
 					"exec_name":"sample_pass"
 				},
 				"servo_warm_reset_pin": {
-					"exec_name":"sample_pass"
+					"exec_extra_args": [
+						"command:warm_reset",
+						"expected_string_value:off",
+						"servod_support_essential:false"
+					],
+					"exec_name":"servo_check_servod_control"
 				},
 				"dut_has_cros_ec": {
 					"exec_name":"sample_pass"
