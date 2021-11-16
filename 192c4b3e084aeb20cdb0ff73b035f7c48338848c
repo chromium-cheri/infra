@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b643df5d_f87fd911",
+        "filename": "go/src/infra/cros/karte/internal/lex64/lex64.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T01:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72b05f5_a6224133",
+      "revId": "192c4b3e084aeb20cdb0ff73b035f7c48338848c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e66db020_57cbd4e0",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-15T21:55:42Z",
       "side": 1,
       "message": "This actually might be a good place to use https://pkg.go.dev/testing/quick",
+      "revId": "192c4b3e084aeb20cdb0ff73b035f7c48338848c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b09baad_297e70c1",
+        "filename": "go/src/infra/cros/karte/internal/lex64/lex64_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-16T01:19:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66db020_57cbd4e0",
       "revId": "192c4b3e084aeb20cdb0ff73b035f7c48338848c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
