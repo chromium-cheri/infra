@@ -1,5 +1,15 @@
+diff -ur pyobjc-core-7.3.orig/setup.py pyobjc-core-7.3/setup.py
 --- pyobjc-core-7.3.orig/setup.py	2021-06-05 20:25:38.000000000 +1000
-+++ pyobjc-core-7.3/setup.py	2021-07-21 03:13:44.469757654 +1000
++++ pyobjc-core-7.3/setup.py	2021-11-16 12:05:12.528503077 +1100
+@@ -81,7 +81,7 @@
+     # "-fsanitize=address", "-fsanitize=undefined", "-fno-sanitize=vptr",
+     # "--analyze",
+     "-Werror",
+-    "-I/usr/include/ffi",
++    "-I=/usr/include/ffi",
+     # "-fvisibility=hidden",
+     # "-O3", "-flto",
+ ]
 @@ -552,11 +552,11 @@
  
          CFLAGS.append(
