@@ -39,6 +39,23 @@ var (
 	tableRE = regexp.MustCompile(`^[\p{L}\p{M}\p{N}\p{Pc}\p{Pd}\p{Zs}]*$`)
 )
 
+func validateConfig(ctx *validation.Context, cfg *Config) {
+	validateMonorailHostname(ctx, cfg.MonorailHostname)
+	validateStringConfig(ctx, "chunk_gcs_bucket", cfg.ChunkGcsBucket, bucketRE)
+	validateReclusteringWorkers(ctx, cfg.ReclusteringWorkers)
+	validateReclusteringInterval(ctx, cfg.ReclusteringInterval)
+}
+
+func validateMonorailHostname(ctx *validation.Context, hostname string) {
+	ctx.Enter("monorail_hostname")
+	if hostname == "" {
+		ctx.Errorf("empty value is not allowed")
+	} else if _, err := url.Parse("https://" + hostname + "/"); err != nil {
+		ctx.Errorf("invalid hostname: %q", hostname)
+	}
+	ctx.Exit()
+}
+
 func validateStringConfig(ctx *validation.Context, name, cfg string, re *regexp.Regexp) {
 	ctx.Enter(name)
 	switch err := pbutil.ValidateWithRe(re, cfg); err {
@@ -50,19 +67,43 @@ func validateStringConfig(ctx *validation.Context, name, cfg string, re *regexp.
 	ctx.Exit()
 }
 
-func validateConfig(ctx *validation.Context, cfg *Config) {
-	validateMonorailHostname(ctx, cfg.MonorailHostname)
-	validateStringConfig(ctx, "chunk_gcs_bucket", cfg.ChunkGcsBucket, bucketRE)
+func validateReclusteringWorkers(ctx *validation.Context, count int64) {
+	ctx.Enter("reclustering_workers")
+	defer ctx.Exit()
+
+	// Zero workers indicates default value to be used.
+	if count < 0 {
+		ctx.Errorf("value is less than zero")
+	}
+	if count > 1000 {
+		// This will start to conflict with the reclustering queue's max_concurrent_requests,
+		// which is 1000, by default.
+		// https://cloud.google.com/appengine/docs/standard/go111/config/queueref
+		ctx.Errorf("value is greater than 1000")
+	}
 }
 
-func validateMonorailHostname(ctx *validation.Context, hostname string) {
-	ctx.Enter("monorail_hostname")
-	if hostname == "" {
-		ctx.Errorf("empty value is not allowed")
-	} else if _, err := url.Parse("https://" + hostname + "/"); err != nil {
-		ctx.Errorf("invalid hostname: %q", hostname)
+func validateReclusteringInterval(ctx *validation.Context, d *durationpb.Duration) {
+	ctx.Enter("reclustering_interval")
+	defer ctx.Exit()
+
+	// For unspecified or zero duration, reclustering is disabled.
+	if d == nil {
+		return
 	}
-	ctx.Exit()
+
+	switch {
+	case d.CheckValid() != nil:
+		ctx.Errorf("duration is invalid")
+	case d.AsDuration() < 0:
+		ctx.Errorf("duration is less than zero")
+	case d.GetNanos() != 0 || d.GetSeconds()%60 != 0:
+		ctx.Errorf("duration must be a whole number of minutes")
+	case d.GetSeconds()/60 >= 10:
+		// After 10 minutes, workers will start to exceed the AppEngine
+		// request timeout for autoscaling.
+		ctx.Errorf("duration must be less than 10 minutes")
+	}
 }
 
 func validateDuration(ctx *validation.Context, name string, du *durationpb.Duration) {
