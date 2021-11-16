@@ -18,6 +18,10 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 )
 
+const BBProject = "chromeos"
+const MalletBucket = "labpack"
+const MalletBuilder = "labpack"
+
 // Environment contains environment specific values.
 type Environment struct {
 	LUCIProject      string
