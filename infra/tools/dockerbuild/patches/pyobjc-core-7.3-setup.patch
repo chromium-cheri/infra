@@ -1,6 +1,17 @@
---- pyobjc-core-7.3.orig/setup.py	2021-06-05 20:25:38.000000000 +1000
-+++ pyobjc-core-7.3/setup.py	2021-07-21 03:13:44.469757654 +1000
-@@ -552,11 +552,11 @@
+diff --git a/pyobjc-core/setup.py b/pyobjc-core/setup.py
+index 6183ba97e..53c442628 100644
+--- a/pyobjc-core/setup.py
++++ b/pyobjc-core/setup.py
+@@ -81,7 +81,7 @@ CFLAGS = [
+     # "-fsanitize=address", "-fsanitize=undefined", "-fno-sanitize=vptr",
+     # "--analyze",
+     "-Werror",
+-    "-I/usr/include/ffi",
++    "-I=/usr/include/ffi",
+     # "-fvisibility=hidden",
+     # "-O3", "-flto",
+ ]
+@@ -552,11 +552,11 @@ class oc_build_ext(build_ext.build_ext):
  
          CFLAGS.append(
              "-DPyObjC_BUILD_RELEASE=%02d%02d"
