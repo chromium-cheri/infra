@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180978c1_9772d1da",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:39:10Z",
+      "side": 0,
+      "message": "clar: why not keep this method, but make it call\nspantest.SpannerTestMain(m, testutil.FindInitScript)\n?\n\nIt will minimise the boilerplate in each test.",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9c2ad6c476703e83214202018c279c5c2d49f49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d72b3b_2bdde12c",
+        "filename": "go/src/infra/appengine/weetbix/internal/verdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:39:10Z",
+      "side": 0,
+      "message": "clar: why not keep this method, but make it call spantest.SpannerTestContext(t, testutil.CleanupDatabase) ?\n\nIt will minimise the boilerplate in each test.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9c2ad6c476703e83214202018c279c5c2d49f49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
