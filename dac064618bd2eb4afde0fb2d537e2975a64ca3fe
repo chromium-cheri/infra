@@ -34,6 +34,23 @@
       "parentUuid": "3200bfcc_77c0aa87",
       "revId": "dac064618bd2eb4afde0fb2d537e2975a64ca3fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31d83e9_fc238ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-17T02:12:05Z",
+      "side": 1,
+      "message": "go.sum/go.mod lgtm if it passes the presubmit builder, but I have a feeling it won\u0027t. Make sure your gclient DEPS are up-to-date (in particular go/src/go.chromium.org/luci) and then run \"go mod tidy\".",
+      "revId": "dac064618bd2eb4afde0fb2d537e2975a64ca3fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
