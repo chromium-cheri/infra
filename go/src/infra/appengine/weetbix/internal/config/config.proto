@@ -15,4 +15,13 @@ message Config {
 
   // The GCS bucket that chunk contents should be archived to.
   string chunk_gcs_bucket = 2;
+
+  // The number of workers to use when re-clustering. If this is unset
+  // or zero, reclustering is disabled.
+  int64 reclustering_workers = 3;
+
+  // The frequency by which to re-cluster. This is specified as a
+  // number of minutes. Leaving this unset or zero disables
+  // re-clustering.
+  int64 reclustering_interval_minutes = 4;
 }
