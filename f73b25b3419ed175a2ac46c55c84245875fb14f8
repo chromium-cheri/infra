@@ -16,6 +16,24 @@
       "message": "worth a report?",
       "revId": "f73b25b3419ed175a2ac46c55c84245875fb14f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6b25f2_c83d02a3",
+        "filename": "go/src/infra/tools/migrator/internal/plugsupport/upload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-17T23:06:49Z",
+      "side": 1,
+      "message": "No, it was not useful.",
+      "parentUuid": "30a7ffb8_7d9628fc",
+      "revId": "f73b25b3419ed175a2ac46c55c84245875fb14f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
