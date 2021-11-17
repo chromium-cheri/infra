@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a547a744_e050f57f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T00:42:19Z",
+      "side": 1,
+      "message": "Otabek, I have written my justification for this new extra_arg when replying to your question. Can you kindly have a look at this? ",
+      "revId": "c44116da62c41da923bff0b32126d9635406c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cda7ad0_3107163f",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-11-16T22:45:03Z",
       "side": 1,
       "message": "no quite understand why we need it?\n\nwhy not just use `\"allow_fail_after_recovery\": true`?",
+      "range": {
+        "startLine": 557,
+        "startChar": 6,
+        "endLine": 557,
+        "endChar": 38
+      },
+      "revId": "c44116da62c41da923bff0b32126d9635406c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83715c1e_f1639461",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T00:42:19Z",
+      "side": 1,
+      "message": "This extra_arg serves a different purpose than allow_fail_after_recovery.\n\nIf this arg is set to false, it is okay for servod to not support the command (i.e. the verifier will not return failure). But if if this command is supported, servod should be able to return its value. It will be an error to not return its value.\n\nallow_fail_after_recovery will not allow us to differentiate between these two cases.\n\nIf this arg is set to true, servod is required to support the command. The verifier will return failure of this command is not supported. \n\nThe case or warm_reset is such a servod control where this matters. In this case, it is okay for servod to not support warm_reset. But if it supported, we want its value to be off. Otherwise the verifier should return failure. \n\nIf the control is not supported, we want the verifier to succeed.",
+      "parentUuid": "8cda7ad0_3107163f",
       "range": {
         "startLine": 557,
         "startChar": 6,
