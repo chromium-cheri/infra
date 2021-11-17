@@ -246,6 +246,30 @@
       },
       "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9ab251_286d48f3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-17T03:43:37Z",
+      "side": 1,
+      "message": "That\u0027s why I\u0027m suggesting rename it to \"type_c\", which only tells the setup have servo connected to DUT via type_c(not power delivery), while servo_v4_with_servo_micro won\u0027t tells that if dual mode is not enabled.\n\nSo in this case user can determine if they want to use type_c as the scheduling label for a particular test.",
+      "parentUuid": "b2046cd2_b7ab468b",
+      "range": {
+        "startLine": 1682,
+        "startChar": 3,
+        "endLine": 1682,
+        "endChar": 62
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
