@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0aa7d4_503d7d4e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T23:30:47Z",
+      "side": 1,
+      "message": "Do not agree:\n- The orchestrator is disabled by config. (reclustering_interval_minutes \u003d 0, reclustering_workers \u003d 0).\n- Even if the orchestrator runs, the tasks will run and exit without doing anything. (In fact, we could already start testing the orchestrator like this if we wanted to, by enabling the config.)",
+      "parentUuid": "d3e69b49_0027da74",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 64
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5035ce_ff186c0c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-17T21:01:53Z",
       "side": 1,
       "message": "cron?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15364211_320990a8",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T23:30:47Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "7a5035ce_ff186c0c",
       "range": {
         "startLine": 54,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "637995b7_06616f76",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T23:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ae7d12_e6b083d5",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b955fcae_2efab9a6",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-17T21:01:53Z",
       "side": 1,
       "message": "nit: chunksByProject?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb4e714_b88697ec",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T23:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b955fcae_2efab9a6",
       "range": {
         "startLine": 159,
         "startChar": 2,
