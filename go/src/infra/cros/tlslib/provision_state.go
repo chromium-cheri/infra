@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/url"
 	"path"
+	"regexp"
 	"strings"
 
 	"go.chromium.org/chromiumos/config/go/api/test/tls"
@@ -26,6 +27,10 @@ type provisionState struct {
 	forceProvisionOs  bool
 	preventReboot     bool
 }
+
+// Matches the builder id suffix.
+// (e.g. from atlas-kernelnext-release-main/R98-14344.0.0-8830476114667758289 this will match -8830476114667758289).
+var builderPathRegexp = regexp.MustCompile(`-[0-9]{19}$`)
 
 func newProvisionState(s *Server, req *tls.ProvisionDutRequest) (*provisionState, error) {
 	p := &provisionState{
@@ -177,12 +182,21 @@ func (p *provisionState) provisionStateful(ctx context.Context) error {
 
 func (p *provisionState) verifyOSProvision() error {
 	actualBuilderPath, err := getBuilderPath(p.c)
+
 	if err != nil {
 		return fmt.Errorf("verify OS provision: failed to get builder path, %s", err)
 	}
-	if actualBuilderPath != p.targetBuilderPath {
+
+	// Be tolerant of unexpected build id tag (lsb might not match builder path on releases).
+	targetBuilderPath := p.targetBuilderPath
+	if !builderPathRegexp.MatchString(actualBuilderPath) {
+		// TODO(b/191392307): Harmonize test source locations and eliminate the need for this manip.
+		targetBuilderPath = builderPathRegexp.ReplaceAllString(p.targetBuilderPath, "")
+	}
+
+	if actualBuilderPath != targetBuilderPath {
 		return fmt.Errorf("verify OS provision: DUT is on builder path %s when expected builder path is %s",
-			actualBuilderPath, p.targetBuilderPath)
+			actualBuilderPath, targetBuilderPath)
 	}
 	return nil
 }
