@@ -16,6 +16,115 @@
       "message": "PTAL. Note I also rewrote the estimateChunksFromID method as I think using big.Int is clearer than doing fancy uint64 truncation arithmetic.",
       "revId": "b3153536a0422051913add14487563faf0484cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe12eb76_bc82e8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:05:14Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "b3153536a0422051913add14487563faf0484cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006082b1_06dcc4fa",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:05:14Z",
+      "side": 1,
+      "message": "Nit: ReadNextN?",
+      "range": {
+        "startLine": 99,
+        "startChar": 41,
+        "endLine": 99,
+        "endChar": 49
+      },
+      "revId": "b3153536a0422051913add14487563faf0484cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bcb63f_ed53c970",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:05:14Z",
+      "side": 1,
+      "message": "nit:  ChunkId \u003e @startChunkID",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "b3153536a0422051913add14487563faf0484cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3ad17f_4578b610",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:05:14Z",
+      "side": 1,
+      "message": "nit: estimateChunksFromID",
+      "range": {
+        "startLine": 208,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 21
+      },
+      "revId": "b3153536a0422051913add14487563faf0484cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcc9d5f_525f8dad",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:05:14Z",
+      "side": 1,
+      "message": "nit: chunks",
+      "range": {
+        "startLine": 212,
+        "startChar": 24,
+        "endLine": 212,
+        "endChar": 28
+      },
+      "revId": "b3153536a0422051913add14487563faf0484cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
