@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a31c54_5546cb4f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:41:55Z",
+      "side": 1,
+      "message": "since the task implementation is in the next CL, I\u0027d suggest to push the task registration to that CL as well.",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 34
+      },
+      "revId": "99207fc9ad68f3af1741d61e6960418b4021a725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a445af3_c1237ef4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:41:55Z",
+      "side": 1,
+      "message": "Will 500/s be too much for reclustering tasks?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "99207fc9ad68f3af1741d61e6960418b4021a725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7f36be_373accb3",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/reclustering/reclustering.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:41:55Z",
+      "side": 1,
+      "message": "Why clone? What\u0027s wrong with using task directly?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "99207fc9ad68f3af1741d61e6960418b4021a725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3e169b_fd286551",
+        "filename": "go/src/infra/appengine/weetbix/internal/tasks/taskspb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T20:41:55Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "99207fc9ad68f3af1741d61e6960418b4021a725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
