@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ddac24e_dee41cd8",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T22:36:40Z",
+      "side": 1,
+      "message": "I created the bbclient outside of the loop. Does this work?",
+      "parentUuid": "4795075a_5841474a",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52e52936_62acc0d4",
         "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
         "patchSetId": 11
