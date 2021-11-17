@@ -35,6 +35,7 @@ import (
 	"infra/appengine/weetbix/internal/clustering"
 	"infra/appengine/weetbix/internal/clustering/rules"
 	"infra/appengine/weetbix/internal/config"
+	"infra/appengine/weetbix/internal/services/reclustering"
 	"infra/appengine/weetbix/internal/services/resultcollector"
 	"infra/appengine/weetbix/internal/services/resultingester"
 	"infra/appengine/weetbix/internal/services/testvariantbqexporter"
@@ -320,6 +321,7 @@ func main() {
 		srv.Routes.POST("/_ah/push-handlers/cvrun", nil, app.CVRunPubSubHandler)
 
 		// Register task queue tasks.
+		reclustering.RegisterTaskClass()
 		if err := resultingester.RegisterTaskClass(srv); err != nil {
 			return errors.Annotate(err, "register result ingester").Err()
 		}
