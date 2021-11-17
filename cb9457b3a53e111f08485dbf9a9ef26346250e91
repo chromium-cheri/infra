@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bd7c58_e6ae7c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "sorry probably will look again. as many question left.",
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7672aa_1fdeb0ec",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "that is just to run your code  and should be in CL",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87675f29_9ecc402e",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please make this CL based on what in review.",
+      "range": {
+        "startLine": 734,
+        "startChar": 6,
+        "endLine": 734,
+        "endChar": 95
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c006f7_aea55852",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please make this CL based on what in review.",
+      "range": {
+        "startLine": 740,
+        "startChar": 6,
+        "endLine": 740,
+        "endChar": 95
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b384ec7_e17528a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "is it not a runner function what we do there?\n\nBased on functon it like we need runner return list of results and we care only about first value and it has to be only one. \n\nThat is specific case I think we better to have helper to work with result like give string which split by row and return only first if only one.",
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0538fa_e6b6fc43",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "that is not accurate https://play.golang.org/p/-k2dTIxHQwr as empty string will do the same.",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0ce886_026a2d67",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "I think this function can return more than one paths and the client can decide if it  needs more than one. So we can. reuse it in future.",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a43505_fecab5c0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please pass runner only",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 201,
+        "endChar": 59
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a77a8e_9b923457",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "i think you can keep it and always expect the path.\n\nother value need to be provided by where we use it first time.",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be21cf9_5f70ef55",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please add detail with examples",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 76
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb36f0e_0ff59aaa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "in go please use camel case, no _ in the naming",
+      "range": {
+        "startLine": 229,
+        "startChar": 58,
+        "endLine": 229,
+        "endChar": 66
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a104f623_73538d61",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please pass runner",
+      "range": {
+        "startLine": 229,
+        "startChar": 37,
+        "endLine": 229,
+        "endChar": 56
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576a838b_67ea3eb5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "NICMacAddress? as there is several different mac addresses on the dut\n\nOr call ReadMacAddress mean just helper to read it from path. then nic_path need to be renamed",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1d960b_b06251af",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "can we extract it from CL and also update servo_check_servod_control for that.\n\nTo have simple function is good but it si covering only one case when value is string. Do we need it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f428ffc_e7def26f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "please move them to the cros as they belong to chromeOS",
+      "range": {
+        "startLine": 392,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 17
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0825d4c_febb38ed",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "servo NIC MAC address",
+      "range": {
+        "startLine": 404,
+        "startChar": 52,
+        "endLine": 404,
+        "endChar": 63
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e421f7d_a6e41d66",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T01:40:48Z",
+      "side": 1,
+      "message": "servoAuditNICMacAddressExec\n\ncan we move it as separate file. servo_nic_execs.go",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 29
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
