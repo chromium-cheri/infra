@@ -198,6 +198,30 @@
       },
       "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ec83d7_080b6eaa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-17T01:11:51Z",
+      "side": 1,
+      "message": "ccd_cr50 won\u0027t cover the use case in https://b.corp.google.com/issues/206485276#comment10\n\nIf we feel the word power_delivery is too deterministic, I can reword it to \"type_c\" instead of power_delivery then. Let me know what you think.",
+      "parentUuid": "5490da1a_b58cc289",
+      "range": {
+        "startLine": 1682,
+        "startChar": 3,
+        "endLine": 1682,
+        "endChar": 62
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
