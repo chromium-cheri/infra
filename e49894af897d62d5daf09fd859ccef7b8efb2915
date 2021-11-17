@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3965297_1d225e8c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T21:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0ace9c_355ed4b5",
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec2db78_222aee60",
@@ -89,6 +107,30 @@
       "writtenOn": "2021-11-17T21:10:09Z",
       "side": 1,
       "message": "q: why do we need interface? planing to have diff implementation?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84f381f_2c1c3524",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T21:56:29Z",
+      "side": 1,
+      "message": "For tests. We need a fake implementation and this is the cleanest way to do it in my opinion.",
+      "parentUuid": "52e52936_62acc0d4",
       "range": {
         "startLine": 26,
         "startChar": 0,
