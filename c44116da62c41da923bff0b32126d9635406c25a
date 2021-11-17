@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3122e79e_04efed89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T00:54:07Z",
+      "side": 1,
+      "message": "I will set this back to WIP for now. ",
+      "revId": "c44116da62c41da923bff0b32126d9635406c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cda7ad0_3107163f",
@@ -96,6 +113,30 @@
       "side": 1,
       "message": "Let create servo_has which will get command and success if the command exist so we can set it as condition for that.",
       "parentUuid": "83715c1e_f1639461",
+      "range": {
+        "startLine": 557,
+        "startChar": 6,
+        "endLine": 557,
+        "endChar": 38
+      },
+      "revId": "c44116da62c41da923bff0b32126d9635406c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "861195a3_03c26350",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T00:54:07Z",
+      "side": 1,
+      "message": "I see. I think David has that CL out for review. I will review that a bit later today, and will accordingly update this current CL. \n\nThanks for your feedback.",
+      "parentUuid": "3b8828bc_b42e34d8",
       "range": {
         "startLine": 557,
         "startChar": 6,
