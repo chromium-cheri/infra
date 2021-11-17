@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7479e58d_0fc7959a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/main_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T18:54:43Z",
+      "side": 0,
+      "message": "You\u0027re right. I\u0027ll abandon this and upload a new CL.",
+      "parentUuid": "180978c1_9772d1da",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "9c2ad6c476703e83214202018c279c5c2d49f49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d72b3b_2bdde12c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-17T06:39:10Z",
       "side": 0,
       "message": "clar: why not keep this method, but make it call spantest.SpannerTestContext(t, testutil.CleanupDatabase) ?\n\nIt will minimise the boilerplate in each test.",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9c2ad6c476703e83214202018c279c5c2d49f49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5f2e1a_f9925fe7",
+        "filename": "go/src/infra/appengine/weetbix/internal/verdicts/span_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T18:54:43Z",
+      "side": 0,
+      "message": "fixed in the new CL.",
+      "parentUuid": "f5d72b3b_2bdde12c",
       "range": {
         "startLine": 26,
         "startChar": 9,
