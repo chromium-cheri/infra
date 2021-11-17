@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51b2858_4ef7f1e8",
+        "filename": "go/src/infra/cmd/shivas/GNUmakefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:10:09Z",
+      "side": 1,
+      "message": "please split as CL already is big.",
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0ace9c_355ed4b5",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:10:09Z",
+      "side": 1,
+      "message": "nit: please print that new flow is using.",
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec2db78_222aee60",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:10:09Z",
+      "side": 1,
+      "message": "I think that is can be wrapt to the creator an this logic will not to change and call different function on line 102",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e52936_62acc0d4",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:10:09Z",
+      "side": 1,
+      "message": "q: why do we need interface? planing to have diff implementation?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0f1ade_3a314df6",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:10:09Z",
+      "side": 1,
+      "message": "can we do renaming and prepararion as part of separate CL",
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
