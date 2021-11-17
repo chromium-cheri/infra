@@ -274,7 +274,7 @@ func (is *ServerImpl) UpdateManufacturingConfig(ctx context.Context, req *fleet.
 
 func updateManufacturingConfig(ctx context.Context, configs map[string]*manufacturing.Config, s *gitstore.InventoryStore) (string, error) {
 	for _, d := range s.Lab.GetDuts() {
-		if looksLikeLabstation(d.GetCommon().GetHostname()) {
+		if heuristcs.LooksLikeLabstation(d.GetCommon().GetHostname()) {
 			continue
 		}
 		hwid, err := getHWID(d)
