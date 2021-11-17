@@ -22,6 +22,30 @@
       },
       "revId": "365fd16d473c5b56801613b640d681332bb0d5a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25898e75_bebd8bc3",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T20:14:30Z",
+      "side": 1,
+      "message": "1) This function uses `site.Environment`, which is inherently associated with Shivas and blocks it from being moved. Also, the function will reject scheduling attempts for non-labstation hosts, and this restriction is specific to shivas. \n\n2) Good catch. At first I was trying to use the swarming API directly to call labpack and set up the command line for bbagent, but that is not the right way to launch this sort of task. I think the right thing to do is to call the buildbucket API to launch the task.",
+      "parentUuid": "27ecffe5_43d07071",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "365fd16d473c5b56801613b640d681332bb0d5a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
