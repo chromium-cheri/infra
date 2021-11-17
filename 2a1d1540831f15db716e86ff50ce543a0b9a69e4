@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dff86e8_da9bb9a1",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T05:54:43Z",
+      "side": 1,
+      "message": "Mainly that is simplifies the use of the API (see the tests) ... the StartChunkID for the next read is the highest ChunkID from the previous read.",
+      "parentUuid": "63d50538_5a55998d",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 18
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dddc6a8_f081dcf1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15293297_ae1c6302",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T05:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dddc6a8_f081dcf1",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6accd3ec_106f21c1",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-11-16T03:34:33Z",
       "side": 1,
       "message": "Have you considered using a template to construct the query? For example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/services/testvariantbqexporter/test_variant_row.go;l\u003d522;drc\u003d4b4d8b20cd474bec3e4be8854cd4b871cde2b04e",
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af0aff5_4cd320cf",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T05:54:43Z",
+      "side": 1,
+      "message": "Thanks, but I think this is probably more machinery than what we need here.",
+      "parentUuid": "6accd3ec_106f21c1",
       "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86596cd6_3230b956",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T05:54:43Z",
+      "side": 1,
+      "message": "Done. I think moving the decoding step is probably a bit too much:\n- it will require changing the design or adding a new struct as it is two columns.\n- it will create cyclic dependencies as the decoding logic is currently defined in the same package as this file, so we need to move the files.\n- encoding/decoding is already nicely wrapped within this file and isn\u0027t needed from elsewhere.",
+      "parentUuid": "e76b49bc_9e749d30",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c5753ce_9e63ecd3",
@@ -124,6 +214,30 @@
       "writtenOn": "2021-11-16T03:56:28Z",
       "side": 1,
       "message": "EstimateChunks?",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 17
+      },
+      "revId": "2a1d1540831f15db716e86ff50ce543a0b9a69e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be24f99e_3faf8677",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T05:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5753ce_9e63ecd3",
       "range": {
         "startLine": 182,
         "startChar": 5,
