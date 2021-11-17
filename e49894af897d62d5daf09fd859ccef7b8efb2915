@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2e7d4f_facdd179",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T22:05:18Z",
+      "side": 1,
+      "message": "The only thing we are doing in this block is initializing the client. Initializing the client inside the helper function. I made the body of the if block take up less vertical space by flattening the arguments into one line.",
+      "parentUuid": "9ec2db78_222aee60",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e52936_62acc0d4",
