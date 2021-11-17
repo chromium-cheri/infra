@@ -7,6 +7,7 @@ package servo
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -385,6 +386,34 @@ func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actio
 	return nil
 }
 
+const (
+	lsbReleaseCmd      = "cat /etc/lsb-release"
+	releaseBoardRegexp = `CHROMEOS_RELEASE_BOARD=(\S+)`
+	labstationKeyWord  = "labstation"
+)
+
+// servoHostIsLabstation confirms the servo host is a labstation
+func servoHostIsLabstation(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.NewRunner(args.DUT.ServoHost.Name)
+	output, err := r(ctx, lsbReleaseCmd)
+	if err != nil {
+		return errors.Annotate(err, "servo host is labstation").Err()
+	}
+	compiledRegexp, err := regexp.Compile(releaseBoardRegexp)
+	if err != nil {
+		return errors.Annotate(err, "servo host is labstation").Err()
+	}
+	matches := compiledRegexp.FindStringSubmatch(output)
+	if len(matches) != 2 {
+		return errors.Reason("servo host is labstation: cannot find chromeos releease board information").Err()
+	}
+	board := matches[1]
+	if !strings.Contains(board, labstationKeyWord) {
+		return errors.Reason("servo host is not labstation").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -398,4 +427,5 @@ func init() {
 	execs.Register("servo_set", servoSetExec)
 	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
+	execs.Register("servo_host_is_labstation", servoHostIsLabstation)
 }
