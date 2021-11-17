@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69bb8fe_fa71f6a7",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47474971_9010b523",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "281b2f85_d18412e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-12T01:57:43Z",
       "side": 1,
       "message": "Doesn\u0027t have to be a method?",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3a8a25_25624fc0",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/app_config.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281b2f85_d18412e2",
       "range": {
         "startLine": 84,
         "startChar": 20,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c64acf5_1648ae87",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/internal/image/official_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "I agree that it can simplify the code, but my concern is if it is confusing (I think in many cases, positive/negative parameters is as the same as boolean parameters. That\u0027s why I tried to avoid), especially that we need to compare and get the delta between those positive/negative numbers in this CL.\n\nAnyway, I tried to add more comments to reduce the confusing.",
+      "parentUuid": "b6b3004f_602c81ca",
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518dd380_049ad269",
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4714d643_6c4ffe60",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/internal/image/official_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518dd380_049ad269",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39bfe073_f80cb7fe",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-11-12T01:57:43Z",
       "side": 1,
       "message": "Suggest naming to GetOfficialTag, current name sounds awkward.  I think it\u0027s fine in this case to not identify the param type in the name.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f240951b_5ba45026",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/internal/image/official_list.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bfe073_f80cb7fe",
       "range": {
         "startLine": 41,
         "startChar": 23,
@@ -184,6 +298,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb044180_32de0650",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/main_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c79128_19f8588f",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 8
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982751e8_f16bc9b5",
@@ -197,6 +335,30 @@
       "writtenOn": "2021-11-12T01:57:43Z",
       "side": 1,
       "message": "Rather than making the ImageList mutable, why not return the tag/digest of where to move the tag to from apply?\n\nThe motivation is that mutating interim state adds mental burden for the reader, because you need to keep track of the interim state being mutated and then where it\u0027s being applied, and if there is a potential for inconsistency bugs.\n\nIf the ImageList is created from the repo listing and not mutated, then it\u0027s easier to reason about.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbdda9b_ab749b6c",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/tag_policy.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-11-17T21:00:54Z",
+      "side": 1,
+      "message": "In the case of `canary\u0027 \u0026 \u0027prod\u0027, if we don\u0027t save the interim state, that means after applying policy to \u0027canary\u0027 and tagging it back to remote, we have to re-fetch the image list in order to refresh our local copy. So there will be one more RPC call.",
+      "parentUuid": "982751e8_f16bc9b5",
       "range": {
         "startLine": 19,
         "startChar": 1,
