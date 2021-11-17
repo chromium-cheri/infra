@@ -52,3 +52,14 @@ func GetUSBDrivePathOnDut(ctx context.Context, args *execs.RunArgs) (string, err
 	}
 	return "", errors.Reason("get usb drive path on dut: did not find any USB Drive connected to the DUT as we checked that DUT is up").Err()
 }
+
+// ServoGet gets the value of the command of the servo using servod.
+// It reads the value of command from calling the ServodCallGet using cmd.
+func ServoGet(ctx context.Context, args *execs.RunArgs, cmd string) (string, error) {
+	res, err := ServodCallGet(ctx, args, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "servo get").Err()
+	}
+	macAddress := res.Value.GetString_()
+	return macAddress, nil
+}
