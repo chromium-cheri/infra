@@ -46,6 +46,30 @@
       },
       "revId": "2a3ec79ceb33ca7196ce49949c39c97e6eeb62a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e31e3bd_1869cf4c",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-17T18:05:10Z",
+      "side": 1,
+      "message": "There might be the rare case that the DUT rollbacks post installations and during a reboot.\n\nWhich can be somewhat be reduced by adding a bootid check \u003c-- doesn\u0027t exist atm.\n\nBut a better solution imo is to store the new LSB entirely from the new rootfs\nThen compare against the flashed DUT.\nIf it matches, then it\u0027s a success, not need to compare target build + actual build at all.",
+      "parentUuid": "84b35afa_edde8088",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "2a3ec79ceb33ca7196ce49949c39c97e6eeb62a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
