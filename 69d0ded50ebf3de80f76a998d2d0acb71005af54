@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e21117_b53d558e",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/runs/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T22:56:45Z",
+      "side": 1,
+      "message": "I realise the relationship isn\u0027t very clear, so I addressed it in the CL comment:\n\u003e Clarify the meaning of attempt time to be the end time\n\u003e of the run rather than the start; this simplifies avoiding two\n\u003e runs from overruning each other when the interval changes.\n\nBasically, because we\u0027re adding config, it makes sense to change the meaning of the field slightly as this will make the implementation simpler.",
+      "parentUuid": "6ba31964_96117f10",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "69d0ded50ebf3de80f76a998d2d0acb71005af54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0157fc3_924055a3",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-17T20:32:52Z",
       "side": 1,
       "message": "Also mention the max for this field. Same for reclustering_interval_minutes",
+      "revId": "69d0ded50ebf3de80f76a998d2d0acb71005af54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f601c42_1110844a",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T22:56:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0157fc3_924055a3",
       "revId": "69d0ded50ebf3de80f76a998d2d0acb71005af54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
