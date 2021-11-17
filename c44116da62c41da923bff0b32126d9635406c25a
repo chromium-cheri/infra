@@ -80,6 +80,30 @@
       },
       "revId": "c44116da62c41da923bff0b32126d9635406c25a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8828bc_b42e34d8",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T00:45:46Z",
+      "side": 1,
+      "message": "Let create servo_has which will get command and success if the command exist so we can set it as condition for that.",
+      "parentUuid": "83715c1e_f1639461",
+      "range": {
+        "startLine": 557,
+        "startChar": 6,
+        "endLine": 557,
+        "endChar": 38
+      },
+      "revId": "c44116da62c41da923bff0b32126d9635406c25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
