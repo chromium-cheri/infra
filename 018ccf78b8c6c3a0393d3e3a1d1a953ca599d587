@@ -318,6 +318,30 @@
       },
       "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de3d37a_68d32007",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-17T20:27:21Z",
+      "side": 1,
+      "message": "Resolved offline, we\u0027ll generate only based on servo_type and then ensure all dual servos start in dual mode.",
+      "parentUuid": "c29cc5af_2b74ef7f",
+      "range": {
+        "startLine": 1682,
+        "startChar": 3,
+        "endLine": 1682,
+        "endChar": 62
+      },
+      "revId": "018ccf78b8c6c3a0393d3e3a1d1a953ca599d587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
