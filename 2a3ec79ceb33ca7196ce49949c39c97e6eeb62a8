@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e53556e_955720e1",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-17T02:36:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this going to pass if DUT is on 123.0.0 and installing target 123.0.0-id fails now?\n\nSince 123.0.0-id replaced is 123.0.0?",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "2a3ec79ceb33ca7196ce49949c39c97e6eeb62a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
