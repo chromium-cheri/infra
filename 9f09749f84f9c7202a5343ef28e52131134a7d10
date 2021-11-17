@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c92951_4aeeb9ab",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_v3_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T21:30:41Z",
+      "side": 1,
+      "message": "`servo-host`",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "9f09749f84f9c7202a5343ef28e52131134a7d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
