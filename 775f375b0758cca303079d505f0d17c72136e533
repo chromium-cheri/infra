@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd03f662_f58f54e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:20:24Z",
+      "side": 1,
+      "message": "nit: ...and in runner... ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "775f375b0758cca303079d505f0d17c72136e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cdfe0fcf_e2c0b0e6",
@@ -14,6 +37,69 @@
       "writtenOn": "2021-11-15T20:45:30Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "775f375b0758cca303079d505f0d17c72136e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dc0a65_98a36add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:20:24Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "775f375b0758cca303079d505f0d17c72136e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de25dc62_46818ff2",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/analyzedtestvariants.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:20:24Z",
+      "side": 1,
+      "message": "I think it is a bit ugly to call this method inside a Spanner R/W transaction as this may be going off making RPCs to datastore to get this config. This keeps the transaction open longer than necessary.\n\nI suggest obtaining the required interval or updateTestVariantTask config object at a higher-level and passing it into this method. This will also ensure that the same read of the config is used for all tasks.\n\nOr worst case -- just move this outside the ReadWriteTransaction block.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "775f375b0758cca303079d505f0d17c72136e533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513564a6_91b710e3",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/testvariantupdator/update_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-17T06:20:24Z",
+      "side": 1,
+      "message": "not this CL: can we make these field names shorter? they are really a mouthful and make it hard to read the code that uses them.\n\nIf we drop the words \"update\" \"test\" \"variant\" and \"task\" from all of these field names I think they will become a lot more legible.",
+      "range": {
+        "startLine": 96,
+        "startChar": 51,
+        "endLine": 96,
+        "endChar": 83
+      },
       "revId": "775f375b0758cca303079d505f0d17c72136e533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
