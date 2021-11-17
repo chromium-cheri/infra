@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e69b49_0027da74",
+        "filename": "go/src/infra/appengine/weetbix/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T21:01:53Z",
+      "side": 1,
+      "message": "Same as https://chromium-review.googlesource.com/c/infra/infra/+/3288246, the task is not implemented, so it\u0027s too early to get the cron job running.",
+      "range": {
+        "startLine": 319,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 64
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5035ce_ff186c0c",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T21:01:53Z",
+      "side": 1,
+      "message": "cron?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ae7d12_e6b083d5",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T21:01:53Z",
+      "side": 1,
+      "message": "nit: get service config?",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b955fcae_2efab9a6",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T21:01:53Z",
+      "side": 1,
+      "message": "nit: chunksByProject?",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "9d8fd402c565cd05ef62f504830d64458c10b5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
