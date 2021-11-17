@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8febc977_8eae3b10",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-17T23:58:48Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "0ddac24e_dee41cd8",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "e49894af897d62d5daf09fd859ccef7b8efb2915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e52936_62acc0d4",
