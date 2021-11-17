@@ -16,6 +16,23 @@
       "message": "Otabek, now this verification for warm_reset is conditioned on the servod support for warm_reset. \n\nCan you please review this? ",
       "revId": "ae7f88ceb7a4a8f49f50f999a0c4a34c81d59f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff7a0ba_8cbe2dad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-17T22:25:53Z",
+      "side": 1,
+      "message": "out of the CL scope: need extract help function to call ServoHas to hekc if control present and then create two execs servodCommandHasExec and servodCommandGetHasExec so we can map them to servo_has and servo_get",
+      "revId": "ae7f88ceb7a4a8f49f50f999a0c4a34c81d59f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
