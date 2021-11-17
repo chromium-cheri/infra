@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "929da9bf_37b50cdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T22:32:26Z",
+      "side": 1,
+      "message": "I will submit CL next, since it has the required approvals. ",
+      "revId": "ae7f88ceb7a4a8f49f50f999a0c4a34c81d59f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff7a0ba_8cbe2dad",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-11-17T22:25:53Z",
       "side": 1,
       "message": "out of the CL scope: need extract help function to call ServoHas to hekc if control present and then create two execs servodCommandHasExec and servodCommandGetHasExec so we can map them to servo_has and servo_get",
+      "revId": "ae7f88ceb7a4a8f49f50f999a0c4a34c81d59f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdce7fa_d774cc8c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-17T22:32:26Z",
+      "side": 1,
+      "message": "Ack. I have created a bug to capture this, and will raise that CL soon.",
+      "parentUuid": "cff7a0ba_8cbe2dad",
       "revId": "ae7f88ceb7a4a8f49f50f999a0c4a34c81d59f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
