@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2158b8de_1768e5bf",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T18:47:58Z",
+      "side": 1,
+      "message": "I want to end the task gracefully, that\u0027s why I don\u0027t want to use tq.Fatal.Apply().\n\nIf do it in getBuilderAndResultDBInfo, I need to either add a bool to indicate the task should end early or check the err twice. So I think it\u0027s easier if I just check the err here.",
+      "parentUuid": "d4022d37_1c72ffc2",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "0bb20c2d15961b9eae5f45778a6c700b6bed966f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "171ac80f_ae798247",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-17T06:34:34Z",
       "side": 1,
       "message": "nit: \"Buildbucket build %d not found (or Weetbix does not have access to read it).\"",
+      "range": {
+        "startLine": 107,
+        "startChar": 25,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "0bb20c2d15961b9eae5f45778a6c700b6bed966f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9d8c81_4fd8a37f",
+        "filename": "go/src/infra/appengine/weetbix/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-17T18:47:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171ac80f_ae798247",
       "range": {
         "startLine": 107,
         "startChar": 25,
