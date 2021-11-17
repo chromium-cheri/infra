@@ -22,6 +22,30 @@
       },
       "revId": "2a3ec79ceb33ca7196ce49949c39c97e6eeb62a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b35afa_edde8088",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-17T02:41:54Z",
+      "side": 1,
+      "message": "I guess I don\u0027t know provisioning well enough to say that for certain. I would have thought the provisioning failure would have been caught much earlier than the /etc/lsb-release check?\n\nSo you\u0027re concerned about if you previously have a different, but identical version build, then provisioning fails silently for a new build id, then this check passes even though the image is the old one?\n\nAren\u0027t most of the fields in /etc/lsb-release deprecated for parsing anyway (this one doesn\u0027t appear documented).",
+      "parentUuid": "6e53556e_955720e1",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "2a3ec79ceb33ca7196ce49949c39c97e6eeb62a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
