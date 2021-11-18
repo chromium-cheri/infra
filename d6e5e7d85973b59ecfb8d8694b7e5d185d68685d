@@ -127,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e5d2f1_080d2f17",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:27:59Z",
+      "side": 1,
+      "message": "Changed them all to taskInfo.",
+      "parentUuid": "dc06083b_00413f25",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585b55a8_5445215f",
@@ -140,6 +164,30 @@
       "writtenOn": "2021-11-18T03:16:06Z",
       "side": 1,
       "message": "has to be validate before",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c32917c_0c5f9bea",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:27:59Z",
+      "side": 1,
+      "message": "Added additional validation before. I\u0027m keeping this though.",
+      "parentUuid": "585b55a8_5445215f",
       "range": {
         "startLine": 125,
         "startChar": 1,
