@@ -16,6 +16,121 @@
       "message": "Otabek, I have tested this on a DUT (tested for warm_reset use case). \n\nCan you kindly review this? ",
       "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315e73fb_822bc782",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T18:14:50Z",
+      "side": 1,
+      "message": "please inline the code",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 356,
+        "endChar": 16
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5585f1_7093077f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T18:14:50Z",
+      "side": 1,
+      "message": "1) i think any operation with actionArgs need to stay in exec functions\n2) i think helpers can be moved to the servo.go (or servod.go) and work with clear params fro this case \n```\nfunc servodGet(ctx, args, command) bool\n```",
+      "range": {
+        "startLine": 364,
+        "startChar": 5,
+        "endLine": 364,
+        "endChar": 27
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee77a84_d340d007",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T18:14:50Z",
+      "side": 1,
+      "message": "can we add here compressing to expected values here instead servoCheckServodControlExec?",
+      "range": {
+        "startLine": 381,
+        "startChar": 5,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74020f1b_dac07a24",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T18:14:50Z",
+      "side": 1,
+      "message": "expectation from helper which we talk over 1-1\n```\nfunc servoGet(ctx, args, command) (interface, error)\nfunc servoGetString(ctx, args, command) (string, error)\nfunc servoGetInt(ctx, args, command) (int, error)\n...",
+      "range": {
+        "startLine": 392,
+        "startChar": 5,
+        "endLine": 392,
+        "endChar": 27
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c9ae08_77ded346",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T18:14:50Z",
+      "side": 1,
+      "message": "servo_has and servo_get like servo_set?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 64
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
