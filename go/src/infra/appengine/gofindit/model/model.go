@@ -81,7 +81,7 @@ type CompileFailure struct {
 	// These are the source files that this compile failure uses as input
 	Dependencies []string `gae:"dependencies"`
 
-	// Key to the failure that this failure merges into.
+	// Key to the CompileFailure that this failure merges into.
 	// If this exists, no analysis on current failure, instead use the results
 	// of merged_failure.
 	MergedFailureKey *datastore.Key `gae:"merged_failure_key"`
@@ -113,8 +113,6 @@ type CompileFailureAnalysis struct {
 // Since we only need to keep a simple record on what's failed in rerun build,
 // there is no need to reuse CompileFailure.
 type CompileFailureInRerunBuild struct {
-	// Name of the step that failed.
-	StepName string `gae:"step_name"`
 	// Json string of the failed output target
 	// We store as json string instead of []string to avoid the "slice within
 	// slice" error when saving to datastore
@@ -134,7 +132,7 @@ type CompileRerunBuild struct {
 
 // Culprit is the culprit of rerun analysis.
 type Culprit struct {
-	// Key to the analysis that results in this culprit.
+	// Key to the CompileFailureAnalysis that results in this culprit.
 	ParentAnalysis *datastore.Key `gae:"parent"`
 	GitilesCommit
 }
@@ -145,14 +143,14 @@ type SuspectHint struct {
 	// suspect. e.g. 'add a/b/x.cc'
 	Content string `gae:"content,noindex"`
 	// Score is an integer from 0-100 representing the confidence in the suspect.
-	//  A higher score means a stronger signal hat the suspect is responsible for
+	// A higher score means a stronger signal that the suspect is responsible for
 	// a failure.
 	Score int `gae:"score,noindex"`
 }
 
 // Suspect is the suspect of heuristic analysis.
 type Suspect struct {
-	// Key to the analysis that results in this suspect.
+	// Key to the CompileFailureAnalysis that results in this suspect.
 	ParentAnalysis *datastore.Key `gae:"parent"`
 	// SuspectHint describes the reason why a CL is a suspect.
 	Hint SuspectHint `gae:"hint"`

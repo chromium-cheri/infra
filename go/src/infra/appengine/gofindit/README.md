@@ -6,6 +6,10 @@ This is the rewrite in Golang of the Python2 version of Findit (findit-for-me.ap
 ## Local Development
 To run the server locally, firstly you need to authenticate
 ```
+gcloud auth application-default login
+```
+and
+```
 luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
 ```
 
