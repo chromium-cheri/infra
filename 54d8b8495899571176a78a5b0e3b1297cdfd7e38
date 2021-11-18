@@ -92,6 +92,30 @@
       },
       "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2689839a_76a46f0e",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T16:52:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we should do this. I don\u0027t want calls to the metrics library to panic unexpectedly behind the scenes and stop the current task from executing.\n\nI\u0027m putting in a TODO to change the API of the metrics library to have a stronger distinction between strings and numbers.",
+      "parentUuid": "250d161e_f8029fc7",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
