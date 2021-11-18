@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e9549c_5ac28006",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:24:47Z",
+      "side": 1,
+      "message": "please move inside the defer block",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0419911_4511b495",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:24:47Z",
+      "side": 1,
+      "message": "q1: do we need this instance always or we can create int vars and just count them as if we do not have metrics them then will be empty vs int always exist and simple\n\nq2: can we create them in defer and read int vars used.\n\nq3: can we add logging both vars to the logs (in case we do not have metrics.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250d161e_f8029fc7",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:24:47Z",
+      "side": 1,
+      "message": "please panic if that is not number observation",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
