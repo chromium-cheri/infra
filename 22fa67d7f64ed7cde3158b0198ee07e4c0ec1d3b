@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c578c668_6cd62df5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:55:52Z",
+      "side": 1,
+      "message": "I meant to say: In this commit I have dropped \"servodGetCommandExec\" to get over this dilemma.",
+      "parentUuid": "7198e2c9_df081bf5",
+      "range": {
+        "startLine": 381,
+        "startChar": 5,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74020f1b_dac07a24",
