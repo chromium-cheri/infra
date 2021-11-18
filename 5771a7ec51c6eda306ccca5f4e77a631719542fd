@@ -16,6 +16,24 @@
       "message": "LGTM I aspect we planing to rollback after testing.",
       "revId": "5771a7ec51c6eda306ccca5f4e77a631719542fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192d7aa7_425e471d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T18:19:26Z",
+      "side": 1,
+      "message": "I will remove the various probe messages once I have evidence, but I want to keep the \"log to stderr by default\".\n\nI know for a fact that stderr is always captured. I think we should change the logger API so that we always fall back to logging to stderr.",
+      "parentUuid": "69695c90_fe19a5f4",
+      "revId": "5771a7ec51c6eda306ccca5f4e77a631719542fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
