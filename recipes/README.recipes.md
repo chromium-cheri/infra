@@ -7,6 +7,7 @@
   * [cloudkms](#recipe_modules-cloudkms) (Python3 ✅)
   * [conda](#recipe_modules-conda) (Python3 ✅) &mdash; Functions to work with Miniconda python environment.
   * [docker](#recipe_modules-docker) (Python3 ✅)
+  * [golang](#recipe_modules-golang) (Python3 ✅)
   * [infra_checkout](#recipe_modules-infra_checkout) (Python3 ✅)
   * [infra_cipd](#recipe_modules-infra_cipd) (Python3 ✅)
   * [infra_system](#recipe_modules-infra_system) (Python3 ✅)
@@ -40,6 +41,7 @@
   * [gerrit_hello_world](#recipes-gerrit_hello_world) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
   * [gerrit_plugins](#recipes-gerrit_plugins) (Python3 ✅)
   * [git_cache_updater](#recipes-git_cache_updater) (Python3 ✅) &mdash; Updates the Git Cache zip files.
+  * [golang:examples/full](#recipes-golang_examples_full) (Python3 ✅)
   * [gsutil_hello_world](#recipes-gsutil_hello_world) &mdash; Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
   * [images_builder](#recipes-images_builder)
   * [images_pins_roller](#recipes-images_pins_roller)
@@ -334,6 +336,25 @@ Args:
   inherit_luci_context: Inherit current LUCI Context (including auth).
       CAUTION: removes network isolation between the container and the
       docker host. Read more https://docs.docker.com/network/host/.
+### *recipe_modules* / [golang](/recipes/recipe_modules/golang)
+
+[DEPS](/recipes/recipe_modules/golang/__init__.py#7): [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform]
+
+PYTHON_VERSION_COMPATIBILITY: PY2+3
+
+#### **class [GolangApi](/recipes/recipe_modules/golang/api.py#10)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [\_\_call\_\_](/recipes/recipe_modules/golang/api.py#15)(self, version, prefix='default'):**
+
+Installs a Golang SDK and activates it in the environment.
+
+Installs it under [CACHE]/golang/sdk/<prefix>. To reuse Go SDK deployment
+across builds, declare `golang` named cache in Buildbucket configs.
+
+Args:
+  * version (str) - a Go version to install (e.g. `1.16.10`).
+  * prefix (str) - a prefix to use in cache paths. Can be useful if you
+    need to support multiple SDKs side-by-side.
 ### *recipe_modules* / [infra\_checkout](/recipes/recipe_modules/infra_checkout)
 
 [DEPS](/recipes/recipe_modules/infra_checkout/__init__.py#7): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/presubmit][depot_tools/recipe_modules/presubmit], [infra\_system](#recipe_modules-infra_system), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/commit\_position][recipe_engine/recipe_modules/commit_position], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -1311,6 +1332,13 @@ PYTHON_VERSION_COMPATIBILITY: PY2+3
 Updates the Git Cache zip files.
 
 &mdash; **def [RunSteps](/recipes/recipes/git_cache_updater.py#155)(api, inputs):**
+### *recipes* / [golang:examples/full](/recipes/recipe_modules/golang/examples/full.py)
+
+[DEPS](/recipes/recipe_modules/golang/examples/full.py#7): [golang](#recipe_modules-golang), [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+
+PYTHON_VERSION_COMPATIBILITY: PY2+3
+
+&mdash; **def [RunSteps](/recipes/recipe_modules/golang/examples/full.py#14)(api):**
 ### *recipes* / [gsutil\_hello\_world](/recipes/recipes/gsutil_hello_world.py)
 
 [DEPS](/recipes/recipes/gsutil_hello_world.py#8): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/time][recipe_engine/recipe_modules/time]
