@@ -285,6 +285,30 @@
       },
       "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a52a1a_8d8f9509",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:38:19Z",
+      "side": 1,
+      "message": "In order to test this method, I need the client to be faked in the test. This struct is going to be used and discarded almost immediately. I think it\u0027s okay to keep it as an implementation detail of this function.",
+      "parentUuid": "feeb2d44_45bef4fa",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
