@@ -348,34 +348,73 @@ func servoLowPPDut5Exec(ctx context.Context, args *execs.RunArgs, actionArgs []s
 	return nil
 }
 
-// servoCheckServodControlExec verifies that servod supports the
-// control mentioned in action args. Additionally, if actionArgs
-// includes the expected value, this function will verify that the
-// value returned by servod for this control matches the expected
-// value.
-func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+// servodHasCommandExec verifies whether servod supports the command
+// mentioned in action args.
+func servodHasCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	err := servodHasCommandHelper(ctx, args, argsMap)
+	if err != nil {
+		return errors.Annotate(err, "servo has command exec").Err()
+	}
+	return nil
+}
+
+// servodHasCommandHelper is a helper function for verifying whether
+// servod supports the command mentioned in action args.
+func servodHasCommandHelper(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) error {
 	command, ok := argsMap[commandToken]
-	log.Debug(ctx, "Servo Check Servod Control Exec: %s ok :%t", commandToken, ok)
+	log.Debug(ctx, "Servod Has Command Helper: %s ok :%t", commandToken, ok)
 	if !ok {
 		// It is a failure condition if an action invokes this exec,
 		// and does not specify the servod command.
-		return errors.Reason("servo check servod control exec: no command is mentioned for this action.").Err()
+		return errors.Reason("servod has command helper: no command is mentioned for this action.").Err()
 	}
 	if _, err := ServodCallHas(ctx, args, command); err != nil {
-		return errors.Annotate(err, "servo check servod control exec").Err()
+		return errors.Annotate(err, "servod has command helper").Err()
 	}
-	log.Debug(ctx, "Servo Check Servod Control Exec: Command %s is supported by servod", command)
+	log.Debug(ctx, "Servod Has Command Helper: Command %s is supported by servod", command)
+	return nil
+}
+
+// servodGetCommandExec verifies whether servod returns any value for
+// the servod control mentioned in the actonArgs.
+func servodGetCommandExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	_, err := servodGetCommandHelper(ctx, args, argsMap)
+	if err != nil {
+		return errors.Annotate(err, "servod get command exec").Err()
+	}
+	return nil
+}
+
+// servodGetCommandHelper retrieves from servod the value of servod
+// command mentioned in the actonArgs.
+func servodGetCommandHelper(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (*tlw.CallServodResponse, error) {
+	command, ok := argsMap[commandToken]
+	log.Debug(ctx, "Servod Get Command Helper: %s ok :%t", commandToken, ok)
 	res, err := ServodCallGet(ctx, args, command)
 	if err != nil {
-		return errors.Annotate(err, "servo check servod control exec: could not obtain the value of control %s from servod", command).Err()
+		return nil, errors.Annotate(err, "servod get command helper: could not obtain the value of control %s from servod", command).Err()
+	}
+	return res, nil
+}
+
+// servoCheckServodControlExec verifies that the value returned by
+// servod for the servod control mentioned in actionArgs match the
+// expected value. The expected value too is included in the
+// actionArgs.
+func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	res, err := servodGetCommandHelper(ctx, args, argsMap)
+	if err != nil {
+		return errors.Annotate(err, "servo check servod control exec").Err()
 	}
 	if expectedValue, ok := argsMap[stringValueExtraArgToken]; ok {
 		// The value returned from servod in response to the command
 		// is expected to be of type string.
 		controlValue := res.Value.GetString_()
 		if controlValue != expectedValue {
-			return errors.Reason("servo check servod control exec: for servod control %s, the value %s returned from servod is different from the expected value %s", command, controlValue, expectedValue).Err()
+			return errors.Reason("servo check servod control exec: the value %s returned from servod is different from the expected value %s", controlValue, expectedValue).Err()
 		}
 		log.Debug(ctx, "Servo Check Servod Control Exec: actual control value matches the expected value")
 	} else {
@@ -396,5 +435,7 @@ func init() {
 	execs.Register("servo_fw_need_update", servoFirmwareNeedsUpdateExec)
 	execs.Register("servo_set", servoSetExec)
 	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
+	execs.Register("servod_has_command_exec", servodHasCommandExec)
+	execs.Register("servod_get_command_exec", servodGetCommandExec)
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 }
