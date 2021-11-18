@@ -116,6 +116,30 @@
       },
       "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07942be8_1cb23d8f",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T16:56:56Z",
+      "side": 1,
+      "message": "Then just print that not supported to error level so we will see it for now.",
+      "parentUuid": "2689839a_76a46f0e",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
