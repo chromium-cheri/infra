@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8400bcda_eef7ccdd",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T23:36:08Z",
+      "side": 1,
+      "message": "I would mention that `version` must be present in the CIPD package \"infra/3pp/blah/blah\"",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491ceb74_b8699f28",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T23:36:08Z",
+      "side": 1,
+      "message": "even though no one will read this, I would have the example of\n\n    swarming.cache(\"golang\")  # or whatever `path` you use for this method\n    swarming.cache(\"gocache\")",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af91b72_dbba14b7",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T23:36:08Z",
+      "side": 1,
+      "message": "this is smart enough to share across versions? *doubt*",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b006577_01fd6502",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T23:36:08Z",
+      "side": 1,
+      "message": "I\u0027d document this up in the docstring",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
