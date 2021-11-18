@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f089973_8a0f78fb",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:53:29Z",
+      "side": 1,
+      "message": "Done: https://chromium-review.googlesource.com/c/infra/infra/+/3290904/",
+      "parentUuid": "b37556de_3d473b9c",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc06083b_00413f25",
