@@ -366,7 +366,8 @@ const defaultConfig = `
 					],
 					"recovery_actions": [
 						"servo_fw_update"
-					]
+					],
+					"allow_fail_after_recovery": true
 				},
 				"servod_get_serialname": {
 					"docs":[
@@ -630,7 +631,8 @@ const defaultConfig = `
 				"tools_checks",
 				"hardware_audit",
 				"firmware_check",
-				"servo_keyboard"
+				"servo_keyboard",
+				"servo_mac_address"
 			],
 			"actions": {
 				"cros_ssh":{
@@ -732,6 +734,19 @@ const defaultConfig = `
 						"lsusb -vv -d 03eb:2042 |grep \"Remote Wakeup\""
 					],
 					"allow_fail_after_recovery": true
+				},
+				"servo_mac_address":{
+					"conditions":[
+						"servo_host_is_labstation",
+						"servod_control_exist_for_mac_address"
+					],
+					"exec_name":"servo_audit_nic_mac_address"
+				},
+				"servod_control_exist_for_mac_address":{
+					"exec_name":"servo_check_servod_control",
+					"exec_extra_args":[
+						"command:macaddr"
+					]
 				},
 				"servo_init_usb_keyboard":{
 					"docs":[
