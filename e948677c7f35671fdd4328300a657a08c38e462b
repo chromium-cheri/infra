@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b9711f_6eddd155",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-18T04:18:27Z",
+      "side": 1,
+      "message": "the pypi sandir is not used in Py3.\nThis PEP is better reference? maybe.\nhttps://www.python.org/dev/peps/pep-0471/",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 38
+      },
+      "revId": "e948677c7f35671fdd4328300a657a08c38e462b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
