@@ -17,6 +17,7 @@ import (
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/internal/planpb"
+	"infra/cros/recovery/logger/metrics"
 )
 
 // recoveryEngine holds info required for running a recovery plan.
@@ -57,30 +58,50 @@ func (r *recoveryEngine) close() {
 func (r *recoveryEngine) runPlan(ctx context.Context) (err error) {
 	newCtx := ctx
 	log.Info(newCtx, "Plan %q: started", r.planName)
+
+	// The metricAction has the same lifetime as the plan itself.
+	var metricAction *metrics.Action
+
 	if r.args != nil && r.args.Metrics != nil {
-		_, closer := r.args.NewMetric(
+		var closer execs.CloserFunc
+		metricAction, closer = r.args.NewMetric(
 			newCtx,
 			fmt.Sprintf("plan:%s", r.planName),
 		)
-		defer func() { closer(ctx, err) }()
+		defer func() {
+			if closer != nil {
+				closer(ctx, err)
+			}
+		}()
 	}
+
+	// Record the number of restarts and the number of forgiven failures.
+	restarts := metrics.NewFloat64Observation("restarts", 0)
+	forgivenFailures := metrics.NewFloat64Observation("forgiven_failures", 0)
+	if metricAction != nil {
+		metricAction.Observations = append(metricAction.Observations, restarts)
+		metricAction.Observations = append(metricAction.Observations, forgivenFailures)
+	}
+
 	for {
 		if err := r.runActions(ctx, r.plan.GetCriticalActions(), r.args.EnableRecovery); err != nil {
 			if startOverTag.In(err) {
 				log.Info(ctx, "Plan %q for %s: received request to start over.", r.planName, r.args.ResourceName)
 				r.resetCacheAfterSuccessfulRecoveryAction()
+				restarts.Incr()
 				continue
 			}
 			if r.plan.GetAllowFail() {
 				log.Info(ctx, "Plan %q for %s: failed with error: %s.", r.planName, r.args.ResourceName, err)
 				log.Info(ctx, "Plan %q for %s: is allowed to fail, continue.", r.planName, r.args.ResourceName)
+				forgivenFailures.Incr()
 				return nil
 			}
 			return errors.Annotate(err, "run plan %q", r.planName).Err()
 		}
 		break
 	}
-	log.Info(ctx, "Plan %q: finished successfully.", r.planName)
+	log.Info(ctx, "Plan %q: finished successfully with %s restarts and %s forgiven failures", r.planName, restarts.Value, forgivenFailures.Value)
 	return nil
 }
 
