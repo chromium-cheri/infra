@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b786eb_231c8659",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87675f29_9ecc402e",
+      "range": {
+        "startLine": 734,
+        "startChar": 6,
+        "endLine": 734,
+        "endChar": 95
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c006f7_aea55852",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-11-17T01:40:48Z",
       "side": 1,
       "message": "please make this CL based on what in review.",
+      "range": {
+        "startLine": 740,
+        "startChar": 6,
+        "endLine": 740,
+        "endChar": 95
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1806c4d2_92e7aebf",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99c006f7_aea55852",
       "range": {
         "startLine": 740,
         "startChar": 6,
@@ -104,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abe717e_ea5163b4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Make it pass in the runner and still keep the runner inside due to the fact that this function will be used four times in this cros.go file. But changed the name from runCmdAndDetermineOutputFunc to be more descriptive: runCmdAndDetermineIfOutputIsOneLine.",
+      "parentUuid": "8b384ec7_e17528a4",
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0538fa_e6b6fc43",
@@ -117,6 +183,30 @@
       "writtenOn": "2021-11-17T01:40:48Z",
       "side": 1,
       "message": "that is not accurate https://play.golang.org/p/-k2dTIxHQwr as empty string will do the same.",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b78f479_5051b8a8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "As discussed with Otabek in person, the `grep` command will produce an exit code of non zero when no result is found. so the empty string case will be taken care by the args.NewRunner function.",
+      "parentUuid": "bd0538fa_e6b6fc43",
       "range": {
         "startLine": 180,
         "startChar": 1,
@@ -175,6 +265,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8559efcc_145688ec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "The use of this function is trying to find the common/parent path of the vendor id path and product id path. So what do you mean by return more than one path?",
+      "parentUuid": "0f0ce886_026a2d67",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d30420_e80109a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58a43505_fecab5c0",
+      "range": {
+        "startLine": 201,
+        "startChar": 40,
+        "endLine": 201,
+        "endChar": 59
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53a77a8e_9b923457",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
         "patchSetId": 3
@@ -186,6 +324,30 @@
       "writtenOn": "2021-11-17T01:40:48Z",
       "side": 1,
       "message": "i think you can keep it and always expect the path.\n\nother value need to be provided by where we use it first time.",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1530fa7a_a9c68779",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "If we remove this if else and make it just basePath +\u003d \"*/\", it will produce error when trying to find the hubPath first, because when finding the hubPath, the basePath is \"\".",
+      "parentUuid": "53a77a8e_9b923457",
       "range": {
         "startLine": 205,
         "startChar": 2,
@@ -288,6 +450,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03988fd3_173a19c9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb36f0e_0ff59aaa",
+      "range": {
+        "startLine": 229,
+        "startChar": 58,
+        "endLine": 229,
+        "endChar": 66
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df531888_4deb826b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "576a838b_67ea3eb5",
+      "range": {
+        "startLine": 229,
+        "startChar": 5,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d271a265_f4ccd102",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a104f623_73538d61",
+      "range": {
+        "startLine": 229,
+        "startChar": 37,
+        "endLine": 229,
+        "endChar": 56
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1d960b_b06251af",
@@ -301,6 +535,30 @@
       "writtenOn": "2021-11-17T01:40:48Z",
       "side": 1,
       "message": "can we extract it from CL and also update servo_check_servod_control for that.\n\nTo have simple function is good but it si covering only one case when value is string. Do we need it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df89df01_e45abe2f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t need it as it is only for string which makes this function not generic enough.",
+      "parentUuid": "ae1d960b_b06251af",
       "range": {
         "startLine": 58,
         "startChar": 5,
@@ -334,6 +592,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5887ac_680bd10c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f428ffc_e7def26f",
+      "range": {
+        "startLine": 392,
+        "startChar": 1,
+        "endLine": 399,
+        "endChar": 17
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0825d4c_febb38ed",
@@ -357,6 +639,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5d9cb4_636f5bf1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0825d4c_febb38ed",
+      "range": {
+        "startLine": 404,
+        "startChar": 52,
+        "endLine": 404,
+        "endChar": 63
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e421f7d_a6e41d66",
@@ -370,6 +676,30 @@
       "writtenOn": "2021-11-17T01:40:48Z",
       "side": 1,
       "message": "servoAuditNICMacAddressExec\n\ncan we move it as separate file. servo_nic_execs.go",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 29
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afec714f_e8a82264",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e421f7d_a6e41d66",
       "range": {
         "startLine": 407,
         "startChar": 5,
