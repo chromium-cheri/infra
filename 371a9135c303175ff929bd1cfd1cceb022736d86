@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93122307_71c37895",
+        "filename": "go/src/infra/appengine/gofindit/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "04bbbbac_c3e1aa59",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acca2ca2_406722e2",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-18T05:58:40Z",
       "side": 1,
       "message": "How are multiple commits tested in the same build handled?  Or is this not a concern as we are not doing CQ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f839bbc7_f72bc920",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "Yes, we are not doing CQ.\n\nI am not sure about the use case of multiple commits in the same build. Do you have an example?",
+      "parentUuid": "acca2ca2_406722e2",
       "range": {
         "startLine": 49,
         "startChar": 1,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b94343_6cc987d4",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "I think currently it is a one-to-many correspondence. A LuciFailedBuild may result in multiple CompileFailure.\n\nFor example https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8833584346078758401/+/u/compile/json.output_ninja_info_, each item in the failures array correspond to a CompileFailure.",
+      "parentUuid": "52658d9a_1f0efe3a",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318ac179_6259a1f0",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-11-18T05:58:40Z",
       "side": 1,
       "message": "What type of object is the MergedFailureKey?  Another CompileFailure?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7f3d3a_ae9191cb",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "Yes, it will be the key to another CompileFailure",
+      "parentUuid": "318ac179_6259a1f0",
       "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b904837d_e845c899",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "Actually we can remove this one, given the step name is always \"compile\"",
+      "parentUuid": "6631844a_63472c1f",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf17cdb8_390a3841",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-11-18T05:58:40Z",
       "side": 1,
       "message": "what type is the ParentAnalysis?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06630b5c_9a32bc1f",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "It\u0027s the CompileFailureAnalysis (and maybe TestFailureAnalysis in the future). Updated the comment.",
+      "parentUuid": "bf17cdb8_390a3841",
       "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "971d2118_1b8e2e59",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "164f4f61_5b0f6044",
+      "range": {
+        "startLine": 148,
+        "startChar": 44,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc579f6_4ed858a0",
@@ -151,6 +295,24 @@
       "writtenOn": "2021-11-18T05:58:40Z",
       "side": 1,
       "message": "What is the type of ParentAnalysis?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8361302_8dc2a3b3",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-18T23:34:20Z",
+      "side": 1,
+      "message": "It\u0027s the CompileFailureAnalysis (and maybe TestFailureAnalysis in the future). Updated the comment.",
+      "parentUuid": "9fc579f6_4ed858a0",
       "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
