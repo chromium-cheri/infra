@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8f585f_96914569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T21:56:08Z",
+      "side": 1,
+      "message": "(you\u0027ll also have to wait for that other CL to autoroll into infra, I think, before this will have happy trybots)",
+      "revId": "21942469b8765161c46df15d721ee5fdee979cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3004a4a4_f1fd10dd",
