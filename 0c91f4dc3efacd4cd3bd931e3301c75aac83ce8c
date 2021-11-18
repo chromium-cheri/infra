@@ -16,6 +16,24 @@
       "message": "always 0?",
       "revId": "0c91f4dc3efacd4cd3bd931e3301c75aac83ce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91da366b_9f21b386",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/orchestrator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-18T05:44:43Z",
+      "side": 1,
+      "message": "This method is only used in situations where an error is encountered that affects all projects or the orchestrator is disabled. This is before worker allocations can be determined.",
+      "parentUuid": "153974b1_fe449d89",
+      "revId": "0c91f4dc3efacd4cd3bd931e3301c75aac83ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
