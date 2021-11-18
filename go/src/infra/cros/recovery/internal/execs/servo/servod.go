@@ -122,3 +122,42 @@ func packToXMLRPCValues(values ...interface{}) []*xmlrpc.Value {
 	}
 	return r
 }
+
+const (
+	// This token represents the command string that can be present in
+	// the extra arguments defined in config.
+	commandToken = "command"
+
+	// This token represents the string in config extra arguments that
+	// conveys the expected string value for a servod command.
+	stringValueExtraArgToken = "expected_string_value"
+)
+
+// servodHas is verifies whether servod supports the command mentioned
+// in the arguments map.
+func servodHas(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) error {
+	command, ok := argsMap[commandToken]
+	log.Debug(ctx, "Servod Has: %s ok :%t", commandToken, ok)
+	if !ok {
+		// It is a failure condition if an action invokes this exec,
+		// and does not specify the servod command.
+		return errors.Reason("servod has: no command is mentioned for this action.").Err()
+	}
+	if _, err := ServodCallHas(ctx, args, command); err != nil {
+		return errors.Annotate(err, "servod has").Err()
+	}
+	log.Debug(ctx, "Servod Has: Command %s is supported by servod", command)
+	return nil
+}
+
+// servodGet retrieves from servod the value of servod command
+// mentioned in the actonArgs.
+func servodGet(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (*tlw.CallServodResponse, error) {
+	command, ok := argsMap[commandToken]
+	log.Debug(ctx, "Servod Get: %s ok :%t", commandToken, ok)
+	res, err := ServodCallGet(ctx, args, command)
+	if err != nil {
+		return nil, errors.Annotate(err, "servod get: could not obtain the value of control %s from servod", command).Err()
+	}
+	return res, nil
+}
