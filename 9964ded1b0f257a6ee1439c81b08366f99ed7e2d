@@ -16,6 +16,24 @@
       "message": "probably should say what the uniquifier will affect (chunkId + algorithm + algorithm version?)",
       "revId": "9964ded1b0f257a6ee1439c81b08366f99ed7e2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3e40c2_bd7b9203",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-18T06:51:18Z",
+      "side": 1,
+      "message": "Addressed as part of https://chromium-review.googlesource.com/c/infra/infra/+/3288421.",
+      "parentUuid": "90120bd4_129e819b",
+      "revId": "9964ded1b0f257a6ee1439c81b08366f99ed7e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
