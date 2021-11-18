@@ -7,6 +7,7 @@ package metrics
 import (
 	"context"
 	"fmt"
+	"strconv"
 	"time"
 )
 
@@ -68,6 +69,17 @@ type Observation struct {
 	ValueType ValueType
 	// Value is the value itself.
 	Value string
+}
+
+// Incr takes a numeric observation and increments it.
+func (o *Observation) Incr() {
+	if o.ValueType == ValueTypeNumber {
+		f, err := strconv.ParseFloat(o.Value, 64)
+		if err != nil {
+			return
+		}
+		o.Value = fmt.Sprintf("%f", f+1)
+	}
 }
 
 // NewFloat64Observation produces a new float-valued observation of the given kind.
