@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba550280_0cbc2750",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T17:55:00Z",
+      "side": 1,
+      "message": "This CL addresses Q1 and Q2 but not the logging.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3291560",
+      "parentUuid": "b0419911_4511b495",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250d161e_f8029fc7",
         "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Then just print that not supported to error level so we will see it for now.",
       "parentUuid": "2689839a_76a46f0e",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c1e63e_10001faf",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T17:55:00Z",
+      "side": 1,
+      "message": "I decided to address this with a CL. I\u0027m working on making the API for this thing friendlier.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3291560",
+      "parentUuid": "07942be8_1cb23d8f",
       "range": {
         "startLine": 82,
         "startChar": 1,
