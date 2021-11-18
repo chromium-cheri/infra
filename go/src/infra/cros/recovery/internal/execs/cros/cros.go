@@ -21,6 +21,20 @@ import (
 )
 
 const (
+	// Values presented as the string of the hex without 0x to match
+	// representation in sysfs (idVendor/idProduct).
+
+	// HUB vendor id
+	HUB_VID = "04b4"
+	// HUB product id
+	HUB_PID = "6502"
+	// NIC vendor id
+	NIC_VID = "0bda"
+	// NIC product id
+	NIC_PID = "8153"
+)
+
+const (
 	// Time to wait a rebooting ChromeOS, in seconds.
 	NormalBootingTime = 150
 	// Command to extract release builder path from device.
@@ -190,4 +204,85 @@ func pathHasEnoughValue(ctx context.Context, args *execs.RunArgs, dutName string
 	}
 	log.Info(ctx, "Found %f (GB/inodes) >= %f (GB/inodes) of %s under %s on machine %s", free, minSpaceNeeded, typeOfSpace, path, dutName)
 	return nil
+}
+
+// runCmdFunc run the command on the DUT and determine it is in correct format.
+// If the format is correct, it returns the output.
+func runCmdAndDetermineIfOutputIsOneLine(ctx context.Context, r execs.Runner, cmd string) (string, error) {
+	output, err := r(ctx, cmd)
+	if err != nil {
+		return "", errors.Annotate(err, "run cmd and determine if output is one line").Err()
+	}
+	resultList := strings.Split(output, "\n")
+	if len(resultList) != 1 {
+		return "", errors.Reason("run cmd and determine if output is one line: the output of the command %s is in wrong format", cmd).Err()
+	}
+	return strings.TrimSpace(resultList[0]), nil
+}
+
+const (
+	findPathCmd = "grep -l %s $(find %s -maxdepth 1 -name %s)"
+)
+
+// UsbDevicePath finds the path that contains the device by the specified VID/PID
+//   1) Get path to the unique idVendor file with VID
+//   2) Get path to the unique idProduct file with PID
+//   3) Get directions of both files and compare them
+//
+// @param basePath: Path to the directory where to look for the device.
+// @param vid: Vendor ID of the looking device.
+// @param pid: Product ID of the looking device.
+//
+// @returns: path to the folder of the device.
+func UsbDevicePath(ctx context.Context, r execs.Runner, basePath string, vid string, pid string) (string, error) {
+	if basePath == "" {
+		basePath = "/sys/bus/usb/devices/*/"
+	} else {
+		basePath += "*/"
+	}
+	// find vid path:
+	vidPath, err := runCmdAndDetermineIfOutputIsOneLine(ctx, r, fmt.Sprintf(findPathCmd, vid, basePath, "idVendor"))
+	if err != nil {
+		return "", errors.Annotate(err, "usb device path").Err()
+	}
+	// find pid path:
+	pidPath, err := runCmdAndDetermineIfOutputIsOneLine(ctx, r, fmt.Sprintf(findPathCmd, pid, basePath, "idProduct"))
+	if err != nil {
+		return "", errors.Annotate(err, "usb device path").Err()
+	}
+	// check if both files locates in the same folder
+	return runCmdAndDetermineIfOutputIsOneLine(ctx, r, fmt.Sprintf("LC_ALL=C comm -12 <(dirname %s) <(dirname %s)", vidPath, pidPath))
+}
+
+const (
+	// find NIC address from the nic path.
+	findNICAddressFileFromPathCmd = "find %s/ | grep /net/ | grep /address"
+	// example of a correct format MAC address: f4:f5:e8:50:d1:cf
+	correctMacAddressRegexpFormat = `^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$`
+)
+
+// macAddress get NIC mac address from the DUT.
+//
+// @param nic_path: Path to network device on the host
+func NICMacAddress(ctx context.Context, r execs.Runner, nicPath string) (string, error) {
+	findNICAddressFileCmd := fmt.Sprintf(findNICAddressFileFromPathCmd, nicPath)
+	nicAddressFile, err := runCmdAndDetermineIfOutputIsOneLine(ctx, r, findNICAddressFileCmd)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address").Err()
+	}
+	log.Info(ctx, "Found NIC address file: %q", nicAddressFile)
+	macAddress, err := r(ctx, "cat "+nicAddressFile)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address").Err()
+	}
+	macAddressRegexp, err := regexp.Compile(correctMacAddressRegexpFormat)
+	if err != nil {
+		return "", errors.Annotate(err, "mac address: regular expression for correct mac address cannot compile").Err()
+	}
+	if !macAddressRegexp.MatchString(macAddress) {
+		log.Info(ctx, "Incorrect format of the mac address: %s", macAddress)
+		return "", errors.Reason("mac address: incorrect format mac address found").Err()
+	}
+	log.Info(ctx, "Servo_v4 NIC mac address from DUT side: %s", macAddress)
+	return macAddress, nil
 }
