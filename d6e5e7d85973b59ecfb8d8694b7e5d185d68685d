@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a21f01_86b6a544",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbee2de_631ed44c",
+      "range": {
+        "startLine": 47,
+        "startChar": 80,
+        "endLine": 47,
+        "endChar": 92
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85dc126e_2a89fa90",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-18T03:16:06Z",
       "side": 1,
       "message": "please extend codition as we support only labstation fro now. we can add log to tell that for the host ... we do not support paris for now.\n```\nif bc !\u003d nil \u0026\u0026 heuristics.LooksLikeLabstation(host){\n   ....\n\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e48cc3_9701611f",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T04:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07667a6c_62c53b7c",
       "range": {
         "startLine": 93,
         "startChar": 5,
