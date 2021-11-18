@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fcd35e_1097bbee",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315e73fb_822bc782",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 356,
+        "endChar": 16
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5585f1_7093077f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-18T18:14:50Z",
       "side": 1,
       "message": "1) i think any operation with actionArgs need to stay in exec functions\n2) i think helpers can be moved to the servo.go (or servod.go) and work with clear params fro this case \n```\nfunc servodGet(ctx, args, command) bool\n```",
+      "range": {
+        "startLine": 364,
+        "startChar": 5,
+        "endLine": 364,
+        "endChar": 27
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a46c7c5_2e33a846",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:28:35Z",
+      "side": 1,
+      "message": "Sure, I have moved the helper functions to servod.go.\n\nHowever, I think the last argument to these helper functions should be the map of args. \n- The responsibility of exec function is accept action args, convert them into a map, and call the helper function.\n- The responsibility of helper function is to accept the map, pick-out the command in the map, and call ServoCallHas\n\nIf instead, we want the helper function to accept command string, then it does not serve any purpose because ServodCallHas already has than signature: ServodCallHas(ctx, args, command)\n\nThis applies to both, servodHas and servodGet",
+      "parentUuid": "dd5585f1_7093077f",
       "range": {
         "startLine": 364,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7198e2c9_df081bf5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:28:35Z",
+      "side": 1,
+      "message": "If I do that, then servoCheckServodControlExec will not have anything new to add. In that case I should drop servoCheckServodControlExec.\n\nBut then I run into improper naming. The name \"servoCheckServodControlExec\" communicates that we are checking whether the returned values are correct. The name \"servodGetCommandExec\" conveys that we are fetching the value from servod, but it is not apparent that we also check whether this is the correct value or not. \n\nIn this commit I have dropped to get over this dilemma. \n\nIf you think I still should change this as suggested in your review comment, please let me know.",
+      "parentUuid": "cee77a84_d340d007",
+      "range": {
+        "startLine": 381,
+        "startChar": 5,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74020f1b_dac07a24",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84f2afa_cca139e8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:28:35Z",
+      "side": 1,
+      "message": "Sure, I will be happy to do that. \n\nBut before I do that, we need to converge on whether the third argument here needs to be command string, or map of commands. \n\nAs mentioned above, I am hesitant to have the servodGet function accept string as the last argument because then it overlaps with ServodCallGet, which also accepts a command and returns tlw.CallServodResponse.\n\nIf you okay with this accepting the map of arguments, perhaps I can implement servoGetString and other variants in a separate CL.",
+      "parentUuid": "74020f1b_dac07a24",
+      "range": {
+        "startLine": 392,
+        "startChar": 5,
+        "endLine": 392,
+        "endChar": 27
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c9ae08_77ded346",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-11-18T18:14:50Z",
       "side": 1,
       "message": "servo_has and servo_get like servo_set?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 64
+      },
+      "revId": "22fa67d7f64ed7cde3158b0198ee07e4c0ec1d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ea5b1b_74db38c1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-18T21:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c9ae08_77ded346",
       "range": {
         "startLine": 438,
         "startChar": 0,
