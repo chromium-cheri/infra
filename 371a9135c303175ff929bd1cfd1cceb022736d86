@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bbbbac_c3e1aa59",
+        "filename": "go/src/infra/appengine/gofindit/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "Is \"gcloud auth application-default login\" needed as well?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acca2ca2_406722e2",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "How are multiple commits tested in the same build handled?  Or is this not a concern as we are not doing CQ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52658d9a_1f0efe3a",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "Why do we use a child object/foreign key here?  Isn\u0027t this a 1:1 correspondence?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318ac179_6259a1f0",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "What type of object is the MergedFailureKey?  Another CompileFailure?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6631844a_63472c1f",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "Why do we keep step for reruns, but not for normal failed builds?  shouldn\u0027t this be a subset of the data?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf17cdb8_390a3841",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "what type is the ParentAnalysis?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164f4f61_5b0f6044",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "nit: that",
+      "range": {
+        "startLine": 148,
+        "startChar": 44,
+        "endLine": 148,
+        "endChar": 47
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc579f6_4ed858a0",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T05:58:40Z",
+      "side": 1,
+      "message": "What is the type of ParentAnalysis?",
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
