@@ -118,6 +118,9 @@ func runResource(ctx context.Context, resource string, config *planpb.Configurat
 	if err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
+	if len(config.GetPlanNames()) == 0 {
+		config.PlanNames = dutPlans(dut, args)
+	}
 	if err := runDUTPlans(ctx, dut, config, args); err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
@@ -233,7 +236,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 		defer args.Logger.DedentLogging()
 	}
 	log.Info(ctx, "Run DUT %q: starting...", dut.Name)
-	planNames := dutPlans(dut, args)
+	planNames := config.GetPlanNames()
 	log.Debug(ctx, "Run DUT %q plans: will use %s.", dut.Name, planNames)
 	for _, planName := range planNames {
 		if _, ok := config.GetPlans()[planName]; !ok {
@@ -264,13 +267,12 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 		}
 	}
 
-	// TODO(otabek@): Add closing plan logic.
-	for _, planName := range planNames {
+	runPlan := func(planName string) error {
 		log.Info(ctx, "Run plan %q: starting...", planName)
 		resources := collectResourcesForPlan(planName, execArgs.DUT)
 		if len(resources) == 0 {
 			log.Info(ctx, "Run plan %q: no resources found.", planName)
-			continue
+			return nil
 		}
 		plan := config.GetPlans()[planName]
 		for _, resource := range resources {
@@ -282,6 +284,20 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, config *planpb.Configuration
 					return errors.Annotate(err, "run plan %q", planName).Err()
 				}
 			}
+		}
+		return nil
+	}
+	// TODO(otabek@): Add closing plan logic.
+	defer func() {
+		if err := runPlan("closing"); err != nil {
+			log.Debug(ctx, "Run Closing plan for DUT %q finished with error: %s", dut.Name, err)
+		} else {
+			log.Debug(ctx, "Run Closing plan for DUT %q finished successfully", dut.Name)
+		}
+	}()
+	for _, planName := range planNames {
+		if err := runPlan(planName); err != nil {
+			return err
 		}
 	}
 	log.Info(ctx, "Run DUT %q plans: finished successfully.", dut.Name)

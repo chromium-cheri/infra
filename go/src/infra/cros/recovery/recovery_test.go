@@ -162,12 +162,14 @@ func TestRunDUTPlan(t *testing.T) {
 			config.Plans = map[string]*planpb.Plan{
 				"something": nil,
 			}
+			config.PlanNames = []string{"my_plan"}
 			err := runDUTPlans(ctx, dut, config, args)
 			if err == nil {
 				t.Errorf("Expected fail but passed")
+			} else {
+				So(err.Error(), ShouldContainSubstring, "run dut \"test_dut\" plans:")
+				So(err.Error(), ShouldContainSubstring, "not found in configuration")
 			}
-			So(err.Error(), ShouldContainSubstring, "run dut \"test_dut\" plans:")
-			So(err.Error(), ShouldContainSubstring, "not found in configuration")
 		})
 		Convey("fail when one plan fail of plans fail", func() {
 			config.Plans = map[string]*planpb.Plan{
@@ -188,12 +190,14 @@ func TestRunDUTPlan(t *testing.T) {
 					},
 				},
 			}
+			config.PlanNames = []string{PlanServoRepair, PlanCrOSRepair}
 			err := runDUTPlans(ctx, dut, config, args)
 			if err == nil {
 				t.Errorf("Expected fail but passed")
+			} else {
+				So(err.Error(), ShouldContainSubstring, "run plan \"servo_repair\" for \"servo_host\":")
+				So(err.Error(), ShouldContainSubstring, "failed")
 			}
-			So(err.Error(), ShouldContainSubstring, "run plan \"servo_repair\" for \"servo_host\":")
-			So(err.Error(), ShouldContainSubstring, "failed")
 		})
 		Convey("fail when bad action in the plan", func() {
 			plan := &planpb.Plan{
@@ -207,9 +211,10 @@ func TestRunDUTPlan(t *testing.T) {
 			err := runDUTPlanPerResource(ctx, "test_dut", PlanCrOSRepair, plan, execArgs)
 			if err == nil {
 				t.Errorf("Expected fail but passed")
+			} else {
+				So(err.Error(), ShouldContainSubstring, "run plan \"cros_repair\" for \"test_dut\":")
+				So(err.Error(), ShouldContainSubstring, ": failed")
 			}
-			So(err.Error(), ShouldContainSubstring, "run plan \"cros_repair\" for \"test_dut\":")
-			So(err.Error(), ShouldContainSubstring, ": failed")
 		})
 	})
 	Convey("Happy path", t, func() {
