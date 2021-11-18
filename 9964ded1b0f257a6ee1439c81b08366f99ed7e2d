@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90120bd4_129e819b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-18T03:12:13Z",
+      "side": 1,
+      "message": "probably should say what the uniquifier will affect (chunkId + algorithm + algorithm version?)",
+      "revId": "9964ded1b0f257a6ee1439c81b08366f99ed7e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
