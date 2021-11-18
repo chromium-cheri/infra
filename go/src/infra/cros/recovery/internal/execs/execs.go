@@ -63,7 +63,7 @@ type RunArgs struct {
 	EnableRecovery bool
 }
 
-// CloserFunc is a function that updates an action and is safe to use in a defer block.
+// CloserFunc is a function that updates an action and is NOT safe to use in a defer block.
 type CloserFunc = func(context.Context, error)
 
 // NewMetric creates a new metric. Neither the action nor the closer function that NewMetrics returns will
