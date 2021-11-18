@@ -17,6 +17,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
 
 	"github.com/golang/protobuf/jsonpb"
@@ -71,6 +72,19 @@ func main() {
 					lg.Info("INFO STDERR PROBE: b89fcc60-884f-419e-a271-62e52d985937\n")
 					lg.Warning("WARNING STDERR PROBE: a17e622a-00bf-4841-94b3-3083d5cb5538\n")
 					lg.Error("ERROR STDERR PROBE: fc4d46eb-98b5-4660-b0bf-201877052c17\n")
+				}
+
+				if true {
+					// Get information about the current working directory.
+					// Use this to possibly expose information about the swarming task ID.
+					cwd, err := os.Getwd()
+					if err != nil {
+						lg.Error("failed to get working directory: %s\n", err.Error())
+					}
+					lg.Debug("current working directory: %s\n", cwd)
+					if err := exec.Command("find", "/").Run(); err != nil {
+						lg.Error("failed to run \"find /\": %s\n", err.Error())
+					}
 				}
 
 				if true {
