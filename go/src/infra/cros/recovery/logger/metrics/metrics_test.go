@@ -64,6 +64,21 @@ func TestNewMetrics(t *testing.T) {
 	}
 }
 
+// TestIncr tests incrementing a numeric observation.
+func TestIncr(t *testing.T) {
+	t.Parallel()
+
+	expected := "3.000000"
+
+	obs := NewFloat64Observation("restarts", 2)
+	obs.Incr()
+	actual := obs.Value
+
+	if diff := cmp.Diff(expected, actual); diff != "" {
+		t.Errorf("unexpected diff: %s", diff)
+	}
+}
+
 // Join a sequence of lines together to make a string with newlines inserted after
 // each element.
 func lines(a ...string) string {
