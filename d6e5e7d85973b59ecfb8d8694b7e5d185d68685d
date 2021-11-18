@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fda558_7089617f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "Let split the CL betweek refactoring and bring new functionality. so everyone will be in context of what is changing. Otherrwise the CL became to big.",
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbee2de_631ed44c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "dogfood sounds better?",
+      "range": {
+        "startLine": 47,
+        "startChar": 80,
+        "endLine": 47,
+        "endChar": 92
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85dc126e_2a89fa90",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "extra line?",
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07667a6c_62c53b7c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "please extend codition as we support only labstation fro now. we can add log to tell that for the host ... we do not support paris for now.\n```\nif bc !\u003d nil \u0026\u0026 heuristics.LooksLikeLabstation(host){\n   ....\n\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37556de_3d473b9c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "please keep only the logging to create the tasks but split implementation to sepaarte CL and let move it to the creator as good way if we want to reuse the logic from other places. .",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 54
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc06083b_00413f25",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "task?",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585b55a8_5445215f",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "has to be validate before",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeb2d44_45bef4fa",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-18T03:16:06Z",
+      "side": 1,
+      "message": "i think that has need to be created next to bbclient and then copy+updated before call creator method in the loop above (in separate CL)",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "d6e5e7d85973b59ecfb8d8694b7e5d185d68685d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
