@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f486de_3bb8d1b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-11-18T21:31:17Z",
+      "side": 1,
+      "message": "Done. Although the bug link when clicked is taking me to Chromium bug list which is not the correct one. Is there a way to make it point to the buganizer bug?",
+      "parentUuid": "bb8acc85_f49db56b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "a3ebb8bd867da5f1f7ebd3076415b734b19136b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc91d21_b8356606",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1268de_8f96395f",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-11-18T21:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc91d21_b8356606",
+      "range": {
+        "startLine": 668,
+        "startChar": 2,
+        "endLine": 668,
+        "endChar": 13
+      },
+      "revId": "a3ebb8bd867da5f1f7ebd3076415b734b19136b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4e808fb_ff8d93a2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-17T19:55:58Z",
       "side": 1,
       "message": "you can actually merge this test to the above, to have 2 sub cases:\n\nhappy path (dut state is included)\n\nwithout dutstate (set extLabstaion.DutState\u003dnil) \u003d\u003e still work, verify that labstation.GetCommon().....GetXXState() \u003d nil\n\ncopying the labstationProtoFromV2WithDutState duplicates too much code.",
+      "range": {
+        "startLine": 839,
+        "startChar": 9,
+        "endLine": 839,
+        "endChar": 50
+      },
+      "revId": "a3ebb8bd867da5f1f7ebd3076415b734b19136b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea6b562_46955af6",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-11-18T21:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e808fb_ff8d93a2",
       "range": {
         "startLine": 839,
         "startChar": 9,
