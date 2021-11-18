@@ -16,6 +16,29 @@
       "message": "Linked CL has landed. Starting check.",
       "revId": "21942469b8765161c46df15d721ee5fdee979cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3004a4a4_f1fd10dd",
+        "filename": "go/src/infra/cros/cmd/labpack/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-18T21:55:41Z",
+      "side": 1,
+      "message": "note, if the goal is just to see this information, this whole proto is already dumped to the swarming task logs",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 4
+      },
+      "revId": "21942469b8765161c46df15d721ee5fdee979cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
