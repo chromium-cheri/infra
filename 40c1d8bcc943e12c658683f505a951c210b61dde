@@ -56,6 +56,30 @@
       },
       "revId": "40c1d8bcc943e12c658683f505a951c210b61dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6fe436_81c14a7e",
+        "filename": "go/src/infra/appengine/weetbix/internal/analyzedtestvariants/purge.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-18T18:48:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d525caa_ae46c553",
+      "range": {
+        "startLine": 37,
+        "startChar": 21,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "40c1d8bcc943e12c658683f505a951c210b61dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
