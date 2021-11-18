@@ -126,6 +126,7 @@ func TestRunAutoserv(t *testing.T) {
 					"--user", "chromeos-test",
 					"--network", "host",
 					fmt.Sprintf("--mount=source=%s,target=%s,type=bind", resultsDir, resultsDir),
+					fmt.Sprintf("--mount=source=%s,target=/home/chromeos-test/.ssh,type=bind,readonly", filepath.FromSlash("/home/chromeos-test/.ssh")),
 					fmt.Sprintf("--mount=source=%s,target=/etc/nonexistingdir,type=bind", filepath.Join(autotestDir, "nonexistingdir")),
 					fmt.Sprintf(
 						"--mount=source=%s,target=%s/host_info_store/host1.store,type=bind",

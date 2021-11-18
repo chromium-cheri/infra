@@ -266,12 +266,23 @@ func runTask(ctx context.Context,
 			return r, fmt.Errorf("failed calling chmod on results dir (%q): %w", a.ResultsDir, err)
 		}
 
+		userSSHPath, err := filepath.Abs(filepath.Join("/home", containerConfig.User, ".ssh"))
+		if err != nil {
+			return r, errors.Wrap(err, "failed creating ssh filepath")
+		}
+
 		mounts := []mount.Mount{
 			{
 				Type:     mount.TypeBind,
 				Source:   a.ResultsDir,
 				Target:   a.ResultsDir,
 				ReadOnly: false,
+			},
+			{
+				Type:     mount.TypeBind,
+				Source:   userSSHPath,
+				Target:   filepath.ToSlash(userSSHPath),
+				ReadOnly: true,
 			},
 		}
 
