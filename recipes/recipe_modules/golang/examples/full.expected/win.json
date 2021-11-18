@@ -1,0 +1,63 @@
+[
+  {
+    "cmd": [
+      "cipd.bat",
+      "ensure",
+      "-root",
+      "[CACHE]\\go\\sdk",
+      "-ensure-file",
+      "infra/3pp/tools/go/${platform} version:2@6.6.6",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "infra_step": true,
+    "name": "ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:2@6.6.6-\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/go/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "build",
+      "."
+    ],
+    "env": {
+      "CGO_ENABLED": "0",
+      "GO111MODULE": "on",
+      "GOBIN": "[CACHE]\\go\\bin",
+      "GOCACHE": "[CACHE]\\go\\gocache",
+      "GOMODCACHE": "[CACHE]\\go\\gomodcache",
+      "GOPACKAGESDRIVER": "off",
+      "GOPATH": null,
+      "GOPRIVATE": "*.googlesource.com,*.google.com",
+      "GOPROXY": null,
+      "GOROOT": "[CACHE]\\go\\sdk"
+    },
+    "env_prefixes": {
+      "PATH": [
+        "[CACHE]\\go\\sdk\\bin"
+      ]
+    },
+    "env_suffixes": {
+      "PATH": [
+        "[CACHE]\\go\\bin"
+      ]
+    },
+    "name": "go"
+  },
+  {
+    "name": "$result"
+  }
+]
