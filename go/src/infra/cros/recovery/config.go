@@ -554,7 +554,7 @@ const defaultConfig = `
 					"exec_extra_args": [
 						"command:warm_reset"
 					],
-					"exec_name":"servo_check_servod_control"
+					"exec_name":"servod_has"
 				},
 				"servo_warm_reset_pin": {
 					"conditions": [
