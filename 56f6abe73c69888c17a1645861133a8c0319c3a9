@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11317b1_f6fa6c1e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb57f58_7f2f3a46",
+      "range": {
+        "startLine": 390,
+        "startChar": 1,
+        "endLine": 390,
+        "endChar": 14
+      },
+      "revId": "56f6abe73c69888c17a1645861133a8c0319c3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3b7992_7a2c0acb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e0968e_199e0f1f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:50:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f3b7992_7a2c0acb",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 26
+      },
+      "revId": "56f6abe73c69888c17a1645861133a8c0319c3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8340cad_9a871d99",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-17T21:29:39Z",
       "side": 1,
       "message": "please extract as releaseBuildPath unction to extract the info",
+      "range": {
+        "startLine": 397,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 2
+      },
+      "revId": "56f6abe73c69888c17a1645861133a8c0319c3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa24c8dc_64aabbb0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-18T00:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8340cad_9a871d99",
       "range": {
         "startLine": 397,
         "startChar": 1,
