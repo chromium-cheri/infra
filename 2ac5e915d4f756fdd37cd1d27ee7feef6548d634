@@ -33,6 +33,24 @@
       "message": "i think we just need add example of how to use in defer. and ask to follow it.",
       "revId": "2ac5e915d4f756fdd37cd1d27ee7feef6548d634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b577328_2f598697",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-18T16:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "def60c06_d9be7320",
+      "revId": "2ac5e915d4f756fdd37cd1d27ee7feef6548d634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
