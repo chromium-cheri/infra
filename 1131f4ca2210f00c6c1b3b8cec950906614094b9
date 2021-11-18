@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5d4036_c9ae23b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T23:58:30Z",
+      "side": 1,
+      "message": "Moved to https://chromium-review.googlesource.com/c/infra/luci/recipes-py/+/3292210",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8400bcda_eef7ccdd",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5523675_e000531f",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T23:58:30Z",
+      "side": 1,
+      "message": "It is somewhat complicated... the actual CIPD package version if \"version:2@...\". Wrote something.",
+      "parentUuid": "8400bcda_eef7ccdd",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491ceb74_b8699f28",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-11-18T23:36:08Z",
       "side": 1,
       "message": "even though no one will read this, I would have the example of\n\n    swarming.cache(\"golang\")  # or whatever `path` you use for this method\n    swarming.cache(\"gocache\")",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e97a40_55f547a5",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T23:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491ceb74_b8699f28",
       "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "838add52_a5f637bd",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T23:58:30Z",
+      "side": 1,
+      "message": "It doesn\u0027t read from GOBIN, only writes.",
+      "parentUuid": "0af91b72_dbba14b7",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b006577_01fd6502",
@@ -71,6 +148,24 @@
       "writtenOn": "2021-11-18T23:36:08Z",
       "side": 1,
       "message": "I\u0027d document this up in the docstring",
+      "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cad9009_0bacd1ea",
+        "filename": "recipes/recipe_modules/golang/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-18T23:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b006577_01fd6502",
       "revId": "1131f4ca2210f00c6c1b3b8cec950906614094b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
