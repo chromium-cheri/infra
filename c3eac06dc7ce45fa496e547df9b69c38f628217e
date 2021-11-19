@@ -294,6 +294,30 @@
       },
       "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ed1c65_aa85d6cf",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-19T04:38:39Z",
+      "side": 1,
+      "message": "But your previous example indicates that the second insert could meant to insert test results into different clusters? Letting that insert to die means they will not be inserted to those different clusters, is that intended?",
+      "parentUuid": "37d6dd7a_a86ac33a",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
