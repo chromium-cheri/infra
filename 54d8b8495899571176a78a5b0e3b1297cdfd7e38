@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eab3d0d_e1dfacff",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T03:35:45Z",
+      "side": 1,
+      "message": "Sorry the question was to have inv type vars instead Observation. The Observations can be created in defer just before close function. it will avoid to hav additional function to increment and string\u003c-\u003eint conversion.",
+      "parentUuid": "9dc76196_4b8a8d34",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "54d8b8495899571176a78a5b0e3b1297cdfd7e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250d161e_f8029fc7",
         "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
         "patchSetId": 2
