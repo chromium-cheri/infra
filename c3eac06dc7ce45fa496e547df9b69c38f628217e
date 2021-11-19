@@ -210,6 +210,30 @@
       },
       "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dee7bab_82e2c043",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-11-19T01:53:14Z",
+      "side": 1,
+      "message": "But from https://chromium-review.googlesource.com/c/infra/infra/+/3288421/6/go/src/infra/appengine/weetbix/internal/clustering/reclustering/update.go#50, the second insert is not retried, meaning we\u0027ll not record inserting the results to C?\n\nOr am I misunderstanding something?",
+      "parentUuid": "f00ae891_78517487",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
