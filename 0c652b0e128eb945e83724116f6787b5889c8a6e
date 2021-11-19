@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076723f7_e61e1e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-19T19:27:38Z",
+      "side": 1,
+      "message": "lgtm with format comments and nits.",
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c0473e_70fd9be5",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-19T19:27:38Z",
+      "side": 1,
+      "message": "nit: Is only metrics type in |_new_summaries| used for initializing? I think for readability we can just input a list of metrics types to initiate it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe4fd93_23f8cb1b",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-19T19:27:38Z",
+      "side": 1,
+      "message": "nit: Since |self| is not used, this could be a out of class function for simplicity and more extendable since it\u0027s used as a lambda function.",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c14637_fb10002c",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-19T19:27:38Z",
+      "side": 1,
+      "message": "Could you add docstrings to public APIs in the class?",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

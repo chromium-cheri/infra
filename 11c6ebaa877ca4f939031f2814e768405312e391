@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e217010a_b1f730dc",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1360310
+      },
+      "writtenOn": "2021-11-19T19:27:38Z",
+      "side": 1,
+      "message": "Please use lexicographical order.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "11c6ebaa877ca4f939031f2814e768405312e391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
