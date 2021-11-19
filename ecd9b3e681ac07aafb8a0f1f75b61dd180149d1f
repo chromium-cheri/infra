@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e6e459_f0da3875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T23:18:43Z",
+      "side": 1,
+      "message": "PTAL\n\nimages_builder has more blockers, I\u0027ll deal with it separately (I realized we\u0027ll have to move https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/pins.yaml into leaf repos too, and need auto-rollers for them).",
+      "revId": "ecd9b3e681ac07aafb8a0f1f75b61dd180149d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
