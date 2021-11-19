@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5569a3b9_42f8bd10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-19T00:18:14Z",
+      "side": 1,
+      "message": "Otabek, this CL adds the servod methods for parsing servod return values as other data types such as integer, boolean etc. \n\nCan you kindly review this? ",
+      "revId": "1deb91a2b1d423caf70097409213d6d7d79c6cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
