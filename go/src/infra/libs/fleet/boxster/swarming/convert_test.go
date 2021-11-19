@@ -89,8 +89,8 @@ func TestConvertAll(t *testing.T) {
     }`
 		da := parseDutAttribute(t, daText)
 		got, err := ConvertAll(&da, &fc)
-		if err != nil {
-			t.Fatalf("ConvertAll failed: %s", err)
+		if err == nil {
+			t.Fatalf("ConvertAll passed without fail")
 		}
 		if diff := cmp.Diff([]string(nil), got); diff != "" {
 			t.Errorf("ConvertAll returned unexpected diff (-want +got):\n%s", diff)
@@ -174,10 +174,92 @@ func TestConvertAll(t *testing.T) {
 		}`
 		da := parseDutAttribute(t, daText)
 		got, err := ConvertAll(&da, &fc)
+		if err == nil {
+			t.Fatalf("ConvertAll passed without fail")
+		}
+		if diff := cmp.Diff([]string(nil), got); diff != "" {
+			t.Errorf("ConvertAll returned unexpected diff (-want +got):\n%s", diff)
+		}
+	})
+}
+
+func TestGetLabelNames(t *testing.T) {
+	t.Parallel()
+
+	t.Run("get label names from a normal DutAttribute", func(t *testing.T) {
+		daText := `{
+			"id": {
+				"value": "attr-design"
+			},
+			"aliases": [
+				"attr-model",
+				"label-model"
+			],
+			"flatConfigSource": {
+				"fields": [
+					{
+						"path": "hw_design.id.value"
+					}
+				]
+			}
+		}`
+		da := parseDutAttribute(t, daText)
+		want := []string{"attr-design", "attr-model", "label-model"}
+		got, err := GetLabelNames(&da)
+		if err != nil {
+			t.Fatalf("GetLabelNames failed: %s", err)
+		}
+		if diff := cmp.Diff(want, got); diff != "" {
+			t.Errorf("GetLabelNames returned unexpected diff (-want +got):\n%s", diff)
+		}
+	})
+
+	t.Run("get label names from a DutAttribute with no ID", func(t *testing.T) {
+		daText := `{
+			"id": {},
+			"aliases": [
+				"attr-model",
+				"label-model"
+			],
+			"flatConfigSource": {
+				"fields": [
+					{
+						"path": "hw_design.id.value"
+					}
+				]
+			}
+		}`
+		da := parseDutAttribute(t, daText)
+		got, err := GetLabelNames(&da)
+		if err == nil {
+			t.Fatalf("GetLabelNames passed without error")
+		}
+		if diff := cmp.Diff([]string(nil), got); diff != "" {
+			t.Errorf("GetLabelNames returned unexpected diff (-want +got):\n%s", diff)
+		}
+	})
+}
+
+func TestGetFlatConfigLabelValues(t *testing.T) {
+	t.Parallel()
+
+	b, err := ioutil.ReadFile("test_flat_config.cfg")
+	if err != nil {
+		t.Fatalf("Error reading test FlatConfig: %s", err)
+	}
+
+	var fc payload.FlatConfig
+	unmarshaller := &jsonpb.Unmarshaler{AllowUnknownFields: false}
+	if err = unmarshaller.Unmarshal(bytes.NewBuffer(b), &fc); err != nil {
+		t.Fatalf("Error unmarshalling test FlatConfig: %s", err)
+	}
+
+	t.Run("convert label with existing correct field path - single value", func(t *testing.T) {
+		got, err := GetFlatConfigLabelValues("$.hw_design.id.value", &fc)
 		if err != nil {
 			t.Fatalf("ConvertAll failed: %s", err)
 		}
-		if diff := cmp.Diff([]string(nil), got); diff != "" {
+		if diff := cmp.Diff("Test", got); diff != "" {
 			t.Errorf("ConvertAll returned unexpected diff (-want +got):\n%s", diff)
 		}
 	})

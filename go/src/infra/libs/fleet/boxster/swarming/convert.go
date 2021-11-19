@@ -23,7 +23,7 @@ const (
 	invalidKeyErr = "could not select value, invalid key"
 )
 
-var labelMarshaler = jsonpb.Marshaler{
+var LabelMarshaler = jsonpb.Marshaler{
 	EnumsAsInts:  false,
 	EmitDefaults: true,
 	Indent:       "  ",
@@ -33,47 +33,24 @@ var labelMarshaler = jsonpb.Marshaler{
 // ConvertAll converts one DutAttribute label to multiple Swarming labels.
 //
 // The converted labels are returned in the form of `${label_prefix}:val1,val2`
-// in an array. Each label value is comma-separated. Label prefixes are the
+// in an array. Each label value is comma-separated. Label labelNames are the
 // DutAttribute ID and the aliases listed.
-func ConvertAll(dutAttr *api.DutAttribute, bundle *payload.FlatConfig) ([]string, error) {
-	var prefixes []string
-	labelPrefix := dutAttr.GetId().GetValue()
-	if labelPrefix == "" {
-		return prefixes, status.Errorf(codes.Internal, "DutAttribute has no ID")
-	}
-	prefixes = append(prefixes, labelPrefix)
-
-	aliases := dutAttr.GetAliases()
-	prefixes = append(prefixes, aliases...)
-
-	var labels []string
-	for _, p := range prefixes {
-		v, err := convertSingle(p, dutAttr, bundle)
-		if err != nil || v == "" {
-			continue
-		}
-		labels = append(labels, v)
+func ConvertAll(dutAttr *api.DutAttribute, flatConfig *payload.FlatConfig) ([]string, error) {
+	labelNames, err := GetLabelNames(dutAttr)
+	if err != nil {
+		return nil, err
 	}
 
-	return labels, nil
-}
-
-// convertSingle converts one DutAttribute label to one Swarming label.
-//
-// The converted label is returned in the form of `${label_prefix}:val1,val2`.
-// Each label value is comma-separated.
-func convertSingle(labelPrefix string, dutAttr *api.DutAttribute, bundle *payload.FlatConfig) (string, error) {
 	var values string
-	var err error
 
 	// Construct and try each path defined in DutAttribute. Tried in order. First
 	// path to return a value will be used.
 	jsonPaths, err := ConstructJsonPaths(dutAttr)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	for _, p := range jsonPaths {
-		values, err = getLabelValues(p, bundle)
+		values, err = GetFlatConfigLabelValues(p, flatConfig)
 		if err != nil || values == "" {
 			continue
 		}
@@ -83,17 +60,41 @@ func convertSingle(labelPrefix string, dutAttr *api.DutAttribute, bundle *payloa
 	// Exhausted all possible paths defined in DutAttribute. If values is empty,
 	// then no values found.
 	if values == "" {
-		return "", status.Errorf(codes.NotFound, "No supported config source found")
+		return nil, status.Errorf(codes.NotFound, "No label values found in config source found")
 	}
-	return fmt.Sprintf("%s:%s", labelPrefix, values), nil
+
+	var labels []string
+	for _, p := range labelNames {
+		labels = append(labels, fmt.Sprintf("%s:%s", p, values))
+	}
+	return labels, nil
 }
 
-// getLabelValues takes a path and returns the corresponding FlatConfig value.
+// GetLabelNames extracts all possible label names from a DutAttribute.
+//
+// For each DutAttribute, the main label name is defined by its ID value. In
+// addition, users can define other aliases. GetLabelNames will return all as
+// valid label names.
+func GetLabelNames(dutAttr *api.DutAttribute) ([]string, error) {
+	var labelNames []string
+	name := dutAttr.GetId().GetValue()
+	if name == "" {
+		return labelNames, status.Errorf(codes.Internal, "DutAttribute has no ID")
+	}
+	labelNames = append(labelNames, name)
+
+	aliases := dutAttr.GetAliases()
+	labelNames = append(labelNames, aliases...)
+
+	return labelNames, nil
+}
+
+// GetFlatConfigLabelValues takes a path and returns the FlatConfig value.
 //
 // It uses a jsonpath string to try to find corresponding values in a
 // FlatConfig. It returns a comma-separated string of the values found.
-func getLabelValues(jsonGetPath string, bundle *payload.FlatConfig) (string, error) {
-	js, err := labelMarshaler.MarshalToString(bundle)
+func GetFlatConfigLabelValues(jsonGetPath string, flatConfig *payload.FlatConfig) (string, error) {
+	js, err := LabelMarshaler.MarshalToString(flatConfig)
 	if err != nil {
 		return "", err
 	}
@@ -108,15 +109,15 @@ func getLabelValues(jsonGetPath string, bundle *payload.FlatConfig) (string, err
 	if err != nil {
 		return "", err
 	}
-	return constructLabelValuesString(labelVals), nil
+	return ConstructLabelValuesString(labelVals), nil
 }
 
-// constructLabelValuesString takes label values and returns them as a string.
+// ConstructLabelValuesString takes label values and returns them as a string.
 //
 // It takes an interface of label values parsed from a json object and returns a
 // comma-separated string of the values. The interfaces supported are primitive
 // types and iterable interfaces.
-func constructLabelValuesString(labelVals interface{}) string {
+func ConstructLabelValuesString(labelVals interface{}) string {
 	var rsp string
 	switch x := labelVals.(type) {
 	case []interface{}:
