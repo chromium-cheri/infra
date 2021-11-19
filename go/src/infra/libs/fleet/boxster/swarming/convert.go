@@ -7,6 +7,7 @@ package swarming
 import (
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/PaesslerAG/jsonpath"
@@ -74,7 +75,8 @@ func ConvertAll(dutAttr *api.DutAttribute, flatConfig *payload.FlatConfig) ([]st
 //
 // For each DutAttribute, the main label name is defined by its ID value. In
 // addition, users can define other aliases. GetLabelNames will return all as
-// valid label names.
+// valid label names. The first label is always the main label as defined by the
+// ID value.
 func GetLabelNames(dutAttr *api.DutAttribute) ([]string, error) {
 	var labelNames []string
 	name := dutAttr.GetId().GetValue()
@@ -126,6 +128,10 @@ func ConstructLabelValuesString(labelVals interface{}) string {
 			valsArr = append(valsArr, i.(string))
 		}
 		rsp = strings.Join(valsArr, ",")
+	case bool:
+		rsp = strconv.FormatBool(labelVals.(bool))
+	case float64:
+		rsp = strconv.FormatFloat(labelVals.(float64), 'f', -1, 64)
 	default:
 		rsp = labelVals.(string)
 	}

@@ -1,0 +1,67 @@
+{
+  "misc-license": {
+    "path": "chromeos_machine_lse.device_lse.dut.licenses..type",
+    "source": "lab_config",
+    "type": "value"
+  },
+  "peripheral-audio-board": {
+    "path": "UNIMPLEMENTED",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "peripheral-audio-box": {
+    "path": "chromeos_machine_lse.device_lse.dut.peripherals.audio.audio_box",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "peripheral-audio-cable": {
+    "path": "chromeos_machine_lse.device_lse.dut.peripherals.audio.audio_cable",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "peripheral-audio-loopback": {
+    "path": "UNIMPLEMENTED",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "peripheral-camerabox-facing": {
+    "path": "chromeos_machine_lse.device_lse.dut.peripherals.camerabox_info.facing",
+    "source": "lab_config",
+    "type": "value"
+  },
+  "peripheral-camerabox-light": {
+    "path": "chromeos_machine_lse.device_lse.dut.peripherals.camerabox_info.light",
+    "source": "lab_config",
+    "type": "value"
+  },
+  "peripheral-chameleon": {
+    "path": "UNIMPLEMENTED",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "peripheral-num-btpeer": {
+    "path": "working_bluetooth_btpeer",
+    "source": "dut_state",
+    "type": "value"
+  },
+  "peripheral-servo-state": {
+    "path": "servo",
+    "source": "dut_state",
+    "type": "value"
+  },
+  "peripheral-servo-usb-state": {
+    "path": "servo_usb_state",
+    "source": "dut_state",
+    "type": "value"
+  },
+  "peripheral-wificell": {
+    "path": "chromeos_machine_lse.device_lse.dut.peripherals.wifi.wificell",
+    "source": "lab_config",
+    "type": "bool"
+  },
+  "swarming-pool": {
+    "path": "chromeos_machine_lse.device_lse.dut.pools",
+    "source": "lab_config",
+    "type": "value"
+  }
+}
