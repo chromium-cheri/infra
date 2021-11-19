@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ad88ad_dd75ecc7",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-19T02:33:44Z",
+      "side": 1,
+      "message": "nit: Add the field when you actual need to use it, so we don\u0027t add fields that we may not need eventually, as well as easier for review.",
+      "revId": "3e7be5ebf1801187f4a3a086854eb60c0608d46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
