@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8d483a_62944640",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T02:41:00Z",
+      "side": 1,
+      "message": "That is not my understanding. The intent of this mechanism is to stop transactions holding locks indefinitely. In this case, reading a row in a R/W transaction leads to the acquisition of a shared read lock until the transaction is closed (or a write occurs, in which case Spanner attempts to upgrade that lock to an exclusive lock).\nSee: https://cloud.google.com/spanner/docs/transactions\n\nIt is clear that when clustering we will not have \"started a read within the last 10 seconds\" nor will there be any outstanding reads (as the previously requested read has already completed).",
+      "parentUuid": "892fb1c9_0df30a73",
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03984383_b5ad6337",
