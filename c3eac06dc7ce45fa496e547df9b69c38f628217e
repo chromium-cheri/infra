@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7638cee1_c569ed87",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T00:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2dac3c_ed526cff",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2b9037_ea657def",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-18T20:31:12Z",
       "side": 1,
       "message": "If in this func, you read the existing clustering again, it\u0027ll guaranteed that state.UpdateClustering can succeed, and you don\u0027t need to have any special handling on update races.",
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a01a57a_0b08f5ac",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/update.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T00:03:32Z",
+      "side": 1,
+      "message": "While it would be simple to do the entire re-clustering in one transaction, including algorithms.Cluster, it is not feasible as Spanner might start aborting transactions after 10 seconds of idling (https://cloud.google.com/spanner/docs/reference/rest/v1/TransactionOptions), and clustering could take longer than this.\n\nWe then get to the option of keeping two copies of the existing clustering state around -- using one as the basis for re-clustering, the other to apply an update and calculate the BigQuery export diff. In my view, this will increase the overall complexity of the code (and increase opportunities for error):\n- It is now possible our proposed update may roll back clustering to an earlier state, which is not a condition we planned for anywhere else. We could add a check to detect this, but then ... more complexity. Due to the orthogonal nature of algorithm and rule versions, neither our or their update be clearly \u0027later\u0027 and I suspect we would still have to fall back to the same abort and retry strategy to achieve the desired end state in all cases.\n- Update/delete conflicts will still need to be managed separately. We cannot read a row that does not exist anymore.\n\nIf we accept that the Spanner transaction needs to be lifted to an application-level transaction (using opportunistic locking), then we end up with much simpler properties:\n- The chunk is only read once in any logical chunk update. \n- Every state transition is produced by algorithms.Cluster. \n- That exact same state transition is then exported to BigQuery.\n- Only chunks which meet the criteria for reclustering as per ReadNextN will be updated. (Note this is not achieved in the two copy case unless we add even more checks...)\n- Update/update and update/delete races are handled in exactly the same way; by retrying the whole operation.",
+      "parentUuid": "cb2b9037_ea657def",
       "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19da2b35_8abdf71b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T00:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67aecb1_d8e1fbb6",
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056631a3_22021934",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T00:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03984383_b5ad6337",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a7de57_3d446fad",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-11-18T20:31:12Z",
       "side": 1,
       "message": "If use InsertOrUpdateMap here, you don\u0027t need to worry about creation conflicts.",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00ae891_78517487",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T00:03:32Z",
+      "side": 1,
+      "message": "But we do care about creation conflicts: The two GAE instances doing the creation may be running different versions of the clustering algorithms.\n\nIf the first inserts the test results into clusters A and B in BigQuery, and the second goes over the top, it may insert them into clusters A and C. We then lose the record we ever inserted it into cluster B and won\u0027t write the deletion record to BigQuery.\n\nKeeping BigQuery in sync requires BigQuery to be notified of every clustering state transition.",
+      "parentUuid": "34a7de57_3d446fad",
       "range": {
         "startLine": 69,
         "startChar": 16,
