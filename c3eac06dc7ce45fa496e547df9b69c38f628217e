@@ -318,6 +318,30 @@
       },
       "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b89585_c575a200",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T06:52:52Z",
+      "side": 1,
+      "message": "Yes, the clusters could be different, because the rule versions or algorithms could be different. This will be fixed when the chunk is eventually re-clustered.",
+      "parentUuid": "12ed1c65_aa85d6cf",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
