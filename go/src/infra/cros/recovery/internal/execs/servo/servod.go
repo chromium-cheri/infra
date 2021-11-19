@@ -127,10 +127,6 @@ const (
 	// This token represents the command string that can be present in
 	// the extra arguments defined in config.
 	commandToken = "command"
-
-	// This token represents the string in config extra arguments that
-	// conveys the expected string value for a servod command.
-	stringValueExtraArgToken = "expected_string_value"
 )
 
 // servodHas verifies whether servod supports the command mentioned in
@@ -160,4 +156,45 @@ func servodGet(ctx context.Context, args *execs.RunArgs, argsMap map[string]stri
 		return nil, errors.Annotate(err, "servod get: could not obtain the value of control %s from servod", command).Err()
 	}
 	return res, nil
+}
+
+// servodGetString retrieves from servod the value of servod command
+// mentioned in the actonArgs, and returns it as a string.
+func servodGetString(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (string, error) {
+	res, err := servodGet(ctx, args, argsMap)
+	if err != nil {
+		return "", errors.Annotate(err, "servod get string").Err()
+	}
+	return res.Value.GetString_(), nil
+}
+
+// servodGetInt retrieves from servod the value of servod command
+// mentioned in the actonArgs, and returns it as a 32-bit integer.
+func servodGetInt(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (int32, error) {
+	res, err := servodGet(ctx, args, argsMap)
+	if err != nil {
+		return 0, errors.Annotate(err, "servod get int").Err()
+	}
+	return res.Value.GetInt(), nil
+}
+
+// servodGetBool retrieves from servod the value of servod command
+// mentioned in the actonArgs, and returns it as a boolean.
+func servodGetBool(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (bool, error) {
+	res, err := servodGet(ctx, args, argsMap)
+	if err != nil {
+		return false, errors.Annotate(err, "servod get bool").Err()
+	}
+	return res.Value.GetBoolean(), nil
+}
+
+// servodGetDouble retrieves from servod the value of servod command
+// mentioned in the actonArgs, and returns it as a 64-bit floating
+// point value.
+func servodGetDouble(ctx context.Context, args *execs.RunArgs, argsMap map[string]string) (float64, error) {
+	res, err := servodGet(ctx, args, argsMap)
+	if err != nil {
+		return 0, errors.Annotate(err, "servod get double").Err()
+	}
+	return res.Value.GetDouble(), nil
 }

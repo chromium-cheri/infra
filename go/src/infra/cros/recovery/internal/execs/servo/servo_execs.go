@@ -351,6 +351,21 @@ func servodHasExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 	return nil
 }
 
+const (
+	// This token represents the string in config extra arguments that
+	// conveys the expected string value for a servod command.
+	stringValueExtraArgToken = "expected_string_value"
+	// This token represents the string in config extra arguments that
+	// conveys the expected int32 value for a servod command.
+	intValueExtraArgToken = "expected_int_value"
+	// This token represents the string in config extra arguments that
+	// conveys the expected float64 value for a servod command.
+	doubleValueExtraArgToken = "expected_double_value"
+	// This token represents the string in config extra arguments that
+	// conveys the expected boolean value for a servod command.
+	boolValueExtraArgToken = "expected_bool_value"
+)
+
 // servoCheckServodControlExec verifies that the value returned by
 // servod for the servod control mentioned in actionArgs match the
 // expected value. The expected value too is included in the
@@ -361,19 +376,61 @@ func servodHasExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 // control without any errors.
 func servoCheckServodControlExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
-	res, err := servodGet(ctx, args, argsMap)
-	if err != nil {
-		return errors.Annotate(err, "servo check servod control exec").Err()
-	}
-	if expectedValue, ok := argsMap[stringValueExtraArgToken]; ok {
+	if expectedValueStr, ok := argsMap[stringValueExtraArgToken]; ok {
 		// The value returned from servod in response to the command
 		// is expected to be of type string.
-		controlValue := res.Value.GetString_()
+		controlValue, err := servodGetString(ctx, args, argsMap)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		if controlValue != expectedValueStr {
+			return errors.Reason("servo check servod control exec: the value %s returned from servod is different from the expected value %s", controlValue, expectedValueStr).Err()
+		}
+		log.Debug(ctx, "Servo Check Servod Control Exec: actual control value matches the expected value")
+	} else if expectedValueStr, ok := argsMap[intValueExtraArgToken]; ok {
+		expectedValue, err := strconv.Atoi(expectedValueStr)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		controlValue, err := servodGetInt(ctx, args, argsMap)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		if controlValue != int32(expectedValue) {
+			return errors.Reason("servo check servod control exec: the value %d returned from servod is different from the expected value %d", controlValue, expectedValue).Err()
+		}
+		log.Debug(ctx, "Servo Check Servod Control Exec: actual control value matches the expected value")
+	} else if expectedValueStr, ok := argsMap[doubleValueExtraArgToken]; ok {
+		expectedValue, err := strconv.ParseFloat(expectedValueStr, 64)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		controlValue, err := servodGetDouble(ctx, args, argsMap)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
 		if controlValue != expectedValue {
-			return errors.Reason("servo check servod control exec: the value %s returned from servod is different from the expected value %s", controlValue, expectedValue).Err()
+			return errors.Reason("servo check servod control exec: the value %f returned from servod is different from the expected value %f", controlValue, expectedValue).Err()
+		}
+		log.Debug(ctx, "Servo Check Servod Control Exec: actual control value matches the expected value")
+	} else if expectedValueStr, ok := argsMap[boolValueExtraArgToken]; ok {
+		expectedValue, err := strconv.ParseBool(expectedValueStr)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		controlValue, err := servodGetBool(ctx, args, argsMap)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
+		if controlValue != expectedValue {
+			return errors.Reason("servo check servod control exec: the value %t returned from servod is different from the expected value %t", controlValue, expectedValue).Err()
 		}
 		log.Debug(ctx, "Servo Check Servod Control Exec: actual control value matches the expected value")
 	} else {
+		_, err := servodGet(ctx, args, argsMap)
+		if err != nil {
+			return errors.Annotate(err, "servo check servod control exec").Err()
+		}
 		log.Debug(ctx, "Servo Check Servod Control Exec: no expected value was specified, verification concluded upon successful response from servod.")
 	}
 	return nil
