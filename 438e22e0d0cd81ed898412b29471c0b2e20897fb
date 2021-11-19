@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c995bd95_f25615ae",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-19T20:38:48Z",
+      "side": 1,
+      "message": "Hmm. Makes sense. Okay. I switched it to use the same URL style in both places. Done.",
+      "parentUuid": "dd44fc70_3f392a75",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 9
+      },
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d4c5ff_03ba66f3",
