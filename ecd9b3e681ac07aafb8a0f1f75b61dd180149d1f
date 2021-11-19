@@ -16,6 +16,40 @@
       "message": "PTAL\n\nimages_builder has more blockers, I\u0027ll deal with it separately (I realized we\u0027ll have to move https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/pins.yaml into leaf repos too, and need auto-rollers for them).",
       "revId": "ecd9b3e681ac07aafb8a0f1f75b61dd180149d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a85b115_7ff22cfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-19T23:55:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ecd9b3e681ac07aafb8a0f1f75b61dd180149d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdae874_f802e09c",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-11-19T23:55:57Z",
+      "side": 1,
+      "message": "😈",
+      "revId": "ecd9b3e681ac07aafb8a0f1f75b61dd180149d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
