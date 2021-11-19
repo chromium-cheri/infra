@@ -141,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b2a51f_43630b11",
+        "filename": "recipes/recipe_modules/support_3pp/create.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-11-19T02:01:36Z",
+      "side": 1,
+      "message": "Cool, I think that helps.",
+      "parentUuid": "bc71a5d9_3bbd9593",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08acfb43_cbfbe19d",
@@ -172,6 +196,24 @@
       "side": 1,
       "message": "Still looking at this but I wanted to get feedback on the above question.",
       "parentUuid": "08acfb43_cbfbe19d",
+      "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4766ea_f9830a2a",
+        "filename": "recipes/recipe_modules/support_3pp/resolved_spec.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-11-19T02:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e724b1_ddedde36",
       "revId": "2b0292a66a9fe47e12f2079caacd6b14c79dcf97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
