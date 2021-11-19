@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c65aa27_42b5bfcb",
+        "filename": "go/src/infra/appengine/gofindit/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-19T03:20:13Z",
+      "side": 1,
+      "message": "The only examples I know are from CQ, so lets consider this resolved for now.",
+      "parentUuid": "f839bbc7_f72bc920",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "371a9135c303175ff929bd1cfd1cceb022736d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52658d9a_1f0efe3a",
