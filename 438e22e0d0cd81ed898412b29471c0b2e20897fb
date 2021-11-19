@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96e994d_b33bc723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T04:03:28Z",
+      "side": 1,
+      "message": "% comments",
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba954917_4299f8cc",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T04:03:28Z",
+      "side": 1,
+      "message": "```\nif !heuristics.LooksLikeLabstation(host) {\n\treturn nil, fmt.Errorf(\"cannot run paris repair on non-labstation %q\", host)\n}\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749a193e_a32794d2",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T04:03:28Z",
+      "side": 1,
+      "message": "nit: why not use bc.BuildURL(taskID) as we do in mallet?",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 9
+      },
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d4c5ff_03ba66f3",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T04:03:28Z",
+      "side": 1,
+      "message": "nit: please copy or add the description of the method.",
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c49ec40_229fcf39",
+        "filename": "go/src/infra/libs/swarming/task_creator.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T04:03:28Z",
+      "side": 1,
+      "message": "please keep the original name as we do not switching over yet and some report based on this names. we can set admin_repair_new for paris flow.",
+      "range": {
+        "startLine": 163,
+        "startChar": 53,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
