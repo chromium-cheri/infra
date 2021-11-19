@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a7aa63_3a91469c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-19T03:52:22Z",
+      "side": 1,
+      "message": "No, the data is available and Robbie added an API to extract it inside luciexe in user code (thank you, Robbie). We needed to wait until the autoroller updated the dependencies to get the new method (state.Infra()) inside the dependencies that go in `src/go.chromium.org/...`.",
+      "parentUuid": "af4f39c5_cda51f24",
+      "revId": "21942469b8765161c46df15d721ee5fdee979cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3004a4a4_f1fd10dd",
