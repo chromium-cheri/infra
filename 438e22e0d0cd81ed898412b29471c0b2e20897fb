@@ -189,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3325effd_e7a6c0f2",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-19T20:29:00Z",
+      "side": 1,
+      "message": "Done. That was a mistake; I honestly thought I added a comment to this method.",
+      "parentUuid": "7c5dd87d_663c9234",
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c49ec40_229fcf39",
