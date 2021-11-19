@@ -270,6 +270,30 @@
       },
       "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d6dd7a_a86ac33a",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-19T03:02:53Z",
+      "side": 1,
+      "message": "There is no need to retry to create as it has already succeeded. \n\nMore generally, if we fail here, it means we raced with another thread to insert this chunk, having already passed this existence check: ​https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/clustering/ingestion/ingest.go;l\u003d160?q\u003dChunk%20was%20already%20ingested%20as%20part%20of%20an%20earlier%20ingestion%20attempt.\n\nIn this case, I think it is fine for one of the racing threads to die.",
+      "parentUuid": "5dee7bab_82e2c043",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "c3eac06dc7ce45fa496e547df9b69c38f628217e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
