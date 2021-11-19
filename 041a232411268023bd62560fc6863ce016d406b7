@@ -33,6 +33,24 @@
       "message": "a bit weird that a context manager doesn\u0027t reset this?",
       "revId": "041a232411268023bd62560fc6863ce016d406b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c5f7c1_cedd7c59",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-19T21:08:26Z",
+      "side": 1,
+      "message": "eh, it\u0027s not a reusable recipe module, it is a final recipe and it clearly calls the manager only once, so I think resetting it would just be unnecessary complication",
+      "parentUuid": "fd0de954_1a2e9e29",
+      "revId": "041a232411268023bd62560fc6863ce016d406b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
