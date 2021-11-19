@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c5dd87d_663c9234",
+        "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-19T18:16:47Z",
+      "side": 1,
+      "message": "not done, I am ok if ignore it. then just tell you will keep like that.",
+      "parentUuid": "367bb73d_c6b5ac97",
+      "revId": "438e22e0d0cd81ed898412b29471c0b2e20897fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c49ec40_229fcf39",
         "filename": "go/src/infra/libs/swarming/task_creator.go",
         "patchSetId": 19
