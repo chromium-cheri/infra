@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afcada98_3573bb3e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T00:25:25Z",
+      "side": 1,
+      "message": "sorry late to the party, feel free to ignore it if you already settle it down.\n\nMy 2 cents is that this function has nothing related to ... shivas. you could pass admin service and inventory service directly to a helper instead of directly passing site.Env. LooksLikeLabstation check seems not belong to shivas as it\u0027s part of the validation of how you decide to schedule a repair task(builder).",
+      "range": {
+        "startLine": 123,
+        "startChar": 5,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "dde12acd6725b9a1c2a92da12fc074adfaa87dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55d6739c_ac8598ae",
         "filename": "go/src/infra/libs/skylab/buildbucket/bb.go",
         "patchSetId": 25
