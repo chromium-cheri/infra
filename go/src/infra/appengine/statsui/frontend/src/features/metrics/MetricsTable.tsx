@@ -129,6 +129,11 @@ function generateSections(
   return ret;
 }
 
+/*
+  compareSections compares two sections and gives the sort order between the
+  two.
+  orderBy is the date.
+*/
 function compareSections(
   a: Section,
   b: Section,
@@ -148,15 +153,30 @@ function compareSections(
       }
       return 0;
     default:
-      if (a.metrics.length === 0 || b.metrics.length === 0) {
-        // This should never happen
-        return 0;
-      }
-      if (orderBy in a.metrics[0].data && orderBy in b.metrics[0].data) {
+      if (
+        a.metrics.length > 0 &&
+        orderBy in a.metrics[0].data &&
+        b.metrics.length > 0 &&
+        orderBy in b.metrics[0].data
+      ) {
+        // If we have a metric at the top level to show
         return (
           (a.metrics[0].data[orderBy].value -
             b.metrics[0].data[orderBy].value) *
           invert
+        );
+      } else if (
+        a.metrics.length === 0 &&
+        a.subSections.length > 0 &&
+        b.metrics.length === 0 &&
+        b.subSections.length > 0
+      ) {
+        // If the only metric we have is a subsection metric
+        return compareSections(
+          a.subSections[0],
+          b.subSections[0],
+          orderBy,
+          order
         );
       }
       if (orderBy in a.metrics[0].data) {
@@ -170,6 +190,11 @@ function compareSections(
 }
 
 function sortSections(sections: Section[], orderBy: string, order: Order) {
+  // Sort the subsections first since we may use the subsection values to sort
+  // the sections.
+  sections.forEach((section) => {
+    sortSections(section.subSections, orderBy, order);
+  });
   sections.sort((a, b) => {
     let res = compareSections(a, b, orderBy, order);
     if (orderBy !== OrderBySection && res === 0) {
@@ -177,9 +202,6 @@ function sortSections(sections: Section[], orderBy: string, order: Order) {
       res = compareSections(a, b, OrderBySection, order);
     }
     return res;
-  });
-  sections.forEach((section) => {
-    sortSections(section.subSections, orderBy, order);
   });
 }
 
@@ -253,6 +275,14 @@ const MetricsTable: React.FunctionComponent<Props> = (props: Props) => {
     sections = sections.filter(
       (section) =>
         section.subSections.length > 0 || search(section.name, filter)
+    );
+    // Do another sort after filtering. This handles a very specific case
+    // where you're only looking at subsection metrics and the filter changes
+    // which subsection metric is used in the sorting.
+    sortSections(
+      sections,
+      orderBy === 0 ? OrderBySection : dates[orderBy - 2],
+      order
     );
   }
 
