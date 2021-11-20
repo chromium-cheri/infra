@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e452b14_e9b64ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T00:32:45Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "b7c02f41c14095eddbecb783cd2481778abd60e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec7459f_76a6dcbb",
+        "filename": "go/src/infra/unifiedfleet/app/util/osutil/exporting_adapter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T00:32:45Z",
+      "side": 1,
+      "message": "this is not needed anymore? as you already check s\u003d\u003dnil in setDutState()",
+      "range": {
+        "startLine": 670,
+        "startChar": 1,
+        "endLine": 670,
+        "endChar": 31
+      },
+      "revId": "b7c02f41c14095eddbecb783cd2481778abd60e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
