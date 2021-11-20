@@ -1,0 +1,469 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e593f97_56f0935d",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "please use `is_not_servo_v3` as this will applied for satlab as well which is not labstation.\n\nSorry for late information . forgot in last review.",
+      "range": {
+        "startLine": 739,
+        "startChar": 7,
+        "endLine": 739,
+        "endChar": 31
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77a7a5f_6e1b608e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "I think the function can be easier.\n```\nfunc hasOnlySingleLine(ctx context.Context, s string) bool {\n        if s \u003d\u003d \"\" {\n\t       log.Debug(ctx, \"The string is empty\")\n\t       return false\n        }\n\tlines :\u003d strings.Split(s, \"\\n\")\n\tif len(lines) !\u003d 1 {\n\t       log.Debug(ctx, \"Found %d lines in the string.\", len(lines))\n\t       return false\n\t}\n\treturn true\n}\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87bd08b_2e6ee362",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "findFilePathByContentCmdGlob? please add description. what for this line will work.",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f53721c_f00757d3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "i believe it always returns single line",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 131
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d0d471_d7700702",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "```\n// FindSingleUsbDeviceFSDir find the directory where the unique device with VID?PID is enumerated by file system.\nfunc FindSingleUsbDeviceFSDir(ctx context.Context, r execs.Runner, basePath string, vid string, pid string) (string, error) {\n\tif basePath \u003d\u003d \"\" {\n\t        return \"\",  errors.Reason(\"usb device path: basePath is not provided\").Err()\n\t} \n\tbasePath +\u003d \"*/\"\n\t// find vid path:\n\tvidOut, err :\u003d r(ctx, fmt.Sprintf(findPathCmd, vid, basePath, \"idVendor\"))\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"usb device path\").Err()\n\t} else if !hasOnlySingleLine (ctx, vidOut){\n\t    return \"\", errors.Reason(\"usb-device path: found more then one device with required VID: %s\", vid).Err()\n\t}\n\t// find pid path:\n\tpidOut, err :\u003d r(ctx, fmt.Sprintf(findPathCmd, pid, basePath, \"idProduct\"))\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"usb device path\").Err()\n\t} else if !hasOnlySingleLine (ctx, output){\n\t    return \"\", errors.Reason(\"usb-device path: found more then one device with required PID: %s\", pid).Err()\n\t}\n\t// If both files locates matched then we found our device.\n\tdiffCMD :\u003d fmt.Sprintf(\"LC_ALL\u003dC comm -12 \u003c(dirname %s) \u003c(dirname %s)\", vidPath, pidPath)\n\tdiff, err :\u003d r(ctx, diffCMD)\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"usb device path\").Err()\n\t} else if diff \u003d\u003d \"\" || diff \u003d\u003d \".\" {\n        \treturn \"\", errors.Reason(\"usb device path: directory not found\").Err()\n\t}\n\treturn diff, nil \n}\n```",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 1
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6a99cf_429c320d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "macAddressFileUnderNetFolderOfThePathGlob? please describe the logic of the query.",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76258d73_94517631",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "macAddressVerifyRegexp? Regex string to validate that MAC address is valid.",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 30
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265c1ada_6f712aa0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "ServoNICMacAddress?",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 13
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92028dbc_131acae0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "`read servo NIC mac address visible from DUT side.`",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 47
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545705ca_1dc9d21c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "Sorry again. after talking with your i got that i was wrong and we need specify that is servo nic `ServoNICMacAddress`",
+      "range": {
+        "startLine": 267,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 18
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52edae25_15284dc9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "please apply the same logic",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298654ce_5a8ccc1d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "please use Sprintf",
+      "range": {
+        "startLine": 274,
+        "startChar": 27,
+        "endLine": 274,
+        "endChar": 48
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fd8516_263b0223",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "not only servo_v4. Please use `Servo NIC MAC address visible from DUT: %s`",
+      "range": {
+        "startLine": 286,
+        "startChar": 16,
+        "endLine": 286,
+        "endChar": 24
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4aab4df_848d0d65",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "please update based on updates one example",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301b4e0e_cf6835e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "remove as became part of above logic",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d85b8e8_8de53490",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "servo?",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caee11c_2807250d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "remove as became part of above logic",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c986b29_5458f41e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "`Path to the servo NIC device: %s\"`",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1833b058_a3515577",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "servo",
+      "range": {
+        "startLine": 49,
+        "startChar": 57,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb143ef9_894e6505",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "please add TODO to use ServodGetString help function.",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18ecd1a_085f9494",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "qq: do you think if make sense to extract main part of logic to somehwer as to update we again need to read the mac and then call update. Or just make exception and update it here if we see the difference?",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54d34d5_01deaf52",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f7672aa_1fdeb0ec",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 38
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87675f29_9ecc402e",
@@ -348,6 +372,30 @@
       "side": 1,
       "message": "If we remove this if else and make it just basePath +\u003d \"*/\", it will produce error when trying to find the hubPath first, because when finding the hubPath, the basePath is \"\".",
       "parentUuid": "53a77a8e_9b923457",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 18
+      },
+      "revId": "cb9457b3a53e111f08485dbf9a9ef26346250e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d9ed39_132a14b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-20T03:45:05Z",
+      "side": 1,
+      "message": "for hub you will provide `/sys/bus/usb/devices/` so the tail will be applied here.\n\nif the path if not provide you can return error as path is required.",
+      "parentUuid": "1530fa7a_a9c68779",
       "range": {
         "startLine": 205,
         "startChar": 2,
