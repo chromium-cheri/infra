@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62ca972_c7192b1c",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb0c1b2_31e64ff1",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "you\u0027re return a string, it\u0027s single value not values?",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d751921_e9f935f4",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "how about simplifying this function to:\n\nfor _, p :\u003d range jsonPaths {\n    value, err :\u003d GetFlatConfigLabelValues(p, flatConfig)\n    if err \u003d\u003d nil \u0026\u0026 value !\u003d \"\" {\n        return formLabels(labelNames, value)\n    }\n}\n    \nreturn nil, errors.New(\"No supported config source found\")\n\n\ndef formLabels(...) {\n    if value \u003d\u003d \"\" {\n        return nil, errors.New(\"label value cannot be empty\")\n    }\n    var labels []string\n    for _, p :\u003d range labelNames {\n        if p \u003d\u003d \"\" {\n            continue\n        }\n\tlabels \u003d append(labels, fmt.Sprintf(\"%s:%s\", p, value))\n    }\n    if len(labels) \u003d\u003d 0 {\n        return nil, errors.New(\"no labels can be generated\")\n    }\n    return labels, nil\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230febed_9872dbac",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "no need to set error code. internal code makes the error msg hidden in RPC.",
+      "range": {
+        "startLine": 82,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb1645e_bc893f91",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "nil",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b0fffb_73e2de82",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "return append([]string{name}, dutAttr.GetAliases()...), nil",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2478a868_d105c6da",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "failures",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4325406_64136dc3",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "got \u003d\u003d nil (it should return nil with failures, not []string(nil), if not the function needs to be changed)",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a894d9_737b8bff",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "the response is not nil",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 73
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e1d657_65d4bc24",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "failures",
+      "range": {
+        "startLine": 178,
+        "startChar": 39,
+        "endLine": 178,
+        "endChar": 43
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f5843d_4b4274db",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "got \u003d\u003d nil",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f002dbd_1057c9f8",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "the response is not nil",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 73
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78051788_00500cc1",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "use Convey is better\n\nConvey(testGetLabelNames, ...){\n    Convey(\"get label names from a normal DutAttribute\")... {\n       ...\n       So(err, ShouldBeNil)\n       So(da, ShouldResemble, []string{\"attr-design\", \"attr-model\", \"label-model\"})\n    }\n    Convey(\"get label names from a DutAttribute with no ID\") ...{\n       ...\n       So(err, ShouldNotBeNil)\n       So(got, ShouldBeNil)\n    }\n    \n}",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a91bf9_89457977",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-20T01:09:16Z",
+      "side": 1,
+      "message": "same, goConvey is better",
+      "range": {
+        "startLine": 243,
+        "startChar": 5,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
