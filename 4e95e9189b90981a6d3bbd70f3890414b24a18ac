@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd298b01_2621fa9d",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T23:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b27d52c_e7441ff6",
+      "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3573820_00a8ab02",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-22T23:06:28Z",
       "side": 1,
       "message": "Sam concern as my comment in the execs.go, if all we do with this returned error is to log it, do we need this closer function to return err? \n\nEven if we need to use it in a later context, we can just do the manipulation with this err inside this defer func, right?",
+      "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c9de27_eea54b15",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T23:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3573820_00a8ab02",
       "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fc1d75_89b51603",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T23:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde8090f_1ff39b9e",
+      "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "742581c9_83932c7e",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-11-22T23:06:28Z",
       "side": 1,
       "message": "I probably have limited knowledge on the Karte stuff. \n\nBut seems like we don\u0027t really need the returned error if we can log it inside the closer function.",
+      "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab06f285_083f651a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T23:50:51Z",
+      "side": 1,
+      "message": "Good point. We don\u0027t really need the error. Done.",
+      "parentUuid": "742581c9_83932c7e",
       "revId": "4e95e9189b90981a6d3bbd70f3890414b24a18ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
