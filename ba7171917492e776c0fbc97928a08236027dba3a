@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ecd4e2_3617613e",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T21:10:35Z",
+      "side": 1,
+      "message": "Done in separate CL.",
+      "parentUuid": "005ea7ee_6573de4a",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992bec4b_13302b30",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade23e69_36e9dc17",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T21:10:35Z",
+      "side": 1,
+      "message": "Yes, this is still used. The fake metrics client has a list of events inside it. After `runPlan` is run, I check the internal state of the fake metrics client against this state.",
+      "parentUuid": "992bec4b_13302b30",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f91c9b71_50dd2ac5",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-11-22T20:16:38Z",
       "side": 1,
       "message": "Do you still it. if not let drop it till we need it. Otherwise add function which TODO with refactoring.",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bcd281_762566ff",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-22T21:10:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91c9b71_50dd2ac5",
       "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
