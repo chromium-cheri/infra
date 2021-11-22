@@ -83,7 +83,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 		cmd := &worker.Command{TaskName: c.taskName()}
 		cmd.LogDogAnnotationURL = creator.LogdogURL()
 		var task *swarming.TaskInfo
-		if bc != nil && heuristics.LooksLikeLabstation(host) {
+		if c.paris && heuristics.LooksLikeLabstation(host) {
 			fmt.Fprintf(a.GetErr(), "Using PARIS for labstation %q\n", host)
 			continue
 		} else {
