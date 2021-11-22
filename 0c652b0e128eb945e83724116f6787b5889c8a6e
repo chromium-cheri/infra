@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c14f19_7fa23375",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-22T08:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c0473e_70fd9be5",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fe4fd93_23f8cb1b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "508286f3_928bc28a",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-22T08:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe4fd93_23f8cb1b",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2c14637_fb10002c",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-19T19:27:38Z",
       "side": 1,
       "message": "Could you add docstrings to public APIs in the class?",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "0c652b0e128eb945e83724116f6787b5889c8a6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aec960a_65895e82",
+        "filename": "appengine/findit/services/code_coverage/summary_coverage_aggregator.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1423280
+      },
+      "writtenOn": "2021-11-22T08:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2c14637_fb10002c",
       "range": {
         "startLine": 105,
         "startChar": 6,
