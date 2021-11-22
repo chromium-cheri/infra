@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc42587_1fb0d699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-22T20:16:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005ea7ee_6573de4a",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-22T20:16:38Z",
+      "side": 1,
+      "message": "can we have the method like NewFloat64Observation for int64 also. I am ok to have as separate CL.",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992bec4b_13302b30",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-22T20:16:38Z",
+      "side": 1,
+      "message": "is it still used? or forgot to add call for this test?",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91c9b71_50dd2ac5",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-22T20:16:38Z",
+      "side": 1,
+      "message": "Do you still it. if not let drop it till we need it. Otherwise add function which TODO with refactoring.",
+      "revId": "ba7171917492e776c0fbc97928a08236027dba3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
