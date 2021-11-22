@@ -80,7 +80,7 @@ type RunArgs struct {
 //     }
 //   }()
 //
-type CloserFunc = func(context.Context, error)
+type CloserFunc = func(context.Context, error) error
 
 // NewMetric creates a new metric. Neither the action nor the closer function that NewMetrics returns will
 // ever be nil.
@@ -201,7 +201,7 @@ func ParseActionArgs(ctx context.Context, actionArgs []string, splitter string) 
 //    }()
 //  }
 //
-func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action) (*metrics.Action, func(context.Context, error)) {
+func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action) (*metrics.Action, func(context.Context, error) error) {
 	if m == nil {
 		return nil, nil
 	}
@@ -209,21 +209,23 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 	if err != nil {
 		log.Error(ctx, err.Error())
 	}
-	closer := func(ctx context.Context, e error) {
+	closer := func(ctx context.Context, e error) error {
 		if m == nil {
-			return
+			return nil
 		}
 		if a == nil {
-			return
+			return nil
 		}
 		// TODO(gregorynisbet): Consider strategies for multiple fail reasons.
 		if e != nil {
+			log.Debug(ctx, "failed with reason %q", e.Error())
 			a.FailReason = e.Error()
 		}
 		_, err := m.Update(ctx, a)
 		if err != nil {
 			log.Error(ctx, err.Error())
 		}
+		return err
 	}
 	return a, closer
 }
