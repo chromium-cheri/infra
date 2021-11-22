@@ -218,12 +218,16 @@ func createMetric(ctx context.Context, m metrics.Metrics, action *metrics.Action
 		}
 		// TODO(gregorynisbet): Consider strategies for multiple fail reasons.
 		if e != nil {
+			log.Debug(ctx, "action %q of kind %q failed with reason %q", action.Name, action.ActionKind, e.Error())
 			a.FailReason = e.Error()
+		} else {
+			log.Debug(ctx, "action %q or kind %q was successful", action.Name, action.ActionKind)
 		}
 		_, err := m.Update(ctx, a)
 		if err != nil {
-			log.Error(ctx, err.Error())
+			log.Error(ctx, "action %q had error during upload: %s", action.Name, err.Error())
 		}
+		return
 	}
 	return a, closer
 }
