@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda00246_98089b41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-23T19:24:48Z",
+      "side": 1,
+      "message": "Rollercoaster continues. We\u0027ll use the lsb verification _after_ cache hit determination as it\u0027s still useful.",
+      "revId": "9bf75392e6bd09397c18246835d871e3dbf7e2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7113e061_7150f7dc",
