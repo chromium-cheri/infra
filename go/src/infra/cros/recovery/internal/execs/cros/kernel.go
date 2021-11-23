@@ -80,13 +80,13 @@ func IsKernelPriorityChanged(ctx context.Context, resource string, a tlw.Access)
 	log.Debug(ctx, "Next kernel:%s , partition %d.", nextKernel.name, nextKernel.kernelPartition)
 	// Help function to read boot priority for kernel.
 	getKernelBootPriority := func(k *kernelInfo) (int, error) {
-		v, err := runCmd(fmt.Sprintf("cgpt show -n -i %d -P %s", k.kernelPartition, diskBlockResult))
-		if err != nil {
-			return 0, errors.Annotate(err, "kernel boot priority %q", k.name).Err()
+		v, rErr := runCmd(fmt.Sprintf("cgpt show -n -i %d -P %s", k.kernelPartition, diskBlockResult))
+		if rErr != nil {
+			return 0, errors.Annotate(rErr, "kernel boot priority %q", k.name).Err()
 		}
-		p, err := strconv.ParseInt(v, 10, 32)
-		if err != nil {
-			return 0, errors.Annotate(err, "kernel boot priority %q: parse %q", k.name, v).Err()
+		p, pErr := strconv.ParseInt(v, 10, 32)
+		if pErr != nil {
+			return 0, errors.Annotate(pErr, "kernel boot priority %q: parse %q", k.name, v).Err()
 		}
 		return int(p), nil
 	}

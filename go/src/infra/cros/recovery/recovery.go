@@ -40,8 +40,8 @@ const (
 //   - Load execution plan for required task with verification.
 //   - Send DUTs info to inventory.
 func Run(ctx context.Context, args *RunArgs) (err error) {
-	if err := args.verify(); err != nil {
-		return errors.Annotate(err, "run recovery: verify input").Err()
+	if vErr := args.verify(); vErr != nil {
+		return errors.Annotate(vErr, "run recovery: verify input").Err()
 	}
 	if args.Logger == nil {
 		args.Logger = logger.NewLogger()
