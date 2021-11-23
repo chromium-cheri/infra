@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8d40577_b334b947",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T22:36:28Z",
+      "side": 1,
+      "message": "You can actually remove the field from provisionState, it\u0027s not reused.",
+      "parentUuid": "fa4a78d9_e159b4d1",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 67
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cb83e40_58f43a25",
         "filename": "go/src/infra/cros/tlslib/provision_state.go",
         "patchSetId": 8
