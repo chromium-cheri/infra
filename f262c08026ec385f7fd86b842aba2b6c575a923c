@@ -39,6 +39,30 @@
       },
       "revId": "f262c08026ec385f7fd86b842aba2b6c575a923c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f85b95f_0ec026c4",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-23T09:09:22Z",
+      "side": 1,
+      "message": "Not sure about this. \n\nThis commit is about retrieving the value of a control form servod, and then comparing it with an expected value. So \u0027servo_get\u0027 captures only a part of the responsibility. The name should also include the word \u0027check\u0027 to convey the purpose of this verifier. \n\nPlease let me know how strongly you feel about using \u0027servo_get\u0027",
+      "parentUuid": "bc804273_0a3ac027",
+      "range": {
+        "startLine": 413,
+        "startChar": 18,
+        "endLine": 413,
+        "endChar": 44
+      },
+      "revId": "f262c08026ec385f7fd86b842aba2b6c575a923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
