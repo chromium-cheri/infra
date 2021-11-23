@@ -23,6 +23,7 @@ type provisionState struct {
 	dutName           string
 	imagePath         string
 	targetBuilderPath string
+	targetLsbHash     string
 	forceProvisionOs  bool
 	preventReboot     bool
 }
@@ -176,13 +177,12 @@ func (p *provisionState) provisionStateful(ctx context.Context) error {
 }
 
 func (p *provisionState) verifyOSProvision() error {
-	actualBuilderPath, err := getBuilderPath(p.c)
+	sourceLsbHash, err := runCmdOutput(p.c, "sha256sum /etc/lsb-release")
 	if err != nil {
-		return fmt.Errorf("verify OS provision: failed to get builder path, %s", err)
+		return fmt.Errorf("verify OS provision: failed to get /etc/lsb-release hash, %s", err)
 	}
-	if actualBuilderPath != p.targetBuilderPath {
-		return fmt.Errorf("verify OS provision: DUT is on builder path %s when expected builder path is %s",
-			actualBuilderPath, p.targetBuilderPath)
+	if sourceLsbHash != p.targetLsbHash {
+		return fmt.Errorf("verify OS provision: /etc/lsb-release hashes differ, found %s, %s was expected", sourceLsbHash, p.targetLsbHash)
 	}
 	return nil
 }
@@ -217,7 +217,12 @@ func (p *provisionState) installRoot(ctx context.Context, pi partitionInfo) erro
 	if err != nil {
 		return fmt.Errorf("install root: failed to get GS Cache URL, %s", err)
 	}
-	return runCmd(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+
+	err = runCmd(p.c, fmt.Sprintf(fetchUngzipConvertCmd, url, pi.inactiveRoot))
+	if err != nil {
+		return fmt.Errorf("install root: download and copy to Dut fs failed, %s", err)
+	}
+	return nil
 }
 
 const (
@@ -251,13 +256,35 @@ func (p *provisionState) installPartitions(ctx context.Context, pi partitionInfo
 }
 
 func (p *provisionState) postInstall(pi partitionInfo) error {
-	return runCmd(p.c, strings.Join([]string{
+
+	// Mount, get hash, unmount.
+	err := runCmd(p.c, strings.Join([]string{
 		"tmpmnt=$(mktemp -d)",
 		fmt.Sprintf("mount -o ro %s ${tmpmnt}", pi.inactiveRoot),
-		fmt.Sprintf("${tmpmnt}/postinst %s", pi.inactiveRoot),
+	}, " && "))
+	if err != nil {
+		return fmt.Errorf("postInstall: mounting rootfs to temp mount failed, %s", err)
+	}
+
+	targetLsbHash, err := runCmdOutput(p.c, "sha256sum ${tmpmnt}/etc/lsb-release")
+	if err != nil {
+		return fmt.Errorf("postInstall: getting md5 hash of /etc/lsb-release within tmp rootfs mount failed, %s", err)
+	}
+	p.targetLsbHash = targetLsbHash
+
+	err = runCmd(p.c, fmt.Sprintf("${tmpmnt}/postinst %s", pi.inactiveRoot))
+	if err != nil {
+		return fmt.Errorf("postInstall: running tmp/postinst failed, %s", err)
+	}
+
+	err = runCmd(p.c, strings.Join([]string{
 		"{ umount ${tmpmnt} || true; }",
 		"{ rmdir ${tmpmnt} || true; }",
 	}, " && "))
+	if err != nil {
+		return fmt.Errorf("postInstall: unmount and removal of temporary mount point failed, %s", err)
+	}
+	return nil
 }
 
 func (p *provisionState) revertStatefulInstall() {
