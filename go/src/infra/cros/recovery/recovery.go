@@ -66,7 +66,18 @@ func Run(ctx context.Context, args *RunArgs) (err error) {
 		step, ctx = build.StartStep(ctx, fmt.Sprintf("Start %s", args.TaskName))
 		defer func() { step.End(err) }()
 	}
-	if args.Metrics != nil {
+	if args.Metrics == nil {
+		// TODO(gregorynisbet): Remove this.
+		if true {
+			log.Info(ctx, "Info-level log: Metrics is nil")
+			log.Debug(ctx, "Debug-level log: Metrics is nil")
+		}
+	} else {
+		// TODO(gregorynisbet): Remove this.
+		if true {
+			log.Info(ctx, "Info-level log: Metrics is non-nil")
+			log.Debug(ctx, "Debug-level log: Metrics is non-nil")
+		}
 		start := time.Now()
 		// TODO(gregorynisbet): Create a helper function to make this more compact.
 		defer (func() {
