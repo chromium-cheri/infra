@@ -69,6 +69,24 @@
       "parentUuid": "c93cb0de_350faa13",
       "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1c2c5b_9e4140ef",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T19:07:51Z",
+      "side": 1,
+      "message": "Are we testing if metrics present or not? remove if conditions and add TODO to remove the logs. \n\nif we want fully independed block please create separate if condition for  metrics. and i think just info is good enough here.\n\n\n```\nif args.Metrics \u003d\u003d nil {\n       log.Info(ctx, \"Info-level log: Metrics is nil\")\n} else {\n       log.Info(ctx, \"Info-level log: Metrics is non-nil\")\n}\n\n```",
+      "parentUuid": "654bf2b0_46b4030c",
+      "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
