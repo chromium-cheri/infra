@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d85f08_7ea39f9f",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "nit: From ssh connection",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 54
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257795e2_406d6436",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "Create a constant + reuse?",
+      "range": {
+        "startLine": 449,
+        "startChar": 41,
+        "endLine": 449,
+        "endChar": 57
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d812a4e5_69f81aa2",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "Save this output earlier on?\nAlso use the `sourceLsbHash` field for it.",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 67
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb83e40_58f43a25",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "\"verify OS provision: \"",
+      "range": {
+        "startLine": 186,
+        "startChar": 20,
+        "endLine": 186,
+        "endChar": 21
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f6e49b_f5a18e54",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "\"target\", both are on the DUT.",
+      "range": {
+        "startLine": 186,
+        "startChar": 80,
+        "endLine": 186,
+        "endChar": 85
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6c4b0b_c0ac153c",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "join, ditto for others below",
+      "range": {
+        "startLine": 262,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 14
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4613d8_f1fd6642",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "prefix messages with \"postInstall: \"",
+      "range": {
+        "startLine": 264,
+        "startChar": 20,
+        "endLine": 264,
+        "endChar": 21
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6d0bfe_1a0acc0b",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-23T21:07:30Z",
+      "side": 1,
+      "message": "nit: sha256sum?",
+      "range": {
+        "startLine": 267,
+        "startChar": 42,
+        "endLine": 267,
+        "endChar": 48
+      },
+      "revId": "0e9e561d6a555c3c4d4209a4a1659d1dfe60ee05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
