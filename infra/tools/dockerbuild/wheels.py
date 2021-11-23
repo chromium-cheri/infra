@@ -161,7 +161,7 @@ from .builder import BuildDependencies
 _CFFI_DEPENDENCY = SourceOrPrebuilt(
     'cffi',
     '1.14.5',
-    patch_version='chromium.4',
+    patch_version='chromium.5',
     packaged=[],
 )
 
@@ -296,7 +296,7 @@ SPECS.update({
             pyversions=['py2', 'py3'],
             # patch_version is incremented to force a rebuild when fixes are
             # made to the build environment.
-            patch_version='chromium.4',
+            patch_version='chromium.5',
         ),
         SourceOrPrebuilt(
             'coverage',
