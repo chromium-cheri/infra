@@ -16,6 +16,40 @@
       "message": "Still testing, but maybe take a peek ahead of time.",
       "revId": "bc867245e8b8f14131c8c452d623d5dbd68ea7ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28509bfb_031ef097",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-23T17:29:21Z",
+      "side": 1,
+      "message": "Need to check err here.",
+      "revId": "bc867245e8b8f14131c8c452d623d5dbd68ea7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d6ea57_3aadc267",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-23T17:29:21Z",
+      "side": 1,
+      "message": ".targetLsbHash is a set member of p, no need for argument.",
+      "revId": "bc867245e8b8f14131c8c452d623d5dbd68ea7ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
