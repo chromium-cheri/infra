@@ -16,6 +16,57 @@
       "message": "Adding Greg if you want to give it a look over.",
       "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802c8091_9b40aa37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-11-23T21:47:05Z",
+      "side": 1,
+      "message": "Seems reasonable overall 😊.",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0034d5_3bbd1e40",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-11-23T21:47:05Z",
+      "side": 1,
+      "message": "Nit: Seems weird to me that the bulk of our sort logic is under \"default\" here. I\u0027d expect the default to be under \"\" (empty string) perhaps, but this will do the default even if orderBy is some garbage string, right?",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446f1bc0_d7043fcc",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-11-23T21:47:05Z",
+      "side": 1,
+      "message": "This dates[orderBy - 2] can be undefined here and sortSections expects a string for this arg.\n\nWhat\u0027s the logic behind orderBy - 2 anyway?",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
