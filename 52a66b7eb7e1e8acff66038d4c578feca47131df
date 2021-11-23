@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6a0d22_12e98be2",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-23T00:34:03Z",
+      "side": 1,
+      "message": "Done. https://chromium-review.googlesource.com/c/infra/infra/+/3297119",
+      "parentUuid": "839616aa_dca55135",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31fa53c_b84ddd84",
