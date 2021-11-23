@@ -87,6 +87,24 @@
       "parentUuid": "654bf2b0_46b4030c",
       "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9558372a_2f6fe0d9",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-23T20:08:13Z",
+      "side": 1,
+      "message": "I\u0027m making this more permanent instead of temporary logs. I found the issue, it\u0027s in the CL (https://chromium-review.googlesource.com/c/infra/infra/+/3299085/1).",
+      "parentUuid": "3a1c2c5b_9e4140ef",
+      "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
