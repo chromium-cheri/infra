@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d579f18_c65b2cbf",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e593f97_56f0935d",
+      "range": {
+        "startLine": 739,
+        "startChar": 7,
+        "endLine": 739,
+        "endChar": 31
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77a7a5f_6e1b608e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "I think the function can be easier.\n```\nfunc hasOnlySingleLine(ctx context.Context, s string) bool {\n        if s \u003d\u003d \"\" {\n\t       log.Debug(ctx, \"The string is empty\")\n\t       return false\n        }\n\tlines :\u003d strings.Split(s, \"\\n\")\n\tif len(lines) !\u003d 1 {\n\t       log.Debug(ctx, \"Found %d lines in the string.\", len(lines))\n\t       return false\n\t}\n\treturn true\n}\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed3a377_1a1c5b0e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e77a7a5f_6e1b608e",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30797758_69b0ba49",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a87bd08b_2e6ee362",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f53721c_f00757d3",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "i believe it always returns single line",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 131
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876f566f_cd7ed9b7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f53721c_f00757d3",
       "range": {
         "startLine": 254,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd9b876_75608952",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d0d471_d7700702",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 1
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6a99cf_429c320d",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a789c770_66181af4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6a99cf_429c320d",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76258d73_94517631",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "macAddressVerifyRegexp? Regex string to validate that MAC address is valid.",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 30
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb50eb1_7c62cfd2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76258d73_94517631",
       "range": {
         "startLine": 261,
         "startChar": 1,
@@ -208,6 +376,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebdb555_894804d9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265c1ada_6f712aa0",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 13
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93352cb7_0c3d5011",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92028dbc_131acae0",
+      "range": {
+        "startLine": 264,
+        "startChar": 14,
+        "endLine": 264,
+        "endChar": 47
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "545705ca_1dc9d21c",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "Sorry again. after talking with your i got that i was wrong and we need specify that is servo nic `ServoNICMacAddress`",
+      "range": {
+        "startLine": 267,
+        "startChar": 5,
+        "endLine": 267,
+        "endChar": 18
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5523e9_e6cecd2d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "545705ca_1dc9d21c",
       "range": {
         "startLine": 267,
         "startChar": 5,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110c1341_ea19266a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52edae25_15284dc9",
+      "range": {
+        "startLine": 269,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "298654ce_5a8ccc1d",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "please use Sprintf",
+      "range": {
+        "startLine": 274,
+        "startChar": 27,
+        "endLine": 274,
+        "endChar": 48
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db72b23_e990e35a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298654ce_5a8ccc1d",
       "range": {
         "startLine": 274,
         "startChar": 27,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e64427_b3895e7d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91fd8516_263b0223",
+      "range": {
+        "startLine": 286,
+        "startChar": 16,
+        "endLine": 286,
+        "endChar": 24
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4aab4df_848d0d65",
@@ -317,6 +629,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbc085a_a46b9fcb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4aab4df_848d0d65",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "301b4e0e_cf6835e4",
@@ -330,6 +660,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "remove as became part of above logic",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd5a81d_15707582",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "301b4e0e_cf6835e4",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -363,6 +717,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f5329d_9e160ff0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d85b8e8_8de53490",
+      "range": {
+        "startLine": 39,
+        "startChar": 29,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caee11c_2807250d",
@@ -376,6 +754,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "remove as became part of above logic",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2bcd34_31d08e0a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1caee11c_2807250d",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -409,6 +811,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62697697_933052b0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c986b29_5458f41e",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1833b058_a3515577",
@@ -422,6 +848,30 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "servo",
+      "range": {
+        "startLine": 49,
+        "startChar": 57,
+        "endLine": 49,
+        "endChar": 65
+      },
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b797ce_cfbb66a1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1833b058_a3515577",
       "range": {
         "startLine": 49,
         "startChar": 57,
@@ -449,6 +899,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d74573f_98bfc122",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb143ef9_894e6505",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18ecd1a_085f9494",
@@ -462,6 +930,24 @@
       "writtenOn": "2021-11-20T03:45:05Z",
       "side": 1,
       "message": "qq: do you think if make sense to extract main part of logic to somehwer as to update we again need to read the mac and then call update. Or just make exception and update it here if we see the difference?",
+      "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fb7133_fd16f6d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_nic_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-23T20:46:57Z",
+      "side": 1,
+      "message": "I think this is similar to audit_battery and audit_storage_space, in those two audit verifiers, we are updating the state inside the audit function. So I think in this case, the servoAuditNICMacAddress can include the update logic inside itself.",
+      "parentUuid": "c18ecd1a_085f9494",
       "revId": "31515992efeaf467be487aa1ff52e38d4c1fc499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
