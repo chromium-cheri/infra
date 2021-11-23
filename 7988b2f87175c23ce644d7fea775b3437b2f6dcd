@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e254b5_e81168fe",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T21:25:21Z",
+      "side": 1,
+      "message": "q: can we put logic here?\n```\nmetricAction.Observations \u003d append(\n\tmetricAction.Observations,\n\tmetrics.NewInt64Observation(\"restarts\", restartTally),\n\tmetrics.NewInt64Observation(\"forgiven_failures\", forgivenFailureTally),\n)\n```",
+      "revId": "7988b2f87175c23ce644d7fea775b3437b2f6dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
