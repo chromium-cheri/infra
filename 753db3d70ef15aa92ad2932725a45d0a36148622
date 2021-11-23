@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87fb646_eda05691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-23T17:43:06Z",
+      "side": 1,
+      "message": "The CL in question is a revert, but it was produced locally rather than through the Gerrit UI.",
+      "revId": "753db3d70ef15aa92ad2932725a45d0a36148622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
