@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c909210_dd73f1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:20:30Z",
+      "side": 1,
+      "message": "% commments",
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839616aa_dca55135",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:20:30Z",
+      "side": 1,
+      "message": "q: not really related to this CL but can we move metrics in if block of line 129 ?",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31fa53c_b84ddd84",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:20:30Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 221,
+        "startChar": 19,
+        "endLine": 221,
+        "endChar": 25
+      },
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0745edf6_b1c3d3aa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:20:30Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 224,
+        "startChar": 19,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8697b9_9ef781dd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:20:30Z",
+      "side": 1,
+      "message": "`Create metrics action %q: ....`",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 228,
+        "endChar": 25
+      },
+      "revId": "52a66b7eb7e1e8acff66038d4c578feca47131df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
