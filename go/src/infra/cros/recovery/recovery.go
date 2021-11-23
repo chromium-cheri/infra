@@ -39,7 +39,7 @@ const (
 //   - Collect DUTs info.
 //   - Load execution plan for required task with verification.
 //   - Send DUTs info to inventory.
-func Run(ctx context.Context, args *RunArgs) (err error) {
+func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	if err := args.verify(); err != nil {
 		return errors.Annotate(err, "run recovery: verify input").Err()
 	}

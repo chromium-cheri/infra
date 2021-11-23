@@ -149,8 +149,8 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 		}
 	}
 	log.Info(ctx, "Action %q: started.", actionName)
-	if err, ok := r.actionResultFromCache(actionName); ok {
-		if err == nil {
+	if aErr, ok := r.actionResultFromCache(actionName); ok {
+		if aErr == nil {
 			log.Info(ctx, "Action %q: pass (cached).", actionName)
 			// Return nil error so we can continue execution of next actions...
 			return nil
@@ -162,7 +162,7 @@ func (r *recoveryEngine) runAction(ctx context.Context, actionName string, enabl
 			// Return nil error so we can continue execution of next actions...
 			return nil
 		}
-		return errors.Annotate(err, "run action %q: (cached)", actionName).Err()
+		return errors.Annotate(aErr, "run action %q: (cached)", actionName).Err()
 	}
 	conditionName, err := r.runActionConditions(ctx, actionName)
 	if err != nil {

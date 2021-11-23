@@ -15,12 +15,13 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 	"infra/cros/recovery/internal/localtlw/ssh"
 	"infra/cros/recovery/internal/localtlw/xmlrpc"
 	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 	"infra/libs/sshpool"
+
+	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
 )
 
 const (
@@ -128,7 +129,7 @@ func (s *servod) Stop(ctx context.Context, pool *sshpool.Pool) error {
 }
 
 // Call performs execution commands by servod daemon by XMLRPC connection.
-func (s *servod) Call(ctx context.Context, pool *sshpool.Pool, req *tlw.CallServodRequest) (r *tlw.CallServodResponse, err error) {
+func (s *servod) Call(ctx context.Context, pool *sshpool.Pool, req *tlw.CallServodRequest) (r *tlw.CallServodResponse, cErr error) {
 	if s.proxy == nil {
 		p, err := newProxy(pool, s.host, s.port)
 		if err != nil {
