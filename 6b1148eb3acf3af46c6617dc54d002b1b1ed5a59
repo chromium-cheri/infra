@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4f02b6c_e980d219",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T21:44:37Z",
+      "side": 1,
+      "message": "it is better to split refactoring from the change for something. as easy to fin d the issue. If you not changing anything please split refactoring to separate CL.",
+      "parentUuid": "bd69668c_4887f61f",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9207440c_5d75b3e7",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 1
