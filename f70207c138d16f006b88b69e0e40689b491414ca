@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1fd987_9dec14b4",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-23T17:33:13Z",
+      "side": 1,
+      "message": "Yes. I have evidence from the linked bug that we are, somehow, only creating the top-level \"run plan\" bug in Karte, despite the fact that we are already have a call to Karte.CreateAction that runs at the end of every action.",
+      "parentUuid": "d96e16ad_c6411387",
+      "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93cb0de_350faa13",
