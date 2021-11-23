@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8eff4d6_09654f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "please rebase to ToT as I think some changes will be resolved.",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110edad6_f245ebff",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "why do  we need move it out?",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9207440c_5d75b3e7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "please add description.",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a028457c_232d29f4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "if serial provided but servo missed or vise-verso then we have an issue.\n\nuse servo means we provide both of them. in satlab we generate servo but in shivas it is not the case.",
+      "range": {
+        "startLine": 658,
+        "startChar": 16,
+        "endLine": 658,
+        "endChar": 53
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643cfef9_53f48ae6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "skipServoLessSteps()?",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 39
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c304694_2373a48a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-23T00:14:06Z",
+      "side": 1,
+      "message": "please split to separate lines fro readability",
+      "range": {
+        "startLine": 667,
+        "startChar": 1,
+        "endLine": 667,
+        "endChar": 129
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
