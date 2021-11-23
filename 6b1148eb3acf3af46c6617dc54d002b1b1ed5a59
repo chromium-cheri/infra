@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd69668c_4887f61f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-23T19:30:02Z",
+      "side": 1,
+      "message": "Notice there are several if else blocks for servo related arg validation where as other args are just within one if block. Refactor servo related args into another function for readability and maintainability.",
+      "parentUuid": "110edad6_f245ebff",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9207440c_5d75b3e7",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2021-11-23T00:14:06Z",
       "side": 1,
       "message": "please add description.",
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794c64ba_a7c0733c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-23T19:30:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9207440c_5d75b3e7",
       "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,30 @@
       "writtenOn": "2021-11-23T00:14:06Z",
       "side": 1,
       "message": "if serial provided but servo missed or vise-verso then we have an issue.\n\nuse servo means we provide both of them. in satlab we generate servo but in shivas it is not the case.",
+      "range": {
+        "startLine": 658,
+        "startChar": 16,
+        "endLine": 658,
+        "endChar": 53
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82182f7e_85c40969",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-23T19:30:02Z",
+      "side": 1,
+      "message": "I will update it to require both servoSerial and servo. \nIf only one of them is defined error will be raised. \nIf both are not defined, it will go through with servoless configuration.",
+      "parentUuid": "a028457c_232d29f4",
       "range": {
         "startLine": 658,
         "startChar": 16,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06044a3_0ec62b25",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-23T19:30:02Z",
+      "side": 1,
+      "message": "updateServolessRequiredArgs()?",
+      "parentUuid": "643cfef9_53f48ae6",
+      "range": {
+        "startLine": 665,
+        "startChar": 17,
+        "endLine": 665,
+        "endChar": 39
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c304694_2373a48a",
@@ -128,6 +212,30 @@
       "writtenOn": "2021-11-23T00:14:06Z",
       "side": 1,
       "message": "please split to separate lines fro readability",
+      "range": {
+        "startLine": 667,
+        "startChar": 1,
+        "endLine": 667,
+        "endChar": 129
+      },
+      "revId": "6b1148eb3acf3af46c6617dc54d002b1b1ed5a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4669b852_c52fbbcb",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-23T19:30:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c304694_2373a48a",
       "range": {
         "startLine": 667,
         "startChar": 1,
