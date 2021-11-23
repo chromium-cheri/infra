@@ -416,7 +416,8 @@
     "cmd": [
       "vpython",
       "-u",
-      "[CACHE]/infra_gclient_with_go/infra/build/build.py"
+      "[CACHE]/infra_gclient_with_go/infra/build/build.py",
+      "--dry-run"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go/infra/go/src/infra",
     "env": {
