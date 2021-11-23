@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96e16ad_c6411387",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-23T02:47:44Z",
+      "side": 1,
+      "message": "Is the purpose of this change to diagnose remote build? Trying to understand why can\u0027t we build and test locally?",
+      "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93cb0de_350faa13",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-11-23T02:47:44Z",
+      "side": 1,
+      "message": "Why do we need this if block here?",
+      "revId": "f70207c138d16f006b88b69e0e40689b491414ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
