@@ -237,7 +237,9 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
-
+	if !c.isUsingServo() {
+		c.updateServolessRequiredArgs()
+	}
 	c.updateDeployActions()
 
 	// Update the UFS database if enabled.
@@ -278,23 +280,11 @@ func (c addDUT) validateArgs() error {
 		if c.asset == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need asset ID to create a DUT")
 		}
-		if c.servo != "" {
-			// If the servo is not servo V3. Then servo serial is needed
-			host, _, err := parseServoHostnamePort(c.servo)
-			if err != nil {
-				return err
-			}
-			if !ufsUtil.ServoV3HostnameRegex.MatchString(host) && c.servoSerial == "" {
-				return cmdlib.NewQuietUsageError(c.Flags, "Cannot skip servo serial. Not a servo V3 device.")
-			}
-		} else if c.servoSerial != "" || c.servoSetupType != "" || c.servoDockerContainerName != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\nProvided extra servo details when servo hostname is not provided."))
+
+		if servoErr := c.validateServoArgs(); servoErr != nil {
+			return servoErr
 		}
-		if c.servoSetupType != "" {
-			if _, ok := chromeosLab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)]; !ok {
-				return cmdlib.NewQuietUsageError(c.Flags, "Invalid servo setup %s", c.servoSetupType)
-			}
-		}
+
 		if (c.rpm != "" && c.rpmOutlet == "") || (c.rpm == "" && c.rpmOutlet != "") {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need both rpm and its outlet. %s:%s is invalid", c.rpm, c.rpmOutlet)
 		}
@@ -641,4 +631,44 @@ func (c *addDUT) updateAssetToUFS(ctx context.Context, ic ufsAPI.FleetClient, as
 		UpdateMask: mask,
 	})
 	return err
+}
+
+func (c *addDUT) validateServoArgs() error {
+	if c.servo != "" {
+		// If the servo is not servo V3. Then servo serial is needed
+		host, _, err := parseServoHostnamePort(c.servo)
+		if err != nil {
+			return err
+		}
+		if !ufsUtil.ServoV3HostnameRegex.MatchString(host) && c.servoSerial == "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Cannot skip servo serial. Not a servo V3 device.")
+		}
+	} else if c.servoSerial != "" || c.servoSetupType != "" || c.servoDockerContainerName != "" {
+		return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\nProvided extra servo details when servo hostname is not provided."))
+	}
+	if c.servoSetupType != "" {
+		if _, ok := chromeosLab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)]; !ok {
+			return cmdlib.NewQuietUsageError(c.Flags, "Invalid servo setup %s", c.servoSetupType)
+		}
+	}
+	return nil
+}
+
+// isUsingServo returns true if both servo and servoSerial are defined
+func (c *addDUT) isUsingServo() bool {
+	isUsingServo := c.servoSerial != "" && c.servo != ""
+	if !isUsingServo {
+		fmt.Printf("Info - It's not using servo since servo and servoSerial args are not defined\n")
+	}
+	return isUsingServo
+}
+
+//updateServolessRequireArgs force servoless related args to be in compliance
+func (c *addDUT) updateServolessRequiredArgs() {
+	fmt.Printf("Info -Forcing settings to be in compliance with servoless")
+	fmt.Printf("Info -skip-download-image==true, skip-install-fw==true, skip-install-os==true, skip-recovery-mode==true\n")
+	c.deploySkipDownloadImage = true
+	c.deploySkipInstallFirmware = true
+	c.deploySkipInstallOS = true
+	c.deploySkipRecoveryMode = true
 }
