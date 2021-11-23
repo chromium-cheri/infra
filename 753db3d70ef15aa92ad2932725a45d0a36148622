@@ -33,6 +33,24 @@
       "message": "Can you add a link to the original CL?",
       "revId": "753db3d70ef15aa92ad2932725a45d0a36148622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858f2639_d1f1f812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-23T17:55:09Z",
+      "side": 1,
+      "message": "Original CL: https://chromium-review.googlesource.com/c/infra/infra/+/3290665",
+      "parentUuid": "d52140ed_42f0b6d9",
+      "revId": "753db3d70ef15aa92ad2932725a45d0a36148622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
