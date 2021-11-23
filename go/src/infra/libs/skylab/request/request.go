@@ -63,6 +63,7 @@ type Args struct {
 	Experiments []string
 	// The Gerrit Changes associated with the test_runner invocation.
 	GerritChanges []*buildbucket_pb.GerritChange
+	Critical      buildbucket_pb.Trinary
 }
 
 // MessagePayload contains the information for Pubsub subscribers.
@@ -119,6 +120,7 @@ func (a *Args) NewBBRequest(b *buildbucket_pb.BuilderID) (*buildbucket_pb.Schedu
 		Swarming: &buildbucket_pb.ScheduleBuildRequest_Swarming{
 			ParentRunId: a.ParentTaskID,
 		},
+		Critical: a.Critical,
 	}
 	if a.StatusTopic != "" {
 		br.Notify = &buildbucket_pb.NotificationConfig{

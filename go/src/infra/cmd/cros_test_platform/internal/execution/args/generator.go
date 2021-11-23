@@ -160,6 +160,13 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
 	}
 
+	var crit bbpb.Trinary
+	if g.Params.GetCritical().GetValue() == false {
+		crit = bbpb.Trinary_NO
+	} else if g.Params.GetCritical().GetValue() == true {
+		crit = bbpb.Trinary_YES
+	}
+
 	return request.Args{
 		Cmd:                              *cmd,
 		SchedulableLabels:                labels,
@@ -176,6 +183,7 @@ func (g *Generator) GenerateArgs(ctx context.Context) (request.Args, error) {
 		Timeout:                          timeout,
 		Experiments:                      g.Experiments,
 		GerritChanges:                    g.GerritChanges,
+		Critical:                         crit,
 	}, nil
 
 }
