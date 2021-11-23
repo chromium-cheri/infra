@@ -7,12 +7,10 @@ package tlslib
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"log"
 	"os"
-	"regexp"
 	"strings"
 	"time"
 
@@ -106,9 +104,16 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 	default:
 	}
 
-	if p.shouldProvisionOS() {
+	// Fetch the root image now, this allows us to validate the version (from /etc/lsb-release) so we
+	// can skip provisioning if the dut's provisioned image is identical to the requested.
+	rootfsTempFile, err := p.shouldProvisionOS(ctx)
+	p.rootfsTempFile = rootfsTempFile
+	defer os.Remove(rootfsTempFile.Name())
+
+	if rootfsTempFile != nil {
 		t := time.Now()
-		if err := p.provisionOS(ctx); err != nil {
+		err = p.provisionOS(ctx)
+		if err != nil {
 			setError(newOperationError(
 				codes.Aborted,
 				fmt.Sprintf("provision: failed to provision OS, %s", err),
@@ -177,7 +182,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 
 		if !req.PreventReboot {
 			t = time.Now()
-			if err := p.verifyOSProvision(); err != nil {
+			if err := p.verifyOSProvision(p.targetLsbHash); err != nil {
 				setError(newOperationError(
 					codes.Aborted,
 					fmt.Sprintf("provision: failed to verify OS provision, %s", err),
@@ -223,7 +228,7 @@ func (s *Server) provision(req *tls.ProvisionDutRequest, opName string) {
 		}
 		log.Printf("provision: time to provision stateful took %v", time.Since(t))
 	} else {
-		log.Printf("provision: Operation=%s skipped as DUT is already on builder path %s", opName, p.targetBuilderPath)
+		log.Printf("provision: Operation=%s skipped as DUT is already provisioned %s", opName, p.targetLsbHash)
 	}
 
 	// Provision DLCs.
@@ -427,21 +432,14 @@ func runLabMachineAutoReboot(c *ssh.Client) {
 	}
 }
 
-var reBuilderPath = regexp.MustCompile(`CHROMEOS_RELEASE_BUILDER_PATH=(.*)`)
-
-func getBuilderPath(c *ssh.Client) (string, error) {
-	// Read the /etc/lsb-release file.
-	lsbRelease, err := runCmdOutput(c, "cat /etc/lsb-release")
+func getLsbHash(c *ssh.Client) (string, error) {
+	// Read the /etc/lsb-release file from a running dut.
+	lsbHash, err := runCmdOutput(c, "md5sum /etc/lsb-release")
 	if err != nil {
-		return "", fmt.Errorf("get builder path: %s", err)
+		return "", fmt.Errorf("get /etc/lsb-release hash failed: %s", err)
 	}
 
-	// Find the os version within the /etc/lsb-release file.
-	match := reBuilderPath.FindStringSubmatch(lsbRelease)
-	if match == nil {
-		return "", errors.New("get builder path: no builder path found in lsb-release")
-	}
-	return match[1], nil
+	return lsbHash, nil
 }
 
 func isStatefulCorrupt(c *ssh.Client) bool {
