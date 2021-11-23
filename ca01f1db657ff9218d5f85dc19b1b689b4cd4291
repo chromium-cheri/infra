@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1365928d_62377012",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-23T20:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664772e2_d1a95870",
+      "revId": "ca01f1db657ff9218d5f85dc19b1b689b4cd4291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18649684_09b7ceb8",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-23T20:41:40Z",
       "side": 1,
       "message": "No longer does this original mesasge is ok.",
+      "revId": "ca01f1db657ff9218d5f85dc19b1b689b4cd4291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c17cc56_283b12e0",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-23T20:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18649684_09b7ceb8",
       "revId": "ca01f1db657ff9218d5f85dc19b1b689b4cd4291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
