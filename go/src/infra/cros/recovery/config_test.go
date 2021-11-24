@@ -43,3 +43,25 @@ func TestLabstationDeployConfig(t *testing.T) {
 		t.Errorf("default config is empty")
 	}
 }
+
+func TestCrosRepairConfig(t *testing.T) {
+	ctx := context.Background()
+	p, err := loader.LoadConfiguration(ctx, CrosRepairConfig())
+	if err != nil {
+		t.Errorf("expected to pass by failed with error: %s", err)
+	}
+	if p == nil {
+		t.Errorf("default config is empty")
+	}
+}
+
+func TestCrosDeployConfig(t *testing.T) {
+	ctx := context.Background()
+	p, err := loader.LoadConfiguration(ctx, CrosDeployConfig())
+	if err != nil {
+		t.Errorf("expected to pass by failed with error: %s", err)
+	}
+	if p == nil {
+		t.Errorf("default config is empty")
+	}
+}
