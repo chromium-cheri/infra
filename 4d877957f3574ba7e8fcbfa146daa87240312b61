@@ -16,6 +16,23 @@
       "message": "Add --dry-run for ./build.sh\n\nIt\u0027s hard to detect if we are in a try-job environment, so post build script still can\u0027t fix the problem.\n\nDo I need a seperate CL to update recipe before adding codesign config? Looks like it doesn\u0027t work in same CL.",
       "revId": "4d877957f3574ba7e8fcbfa146daa87240312b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d35fb3_eea73513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-24T01:52:30Z",
+      "side": 1,
+      "message": "fix CQ?",
+      "revId": "4d877957f3574ba7e8fcbfa146daa87240312b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
