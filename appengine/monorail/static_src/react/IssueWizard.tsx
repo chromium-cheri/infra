@@ -8,7 +8,8 @@ import ReactDOM from 'react-dom';
 import styles from './IssueWizard.css';
 import DotMobileStepper from './issue-wizard/DotMobileStepper.tsx';
 import LandingStep from './issue-wizard/LandingStep.tsx';
-import DetailsStep from './issue-wizard/DetailsStep.tsx'
+import DetailsStep from './issue-wizard/DetailsStep.tsx';
+import {prpcClient} from 'prpc-client-instance.js';
 
 /**
  * Base component for the issue filing wizard, wrapper for other components.
@@ -27,6 +28,11 @@ export function IssueWizard(): ReactElement {
       additionalComments: ''
     });
 
+  const oneLineSummary = textValues.oneLineSummary.trim();
+  const stepsToReproduce = textValues.stepsToReproduce.trim();
+  const describeProblem = textValues.describeProblem.trim();
+  const additionalComments = textValues.additionalComments.trim();;
+
   let nextEnabled;
   let page;
   if (activeStep === 0){
@@ -41,17 +47,38 @@ export function IssueWizard(): ReactElement {
     nextEnabled = checkExisting && userType && (category != '');
   } else if (activeStep === 1){
     page = <DetailsStep textValues={textValues} setTextValues={setTextValues} category={category}/>;
-    nextEnabled = (textValues.oneLineSummary.trim() !== '') &&
-                  (textValues.stepsToReproduce.trim() !== '') &&
-                  (textValues.describeProblem.trim() !== '');
+    nextEnabled = (oneLineSummary !== '') &&
+                  (stepsToReproduce !== '') &&
+                  (describeProblem !== '');
+  } else{
+    //temporary before conditional 3rd page is added
+    nextEnabled = true;
   }
+
+  const finalDescription =
+    "<b>Steps to Reproduce:</b> <br/>" + stepsToReproduce +
+    "<b>Problem Description:</b> <br/>" + describeProblem +
+    "<b>Additional Comments:</b> <br/>" + additionalComments;
+
+  const handleSubmit = async () => {
+    await prpcClient.call('monorail.v3.Issues', 'MakeIssue', {
+      parent: 'projects/chromium',
+      issue: {
+        summary: oneLineSummary,
+        status: {
+          status: 'Untriaged',
+        },
+      },
+      description: finalDescription,
+      });
+  };
 
   return (
     <>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins"></link>
       <div className={styles.container}>
         {page}
-        <DotMobileStepper nextEnabled={nextEnabled} activeStep={activeStep} setActiveStep={setActiveStep}/>
+        <DotMobileStepper nextEnabled={nextEnabled} activeStep={activeStep} setActiveStep={setActiveStep} handleSubmit={handleSubmit}/>
       </div>
     </>
   );
