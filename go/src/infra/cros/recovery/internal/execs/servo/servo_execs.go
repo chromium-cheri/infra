@@ -7,6 +7,7 @@ package servo
 import (
 	"context"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 
@@ -492,6 +493,79 @@ func servodHasExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 	return nil
 }
 
+const (
+	// The minimum SBU voltage required to successfully detect
+	// usb-device.
+	SbuThreshold = 2500.0
+)
+
+// servoCR50LowSBUExec verifies whether CR50 cannot be enumerated
+// because the voltage line is below a threshold (2500 mV).
+//
+// This verifier is conditioned on whether the value of servod control
+// 'dut_sbu_voltage_float_fault' is on or not.
+func servoCR50LowSBUExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	sbuValue, err := maximalAvgSbuValue(ctx, args)
+	if err != nil {
+		return errors.Reason("servo CR50 low sbu exec: could not compute the average SBU voltage value.").Err()
+	}
+	log.Debug(ctx, "Servo CR50 Low Sbu Exec: avg SBU value is %f", sbuValue)
+	if sbuValue > 1 && sbuValue < SbuThreshold {
+		return errors.Reason("servo CR50 low sbu exec: CR50 not detected due to low SBU voltage").Err()
+	}
+	return nil
+}
+
+const (
+	// This represents the number of times we will attempt to collect
+	// SBU voltage to calculate the average value
+	// _TOTAL_CHECK_SBU_VOLTAGE = 10
+	sbuVoltageTotalCheckCount = 10
+
+	// This represents the servod control 'SBU1 voltage level'.
+	servoDutSbu1Cmd = "servo_dut_sbu1_mv"
+
+	// This represents the servod control 'SBU2 voltage level'.
+	servoDutSbu2Cmd = "servo_dut_sbu2_mv"
+)
+
+// Determine the average SBU voltage for the servod control specified
+// in the parameter.
+func averageSbuValue(ctx context.Context, args *execs.RunArgs, sbuControl string) (float64, error) {
+	var sbuVal float64
+	readSuccessCount := 0
+	for i := 0; i < sbuVoltageTotalCheckCount; i++ {
+		if val, err := servodGetDouble(ctx, args, sbuControl); err == nil {
+			sbuVal += val
+			readSuccessCount += 1
+		}
+	}
+	if readSuccessCount == 0 {
+		return -1, errors.Reason("average sbu value: count not read %q even once, though this control is supported", sbuControl).Err()
+	}
+	return sbuVal / float64(readSuccessCount), nil
+}
+
+// Determine the larger of the average SBU voltages for the controls
+// 'servo_dut_sbu1_mv' and 'servo_dut_sbu2_mv'.
+func maximalAvgSbuValue(ctx context.Context, args *execs.RunArgs) (float64, error) {
+	if _, err := ServodCallHas(ctx, args, servoDutSbu1Cmd); err != nil {
+		log.Debug(ctx, "Maximal Average Sbu Value: control %q is not supported, returning -1", servoDutSbu1Cmd)
+		return -1, nil
+	}
+	s1, err := averageSbuValue(ctx, args, servoDutSbu1Cmd)
+	if err != nil {
+		return -1, errors.Annotate(err, "maximal average sbu value").Err()
+	}
+	s2, err := averageSbuValue(ctx, args, servoDutSbu2Cmd)
+	if err != nil {
+		return -1, errors.Annotate(err, "maximal average sbu value").Err()
+	}
+	maxVal := math.Max(s1, s2)
+	log.Debug(ctx, "Maximal Average Sbu Value: the max SBU voltage value is :%f", maxVal)
+	return maxVal, nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -507,4 +581,5 @@ func init() {
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 	execs.Register("servo_host_is_labstation", servoHostIsLabstationExec)
 	execs.Register("servod_has", servodHasExec)
+	execs.Register("servo_cr50_low_sbu", servoCR50LowSBUExec)
 }
