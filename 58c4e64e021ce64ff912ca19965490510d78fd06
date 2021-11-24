@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488f04f4_30a97c68",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-24T22:27:16Z",
+      "side": 1,
+      "message": "Currently the only option is to wait for the next run. In the next CL we change that interval to 15 minutes.",
+      "parentUuid": "81e6e14e_315ee017",
+      "revId": "58c4e64e021ce64ff912ca19965490510d78fd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d2c7c1_926b023e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-24T06:32:34Z",
       "side": 1,
       "message": "nit: spelling",
+      "range": {
+        "startLine": 192,
+        "startChar": 31,
+        "endLine": 192,
+        "endChar": 41
+      },
+      "revId": "58c4e64e021ce64ff912ca19965490510d78fd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249ddcb7_7a86d7ec",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-24T22:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d2c7c1_926b023e",
       "range": {
         "startLine": 192,
         "startChar": 31,
