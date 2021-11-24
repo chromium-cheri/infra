@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd6873f_c677c155",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-24T02:55:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e6f73a_db35d869",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab972fcd_63bd4668",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f26c593_e9dbbf62",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-24T02:55:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab972fcd_63bd4668",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 262,
+        "endChar": 22
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ecbf39_13c6439d",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-24T01:21:44Z",
       "side": 1,
       "message": "sha256sum",
+      "range": {
+        "startLine": 271,
+        "startChar": 42,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898ee4c8_e7f75c35",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-24T02:55:52Z",
+      "side": 1,
+      "message": "Gah. I thought I searched for md5...",
+      "parentUuid": "e9ecbf39_13c6439d",
       "range": {
         "startLine": 271,
         "startChar": 42,
