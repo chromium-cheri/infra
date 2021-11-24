@@ -99,6 +99,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2b9a7ec_6ab93d45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-24T03:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a74a880_07da729c",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "cb996b21f4fe6ae909d73e1f83edc97054244ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4d74e9_3da0a4ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-24T03:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cabc55fe_52475f6a",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "cb996b21f4fe6ae909d73e1f83edc97054244ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e945475_fb9737b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -150,6 +198,30 @@
       "writtenOn": "2021-11-24T03:03:19Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "dc99ddd3_b99b7606",
+      "range": {
+        "startLine": 269,
+        "startChar": 40,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "cb996b21f4fe6ae909d73e1f83edc97054244ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2611364_8c904ab8",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-24T03:04:53Z",
+      "side": 1,
+      "message": "fix by https://chromium-review.googlesource.com/c/infra/infra/+/3299395",
       "parentUuid": "dc99ddd3_b99b7606",
       "range": {
         "startLine": 269,
