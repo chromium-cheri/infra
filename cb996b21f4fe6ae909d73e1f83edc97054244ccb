@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e945475_fb9737b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T02:49:29Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "cb996b21f4fe6ae909d73e1f83edc97054244ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc99ddd3_b99b7606",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T02:49:29Z",
+      "side": 1,
+      "message": "Please remove the extra space.",
+      "range": {
+        "startLine": 269,
+        "startChar": 40,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "cb996b21f4fe6ae909d73e1f83edc97054244ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
