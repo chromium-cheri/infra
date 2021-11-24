@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e6f73a_db35d869",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-24T01:21:44Z",
+      "side": 1,
+      "message": "sha256sum",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab972fcd_63bd4668",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-24T01:21:44Z",
+      "side": 1,
+      "message": "This variable isn\u0027t shared between the runs.\n\nLocal testing failed because of this.\nPlease fix before we can land this.",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 262,
+        "endChar": 22
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ecbf39_13c6439d",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-24T01:21:44Z",
+      "side": 1,
+      "message": "sha256sum",
+      "range": {
+        "startLine": 271,
+        "startChar": 42,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "3c1b37439d035a141327f4c1363bc6cc27c716f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
