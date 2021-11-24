@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ed180c_4947d996",
+        "filename": "go/src/infra/appengine/weetbix/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-24T00:43:25Z",
+      "side": 1,
+      "message": "As discussed previously, getting the re-clustering progress here is actually not correct, as we should get the progress before the analysis runs. This is addressed in the next CL.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "bb4543ea8270bbec2bacec20f5aa74a453e37f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
