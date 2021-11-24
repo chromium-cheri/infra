@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818325b0_d0a39b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "LGTM % comments.",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416868e6_b8b853bb",
+        "filename": "go/src/infra/cros/recovery/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "Consider using text/template. https://pkg.go.dev/text/template",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c45e0d_079b2822",
+        "filename": "go/src/infra/cros/recovery/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "same",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c7ca6c_cdbdb97b",
+        "filename": "go/src/infra/cros/recovery/config_cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "same",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fd650d_fb00f064",
+        "filename": "go/src/infra/cros/recovery/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "Please comment this test. We\u0027ll need it if we refactor the tests in the future.",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09bcd09_dd842688",
+        "filename": "go/src/infra/cros/recovery/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "Missing t.Parallel()",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8317d4_70be3b40",
+        "filename": "go/src/infra/cros/recovery/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "Please comment this test. We\u0027ll need it if we refactor the tests in the future.",
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02af402_d683ff59",
+        "filename": "go/src/infra/cros/recovery/config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-24T23:14:26Z",
+      "side": 1,
+      "message": "Missing t.Parallel()",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "991302410a50610ec3034ff1af1dcb416158f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
