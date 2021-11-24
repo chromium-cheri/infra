@@ -333,7 +333,7 @@ func (p *provisionState) installDLC(ctx context.Context, spec *tls.ProvisionDutR
 
 	dlcOutputSlotDir := path.Join(dlcOutputDir, string(slot))
 	dlcOutputImage := path.Join(dlcOutputSlotDir, dlcImage)
-	dlcCmd := fmt.Sprintf(`mkdir -p %[1]s && curl -v -# -C - --retry 3 --retry-delay 60 --output %[2]s %[3]s`,
+	dlcCmd := fmt.Sprintf(`mkdir -p %[1]s && curl -S -s -v -# -C - --retry 3 --retry-delay 60 --output %[2]s %[3]s`,
 		dlcOutputSlotDir, dlcOutputImage, url)
 	if err := runCmd(p.c, dlcCmd); err != nil {
 		return fmt.Errorf("provision DLC: failed to provision DLC %s, %s", dlcID, err)
