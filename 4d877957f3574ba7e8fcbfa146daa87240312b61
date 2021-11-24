@@ -33,6 +33,24 @@
       "message": "fix CQ?",
       "revId": "4d877957f3574ba7e8fcbfa146daa87240312b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebba10c_bf13b4cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-11-24T04:41:19Z",
+      "side": 1,
+      "message": "\u003e Do I need a seperate CL to update recipe before adding codesign config? Looks like they don\u0027t work together in a single CL.\n\nI have removed the codesign config.",
+      "parentUuid": "a1d35fb3_eea73513",
+      "revId": "4d877957f3574ba7e8fcbfa146daa87240312b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
