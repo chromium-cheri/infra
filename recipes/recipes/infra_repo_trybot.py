@@ -106,7 +106,7 @@ def RunSteps(api, go_version_variant):
     if is_build_change or is_deps_roll:
       api.python(
           'cipd - build packages',
-          co.path.join(patch_root, 'build', 'build.py'),
+          co.path.join(patch_root, 'build', 'build.py'), ['--dry-run'],
           venv=True)
       api.python(
           'cipd - test packages integrity',
