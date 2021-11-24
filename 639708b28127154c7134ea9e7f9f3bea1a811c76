@@ -16,6 +16,23 @@
       "message": "Otabek, I have tested this on a DUT for which the value of dut_sbu_voltage_float_fault is off. \n\nCan you kindly review this? \n\nIf you think this needs to be tested on DUTs where the value of this control is on, please let me know. ",
       "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04357801_78986ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-24T17:13:46Z",
+      "side": 1,
+      "message": "Just realized that I had not added Otabek, doing that now. \n\nCan you kindly review this? ",
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
