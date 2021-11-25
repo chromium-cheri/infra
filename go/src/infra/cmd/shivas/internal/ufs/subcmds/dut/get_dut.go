@@ -18,7 +18,6 @@ import (
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/libs/skylab/autotest/hostinfo"
-	inventoryclient "infra/libs/skylab/inventory/inventoryclient"
 
 	"infra/cmd/shivas/cmdhelp"
 	"infra/cmd/shivas/internal/ufs/subcmds/host"
@@ -121,7 +120,7 @@ func (c *getDut) innerRun(a subcommands.Application, args []string, env subcomma
 	})
 
 	if c.wantHostInfoStore {
-		return c.getHostInfoStore(ctx, hc, e.InventoryService, e.AdminService, args)
+		return c.getHostInfoStore(ctx, hc, ic, e.UnifiedFleetService, e.AdminService, args)
 	}
 
 	emit := !utils.NoEmitMode(c.outputFlags.NoEmit())
@@ -139,7 +138,8 @@ func (c *getDut) innerRun(a subcommands.Application, args []string, env subcomma
 		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
 }
 
-func (c *getDut) getHostInfoStore(ctx context.Context, hc *http.Client, inventoryService string, adminService string, hostnames []string) error {
+// getHostInfoStore gets the host-info-store file content from the ufsAPT.FleetClient and print it out.
+func (c *getDut) getHostInfoStore(ctx context.Context, hc *http.Client, ic ufsAPI.FleetClient, unifiedFleetService string, adminService string, hostnames []string) error {
 	invWithSVClient := fleet.NewInventoryPRPCClient(
 		&prpc.Client{
 			C:       hc,
@@ -147,14 +147,7 @@ func (c *getDut) getHostInfoStore(ctx context.Context, hc *http.Client, inventor
 			Options: site.DefaultPRPCOptions,
 		},
 	)
-
-	invC := inventoryclient.NewInventoryClient(
-		hc,
-		inventoryService,
-		nil,
-	)
-
-	g := hostinfo.NewGetter(invC, invWithSVClient)
+	g := hostinfo.NewGetter(ic, invWithSVClient)
 	for _, hostname := range hostnames {
 		contents, err := g.GetContentsForHostname(ctx, hostname)
 		if err != nil {
