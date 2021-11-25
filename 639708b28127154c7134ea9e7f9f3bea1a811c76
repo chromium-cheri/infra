@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc336c28_27e94318",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f491b3cc_000d4704",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 1
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9bef05_44429645",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52636d9_493e5f8e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9bef05_44429645",
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726239e0_0276b160",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-11-24T22:34:24Z",
       "side": 1,
       "message": "do we need this case? if that is less than SbuThreshold then we already can say we have issue.",
+      "range": {
+        "startLine": 513,
+        "startChar": 4,
+        "endLine": 513,
+        "endChar": 16
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2759f4_4672220c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done.\n\nThis was straight translation of Python code, and I assumed this was done for a reason.",
+      "parentUuid": "726239e0_0276b160",
       "range": {
         "startLine": 513,
         "startChar": 4,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58eb93a1_fa9b8d0c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c15d55_9f8660c4",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 31
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e3bd3e6_b3abf0f0",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-11-24T22:34:24Z",
       "side": 1,
       "message": "please move to servo_cr50.go",
+      "range": {
+        "startLine": 525,
+        "startChar": 1,
+        "endLine": 529,
+        "endChar": 38
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f58c50c_640a4fc3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3bd3e6_b3abf0f0",
       "range": {
         "startLine": 525,
         "startChar": 1,
@@ -161,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e01b2c_43d8ca18",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be088538_a0252975",
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb379b3_26d49a08",
@@ -174,6 +306,30 @@
       "writtenOn": "2021-11-24T22:34:24Z",
       "side": 1,
       "message": "please make it as param of the function so it will be flexible",
+      "range": {
+        "startLine": 537,
+        "startChar": 17,
+        "endLine": 537,
+        "endChar": 42
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4492e46_18d9d60b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb379b3_26d49a08",
       "range": {
         "startLine": 537,
         "startChar": 17,
@@ -207,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ecc97c_af483666",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done.\n\nIn python we just ignore if exception happens. But we will use the same denominator, so it looks like an incorrect computation in labpack. \n\nI will deal with through a separate bug.",
+      "parentUuid": "24aa4510_b8528ee2",
+      "range": {
+        "startLine": 538,
+        "startChar": 57,
+        "endLine": 538,
+        "endChar": 60
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8f23a23_cf942a24",
@@ -220,6 +400,24 @@
       "writtenOn": "2021-11-24T22:34:24Z",
       "side": 1,
       "message": "please move to servo_cr50.go",
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c3fecf_72360687",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f23a23_cf942a24",
       "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -247,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90bdfc1_167f21e9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87b1679_b37933b2",
+      "range": {
+        "startLine": 554,
+        "startChar": 13,
+        "endLine": 554,
+        "endChar": 16
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d564c299_a24534da",
@@ -260,6 +482,30 @@
       "writtenOn": "2021-11-24T22:34:24Z",
       "side": 1,
       "message": "for errors we do not use values so please return default value.",
+      "range": {
+        "startLine": 558,
+        "startChar": 9,
+        "endLine": 558,
+        "endChar": 11
+      },
+      "revId": "639708b28127154c7134ea9e7f9f3bea1a811c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc796e7_44d9ff89",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-25T00:47:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d564c299_a24534da",
       "range": {
         "startLine": 558,
         "startChar": 9,
