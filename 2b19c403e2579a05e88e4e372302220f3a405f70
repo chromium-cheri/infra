@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "494684d6_4677ea65",
+        "filename": "go/src/infra/cros/recovery/internal/engine/engine.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-25T00:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0675d1ca_9a7ab992",
+      "range": {
+        "startLine": 113,
+        "startChar": 97,
+        "endLine": 113,
+        "endChar": 100
+      },
+      "revId": "2b19c403e2579a05e88e4e372302220f3a405f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df33205_f45409d7",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-11-24T01:31:34Z",
       "side": 1,
       "message": "does import is shadow too?",
+      "revId": "2b19c403e2579a05e88e4e372302220f3a405f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb8439e_a6d844de",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-25T00:09:58Z",
+      "side": 1,
+      "message": "No. I think this is just an unindentend formatting change.",
+      "parentUuid": "7df33205_f45409d7",
       "revId": "2b19c403e2579a05e88e4e372302220f3a405f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96b2e3c_81c8e8da",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/servod/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-25T00:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3624d74d_c184daa9",
+      "range": {
+        "startLine": 132,
+        "startChar": 119,
+        "endLine": 132,
+        "endChar": 122
+      },
+      "revId": "2b19c403e2579a05e88e4e372302220f3a405f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b0de3b6_27a30949",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-24T01:31:34Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "2b19c403e2579a05e88e4e372302220f3a405f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0edf9bd_ce6adfa4",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-25T00:09:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b0de3b6_27a30949",
       "range": {
         "startLine": 42,
         "startChar": 46,
