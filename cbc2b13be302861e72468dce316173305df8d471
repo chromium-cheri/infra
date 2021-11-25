@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daaa3e81_4ab81f50",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "all description of the method need to be started from the name of the method",
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e49c96_b663a7f1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "//Determine/Determines/",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48a6dc2_86259808",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "not for this CL but probably we can create new interface like runner to call servo commands.",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 61
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677d216a_8e8faff6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please make it public.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72a1ad4_239edafe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please add check if checkCount is bigger than 0.",
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eca78fb_a7a7cd14",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please verify that value is not 0.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5cae1e_45d94527",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2785ef93_17ff3786",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "all description of the method need to be started from the name of the method",
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151620c1_57c461cb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please make it public",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fa4a21_4c066235",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please receive it as param from exec.",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 81
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c7223f_5fdb2038",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "`SBU voltage is below a threshold (2500 mV) blocking enumeration of CR50 component.`",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a27df4_bb568cec",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "what for it is here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc68373_ce919604",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:16:58Z",
+      "side": 1,
+      "message": "please move it up before the function.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "cbc2b13be302861e72468dce316173305df8d471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
