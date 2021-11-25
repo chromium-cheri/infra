@@ -16,6 +16,116 @@
       "message": "Otabek, this CL is for CR50 deep sleep check. Can you please review this? ",
       "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c39ee34_76a5a46d",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:26:42Z",
+      "side": 1,
+      "message": "if we just set `servo_is_sbu_voltage_issue` as exec_name i think we are good here. in python i checked both cases below and upper SBU voltage. Here as we checked low voltage then we can just check if it was detected or not? \n\nWe still can have exec for that in the code but i think we do not need it in the plan. We can talk about that.",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 30
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2132b2a0_6dc1def7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:26:42Z",
+      "side": 1,
+      "message": "\u003e \"threhold\" is a possible misspelling of \"threshold\".\n\nPlease fix.",
+      "parentUuid": "47772812_5de4e265",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ac24da_0896b98c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:26:42Z",
+      "side": 1,
+      "message": "```\nPease use condition to verify `dut_sbu_voltage_float_fault\u0027 for value `on` as servod can report about the issue.\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b471a4e_b076636b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:26:42Z",
+      "side": 1,
+      "message": "i see that you check the  voltage but how do you know that servod is not enumerated?\n\nI think we do not need this verifier.",
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e58e9d3_cdc5c776",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:26:42Z",
+      "side": 1,
+      "message": "servo_cr50_enumerated?\n\nDoes any test fail with wrong name or unknown exec function in the plan?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
