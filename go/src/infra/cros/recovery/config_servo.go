@@ -236,9 +236,9 @@ const servoRepairPlanBody = `
 		],
 		"conditions": [
 			"is_not_servo_v3",
-			"servo_type_c"
-		],
-		"exec_name":"sample_pass"
+			"servo_type_c",
+			"servo_is_sbu_voltage_issue"
+		]
 	},
 	"servo_cr50_console": {
 		"conditions": [
