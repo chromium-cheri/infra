@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73801786_e66d6dce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d71d39c_67980cd7",
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22fd0e7_a8e23604",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f40d29c_38dcf7f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22fd0e7_a8e23604",
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af2e517_f5eec283",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-11-25T01:14:55Z",
       "side": 1,
       "message": "Please include the command that you ran, but with hostnames redacted.\n\nFor example, something like the following.\n\n```\n./shivas get dut -host-info-store NAME_OF_DUT\n```",
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf43775b_50355f6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2af2e517_f5eec283",
       "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6bccd0_3d140278",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/get_dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bca12c_d134df9c",
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afc299d_e7110736",
@@ -116,6 +188,30 @@
       "writtenOn": "2021-11-25T01:14:55Z",
       "side": 1,
       "message": "Please group these imports together.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defacff9_14d87f7d",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4afc299d_e7110736",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -149,6 +245,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df832876_b148de2a",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f890260_cc3ccbb2",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba39a26e_78a92551",
@@ -162,6 +282,24 @@
       "writtenOn": "2021-11-25T01:14:55Z",
       "side": 1,
       "message": "Please document this function. (Again, sorry for not documenting it earlier when I wrote the test)",
+      "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8422014_27d293da",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-25T02:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba39a26e_78a92551",
       "revId": "a59c913f43fc07287257a13be0da880783f92dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
