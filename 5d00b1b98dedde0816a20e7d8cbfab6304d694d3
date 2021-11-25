@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b2a8c8_2748ac58",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:34:18Z",
+      "side": 1,
+      "message": "for proto please use GetDutV1() methods to read data from proto instance.",
+      "range": {
+        "startLine": 67,
+        "startChar": 22,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "5d00b1b98dedde0816a20e7d8cbfab6304d694d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8952ac8e_853cba8a",
+        "filename": "go/src/infra/libs/skylab/autotest/hostinfo/getter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-25T03:34:18Z",
+      "side": 1,
+      "message": "empty line",
+      "revId": "5d00b1b98dedde0816a20e7d8cbfab6304d694d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
