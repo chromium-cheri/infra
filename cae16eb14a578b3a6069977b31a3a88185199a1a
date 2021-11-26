@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74141c61_6eaed307",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-11-26T00:29:36Z",
+      "side": 1,
+      "message": "Add some context here: \"ignoring error so that the task will not be retried and no duplicate CL will be created.\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 66,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "cae16eb14a578b3a6069977b31a3a88185199a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
