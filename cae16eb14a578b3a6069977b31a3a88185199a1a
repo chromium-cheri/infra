@@ -22,6 +22,30 @@
       },
       "revId": "cae16eb14a578b3a6069977b31a3a88185199a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d9323a_8b435463",
+        "filename": "appengine/findit/findit_v2/handlers/async_action.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2021-11-26T00:50:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74141c61_6eaed307",
+      "range": {
+        "startLine": 71,
+        "startChar": 66,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "cae16eb14a578b3a6069977b31a3a88185199a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
