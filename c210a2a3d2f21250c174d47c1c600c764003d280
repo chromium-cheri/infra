@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15d5790_e2f88a08",
+        "filename": "build/build.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-29T20:05:58Z",
+      "side": 1,
+      "message": "Please replace this with `--signing-identity` which defaults to None (and means \"skip code signing\" or maybe using \"-\" as identity for adhoc signing). Production builders will pass \"--signing-identity CA3E238D9C8162786742E006724EF81277F8F837\" there.\n\nSigning identity is tied to the builder (or more specifically to the builder machine), it must not be hardcoded in *.yamls that are interpreted by multiple builders or used locally by developers to test stuff.\n\nThe problem of \"accidentally uploading unsigned code\" is the same as \"accidentally uploading broken or locally built package\" and it should be solved by CIPD ACLs and BCID attestations. \n\nMy proposal is to replace \"--dry-run\" with \"--signing-identity\" and replace \"codesign\" command line in YAML with something like:\n\n  codesign:\n    requirements: \u0027designated \u003d\u003e identifier \"org.chromium.infra.vpython\" and anchor trusted\u0027\n    \nThen add \"signing_identity\" recipe property to https://source.chromium.org/chromium/infra/infra/+/main:recipes/recipes/infra_continuous.py?q\u003dfile:recipes%2Finfra_continuous.py and populate it for production OSX builders in https://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/infra/config/subprojects/packagers.star\n\nSigning identity must be tied to the builder that does the signing, not to the package being signed.",
+      "range": {
+        "startLine": 1389,
+        "startChar": 2,
+        "endLine": 1394,
+        "endChar": 70
+      },
+      "revId": "c210a2a3d2f21250c174d47c1c600c764003d280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
