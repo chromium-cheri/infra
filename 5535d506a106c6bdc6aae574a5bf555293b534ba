@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e83e13_51b66e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-29T23:24:42Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "5535d506a106c6bdc6aae574a5bf555293b534ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d8ffa0_94c54b0a",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-29T23:24:42Z",
+      "side": 1,
+      "message": "ValuesStr",
+      "range": {
+        "startLine": 52,
+        "startChar": 38,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "5535d506a106c6bdc6aae574a5bf555293b534ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f78cafb_3c29ab3e",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-29T23:24:42Z",
+      "side": 1,
+      "message": "ValuesStr",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "5535d506a106c6bdc6aae574a5bf555293b534ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da428a9_2602231c",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-11-29T23:24:42Z",
+      "side": 1,
+      "message": "you could simplify it to:\n\nConvey(\"TestGetLabelNames\", t, func() {\n    daText :\u003d ...\n    da :\u003d parseDutAttribute(t, daText)\n    Convey(\"get label names from a normal DutAttribute\", func() {\n        got, err :\u003d GetLabelNames(\u0026da)\n        ...\n    }\n    Convey(\"get label names from a DutAttribute with no ID\", func() {\n        da.id \u003d \"\"\n        got, err :\u003d GetLabelNames(\u0026da)\n        ...\n    }\n}",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 5
+      },
+      "revId": "5535d506a106c6bdc6aae574a5bf555293b534ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
