@@ -74,6 +74,11 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
     path = path or self.m.path['cache'].join(named_cache)
     self.m.file.ensure_directory('ensure builder dir', path)
 
+    # This is to utilize named cache used by the first task slice in Swarming
+    # task.
+    self.m.file.write_raw('make builder cache non-empty',
+                          self.m.path['cache'].join('builder', 'anchor'), b'')
+
     # arm64 bots don't have this system python stuff
     if generate_env_with_system_python and (
         self.m.platform.arch == 'arm' and self.m.platform.bits == 64):
