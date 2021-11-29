@@ -116,13 +116,16 @@ func TestSpan(t *testing.T) {
 			})
 		})
 		Convey(`Create`, func() {
-			testCreate := func(bc *FailureAssociationRule) error {
+			testCreate := func(bc *FailureAssociationRule, user string) error {
 				_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
-					return Create(ctx, bc)
+					return Create(ctx, bc, user)
 				})
 				return err
 			}
 			r := NewRule(100).Build()
+			r.CreationUser = WeetbixSystem
+			r.LastUpdatedUser = WeetbixSystem
+
 			Convey(`Valid`, func() {
 				testExists := func(expectedRule *FailureAssociationRule) {
 					txn, cancel := span.ReadOnlyTransaction(ctx)
@@ -134,11 +137,11 @@ func TestSpan(t *testing.T) {
 
 					readRule := rules[0]
 					So(readRule.CreationTime, ShouldNotBeZeroValue)
-					So(readRule.LastUpdated, ShouldNotBeZeroValue)
-					So(readRule.LastUpdated, ShouldEqual, readRule.CreationTime)
+					So(readRule.LastUpdatedTime, ShouldNotBeZeroValue)
+					So(readRule.LastUpdatedTime, ShouldEqual, readRule.CreationTime)
 					// CreationTime and LastUpdated are set by implementation.
 					// Ignore their values when comparing to expected rules.
-					readRule.LastUpdated = expectedRule.LastUpdated
+					readRule.LastUpdatedTime = expectedRule.LastUpdatedTime
 					readRule.CreationTime = expectedRule.CreationTime
 					So(readRule, ShouldResemble, expectedRule)
 				}
@@ -146,7 +149,7 @@ func TestSpan(t *testing.T) {
 				Convey(`With Source Cluster`, func() {
 					So(r.SourceCluster.Algorithm, ShouldNotBeEmpty)
 					So(r.SourceCluster.ID, ShouldNotBeNil)
-					err := testCreate(r)
+					err := testCreate(r, WeetbixSystem)
 					So(err, ShouldBeNil)
 
 					testExists(r)
@@ -154,7 +157,9 @@ func TestSpan(t *testing.T) {
 				Convey(`Without Source Cluster`, func() {
 					// E.g. in case of a manually created rule.
 					r.SourceCluster = clustering.ClusterID{}
-					err := testCreate(r)
+					r.CreationUser = "user@google.com"
+					r.LastUpdatedUser = "user@google.com"
+					err := testCreate(r, "user@google.com")
 					So(err, ShouldBeNil)
 
 					testExists(r)
@@ -163,30 +168,34 @@ func TestSpan(t *testing.T) {
 			Convey(`With invalid Project`, func() {
 				Convey(`Missing`, func() {
 					r.Project = ""
-					err := testCreate(r)
+					err := testCreate(r, WeetbixSystem)
 					So(err, ShouldErrLike, "project must be valid")
 				})
 				Convey(`Invalid`, func() {
 					r.Project = "!"
-					err := testCreate(r)
+					err := testCreate(r, WeetbixSystem)
 					So(err, ShouldErrLike, "project must be valid")
 				})
 			})
 			Convey(`With invalid Rule Definition`, func() {
 				r.RuleDefinition = "invalid"
-				err := testCreate(r)
+				err := testCreate(r, WeetbixSystem)
 				So(err, ShouldErrLike, "rule definition is not valid")
 			})
 			Convey(`With invalid Bug`, func() {
 				r.Bug.System = ""
-				err := testCreate(r)
+				err := testCreate(r, WeetbixSystem)
 				So(err, ShouldErrLike, "bug is not valid")
 			})
 			Convey(`With invalid Source Cluster`, func() {
 				So(r.SourceCluster.ID, ShouldNotBeNil)
 				r.SourceCluster.Algorithm = ""
-				err := testCreate(r)
+				err := testCreate(r, WeetbixSystem)
 				So(err, ShouldErrLike, "source cluster ID is not valid")
+			})
+			Convey(`With invalid User`, func() {
+				err := testCreate(r, "")
+				So(err, ShouldErrLike, "user must be valid")
 			})
 		})
 	})

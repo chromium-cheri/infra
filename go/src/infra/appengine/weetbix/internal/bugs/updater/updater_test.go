@@ -151,8 +151,8 @@ func TestRun(t *testing.T) {
 				// Accept creation and last updated times, as set by Spanner.
 				So(rule.CreationTime, ShouldNotBeZeroValue)
 				expected.CreationTime = rule.CreationTime
-				So(rule.LastUpdated, ShouldNotBeZeroValue)
-				expected.LastUpdated = rule.LastUpdated
+				So(rule.LastUpdatedTime, ShouldNotBeZeroValue)
+				expected.LastUpdatedTime = rule.LastUpdatedTime
 
 				So(rule, ShouldResemble, expected)
 				So(len(f.Issues), ShouldEqual, 1)
@@ -264,11 +264,11 @@ func TestRun(t *testing.T) {
 				for _, r := range rs {
 					So(r.RuleID, ShouldNotBeEmpty)
 					So(r.CreationTime, ShouldNotBeZeroValue)
-					So(r.LastUpdated, ShouldNotBeZeroValue)
+					So(r.LastUpdatedTime, ShouldNotBeZeroValue)
 					// Accept whatever values the implementation has set.
 					r.RuleID = ""
 					r.CreationTime = time.Time{}
-					r.LastUpdated = time.Time{}
+					r.LastUpdatedTime = time.Time{}
 				}
 
 				So(rs, ShouldResemble, []*rules.FailureAssociationRule{
@@ -355,7 +355,7 @@ func TestRun(t *testing.T) {
 					runs.NewRun(0).
 						WithProject(project).
 						WithAlgorithmsVersion(algorithms.AlgorithmsVersion).
-						WithRulesVersion(rs[2].LastUpdated).
+						WithRulesVersion(rs[2].LastUpdatedTime).
 						WithCompletedProgress().Build(),
 				})
 				So(err, ShouldBeNil)

@@ -47,7 +47,7 @@ func TestRulesCache(t *testing.T) {
 				if e.IsActive {
 					a := ruleset.ActiveRulesSorted[actualRuleIndex]
 					So(a.RuleID, ShouldEqual, e.RuleID)
-					So(a.LastUpdated, ShouldEqual, e.LastUpdated)
+					So(a.LastUpdated, ShouldEqual, e.LastUpdatedTime)
 					// Technically actualRule.Expr.String() may not get us
 					// back the original rule if RuleDefinition didn't use
 					// normalised formatting. But for this test, we use

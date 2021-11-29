@@ -25,24 +25,24 @@ const testProject = "myproject"
 // RuleBuilder provides methods to build a failure asociation rule
 // for testing.
 type RuleBuilder struct {
-	uniqifier     int
-	project       string
-	active        bool
-	definition    string
-	creationTime  time.Time
-	lastUpdated   time.Time
-	sourceCluster clustering.ClusterID
+	uniqifier       int
+	project         string
+	active          bool
+	definition      string
+	creationTime    time.Time
+	lastUpdatedTime time.Time
+	sourceCluster   clustering.ClusterID
 }
 
 // NewRule starts building a new Rule.
 func NewRule(uniqifier int) *RuleBuilder {
 	return &RuleBuilder{
-		project:      testProject,
-		uniqifier:    uniqifier,
-		active:       true,
-		definition:   "reason LIKE \"%exit code 5%\" AND test LIKE \"tast.arc.%\"",
-		creationTime: time.Date(1900, 1, 2, 3, 4, 5, uniqifier, time.UTC),
-		lastUpdated:  time.Date(1900, 1, 2, 3, 4, 5, uniqifier, time.UTC),
+		project:         testProject,
+		uniqifier:       uniqifier,
+		active:          true,
+		definition:      "reason LIKE \"%exit code 5%\" AND test LIKE \"tast.arc.%\"",
+		creationTime:    time.Date(1900, 1, 2, 3, 4, 5, uniqifier, time.UTC),
+		lastUpdatedTime: time.Date(1900, 1, 2, 3, 4, 5, uniqifier, time.UTC),
 		sourceCluster: clustering.ClusterID{
 			Algorithm: fmt.Sprintf("clusteralg%v", uniqifier),
 			ID:        hex.EncodeToString([]byte(fmt.Sprintf("id%v", uniqifier))),
@@ -70,7 +70,7 @@ func (b *RuleBuilder) WithCreationTime(value time.Time) *RuleBuilder {
 
 // WithLastUpdated specifies the LastUpdated time on the rule.
 func (b *RuleBuilder) WithLastUpdated(lastUpdated time.Time) *RuleBuilder {
-	b.lastUpdated = lastUpdated
+	b.lastUpdatedTime = lastUpdated
 	return b
 }
 
@@ -90,14 +90,16 @@ func (b *RuleBuilder) WithSourceCluster(value clustering.ClusterID) *RuleBuilder
 func (b *RuleBuilder) Build() *FailureAssociationRule {
 	ruleIDBytes := sha256.Sum256([]byte(fmt.Sprintf("rule-id%v", b.uniqifier)))
 	return &FailureAssociationRule{
-		Project:        b.project,
-		RuleID:         hex.EncodeToString(ruleIDBytes[0:16]),
-		RuleDefinition: b.definition,
-		Bug:            bugs.BugID{System: "monorail", ID: fmt.Sprintf("chromium/%v", b.uniqifier)},
-		IsActive:       b.active,
-		CreationTime:   b.creationTime,
-		LastUpdated:    b.lastUpdated,
-		SourceCluster:  b.sourceCluster,
+		Project:         b.project,
+		RuleID:          hex.EncodeToString(ruleIDBytes[0:16]),
+		RuleDefinition:  b.definition,
+		Bug:             bugs.BugID{System: "monorail", ID: fmt.Sprintf("chromium/%v", b.uniqifier)},
+		IsActive:        b.active,
+		CreationTime:    b.creationTime,
+		CreationUser:    WeetbixSystem,
+		LastUpdatedTime: b.lastUpdatedTime,
+		LastUpdatedUser: "user@google.com",
+		SourceCluster:   b.sourceCluster,
 	}
 }
 
@@ -109,13 +111,15 @@ func SetRulesForTesting(ctx context.Context, rs []*FailureAssociationRule) error
 	_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 		for _, r := range rs {
 			ms := spanutil.InsertMap("FailureAssociationRules", map[string]interface{}{
-				"Project":        r.Project,
-				"RuleId":         r.RuleID,
-				"RuleDefinition": r.RuleDefinition,
-				"CreationTime":   r.CreationTime,
-				"LastUpdated":    r.LastUpdated,
-				"BugSystem":      r.Bug.System,
-				"BugID":          r.Bug.ID,
+				"Project":         r.Project,
+				"RuleId":          r.RuleID,
+				"RuleDefinition":  r.RuleDefinition,
+				"CreationTime":    r.CreationTime,
+				"CreationUser":    r.CreationUser,
+				"LastUpdated":     r.LastUpdatedTime,
+				"LastUpdatedUser": r.LastUpdatedUser,
+				"BugSystem":       r.Bug.System,
+				"BugID":           r.Bug.ID,
 				// IsActive uses the value 'NULL' to indicate false, and true to indicate true.
 				"IsActive":               spanner.NullBool{Bool: r.IsActive, Valid: r.IsActive},
 				"SourceClusterAlgorithm": r.SourceCluster.Algorithm,

@@ -36,7 +36,7 @@ func NewCachedRule(rule *rules.FailureAssociationRule) (*CachedRule, error) {
 	}
 	return &CachedRule{
 		RuleID:      rule.RuleID,
-		LastUpdated: rule.LastUpdated,
+		LastUpdated: rule.LastUpdatedTime,
 		Expr:        expr,
 	}, nil
 }
@@ -187,7 +187,7 @@ func cachedRulesFromDelta(existing []*CachedRule, delta []*rules.FailureAssociat
 	}
 	for _, d := range delta {
 		existing, ok := ruleByID[d.RuleID]
-		if ok && existing.LastUpdated == d.LastUpdated {
+		if ok && existing.LastUpdated == d.LastUpdatedTime {
 			// Rule was already known and has not changed, so move on.
 			// This saves parsing and recompiling rules which are unchanged.
 			continue

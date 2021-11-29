@@ -183,7 +183,7 @@ func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgres
 		// Only update the bug if re-clustering and analysis ran on the latest
 		// version of this failure association rule. This avoids bugs getting
 		// erroneous priority changes while impact information is incomplete.
-		if progress.ProgressToRulesVersion(r.LastUpdated) != runs.ProgressComplete {
+		if progress.ProgressToRulesVersion(r.LastUpdatedTime) != runs.ProgressComplete {
 			continue
 		}
 
@@ -272,7 +272,8 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.ClusterSummary)
 		SourceCluster:  cs.ClusterID,
 	}
 	create := func(ctx context.Context) error {
-		return rules.Create(ctx, r)
+		user := rules.WeetbixSystem
+		return rules.Create(ctx, r, user)
 	}
 	if _, err := span.ReadWriteTransaction(ctx, create); err != nil {
 		return false, errors.Annotate(err, "create bug cluster").Err()
