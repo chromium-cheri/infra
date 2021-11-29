@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4384e5_6889b8dd",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-29T21:32:24Z",
+      "side": 1,
+      "message": "Done.\n\nAs discussed, I have made \"servo_is_sbu_voltage_issue\" a condition, and if it is true, this action will return a failure. \n\nThis action is a complement to \"servo_cr50_low_sbu\" which verifies whether the SBU voltage is low or equal to a threshold. \n\nThe current action is conditioned on whether \"servo_is_sbu_voltage_issue\" is \"on\", and then it will return a failure. The only possible implication is that the voltage is higher than a threshold, because the other possible situations are covered by \"servo_cr50_low_sbu\".",
+      "parentUuid": "7c39ee34_76a5a46d",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 30
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2132b2a0_6dc1def7",
@@ -55,6 +79,30 @@
       "side": 1,
       "message": "\u003e \"threhold\" is a possible misspelling of \"threshold\".\n\nPlease fix.",
       "parentUuid": "47772812_5de4e265",
+      "range": {
+        "startLine": 34,
+        "startChar": 43,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c355e8d9_4edbf5f4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-29T21:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2132b2a0_6dc1def7",
       "range": {
         "startLine": 34,
         "startChar": 43,
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cda3aea_01e02d5d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-29T21:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ac24da_0896b98c",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b471a4e_b076636b",
@@ -105,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa7cc03_1dbc7505",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-29T21:32:24Z",
+      "side": 1,
+      "message": "As discussed in the in-person conversation, we will keep the exec as is, and will call it whenever needed in future. The current purpose is served by making changes to config in this CL.",
+      "parentUuid": "6b471a4e_b076636b",
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e58e9d3_cdc5c776",
@@ -118,6 +208,30 @@
       "writtenOn": "2021-11-25T03:26:42Z",
       "side": 1,
       "message": "servo_cr50_enumerated?\n\nDoes any test fail with wrong name or unknown exec function in the plan?",
+      "range": {
+        "startLine": 60,
+        "startChar": 17,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "fad23d876464f1db8066a3b5b85677b620eb6e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0609925a_91ea67ae",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_cr50_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-11-29T21:32:24Z",
+      "side": 1,
+      "message": "Done. Ensured that all the tests are passing.",
+      "parentUuid": "9e58e9d3_cdc5c776",
       "range": {
         "startLine": 60,
         "startChar": 17,
