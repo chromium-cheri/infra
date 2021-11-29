@@ -16,6 +16,24 @@
       "message": "There isn\u0027t any DLCs being provisioned in the commit logs btw.",
       "revId": "c90d7cee32084e225bcbc25becaef887694e243c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d4b861_8209d471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-11-29T17:54:24Z",
+      "side": 1,
+      "message": "Oh interesting, how many instances of \"curl -v -# -C\" are there, I\u0027ll go see if there\u0027s another one that needs updating. You\u0027re right the log is for stateful.",
+      "parentUuid": "52eca0fa_193a4b2e",
+      "revId": "c90d7cee32084e225bcbc25becaef887694e243c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
