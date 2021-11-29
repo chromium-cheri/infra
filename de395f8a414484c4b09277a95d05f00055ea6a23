@@ -16,6 +16,24 @@
       "message": "Does it make GAE2 defauklt and blocks from pushing to GAE1?",
       "revId": "de395f8a414484c4b09277a95d05f00055ea6a23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66511f0_039a2922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-11-29T18:23:44Z",
+      "side": 1,
+      "message": "No. It changes the default target to be \"build the GAEv2 application\" rather than \"run the GAEv1 application locally\". The old target is still available; it\u0027s just not the default anymore.",
+      "parentUuid": "a8db1e88_76f36efc",
+      "revId": "de395f8a414484c4b09277a95d05f00055ea6a23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
