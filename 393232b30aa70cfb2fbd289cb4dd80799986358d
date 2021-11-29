@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe23489_9706ba6b",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a62ca972_c7192b1c",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb0c1b2_31e64ff1",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2e44f6_8a9d10f5",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "It\u0027s a string of values. Renaming to valuesStr.",
+      "parentUuid": "bcb0c1b2_31e64ff1",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d751921_e9f935f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "how about simplifying this function to:\n\nfor _, p :\u003d range jsonPaths {\n    value, err :\u003d GetFlatConfigLabelValues(p, flatConfig)\n    if err \u003d\u003d nil \u0026\u0026 value !\u003d \"\" {\n        return formLabels(labelNames, value)\n    }\n}\n    \nreturn nil, errors.New(\"No supported config source found\")\n\n\ndef formLabels(...) {\n    if value \u003d\u003d \"\" {\n        return nil, errors.New(\"label value cannot be empty\")\n    }\n    var labels []string\n    for _, p :\u003d range labelNames {\n        if p \u003d\u003d \"\" {\n            continue\n        }\n\tlabels \u003d append(labels, fmt.Sprintf(\"%s:%s\", p, value))\n    }\n    if len(labels) \u003d\u003d 0 {\n        return nil, errors.New(\"no labels can be generated\")\n    }\n    return labels, nil\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc61731_b6555c49",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d751921_e9f935f4",
       "range": {
         "startLine": 52,
         "startChar": 1,
@@ -116,6 +188,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c19d8e_48d3eae0",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230febed_9872dbac",
+      "range": {
+        "startLine": 82,
+        "startChar": 35,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32616702_ec69f87a",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb1645e_bc893f91",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08b0fffb_73e2de82",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "return append([]string{name}, dutAttr.GetAliases()...), nil",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e4d0fb_ff954ee3",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b0fffb_73e2de82",
       "range": {
         "startLine": 84,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458bb2a2_2ca755ba",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2478a868_d105c6da",
+      "range": {
+        "startLine": 93,
+        "startChar": 39,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4325406_64136dc3",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "got \u003d\u003d nil (it should return nil with failures, not []string(nil), if not the function needs to be changed)",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b8f8ca_f305f1bd",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "cmp.Diff seems to want []string(nil) as the nil value. I am simplifying it to\n\n```\nif got !\u003d nil {\n\tt.Errorf(\"The response is not nil: %s\", got)\n}\n```",
+      "parentUuid": "a4325406_64136dc3",
       "range": {
         "startLine": 95,
         "startChar": 5,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb8fcb3_15ef26fc",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a894d9_737b8bff",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 73
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e1d657_65d4bc24",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "failures",
+      "range": {
+        "startLine": 178,
+        "startChar": 39,
+        "endLine": 178,
+        "endChar": 43
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d95462_b9b50527",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11e1d657_65d4bc24",
       "range": {
         "startLine": 178,
         "startChar": 39,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae6ad71_561f9b4e",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f5843d_4b4274db",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 41
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f002dbd_1057c9f8",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "the response is not nil",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 73
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ebc71a_93a24611",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f002dbd_1057c9f8",
       "range": {
         "startLine": 181,
         "startChar": 13,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be33fc93_1a48e886",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78051788_00500cc1",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a91bf9_89457977",
@@ -313,6 +625,30 @@
       "writtenOn": "2021-11-20T01:09:16Z",
       "side": 1,
       "message": "same, goConvey is better",
+      "range": {
+        "startLine": 243,
+        "startChar": 5,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "393232b30aa70cfb2fbd289cb4dd80799986358d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc052c6_0e183b74",
+        "filename": "go/src/infra/libs/fleet/boxster/swarming/convert_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-11-29T20:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a91bf9_89457977",
       "range": {
         "startLine": 243,
         "startChar": 5,
