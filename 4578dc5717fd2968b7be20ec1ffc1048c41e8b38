@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf27b53_3ec1e6ca",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-30T23:29:30Z",
+      "side": 1,
+      "message": "nit:\nIf you use\n/**\n * comment\n */\nThen you will be able to see the class documentation when hovering on the class in most editors.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "4578dc5717fd2968b7be20ec1ffc1048c41e8b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a569c98_46ba7c1c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-30T23:29:30Z",
+      "side": 1,
+      "message": "I think a little edit icon (e.g. `\u003cmwc-icon\u003eedit\u003c/mwc-icon\u003e`) would look better. But that\u0027s up to you.",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 120
+      },
+      "revId": "4578dc5717fd2968b7be20ec1ffc1048c41e8b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461feb5e_2add08cf",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-30T23:29:30Z",
+      "side": 1,
+      "message": "I\u0027m surprised that this works.\nI thought we had to use `.bind` or arrow function to get around the binding issue.\nBut apparently the event handler ends up getting executed in the context of this class anyway.",
+      "range": {
+        "startLine": 110,
+        "startChar": 45,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "4578dc5717fd2968b7be20ec1ffc1048c41e8b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b15ee7_8252e91b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-11-30T23:29:30Z",
+      "side": 1,
+      "message": "is there a reason this function and `this.sendUpdate` is not using the async keyword?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "4578dc5717fd2968b7be20ec1ffc1048c41e8b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
