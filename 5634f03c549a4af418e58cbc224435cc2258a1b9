@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd0499b_c4e021b8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/get_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-30T00:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85c860fc_e31cd35b",
+      "range": {
+        "startLine": 142,
+        "startChar": 95,
+        "endLine": 142,
+        "endChar": 114
+      },
+      "revId": "5634f03c549a4af418e58cbc224435cc2258a1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f87f0ec0_82af5682",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-29T23:16:50Z",
       "side": 1,
       "message": "I think you could just initialize this client outside getHostInfoStore() and pass it in, instead of passing hc \u0026 a service host",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "5634f03c549a4af418e58cbc224435cc2258a1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82aa3b2_9457a5ca",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/get_dut.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-11-30T00:02:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f87f0ec0_82af5682",
       "range": {
         "startLine": 143,
         "startChar": 1,
