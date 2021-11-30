@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4992d0_417e78ab",
+        "filename": "build/build.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-11-30T07:21:33Z",
+      "side": 1,
+      "message": "(... pkg_vars, sign_id\u003dNone) would be better, as sign_id is optional?",
+      "range": {
+        "startLine": 169,
+        "startChar": 35,
+        "endLine": 169,
+        "endChar": 52
+      },
+      "revId": "49cccfa74bb058b8df95065e45d90973132f9ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
