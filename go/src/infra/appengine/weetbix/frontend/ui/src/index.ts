@@ -9,6 +9,7 @@ import './element/bugs_table.ts';
 import './element/cluster_table.ts';
 import './element/cluster_page.ts';
 import './element/not_found_page.ts';
+import './element/rule_section.ts';
 import './element/title_bar.ts';
 
 
