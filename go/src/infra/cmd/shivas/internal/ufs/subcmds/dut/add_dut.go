@@ -278,6 +278,7 @@ func (c addDUT) validateArgs() error {
 		if c.asset == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need asset ID to create a DUT")
 		}
+
 		if c.servo != "" {
 			// If the servo is not servo V3. Then servo serial is needed
 			host, _, err := parseServoHostnamePort(c.servo)
@@ -295,6 +296,7 @@ func (c addDUT) validateArgs() error {
 				return cmdlib.NewQuietUsageError(c.Flags, "Invalid servo setup %s", c.servoSetupType)
 			}
 		}
+
 		if (c.rpm != "" && c.rpmOutlet == "") || (c.rpm == "" && c.rpmOutlet != "") {
 			return cmdlib.NewQuietUsageError(c.Flags, "Need both rpm and its outlet. %s:%s is invalid", c.rpm, c.rpmOutlet)
 		}
@@ -422,7 +424,16 @@ func (c *addDUT) addDutToUFS(ctx context.Context, ic ufsAPI.FleetClient, param *
 }
 
 func (c *addDUT) deployDutToSwarming(ctx context.Context, tc *swarming.TaskCreator, lse *ufspb.MachineLSE) error {
-	task, err := tc.DeployDut(ctx, lse.Name, lse.GetMachines()[0], defaultSwarmingPool, c.deployTaskTimeout, c.deployActions, c.deployTags, nil)
+	var err error
+	var task *swarming.TaskInfo
+	if isUsingServo(lse) {
+		task, err = tc.DeployDut(ctx, lse.Name, lse.GetMachines()[0], defaultSwarmingPool, c.deployTaskTimeout, c.deployActions, c.deployTags, nil)
+	} else {
+		fmt.Printf("Info - servoless option\n")
+		servolessDeployActions := getServolessFilteredDeployActions(c.deployActions)
+		fmt.Printf("Update - deploy actions from %s to %s\n", c.deployActions, servolessDeployActions)
+		task, err = tc.DeployDut(ctx, lse.Name, lse.GetMachines()[0], defaultSwarmingPool, c.deployTaskTimeout, servolessDeployActions, c.deployTags, nil)
+	}
 	if err != nil {
 		fmt.Printf("Failed to trigger Deploy task for DUT %s. Deploy failed %s\n", lse.GetName(), err)
 		return err
@@ -641,4 +652,32 @@ func (c *addDUT) updateAssetToUFS(ctx context.Context, ic ufsAPI.FleetClient, as
 		UpdateMask: mask,
 	})
 	return err
+}
+
+// isUsingServo returns true if both servoHostName and servoSerial are defined in peripherals.servo
+func isUsingServo(dutLSE *ufspb.MachineLSE) bool {
+	peripherals := dutLSE.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
+	if peripherals.GetServo().ServoSerial == "" && peripherals.GetServo().ServoHostname == "" {
+		return false
+	}
+	return true
+}
+
+// getServolessFilteredDeployActions: since using servoless option, servo related actions are not needed
+// this func takes deployActions as input and returns the newDeployActions
+// newDeployActions = deployActions - servoRelatedActions
+func getServolessFilteredDeployActions(deployActions []string) []string {
+	servoRelatedActions := make(map[string]bool)
+	servoRelatedActions["stage-usb"] = true
+	servoRelatedActions["install-test-image"] = true
+	servoRelatedActions["install-firmware"] = true
+	servoRelatedActions["verify-recovery-mode"] = true
+	newDeployActions := make([]string, 0, len(deployActions))
+	for _, v := range deployActions {
+		if _, ok := servoRelatedActions[v]; ok {
+			continue
+		}
+		newDeployActions = append(newDeployActions, v)
+	}
+	return newDeployActions
 }
