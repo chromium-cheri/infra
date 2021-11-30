@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586445f3_b78ee882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T21:47:01Z",
+      "side": 1,
+      "message": "I have changed the intercept point from innerRun to deployDutToSwarming.\nThe reason is to capture the units for json, CVS and batch run. \nThe servo related deployActions will be filtered when it\u0027s not using Servo.\n ",
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
