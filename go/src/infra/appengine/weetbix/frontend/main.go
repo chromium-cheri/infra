@@ -32,7 +32,6 @@ import (
 	"infra/appengine/weetbix/frontend/handlers"
 	"infra/appengine/weetbix/internal/admin"
 	adminpb "infra/appengine/weetbix/internal/admin/proto"
-	"infra/appengine/weetbix/internal/analyzedtestvariants"
 	"infra/appengine/weetbix/internal/clustering/reclustering/orchestrator"
 	"infra/appengine/weetbix/internal/config"
 	"infra/appengine/weetbix/internal/services/reclustering"
@@ -139,7 +138,6 @@ func main() {
 		cron.RegisterHandler("read-config", config.Update)
 		cron.RegisterHandler("update-analysis-and-bugs", handlers.UpdateAnalysisAndBugs)
 		cron.RegisterHandler("export-test-variants", testvariantbqexporter.ScheduleTasks)
-		cron.RegisterHandler("purge-test-variants", analyzedtestvariants.Purge)
 		cron.RegisterHandler("reclustering", orchestrator.CronHandler)
 
 		// Pub/Sub subscription endpoints.
