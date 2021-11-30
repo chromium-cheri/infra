@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdfdcd8_7683658e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "patched to address patchset4 reviews",
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9076f0d1_7c6eff8e",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-11-30T22:02:13Z",
       "side": 1,
       "message": "nit: please remove",
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289a353e_3ef0ba47",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9076f0d1_7c6eff8e",
       "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0b7a5e_77f29cfd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7d02bea_7cd6ac1e",
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85e1d5e_ef31db13",
@@ -82,6 +135,30 @@
       "writtenOn": "2021-11-30T22:02:13Z",
       "side": 1,
       "message": "nit for readability \n```\ndeployActions :\u003d c.deployActions\nif !isUsingServo(lse) {\n\tfmt.Printf(\"Host %q use servoless deployment\\n\", lse.Name)\n\tdeployActions :\u003d getServolessFilteredDeployActions(deployActions)\n\tfmt.Printf(\"New deploy actions %s\\n\", deployActions)\n}\ntask, err :\u003d tc.DeployDut(ctx, lse.Name, lse.GetMachines()[0], defaultSwarmingPool, c.deployTaskTimeout, deployActions, c.deployTags, nil)\n```",
+      "range": {
+        "startLine": 427,
+        "startChar": 1,
+        "endLine": 436,
+        "endChar": 2
+      },
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26ab80d_181e92be",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f85e1d5e_ef31db13",
       "range": {
         "startLine": 427,
         "startChar": 1,
@@ -115,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39082c6d_54f71f4b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b9cc4963_c78e0110",
+      "range": {
+        "startLine": 660,
+        "startChar": 4,
+        "endLine": 660,
+        "endChar": 26
+      },
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "511912a2_a4245441",
@@ -138,6 +239,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bc33c9_cdb13afc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "511912a2_a4245441",
+      "range": {
+        "startLine": 670,
+        "startChar": 1,
+        "endLine": 674,
+        "endChar": 51
+      },
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e538e7df_7c4ff908",
@@ -151,6 +276,30 @@
       "writtenOn": "2021-11-30T22:02:13Z",
       "side": 1,
       "message": "as map value is bool you can just read it\n```\nfor _, v :\u003d range deployActions {\n  if !servoRelatedActions[v] {\n\tnewDeployActions \u003d append(newDeployActions, v)\n  }\n}\n```",
+      "range": {
+        "startLine": 677,
+        "startChar": 2,
+        "endLine": 679,
+        "endChar": 3
+      },
+      "revId": "c5420d33ad57e682ae2e1fb1d70879b3e5cf7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7686a32_3995c872",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2021-11-30T22:46:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e538e7df_7c4ff908",
       "range": {
         "startLine": 677,
         "startChar": 2,
