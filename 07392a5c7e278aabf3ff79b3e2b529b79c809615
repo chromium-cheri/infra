@@ -70,6 +70,24 @@
       "parentUuid": "a4c78c34_19d0662e",
       "revId": "07392a5c7e278aabf3ff79b3e2b529b79c809615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6dcffa_16ecf75f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-30T00:29:07Z",
+      "side": 1,
+      "message": "Based on https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#swarming.cache I think it should be possible to define in configs:\n\n  luci.builder(\n     caches \u003d [\n         swarming.cache(\u0027builder\u0027, \u0027infra_gclient_with_go\u0027),\n         ...\n     ]\n  )\n  \n  \nBut it also means recipes will need to switch to using m.path[\u0027cache\u0027].join(\u0027builder\u0027, ...) instead of m.path[\u0027cache].join(\u0027infra_gclient_with_go\u0027, ...).",
+      "parentUuid": "c6f8e181_7c61d6fa",
+      "revId": "07392a5c7e278aabf3ff79b3e2b529b79c809615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
