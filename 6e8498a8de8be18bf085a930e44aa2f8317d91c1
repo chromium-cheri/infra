@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316fb8e6_f7ba163e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-11-30T01:55:58Z",
+      "side": 1,
+      "message": "Have you verified that all recipes that use infra_checkout are not already using \u0027builder\u0027 cache for something else?\n\nAlso this CL will likely temporary break stuff or make it slow since recipe changes and config changes do not apply at the same time.\n\nI also assume you\u0027ll make the similar change to infra_internal stuff and then will simplify infra_checkout recipes module by hardcoding \u0027builder` there for the cache. Actually, I\u0027m not sure why it was not using \u0027builder\u0027 to begin with...",
+      "revId": "6e8498a8de8be18bf085a930e44aa2f8317d91c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
