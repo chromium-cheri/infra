@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79fb380_69e4a817",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-30T23:04:03Z",
+      "side": 1,
+      "message": "please read the value from settings as it will allow to change it on fly.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "22e6aa9a8bf2c024152381912e5aee15d378475c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80700823_bda5eb94",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-30T23:04:03Z",
+      "side": 1,
+      "message": "createBbRepairTask? as build-bucket, let try avoid to use paris in naming",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "22e6aa9a8bf2c024152381912e5aee15d378475c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0448e2da_e635f0e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-11-30T23:04:03Z",
+      "side": 1,
+      "message": "createSwarmingRepairTask? and why not keep it in old place and just add condition to call another method?  like \n\n```\n// CreateRepairTask kicks off a repair job.\nfunc CreateRepairTask(ctx context.Context, botID, expectedState string) (string, error) {\n       if useBBClient(botID) {\n          return createParisRepairTask(ctx,botID, expectedState)\n       }\n\tat :\u003d worker.AdminTaskForType(ctx, fleet.TaskType_Repair)\n\tsc, err :\u003d clients.NewSwarmingClient(ctx, config.Get(ctx).Swarming.Host)\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"failed to obtain swarming client\").Err()\n\t}\n\tcfg :\u003d config.Get(ctx)\n\ttaskURL, err :\u003d runTaskByBotID(ctx, at, sc, botID, expectedState, cfg.Tasker.BackgroundTaskExpirationSecs, cfg.Tasker.BackgroundTaskExecutionTimeoutSecs)\n\tif err !\u003d nil {\n\t\treturn \"\", errors.Annotate(err, \"fail to create repair task for %s\", botID).Err()\n\t}\n\t\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "22e6aa9a8bf2c024152381912e5aee15d378475c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
