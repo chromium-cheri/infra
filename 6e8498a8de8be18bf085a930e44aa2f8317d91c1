@@ -16,6 +16,24 @@
       "message": "Have you verified that all recipes that use infra_checkout are not already using \u0027builder\u0027 cache for something else?\n\nAlso this CL will likely temporary break stuff or make it slow since recipe changes and config changes do not apply at the same time.\n\nI also assume you\u0027ll make the similar change to infra_internal stuff and then will simplify infra_checkout recipes module by hardcoding \u0027builder` there for the cache. Actually, I\u0027m not sure why it was not using \u0027builder\u0027 to begin with...",
       "revId": "6e8498a8de8be18bf085a930e44aa2f8317d91c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b753809_2d4910c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-11-30T04:32:00Z",
+      "side": 1,
+      "message": "Then let me see what happens if we use default builder cache here.\n\nSome recipe seems using builder dir, but it seems not conflicting with path under infra go dir.",
+      "parentUuid": "316fb8e6_f7ba163e",
+      "revId": "6e8498a8de8be18bf085a930e44aa2f8317d91c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
