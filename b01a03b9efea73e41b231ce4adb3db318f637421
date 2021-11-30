@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910fb4c0_51e6db16",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-30T03:06:24Z",
+      "side": 1,
+      "message": "/api/projects/:project/clusters",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "b01a03b9efea73e41b231ce4adb3db318f637421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd274a79_453ad99e",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-30T03:06:24Z",
+      "side": 1,
+      "message": "/api/projects/:project/clusters/:algorithm/:id",
+      "range": {
+        "startLine": 61,
+        "startChar": 39,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "b01a03b9efea73e41b231ce4adb3db318f637421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9310e2a1_07a0fb72",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-30T03:06:24Z",
+      "side": 1,
+      "message": "Add comment",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "b01a03b9efea73e41b231ce4adb3db318f637421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ed3b95_56add7ee",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/handlers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-11-30T03:06:24Z",
+      "side": 1,
+      "message": "Add comment",
+      "revId": "b01a03b9efea73e41b231ce4adb3db318f637421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
