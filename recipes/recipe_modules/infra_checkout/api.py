@@ -11,7 +11,7 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
   """Stateless API for using public infra gclient checkout."""
 
   # Named cache shared across builders using public infra gclient checkout.
-  PUBLIC_NAMED_CACHE = 'infra_gclient_with_go'
+  PUBLIC_NAMED_CACHE = 'builder'
   # Ditto but for builders which use internal gclient checkout.
   INTERNAL_NAMED_CACHE = 'infra_internal_gclient_with_go'
 
