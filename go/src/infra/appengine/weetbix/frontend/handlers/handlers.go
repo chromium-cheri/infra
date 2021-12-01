@@ -29,19 +29,25 @@ func NewHandlers(cloudProject string, prod bool) *Handlers {
 	return &Handlers{cloudProject: cloudProject, prod: prod}
 }
 
-func obtainProjectOrError(ctx *router.Context) (project string, ok bool) {
+func obtainProjectConfigOrError(ctx *router.Context) (project string, cfg *config.ProjectConfig, ok bool) {
 	projectCfgs, err := config.Projects(ctx.Context)
 	if err != nil {
 		logging.Errorf(ctx.Context, "Obtain project config: %v", err)
 		http.Error(ctx.Writer, "Internal server error.", http.StatusInternalServerError)
-		return "", false
+		return "", nil, false
 	}
 	projectID := ctx.Params.ByName("project")
-	if _, ok := projectCfgs[projectID]; !ok {
+	projectCfg, ok := projectCfgs[projectID]
+	if !ok {
 		http.Error(ctx.Writer, "Project does not exist in Weetbix.", http.StatusBadRequest)
-		return "", false
+		return "", nil, false
 	}
-	return projectID, true
+	return projectID, projectCfg, true
+}
+
+func obtainProjectOrError(ctx *router.Context) (project string, ok bool) {
+	project, _, ok = obtainProjectConfigOrError(ctx)
+	return project, ok
 }
 
 func respondWithJSON(ctx *router.Context, data interface{}) {
