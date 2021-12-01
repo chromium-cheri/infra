@@ -88,6 +88,24 @@
       "parentUuid": "99eb644e_ca9058b2",
       "revId": "900f9640cec682c451bcd401cca4f5486ef9e8ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d30d2c_384495cc",
+        "filename": "recipes/recipe_modules/infra_cipd/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-01T05:42:04Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "0f8b233c_4e20e84c",
+      "revId": "900f9640cec682c451bcd401cca4f5486ef9e8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
