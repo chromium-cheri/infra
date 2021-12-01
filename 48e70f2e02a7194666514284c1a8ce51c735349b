@@ -16,6 +16,24 @@
       "message": "Please include more information in the commit message.",
       "revId": "48e70f2e02a7194666514284c1a8ce51c735349b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0861dcf2_99837382",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T00:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e66811_74d99822",
+      "revId": "48e70f2e02a7194666514284c1a8ce51c735349b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
