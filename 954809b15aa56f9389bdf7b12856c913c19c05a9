@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c5aa88ed_545f9ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-01T16:59:48Z",
+      "side": 1,
+      "message": "Added both SHIVAS and UFS as tags since I made changes in both areas.",
+      "parentUuid": "eed4c978_fc349935",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "954809b15aa56f9389bdf7b12856c913c19c05a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dd213553_d9bca7b9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddadd4b_e225efd4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-01T16:59:48Z",
+      "side": 1,
+      "message": "Yes, that is the default state and I followed an existing example of \"switch\" update.",
+      "parentUuid": "1324b208_c47c084a",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 48
+      },
+      "revId": "954809b15aa56f9389bdf7b12856c913c19c05a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0da3353_58584862",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-01T00:01:26Z",
       "side": 1,
       "message": "To follow message format of other errors\n\n\"UpdateDrac - fail to update state of drac %s\"",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 64
+      },
+      "revId": "954809b15aa56f9389bdf7b12856c913c19c05a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee145b1b_4afd588e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-01T16:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0da3353_58584862",
       "range": {
         "startLine": 138,
         "startChar": 31,
