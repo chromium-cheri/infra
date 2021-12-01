@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53e63a23_8d030709",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T23:10:13Z",
+      "side": 1,
+      "message": "I think we will create client for CSA as well adn we can keep it in one helper at task creator with tool specific params. As you mentioned you planing to have separate CL the  i am ok with extracting it with follow CLs.",
+      "parentUuid": "bcb6a5f1_520aa1a6",
+      "revId": "6b88a4521f4da21f552896924c2ffa4801ea4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfd26455_fd0d0d58",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
         "patchSetId": 1
