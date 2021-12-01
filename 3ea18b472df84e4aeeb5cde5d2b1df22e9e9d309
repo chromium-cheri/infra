@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c1ad62_8733482d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f11914b_d5a9be4c",
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f6bd92_d0b20910",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-20T01:28:47Z",
       "side": 1,
       "message": "m :\u003d TLE_LABEL_MAPPING[dutAttr.GetID()]\n\nlabelNames[0] is a weak guarantee for its ID.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005f9c0f_6dd6ca0a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f6bd92_d0b20910",
       "range": {
         "startLine": 44,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e0ad87_29d9125d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c86bf4c_71313a59",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7d90f3_65132826",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-11-20T01:28:47Z",
       "side": 1,
       "message": "\u003ca const variable\u003e",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5598e694_c671ecd1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e7d90f3_65132826",
       "range": {
         "startLine": 50,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8845f860_22994956",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095aa69c_a319346d",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e681eb9b_28c27cee",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-11-20T01:28:47Z",
       "side": 1,
       "message": "\u003ca const variable\u003e",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e12b9d5_197a8606",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e681eb9b_28c27cee",
       "range": {
         "startLine": 52,
         "startChar": 6,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ab5613_99e615b1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106f32c4_70ecc74d",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f83159_1a206e72",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-11-20T01:28:47Z",
       "side": 1,
       "message": "you can reuse the function in the last CL. formLabels(labelNames, value)",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699c24c2_aa9c08a5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f83159_1a206e72",
       "range": {
         "startLine": 70,
         "startChar": 1,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a976b6_7dbeecfc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3dcc47_94ecd904",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b7dffc_34c0352c",
@@ -215,6 +425,30 @@
       "writtenOn": "2021-11-20T01:28:47Z",
       "side": 1,
       "message": "this seems not specific to TleLabelValue? the parameters are a general path and a general proto.Message object, this should be a duplicated logic which is already used when you parse device config?",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 22
+      },
+      "revId": "3ea18b472df84e4aeeb5cde5d2b1df22e9e9d309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b43c8b_09ea2e29",
+        "filename": "go/src/infra/unifiedfleet/app/controller/label_convert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-01T22:54:52Z",
+      "side": 1,
+      "message": "Good suggestion! I made it a common function instead.",
+      "parentUuid": "60b7dffc_34c0352c",
       "range": {
         "startLine": 113,
         "startChar": 5,
