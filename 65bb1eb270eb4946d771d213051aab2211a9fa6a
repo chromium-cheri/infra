@@ -16,6 +16,24 @@
       "message": "Maybe we should not import recovery to shivas and import in some place which drive the task creation and then it will be used in shivas",
       "revId": "65bb1eb270eb4946d771d213051aab2211a9fa6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd3947d_7a0def09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T23:11:39Z",
+      "side": 1,
+      "message": "The only reason we need to create this new package is because of this bug: b:208688399. See comment #2 for details.\n\nI think it is fine to just import the names of tasks into shivas subcommands.",
+      "parentUuid": "468171c8_d9f8fa7c",
+      "revId": "65bb1eb270eb4946d771d213051aab2211a9fa6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
