@@ -16,6 +16,24 @@
       "message": "Name                                                                     Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------------------------------\n/b/s/w/ir/cache/builder/infra/recipes/recipe_modules/infra_cipd/api.py      45      1    98%   74\n\nThis line is covered by the new public-packager-mac_codesign test. Any idea why the recipe test report it missing?",
       "revId": "900f9640cec682c451bcd401cca4f5486ef9e8ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6552d6_ac32a86e",
+        "filename": "recipes/recipe_modules/infra_cipd/api.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-01T05:18:44Z",
+      "side": 1,
+      "message": "CQ seems fine?",
+      "parentUuid": "55bcda7f_627beced",
+      "revId": "900f9640cec682c451bcd401cca4f5486ef9e8ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
