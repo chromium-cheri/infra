@@ -71,9 +71,9 @@ func NewBugUpdater(project string, mgrs map[string]BugManager, ac AnalysisClient
 // The passed progress should reflect the progress of re-clustering as captured
 // in the latest analysis.
 func (b *BugUpdater) Run(ctx context.Context, progress *runs.ReclusteringProgress) error {
-	if algorithms.AlgorithmsVersion != progress.LatestAlgorithmsVersion() {
+	if algorithms.AlgorithmsVersion != progress.LatestAlgorithmsVersion {
 		logging.Warningf(ctx, "Auto-bug filing paused for project %s as bug-filing is running old algorithms version %v (want %v).",
-			b.project, algorithms.AlgorithmsVersion, progress.LatestAlgorithmsVersion())
+			b.project, algorithms.AlgorithmsVersion, progress.LatestAlgorithmsVersion)
 		return nil
 	}
 	if progress.ProgressToLatestAlgorithmsVersion() != runs.ProgressComplete {
@@ -232,6 +232,7 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.ClusterSummary)
 		// algorithm version changes.
 		return false, nil
 	}
+
 	// Double-check the failure matches the cluster. Generating a
 	// failure association rule that does not match the suggested cluster
 	// could result in indefinite creation of new bugs, as the system

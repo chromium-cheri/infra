@@ -32,7 +32,10 @@ func (h *Handlers) ListRules(ctx *router.Context) {
 	transctx, cancel := span.ReadOnlyTransaction(ctx.Context)
 	defer cancel()
 
-	projectID := ctx.Params.ByName("project")
+	projectID, ok := obtainProjectOrError(ctx)
+	if !ok {
+		return
+	}
 	rs, err := rules.ReadActive(transctx, projectID)
 	if err != nil {
 		logging.Errorf(ctx.Context, "Reading rules: %s", err)

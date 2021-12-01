@@ -5,15 +5,14 @@
 import { LitElement, html, customElement, property, css, state } from 'lit-element';
 import { RouterLocation } from '@vaadin/router';
 import './rule_section.ts';
+import './reclustering_progress_indicator.ts';
+import { RuleLastUpdatedChangedEvent } from './rule_section';
 
 // ClusterPage lists the clusters tracked by Weetbix.
 @customElement('cluster-page')
 export class ClusterPage extends LitElement {
     @property({ attribute: false })
     location: RouterLocation;
-
-    @state()
-    cluster: Cluster | undefined;
 
     @property()
     project: string;
@@ -24,18 +23,23 @@ export class ClusterPage extends LitElement {
     @property()
     clusterId: string;
 
+    @state()
+    cluster: Cluster | undefined;
+
+    @state()
+    ruleLastUpdated: string | undefined;
+
 
     connectedCallback() {
-        super.connectedCallback()
+        super.connectedCallback();
 
         // Take the first parameter value only.
         this.project = typeof this.location.params.project == 'string' ? this.location.params.project : this.location.params.project[0];
         this.clusterAlgorithm = typeof this.location.params.algorithm == 'string' ? this.location.params.algorithm : this.location.params.algorithm[0];
         this.clusterId = typeof this.location.params.id == 'string' ? this.location.params.id : this.location.params.id[0];
+        this.ruleLastUpdated = "";
 
-        fetch(`/api/projects/${encodeURIComponent(this.project)}/clusters/${encodeURIComponent(this.clusterAlgorithm)}/${encodeURIComponent(this.clusterId)}`)
-            .then(r => r.json())
-            .then(cluster => this.cluster = cluster);
+        this.refresh();
     }
 
     render() {
@@ -54,7 +58,7 @@ export class ClusterPage extends LitElement {
 
         var definitionSection = html`Loading...`;
         if (this.clusterAlgorithm.startsWith("rules-")) {
-            definitionSection = html`<rule-section project="${this.project}" ruleId="${this.clusterId}"></rule-section>`;
+            definitionSection = html`<rule-section project=${this.project} ruleId=${this.clusterId} @lastupdatedchanged=${this.ruleLastUpdatedChanged}></rule-section>`;
         } else if (c !== undefined) {
             var criteriaName = ""
             if (this.clusterAlgorithm.startsWith("testname-")) {
@@ -141,6 +145,7 @@ export class ClusterPage extends LitElement {
         }
 
         return html`
+        <reclustering-progress-indicator project=${this.project} hasRule=${this.clusterAlgorithm.startsWith("rules-")} ruleLastUpdated=${this.ruleLastUpdated} @refreshanalysis=${this.refresh}></reclustering-progress-indicator>
         <div id="container">
             <h1>Cluster <span class="cluster-id">${this.clusterAlgorithm}/${this.clusterId}</span></h1>
             ${definitionSection}
@@ -151,6 +156,19 @@ export class ClusterPage extends LitElement {
         </div>
         `;
     }
+
+    ruleLastUpdatedChanged(e : CustomEvent<RuleLastUpdatedChangedEvent>) {
+        this.ruleLastUpdated = e.detail.lastUpdated;
+    }
+
+    async refresh() {
+        this.cluster = undefined;
+
+        const response = await fetch(`/api/projects/${encodeURIComponent(this.project)}/clusters/${encodeURIComponent(this.clusterAlgorithm)}/${encodeURIComponent(this.clusterId)}`);
+        const cluster = await response.json();
+        this.cluster = cluster;
+    }
+
     static styles = [css`
         #container {
             margin: 20px 14px;

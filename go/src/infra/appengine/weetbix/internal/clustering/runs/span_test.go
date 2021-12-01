@@ -133,7 +133,7 @@ func TestSpan(t *testing.T) {
 				progress, err := ReadReclusteringProgress(ctx, testProject)
 				So(err, ShouldBeNil)
 
-				So(progress.LatestAlgorithmsVersion(), ShouldEqual, algorithms.AlgorithmsVersion+1)
+				So(progress.LatestAlgorithmsVersion, ShouldEqual, algorithms.AlgorithmsVersion+1)
 				So(progress.ProgressToLatestAlgorithmsVersion(), ShouldEqual, 650)
 			})
 			Convey(`Algorithms Upgrading (not yet started)`, func() {
@@ -149,7 +149,7 @@ func TestSpan(t *testing.T) {
 				progress, err := ReadReclusteringProgress(ctx, testProject)
 				So(err, ShouldBeNil)
 
-				So(progress.LatestAlgorithmsVersion(), ShouldEqual, algorithms.AlgorithmsVersion)
+				So(progress.LatestAlgorithmsVersion, ShouldEqual, algorithms.AlgorithmsVersion)
 				So(progress.ProgressToLatestAlgorithmsVersion(), ShouldEqual, 150)
 			})
 			Convey(`Algorithms Stable`, func() {
@@ -165,7 +165,7 @@ func TestSpan(t *testing.T) {
 				progress, err := ReadReclusteringProgress(ctx, testProject)
 				So(err, ShouldBeNil)
 
-				So(progress.LatestAlgorithmsVersion(), ShouldEqual, algorithms.AlgorithmsVersion)
+				So(progress.LatestAlgorithmsVersion, ShouldEqual, algorithms.AlgorithmsVersion)
 				So(progress.ProgressToLatestAlgorithmsVersion(), ShouldEqual, 1000)
 			})
 		})
