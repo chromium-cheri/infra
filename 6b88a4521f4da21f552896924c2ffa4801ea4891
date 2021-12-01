@@ -188,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb6a5f1_520aa1a6",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T22:56:02Z",
+      "side": 1,
+      "message": "Creating the Buildbucket client should be done outside the call to the non-shivas functionality. I don\u0027t want to hide the creation of this client inside a repair function that\u0027s far away from the shivas code.",
+      "parentUuid": "557a82ab_2d42c586",
+      "revId": "6b88a4521f4da21f552896924c2ffa4801ea4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfd26455_fd0d0d58",
