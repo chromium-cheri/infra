@@ -74,8 +74,35 @@ func updateCr50Exec(ctx context.Context, args *execs.RunArgs, actionArgs []strin
 	return nil
 }
 
+// updateCr50Exec will update the DUT's Cr50KeyEnv state into the corresponding Cr50 key id state.
+func updateCr50KeyIdExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.NewRunner(args.ResourceName)
+	roKeyIDString, err := cr50FWComponent(ctx, r, tlw.CR50RegionRO, findFWKeyIdRegexp)
+	if err != nil {
+		args.DUT.Cr50KeyEnv = tlw.Cr50KeyEnvUnspecified
+		return errors.Annotate(err, "update cr 50 key id").Err()
+	}
+	// trim , due to the remaining of the regular expression
+	// trim 0x due to the restriction of golang's ParseInt only taking the hex number without "0x"
+	roKeyIDString = strings.Trim(roKeyIDString, ",0x")
+	roKeyID, err := strconv.ParseInt(roKeyIDString, 16, 64)
+	if err != nil {
+		args.DUT.Cr50KeyEnv = tlw.Cr50KeyEnvUnspecified
+		return errors.Annotate(err, "update cr 50 key id").Err()
+	}
+	if roKeyID&(1<<2) != 0 {
+		args.DUT.Cr50KeyEnv = tlw.Cr50KeyEnvProd
+		log.Info(ctx, "update DUT's Cr50 Key Env to be %s", tlw.Cr50KeyEnvProd)
+	} else {
+		args.DUT.Cr50KeyEnv = tlw.Cr50KeyEnvDev
+		log.Info(ctx, "update DUT's Cr50 Key Env to be %s", tlw.Cr50KeyEnvDev)
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_update_device_sku", updateDeviceSKUExec)
 	execs.Register("cros_is_cr_50_firmware_exist", isCr50FirmwareExistExec)
 	execs.Register("cros_update_cr_50", updateCr50Exec)
+	execs.Register("cros_update_cr_50_key_id", updateCr50KeyIdExec)
 }

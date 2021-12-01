@@ -21,6 +21,8 @@ const (
 	cr50FWCmd = "gsctool -a -f"
 	// findFWVersionRegexp is the regular expression for finding the RW/RO version from the output
 	findFWVersionRegexp = `%s (\d+\.\d+\.\d+)`
+	// findFWVersionRegexp is the regular expression for finding the RW/RO version from the output
+	findFWKeyIdRegexp = `keyids:.*%s (\S+)`
 )
 
 // cr50FWComponent gets either the RW/RO firmware component from the output of the gsctool version cmd.
