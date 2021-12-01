@@ -16,6 +16,24 @@
       "message": "erm... is this used?\n\nedit: I see you\u0027re returning with non-named arguments... a bit confusing, but I guess you do this because (*os.File, string, error) kind of sucks from type definition perspective?",
       "revId": "4d4b5fa938d5bf01cd7590b3434d7929a7e93986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c67f340_95a140b1",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdupload.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-01T18:48:31Z",
+      "side": 1,
+      "message": "I need named `err` to be able to check it in the defer. It forces me to name all other arguments. I tried using `_` for *os.File, but it looks even odder.",
+      "parentUuid": "fe673235_e2ef7229",
+      "revId": "4d4b5fa938d5bf01cd7590b3434d7929a7e93986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
