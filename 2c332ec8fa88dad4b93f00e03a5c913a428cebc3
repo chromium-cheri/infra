@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e18c0ac0_72f94c51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T00:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac09c79e_3a99b51a",
+      "revId": "2c332ec8fa88dad4b93f00e03a5c913a428cebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ce28d24d_d3a1c46e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "995e4895_da423c95",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T00:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e4611_8c590a1d",
+      "revId": "2c332ec8fa88dad4b93f00e03a5c913a428cebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d2e21ad_f3855a56",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-11-30T19:24:11Z",
       "side": 1,
       "message": "Please include a more detailed explanation of what the plan is testing.",
+      "revId": "2c332ec8fa88dad4b93f00e03a5c913a428cebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e91e9f2_55b350b1",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T00:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d2e21ad_f3855a56",
       "revId": "2c332ec8fa88dad4b93f00e03a5c913a428cebc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
