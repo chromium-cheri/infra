@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ae6871_1c30a5f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-01T22:30:30Z",
+      "side": 1,
+      "message": "Kindly rebase. LGTM.",
+      "revId": "f7da02bde9f46ab545e9588fffd5084f86086419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c9daf0_e75ee08c",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-01T22:30:30Z",
+      "side": 1,
+      "message": "Very minor: Either (a) \"Recover the DUT\" or (b) \"Recovery of the DUT\", though (a) looks better.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "f7da02bde9f46ab545e9588fffd5084f86086419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
