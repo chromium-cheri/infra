@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cb1df4_aeb53ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-01T23:40:59Z",
+      "side": 1,
+      "message": "Will review in detail a bit later today, but *.yaml changes should be extracted into a separate CL, which should land only after everything else is in place (in particular, the production builder is passing the correct signing identity). If this CL lands as is, it will start producing adhoc-signed vpython bundles and upload them as \"latest\" version to CIPD. I assume such bundles won\u0027t work anywhere else. It will break various canary deployments that consume \"latest\".",
+      "revId": "fb48bc22e853ed2987f39310cb54dccb8f56010d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
