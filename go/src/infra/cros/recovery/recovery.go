@@ -15,7 +15,6 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
-	"infra/cros/recovery/constants"
 	"infra/cros/recovery/internal/engine"
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/loader"
@@ -24,6 +23,8 @@ import (
 	"infra/cros/recovery/internal/planpb"
 	"infra/cros/recovery/logger"
 	"infra/cros/recovery/logger/metrics"
+	"infra/cros/recovery/tasknames"
+	constants "infra/cros/recovery/tasknames"
 	"infra/cros/recovery/tlw"
 )
 
@@ -161,7 +162,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (config
 	}
 	cr := args.ConfigReader
 	if cr == nil {
-		if args.TaskName == constants.TaskNameCustom {
+		if args.TaskName == tasknames.TaskNameCustom {
 			return nil, errors.Reason("load configuration: expected config to be provided for custom tasks").Err()
 		}
 		// Get default configuration if not provided.
@@ -178,7 +179,7 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (config
 }
 
 // ParsedDefaultConfiguration returns parsed default configuration for requested task and setup.
-func ParsedDefaultConfiguration(ctx context.Context, tn constants.TaskName, ds tlw.DUTSetupType) (*planpb.Configuration, error) {
+func ParsedDefaultConfiguration(ctx context.Context, tn tasknames.TaskName, ds tlw.DUTSetupType) (*planpb.Configuration, error) {
 	if cr, err := defaultConfiguration(tn, ds); err != nil {
 		return nil, errors.Annotate(err, "load configuration").Err()
 	} else if c, err := parseConfiguration(ctx, cr); err != nil {

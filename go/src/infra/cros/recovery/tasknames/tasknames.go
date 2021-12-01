@@ -4,7 +4,7 @@
 
 // This package contains constants for recoverylib, including task names for example.
 // For more information, see b:208688399.
-package constants
+package tasknames
 
 // TaskName describes which flow/plans will be involved in the process.
 type TaskName string
