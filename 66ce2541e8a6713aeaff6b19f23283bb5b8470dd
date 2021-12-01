@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7253eb0_612fd6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-01T02:01:52Z",
+      "side": 1,
+      "message": "Actioned about half of these, the other half we can do in a follow-up.",
+      "parentUuid": "65b9c3d6_d866332c",
+      "revId": "66ce2541e8a6713aeaff6b19f23283bb5b8470dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e66214_29b462cb",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-11-30T07:13:42Z",
       "side": 1,
       "message": "you should put this import where it is actually used in the cluster_page.ts",
+      "revId": "66ce2541e8a6713aeaff6b19f23283bb5b8470dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3189341d_64123735",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-01T02:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e66214_29b462cb",
       "revId": "66ce2541e8a6713aeaff6b19f23283bb5b8470dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
