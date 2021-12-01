@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83b97c5_120d22e5",
+        "filename": "go/src/infra/libs/skylab/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-01T00:43:43Z",
+      "side": 1,
+      "message": "could you also remove Charles here?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 19
+      },
+      "revId": "8f075debd3f555e0f9785239f2a7fac39d7be146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
