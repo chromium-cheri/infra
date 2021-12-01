@@ -16,6 +16,24 @@
       "message": "please merge to the add_labstation.go file as follow CL will remove mostly code from here ans i think we try to keep logic of one tool inside one file.",
       "revId": "58c1002f0c48565614efa63fdb3520cfcf6a6c33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227e0bce_4aa4d9c1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T23:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0feaf8b3_a011d77d",
+      "revId": "58c1002f0c48565614efa63fdb3520cfcf6a6c33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
