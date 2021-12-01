@@ -34,6 +34,24 @@
       "parentUuid": "0024ddc4_4ab91fba",
       "revId": "b77c97ddc3e7853b47e6cd5d4e5f8f43220a15de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f4d543_37faa661",
+        "filename": "go/src/infra/cros/internal/gerrit/gitiles_api.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2021-12-01T21:47:21Z",
+      "side": 1,
+      "message": "Yeah, exactly what I was hung up on. I\u0027ll try to be clearer next time.",
+      "parentUuid": "1c0d8384_99ab10e3",
+      "revId": "b77c97ddc3e7853b47e6cd5d4e5f8f43220a15de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
