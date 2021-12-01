@@ -221,6 +221,24 @@
       "message": "that is close with what we haev in repair can we merge them in one place like task builder?",
       "revId": "6b88a4521f4da21f552896924c2ffa4801ea4891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba5b0c6_460db5cd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T22:57:19Z",
+      "side": 1,
+      "message": "I\u0027ll defer deduplicating the deploy task to a later CL.",
+      "parentUuid": "bfd26455_fd0d0d58",
+      "revId": "6b88a4521f4da21f552896924c2ffa4801ea4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
