@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1f0943cf_4461145d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-01T02:33:51Z",
+      "side": 1,
+      "message": "In case you misunderstood what I mean, I\u0027m suggesting replacing the button with an icon (you can add hover effect to make it feel like a button). not adding an icon to the button. I think it looks pretty nice.\nhttps://screenshot.googleplex.com/6d9rqaDWSmZBBEo\n\nDefinitely not trying to push this style on you. Still up to you.",
+      "parentUuid": "156ebb54_c424c77f",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 120
+      },
+      "revId": "4578dc5717fd2968b7be20ec1ffc1048c41e8b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "461feb5e_2add08cf",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
         "patchSetId": 2

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381b8615_4a2477e2",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-01T02:33:51Z",
+      "side": 1,
+      "message": "likewise.",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "112f69edec4578911ba1842085548b3252e49bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927604bc_4c417708",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-01T02:33:51Z",
+      "side": 1,
+      "message": "you can either use the async keyword and catch the error.\nOr just do\nthis.sendUpdate(request).catch((msg: string) \u003d\u003e { /* stuff* / })",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 49
+      },
+      "revId": "112f69edec4578911ba1842085548b3252e49bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049ac568_212d6746",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-01T02:33:51Z",
+      "side": 1,
+      "message": "I find it a bit weird to use a callback to handle the error here.\nWhy not just throw the error and let the caller catch it?",
+      "range": {
+        "startLine": 207,
+        "startChar": 10,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "112f69edec4578911ba1842085548b3252e49bc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
