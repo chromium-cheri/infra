@@ -39,6 +39,30 @@
       },
       "revId": "f7da02bde9f46ab545e9588fffd5084f86086419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0032dcd_3f5f374b",
+        "filename": "go/src/infra/cmd/mallet/internal/cmd/tasks/provision.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-01T22:34:24Z",
+      "side": 1,
+      "message": "Good catch, i forgot to update it. Done.",
+      "parentUuid": "44c9daf0_e75ee08c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "f7da02bde9f46ab545e9588fffd5084f86086419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
