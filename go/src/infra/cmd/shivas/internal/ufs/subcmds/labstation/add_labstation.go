@@ -20,6 +20,7 @@ import (
 	"infra/cmd/shivas/site"
 	"infra/cmd/shivas/utils"
 	"infra/cmdsupport/cmdlib"
+	"infra/libs/skylab/buildbucket"
 	swarming "infra/libs/swarming"
 	ufspb "infra/unifiedfleet/api/v1/models"
 	chromeosLab "infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -71,6 +72,7 @@ var AddLabstationCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "model name of the device")
 		c.Flags.StringVar(&c.board, "board", "", "board the device is based on")
 		c.Flags.StringVar(&c.rack, "rack", "", "rack that the labstation is on")
+		c.Flags.BoolVar(&c.paris, "paris", false, "use paris for deployment")
 		return c
 	},
 }
@@ -95,11 +97,15 @@ type addLabstation struct {
 	tags              []string
 	state             string
 	description       string
+	paris             bool
 
 	// Asset related params
 	model string
 	board string
 	rack  string
+
+	// Client for launching buildbucket requests.
+	bbClient buildbucket.Client
 }
 
 var mcsvFields = []string{
@@ -174,7 +180,8 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 		resTable.RecordResult(ufsOp, params.Labstation.GetHostname(), err)
 		if err == nil {
 			// Deploy and record result.
-			resTable.RecordResult(swarmingOp, params.Labstation.GetHostname(), c.deployLabstationToSwarming(ctx, tc, params.Labstation))
+			dErr := c.createLabstationDeployTask(ctx, tc, params.Labstation, e, params.Labstation.GetHostname())
+			resTable.RecordResult(swarmingOp, params.Labstation.GetHostname(), dErr)
 		} else {
 			// Record deploy task skip.
 			resTable.RecordSkip(swarmingOp, params.Labstation.GetHostname(), "")
@@ -317,16 +324,6 @@ func (c *addLabstation) addLabstationToUFS(ctx context.Context, ic ufsAPI.FleetC
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-	return nil
-}
-
-// deployLabstationToSwarming starts a deploy task for the given labstation.
-func (c *addLabstation) deployLabstationToSwarming(ctx context.Context, tc *swarming.TaskCreator, lse *ufspb.MachineLSE) error {
-	task, err := tc.DeployDut(ctx, lse.Name, lse.GetMachines()[0], defaultSwarmingPool, c.deployTaskTimeout, c.deployActions, c.deployTags, nil)
-	if err != nil {
-		return err
-	}
-	fmt.Printf("Triggered Deploy task for Labstation %s. Follow the deploy job at %s\n", lse.GetName(), task.TaskURL)
 	return nil
 }
 
