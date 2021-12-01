@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba9aa53_434c08cb",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T03:59:02Z",
+      "side": 1,
+      "message": "Consider \"expected config to be provided for custom tasks\".",
+      "range": {
+        "startLine": 164,
+        "startChar": 50,
+        "endLine": 164,
+        "endChar": 90
+      },
+      "revId": "9f58b826b78fdf8a0ce9207b2b3ae1bca1631abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afd651c_2957ecc0",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T03:59:02Z",
+      "side": 1,
+      "message": "Consider: \"Setup type: %q does not have default configuration for custom tasks\".",
+      "range": {
+        "startLine": 223,
+        "startChar": 29,
+        "endLine": 223,
+        "endChar": 101
+      },
+      "revId": "9f58b826b78fdf8a0ce9207b2b3ae1bca1631abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84116d0_a32a28f3",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-01T03:59:02Z",
+      "side": 1,
+      "message": "Consider: \"Configuration has to be provided by the user.\"",
+      "range": {
+        "startLine": 433,
+        "startChar": 4,
+        "endLine": 433,
+        "endChar": 48
+      },
+      "revId": "9f58b826b78fdf8a0ce9207b2b3ae1bca1631abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
