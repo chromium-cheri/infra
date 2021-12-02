@@ -27,10 +27,10 @@ const msgTemplate = "{path}:{line}:{column} [{category}/{symbol}] {msg}"
 var msgRegex = regexp.MustCompile(`^(.+?):([0-9]+):([0-9]+) \[(.+)/(.+)\] (.+)$`)
 
 // Paths to the required resources relative to the executable directory.
-const (
-	pythonBinDir      = "python/bin"
-	pylintPath        = "pylint/bin/pylint"
-	pylintPackagePath = "pylint/lib/python2.7/site-packages"
+var (
+	pythonBinDir      = filepath.Join("python", "bin")
+	pylintPath        = filepath.Join("pylint", "bin", "pylint")
+	pylintPackagePath = filepath.Join("pylint", "lib", "python2.7", "site-packages")
 )
 
 func main() {
@@ -58,8 +58,8 @@ func mainImpl() error {
 	if err != nil {
 		return err
 	}
-	exPath := filepath.Dir(ex)
-	log.Printf("Using executable path %q.", exPath)
+	pkgDir := filepath.Dir(ex)
+	log.Printf("Using package directory %q.", pkgDir)
 
 	// Read Tricium input FILES data.
 	input := &tricium.Data_Files{}
@@ -74,42 +74,14 @@ func mainImpl() error {
 		return fmt.Errorf("failed to filter files: %w", err)
 	}
 
-	// Construct the command args and invoke Pylint on the given paths.
-	cmdName := filepath.Join(exPath, pylintPath)
-	cmdArgs := []string{
-		"--rcfile", filepath.Join(exPath, "pylintrc"),
-		"--msg-template", msgTemplate,
-	}
-	// With Pylint, the order of the disable and enable command line flags is
-	// important; the later flags override previous flags. But for this
-	// executable, the order is unimportant, the "enable" flag is always put
-	// after "disable", so it always takes precedence.
-	if *disable != "" {
-		cmdArgs = append(cmdArgs, "--disable", *disable)
-	}
-	if *enable != "" {
-		cmdArgs = append(cmdArgs, "--enable", *enable)
-	}
-	// In the output, we want relative paths from the repository root, which
-	// will be the same as relative paths from the input directory root.
-	for _, file := range files {
-		cmdArgs = append(cmdArgs, filepath.Join(*inputDir, file.Path))
-	}
-	cmd := exec.Command(cmdName, cmdArgs...)
-	// Prepend the directory containing the python executable to $PATH to ensure
-	// pylint uses the bundled version of python.
-	cmd.Env = append(os.Environ(), fmt.Sprintf(
-		"PATH=%s%c%s",
-		filepath.Join(exPath, pythonBinDir),
-		os.PathListSeparator,
-		os.Getenv("PATH")))
+	cmd := pylintCommand{
+		pkgDir:   pkgDir,
+		enable:   *enable,
+		disable:  *disable,
+		inputDir: *inputDir,
+		files:    files,
+	}.toExecCommand()
 	log.Printf("Command: %s", cmd.Args)
-
-	// Set PYTHONPATH for the command to run so that the bundled version of
-	// pylint and its dependencies are used.
-	env := os.Environ()
-	env = append(env, fmt.Sprintf("PYTHONPATH=%s", pylintPackagePath))
-	cmd.Env = env
 
 	stdoutReader, err := cmd.StdoutPipe()
 	if err != nil {
@@ -142,6 +114,51 @@ func mainImpl() error {
 	}
 	log.Printf("Wrote RESULTS data to path %q.", path)
 	return nil
+}
+
+type pylintCommand struct {
+	// Root directory containing the pylint Tricium function CIPD package.
+	pkgDir string
+	// Directory to analyze.
+	inputDir string
+	files    []*tricium.Data_File
+	enable   string
+	disable  string
+}
+
+func (c pylintCommand) toExecCommand() *exec.Cmd {
+	cmdArgs := []string{
+		"--rcfile", filepath.Join(c.pkgDir, "pylintrc"),
+		"--msg-template", msgTemplate,
+	}
+	// With Pylint, the order of the disable and enable command line flags is
+	// important; the later flags override previous flags. But for this
+	// executable, the order is unimportant, the "enable" flag is always put
+	// after "disable", so it always takes precedence.
+	if c.disable != "" {
+		cmdArgs = append(cmdArgs, "--disable", c.disable)
+	}
+	if c.enable != "" {
+		cmdArgs = append(cmdArgs, "--enable", c.enable)
+	}
+	// In the output, we want relative paths from the repository root, which
+	// will be the same as relative paths from the input directory root.
+	for _, file := range c.files {
+		cmdArgs = append(cmdArgs, filepath.Join(c.inputDir, file.Path))
+	}
+	cmd := exec.Command(filepath.Join(c.pkgDir, pylintPath), cmdArgs...)
+	cmd.Env = append(os.Environ(),
+		// Prepend the directory containing the python executable to $PATH to
+		// ensure pylint uses the bundled version of python.
+		fmt.Sprintf(
+			"PATH=%s%c%s",
+			filepath.Join(c.pkgDir, pythonBinDir),
+			os.PathListSeparator,
+			os.Getenv("PATH")),
+		// Set PYTHONPATH for the command to run so that the bundled version of
+		// pylint and its dependencies are used.
+		fmt.Sprintf("PYTHONPATH=%s", pylintPackagePath))
+	return cmd
 }
 
 // scanPylintOutput reads Pylint output line by line and populates results.

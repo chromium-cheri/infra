@@ -6,6 +6,8 @@ package main
 
 import (
 	"bufio"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -15,9 +17,7 @@ import (
 )
 
 func TestPylintParsingFunctions(t *testing.T) {
-
 	Convey("scanPylintOutput", t, func() {
-
 		Convey("Parsing empty buffer gives no warnings", func() {
 			buf := strings.NewReader("")
 			s := bufio.NewScanner(buf)
@@ -108,7 +108,6 @@ func TestPylintParsingFunctions(t *testing.T) {
 	})
 
 	Convey("parsePylintLine", t, func() {
-
 		Convey("Parsing valid line gives a comment", func() {
 			line := "src/foo.py:45:12 [warning/unused-argument] Unused argument 'z'"
 			So(parsePylintLine(line), ShouldResemble, &tricium.Data_Comment{
@@ -139,5 +138,47 @@ func TestPylintParsingFunctions(t *testing.T) {
 		Convey("Parsing some other line gives nil", func() {
 			So(parsePylintLine("*********** Module name"), ShouldBeNil)
 		})
+	})
+}
+
+// This test is somewhat fragile because it's tightly coupled to the function
+// it's testing, but that's helpful in this case because it's important that the
+// code stays compatible with pylint's command line interface.
+func TestPylintCommand(t *testing.T) {
+	Convey("toExecCommand", t, func() {
+		inputDir := "inputdir"
+		pkgDir := "pkgdir"
+		cmd := pylintCommand{
+			pkgDir:   pkgDir,
+			disable:  "check1,check2",
+			enable:   "check3,check4",
+			inputDir: inputDir,
+			files: []*tricium.Data_File{
+				{Path: "foo.py"},
+				{Path: "bar.py"},
+			},
+		}.toExecCommand()
+
+		So(cmd.Args, ShouldResemble, []string{
+			filepath.Join(pkgDir, pylintPath),
+			"--rcfile",
+			filepath.Join(pkgDir, "pylintrc"),
+			"--msg-template",
+			msgTemplate,
+			"--disable",
+			"check1,check2",
+			"--enable",
+			"check3,check4",
+			filepath.Join(inputDir, "foo.py"),
+			filepath.Join(inputDir, "bar.py"),
+		})
+
+		envMap := make(map[string]string)
+		for _, v := range cmd.Env {
+			parts := strings.Split(v, "=")
+			envMap[parts[0]] = parts[1]
+		}
+		So(envMap["PATH"], ShouldStartWith, filepath.Join(pkgDir, pythonBinDir)+string(os.PathListSeparator))
+		So(envMap["PYTHONPATH"], ShouldEqual, pylintPackagePath)
 	})
 }
