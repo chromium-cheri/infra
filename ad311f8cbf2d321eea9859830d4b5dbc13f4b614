@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7168d04_80b43095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-02T18:37:42Z",
+      "side": 1,
+      "message": "LGTM.\n\nMarc-Antoine\u0027s suggestion to prepend the source of the error (pylint_parser) to the error message sounds good too.",
+      "revId": "ad311f8cbf2d321eea9859830d4b5dbc13f4b614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
