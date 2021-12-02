@@ -92,6 +92,30 @@
       },
       "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5682c27_5f6532f9",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-02T06:43:21Z",
+      "side": 1,
+      "message": "I may misunderstand the behavior of check_call().\nI\u0027m fine if the stderr of codesign command is displayed when invalid arguments are specified.",
+      "parentUuid": "1167eb07_fdb85f37",
+      "range": {
+        "startLine": 223,
+        "startChar": 19,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
