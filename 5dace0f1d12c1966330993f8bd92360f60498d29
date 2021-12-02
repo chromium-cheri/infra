@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6983e01e_9ef80b7b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T00:08:53Z",
+      "side": 1,
+      "message": "if c.paris, you will scheduleDeployBuilder plus trigger tc.DeployDut? does it double deploy the labstation?",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 2
+      },
+      "revId": "5dace0f1d12c1966330993f8bd92360f60498d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
