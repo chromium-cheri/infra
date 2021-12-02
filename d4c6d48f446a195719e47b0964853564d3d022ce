@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca355f0c_7b3c8561",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-02T06:21:54Z",
+      "side": 1,
+      "message": "I think you can let the command fail when invalid args are provided. `codesign` command will show better error message.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b622e93_dfaec2da",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-02T06:21:54Z",
+      "side": 1,
+      "message": "print() to be python3 compatible.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 42
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abc3fb9_7dd5e41d",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-02T06:21:54Z",
+      "side": 1,
+      "message": "Better to use check_output() to capture stdout/stderr?\nhttps://docs.python.org/3/library/subprocess.html#subprocess.check_output",
+      "range": {
+        "startLine": 223,
+        "startChar": 19,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
