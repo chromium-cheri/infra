@@ -16,6 +16,24 @@
       "message": "could/should this contain some invalid url characters? like \"!\"?",
       "revId": "a890c6aa1b81c5f54f0b9f2125fb1d8689913743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e698d1f9_bdaf3aa1",
+        "filename": "recipes/recipes/gae_tarball_uploader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T00:30:08Z",
+      "side": 1,
+      "message": "nah, as long as we don\u0027t have a legitimate Cloud resources with names \"should-not-be-used\", it is fine. I can\u0027t imagine we\u0027ll use a resource named \"should-not-be-used\"...",
+      "parentUuid": "9ce71ea9_8fa9b3b9",
+      "revId": "a890c6aa1b81c5f54f0b9f2125fb1d8689913743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
