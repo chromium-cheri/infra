@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6b5322_3880a138",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-12-02T18:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292321b5_6bf3e91b",
+      "revId": "bdacc0f68d3d9d77d0e947b6f6b938f2c394f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8bcf68_a56f8abc",
