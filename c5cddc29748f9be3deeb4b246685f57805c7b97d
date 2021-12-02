@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb837f9_9444d88e",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "nit: device_sku_label",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e280290_909378d0",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "cr50_labels?",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 9
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628acaa8_9c371466",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "please create wrapper method like in https://crrev.com/c/3307607",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e021f1_9c25b0ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "cr50?",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd64932c_f54f06ad",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "please start sentences with upper case and finish with period.",
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0c00d3_2a75bf4f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "extra empty space",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c93c66_f0e04299",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "can i ask include some detail here for better reading.",
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40fa5d7_0b7e23b2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T00:56:15Z",
+      "side": 1,
+      "message": "cros_update_cr_50_key_id_label?",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
