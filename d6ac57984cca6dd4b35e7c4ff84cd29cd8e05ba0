@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe86f65_40e6d5c1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T20:10:18Z",
+      "side": 1,
+      "message": "you could define dErr, err at the beginning? like task",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 15
+      },
+      "revId": "d6ac57984cca6dd4b35e7c4ff84cd29cd8e05ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43154f19_3d809521",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T20:10:18Z",
+      "side": 1,
+      "message": "annotation is different from line 343?",
+      "range": {
+        "startLine": 349,
+        "startChar": 32,
+        "endLine": 349,
+        "endChar": 48
+      },
+      "revId": "d6ac57984cca6dd4b35e7c4ff84cd29cd8e05ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785bb6c8_bac7fcfe",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T20:10:18Z",
+      "side": 1,
+      "message": "why we want to cache it instead of initializing it directly in innerRun() like other clients?",
+      "range": {
+        "startLine": 358,
+        "startChar": 1,
+        "endLine": 361,
+        "endChar": 2
+      },
+      "revId": "d6ac57984cca6dd4b35e7c4ff84cd29cd8e05ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d7c86a_b251114d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T20:10:18Z",
+      "side": 1,
+      "message": "this check should belong to the caller.",
+      "range": {
+        "startLine": 362,
+        "startChar": 1,
+        "endLine": 364,
+        "endChar": 2
+      },
+      "revId": "d6ac57984cca6dd4b35e7c4ff84cd29cd8e05ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
