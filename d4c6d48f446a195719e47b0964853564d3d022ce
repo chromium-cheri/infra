@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70ec6eef_f8c4297c",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T23:33:36Z",
+      "side": 1,
+      "message": "Because we add \u0027--deep\u0027, \u0027--force\u0027 to the arguments (as Vadim suggested, to reduce unnecessary configurability), it may be confusing if users are allowed to add deep or force again. I want to make it clear only \u0027--requirements\u0027 is intended to be set for now.",
+      "parentUuid": "ca355f0c_7b3c8561",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b622e93_dfaec2da",
         "filename": "build/build.py",
         "patchSetId": 27
@@ -37,6 +61,54 @@
       "writtenOn": "2021-12-02T06:21:54Z",
       "side": 1,
       "message": "print() to be python3 compatible.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 42
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b4307b_cbbb1561",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T23:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b622e93_dfaec2da",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 42
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b79afa_b0723c0b",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T23:33:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b622e93_dfaec2da",
       "range": {
         "startLine": 222,
         "startChar": 0,
@@ -108,6 +180,30 @@
       "side": 1,
       "message": "I may misunderstand the behavior of check_call().\nI\u0027m fine if the stderr of codesign command is displayed when invalid arguments are specified.",
       "parentUuid": "1167eb07_fdb85f37",
+      "range": {
+        "startLine": 223,
+        "startChar": 19,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5270b732_6e37f82b",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T23:33:36Z",
+      "side": 1,
+      "message": "By default stdin and stderr is inherited from parent process (which is build.py).",
+      "parentUuid": "b5682c27_5f6532f9",
       "range": {
         "startLine": 223,
         "startChar": 19,
