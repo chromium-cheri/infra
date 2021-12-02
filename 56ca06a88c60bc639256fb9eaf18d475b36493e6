@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9c4c9c_c3f6aa31",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-12-02T16:47:56Z",
+      "side": 1,
+      "message": "Oh, oops! Copy-paste error. I\u0027ll add a test that would catch this bug in a follow-up CL.",
+      "parentUuid": "2ee7449a_fc136a4d",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "56ca06a88c60bc639256fb9eaf18d475b36493e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f394df_40018704",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-02T15:45:30Z",
       "side": 1,
       "message": "os.PathListSeparator",
+      "range": {
+        "startLine": 101,
+        "startChar": 27,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "56ca06a88c60bc639256fb9eaf18d475b36493e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8cb79ec_8a443915",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-12-02T16:47:56Z",
+      "side": 1,
+      "message": "TIL, done.",
+      "parentUuid": "d2f394df_40018704",
       "range": {
         "startLine": 101,
         "startChar": 27,
