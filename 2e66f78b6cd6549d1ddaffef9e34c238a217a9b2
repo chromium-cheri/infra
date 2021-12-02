@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f2a8c3_01dfcc2c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/reclustering.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-02T06:00:25Z",
+      "side": 1,
+      "message": "using capitals in urls is unusual, is this from an aip?  otherwise use a /, - or just put the words together all in lowercase",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "2e66f78b6cd6549d1ddaffef9e34c238a217a9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
