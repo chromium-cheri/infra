@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292321b5_6bf3e91b",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-12-02T15:46:47Z",
+      "side": 1,
+      "message": "fmt.Fprintf(os.Stderr, \"pylint_parser: %s\\n\", err)",
+      "revId": "bdacc0f68d3d9d77d0e947b6f6b938f2c394f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8bcf68_a56f8abc",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-12-02T15:46:47Z",
+      "side": 1,
+      "message": "failed",
+      "revId": "bdacc0f68d3d9d77d0e947b6f6b938f2c394f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54eedbd2_7178b02c",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-12-02T15:46:47Z",
+      "side": 1,
+      "message": "failed",
+      "revId": "bdacc0f68d3d9d77d0e947b6f6b938f2c394f56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
