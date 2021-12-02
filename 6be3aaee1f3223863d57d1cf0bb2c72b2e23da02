@@ -34,6 +34,24 @@
       "parentUuid": "76c619b6_3c3a95d3",
       "revId": "6be3aaee1f3223863d57d1cf0bb2c72b2e23da02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c77e7ab_b69ef50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-12-02T01:05:11Z",
+      "side": 1,
+      "message": "```\nProvisioning DUTname:\"operations/9dcf383a-5b29-402b-9ce2-f2e30025dfd0\" done:true error:\u003ccode:10 message:\"provision: failed to provision OS, provisionOS: failed to set next kernel, postInstall: getting sha256 hash of /etc/lsb-release within tmp rootfs mount failed, runCmdOutput: failed to run command, Process exited with status 126\" details:\u003ctype_url:\"type.googleapis.com/google.rpc.ErrorInfo\" value:\"\\n\\032REASON_PROVISIONING_FAILED\" \u003e \u003e\n```\n\nIs the failure\n\nBecause:\n```\n2021/12/01 17:02:23 Running command with output: sha256sum /tmp/tmp.EoPse5nNsU\n/etc/lsb-release\nsha256sum: /tmp/tmp.EoPse5nNsU: Is a directory\n/bin/bash: line 2: /etc/lsb-release: Permission denied\n```\n\nThere is a newline.",
+      "parentUuid": "895867d0_380e6927",
+      "revId": "6be3aaee1f3223863d57d1cf0bb2c72b2e23da02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
