@@ -28,7 +28,7 @@ var msgRegex = regexp.MustCompile(`^(.+?):([0-9]+):([0-9]+) \[(.+)/(.+)\] (.+)$`
 
 // Paths to the required resources relative to the executable directory.
 const (
-	pythonPath        = "python/bin/python"
+	pythonBinDir      = "python/bin"
 	pylintPath        = "pylint/bin/pylint"
 	pylintPackagePath = "pylint/lib/python2.7/site-packages"
 )
@@ -75,9 +75,8 @@ func mainImpl() error {
 	}
 
 	// Construct the command args and invoke Pylint on the given paths.
-	cmdName := filepath.Join(exPath, pythonPath)
+	cmdName := filepath.Join(exPath, filepath.Join(exPath, pylintPath))
 	cmdArgs := []string{
-		filepath.Join(exPath, pylintPath),
 		"--rcfile", filepath.Join(exPath, "pylintrc"),
 		"--msg-template", msgTemplate,
 	}
@@ -97,6 +96,10 @@ func mainImpl() error {
 		cmdArgs = append(cmdArgs, filepath.Join(*inputDir, file.Path))
 	}
 	cmd := exec.Command(cmdName, cmdArgs...)
+	// Prepend the directory containing the python executable to $PATH to ensure
+	// pylint uses the bundled version of python.
+	newPath := fmt.Sprintf("%s:%s", filepath.Join(exPath, pythonBinDir), os.Getenv("PATH"))
+	cmd.Env = append(os.Environ(), fmt.Sprintf("PATH=%s", newPath))
 	log.Printf("Command: %s", cmd.Args)
 
 	// Set PYTHONPATH for the command to run so that the bundled version of
@@ -118,9 +121,16 @@ func mainImpl() error {
 	scanPylintOutput(scanner, output)
 
 	// A non-zero exit status for Pylint doesn't mean that an error occurred,
-	// it just means that warnings were found, so we don't need to look at the
-	// error returned by Wait.
-	cmd.Wait()
+	// it just means that warnings were found, so we can ignore the error as
+	// long as it's an ExitError.
+	if err := cmd.Wait(); err != nil {
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			log.Printf("pylint produced non-zero exit code %d", exitErr.ExitCode())
+		} else {
+			return fmt.Errorf("error running pylint: %w", err)
+		}
+	}
 
 	// Write Tricium RESULTS data.
 	path, err := tricium.WriteDataType(*outputDir, output)
