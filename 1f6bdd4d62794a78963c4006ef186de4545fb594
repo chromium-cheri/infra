@@ -16,6 +16,23 @@
       "message": "FYI I realized that pylint\u0027s shebang hardcodes \"/usr/bin/python3\", so I had to revert to running it with the bundled version of Python 2, and added an explicit check that the pylint script exists before trying to run it.\n\nI ran `make` and tried running the resulting executable locally after fixing the Makefile, and it works!",
       "revId": "1f6bdd4d62794a78963c4006ef186de4545fb594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f2df5d_47b8595d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-02T18:33:16Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "1f6bdd4d62794a78963c4006ef186de4545fb594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
