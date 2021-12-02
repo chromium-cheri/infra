@@ -39,6 +39,30 @@
       },
       "revId": "3d47b5d6c3804b9dd98559cc6f9a3a685957bcf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7c643d_cf7236d8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/config.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1509752
+      },
+      "writtenOn": "2021-12-02T01:36:01Z",
+      "side": 1,
+      "message": "I see, removed.",
+      "parentUuid": "e72b4559_d4b21485",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "3d47b5d6c3804b9dd98559cc6f9a3a685957bcf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
