@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c173291_c02d0c2b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-02T00:11:59Z",
+      "side": 1,
+      "message": "you should name your variable to Recovery, so when you reference it, it\u0027s tasknames.Recovery, no need to duplicate taskname in both variable and path.",
+      "range": {
+        "startLine": 128,
+        "startChar": 35,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "79d306631eb6354b1886a84e9ef4b5e05757622c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
