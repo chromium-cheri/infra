@@ -22,6 +22,30 @@
       },
       "revId": "2e66f78b6cd6549d1ddaffef9e34c238a217a9b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b23194_03ed1423",
+        "filename": "go/src/infra/appengine/weetbix/frontend/handlers/reclustering.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-02T06:57:36Z",
+      "side": 1,
+      "message": "https://google.aip.dev/122 does talk about collection identifiers being in camelCase. But to be honest, I didn\u0027t check there, I just checked what GCE did for their APIs and I saw camelCase:\nhttps://cloud.google.com/compute/docs/reference/rest/v1",
+      "parentUuid": "f8f2a8c3_01dfcc2c",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "2e66f78b6cd6549d1ddaffef9e34c238a217a9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
