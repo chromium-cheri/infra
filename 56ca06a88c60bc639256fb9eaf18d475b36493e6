@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20967e27_3f2fdc00",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-12-02T17:56:23Z",
+      "side": 1,
+      "message": "Heh, I did try adding a test but it\u0027s failing in CQ for reasons I don\u0027t understand so I\u0027m going to give up.",
+      "parentUuid": "86b83f13_877026fd",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "56ca06a88c60bc639256fb9eaf18d475b36493e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f394df_40018704",
