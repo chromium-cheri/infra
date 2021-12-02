@@ -16,6 +16,23 @@
       "message": "Screenshot: https://screenshot.googleplex.com/5T8RcBJPafdRkS8",
       "revId": "fcac88a45d05881ad993a1cdaf0da854d98846a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8cdffd_64f20e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2021-12-02T04:54:05Z",
+      "side": 1,
+      "message": "Alternatively, maybe remove the textboxes and buttons for triggering analyses on the home page?\n\nYou could add some common links on the home page (for example link to Flake Portal) if you want.",
+      "revId": "fcac88a45d05881ad993a1cdaf0da854d98846a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
