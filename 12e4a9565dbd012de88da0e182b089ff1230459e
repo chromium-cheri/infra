@@ -16,6 +16,46 @@
       "message": "Otabek, can you kindly review this? ",
       "revId": "12e4a9565dbd012de88da0e182b089ff1230459e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bfc659_197a8970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T22:58:00Z",
+      "side": 1,
+      "message": "LGTM%comments",
+      "revId": "12e4a9565dbd012de88da0e182b089ff1230459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fa0061_3868b209",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T22:58:00Z",
+      "side": 1,
+      "message": "the pin is located on the board of the DUT. This and others. Please update the comments",
+      "range": {
+        "startLine": 529,
+        "startChar": 43,
+        "endLine": 529,
+        "endChar": 53
+      },
+      "revId": "12e4a9565dbd012de88da0e182b089ff1230459e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
