@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2ec5a0_a1e0d7e3",
+        "filename": "build/build.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "why not just\n\n  cmd \u003d [\n      \u0027/usr/bin/codesign\u0027, \n      \u0027--deep\u0027, \u0027--force\u0027, \n      \u0027--sign\u0027, sign_id or \u0027-\u0027, \n      bundle[\u0027root\u0027],\n  ]\n  \n?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 58
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de500127_8d8de1b0",
+        "filename": "build/build.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "please log the command like other subprocess calls in this file do, e.g.\n\n  print \u0027Running %s\u0027 % \u0027 \u0027.join(cmd)",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58cee69_f34930b2",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "would these ever be False? Better to remove unnecessary configurability.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175bbedd_45a84fc4",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "it is possible this will need to change to vpython.app/Contents/MacOS/.versions/vpython.cipd_version\n\nWill know after we have the CIPD package. Once installed, run \"vpython -h\". It should start like e.g.:\n\n$ vpython -h\nUsage of .../vpython (infra/tools/luci/vpython/mac-amd64@L9r4L_GDqlG7WyocecGQJ8dKcICcs7wioh8Z7DkN2qcC):\n....\n\nIf there\u0027s no hash-like string there, then it broke. This stuff is important to track what versions of vpython are active (this hash ends up in user-agent header sent to CIPD backend when fetching vpython wheel packages)",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b5334d_047490e5",
+        "filename": "recipes/recipe_modules/infra_cipd/examples/usage.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "nit: make it something phony like AAAABBBBCCCC or something. When code-searching for real signing ID, hits from expectation test JSONs will just be a distraction.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d15df7_ca68edda",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-02T03:10:57Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 280,
+        "startChar": 35,
+        "endLine": 280,
+        "endChar": 75
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
