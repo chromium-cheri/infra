@@ -224,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfca9153_e6fa994b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation_tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-02T01:41:52Z",
+      "side": 1,
+      "message": "I\u0027ll do the deduplication here in this CL.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/3311776",
+      "parentUuid": "53e63a23_8d030709",
+      "revId": "6b88a4521f4da21f552896924c2ffa4801ea4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfd26455_fd0d0d58",
