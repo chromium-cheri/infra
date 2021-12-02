@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e826788a_315e8d00",
+        "filename": "go/src/infra/cros/recovery/tasknames/tasknames.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-02T01:02:52Z",
+      "side": 1,
+      "message": "please make them as Recovery, Deploy, Custom\n\n```\nRecovery TaskName \u003d \"recovery\"\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "9bff71c43e1c342dfb25648f6d07a0432f4f2316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
