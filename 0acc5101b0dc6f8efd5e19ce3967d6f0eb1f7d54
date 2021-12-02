@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbedba3_7a1b68fa",
+        "filename": "build/build.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T05:22:49Z",
+      "side": 1,
+      "message": "--requirements will fail when using with ad-hoc signing. We want to ignoring all codesign args if it\u0027s a ad-hoc signing. To reduce configurability I have limited it to only allow --requirements for now. We may need to support other args later (e.g. --timestamp and -ignore-resources).",
+      "parentUuid": "fb2ec5a0_a1e0d7e3",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 58
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de500127_8d8de1b0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dd5ef5_0e74c6a8",
+        "filename": "build/build.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T05:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de500127_8d8de1b0",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d58cee69_f34930b2",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-02T03:10:57Z",
       "side": 1,
       "message": "would these ever be False? Better to remove unnecessary configurability.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05c0b29_46f4eccf",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 25
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T05:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58cee69_f34930b2",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3180670_3ad8bf11",
+        "filename": "recipes/recipe_modules/infra_cipd/examples/usage.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T05:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b5334d_047490e5",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 71
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d15df7_ca68edda",
@@ -129,6 +225,30 @@
       "writtenOn": "2021-12-02T03:10:57Z",
       "side": 1,
       "message": "here too",
+      "range": {
+        "startLine": 280,
+        "startChar": 35,
+        "endLine": 280,
+        "endChar": 75
+      },
+      "revId": "0acc5101b0dc6f8efd5e19ce3967d6f0eb1f7d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b3ccee_33d20a28",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-02T05:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d15df7_ca68edda",
       "range": {
         "startLine": 280,
         "startChar": 35,
