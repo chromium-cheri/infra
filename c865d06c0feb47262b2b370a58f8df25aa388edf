@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8edb44b_24f9d735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-02T00:04:21Z",
+      "side": 1,
+      "message": "Otabek, in this CL, in ufs_converters.go, I have added just one line to the map servoStates. However, since this last line is longer than the other lines, go formatter automatically re-formatted the previous lines also, to make the columns align vertically for this map.\n\nI thought I should let the automatic formatting go ahead because this will get triggered for all future edit+save on this file.\n\nHowever, if the correct convention is to not allow this, I will be happy to update this CL and change only one file.\n\nAlso, I thought this change should be separate from the upcoming change to UFS for cold_reset_pin etc since this is a separate issue. \n",
+      "revId": "c865d06c0feb47262b2b370a58f8df25aa388edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
