@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0535304a_d0c70e5d",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Will be included in another cl.",
+      "parentUuid": "3bb837f9_9444d88e",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e280290_909378d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-02T00:56:15Z",
       "side": 1,
       "message": "cr50_labels?",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 9
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6bc5bd_624f1a62",
+        "filename": "go/src/infra/cros/recovery/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e280290_909378d0",
       "range": {
         "startLine": 335,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ebc387_213fd545",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_cr50.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628acaa8_9c371466",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43e021f1_9c25b0ac",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-02T00:56:15Z",
       "side": 1,
       "message": "cr50?",
+      "range": {
+        "startLine": 83,
+        "startChar": 38,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadeb64f_f406a6bd",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e021f1_9c25b0ac",
       "range": {
         "startLine": 83,
         "startChar": 38,
@@ -133,6 +229,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b4c4b7_49166909",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd64932c_f54f06ad",
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfb4672_b526fa2a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0c00d3_2a75bf4f",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 9
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c93c66_f0e04299",
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1d505c_8b7c13f6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c93c66_f0e04299",
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c40fa5d7_0b7e23b2",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-12-02T00:56:15Z",
       "side": 1,
       "message": "cros_update_cr_50_key_id_label?",
+      "range": {
+        "startLine": 107,
+        "startChar": 17,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "c5cddc29748f9be3deeb4b246685f57805c7b97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614124b5_03f4c96c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_labels_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-03T01:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40fa5d7_0b7e23b2",
       "range": {
         "startLine": 107,
         "startChar": 17,
