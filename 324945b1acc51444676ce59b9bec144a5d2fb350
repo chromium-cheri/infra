@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226a20ba_317edb75",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-03T19:27:21Z",
+      "side": 1,
+      "message": "that is when enable for all of them and not partially by rules. Does rules will be applied later?\nI think just GetEnableLabstationRecovery is good enough if you need apply GetOptinAllLabstations then it need included with `or` as we can enable by pool or persentage.",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "324945b1acc51444676ce59b9bec144a5d2fb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
