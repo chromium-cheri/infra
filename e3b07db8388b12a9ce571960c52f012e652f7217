@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45e3cc4_1366778d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2021-12-03T23:58:42Z",
+      "side": 1,
+      "message": "This might break something in any one of the wrappers for shivas. We will know soon. Make sure to mention the `tags`-\u003e`tag` change in the release email as important or something",
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
