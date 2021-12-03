@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac509db_0302accd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-03T17:03:53Z",
+      "side": 1,
+      "message": "LGTM % Comments",
+      "revId": "da144ede679e729483730ea3f796ee5376c991d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d860c6a8_efb40cbb",
+        "filename": "go/src/infra/cros/recovery/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-03T17:03:53Z",
+      "side": 1,
+      "message": "I think we need one more condition here as some setup does not have servo so we cannot set type. I think we can check it by we can read some info. I am ok for that as separate CL.",
+      "revId": "da144ede679e729483730ea3f796ee5376c991d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a303574_1744df89",
+        "filename": "go/src/infra/cros/recovery/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-03T17:03:53Z",
+      "side": 1,
+      "message": "for separate CL: let\u0027s addd the same action to servo plan when we servo tells that is good.",
+      "revId": "da144ede679e729483730ea3f796ee5376c991d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dccd0d81_eb16a2aa",
+        "filename": "go/src/infra/cros/recovery/config_cros_deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-03T17:03:53Z",
+      "side": 1,
+      "message": "\"Update the servo type label for the DUT info.\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "da144ede679e729483730ea3f796ee5376c991d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
