@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1618e4bc_d0b809ee",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-03T03:35:36Z",
+      "side": 1,
+      "message": "We may support --timestamp and -ignore-resources later. I agree we can remove the limitation and let codesign to report error.",
+      "parentUuid": "5b57dd0c_566599dc",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b622e93_dfaec2da",
