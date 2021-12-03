@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32af902d_4a95a921",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/image_repo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6289da5_e0bbe1b7",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/internal/image/list_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "missing empty line",
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddea293_ab268898",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "nit: just spell out Control.  Each time reading this in past patchsets, it\u0027s tripped me up just a little bit.  Since it happened again, I\u0027ll point it out to improve readability",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f92b56e_d0fe01d6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "nit: I believe it\u0027s conventional to keep the ctx argument name here even if the argument is unused.  Same for methods below.",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 31
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce11e1f4_71874812",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "empty line before",
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b8b076_297cd965",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "s/the name of controlled tag by the policy/the name of the tag controlled by the policy/",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c20723_18fb2a5b",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "s/On/One",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cee908_41769865",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "s/has and only has one/has one and only one/",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

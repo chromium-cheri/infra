@@ -367,6 +367,30 @@
       },
       "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbd5db6_34c70131",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag_manager/tag_policy.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-03T02:02:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4dbdda9b_ab749b6c",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 33
+      },
+      "revId": "917a951a6eaf4f617ac22ecd2bd064eb0834f009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
