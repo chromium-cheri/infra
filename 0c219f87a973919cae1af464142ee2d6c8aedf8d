@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cc85eb_b598b537",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/drac/add_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-03T00:29:08Z",
+      "side": 1,
+      "message": "Nit: I am a little confused by this description. Are we assigning an ip to drac or drac to an ip? Should this be \"ip to assign to the drac\"?",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5302d1a5_c6fec956",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/drac/add_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-03T00:29:08Z",
+      "side": 1,
+      "message": "Nit: Same as above",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3e22bc_540b2628",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-03T00:29:08Z",
+      "side": 1,
+      "message": "Do we need to validate the IP or is it taken care of in the controller?",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
