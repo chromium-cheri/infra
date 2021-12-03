@@ -39,6 +39,21 @@ func GetCr50FwVersion(ctx context.Context, r execs.Runner, region CR50Region) (s
 }
 
 const (
+	// findFWVersionRegexp is the regular expression for finding the RW/RO version from the output
+	findFWKeyIdRegexp = `keyids:.*%s (\S+)`
+)
+
+// GetCr50FwKeyID gets the cr 50 firmware RO/RW key id based on the region parameter.
+// @param region: "RW" or "RO"
+func GetCr50FwKeyID(ctx context.Context, r execs.Runner, region CR50Region) (string, error) {
+	fwVersion, err := cr50FWComponent(ctx, r, region, findFWKeyIdRegexp)
+	if err != nil {
+		return "", errors.Annotate(err, "get cr 50 fw key id").Err()
+	}
+	return fwVersion, nil
+}
+
+const (
 	// gsctool version command that used to check the RW and RO version
 	cr50FWCmd = "gsctool -a -f"
 )
