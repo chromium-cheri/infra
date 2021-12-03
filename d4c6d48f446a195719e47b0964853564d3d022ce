@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b57dd0c_566599dc",
+        "filename": "build/build.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-03T02:28:22Z",
+      "side": 1,
+      "message": "Repeating --force or --deep don\u0027t change the result. So it should be fine?\n\n❯ codesign -vvv --force --force --deep --deep --sign - foo\nfoo: replacing existing signature\nfoo: signed generic [foo-da39a3ee5e6b4b0d3255bfef95601890afd80709]\n\nYou may want to change the field name from `codesign` to `codesign_requirements` if that\u0027s the only acceptable option.",
+      "parentUuid": "70ec6eef_f8c4297c",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 0
+      },
+      "revId": "d4c6d48f446a195719e47b0964853564d3d022ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b622e93_dfaec2da",
         "filename": "build/build.py",
         "patchSetId": 27
