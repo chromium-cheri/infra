@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1d8c05_7251e581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-03T03:12:23Z",
+      "side": 1,
+      "message": "Thanks, I rebased this commit after changing the upstream commit. Now only the two files intended to be changed show up in the commit. \n\nI will submit this shortly, because the related UFS commit has been merged and this is not ready to be merged too. ",
+      "revId": "0f9da18b6e05ab2064c7177b6ec38fe7387c2433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
