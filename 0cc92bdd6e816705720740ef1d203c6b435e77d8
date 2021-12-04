@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6d0dd5_d0a3a7c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-04T08:04:40Z",
+      "side": 1,
+      "message": "Just found that dut_state.pb.go in ToT is not regenerated together with dut_state.proto. It\u0027s corrected in https://chromium-review.googlesource.com/c/infra/infra/+/3312091/.",
+      "revId": "0cc92bdd6e816705720740ef1d203c6b435e77d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
