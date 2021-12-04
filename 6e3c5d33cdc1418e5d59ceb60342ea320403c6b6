@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834c3ce5_b2ba6039",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/image_repo.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32af902d_4a95a921",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6289da5_e0bbe1b7",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42b9114_be0f6790",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/internal/image/list_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6289da5_e0bbe1b7",
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ddea293_ab268898",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-12-03T02:02:48Z",
       "side": 1,
       "message": "nit: just spell out Control.  Each time reading this in past patchsets, it\u0027s tripped me up just a little bit.  Since it happened again, I\u0027ll point it out to improve readability",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de37b6c2_a74001bc",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ddea293_ab268898",
       "range": {
         "startLine": 42,
         "startChar": 7,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80ac1b4_ab1bcb3d",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f92b56e_d0fe01d6",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 31
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce11e1f4_71874812",
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c54c8b_827f7b78",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce11e1f4_71874812",
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73b8b076_297cd965",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-12-03T02:02:48Z",
       "side": 1,
       "message": "s/the name of controlled tag by the policy/the name of the tag controlled by the policy/",
+      "range": {
+        "startLine": 20,
+        "startChar": 25,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb79960_19f8c83d",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b8b076_297cd965",
       "range": {
         "startLine": 20,
         "startChar": 25,
@@ -185,6 +317,54 @@
         "startChar": 18,
         "endLine": 21,
         "endChar": 38
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397b9304_02dd5fa6",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6cee908_41769865",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82df4c52_81ccc0b8",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/tag_policy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-04T00:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c20723_18fb2a5b",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 6
       },
       "revId": "6e3c5d33cdc1418e5d59ceb60342ea320403c6b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
