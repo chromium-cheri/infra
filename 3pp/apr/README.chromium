@@ -1,0 +1,11 @@
+Name: apr
+URL: https://apr.apache.org/
+Version: v1.6.5
+Revision: 70dcf9102066a2ff2ffc47e93c289c8e54c95d8dda23b503f9e61bb0cbd2d105
+License: Apache License Version 2.0
+Security Critical: no
+
+Description:
+Apache Portable Runtime Library (APR)
+
+It is used as a 3pp build dep for third_party/httpd
