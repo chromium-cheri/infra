@@ -104,6 +104,24 @@
       "parentUuid": "ab3e22bc_540b2628",
       "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c6ab00_a9e1ecdb",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2021-12-04T00:25:43Z",
+      "side": 1,
+      "message": "Thanks for clarifying.",
+      "parentUuid": "5bb2d05c_1dee58b2",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
