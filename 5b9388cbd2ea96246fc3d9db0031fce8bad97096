@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a807083e_5786bb6d",
+        "filename": "go/src/infra/cros/tlslib/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-12-04T01:04:37Z",
+      "side": 1,
+      "message": "Totally agree, we discussed this before too.. :)\nAck",
+      "parentUuid": "5436dce8_95dd84b9",
+      "revId": "5b9388cbd2ea96246fc3d9db0031fce8bad97096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b0e7ec_5785ce9a",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-04T01:01:49Z",
       "side": 1,
       "message": "nit: document the magic string.",
+      "range": {
+        "startLine": 376,
+        "startChar": 13,
+        "endLine": 376,
+        "endChar": 49
+      },
+      "revId": "5b9388cbd2ea96246fc3d9db0031fce8bad97096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1025ab4a_a17fc14f",
+        "filename": "go/src/infra/cros/tlslib/provision_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-12-04T01:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b0e7ec_5785ce9a",
       "range": {
         "startLine": 376,
         "startChar": 13,
