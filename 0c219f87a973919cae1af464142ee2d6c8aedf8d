@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb013bfb_b3c99b2f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/drac/add_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-04T00:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0cc85eb_b598b537",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5302d1a5_c6fec956",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1d4aeb_effa1df4",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/drac/add_drac.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-04T00:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5302d1a5_c6fec956",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3e22bc_540b2628",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-12-03T00:29:08Z",
       "side": 1,
       "message": "Do we need to validate the IP or is it taken care of in the controller?",
+      "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb2d05c_1dee58b2",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/registration.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-04T00:22:44Z",
+      "side": 1,
+      "message": "ip will be validated in controller when it\u0027s assigned to a \"dhcp host\": https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/app/controller/network_updater.go;l\u003d96?q\u003dgetSpecifiedIP\u0026sq\u003dpackage:%5Echromium_infra$",
+      "parentUuid": "ab3e22bc_540b2628",
       "revId": "0c219f87a973919cae1af464142ee2d6c8aedf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
