@@ -16,6 +16,185 @@
       "message": "Demo: https://45723-7a24f53-meirin-reclusteringbarpart3-dot-chops-weetbix-dev.appspot.com/",
       "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4bddeb_98f080bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "Is there a cluster where I can see the progress indicator?",
+      "parentUuid": "b2bc1520_3bd15be1",
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f83ada_72af64e3",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "is there a need for this to be undefined?\ncan we just init this to \"\"?",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b258c1_60cbb5c7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "It would be better to make the class implement BeforeEnterObserver and\nimplement this in onBeforeEnter\nsee\nhttps://vaadin.github.io/router/vaadin-router/#/classes/WebComponentInterface#method-onBeforeEnter",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 123
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4692a4bb_04d3ba5c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 18
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e959565e_85368f76",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "nit: handle the \"else\" case first let you have one less indentation.\n```\nif (progressPerMille \u003e\u003d 1000 \u0026\u0026 !this.show) {\n  return html``;\n}\n\nthis.show \u003d true;\n...\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c97ca2_cdc02a7b",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "nit: `\u003d${...}` is the same as `\u003d\"${...}\"`. Unless lit-2 is different than lit-1",
+      "range": {
+        "startLine": 106,
+        "startChar": 34,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf2ac5c_3e29a5ec",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabe8cb8_597a398a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-05T23:46:07Z",
+      "side": 1,
+      "message": "Parsing date string with the Date is strongly discouraged.\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date\nfor details.",
+      "range": {
+        "startLine": 159,
+        "startChar": 18,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
