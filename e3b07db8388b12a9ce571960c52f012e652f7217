@@ -16,6 +16,52 @@
       "message": "This might break something in any one of the wrappers for shivas. We will know soon. Make sure to mention the `tags`-\u003e`tag` change in the release email as important or something",
       "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e454df_d4e2562d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-05T07:12:08Z",
+      "side": 1,
+      "message": "tags is not used at all? if so we can delete it.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 102
+      },
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4e3c9e_5fb44f8c",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-05T07:12:08Z",
+      "side": 1,
+      "message": "tags is not used in update_dut? if so we can delete it.",
+      "range": {
+        "startLine": 134,
+        "startChar": 38,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
