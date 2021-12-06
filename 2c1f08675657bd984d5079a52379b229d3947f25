@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd06c6c_4fbdb6a8",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/atutil/atutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-12-06T20:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afedb621_0a9b360d",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 11
+      },
+      "revId": "2c1f08675657bd984d5079a52379b229d3947f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf907c1_83a42d7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-06T18:40:03Z",
       "side": 1,
       "message": "Nit: Put in alpha order like the rest of the fields.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2c1f08675657bd984d5079a52379b229d3947f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b466de53_45ebd977",
+        "filename": "go/src/infra/cros/cmd/phosphorus/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1313390
+      },
+      "writtenOn": "2021-12-06T20:37:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf907c1_83a42d7f",
       "range": {
         "startLine": 54,
         "startChar": 1,
