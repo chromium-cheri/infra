@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8185fa_d59c320e",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7f62fd_afc57e46",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 17
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a5322f6_3954b666",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-12-06T05:39:04Z",
       "side": 1,
       "message": "just `string_values` or we have struct and other type of strings values for matching?",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 26
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c116db00_40985a69",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5322f6_3954b666",
       "range": {
         "startLine": 304,
         "startChar": 4,
@@ -105,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25674e0f_9c854767",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done. A small change though: I named this config element \"invert_result\" to clarify what is it that we are inverting/reversing.",
+      "parentUuid": "2d49cf25_505bcbbe",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3eeff6b_5de7f4b3",
@@ -118,6 +184,24 @@
       "writtenOn": "2021-12-06T05:39:04Z",
       "side": 1,
       "message": "please remove empty line",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3045085_d7cf172b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3eeff6b_5de7f4b3",
       "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5cbd33_45480a1a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e9af69_eb20b873",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ad678b_ca9598d8",
@@ -162,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a927a11_14fbd1bb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ad678b_ca9598d8",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "427a2f04_9daa5ec5",
@@ -175,6 +301,30 @@
       "writtenOn": "2021-12-06T05:39:04Z",
       "side": 1,
       "message": "CompareStrings?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5d1c4b_3599646e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-06T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "427a2f04_9daa5ec5",
       "range": {
         "startLine": 49,
         "startChar": 5,
