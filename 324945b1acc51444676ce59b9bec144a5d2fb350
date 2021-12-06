@@ -46,6 +46,30 @@
       },
       "revId": "324945b1acc51444676ce59b9bec144a5d2fb350",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c6bdff_e9171c7e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T18:36:01Z",
+      "side": 1,
+      "message": "ok please drop condition to GetOptinAllLabstations() as it half cooked one. I am ok with followed CLs.",
+      "parentUuid": "f1a5b92f_708460d1",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "324945b1acc51444676ce59b9bec144a5d2fb350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
