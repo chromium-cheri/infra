@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2407e263_12b241a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "New demo site: https://45860-4ef9116-meirin-reclusteringbarpart3-dot-chops-weetbix-dev.appspot.com\n\nFeel free to modify an existing rule, e.g.\nhttps://45860-4ef9116-meirin-reclusteringbarpart3-dot-chops-weetbix-dev.appspot.com/projects/chromium/clusters/rules-v1/abdfe8f9418ca0f44804305c452476f4",
+      "parentUuid": "9b4bddeb_98f080bf",
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f83ada_72af64e3",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-12-05T23:46:07Z",
       "side": 1,
       "message": "is there a need for this to be undefined?\ncan we just init this to \"\"?",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbc2a7b_4b7e28e9",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f83ada_72af64e3",
       "range": {
         "startLine": 33,
         "startChar": 28,
@@ -106,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ecc35d_2dafe884",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Done (and I don\u0027t think we are doing this on any other pages.)",
+      "parentUuid": "aad05d4b_8d6fe405",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 123
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4692a4bb_04d3ba5c",
@@ -119,6 +185,30 @@
       "writtenOn": "2021-12-05T23:46:07Z",
       "side": 1,
       "message": "nit: extra space",
+      "range": {
+        "startLine": 175,
+        "startChar": 17,
+        "endLine": 175,
+        "endChar": 18
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7a67b2_e21ffe77",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4692a4bb_04d3ba5c",
       "range": {
         "startLine": 175,
         "startChar": 17,
@@ -152,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd1388d_c25c1464",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e959565e_85368f76",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28c97ca2_cdc02a7b",
@@ -165,6 +279,30 @@
       "writtenOn": "2021-12-05T23:46:07Z",
       "side": 1,
       "message": "nit: `\u003d${...}` is the same as `\u003d\"${...}\"`. Unless lit-2 is different than lit-1",
+      "range": {
+        "startLine": 106,
+        "startChar": 34,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b519c5de_04fdd186",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "I had some weirdness with code highlighting in gerrit with expressions containing \u0027/\u0027. I will unquote this one, but I prefer to leave the other one quoted as it makes code review simpler.",
+      "parentUuid": "28c97ca2_cdc02a7b",
       "range": {
         "startLine": 106,
         "startChar": 34,
@@ -198,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a1f712_f4615d79",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf2ac5c_3e29a5ec",
+      "range": {
+        "startLine": 109,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816b1b1e_47258928",
@@ -221,6 +383,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25615854_d6e12eb4",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "This button is only shown when progress is complete. I think maybe this was not clear because of the turnary operator and the unclear bracketing/quoting here. I have restructured the code to make it clearer what is shown when progress is complete and when it isn\u0027t.",
+      "parentUuid": "816b1b1e_47258928",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cabe8cb8_597a398a",
@@ -234,6 +420,30 @@
       "writtenOn": "2021-12-05T23:46:07Z",
       "side": 1,
       "message": "Parsing date string with the Date is strongly discouraged.\nSee https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date\nfor details.",
+      "range": {
+        "startLine": 159,
+        "startChar": 18,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5d1c15_cc5e7c98",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:38:15Z",
+      "side": 1,
+      "message": "Thanks. As discussed, given the alternative is importing a new date library, we will leave this as-is in this CL, and can address in a follow-up.",
+      "parentUuid": "cabe8cb8_597a398a",
       "range": {
         "startLine": 159,
         "startChar": 18,
