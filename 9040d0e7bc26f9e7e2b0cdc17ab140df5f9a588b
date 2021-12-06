@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fa1bb7_37fa8dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-06T03:57:09Z",
+      "side": 1,
+      "message": "(Modifying the cluster will make progress indicator appear. It may take ~5 mins for task to start.)",
+      "parentUuid": "2407e263_12b241a2",
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f83ada_72af64e3",
