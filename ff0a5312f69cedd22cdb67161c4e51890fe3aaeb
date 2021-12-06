@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "229a89da_e1836c81",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-06T19:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780afc2d_67dd0ec7",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "ff0a5312f69cedd22cdb67161c4e51890fe3aaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54553fa_27d4302c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-06T18:36:01Z",
       "side": 1,
       "message": "useBuildBucketFlow?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "ff0a5312f69cedd22cdb67161c4e51890fe3aaeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028fc5b8_3b2cbe78",
+        "filename": "go/src/infra/appengine/crosskylabadmin/internal/app/frontend/createrepair.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-06T19:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54553fa_27d4302c",
       "range": {
         "startLine": 27,
         "startChar": 1,
