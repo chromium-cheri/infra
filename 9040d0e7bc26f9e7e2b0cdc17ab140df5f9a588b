@@ -331,6 +331,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "314294e5_a55bdd9c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-06T03:59:55Z",
+      "side": 1,
+      "message": "I see. In that case, do what works best for you. It\u0027s just a minor detail anyway.",
+      "parentUuid": "b519c5de_04fdd186",
+      "range": {
+        "startLine": 106,
+        "startChar": 34,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf2ac5c_3e29a5ec",
