@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aad05d4b_8d6fe405",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-06T01:49:18Z",
+      "side": 1,
+      "message": "we should probably do this for our other pages too.",
+      "parentUuid": "88b258c1_60cbb5c7",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 123
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4692a4bb_04d3ba5c",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/cluster_page.ts",
         "patchSetId": 3
@@ -169,6 +193,29 @@
         "startChar": 17,
         "endLine": 109,
         "endChar": 19
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816b1b1e_47258928",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-06T01:49:18Z",
+      "side": 1,
+      "message": "not sure, but does this make it sound like you can get up to date results before reclustering is complete?",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 36
       },
       "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
