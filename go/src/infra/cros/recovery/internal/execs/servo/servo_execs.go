@@ -474,6 +474,16 @@ func servoHostIsLabstationExec(ctx context.Context, args *execs.RunArgs, actionA
 	return nil
 }
 
+// servoIsServodInsideDockerContainerExec checks if the servo's servod is inside the docker container.
+func servoIsServodInsideDockerContainerExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	containerName := args.DUT.ServoHost.Servo.ContainerName
+	if containerName == "" {
+		return errors.Reason("servod is not inside docker container").Err()
+	}
+	log.Info(ctx, "Servod is inside docker container with the name: %s", containerName)
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -488,4 +498,5 @@ func init() {
 	execs.Register("servo_low_ppdut5", servoLowPPDut5Exec)
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 	execs.Register("servo_host_is_labstation", servoHostIsLabstationExec)
+	execs.Register("servo_is_servod_inside_docker_container", servoIsServodInsideDockerContainerExec)
 }

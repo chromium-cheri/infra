@@ -560,4 +560,6 @@ type Servo struct {
 	// Self representation of servo-setup by servod.
 	// Example: servo_v4_with_servo_micro, servo_v4_with_ccd_cr50.
 	Type string
+	// Container of the servod if the servo's servod is inside a servod container.
+	ContainerName string
 }
