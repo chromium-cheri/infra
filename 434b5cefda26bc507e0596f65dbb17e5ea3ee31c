@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cd09e0_0ac25aad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-06T00:29:05Z",
+      "side": 1,
+      "message": "\u003e \"Disbale\" is a possible misspelling of \"Disable\".\n\nPlease fix.",
+      "parentUuid": "cc955e59_7fa5fba7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "434b5cefda26bc507e0596f65dbb17e5ea3ee31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

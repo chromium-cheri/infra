@@ -16,6 +16,24 @@
       "message": "Do we need signed binary for arm64 binary?\nIf so, better to leave TODO with link to tracking issue?",
       "revId": "d816e7f8862ae42b7b37acb47597240a9dbdad00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75e0b4d_0454c4fc",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-06T00:29:05Z",
+      "side": 1,
+      "message": "Thanks. Added TODO for re-enable it. It\u0027s part of Mac vpython3 code signing",
+      "parentUuid": "31b2b34f_a4867cc9",
+      "revId": "d816e7f8862ae42b7b37acb47597240a9dbdad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
