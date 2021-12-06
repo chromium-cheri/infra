@@ -494,6 +494,30 @@
       },
       "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3355498_17a7f038",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/reclustering_progress_indicator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-06T04:43:31Z",
+      "side": 1,
+      "message": "my cl imports luxon date library, so maybe just wait for that.",
+      "parentUuid": "0e5d1c15_cc5e7c98",
+      "range": {
+        "startLine": 159,
+        "startChar": 18,
+        "endLine": 159,
+        "endChar": 40
+      },
+      "revId": "9040d0e7bc26f9e7e2b0cdc17ab140df5f9a588b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
