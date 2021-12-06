@@ -16,6 +16,24 @@
       "message": "Hi Haiyang, I added config for apr here. But looks I can not see the packagers from the try bot list. Did I get anything wrong?",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cc0df3_a2b90cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-12-06T19:23:07Z",
+      "side": 1,
+      "message": "Unfortunately, there is no try bot for infra/infra right now. crbug.com/1022485 is the bug for it (+bryner@, any progress on this?).\n\nI used to use https://source.chromium.org/chromium/infra/infra/+/main:/3pp/run_remotely.sh which launch jobs on internal swarming pool but it probably won\u0027t work out of box after the permission restriction in CIPD nowadays.",
+      "parentUuid": "f88190de_419eefd1",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
