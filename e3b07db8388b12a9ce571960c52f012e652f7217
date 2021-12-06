@@ -41,6 +41,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6f197f_fd526593",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:55:41Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "17e454df_d4e2562d",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 102
+      },
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23037e5b_0cfa3147",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/add_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:55:41Z",
+      "side": 1,
+      "message": "Used here",
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d4e3c9e_5fb44f8c",
@@ -60,6 +101,47 @@
         "endLine": 134,
         "endChar": 42
       },
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d5fe99_2bf0e24b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:55:41Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "4d4e3c9e_5fb44f8c",
+      "range": {
+        "startLine": 134,
+        "startChar": 38,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9b9956_05c0fbdc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/dut/update_dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:55:41Z",
+      "side": 1,
+      "message": "Used here",
       "revId": "e3b07db8388b12a9ce571960c52f012e652f7217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
