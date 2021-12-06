@@ -82,4 +82,18 @@ func TestNewMetric(t *testing.T) {
 		So(action.BuildbucketID, ShouldEqual, "35510b33-5c0e-44ef-a81d-9bce1ed4137e")
 		So(closer, ShouldNotBeNil)
 	})
+	Convey("hostname", t, func() {
+		ctx := context.Background()
+		// Create a harmless metrics implementation using the logger.
+		lg := logger.NewLogger()
+		metrics := metrics.NewLogMetrics(lg)
+		a := &RunArgs{
+			Metrics:      metrics,
+			ResourceName: "719072dc-9efb-457d-bf8b-03221ab418dd",
+		}
+		action, closer := a.NewMetric(ctx, "ssh-attempt")
+		So(action, ShouldNotBeNil)
+		So(action.Hostname, ShouldEqual, "719072dc-9efb-457d-bf8b-03221ab418dd")
+		So(closer, ShouldNotBeNil)
+	})
 }

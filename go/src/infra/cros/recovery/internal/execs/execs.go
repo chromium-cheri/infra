@@ -90,12 +90,14 @@ type CloserFunc = func(context.Context, error)
 // ever be nil.
 // TODO(gregorynisbet): Consider adding a time parameter.
 func (a *RunArgs) NewMetric(ctx context.Context, kind string) (*metrics.Action, CloserFunc) {
+	// Keep this function up to date with the call to args.Metrics.Create in recovery.go
 	startTime := time.Now()
 	action := &metrics.Action{
 		ActionKind:     kind,
 		StartTime:      startTime,
 		SwarmingTaskID: a.SwarmingTaskID,
 		BuildbucketID:  a.BuildbucketID,
+		Hostname:       a.ResourceName,
 	}
 	return createMetric(ctx, a.Metrics, action)
 }
