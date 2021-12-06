@@ -46,6 +46,30 @@
       },
       "revId": "fdf9064017dc30cdff7c0c080d089f76e0614b8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f04c3c_3e178cc7",
+        "filename": "go/src/infra/unifiedfleet/app/controller/tle_converter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-06T23:03:45Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "714fd6c0_61fb04f1",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "fdf9064017dc30cdff7c0c080d089f76e0614b8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
