@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b2b34f_a4867cc9",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2021-12-06T00:12:50Z",
+      "side": 1,
+      "message": "Do we need signed binary for arm64 binary?\nIf so, better to leave TODO with link to tracking issue?",
+      "revId": "d816e7f8862ae42b7b37acb47597240a9dbdad00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
