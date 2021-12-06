@@ -40,6 +40,149 @@
       "message": "Otabek, this is the verifier for power button. I have tested this on a DUT. \n\nCan you kindly review this? ",
       "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7f62fd_afc57e46",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "just `attr` as exec name already tells that it will relay to DUT.",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 17
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5322f6_3954b666",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "just `string_values` or we have struct and other type of strings values for matching?",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 26
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d49cf25_505bcbbe",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "just idea can we pass `revers:true` so we can avoid create revers action when we need. And execs is allows to do so",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3eeff6b_5de7f4b3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "please remove empty line",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e9af69_eb20b873",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "DUT?",
+      "range": {
+        "startLine": 19,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ad678b_ca9598d8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "please pass ignoreCase as param to the method",
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427a2f04_9daa5ec5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-06T05:39:04Z",
+      "side": 1,
+      "message": "CompareStrings?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 20
+      },
+      "revId": "53e69cbbfd2e0b0e7f9346667f41c7c5a9d89557",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
