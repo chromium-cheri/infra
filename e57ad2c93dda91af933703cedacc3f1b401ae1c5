@@ -39,6 +39,24 @@
       "message": "@xixuan tags are used here",
       "revId": "e57ad2c93dda91af933703cedacc3f1b401ae1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f0dddf_f52fb62e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/schedulingunit/add_scheduling_unit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2021-12-06T18:30:08Z",
+      "side": 1,
+      "message": "ah ok. so before the tags are used as string directly? I saw in other CLs you need to change \"the function of parsing comma-based string to string slice\" to tags directly. In this CL I don\u0027t see this change so I\u0027m confused.",
+      "parentUuid": "0d232264_776752ed",
+      "revId": "e57ad2c93dda91af933703cedacc3f1b401ae1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
