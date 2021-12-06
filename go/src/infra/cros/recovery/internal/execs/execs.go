@@ -23,6 +23,10 @@ const (
 	// This character separates the name and values for extra
 	// arguments defined for actions.
 	DefaultSplitter = ":"
+
+	// This character demarcates the individual values among
+	// multi-valued extra arguments defined for actions.
+	MultiValueSplitter = ","
 )
 
 // exec represents an execution function of the action.

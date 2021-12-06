@@ -295,11 +295,26 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"sample_pass"
 	},
-	"servo_pwr_button_pin": {
-		"exec_extra_args": [
-			"except:board1,board2"
+	"pwr_button_supported": {
+		"docs": [
+			"power button check is not applicable for these models"
 		],
-		"exec_name":"sample_pass"
+		"exec_extra_args": [
+			"attr:Model",
+			"string_values:arkham,gale,mistral,storm,whirlwind",
+			"invert_result:true"
+		],
+		"exec_name":"dut_check_attrib"
+	},
+	"servo_pwr_button_pin": {
+		"conditions": [
+			"pwr_button_supported"
+		],
+		"exec_extra_args": [
+			"command:pwr_button",
+			"expected_string_value:release"
+		],
+		"exec_name":"servo_check_servod_control"
 	},
 	"servo_ppdut5": {
 		"conditions": [
