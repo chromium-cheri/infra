@@ -14,6 +14,7 @@ import (
 	"google.golang.org/api/iterator"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/appengine/weetbix/internal/bqutil"
 	"infra/appengine/weetbix/internal/clustering"
@@ -170,6 +171,7 @@ func (c *Client) ReadImpactfulClusters(ctx context.Context, opts ImpactfulCluste
 			test_run_fails_residual_1d DESC,
 			failures_residual_1d DESC
 	`)
+	logging.Errorf(ctx, "%s", q.Q)
 
 	params := []bigquery.QueryParameter{
 		{
@@ -228,8 +230,8 @@ func whereThresholdsExceeded(sqlPrefix string, threshold *config.MetricThreshold
 	if threshold == nil {
 		threshold = &config.MetricThreshold{}
 	}
-	sql := sqlPrefix + "_residual_1d > @" + sqlPrefix + "_1d OR" +
-		sqlPrefix + "_residual_3d > @" + sqlPrefix + "_3d OR" +
+	sql := sqlPrefix + "_residual_1d > @" + sqlPrefix + "_1d OR " +
+		sqlPrefix + "_residual_3d > @" + sqlPrefix + "_3d OR " +
 		sqlPrefix + "_residual_7d > @" + sqlPrefix + "_7d"
 	parameters := []bigquery.QueryParameter{
 		{
