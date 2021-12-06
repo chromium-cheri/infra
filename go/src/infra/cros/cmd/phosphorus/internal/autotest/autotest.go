@@ -51,6 +51,8 @@ type AutoservArgs struct {
 	Verify             bool
 	VerifyJobRepoURL   bool
 	WritePidfile       bool
+	PyThree            bool
+	NoUsePackage       bool
 
 	ControlFile string
 }
@@ -150,6 +152,12 @@ func AutoservCommand(c Config, cmd *AutoservArgs) *exec.Cmd {
 	}
 	if cmd.WritePidfile {
 		args = append(args, "-p")
+	}
+	if cmd.PyThree {
+		args = append(args, "--py_version=3")
+	}
+	if cmd.NoUsePackage {
+		args = append(args, "--no_use_packaging")
 	}
 
 	// autoserv bool args require values.

@@ -244,6 +244,10 @@ func runTask(ctx context.Context,
 		argsNoSSP.SSPBaseImageName = ""
 		argsNoSSP.RequireSSP = false
 		argsNoSSP.Verbose = true
+		argsNoSSP.VerifyJobRepoURL = false
+		argsNoSSP.NoUsePackage = true
+		argsNoSSP.Lab = false
+		argsNoSSP.PyThree = true
 		cmd := autotest.AutoservCommand(c, &argsNoSSP)
 
 		imageName := fmt.Sprintf(
