@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c154f5ca_82538c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-06T23:14:55Z",
+      "side": 1,
+      "message": "LGTM thanks again! I hadn\u0027t properly tested myself whether there would be new python3 specific warnings, so thanks for checking this out and making a fix. I\u0027ll deploy again after this submits.",
+      "revId": "9674653171141d1fb10f7a4c7b8cd575dd9109c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
