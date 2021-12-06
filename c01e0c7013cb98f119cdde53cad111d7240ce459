@@ -24,6 +24,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5a988e_a157b322",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:57:55Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "538917e3_9cf2be1a",
+      "range": {
+        "startLine": 74,
+        "startChar": 34,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "c01e0c7013cb98f119cdde53cad111d7240ce459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14657eab_f7b0c23f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:57:55Z",
+      "side": 1,
+      "message": "Used here.",
+      "revId": "c01e0c7013cb98f119cdde53cad111d7240ce459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b427420b_db483481",
@@ -43,6 +84,47 @@
         "endLine": 72,
         "endChar": 38
       },
+      "revId": "c01e0c7013cb98f119cdde53cad111d7240ce459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292f94b9_2ae22d36",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:57:55Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "b427420b_db483481",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "c01e0c7013cb98f119cdde53cad111d7240ce459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5280c7a5_4be60e33",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/update_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2021-12-06T19:57:55Z",
+      "side": 1,
+      "message": "Used here.",
       "revId": "c01e0c7013cb98f119cdde53cad111d7240ce459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
