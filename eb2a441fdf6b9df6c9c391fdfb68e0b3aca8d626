@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3ea06b_bdbe3244",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-07T00:04:55Z",
+      "side": 1,
+      "message": "servoUsesServodContainerExec",
+      "range": {
+        "startLine": 478,
+        "startChar": 5,
+        "endLine": 478,
+        "endChar": 43
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31260b56_141eeede",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-07T00:04:55Z",
+      "side": 1,
+      "message": "servo_uses_servod_container? so it will be easier",
+      "range": {
+        "startLine": 501,
+        "startChar": 17,
+        "endLine": 501,
+        "endChar": 56
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffb0f2b_3c0e12bc",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-07T00:04:55Z",
+      "side": 1,
+      "message": "please move to the ServoHost",
+      "range": {
+        "startLine": 564,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 14
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
