@@ -63,6 +63,30 @@
       },
       "revId": "0504d4b43f786c1a78b5be7f234b24efe074f4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6df38e_70039619",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2021-12-07T21:55:47Z",
+      "side": 1,
+      "message": "Thanks again; and now I\u0027ve deployed the latest version of pylint again after this CL.",
+      "parentUuid": "319a9150_356b3d9d",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "0504d4b43f786c1a78b5be7f234b24efe074f4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
