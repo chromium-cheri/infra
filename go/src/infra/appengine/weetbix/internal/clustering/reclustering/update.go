@@ -95,12 +95,12 @@ func PrepareUpdate(ctx context.Context, ruleset *cache.Ruleset, chunk *cpb.Chunk
 
 // Attempts to apply the update to Spanner.
 // Before calling this method, the caller should verify the chunks
-// in Spanner still have the same version as passed to PrepareUpdate,
-// in the same transaction as attempting this update. This will
-// prevent clobbering a concurrent update or create.
+// in Spanner still have the same LastUpdatedTime as passed to
+// PrepareUpdate, in the same transaction as attempting this update.
+// This will prevent clobbering a concurrently applied update or create.
 //
-// In case of an update race, PrepareUpdate
-// should be retried with a more recent version of the chunk.
+// In case of an update race, PrepareUpdate should be retried with a more
+// recent version of the chunk.
 func (p *PendingUpdate) ApplyToSpanner(ctx context.Context) error {
 	exists := !p.existingState.LastUpdated.IsZero()
 	if !exists {
