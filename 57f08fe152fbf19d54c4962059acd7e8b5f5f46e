@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5e6e81_7405f34c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-07T00:15:31Z",
+      "side": 1,
+      "message": "ResourceName is not always DUT-name as it can be servo-host-name or others. I think we need use only DUT-name here when we create the metrics and  if action will prequired provide hostname of active devices we testing then we need add it as observation or something additional to the action",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "57f08fe152fbf19d54c4962059acd7e8b5f5f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ac04d0_650615ae",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-07T00:15:31Z",
+      "side": 1,
+      "message": "i think we need one more action in the runDUTPlans methods as it will have hostname and here it can be scheduling-unit name",
+      "revId": "57f08fe152fbf19d54c4962059acd7e8b5f5f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
