@@ -188,6 +188,8 @@ def _export_builds(
   #
   for proto in build_protos:
     proto.infra.buildbucket.hostname = ''
+    # TODO(iannucci): Re-enable this once BQ export is sorted.
+    proto.infra.buildbucket.ClearField('experiment_reasons')
     for s in proto.steps:
       s.summary_markdown = ''
 
