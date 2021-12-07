@@ -99,8 +99,8 @@ func PrepareUpdate(ctx context.Context, ruleset *cache.Ruleset, chunk *cpb.Chunk
 // PrepareUpdate, in the same transaction as attempting this update.
 // This will prevent clobbering a concurrently applied update or create.
 //
-// In case of an update race, PrepareUpdate
-// should be retried with a more recent version of the chunk.
+// In case of an update race, PrepareUpdate should be retried with a more
+// recent version of the chunk.
 func (p *PendingUpdate) ApplyToSpanner(ctx context.Context) error {
 	exists := !p.existingState.LastUpdated.IsZero()
 	if !exists {
