@@ -122,4 +122,25 @@ message ReclusterChunks {
   // be re-clustered. To define the table end use "ff" x 16, i.e.
   // "ffffffffffffffffffffffffffffffff".
   string end_chunk_id = 4;
+
+  // State to be passed from one execution of the task to the next.
+  // To fit with autoscaling, each task aims to execute only for a short time
+  // before enqueing another task to act as its continuation.
+  ReclusterChunkState state = 5;
+}
+
+// ReclusterChunkState captures state passed from one execution of a
+// ReclusterChunks task to the next.
+message ReclusterChunkState {
+  // The exclusive lower bound of ChunkIds processed to date.
+  string current_chunk_id = 1;
+
+  // The next time a progress report should be made.
+  google.protobuf.Timestamp next_report_due = 2;
+
+  // Whether progress has been reported at least once.
+  bool reported_once = 3;
+
+  // The last progress value which was reported.
+  int64 last_reported_progress = 4;
 }
