@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed21fab_d358248b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/updates.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-07T07:24:04Z",
+      "side": 1,
+      "message": "Good point. I will modify to try and apply what updates we can as this will help ensure progress is made.",
+      "parentUuid": "c7bcdb4d_f29867f3",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2246f1c5_71061c03",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfc0579_c9fe37c3",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-07T07:24:04Z",
+      "side": 1,
+      "message": "I think so. Batches can theoretically still complete in a short time (e.g. 500ms), which is far faster than the 30s progress update interval we set to limit contention.",
+      "parentUuid": "2246f1c5_71061c03",
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86ecf2e3_d56f2290",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-12-07T06:50:25Z",
       "side": 1,
       "message": "Any particular reason you are switching from SQL to direct updates here? (not that I object, just interested in the reasoning for the future)",
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7932885_03e6d1d3",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-07T07:24:04Z",
+      "side": 1,
+      "message": "I had the UPDATE statement originally as it seemed simpler.\n\nI have switched it now for two reasons:\n1. When I implemented batching, the update statement was failing with an error that I couldn\u0027t UPDATE ClusteringState WHERE ... AND LastUpdated \u003d @lastUpdated because the index contained a pending commit time. So I had to drop the LastUpdated part from the WHERE clause and verify LastUpdated with a seperate read.\n\n2. Now that we are batching, using UPDATE statements for each row means we would be making (# num pending updates) RPCs to Spanner. By switching to BufferWrite we again perform all updates in one RPC (the updates will get buffered and only sent to spanner when we try to commit).\n\nI.E. Originally we were making two RPCs per chunk:\n- spanner.Update\n- spanner.Commit\n\nNow we are making two RPCs per batch:\n- spanner.Read\n- spanner.Commit (with buffered updates)",
+      "parentUuid": "86ecf2e3_d56f2290",
       "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
