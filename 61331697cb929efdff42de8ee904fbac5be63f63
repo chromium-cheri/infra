@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1788065d_0fef0b42",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-12-07T01:09:50Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "0d0034d5_3bbd1e40",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446f1bc0_d7043fcc",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-11-23T21:47:05Z",
       "side": 1,
       "message": "This dates[orderBy - 2] can be undefined here and sortSections expects a string for this arg.\n\nWhat\u0027s the logic behind orderBy - 2 anyway?",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8798c44_b3d524f4",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2021-12-07T01:09:50Z",
+      "side": 1,
+      "message": "Added comment to explain where the orderBy - 2 comes from.\n\nIt can be undefined here, which the sort function handles. We could add more error checking, but it seems okay?",
+      "parentUuid": "446f1bc0_d7043fcc",
       "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
