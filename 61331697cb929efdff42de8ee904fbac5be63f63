@@ -103,6 +103,24 @@
       "parentUuid": "446f1bc0_d7043fcc",
       "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1516d21_482061e3",
+        "filename": "go/src/infra/appengine/statsui/frontend/src/features/metrics/MetricsTable.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2021-12-07T22:40:24Z",
+      "side": 1,
+      "message": "I\u0027d just percolate that down into the type just so the compiler knows, so changing it to (string | undefined) is what I\u0027d do.",
+      "parentUuid": "b8798c44_b3d524f4",
+      "revId": "61331697cb929efdff42de8ee904fbac5be63f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
