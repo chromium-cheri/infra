@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bcdb4d_f29867f3",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/updates.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-07T06:50:25Z",
+      "side": 1,
+      "message": "Do we have any idea how common this is?  Is it worth signifying which chunks had update races and still committing the rest?",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2246f1c5_71061c03",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-07T06:50:25Z",
+      "side": 1,
+      "message": "Is this still needed now that the commit rate is vastly reduced?",
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ecf2e3_d56f2290",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/state/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-07T06:50:25Z",
+      "side": 1,
+      "message": "Any particular reason you are switching from SQL to direct updates here? (not that I object, just interested in the reasoning for the future)",
+      "revId": "c7c91cfd43de121d6d50db7af7783f07252c1d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
