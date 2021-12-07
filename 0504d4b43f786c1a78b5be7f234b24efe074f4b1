@@ -39,6 +39,30 @@
       },
       "revId": "0504d4b43f786c1a78b5be7f234b24efe074f4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319a9150_356b3d9d",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2021-12-07T21:52:09Z",
+      "side": 1,
+      "message": "Yeah I wasn\u0027t sure what to make of that. I couldn\u0027t find anything in the git history to indicate the paths were accidentally switched from relative to absolute since the comment was added. But at least the code now matches the comment.",
+      "parentUuid": "96922503_2f01d143",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "0504d4b43f786c1a78b5be7f234b24efe074f4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
