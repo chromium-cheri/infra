@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f5f4cc_bf31f944",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-07T00:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3ea06b_bdbe3244",
+      "range": {
+        "startLine": 478,
+        "startChar": 5,
+        "endLine": 478,
+        "endChar": 43
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31260b56_141eeede",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cc25a6_40aecc9a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-07T00:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31260b56_141eeede",
+      "range": {
+        "startLine": 501,
+        "startChar": 17,
+        "endLine": 501,
+        "endChar": 56
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ffb0f2b_3c0e12bc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-07T00:04:55Z",
       "side": 1,
       "message": "please move to the ServoHost",
+      "range": {
+        "startLine": 564,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 14
+      },
+      "revId": "eb2a441fdf6b9df6c9c391fdfb68e0b3aca8d626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd026c2_c6643780",
+        "filename": "go/src/infra/cros/recovery/tlw/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-07T00:27:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ffb0f2b_3c0e12bc",
       "range": {
         "startLine": 564,
         "startChar": 1,
