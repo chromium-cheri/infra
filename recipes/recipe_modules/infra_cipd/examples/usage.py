@@ -38,7 +38,9 @@ def RunSteps(api):
       api.infra_cipd.build_without_env_refresh()
     api.infra_cipd.test()
     if not api.properties.get('no_buildnumbers'):
-      api.infra_cipd.upload(api.infra_cipd.tags(url, rev))
+      api.infra_cipd.upload(
+          api.infra_cipd.tags(url, rev),
+          sign_id=api.properties.get('signing_identity'))
     else:
       with api.assertions.assertRaises(ValueError):
         api.infra_cipd.upload(api.infra_cipd.tags(url, rev))

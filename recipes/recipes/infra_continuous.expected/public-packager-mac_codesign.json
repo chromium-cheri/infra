@@ -338,7 +338,9 @@
       "--tags",
       "luci_build:prod/infra-packager-mac-64/123",
       "git_repository:https://chromium.googlesource.com/infra/infra",
-      "git_revision:2d72510e447ab60a9728aeea2362d8be2cbd7789"
+      "git_revision:2d72510e447ab60a9728aeea2362d8be2cbd7789",
+      "--signing-identity",
+      "AAAAAAAAAAAAABBBBBBBBBBBBBXXXXXXXXXXXXXX"
     ],
     "cwd": "[CACHE]/builder/infra/go/src/infra",
     "env": {

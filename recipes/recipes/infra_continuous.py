@@ -221,18 +221,16 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
         goos, goarch = plat.split('-', 1)
 
       with api.infra_cipd.context(api.path['checkout'], goos, goarch):
-        if api.platform.is_mac:
-          api.infra_cipd.build_without_env_refresh(
-              api.properties.get('signing_identity'))
-        else:
-          api.infra_cipd.build_without_env_refresh()
+        sign_id = api.properties.get('signing_identity')
+        api.infra_cipd.build_without_env_refresh(sign_id=sign_id)
         if 'test' in options:
           api.infra_cipd.test()
         if is_packager:
           if api.runtime.is_experimental:
             api.step('no CIPD package upload in experimental mode', cmd=None)
           else:
-            api.infra_cipd.upload(api.infra_cipd.tags(repo_url, rev))
+            api.infra_cipd.upload(
+                api.infra_cipd.tags(repo_url, rev), sign_id=sign_id)
 
 
 def run_python_tests(api, project_name):

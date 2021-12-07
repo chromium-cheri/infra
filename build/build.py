@@ -1318,6 +1318,11 @@ def run(
 
         on_change_tags, pkg_path = pkg_def.on_change_info(package_vars)
         if on_change_tags:
+          # Add sign_id to on_change_tags to ensure package being uploaded if
+          # signing key changed.
+          if sign_id:
+            on_change_tags.append('on_change:codesign:%s' % sign_id)
+
           existed_pkg = search_pkg(cipd_exe, pkg_path, service_url,
                                    on_change_tags, service_account_json)
           if existed_pkg:

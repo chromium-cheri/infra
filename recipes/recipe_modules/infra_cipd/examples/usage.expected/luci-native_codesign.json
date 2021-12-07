@@ -58,7 +58,9 @@
       "--tags",
       "luci_build:ci/native/5",
       "git_repository:https://chromium.googlesource.com/infra/infra",
-      "git_revision:deadbeefdeadbeefdeadbeefdeadbeefdeadbeef"
+      "git_revision:deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "--signing-identity",
+      "AAAAAAAAAAAAABBBBBBBBBBBBBXXXXXXXXXXXXXX"
     ],
     "luci_context": {
       "realm": {

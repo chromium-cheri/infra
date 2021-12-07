@@ -86,7 +86,7 @@ class InfraCIPDApi(recipe_api.RecipeApi):
         self._ctx_path_to_repo.join('build', 'test_packages.py'),
         venv=True)
 
-  def upload(self, tags, step_test_data=None):
+  def upload(self, tags, sign_id=None, step_test_data=None):
     """Uploads previously built packages."""
     args = [
       '--no-rebuild',
@@ -96,6 +96,8 @@ class InfraCIPDApi(recipe_api.RecipeApi):
       '--tags',
     ]
     args.extend(tags)
+    if sign_id:
+      args.extend(['--signing-identity', sign_id])
     try:
       return self.m.python(
           self._ctx_name_prefix+'cipd - upload packages',
