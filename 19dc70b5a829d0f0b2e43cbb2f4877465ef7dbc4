@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec60320_83951d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-07T01:35:18Z",
+      "side": 1,
+      "message": "Otabek, as discussed in-person, I have simplified the lookup for models from the list in config. \n\nI have tested this on a DUT.\n\nCan you please review this? ",
+      "revId": "19dc70b5a829d0f0b2e43cbb2f4877465ef7dbc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
