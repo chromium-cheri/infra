@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03fe8be4_ea2df7aa",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/reclustering/worker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-07T07:35:40Z",
+      "side": 1,
+      "message": "a 2 second task reports progress every 30 seconds?  this could do with some explanation.",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "08b1125ad596178f61ad0aa6d430a4be5f95c9bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
