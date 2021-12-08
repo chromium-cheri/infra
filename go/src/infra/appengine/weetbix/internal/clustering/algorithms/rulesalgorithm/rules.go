@@ -31,18 +31,18 @@ var AlgorithmName = fmt.Sprintf("%sv%v", clustering.RulesAlgorithmPrefix, Algori
 //
 // If clustering has not been performed previously, and clustering is to be
 // performed from scratch, existingRulesVersion should be rules.StartingEpoch
-// and existingIDs should be an empty set.
-func (a *Algorithm) Cluster(ruleset *cache.Ruleset, existingRulesVersion time.Time, existingIDs map[string]struct{}, failure *clustering.Failure) map[string]struct{} {
+// and existingIDs should be an empty list.
+func (a *Algorithm) Cluster(ruleset *cache.Ruleset, existingRulesVersion time.Time, existingIDs []string, failure *clustering.Failure) []string {
 	values := map[string]string{
 		"test":   failure.TestID,
 		"reason": failure.Reason.GetPrimaryErrorMessage(),
 	}
 
-	newIDs := make(map[string]struct{})
-	for id := range existingIDs {
+	var newIDs []string
+	for _, id := range existingIDs {
 		// Keep matches with rules that are still active.
 		if ruleset.IsRuleActive(id) {
-			newIDs[id] = struct{}{}
+			newIDs = insert(newIDs, id)
 		}
 	}
 
@@ -51,13 +51,49 @@ func (a *Algorithm) Cluster(ruleset *cache.Ruleset, existingRulesVersion time.Ti
 	newRules := ruleset.ActiveRulesUpdatedSince(existingRulesVersion)
 	for _, r := range newRules {
 		if r.Expr.Evaluate(values) {
-			newIDs[r.RuleID] = struct{}{}
+			newIDs = insert(newIDs, r.RuleID)
 		} else {
 			// If this is a modified rule (rather than a new rule)
 			// it may have matched previously. Delete any existing
 			// match.
-			delete(newIDs, r.RuleID)
+			newIDs = remove(newIDs, r.RuleID)
 		}
 	}
 	return newIDs
+}
+
+// insert appends the given value onto the list of values if it
+// does not exist, otherwise it returns the original list of values.
+func insert(values []string, value string) []string {
+	for _, v := range values {
+		if v == value {
+			return values
+		}
+	}
+	return append(values, value)
+}
+
+// remove removes the given value from the list of values, if it
+// exists. It is assumed each value appears in the list at most once.
+// The order of elements is not preserved.
+func remove(values []string, value string) []string {
+	index := -1
+	for i, v := range values {
+		if v == value {
+			index = i
+			break
+		}
+	}
+	if index == -1 {
+		// Item does not exist.
+		return values
+	}
+	// Overwrite the value with the value at the end of the list.
+	values[index] = values[len(values)-1]
+
+	// Clear the value at the end of the list.
+	values[len(values)-1] = ""
+
+	// Shorten list by length one.
+	return values[:len(values)-1]
 }
