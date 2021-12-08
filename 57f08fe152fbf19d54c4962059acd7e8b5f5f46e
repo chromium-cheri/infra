@@ -39,6 +39,24 @@
       "message": "i think we need one more action in the runDUTPlans methods as it will have hostname and here it can be scheduling-unit name",
       "revId": "57f08fe152fbf19d54c4962059acd7e8b5f5f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c72abff_dba4437a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2021-12-08T23:38:06Z",
+      "side": 1,
+      "message": "I\u0027m going to break this CL into two smaller CLs. I have a question about this comment.\n\nRight now, I am using the \"scheduling unit name\" as a hostname. True.\n\nWhat should I be using instead?\n\nI think the scheduling unit name is what we pass to `ping` somewhere.",
+      "parentUuid": "c1ac04d0_650615ae",
+      "revId": "57f08fe152fbf19d54c4962059acd7e8b5f5f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
