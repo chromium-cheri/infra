@@ -105,6 +105,9 @@ const servoRepairPlanBody = `
 		"exec_name":"cros_has_enough_storage_space",
 		"exec_extra_args":[
 			"/mnt/stateful_partition:0.5"
+		],
+		"recovery_actions": [
+			"servo_labstation_disk_cleanup"
 		]
 	},
 	"is_not_container": {
