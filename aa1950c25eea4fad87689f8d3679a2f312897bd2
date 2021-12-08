@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d44e75_12524302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-08T19:11:15Z",
+      "side": 1,
+      "message": "I believe this will send ALL config validation traffic to default-go; including project config validation. Is that all ported? I know you ported settings.cfg validation, but I thought cr-buildbucket.cfg was still in python?\n\nThat said, there\u0027s a bunch of complexity in the python validation code which can be removed (all the mixin-related things can go away because we\u0027re 100% on lucicfg now, which doesn\u0027t emit that)",
+      "revId": "aa1950c25eea4fad87689f8d3679a2f312897bd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
