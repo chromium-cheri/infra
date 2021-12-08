@@ -115,12 +115,12 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 		existingRulesVersion = rules.StartingEpoch
 	}
 
-	var result [][]*clustering.ClusterID
+	result := make([][]*clustering.ClusterID, len(failures))
 	for i, f := range failures {
-		var newIDs []*clustering.ClusterID
-		existingRuleIDs := make(map[string]struct{})
-
+		newIDs := make([]*clustering.ClusterID, 0, len(suggestedAlgorithmsToRun)+2)
 		existingIDs := existing.Clusters[i]
+
+		var existingRuleIDs []string
 		for _, id := range existingIDs {
 			if _, ok := suggestedAlgorithmsToRetain[id.Algorithm]; ok {
 				// The algorithm was run previously. Retain its results.
@@ -132,7 +132,7 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 				// updated or made inactive since, so we need to treat these
 				// separately (and pass them to the rules algorithm to filter
 				// through).
-				existingRuleIDs[id.ID] = struct{}{}
+				existingRuleIDs = append(existingRuleIDs, id.ID)
 			}
 		}
 
@@ -148,7 +148,7 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 			})
 		}
 
-		var newRuleIDs map[string]struct{}
+		var newRuleIDs []string
 		if ruleset.RulesVersion.After(existingRulesVersion) {
 			// Match against the (incremental) set of rules.
 			newRuleIDs = rulesAlgorithm.Cluster(ruleset, existingRulesVersion, existingRuleIDs, f)
@@ -160,7 +160,7 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 			newRuleIDs = existingRuleIDs
 		}
 
-		for rID := range newRuleIDs {
+		for _, rID := range newRuleIDs {
 			id := &clustering.ClusterID{
 				Algorithm: rulesalgorithm.AlgorithmName,
 				ID:        rID,
@@ -171,7 +171,7 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 		// Keep the output deterministic by sorting the clusters in the
 		// output.
 		clustering.SortClusters(newIDs)
-		result = append(result, newIDs)
+		result[i] = newIDs
 	}
 
 	newRulesVersion := ruleset.RulesVersion
