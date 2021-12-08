@@ -16,6 +16,29 @@
       "message": "Otabek, can  you kindly review this CL?",
       "revId": "fdd8df84548f609068786fd994d6cc486ed46456",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b56c93_fe4558d0",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-08T22:30:12Z",
+      "side": 1,
+      "message": "q: Probably you will have separate CL to introduce list of values?",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "fdd8df84548f609068786fd994d6cc486ed46456",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
