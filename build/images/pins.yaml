@@ -15,6 +15,9 @@
 # an explanation why it is frozen.
 
 pins:
+- image: docker.io/google/cloud-sdk
+  tag: slim
+  digest: sha256:5d7f3b484c297213f74ddacbd0d13c8086c90728a7c6168705d1872ba060159f
 - image: docker.io/library/ubuntu
   tag: "14.04"
   digest: sha256:60840958b25b5947b11d7a274274dc48ab32a2f5d18527f5dae2962b64269a3a
