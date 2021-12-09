@@ -16,6 +16,86 @@
       "message": "Otabek, I have tested this manually on a DUT. Can you kindly review this? ",
       "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2b1a1c_b5059580",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:40:07Z",
+      "side": 1,
+      "message": "commands? as you can provide more than one.",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 11
+      },
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1068bc_67999446",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:40:07Z",
+      "side": 1,
+      "message": "the verifier check if the control is exist and can be readed /autotest/files/server/hosts/servo_repair.py;l\u003d524 but implementation check only if they exists",
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc0d068_d03dd28e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:40:07Z",
+      "side": 1,
+      "message": "Based on the name servod_has_multi I expect that all command has to be present and working fine but having default `require_all:false` change it to allow to work at least one of them. Maybe we set default as `any_one:false` which means all has to pass,  and `any_one:true` - if any one will pass then we are good.\n\n\nIf you ok with that then please set the value in arg in the plan too.",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3d353f_760820a8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:40:07Z",
+      "side": 1,
+      "message": "i think the idea was to check if any control is working but this will fail if first control is not exists no mater of requireAll:false as if control is not exist it will return error and exit from the loop? I can be wrong.",
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
