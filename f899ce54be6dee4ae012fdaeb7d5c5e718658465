@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a88f799_fccc7e86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2021-12-09T23:47:42Z",
+      "side": 1,
+      "message": "LGTM, but there are now more places to update:\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/build/GO_VERSION\nhttps://chrome-internal.googlesource.com/infra/infra_internal/+/refs/heads/main/infra/config/subprojects/gae.star#9",
+      "revId": "f899ce54be6dee4ae012fdaeb7d5c5e718658465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
