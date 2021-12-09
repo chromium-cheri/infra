@@ -16,6 +16,30 @@
       "message": "Otabek, I have made the suggested changes. Can you kindly review this? ",
       "revId": "1dff7e846eb48fd36a059de1a6e1069b0baf3465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ae6143_d1e936de",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-09T07:11:20Z",
+      "side": 1,
+      "message": "\u003e \"mulitple\" is a possible misspelling of \"multiple\".\n\nPlease fix.",
+      "parentUuid": "705dec10_e5f56aec",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "1dff7e846eb48fd36a059de1a6e1069b0baf3465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
