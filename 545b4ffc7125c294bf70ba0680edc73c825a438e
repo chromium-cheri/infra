@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01daeb80_2269fb1e",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-09T00:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f092c0c6_98e826ef",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 22
+      },
+      "revId": "545b4ffc7125c294bf70ba0680edc73c825a438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329d6c19_7134d39c",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25815abe_12bfdc61",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-09T00:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329d6c19_7134d39c",
+      "revId": "545b4ffc7125c294bf70ba0680edc73c825a438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "014180bc_89732c3f",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-12-08T22:47:53Z",
       "side": 1,
       "message": "please use strings.EqualFold(s1, s2) here as we hardcode the ignore case and so we do not need extra help methods here.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "545b4ffc7125c294bf70ba0680edc73c825a438e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53bbcf5_5084fa53",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-09T00:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "014180bc_89732c3f",
       "range": {
         "startLine": 87,
         "startChar": 4,
