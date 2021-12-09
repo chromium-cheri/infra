@@ -118,6 +118,37 @@ func servodHasExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 	return nil
 }
 
+// servodHasMultiExec verifies whether servod supports the list of
+// commands mentioned in action args. The check can require all the
+// commands be supported, or any one of them can be supported, and
+// this behavior is controlled by the value of 'require_all' extra arg
+// from the config.
+func servodHasMultiExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	// This string represents the token in config that signifies
+	// mulitple commands that servod may support, and an exec needs to
+	// investigate.
+	// TODO (vkjoshi@): if more execs need this token, consider
+	// extracting this out and creating a constant out of it.
+	commands := argsMap.AsStringSlice(ctx, "commands")
+	// This token controls whether all the servod commands need to
+	// succeed, or can we greedily return as soon as any one command
+	// succeeds.
+	requireAll := argsMap.AsBool(ctx, "require_all")
+	for _, c := range commands {
+		if _, err := ServodCallHas(ctx, args, c); err != nil {
+			log.Debug(ctx, "Servod Has Multi Exec: command %q is not supported", c)
+			if requireAll {
+				return errors.Annotate(err, "servod has multi exec").Err()
+			}
+		} else if !requireAll {
+			log.Debug(ctx, "Servod Has Multi Exec: requireAll is %t, successful check for command %q is enough.", c, requireAll)
+			return nil
+		}
+	}
+	return errors.Reason("servod has multi execs: none of the commands %q are supported", commands).Err()
+}
+
 func init() {
 	execs.Register("servod_echo", servodEchoActionExec)
 	execs.Register("servod_lidopen", servodLidopenActionExec)
@@ -125,4 +156,5 @@ func init() {
 	execs.Register("servod_dut_rec_mode", servodDUTBootRecoveryModeActionExec)
 	execs.Register("servod_dut_cold_reset", servodDUTColdResetActionExec)
 	execs.Register("servod_has", servodHasExec)
+	execs.Register("servod_has_multi", servodHasMultiExec)
 }
