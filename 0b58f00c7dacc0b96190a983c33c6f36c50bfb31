@@ -16,6 +16,40 @@
       "message": "Otabek, can you kindly review this? ",
       "revId": "0b58f00c7dacc0b96190a983c33c6f36c50bfb31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b59ca3f_66ec5354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:17:18Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "0b58f00c7dacc0b96190a983c33c6f36c50bfb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86698036_03b2567c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-09T02:17:18Z",
+      "side": 1,
+      "message": "if the string is empty it will create slice with one record which is empty. I think we expect if string is empty them slice has to be empty too.",
+      "revId": "0b58f00c7dacc0b96190a983c33c6f36c50bfb31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
