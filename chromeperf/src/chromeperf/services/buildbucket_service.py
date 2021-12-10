@@ -6,21 +6,22 @@
 import json
 
 from chromeperf.services import request
+from components.prpc.discovery import service
 
 API_BASE_URL = 'https://cr-buildbucket.appspot.com/api/buildbucket/v1/'
 
 
 def put(bucket, tags, parameters, pubsub_callback=None):
-  body = {
-      'bucket': bucket,
-      'tags': tags,
-      'parameters_json': json.dumps(parameters, separators=(',', ':')),
-  }
-  if pubsub_callback:
-    body['pubsub_callback'] = pubsub_callback
-  return request.request_json(API_BASE_URL + 'builds', method='PUT', body=body)
+    body = {
+        'bucket': bucket,
+        'tags': tags,
+        'parameters_json': json.dumps(parameters, separators=(',', ':')),
+    }
+    if pubsub_callback:
+        body['pubsub_callback'] = pubsub_callback
+    return request.request_json(API_BASE_URL + 'builds', method='PUT', body=body)
 
 
 def get(job_id):
-  """Gets the details of a job via buildbucket's API."""
-  return request.request_json(API_BASE_URL + 'builds/%s' % (job_id))
+    """Gets the details of a job via buildbucket's API."""
+    return request.request_json(API_BASE_URL + 'builds/%s' % (job_id))
