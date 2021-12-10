@@ -16,6 +16,23 @@
       "message": "Before this CL:\nBenchmarkClusteringFromScratch-48       \t     129\t   9430599 ns/op\t 1120245 B/op\t   22025 allocs/op\nBenchmarkClusteringFromOlderRules-48    \t     531\t   2256976 ns/op\t  737309 B/op\t   10017 allocs/op\nBenchmarkClusteringUpToDate-48          \t    1766\t    674042 ns/op\t  193160 B/op\t    6013 allocs/op\n\nAfter this CL:\nBenchmarkClusteringFromScratch-48       \t     147\t   8068842 ns/op\t  471924 B/op\t   11008 allocs/op\nBenchmarkClusteringFromOlderRules-48    \t     838\t   1470154 ns/op\t  155152 B/op\t    1002 allocs/op\nBenchmarkClusteringUpToDate-48          \t    3331\t    365544 ns/op\t  152704 B/op\t    1002 allocs/op\n\nTested on Intel(R) Xeon(R) CPU @ 2.00GHz.\n\nApproximate breakdown of improvements:\nAvoid map construction, let expression evaluator directly access failure.\n-350,000 ns/op and -2000 allocs/op, except when clustering already up to date.\n\nAvoid allocation of new map for new RuleIDs in rules.go Cluster()\n-140,000 ns/op and -2000 allocs/op, except when clustering already up to date.\n\nChange from *ClusterID to ClusterID\n-230,000 ns/op and -4000 allocs/op, all paths\n\nBubble sort:\n-70,000 ns/op and -1000 allocs/op, all paths\n\n\n",
       "revId": "b205b30ef90653ed11ee024aacd0d21542c5c0f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4795d65_91745b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-10T06:22:34Z",
+      "side": 1,
+      "message": "To add:\nAlthough this will make this part of the code 40% faster after this change, this was partly a learning exercise in understanding the performance behaviour of the go code. (I was curious where all the allocs were coming from went about removing them one by one.)\n\nI don\u0027t think the 40% here will make a material difference overall -- most of the bigger stuff was in the other CL.\n\nIn particular, I am unsure whether replacing the sort is a bit over the top.\n\nMost of the other changes do not negatively affect readability (especially the *ClusterID -\u003e ClusterID and the removal of maps, both which are arguably positive for readability and ease of establishing correctness) and deliver some performance benefit, so I thought I would upload them anyway.\n\nNote in this context \"increased performance\" actually means \"fewer AppEngine instances\" due to the behaviour of autoscaling.",
+      "revId": "b205b30ef90653ed11ee024aacd0d21542c5c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
