@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cee0c3c_58499f93",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-10T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8052e04_81dd48a6",
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc0d068_d03dd28e",
@@ -179,6 +197,30 @@
       "side": 1,
       "message": "here the options:\n1) require_all but default value has to be true\n2) use any_one with default false.\n\nI preferred to use any_one as default false is better in coding and it fit to the naming",
       "parentUuid": "9c9f745a_186537aa",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47dae12a_bf4ac64b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-10T23:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfb0fea_6076a4c5",
       "range": {
         "startLine": 132,
         "startChar": 36,
