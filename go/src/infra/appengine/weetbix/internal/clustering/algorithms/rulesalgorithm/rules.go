@@ -31,7 +31,7 @@ var AlgorithmName = fmt.Sprintf("%sv%v", clustering.RulesAlgorithmPrefix, Algori
 //
 // If clustering has not been performed previously, and clustering is to be
 // performed from scratch, existingRulesVersion should be rules.StartingEpoch
-// and existingIDs should be an empty set.
+// and existingIDs should be an empty list.
 func (a *Algorithm) Cluster(ruleset *cache.Ruleset, existingRulesVersion time.Time, existingIDs map[string]struct{}, failure *clustering.Failure) map[string]struct{} {
 	values := map[string]string{
 		"test":   failure.TestID,

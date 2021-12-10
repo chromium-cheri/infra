@@ -114,7 +114,6 @@ func Cluster(ruleset *cache.Ruleset, existing clustering.ClusterResults, failure
 		// previous analysis; match against all rules again.
 		existingRulesVersion = rules.StartingEpoch
 	}
-
 	var result [][]*clustering.ClusterID
 	for i, f := range failures {
 		var newIDs []*clustering.ClusterID
