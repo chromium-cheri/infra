@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a4770fe_8a4f273f",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/cluster.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-10T02:45:48Z",
+      "side": 1,
+      "message": "This was based on profiling data that we spent most of the time in map code. But I have moved it to a follow-up CL where I added some benchmarks over this code.",
+      "parentUuid": "896a7b8c_7a35ea87",
+      "revId": "b1bb89487478ec820275adf944f42d8c8d77031e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "abc37d2b_2736fed2",
         "filename": "go/src/infra/appengine/weetbix/internal/clustering/clusterresults.go",
         "patchSetId": 3
@@ -71,6 +89,30 @@
       "writtenOn": "2021-12-09T08:37:25Z",
       "side": 1,
       "message": "shouldn\u0027t this be must instead of usually?",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "b1bb89487478ec820275adf944f42d8c8d77031e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33461b0_f62ab1e0",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/clusterresults.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-10T02:45:48Z",
+      "side": 1,
+      "message": "Re-worded.",
+      "parentUuid": "5a33bb29_a07a8b07",
       "range": {
         "startLine": 56,
         "startChar": 42,
