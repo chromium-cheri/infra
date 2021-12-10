@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7eafd8_712157ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-10T22:53:35Z",
+      "side": 1,
+      "message": "This feels too complicated, setting up an HTTP service just for blocking releases.  Can we put release blocking in LUCI config or something?  IMO even having a release blocker config in the app roller/k8s config (?) is better solution.",
+      "revId": "4d80920cf1688cca4319f6bd1f0ca1c039417ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
