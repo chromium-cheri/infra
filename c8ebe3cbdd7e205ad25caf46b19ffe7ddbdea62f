@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8052e04_81dd48a6",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-10T02:17:15Z",
+      "side": 1,
+      "message": "The verifier works\n```\ntry:\n   for command in self.COMMAND_TO_CHECK_CONSOLE:\n   if host.get_servo().has_control(command):\n       # Response of command is not important.\n       host.get_servo().get(command)\nexcept Exception as e:\n    six.reraise(hosts.AutoservNonCriticalVerifyError, str(e),\n                       sys.exc_info()[2])\n```\nThe code check:\n1) control is present in servod if not present then skip it as probably it is not expected\n2) try to read from control, if it fail to read it will raise error and break the verification\n\nLet me know if you have question about that.\n\nWe have some room for improvement this logic\n1) migrate what we have first\n2) make condition to be sure that at least one of control is present and can be read as if all of them skipped then servod did not loaded properly.",
+      "parentUuid": "6053423f_f7ba3319",
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fc0d068_d03dd28e",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
         "patchSetId": 1
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "Sure, I have added the \"require_all\" in the config, and have set its value as false. \n\nI left it out the first time because I thought that if not specified, ParsedArgs.AsBool will return default value of false, which will serve our purpose.\n\nBut I agree that writing this out explicitly in the config will be clearer.\n\nHowever, if you prefer this directive to be named \"any_one\" instead of \"require_all\", please let me know and I can change that.",
       "parentUuid": "6fc0d068_d03dd28e",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "revId": "c8ebe3cbdd7e205ad25caf46b19ffe7ddbdea62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfb0fea_6076a4c5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-10T02:17:15Z",
+      "side": 1,
+      "message": "here the options:\n1) require_all but default value has to be true\n2) use any_one with default false.\n\nI preferred to use any_one as default false is better in coding and it fit to the naming",
+      "parentUuid": "9c9f745a_186537aa",
       "range": {
         "startLine": 132,
         "startChar": 36,
