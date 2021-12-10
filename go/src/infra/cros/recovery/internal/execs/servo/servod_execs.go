@@ -118,6 +118,49 @@ func servodHasExec(ctx context.Context, args *execs.RunArgs, actionArgs []string
 	return nil
 }
 
+// servodHasMultiExec verifies whether servod supports the list of
+// commands mentioned in action args. The check can require all the
+// commands be supported, or any one of them can be supported, and
+// this behavior is controlled by the value of 'any_one' extra arg
+// from the config.
+func servodHasMultiExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	argsMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	// This string represents the token in config that signifies
+	// multiple commands that servod may support, and an exec needs to
+	// investigate.
+	// TODO (vkjoshi@): if more execs need this token, consider
+	// extracting this out and creating a constant out of it.
+	commands := argsMap.AsStringSlice(ctx, "commands")
+	// This token controls whether all the loaded servod commands need
+	// to succeed, or can we greedily return as soon as any one
+	// command succeeds.
+	anyOne := argsMap.AsBool(ctx, "any_one")
+	loadedControlFound := false
+	for _, c := range commands {
+		if _, err := ServodCallHas(ctx, args, c); err != nil {
+			log.Debug(ctx, "Servod Has Multi Exec: control %q is not supported, skipping this.", c)
+		} else {
+			log.Debug(ctx, "Servod Has Multi Exec: control %q is supported.", c)
+			loadedControlFound = true
+			if _, err = ServodCallGet(ctx, args, c); err != nil {
+				log.Debug(ctx, "Servod Has Multi Exec: could not read the control %q.", c)
+				if !anyOne {
+					log.Debug(ctx, "Servod Has Multi Exec: all controls need to be supported.")
+					return errors.Annotate(err, "servod has multi exec").Err()
+				}
+			} else if anyOne {
+				log.Debug(ctx, "Servod Has Multi Exec: any one control is sufficient, and %q was read.")
+				return nil
+			}
+		}
+	}
+	if loadedControlFound && anyOne {
+		return errors.Reason("servod has multi exec: at least one control was found loaded, but could not be read.").Err()
+	}
+	log.Debug(ctx, "Servod Has Multi Exec: none of the controls in config is loaded at servod.")
+	return nil
+}
+
 func init() {
 	execs.Register("servod_echo", servodEchoActionExec)
 	execs.Register("servod_lidopen", servodLidopenActionExec)
@@ -125,4 +168,5 @@ func init() {
 	execs.Register("servod_dut_rec_mode", servodDUTBootRecoveryModeActionExec)
 	execs.Register("servod_dut_cold_reset", servodDUTColdResetActionExec)
 	execs.Register("servod_has", servodHasExec)
+	execs.Register("servod_has_multi", servodHasMultiExec)
 }

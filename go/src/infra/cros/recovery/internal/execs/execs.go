@@ -183,9 +183,9 @@ type ParsedArgs map[string]string
 // AsBool returns the value for the passed key as a boolean. If the
 // key does not exist in the parsed arguments, a default value of
 // false is returned.
-func (parsedArgs ParsedArgs) AsBool(ctx context.Context, key string) bool {
+func (parsedArgs *ParsedArgs) AsBool(ctx context.Context, key string) bool {
 	defaultValue := false
-	if value, ok := parsedArgs[key]; ok {
+	if value, ok := (*parsedArgs)[key]; ok {
 		if boolVal, err := strconv.ParseBool(value); err == nil {
 			return boolVal
 		}
@@ -199,9 +199,9 @@ func (parsedArgs ParsedArgs) AsBool(ctx context.Context, key string) bool {
 // AsString returns the value for the passed key as a string. If the
 // key does not exist in the parsed arguments, a default value of
 // empty string is returned.
-func (parsedArgs ParsedArgs) AsString(ctx context.Context, key string) string {
+func (parsedArgs *ParsedArgs) AsString(ctx context.Context, key string) string {
 	defaultValue := ""
-	if value, ok := parsedArgs[key]; ok {
+	if value, ok := (*parsedArgs)[key]; ok {
 		log.Debug(ctx, "Parsed Args As String: value %q found for key %q", value, key)
 		return value
 	}
@@ -212,10 +212,10 @@ func (parsedArgs ParsedArgs) AsString(ctx context.Context, key string) string {
 // AsStringSlice returns the value for the passed key as a slice of
 // string. If the key does not exist in the parsed arguments, an empty
 // slice.
-func (parsedArgs ParsedArgs) AsStringSlice(ctx context.Context, key string) []string {
-	key = strings.TrimSpace(key)
-	if len(key) > 0 {
-		return strings.Split(parsedArgs.AsString(ctx, key), MultiValueSplitter)
+func (parsedArgs *ParsedArgs) AsStringSlice(ctx context.Context, key string) []string {
+	value := parsedArgs.AsString(ctx, key)
+	if len(value) > 0 {
+		return strings.Split(value, MultiValueSplitter)
 	}
 	return make([]string, 0)
 }
