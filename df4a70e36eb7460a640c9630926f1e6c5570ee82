@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb819e23_387db82a",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-10T22:33:08Z",
+      "side": 1,
+      "message": "s//Default is to use gcloud auth",
+      "range": {
+        "startLine": 22,
+        "startChar": 122,
+        "endLine": 22,
+        "endChar": 157
+      },
+      "revId": "df4a70e36eb7460a640c9630926f1e6c5570ee82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61abb8c4_9040a0b4",
+        "filename": "go/src/infra/cros/cmd/k8s-management/tag-manager/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2021-12-10T22:33:08Z",
+      "side": 1,
+      "message": "I don\u0027t understand what you\u0027re doing here.\n\nMy understanding is the default service account gets added to GAE/GCE/GKE which applications can retrieve.\n\nWhy do you need gcloud CLI?  Are you going to be running gcloud auth in the container to set up the credential?\n\nMain smell for me here is adding a CLI dependency.  I would expect everything can be done with native libs.",
+      "revId": "df4a70e36eb7460a640c9630926f1e6c5570ee82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
