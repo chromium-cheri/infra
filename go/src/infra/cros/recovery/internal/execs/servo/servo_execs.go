@@ -484,6 +484,50 @@ func servoUsesServodContainerExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+const (
+	// removeFileCmd is the linux file removal command that used to remove files in the filesToRemoveSlice.
+	removeFileCmd = `rm %s`
+)
+
+// filesToRemoveSlice is the slice of all files to be removed during the labstation disk clean up process
+var filesToRemoveSlice = []string{
+	"/var/lib/metrics/uma-events",
+	"/var/spool/crash/*",
+	"/var/log/chrome/*",
+	"/var/log/ui/*",
+	"/home/chronos/BrowserMetrics/*",
+}
+
+// servoLabstationDiskCleanUpExec remove files that are in the filesToRemoveSlice.
+func servoLabstationDiskCleanUpExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.NewRunner(args.ResourceName)
+	for _, filePath := range filesToRemoveSlice {
+		if _, err := r(ctx, fmt.Sprintf(removeFileCmd, filePath)); err != nil {
+			log.Debug(ctx, "servo labstation disk clean up: %s", err.Error())
+		}
+		log.Info(ctx, "labstation file removed: %s", filePath)
+	}
+	return nil
+}
+
+const (
+	// keepLogsMaxDays is the max days to keep the servod files in the labstation.
+	// If the servod file is older than keepLogsMaxDays, then we delete it.
+	keepLogsMaxDays = 5
+	// removeOldServodLogsCmd removes any servod files that is older than the maximum days specified by d.
+	removeOldServodLogsCmd = `/usr/bin/find /var/log/servod_* -mtime +%d -print -delete`
+)
+
+// servoServodOldLogsCleanupExec removes the old servod log files that existed more than keepLogsMaxDays days.
+func servoServodOldLogsCleanupExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	r := args.NewRunner(args.ResourceName)
+	// remove old servod logs.
+	if _, err := r(ctx, fmt.Sprintf(removeOldServodLogsCmd, keepLogsMaxDays)); err != nil {
+		log.Debug(ctx, "servo servod old logs clean up: %s", err.Error())
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -499,4 +543,6 @@ func init() {
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 	execs.Register("servo_host_is_labstation", servoHostIsLabstationExec)
 	execs.Register("servo_uses_servod_container", servoUsesServodContainerExec)
+	execs.Register("servo_labstation_disk_cleanup", servoLabstationDiskCleanUpExec)
+	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
 }
