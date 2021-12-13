@@ -105,7 +105,20 @@ const servoRepairPlanBody = `
 		"exec_name":"cros_has_enough_storage_space",
 		"exec_extra_args":[
 			"/mnt/stateful_partition:0.5"
+		],
+		"recovery_actions": [
+			"servo_servod_and_labstation_disk_cleanup"
 		]
+	},
+	"servo_servod_and_labstation_disk_cleanup":{
+		"docs":[
+			"Clean up the old servod files as well as labstation."
+		],
+		"dependencies": [
+			"servo_labstation_disk_cleanup", 
+			"servo_servod_old_logs_cleanup"
+		],
+		"exec_name":"sample_pass"
 	},
 	"is_not_container": {
 		"conditions": [
