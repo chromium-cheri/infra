@@ -33,6 +33,29 @@
       "message": "To add:\nAlthough this will make this part of the code 40% faster after this change, this was partly a learning exercise in understanding the performance behaviour of the go code. (I was curious where all the allocs were coming from went about removing them one by one.)\n\nI don\u0027t think the 40% here will make a material difference overall -- most of the bigger stuff was in the other CL.\n\nIn particular, I am unsure whether replacing the sort is a bit over the top.\n\nMost of the other changes do not negatively affect readability (especially the *ClusterID -\u003e ClusterID and the removal of maps, both which are arguably positive for readability and ease of establishing correctness) and deliver some performance benefit, so I thought I would upload them anyway.\n\nNote in this context \"increased performance\" actually means \"fewer AppEngine instances\" due to the behaviour of autoscaling.",
       "revId": "b205b30ef90653ed11ee024aacd0d21542c5c0f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0063be4_6d581de3",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/clusterid.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T07:03:58Z",
+      "side": 1,
+      "message": "did you try insertion sort as well?",
+      "range": {
+        "startLine": 100,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "b205b30ef90653ed11ee024aacd0d21542c5c0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
