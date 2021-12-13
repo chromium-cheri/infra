@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9d7900_1d44aa2a",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-13T19:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4a2964c_d41463f7",
+      "revId": "ff248f8010dd1519ae91b52b7f38c7bc6a62edd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd66edcf_0c135d0d",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-12-10T23:28:58Z",
       "side": 1,
       "message": "This seems fragile since ServerAddress can be hostname, hostname:port, IP or IP:port",
+      "range": {
+        "startLine": 417,
+        "startChar": 10,
+        "endLine": 417,
+        "endChar": 53
+      },
+      "revId": "ff248f8010dd1519ae91b52b7f38c7bc6a62edd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b095350_aac91e04",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-13T19:41:14Z",
+      "side": 1,
+      "message": "It shouldn\u0027t matter since we only need a string as a cluster ID. We don\u0027t really care about what\u0027s the format.",
+      "parentUuid": "cd66edcf_0c135d0d",
       "range": {
         "startLine": 417,
         "startChar": 10,
