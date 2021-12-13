@@ -33,6 +33,52 @@
       "message": "style nit: `if webapp2:`",
       "revId": "d624add53373d8e1d76dd1e8b7d5cce0eeb6345f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ed3ab0_2e43beb8",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-13T23:13:06Z",
+      "side": 1,
+      "message": "Perhaps, it\u0027d be better to mock webapp2.RequestHandler to avoid an extra indentation in TSMonJSHandler. Then, gerrit would generate much cleaner diffs.\n\ne.g.,\n\n```\ntry:\n  import webapp2\nexcept ImportError: \n  webapp2 \u003d type(\u0027webapp2\u0027, (object,), {\"RequestHandler\": object})\n\nclass TSMonJSHandler(webbapp2.RequestHandler):\n  ...(continues)...\n```",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "d624add53373d8e1d76dd1e8b7d5cce0eeb6345f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd5a192_a52b069d",
+        "filename": "appengine_module/gae_ts_mon/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-13T23:13:06Z",
+      "side": 1,
+      "message": "is not None. (Or if webapp2 as Dave suggested)",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "d624add53373d8e1d76dd1e8b7d5cce0eeb6345f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
