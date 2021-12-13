@@ -185,6 +185,7 @@ func adaptUfsDutToTLWDut(data *ufspb.ChromeOSDeviceData) (*tlw.Dut, error) {
 		ExtraAttributes: map[string][]string{
 			"pool": dut.GetPools(),
 		},
+		ProvisionedInfo: &tlw.DUTProvisionedInfo{},
 	}
 	return d, nil
 }

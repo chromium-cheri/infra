@@ -20,6 +20,7 @@ import (
 
 	"infra/cros/dutstate"
 	tlwio "infra/cros/recovery/internal/localtlw/io"
+	"infra/cros/recovery/internal/localtlw/localinfo"
 	"infra/cros/recovery/internal/localtlw/localproxy"
 	"infra/cros/recovery/internal/localtlw/rpm"
 	"infra/cros/recovery/internal/localtlw/servod"
@@ -350,6 +351,20 @@ func (c *tlwClient) GetDut(ctx context.Context, name string) (*tlw.Dut, error) {
 	} else {
 		dut.StableVersion = gv
 	}
+	store, err := localinfo.Open(dut)
+	if err != nil {
+		return dut, errors.Annotate(err, "update dut").Err()
+	}
+	crosVersion, ok := store.LocalDUTState.ProvisionableLabels["cros-version"]
+	if !ok {
+		log.Debug(ctx, "local dut info file does not have provisional information of cros-version.")
+	}
+	dut.ProvisionedInfo.CrosVersion = crosVersion
+	jobRepoURL, ok := store.LocalDUTState.ProvisionableAttributes["job_repo_url"]
+	if !ok {
+		log.Debug(ctx, "local dut info file does not have provisional information of job_repo_url.")
+	}
+	dut.ProvisionedInfo.JobRepoURL = jobRepoURL
 	return dut, nil
 }
 
@@ -420,7 +435,13 @@ func (c *tlwClient) UpdateDut(ctx context.Context, dut *tlw.Dut) error {
 	} else {
 		return errors.Reason("update DUT %q: dutstate.UFSClient interface is not implemented by client", dut.Name).Err()
 	}
-	return nil
+	store, err := localinfo.Open(dut)
+	if err != nil {
+		return errors.Annotate(err, "update dut").Err()
+	}
+	store.LocalDUTState.ProvisionableLabels["cros-version"] = dut.ProvisionedInfo.CrosVersion
+	store.LocalDUTState.ProvisionableAttributes["job_repo_url"] = dut.ProvisionedInfo.JobRepoURL
+	return errors.Annotate(store.Close(), "update dut").Err()
 }
 
 // Provision triggers provisioning of the device.
