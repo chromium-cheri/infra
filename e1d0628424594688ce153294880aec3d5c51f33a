@@ -16,6 +16,63 @@
       "message": "Otabek, I have made changes as suggested in our in-person conversation. Can you kindly review this? ",
       "revId": "e1d0628424594688ce153294880aec3d5c51f33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d994f9_f448ba6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-13T18:03:11Z",
+      "side": 1,
+      "message": "sorry for comments again.",
+      "revId": "e1d0628424594688ce153294880aec3d5c51f33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c690e90e_77c49080",
+        "filename": "go/src/infra/cros/recovery/internal/execs/execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-13T18:03:11Z",
+      "side": 1,
+      "message": "based on this structure, look like I was wrong as the ParsedArgs is map and it is already reference type. please rollback this changes\n\nSorry for telling it :(",
+      "range": {
+        "startLine": 188,
+        "startChar": 17,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "e1d0628424594688ce153294880aec3d5c51f33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c62895_3ead806e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-13T18:03:11Z",
+      "side": 1,
+      "message": "any_one can be default false for method with name servodCanReadAnyExec\n\nI think you need chose one right pair from opetions:\n1) servodCanReadAnyExec with require_all\n2) servodHasMultiExec(servodCanReadAllExec) with any_one\n\nin that case you methods tells one case and option is off by default and then someone can enable it.\n\nThere is another ways as well:\n1) forgot about option and create exec servodCanReadAnyExec witch addressed your case, merge the changes\n2) Another CL to introduce the option if you still want it as that is not. going to be used for now till we need it somewhere? (we can create it at any time by set of servo_get)",
+      "revId": "e1d0628424594688ce153294880aec3d5c51f33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
