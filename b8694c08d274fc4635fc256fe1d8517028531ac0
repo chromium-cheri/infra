@@ -69,6 +69,24 @@
       "parentUuid": "13945a01_a33ead33",
       "revId": "b8694c08d274fc4635fc256fe1d8517028531ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c91366_c3c73391",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2021-12-13T01:11:55Z",
+      "side": 1,
+      "message": "Made https://crrev.com/c/3331986",
+      "parentUuid": "3a997e45_1322de45",
+      "revId": "b8694c08d274fc4635fc256fe1d8517028531ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
