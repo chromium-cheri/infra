@@ -16,6 +16,23 @@
       "message": "I will submit this on Monday",
       "revId": "b8694c08d274fc4635fc256fe1d8517028531ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e18036_c214d117",
+        "filename": "build/packages/vpython-mac.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2021-12-13T00:44:38Z",
+      "side": 1,
+      "message": "Is the vpython able to find this cipd_version?",
+      "revId": "b8694c08d274fc4635fc256fe1d8517028531ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
