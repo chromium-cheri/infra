@@ -102,6 +102,17 @@ def GenTests(api):
   upload { pkg_prefix: "deps" }
   '''
 
+  pkgs_dict['dir_deps/swift-format'] = '''
+  create {
+    source { git {
+        repo: "https://github.com/apple/swift-format.git"
+        tag_pattern: "0\.([0-9])([0-9]{2})00.0"
+    } }
+    build {}
+  }
+  upload { pkg_prefix: "tools" }
+  '''
+
   pkgs_dict['dir_build_tools/tool'] = '''
   create {
     source {
