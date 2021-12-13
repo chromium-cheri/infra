@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa9abba_3aa70e7f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b62704_f051e976",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "a52458008cfd3069c3a530c3c8f09fd421191668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9453f9ed_00cbe209",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-08T22:51:09Z",
       "side": 1,
       "message": "nit: maybe change this to (string | null)?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "a52458008cfd3069c3a530c3c8f09fd421191668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf00ba47_e32b4368",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9453f9ed_00cbe209",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80711cd2_0962a2c0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19b7e62f_67643964",
+      "range": {
+        "startLine": 148,
+        "startChar": 45,
+        "endLine": 148,
+        "endChar": 54
+      },
+      "revId": "a52458008cfd3069c3a530c3c8f09fd421191668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87469110_aaa25ae6",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51221c6e_6cbc5936",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87469110_aaa25ae6",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 9
+      },
+      "revId": "a52458008cfd3069c3a530c3c8f09fd421191668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdc08ca1_3d41ff54",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-12-08T22:51:09Z",
       "side": 1,
       "message": "With the new type (string | null), this should be able to be removed.",
+      "range": {
+        "startLine": 237,
+        "startChar": 56,
+        "endLine": 237,
+        "endChar": 65
+      },
+      "revId": "a52458008cfd3069c3a530c3c8f09fd421191668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd20564_cf13a615",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/rule_section.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-13T20:54:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc08ca1_3d41ff54",
       "range": {
         "startLine": 237,
         "startChar": 56,
