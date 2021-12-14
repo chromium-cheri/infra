@@ -16,6 +16,24 @@
       "message": "Looks like it broke `make release` builds: https://ci.chromium.org/ui/p/infra-internal/builders/prod/infra-gae-tarballs-continuous/14175/overview",
       "revId": "558bcdda9f77d665cf1813bd0e988ffe1f09bbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dec240e_04150cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-14T21:44:48Z",
+      "side": 1,
+      "message": "Sent https://chromium-review.googlesource.com/c/infra/infra/+/3338102",
+      "parentUuid": "73d2a2a0_7c67847e",
+      "revId": "558bcdda9f77d665cf1813bd0e988ffe1f09bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
