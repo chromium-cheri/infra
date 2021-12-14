@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2615401d_d9ef6556",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-14T17:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "883e78ca_a9bbb2b1",
+      "revId": "e3fff7f8e5e2baa2b81556e6294568027702dc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50ab4c8_e5649c3f",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-12-14T03:40:00Z",
       "side": 1,
       "message": "i think error always for anyOne as if not load then we have issue and if all fail then we have issue too\n```\nif anyOne {\n     return errors.Reason(\"servod can read all exec: at least one control was found loaded, but none could be read.\").Err()\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 11
+      },
+      "revId": "e3fff7f8e5e2baa2b81556e6294568027702dc0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5476e730_0144d74f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-14T17:53:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50ab4c8_e5649c3f",
       "range": {
         "startLine": 158,
         "startChar": 1,
