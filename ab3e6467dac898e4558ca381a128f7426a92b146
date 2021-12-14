@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb70efc6_fc5e349a",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-12-14T16:39:29Z",
+      "side": 1,
+      "message": "I expanded the description of the new flag.",
+      "parentUuid": "2cefedf8_f0376323",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "ab3e6467dac898e4558ca381a128f7426a92b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46df5c07_78fad7a7",
@@ -90,6 +114,30 @@
       "writtenOn": "2021-12-14T14:28:08Z",
       "side": 1,
       "message": "Are the boardPriorityList and sourceTreeConfig still going to be sourced from lines 109-112?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "ab3e6467dac898e4558ca381a128f7426a92b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5451aaf0_37dc139c",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2021-12-14T16:39:29Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "46df5c07_78fad7a7",
       "range": {
         "startLine": 124,
         "startChar": 2,
