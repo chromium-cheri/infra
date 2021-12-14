@@ -122,6 +122,30 @@
       },
       "revId": "ff248f8010dd1519ae91b52b7f38c7bc6a62edd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d92d0c0_64926582",
+        "filename": "go/src/infra/cros/cmd/k8s-management/app-roller/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2021-12-14T22:33:20Z",
+      "side": 1,
+      "message": "It is as far as I know.",
+      "parentUuid": "4432f7dd_f8cc760a",
+      "range": {
+        "startLine": 417,
+        "startChar": 10,
+        "endLine": 417,
+        "endChar": 53
+      },
+      "revId": "ff248f8010dd1519ae91b52b7f38c7bc6a62edd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
