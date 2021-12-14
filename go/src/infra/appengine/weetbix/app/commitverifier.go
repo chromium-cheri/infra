@@ -19,8 +19,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	"infra/appengine/weetbix/internal/cv"
-	"infra/appengine/weetbix/internal/services/resultingester"
-	"infra/appengine/weetbix/internal/tasks/taskspb"
+	ctlpb "infra/appengine/weetbix/internal/ingestion/control/proto"
 )
 
 const (
@@ -69,11 +68,13 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (processed 
 	if err != nil {
 		return false, errors.Annotate(err, "failed to extract run").Err()
 	}
-	shouldProcess, err := shouldProcessRun(psRun)
-	switch {
-	case err != nil:
-		return false, errors.Annotate(err, "failed to extract run project").Err()
-	case !shouldProcess:
+
+	project, err := projectFromRunID(psRun.Id)
+	if err != nil {
+		return false, errors.Annotate(err, "failed to extract project").Err()
+	}
+	if project != chromiumProject {
+		// Received a non-chromium run, ignore it.
 		return false, nil
 	}
 
@@ -90,40 +91,26 @@ func cvPubSubHandlerImpl(ctx context.Context, request *http.Request) (processed 
 		return false, nil
 	}
 
+	pr := &ctlpb.PresubmitResult{
+		CvRun: run,
+	}
+
 	// Schedule ResultIngestion tasks for each build.
-	var errs errors.MultiError
+	var buildIDs []string
 	for _, tj := range run.Tryjobs {
 		b := tj.GetResult().GetBuildbucket()
 		if b == nil {
-			errs = append(errs, errors.New("unrecognized CV run try job result"))
+			// Non build-bucket result.
 			continue
 		}
-		task := &taskspb.IngestTestResults{
-			CvRun: run,
-			Build: &taskspb.Build{
-				Id:   b.Id,
-				Host: bbHost,
-			},
-			PartitionTime: run.CreateTime,
-		}
-		if err := resultingester.Schedule(ctx, task); err != nil {
-			errs = append(errs, err)
-			continue
-		}
+
+		buildIDs = append(buildIDs, buildID(bbHost, b.Id))
 	}
-	n, fe := errs.Summary()
-	if n > 0 {
-		// It's possible that some of the tasks are successfully scheduled while
-		// others are not. In this case we should retry.
-		// For the ones that have been scheduled, rerunning them should not impact
-		// the data we already saved:
-		// * For the rerun IngestTestResults task, no test variants will be added
-		//   or updated, so no new UpdateTestVariant tasks should be scheduled from
-		//   it.
-		// * A CollectTestResults task will have to be rescheduled from the above
-		//   task, but no new verdicts will be saved.
-		return true, errors.Annotate(fe, "%d error(s) on scheduling result ingestion tasks for cv run %s", n, run.Id).Err()
+
+	if err := JoinPresubmitResult(ctx, project, buildIDs, pr); err != nil {
+		return true, errors.Annotate(err, "joining presubmit results").Err()
 	}
+
 	return true, nil
 }
 
@@ -139,19 +126,6 @@ func extractPubSubRun(r *http.Request) (*cvv1.PubSubRun, error) {
 		return nil, errors.Annotate(err, "could not parse cv pubsub message data").Err()
 	}
 	return &run, nil
-}
-
-func shouldProcessRun(run *cvv1.PubSubRun) (shouldProcess bool, err error) {
-	project, err := projectFromRunID(run.Id)
-	switch {
-	case err != nil:
-		return false, errors.Annotate(err, "failed to extract run").Err()
-	case project != chromiumProject:
-		// Received a non-chromium run, ignore it.
-		return false, nil
-	default:
-		return true, nil
-	}
 }
 
 func projectFromRunID(runID string) (string, error) {
