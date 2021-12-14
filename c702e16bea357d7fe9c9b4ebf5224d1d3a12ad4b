@@ -45,6 +45,30 @@
       },
       "revId": "c702e16bea357d7fe9c9b4ebf5224d1d3a12ad4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82977e30_50af715a",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/webpack.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-14T20:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb89036_756d5c91",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 39
+      },
+      "revId": "c702e16bea357d7fe9c9b4ebf5224d1d3a12ad4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
