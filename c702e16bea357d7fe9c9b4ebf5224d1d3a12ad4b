@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694631e8_83cbfe47",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/index_test.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T10:14:11Z",
+      "side": 1,
+      "message": "I made this hack when milo was still on webpack 4. I\u0027m not sure if the same is true in webpack 5.\nAt the the source map still works in my experience.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "c702e16bea357d7fe9c9b4ebf5224d1d3a12ad4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb89036_756d5c91",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/webpack.config.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2021-12-14T10:14:11Z",
+      "side": 1,
+      "message": "nit: use single quote to be consistent with other parts of the repo.",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 39
+      },
+      "revId": "c702e16bea357d7fe9c9b4ebf5224d1d3a12ad4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
