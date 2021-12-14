@@ -52,6 +52,52 @@
       "parentUuid": "b63dddb3_3ebcefff",
       "revId": "ab3e6467dac898e4558ca381a128f7426a92b146",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cefedf8_f0376323",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2021-12-14T14:28:08Z",
+      "side": 1,
+      "message": "If localConfigDir and targetTestReqsRepo are both given which targetTestReqs config should take precedence? Based on the code it seems like the targetTestReqsRepo\u0027s would.\n\nI don\u0027t have opinions about the behavior, but perhaps we should document it somewhere.",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "ab3e6467dac898e4558ca381a128f7426a92b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46df5c07_78fad7a7",
+        "filename": "go/src/infra/cros/cmd/test_plan_generator/test_plan_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2021-12-14T14:28:08Z",
+      "side": 1,
+      "message": "Are the boardPriorityList and sourceTreeConfig still going to be sourced from lines 109-112?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "ab3e6467dac898e4558ca381a128f7426a92b146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
