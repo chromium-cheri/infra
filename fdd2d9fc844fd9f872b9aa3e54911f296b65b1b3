@@ -1,0 +1,290 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431ef6b1_c31287d0",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "please include the provision info for labstation also as they are the same.",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dc8d29_e59692ca",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "please make it private.",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbec4b1c_83792f5b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "Save or Update? We use Close as there is pattern used for all this options, probably here we can it as what it does.",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad0e79_6b9901fa",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "do we reading the Store or LocalDutInfo?",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8a9040_4bc7238a",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "Read or ReadStore? to explain what we do here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2499421_de509b01",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "we do not need save state as nobody is reading it from the file. Please remove it.\n\nI think without state we need only dut.name so let pass only name to the function.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d904f1_d852389d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "please read the path based on the logic https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go;l\u003d80\n\nthe autotest pat can be read from env https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go;l\u003d55 and default let use your idea os.Getwd()?",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839b079f_3913c8b6",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "nit: i think we can simplify for readability\n```\nif os.IsNotExist(err) {\n\t...\n} else if err !\u003d nil {\n\t...\n}\n```",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeab70c2_71752591",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "please copy tests https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/state_test.go for us",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308176e0_8c0e6b0e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "can we make it private and other two types?",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a402464_49601d19",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "can we convert to method of LocalDUTState?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c1b9d2_0f7c7c88",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f56a417_bab429a3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "get DUT?",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 46
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d7093b_125691ec",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:27:42Z",
+      "side": 1,
+      "message": "please extract them as consts of localinfo package.",
+      "range": {
+        "startLine": 358,
+        "startChar": 60,
+        "endLine": 358,
+        "endChar": 74
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
