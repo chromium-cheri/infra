@@ -363,6 +363,11 @@ func (e *experimentTelemetryRun) Run(ctx context.Context, a subcommands.Applicat
 		return errors.Annotate(err, "failed to create a Pinpoint client").Err()
 	}
 
+	if e.baseCommit == "" || e.baseCommit == "HEAD" ||
+		e.expCommit == "" || e.expCommit == "HEAD" {
+		return fmt.Errorf("base-commit and exp-commit must be set to something other than HEAD.")
+	}
+
 	p, err := e.getPreset(ctx)
 	if err != nil {
 		return errors.Annotate(err, "unable to load preset").Err()

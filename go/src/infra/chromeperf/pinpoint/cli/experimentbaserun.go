@@ -143,8 +143,8 @@ func (e *experimentBaseRun) RegisterFlags(p Param) {
 		Configuration name (or comma-separated list of names)
 		supported by Pinpoint (AKA bot).
 	`))
-	e.Flags.StringVar(&e.baseCommit, "base-commit", "HEAD", text.Doc(`
-		git commit hash (symbolic like HEAD, short-form, or long-form)
+	e.Flags.StringVar(&e.baseCommit, "base-commit", "", text.Doc(`
+		git commit hash (short-form or long-form)
 		for the base build.
 	`))
 	e.Flags.Var(&e.baseCL, "base-patch-url", text.Doc(`
@@ -154,10 +154,9 @@ func (e *experimentBaseRun) RegisterFlags(p Param) {
 		or just https://chromium-review.googlesource.com/c/<repo name>/+/<cl number>.
 		When <patchset number> is not provided, we'll use the latest patchset of the CL.
 	`))
-	e.Flags.StringVar(&e.expCommit, "exp-commit", "HEAD", text.Doc(`
-		git commit hash (symbolic like HEAD, short-form, or long-form)
-		for the experiment build. This may be different from -base-commit
-		and defaults to what -base-commit is set to.
+	e.Flags.StringVar(&e.expCommit, "exp-commit", "", text.Doc(`
+		git commit hash (short-form or long-form)
+		for the experiment build.
 	`))
 	e.Flags.Var(&e.expCL, "exp-patch-url", text.Doc(`
 		Gerrit CL to apply to exp-commit.
