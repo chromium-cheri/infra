@@ -9,11 +9,6 @@ import (
 	"encoding/json"
 	"io"
 	"io/ioutil"
-	"sort"
-
-	cvv0 "go.chromium.org/luci/cv/api/v0"
-
-	"infra/appengine/weetbix/internal/tasks/taskspb"
 
 	// Needed to ensure task class is registered.
 	_ "infra/appengine/weetbix/internal/services/resultingester"
@@ -28,28 +23,4 @@ func makeReq(blob []byte) io.ReadCloser {
 	}{struct{ Data []byte }{Data: blob}, nil}
 	jmsg, _ := json.Marshal(msg)
 	return ioutil.NopCloser(bytes.NewReader(jmsg))
-}
-
-func expectedTasks(run *cvv0.Run) []*taskspb.IngestTestResults {
-	res := make([]*taskspb.IngestTestResults, 0, len(run.Tryjobs))
-	for _, tj := range run.Tryjobs {
-		if tj.GetResult() == nil {
-			continue
-		}
-		t := &taskspb.IngestTestResults{
-			CvRun: run,
-			Build: &taskspb.Build{
-				Host: bbHost,
-				Id:   tj.GetResult().GetBuildbucket().GetId(),
-			},
-			PartitionTime: run.CreateTime,
-		}
-		res = append(res, t)
-	}
-	return res
-}
-
-func sortTasks(tasks []*taskspb.IngestTestResults) []*taskspb.IngestTestResults {
-	sort.Slice(tasks, func(i, j int) bool { return tasks[i].Build.Id < tasks[j].Build.Id })
-	return tasks
 }
