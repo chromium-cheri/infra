@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de81016_b2154643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:35:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7915c843e0f5caa4f7ef14e545ce54cc27d32400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f1b8f8_7d97d670",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:35:05Z",
+      "side": 1,
+      "message": "please inline the command where you use it. no need a const for it.",
+      "range": {
+        "startLine": 489,
+        "startChar": 1,
+        "endLine": 489,
+        "endChar": 24
+      },
+      "revId": "7915c843e0f5caa4f7ef14e545ce54cc27d32400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4de19f_8c2eab6a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:35:05Z",
+      "side": 1,
+      "message": "filesAndFoldersToCleanUpExtraSpaceSlice? as the list contains filed and folder used for clean up",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 493,
+        "endChar": 22
+      },
+      "revId": "7915c843e0f5caa4f7ef14e545ce54cc27d32400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756137cb_5bbfe72c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:35:05Z",
+      "side": 1,
+      "message": "`provided by param`",
+      "range": {
+        "startLine": 517,
+        "startChar": 93,
+        "endLine": 517,
+        "endChar": 102
+      },
+      "revId": "7915c843e0f5caa4f7ef14e545ce54cc27d32400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a4bdad_f7a45ecb",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-14T17:35:05Z",
+      "side": 1,
+      "message": "`is command line to remove`",
+      "range": {
+        "startLine": 517,
+        "startChar": 27,
+        "endLine": 517,
+        "endChar": 34
+      },
+      "revId": "7915c843e0f5caa4f7ef14e545ce54cc27d32400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
