@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660c0480_e3f53f09",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T01:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6624128d_216f3e1d",
+      "revId": "557537f87c40ccbb26a68073382b3bf86ee33ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1703f1b2_287f77b6",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-14T22:28:29Z",
       "side": 1,
       "message": "host?",
+      "range": {
+        "startLine": 17,
+        "startChar": 50,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "557537f87c40ccbb26a68073382b3bf86ee33ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5612a9b2_92087e2b",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/proto/control.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T01:00:47Z",
+      "side": 1,
+      "message": "I copied this from the other file. I believe it is technically correct as-is:\nOne instance can have multiple hostnames, so unique per instance implies unique per host, but not vice-versa.",
+      "parentUuid": "1703f1b2_287f77b6",
       "range": {
         "startLine": 17,
         "startChar": 50,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f23dc92_46734385",
+        "filename": "go/src/infra/appengine/weetbix/internal/ingestion/control/proto/control.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T01:00:47Z",
+      "side": 1,
+      "message": "That is true, however, it seems we already using the proto in the ingestion. I have rebased this CL on top of another that rips the CV proto out of the ingestion code.",
+      "parentUuid": "892815e3_da0709db",
+      "revId": "557537f87c40ccbb26a68073382b3bf86ee33ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae40babd_33a8ec6d",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-12-14T22:28:29Z",
       "side": 1,
       "message": "Are we keeping these forever?  Should we set a TTL on this table?",
+      "range": {
+        "startLine": 270,
+        "startChar": 13,
+        "endLine": 270,
+        "endChar": 29
+      },
+      "revId": "557537f87c40ccbb26a68073382b3bf86ee33ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c790953c_6a699470",
+        "filename": "go/src/infra/appengine/weetbix/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T01:00:47Z",
+      "side": 1,
+      "message": "Yes, we should set TTL. Let me address retention in a follow-up CL, as we need to apply it to other tables too.",
+      "parentUuid": "ae40babd_33a8ec6d",
       "range": {
         "startLine": 270,
         "startChar": 13,
