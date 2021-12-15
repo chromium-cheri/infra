@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d95f52_5ed73139",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T06:08:00Z",
+      "side": 1,
+      "message": "Good spot. Done.",
+      "parentUuid": "c76d323a_895c7283",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "1ace40b57ae2c209d6ff4c98e6259dd295ba7eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8222865f_bbae87d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-15T04:29:22Z",
       "side": 1,
       "message": "How are we going to do this for the other projects?",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "1ace40b57ae2c209d6ff4c98e6259dd295ba7eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6094502_cec2f030",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T06:08:00Z",
+      "side": 1,
+      "message": "This requires understanding how projects are using buildbucket.\n\nUnlike, Chrome, distinguishing by bucket looks like it will not work Chrome OS.\n\nWe may need to implement multiple different strategies of determining whether a build relates to a CQ run, and switch between them based on the project.",
+      "parentUuid": "8222865f_bbae87d0",
       "range": {
         "startLine": 114,
         "startChar": 15,
