@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	logdogbootstrap "go.chromium.org/luci/logdog/client/butlerlib/bootstrap"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
+	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/protobuf/proto"
@@ -245,6 +246,12 @@ func bootstrapMain(ctx context.Context, getOpts getOptionsFn, performBootstrap b
 func main() {
 	ctx := context.Background()
 	ctx = gologger.StdConfig.Use(ctx)
+	ctx, shutdown := lucictx.TrackSoftDeadline(ctx, 0)
+	defer shutdown()
+	go func() {
+		// Handle the signal
+		<-lucictx.SoftDeadlineDone(ctx)
+	}()
 
 	if err := bootstrapMain(ctx, parseFlags, performBootstrap, executeCmd, updateBuild); err != nil {
 		os.Exit(1)
