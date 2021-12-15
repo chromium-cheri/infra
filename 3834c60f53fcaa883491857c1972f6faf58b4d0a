@@ -46,6 +46,30 @@
       },
       "revId": "3834c60f53fcaa883491857c1972f6faf58b4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362ce623_c797c078",
+        "filename": "go/src/infra/appengine/weetbix/app/commitverifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T06:34:22Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "327014ae_0f1f6567",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "3834c60f53fcaa883491857c1972f6faf58b4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
