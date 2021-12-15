@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5ab4d5_0c79981a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181219
+      },
+      "writtenOn": "2021-12-15T01:47:59Z",
+      "side": 1,
+      "message": "Would this create an inconvenience for CLI users? Especially for people using scripts, they would now have to figure out what recent git hash to use. Since using HEAD is completely optional, maybe it\u0027s better to keep it as an option? Anyone who wishes can still explicitly specify git hashes.",
+      "revId": "6fe524bb6d6dba3d06d7c0fc5cb29f6c0eb9ffd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
