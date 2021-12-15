@@ -459,6 +459,16 @@ func getBuilderPath(c *ssh.Client) (string, error) {
 	return match[1], nil
 }
 
+func getDutLsbHash(c *ssh.Client) (string, error) {
+	// Read the /etc/lsb-release file from the ssh connection.
+	lsbHash, err := runCmdOutput(c, "sha256sum /etc/lsb-release")
+	if err != nil {
+		return "", fmt.Errorf("get /etc/lsb-release hash failed: %s", err)
+	}
+
+	return lsbHash, nil
+}
+
 func isStatefulCorrupt(c *ssh.Client) bool {
 	return fileExists(c, "/mnt/stateful_partition/.corrupt_stateful")
 }
