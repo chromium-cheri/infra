@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce8cfcc_c1226a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-15T01:02:36Z",
+      "side": 1,
+      "message": "Really just swallowing the signal (TrackSoftDeadline and then doing nothing) should be enough.\n\nWhen a signal happens, SoftDeadlineDone will fire. After \u0027grace_period\u0027, the ctx returned by TrackSoftDeadline will also become Done.\n\nIn theory, the signal goes to the whole group, and so your subprocess (recipe engine) should see it* and begin cleaning itself up (this should take less than grace_period; engine reserves some time for itself). Once the engine quits, your binary should quit, and bbagent should mark everything as done.\n\nIf your binary needs to do \u0027stuff\u0027 after the recipe returns, you should allocate some `grace_period` time for yourself, and then make sure to send SIGKILL to the recipe subprocess on SoftDeadlineDone.\n\n* Unless you get the signal before launching the subprocess :).",
+      "revId": "1ece710bc0112cdc9127cd4a6d4b64e3b5c0d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c5fed4_cd1fc34b",
+        "filename": "go/src/infra/chromium/bootstrapper/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2021-12-15T01:02:36Z",
+      "side": 1,
+      "message": "don\u0027t need this goroutine",
+      "revId": "1ece710bc0112cdc9127cd4a6d4b64e3b5c0d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
