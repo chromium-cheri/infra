@@ -22,6 +22,30 @@
       },
       "revId": "3834c60f53fcaa883491857c1972f6faf58b4d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327014ae_0f1f6567",
+        "filename": "go/src/infra/appengine/weetbix/app/commitverifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-15T05:45:31Z",
+      "side": 1,
+      "message": "It makes it through to the clustered_failures export but not the variant analysis table. So we should be fine.\n\nNothing in Weetbix looks at this value except the analysis, which only cares about distinct values. If we start using it and the old data causes issues we can either delete it or migrate (I\u0027d probably just delete it).\n\nAt this point Weetbix clustered_failures is not yet launched (and there have been a couple of other data quality issues, like the ingestion issue being fixed), so I don\u0027t think we have to worry about backwards compatibility of our output too much.",
+      "parentUuid": "e357e410_2e7969b1",
+      "range": {
+        "startLine": 113,
+        "startChar": 12,
+        "endLine": 113,
+        "endChar": 48
+      },
+      "revId": "3834c60f53fcaa883491857c1972f6faf58b4d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
