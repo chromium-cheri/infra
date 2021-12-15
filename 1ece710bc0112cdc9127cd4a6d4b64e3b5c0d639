@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4412289d_7cb317fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2021-12-15T17:58:13Z",
+      "side": 1,
+      "message": "It seems like there would be a race condition where the signal gets sent to the bootstrapper before the recipe is triggered and then before the ctx returned by TrackSoftDeadline becomes Done it triggers the recipe.",
+      "parentUuid": "fce8cfcc_c1226a7b",
+      "revId": "1ece710bc0112cdc9127cd4a6d4b64e3b5c0d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39c5fed4_cd1fc34b",
         "filename": "go/src/infra/chromium/bootstrapper/main.go",
         "patchSetId": 2
