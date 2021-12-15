@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76d323a_895c7283",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T04:29:22Z",
+      "side": 1,
+      "message": "change the name of this function?",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "1ace40b57ae2c209d6ff4c98e6259dd295ba7eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8222865f_bbae87d0",
+        "filename": "go/src/infra/appengine/weetbix/app/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T04:29:22Z",
+      "side": 1,
+      "message": "How are we going to do this for the other projects?",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "1ace40b57ae2c209d6ff4c98e6259dd295ba7eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1537d63d_e804b017",
+        "filename": "go/src/infra/appengine/weetbix/app/join.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-15T04:29:22Z",
+      "side": 1,
+      "message": "When I read this in the first file I thought of SQL Join rather than syncronization join, but it makes sense now.  I don\u0027t have a better suggestion anyway.",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "1ace40b57ae2c209d6ff4c98e6259dd295ba7eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
