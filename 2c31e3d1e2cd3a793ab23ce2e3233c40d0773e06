@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ffb592_dd270684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419112
+      },
+      "writtenOn": "2021-12-15T17:58:37Z",
+      "side": 1,
+      "message": "Do we need to add someone from chrome OS team as well to the OWNERS file? there is more than gtest in it right? ",
+      "revId": "2c31e3d1e2cd3a793ab23ce2e3233c40d0773e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
