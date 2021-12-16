@@ -16,6 +16,428 @@
       "message": "Here is my basic framework to filter logs under specific condition using BigQuery and then read the logs contents from Cloud Storage.",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a736d7_f0c30491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Looks good for a first cl 😊\n",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae536ca_41baa8ec",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Documentation comments (in Go) should start with the name of the thing being commented on.\n\n// ReadFileContents reads logs contents...",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d074f312_f0c009c4",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "ctx should be passed in as an argument.  context.Background should only be called in main.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288acb25_e0c2ca09",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "only main should call log.Fatalf\n\nHere you should return an error with fmt.Errorf(\"failed to create client: %w\", err)",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159ae369_f110cdee",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "examples of parameter values should be in the function comment.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f1145f_a6ef5caa",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "logs_url is not used in this function?",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395c8717_0bedf359",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "what is the c in rc?  I guess r is for reader.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0719ef09_96b6f697",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "I know this was in the example code, but I think bytes or logBytes would be a better name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e2c77b_5a09ccf0",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "probably better to return []byte directly here and only convert to string later if necessary.  Once you are writing to files you won\u0027t want to do the string conversion.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fffc8e5_ef7e49e8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "This kind of detailed code doesn\u0027t normally live in main.\n\nIn this case you want your main to be something like:\n\nfunc main {\n  logs, err :\u003d FindLogsToDownload()\n  for _, log in logs {\n    err :\u003d gcs.DownloadLog(log)\n  }\n}\n\nFindLogsToDownload can be in the same file.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6ba4a3_e802e271",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Can you paste this query into the pantheon console and format it?",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39480771_9500b854",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Probably better to move this type out of the function to the top level.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9b0a3f_01e02bf5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "This should be a Go identifier, ie. LogsURL\n\nYou can use \u0027as\u0027 in the SQL to rename it:\n\nSELECT logs_url AS LogsURL, test AS Test ...",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e0ed2c_491f989b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "plural is usually an array, so either name it log or info or logInfo.  Otherwise code in other parts of this function is confusing.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf357809_5be57be7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "don\u0027t comment on exactly what the code says.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bc6794_8026463f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Both of these conditions should be in the WHERE clause of the SQL statement, not here.  You want these filtered out for you by the database as that is much more efficient.  It also avoids the possible situation where none of the first 50 results are suitable for downloading logs.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb018792_ac9dc6c1",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "To make this comment better would be explaining why, eg.\n\n// Only download logs for tast tests, i.e. test name is in the format tast.suite.TestCase",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1a6d77_8609e0af",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "Please remove debug printing",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45733ac_21595f34",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "This comment isn\u0027t necessary.  Only comment when something is not clear about the code, usually why something is being done, not what is being done.\n\nIn this case // TODO(sykq): save log contents to file\nwould be a better comment.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed9b9bc_e3d315b9",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "ok for now, but for the next CL we are going to want to save these as files, not print them out.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47ea24b_ba3b0502",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "when you start reading a lot of logs you are going to timeout the bigquery read.  You should read all of the rows into an array first, then iterate over the array to do the log downloads.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2669d093_1ffa7b26",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-16T05:32:15Z",
+      "side": 1,
+      "message": "strimgs.TrimPrefix would be clearer here.  Also, you may want to learn about regular expressions (regexp in Go).",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
