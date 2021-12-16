@@ -484,6 +484,20 @@ func servoUsesServodContainerExec(ctx context.Context, args *execs.RunArgs, acti
 	return nil
 }
 
+// servoActiveDutControllerExec sets the main servo device as the
+// active DUT controller.
+func servoActiveDutControllerExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	mainDevice, err := MainServoDevice(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "servo active dut controller exec").Err()
+	}
+	_, err = ServodCallSet(ctx, args, "active_dut_controller", mainDevice)
+	if err != nil {
+		return errors.Annotate(err, "servo active dut controller exec").Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -499,4 +513,5 @@ func init() {
 	execs.Register("servo_check_servod_control", servoCheckServodControlExec)
 	execs.Register("servo_host_is_labstation", servoHostIsLabstationExec)
 	execs.Register("servo_uses_servod_container", servoUsesServodContainerExec)
+	execs.Register("servod_set_main_device", servoActiveDutControllerExec)
 }
