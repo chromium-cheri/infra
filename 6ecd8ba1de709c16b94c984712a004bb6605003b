@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eafc449_80a2b843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-16T05:02:38Z",
+      "side": 1,
+      "message": "Here is my basic framework to filter logs under specific condition using BigQuery and then read the logs contents from Cloud Storage.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
