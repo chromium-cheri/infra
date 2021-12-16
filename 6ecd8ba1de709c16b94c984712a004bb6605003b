@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48030d6b_82742570",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-16T05:45:05Z",
+      "side": 1,
+      "message": "I thought slurp was a cool name :). My 2c: \u0027slurp\u0027 or \u0027b\u0027 (for bytes).",
+      "parentUuid": "0719ef09_96b6f697",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d2f3120_976833a0",
         "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
         "patchSetId": 1
