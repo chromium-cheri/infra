@@ -283,7 +283,9 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_not_servo_v3"
 		],
-		"exec_name":"sample_pass"
+		"dependencies": [
+			"update_servo_type_label"
+		]
 	},
 	"servo_connection_pins": {
 		"conditions": [

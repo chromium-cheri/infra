@@ -69,3 +69,17 @@ func GetServoType(ctx context.Context, args *execs.RunArgs) (string, error) {
 	}
 	return servoType, nil
 }
+
+// MainServoDevice returns the main servo device.
+func MainServoDevice(ctx context.Context, args *execs.RunArgs) (string, error) {
+	servoType, err := GetServoType(ctx, args)
+	if err != nil {
+		return "", errors.Annotate(err, "main servo device").Err()
+	}
+	s1 := strings.Split(servoType, "_with_")
+	s2 := strings.Split(s1[len(s1)-1], "_and_")[0]
+	if len(s2) == 0 {
+		return "", errors.Reason("main servo device: not found").Err()
+	}
+	return s2, nil
+}

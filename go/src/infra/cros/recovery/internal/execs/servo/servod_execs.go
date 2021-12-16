@@ -162,6 +162,19 @@ func servodCanReadAllExec(ctx context.Context, args *execs.RunArgs, actionArgs [
 	return nil
 }
 
+// servodIsDutControllerExec verfies whether  DUT is running through CCD.
+func servodIsDutControllerExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	mainDevice, err := MainServoDevice(ctx, args)
+	if err != nil {
+		return errors.Annotate(err, "servod is dut controller exec").Err()
+	}
+	if mainDevice != "ccd_cr50" {
+		return errors.Annotate(err, "servod is dut controller exec: the main device is not ccd_cr50").Err()
+	}
+	log.Debug(ctx, "Servod Is Dut Controller Exec: main device is %q", mainDevice)
+	return nil
+}
+
 func init() {
 	execs.Register("servod_echo", servodEchoActionExec)
 	execs.Register("servod_lidopen", servodLidopenActionExec)
@@ -170,4 +183,5 @@ func init() {
 	execs.Register("servod_dut_cold_reset", servodDUTColdResetActionExec)
 	execs.Register("servod_has", servodHasExec)
 	execs.Register("servod_can_read_all", servodCanReadAllExec)
+	execs.Register("servod_dut_controller", servodIsDutControllerExec)
 }
