@@ -16,6 +16,63 @@
       "message": " Fixed the spelling mistake. ",
       "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eee4a64_ed0e76a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-16T17:43:53Z",
+      "side": 1,
+      "message": "Which verifier are you moving?",
+      "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7558f29_a5fcb173",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-16T17:43:53Z",
+      "side": 1,
+      "message": "why do we need this dependency? if servo_type bad we do not want to update it to the DUT info. probably only after we check servo is good. till that time we probably want to just read it from servo every time?\n\nPlease drop this dependency. you san set dependency to echo check",
+      "range": {
+        "startLine": 286,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 3
+      },
+      "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7510c77_4476f1ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-16T17:43:53Z",
+      "side": 1,
+      "message": "Please set some examples here for better understanding.",
+      "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
