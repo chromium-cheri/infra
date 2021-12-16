@@ -73,6 +73,29 @@
       "message": "Please set some examples here for better understanding.",
       "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0de538a_6a3c0f01",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-16T17:53:58Z",
+      "side": 1,
+      "message": "please create tests for this logic with cases\n\nservo_v3\nservo_v4\nservo_v4_with_ccd_cr50\nservo_v4_with_servo_micro_and_ccd_cr50",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 47
+      },
+      "revId": "af64ba4961ced43dadd4e8dc8694a30740e2c77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
