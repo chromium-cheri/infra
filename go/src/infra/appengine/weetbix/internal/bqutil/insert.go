@@ -7,6 +7,7 @@ package bqutil
 import (
 	"context"
 	"net/http"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/googleapi"
@@ -89,7 +90,7 @@ func hasReason(apiErr *googleapi.Error, reason string) bool {
 // PutWithRetries puts rows into BigQuery.
 // Retries on transient errors.
 func (i *Inserter) PutWithRetries(ctx context.Context, rows []*bq.Row) error {
-	return retry.Retry(ctx, transient.Only(retry.Default), func() error {
+	return retry.Retry(ctx, transient.Only(bigQueryRetry), func() error {
 		err := i.Put(ctx, rows)
 
 		switch e := err.(type) {
@@ -109,4 +110,18 @@ func FatalError(err error) bool {
 		return true
 	}
 	return false
+}
+
+// bigQueryRetry returns a retry iterator conforming to BigQuery SLA
+// requirements.
+func bigQueryRetry() retry.Iterator {
+	// Implements retry settings as per:
+	// https://cloud.google.com/bigquery/sla
+	return &retry.ExponentialBackoff{
+		Limited: retry.Limited{
+			Delay:   1 * time.Second,
+			Retries: 6, // For 1, 2, 4, 8, 16 and 32 seconds.
+		},
+		Multiplier: 2,
+	}
 }

@@ -70,7 +70,7 @@ func (c *Client) Insert(ctx context.Context, luciProject string, rows []*bqpb.Cl
 	}
 
 	inserter := bqutil.NewInserter(table, batchSize)
-	if err := inserter.Put(ctx, bqRows); err != nil {
+	if err := inserter.PutWithRetries(ctx, bqRows); err != nil {
 		return errors.Annotate(err, "inserting clustered failures").Err()
 	}
 	return nil
