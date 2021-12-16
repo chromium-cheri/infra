@@ -16,6 +16,30 @@
       "message": "Otabek, this has been tested on a DUT, can you please review this?",
       "revId": "152ae5813b4fd6865f47352ddd6abd356374643b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb95bf2_69127612",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-16T08:56:26Z",
+      "side": 1,
+      "message": "\u003e \"verfies\" is a possible misspelling of \"verifies\".\n\nPlease fix.",
+      "parentUuid": "f00f6406_586c88d9",
+      "range": {
+        "startLine": 165,
+        "startChar": 29,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "152ae5813b4fd6865f47352ddd6abd356374643b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
