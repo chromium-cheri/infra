@@ -168,6 +168,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d2f3120_976833a0",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-16T05:40:29Z",
+      "side": 1,
+      "message": "Prefer to move up a line and call with defer as it means the method is called even if ReadAll panics.\nhttps://gobyexample.com/defer\nhttps://cloud.google.com/appengine/docs/standard/go111/googlecloudstorageclient/read-write-to-cloud-storage#reading_from_cloud_storage\n\nAlso: I just realised our implementation in Weetbix is missing this Close() call :) ... I better add it. Thanks.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00e2c77b_5a09ccf0",
         "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
         "patchSetId": 1
@@ -185,6 +208,23 @@
         "endLine": 29,
         "endChar": 14
       },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f637db_3f8a74b5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-16T05:40:29Z",
+      "side": 1,
+      "message": "nit: Prefer to keep imports from the different top-level groups (golang standard library, infra/, cloud.google.com, google.golang.org/) together and separated with blank lines.\n\n```\nimport (\n  \"context\"\n  \"fmt\"\n  \"log\"\n  \"strings\"\n    ​\n ​\"cloud.google.com/go/bigquery\"\n ​\n ​\"google.golang.org/api/iterator\"\n\n ​\"infra/experimental/loganalysis/gcs\"\n);\n```",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +299,29 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "This should be a Go identifier, ie. LogsURL\n\nYou can use \u0027as\u0027 in the SQL to rename it:\n\nSELECT logs_url AS LogsURL, test AS Test ...",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25963f70_49ca8eb4",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-16T05:40:29Z",
+      "side": 1,
+      "message": "We prefer to use mixed caps (camel case) for go identifiers rather than use underscores.\nSee go/go-style/guide#mixed-caps\n\nIn this case, you don\u0027t have to accept the same field name as in the underlying table; you can rename them in the query like: \n```\nSELECT\n   logs_url as LogsURL,\n   test\nFROM ...\n```\n\nEdit: Saw Matthew also posted this, but as this links to the styleguide I will post anyway.",
       "range": {
         "startLine": 35,
         "startChar": 2,
@@ -356,6 +419,29 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "Please remove debug printing",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119fdbe5_4761185a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-16T05:40:29Z",
+      "side": 1,
+      "message": "Perhaps there is a log call we can use instead?\n\nfmt.Print is hardwired to go to stdout, which means applications and test harnesses have not much may say if they want to suppress or redirect output (if you are curious about a place where this can cause problems, see crbug.com/1253296). Plus, you use log in some other places, so maybe log.Println makes more sense?\n\nhttps://pkg.go.dev/log#Println",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 6
+      },
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
