@@ -283,9 +283,7 @@ const servoRepairPlanBody = `
 	},
 	"servo_cr50_console": {
 		"conditions": [
-			"is_not_servo_v3"
-		],
-		"dependencies": [
+			"is_not_servo_v3",
 			"servod_dut_controller"
 		],
 		"exec_extra_args": [
@@ -305,7 +303,9 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_not_servo_v3"
 		],
-		"exec_name":"sample_pass"
+		"dependencies": [
+			"servod_echo"
+		]
 	},
 	"servo_connection_pins": {
 		"conditions": [
