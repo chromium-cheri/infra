@@ -141,6 +141,24 @@
       "parentUuid": "27c57b6b_439d0d08",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5337dd_207395f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2021-12-17T03:01:10Z",
+      "side": 1,
+      "message": "I uploaded a new patch, trying to compile for both x86_64 and arm64(These are the arches I tried to build locally), and are now get a different failure. (The error mentioned in previous comment is in patch 3.)\n\nerror: /opt/s/w/ir/cache/osx_sdk/XCode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo: can\u0027t move temporary file: tools/.libs/gen_test_char.o to file: tools/.libs/gen_test_char.o.lipo (No such file or directory)\nclang: error: lipo command failed with exit code 1 (use -v to see invocation)",
+      "parentUuid": "57060da6_68efbe19",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
