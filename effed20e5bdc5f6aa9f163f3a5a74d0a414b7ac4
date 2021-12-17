@@ -123,6 +123,24 @@
       "parentUuid": "182510ef_2ad5c44c",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57060da6_68efbe19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2021-12-17T02:40:38Z",
+      "side": 1,
+      "message": "The checked in script is at //third_party/apache-mac/build-apache-mac.sh. I remember I removed all the component above apr, so made apr this first thing that script tries to build. Apr is successfully built this way, indicating not a dependency issue.\n\nFrom the log, it failed due to \"libapr-1.dylib: File exists\". And I see two lines of log trying to create this lib (\"-o libapr-1.la\"), is this normal?\n\nDo we learn anything from Brian\u0027s run?",
+      "parentUuid": "27c57b6b_439d0d08",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
