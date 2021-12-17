@@ -105,6 +105,24 @@
       "parentUuid": "1fe9228c_8736dae0",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c57b6b_439d0d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-12-17T01:00:35Z",
+      "side": 1,
+      "message": "Do you know the root cause for the failure in that CL? Is it due to missing dependency, or something else?",
+      "parentUuid": "182510ef_2ad5c44c",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
