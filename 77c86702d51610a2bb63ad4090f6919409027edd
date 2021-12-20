@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "011ae8df_16ae143b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2021-12-20T21:30:00Z",
+      "side": 1,
+      "message": "I\u0027m open to dropping the skylab prefix other names.\n\nThe reasons I originally included skylab in the name were to:\n1. Keep in sync with the proto file name http://cs/chromeos_public/infra/proto/src/test_platform/skylab_test_runner/result.proto\n2. Make it easy to deprecate/remove when we switch over to the new test_runners with a different reporting format (http://cs/chromeos_public/src/config/proto/chromiumos/test/artifact/test_result.proto). I planned for this adapter being short-lived.\n\nIf we go with another name, should we should keep #2 in mind and use a name that we wouldn\u0027t use for an adapter that converts test results reported from F20?",
+      "parentUuid": "5d5ee80c_4febac64",
+      "revId": "77c86702d51610a2bb63ad4090f6919409027edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40734213_e2553bc1",
         "filename": "go/src/infra/tools/result_adapter/cmd_skylab_test_runner.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-16T17:36:22Z",
       "side": 1,
       "message": "Nit: double \u0027r\u0027 at the end of \"runnerr\".",
+      "revId": "77c86702d51610a2bb63ad4090f6919409027edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86d6b4a_83758190",
+        "filename": "go/src/infra/tools/result_adapter/cmd_skylab_test_runner.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2021-12-20T21:30:00Z",
+      "side": 1,
+      "message": "Would you actually be referring to the double \u0027r\u0027 in \u0027Err\u0027 by chance?",
+      "parentUuid": "40734213_e2553bc1",
       "revId": "77c86702d51610a2bb63ad4090f6919409027edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
