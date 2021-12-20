@@ -212,6 +212,24 @@
       "parentUuid": "0610180f_23eef3ea",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b057f5b4_d346d860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2021-12-20T22:27:16Z",
+      "side": 1,
+      "message": "Folks, how should I use run_locally.sh? Looking at the help message did not give me any clue. Thanks!",
+      "parentUuid": "1a940df1_b4c20b8f",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
