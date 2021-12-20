@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c38a3e1_a165a82d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-20T19:45:42Z",
+      "side": 1,
+      "message": "I wouldn\u0027t recommend landing this CL during prod-freeze period, unless there is a reason to do so. ",
+      "revId": "821381dd9013af864572c8428e15680e6744f1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
