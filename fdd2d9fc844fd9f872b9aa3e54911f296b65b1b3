@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b48757_01927295",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "431ef6b1_c31287d0",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28dc8d29_e59692ca",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "747b65ce_ce69d064",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28dc8d29_e59692ca",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbec4b1c_83792f5b",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "Save or Update? We use Close as there is pattern used for all this options, probably here we can it as what it does.",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc61e61e_c2aa6e26",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbec4b1c_83792f5b",
       "range": {
         "startLine": 25,
         "startChar": 16,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccc9025_bc93667e",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ad0e79_6b9901fa",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f8a9040_4bc7238a",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "Read or ReadStore? to explain what we do here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 9
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed34b5af_a286d6ac",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f8a9040_4bc7238a",
       "range": {
         "startLine": 45,
         "startChar": 5,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f87e312_0546ccc4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e2499421_de509b01",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d904f1_d852389d",
@@ -140,6 +272,24 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "please read the path based on the logic https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/localdutinfo/localdutinfo.go;l\u003d80\n\nthe autotest pat can be read from env https://source.corp.google.com/chromium_infra/go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go;l\u003d55 and default let use your idea os.Getwd()?",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7cabaa0_1d66075f",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3d904f1_d852389d",
       "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a052e611_59f5d802",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/local_dut_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839b079f_3913c8b6",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeab70c2_71752591",
@@ -184,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f1e731_fa73bdbb",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeab70c2_71752591",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "308176e0_8c0e6b0e",
@@ -197,6 +389,24 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "can we make it private and other two types?",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b048ff09_bcf2093b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "308176e0_8c0e6b0e",
       "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c06602e_9bd1d3e2",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a402464_49601d19",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2c1b9d2_0f7c7c88",
@@ -237,6 +471,24 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "same here",
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83414e4_c0d0332c",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2c1b9d2_0f7c7c88",
       "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -264,6 +516,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a7cb60_4c83c75b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f56a417_bab429a3",
+      "range": {
+        "startLine": 356,
+        "startChar": 36,
+        "endLine": 356,
+        "endChar": 46
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8d7093b_125691ec",
@@ -277,6 +553,30 @@
       "writtenOn": "2021-12-14T17:27:42Z",
       "side": 1,
       "message": "please extract them as consts of localinfo package.",
+      "range": {
+        "startLine": 358,
+        "startChar": 60,
+        "endLine": 358,
+        "endChar": 74
+      },
+      "revId": "fdd2d9fc844fd9f872b9aa3e54911f296b65b1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dd3fba_94db053b",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-20T20:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8d7093b_125691ec",
       "range": {
         "startLine": 358,
         "startChar": 60,
