@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cb3efb_63474d91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1338159
+      },
+      "writtenOn": "2021-12-20T23:53:19Z",
+      "side": 1,
+      "message": "This is not true, as we use this in chromium_3pp recipe module[1] to ensure 3pp trybot always build the affected packages from scratch.\n\nCurrently with this change, packages declared as dep are uploaded in tryjob[2], which is wrong.\n\nIdeally, I think the logic to 1) check CIPD for existence, and 2) upload to CIPD, should be controlled by different params. (+bryner for thoughts)\n\nFor now, can we revert this CL?\n\n[1] https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium_3pp/api.py;drc\u003d665c90bdb8f2dabbfd6fb00514a261796c2512a8;l\u003d145\n[2] https://ci.chromium.org/ui/p/chromium/builders/try/3pp-mac-amd64-packager/11/overview",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "b15c7718399539b459276cefcd72c91684e506ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
