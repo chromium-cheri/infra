@@ -5,11 +5,14 @@ create {
       download_url: "https://www.openssl.org/source/openssl-1.1.1j.tar.gz"
       version: "1.1.1j"
     }
-    patch_version: "chromium.1"
-    patch_dir: "patches"
     unpack_archive: true
+    patch_dir: "patches"
+    patch_version: "chromium.1"
+    cpe_base_address: "cpe:/a:openssl_project:openssl"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
