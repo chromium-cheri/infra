@@ -6,8 +6,11 @@ create {
       version: "10.23"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:pcre:pcre2"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
