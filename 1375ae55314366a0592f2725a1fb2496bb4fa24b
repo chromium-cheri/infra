@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf95bff0_480cb576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-12-20T18:33:18Z",
+      "side": 1,
+      "message": "Note, jobs that don\u0027t specify a patch will currently get rejected by the GAE Pinpoint server (fixing this is my next task).",
+      "revId": "1375ae55314366a0592f2725a1fb2496bb4fa24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
