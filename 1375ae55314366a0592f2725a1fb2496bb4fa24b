@@ -16,6 +16,24 @@
       "message": "Note, jobs that don\u0027t specify a patch will currently get rejected by the GAE Pinpoint server (fixing this is my next task).",
       "revId": "1375ae55314366a0592f2725a1fb2496bb4fa24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5ae02f_f30ad65f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451876
+      },
+      "writtenOn": "2021-12-20T18:42:45Z",
+      "side": 1,
+      "message": "On further investigation, it looks like it should work as-is.",
+      "parentUuid": "bf95bff0_480cb576",
+      "revId": "1375ae55314366a0592f2725a1fb2496bb4fa24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
