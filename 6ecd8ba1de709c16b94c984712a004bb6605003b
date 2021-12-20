@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5884e58_df7858e4",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae536ca_41baa8ec",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d074f312_f0c009c4",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "ctx should be passed in as an argument.  context.Background should only be called in main.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d321524d_b2a8523e",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d074f312_f0c009c4",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6de96fc3_ff7a2d9b",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Warnings \"result of fmt.Errorf call not used\" are shown when I use fmt.Errorf(\"failed to create client: %w\", err).\nI thus utilize \"return nil, errors.Annotate(err, \"create client\").Err()\" and adjust the output types to ([]byte, error), referring to Patrick\u0027s codes.\nI hope it could be a good way to fix the warnings.",
+      "parentUuid": "288acb25_e0c2ca09",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "159ae369_f110cdee",
         "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
         "patchSetId": 1
@@ -99,6 +153,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "examples of parameter values should be in the function comment.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6fe472_2aa2e53b",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159ae369_f110cdee",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd06156_6564ac49",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f1145f_a6ef5caa",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395c8717_0bedf359",
@@ -133,6 +223,30 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "what is the c in rc?  I guess r is for reader.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e741be4d_553a395e",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395c8717_0bedf359",
       "range": {
         "startLine": 20,
         "startChar": 1,
@@ -190,6 +304,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b791637_c864a255",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48030d6b_82742570",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d2f3120_976833a0",
@@ -203,6 +341,30 @@
       "writtenOn": "2021-12-16T05:40:29Z",
       "side": 1,
       "message": "Prefer to move up a line and call with defer as it means the method is called even if ReadAll panics.\nhttps://gobyexample.com/defer\nhttps://cloud.google.com/appengine/docs/standard/go111/googlecloudstorageclient/read-write-to-cloud-storage#reading_from_cloud_storage\n\nAlso: I just realised our implementation in Weetbix is missing this Close() call :) ... I better add it. Thanks.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e897d64_de91f1a4",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2f3120_976833a0",
       "range": {
         "startLine": 25,
         "startChar": 1,
@@ -236,6 +398,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6f3c69_9d6c0c80",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00e2c77b_5a09ccf0",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08f637db_3f8a74b5",
@@ -249,6 +435,24 @@
       "writtenOn": "2021-12-16T05:40:29Z",
       "side": 1,
       "message": "nit: Prefer to keep imports from the different top-level groups (golang standard library, infra/, cloud.google.com, google.golang.org/) together and separated with blank lines.\n\n```\nimport (\n  \"context\"\n  \"fmt\"\n  \"log\"\n  \"strings\"\n    ​\n ​\"cloud.google.com/go/bigquery\"\n ​\n ​\"google.golang.org/api/iterator\"\n\n ​\"infra/experimental/loganalysis/gcs\"\n);\n```",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d60a99_ac70a439",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f637db_3f8a74b5",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -293,6 +497,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c0abf6_0f505c28",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe6ba4a3_e802e271",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39480771_9500b854",
@@ -306,6 +534,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "Probably better to move this type out of the function to the top level.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3afb9b_f94d37a7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39480771_9500b854",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -356,6 +602,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d440e4fc_fcedd249",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9b0a3f_01e02bf5",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc99900_c65a1f36",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25963f70_49ca8eb4",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e0ed2c_491f989b",
@@ -379,6 +673,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f397f5_6fa00af9",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e0ed2c_491f989b",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf357809_5be57be7",
@@ -392,6 +710,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "don\u0027t comment on exactly what the code says.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5fe57c_f04f9a8f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf357809_5be57be7",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -466,6 +802,24 @@
         "endLine": 51,
         "endChar": 6
       },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581d5b45_71f73ef5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-20T01:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a1a6d77_8609e0af",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
