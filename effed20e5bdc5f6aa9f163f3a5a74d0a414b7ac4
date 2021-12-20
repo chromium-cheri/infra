@@ -194,6 +194,24 @@
       "parentUuid": "cf5337dd_207395f1",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a940df1_b4c20b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2021-12-20T18:03:53Z",
+      "side": 1,
+      "message": "Thank you, Brian! Turned out you are correct. Now I changed the command to \"make -j, make install\" and compile passed from chromium/src.",
+      "parentUuid": "0610180f_23eef3ea",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
