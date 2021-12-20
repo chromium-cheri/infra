@@ -159,6 +159,41 @@
       "parentUuid": "57060da6_68efbe19",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e969d99_250da228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-12-20T04:35:13Z",
+      "side": 1,
+      "message": "Par",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0610180f_23eef3ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-12-20T04:35:13Z",
+      "side": 1,
+      "message": "Partly answering my own question about libtool: we are using version 2.4.6, which is the newest release.\n\nIt could be that the Makefile isn\u0027t safe to execute with -j for parallelism, i.e. this is a race in the creation of the .lo file.\n\nI won\u0027t have access to a Mac to test on again until January, unfortunately.",
+      "parentUuid": "cf5337dd_207395f1",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
