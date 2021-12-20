@@ -16,6 +16,24 @@
       "message": "I wouldn\u0027t recommend landing this CL during prod-freeze period, unless there is a reason to do so. ",
       "revId": "821381dd9013af864572c8428e15680e6744f1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab35b6ff_48e6e4d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2021-12-20T19:50:28Z",
+      "side": 1,
+      "message": "Let\u0027s say that\n- there is a need to make and push an urgent patch during the freeze period, and\n- this CL somewhat breaks something unintentionally. This doesn\u0027t necessarily mean that this CL itself has a problem. It\u0027s possible that other apps are not ready to do right things.\n\nThen, this CL will make unnecessary reverts. It\u0027s the best to avoid landing code changes during freeze period (especially such a library that is shared among many apps, like this)",
+      "parentUuid": "8c38a3e1_a165a82d",
+      "revId": "821381dd9013af864572c8428e15680e6744f1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
