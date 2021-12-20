@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ccfdd5_4bc2e056",
+        "filename": "go/src/infra/experimental/loganalysis/gcs/gcs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-20T02:21:31Z",
+      "side": 1,
+      "message": "errors.Annotate works too.\n\nFYI, it would need to be:\nreturn nil, fmt.Errorf(\"failed to create client: %w\", err)\n\nand the return type would need to be adjusted as you have already done.",
+      "parentUuid": "6de96fc3_ff7a2d9b",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "159ae369_f110cdee",
