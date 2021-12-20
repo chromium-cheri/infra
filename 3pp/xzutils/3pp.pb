@@ -6,8 +6,11 @@ create {
       version: "5.2.4"
     }
     unpack_archive: true
+    cpe_base_address: "cpe:/a:iputils_project:iputils"
   }
-  build {}
+  build {
+  }
 }
-
-upload { pkg_prefix: "static_libs" }
+upload {
+  pkg_prefix: "static_libs"
+}
