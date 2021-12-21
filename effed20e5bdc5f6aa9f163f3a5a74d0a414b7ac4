@@ -230,6 +230,24 @@
       "parentUuid": "1a940df1_b4c20b8f",
       "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d216f79a_61a19a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-12-21T02:36:22Z",
+      "side": 1,
+      "message": "For mac, basically follow https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1263872#c25",
+      "parentUuid": "b057f5b4_d346d860",
+      "revId": "effed20e5bdc5f6aa9f163f3a5a74d0a414b7ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
