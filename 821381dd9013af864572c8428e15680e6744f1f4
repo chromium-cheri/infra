@@ -51,6 +51,24 @@
       "message": "Changing vote per Scott\u0027s comments and also see that there are some failures. Happy to revisit this after production is thawed and test failures investigated",
       "revId": "821381dd9013af864572c8428e15680e6744f1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb06665_63285a50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1434285
+      },
+      "writtenOn": "2021-12-21T21:16:39Z",
+      "side": 1,
+      "message": "I\u0027m currently looking into the test failures, it looks like a coverage issue but I\u0027m not sure yet. I\u0027ll investigate more after the production freeze is over",
+      "parentUuid": "b70c5af4_27185318",
+      "revId": "821381dd9013af864572c8428e15680e6744f1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
