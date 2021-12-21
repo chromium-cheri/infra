@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3ec278_72ec46b5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-21T06:20:20Z",
+      "side": 1,
+      "message": "these constants should begin with lower case, no need to export them.",
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b079865d_235ba626",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-21T06:20:20Z",
+      "side": 1,
+      "message": "Please format the query, this is not very readable.  You can paste it into pantheon and use the \"format query\" menu item to do it.",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 225
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac09492_b1ce40c7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-21T06:20:20Z",
+      "side": 1,
+      "message": "should be logsIterator",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc0b6ca_913f83b7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-21T06:20:20Z",
+      "side": 1,
+      "message": "optional: A cleaner approach might be to just have a function that creates the objectId string, and call gcs.ReadFileContents directly from main.\n\nThis eliminates a little bit of redundant error handling, but is otherwise equivalent.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 121
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
