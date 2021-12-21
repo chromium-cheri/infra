@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af9bfd1_173668a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T22:55:27Z",
+      "side": 1,
+      "message": "Thanks for point out the new changing points! I have fixed them again.",
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb3ec278_72ec46b5",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ab174e_9ed08ecb",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T22:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3ec278_72ec46b5",
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b079865d_235ba626",
@@ -31,6 +66,30 @@
       "writtenOn": "2021-12-21T06:20:20Z",
       "side": 1,
       "message": "Please format the query, this is not very readable.  You can paste it into pantheon and use the \"format query\" menu item to do it.",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 225
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d400080_b209ce8a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T22:55:27Z",
+      "side": 1,
+      "message": "I have reformatted them using pantheon and added extra indentation to them considering their position in the statement. Please tell me if the indentation has some other format problems.",
+      "parentUuid": "b079865d_235ba626",
       "range": {
         "startLine": 53,
         "startChar": 20,
@@ -66,6 +125,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "649a8e28_d836d3b5",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T22:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac09492_b1ce40c7",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8dc0b6ca_913f83b7",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 3
@@ -77,6 +160,30 @@
       "writtenOn": "2021-12-21T06:20:20Z",
       "side": 1,
       "message": "optional: A cleaner approach might be to just have a function that creates the objectId string, and call gcs.ReadFileContents directly from main.\n\nThis eliminates a little bit of redundant error handling, but is otherwise equivalent.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 121
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95322981_a4eba833",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T22:55:27Z",
+      "side": 1,
+      "message": "I agree with that! I have fixed this as well.",
+      "parentUuid": "8dc0b6ca_913f83b7",
       "range": {
         "startLine": 76,
         "startChar": 2,
