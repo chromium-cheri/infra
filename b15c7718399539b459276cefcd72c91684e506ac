@@ -22,6 +22,30 @@
       },
       "revId": "b15c7718399539b459276cefcd72c91684e506ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ea6e3b_62529058",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2021-12-21T03:44:05Z",
+      "side": 1,
+      "message": "Oh, that\u0027s not good. Yes let\u0027s revert this.",
+      "parentUuid": "45cb3efb_63474d91",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "b15c7718399539b459276cefcd72c91684e506ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
