@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5525128e_40b2a3f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "I have adjusted the codes based on all the current suggestions/requirements.",
+      "revId": "6e9a07630cd87b5cecb178fc50d53d5a6cdcd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb906a6_ba77431c",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-12-20T02:21:31Z",
       "side": 1,
       "message": "Better to read them into an array in this function and return the array.  Part of the point of breaking this into a separate function is to encapsulate the knowledge that it is using bigquery so that the caller does not need to know about it.\n\nThe only reason you would return a stream of results rather than pre-reading the results is if you were expecting a large number of results (say more than 100MB total data size).  Even in this case you would likely create your own stream class wrapping the bigquery iterator to keep the code isolated.",
+      "range": {
+        "startLine": 61,
+        "startChar": 65,
+        "endLine": 61,
+        "endChar": 85
+      },
+      "revId": "6e9a07630cd87b5cecb178fc50d53d5a6cdcd7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20292a2_0702b38b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb906a6_ba77431c",
       "range": {
         "startLine": 61,
         "startChar": 65,

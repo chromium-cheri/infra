@@ -492,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6a3a63_c14d89a8",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fffc8e5_ef7e49e8",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6ba4a3_e802e271",
@@ -767,6 +785,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf11923_4cb62b05",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bc6794_8026463f",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb018792_ac9dc6c1",
@@ -780,6 +816,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "To make this comment better would be explaining why, eg.\n\n// Only download logs for tast tests, i.e. test name is in the format tast.suite.TestCase",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d058b3_32b86e5e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb018792_ac9dc6c1",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -842,6 +896,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "744c69b5_2414d0f4",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Great point! Thanks for pointing it out.",
+      "parentUuid": "119fdbe5_4761185a",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d45733ac_21595f34",
@@ -855,6 +933,24 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "This comment isn\u0027t necessary.  Only comment when something is not clear about the code, usually why something is being done, not what is being done.\n\nIn this case // TODO(sykq): save log contents to file\nwould be a better comment.",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ffd63b_9baa2a67",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45733ac_21595f34",
       "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -899,6 +995,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc91ddcf_2fca0336",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed9b9bc_e3d315b9",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad04e5ea_c80056eb",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47ea24b_ba3b0502",
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2669d093_1ffa7b26",
@@ -912,6 +1050,30 @@
       "writtenOn": "2021-12-16T05:32:15Z",
       "side": 1,
       "message": "strimgs.TrimPrefix would be clearer here.  Also, you may want to learn about regular expressions (regexp in Go).",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "6ecd8ba1de709c16b94c984712a004bb6605003b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e8307d_6567bc32",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-21T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2669d093_1ffa7b26",
       "range": {
         "startLine": 54,
         "startChar": 12,
