@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cd345f_2c10d844",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-21T21:48:36Z",
+      "side": 1,
+      "message": "Since the behavior of the unmarshal function will take an empty localDutState struct into a struct with the default value, this added test will be testing empty value\u0027s marshal and unmarshal.",
+      "parentUuid": "d9353294_c531765d",
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d866c218_3a0e4400",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a96923d_869b0360",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-21T21:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d866c218_3a0e4400",
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b7e120_95e38ea7",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-12-21T03:09:57Z",
       "side": 1,
       "message": "please set only if value was found.",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 46
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6434cccb_8230fee3",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-21T21:48:36Z",
+      "side": 1,
+      "message": "This part, I am using the default behvior of the golang\u0027s map key indexing, if there is no key found, the crosVersion as well as the jobRepoURL will both become empty string \"\", then update the dut.ProvisionedInfo with empty string.",
+      "parentUuid": "62b7e120_95e38ea7",
       "range": {
         "startLine": 349,
         "startChar": 1,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b62f53_5147a0e4",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-21T21:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768bef82_feb0d75d",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 44
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9890ade4_b1e7bdbc",
@@ -94,6 +178,30 @@
       "writtenOn": "2021-12-21T03:09:57Z",
       "side": 1,
       "message": "can we create function localinfo.UpdateProvisionInfo(dut) so it will accept the DUT and read required info from the DUT.\n\noption 2:\nlocalinfo.UpdateProvisionInfo(dut.name, dut.ProvisionedInfo) so the data provided sepaarted.",
+      "range": {
+        "startLine": 428,
+        "startChar": 25,
+        "endLine": 428,
+        "endChar": 34
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f934c9_1e46753d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2021-12-21T21:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9890ade4_b1e7bdbc",
       "range": {
         "startLine": 428,
         "startChar": 25,
