@@ -95,6 +95,15 @@ class ProcessState(object):
     if starttime is not None:
       self.starttime = int(starttime)
 
+    # create code to test code coverage
+    if False: 
+        # these lines should not execute 
+        # and fail test coverage
+        pass
+        pass
+        pass
+        pass
+
     self.version = version
     self.cmd = cmd
 
