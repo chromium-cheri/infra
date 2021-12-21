@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9353294_c531765d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/localinfo/state_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-21T03:09:57Z",
+      "side": 1,
+      "message": "please add one test for marshal and unmarshal the nil",
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d866c218_3a0e4400",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-21T03:09:57Z",
+      "side": 1,
+      "message": "maybe it is good to extract it as small function and call it here so the function will be smaller for reading.\n\nor we can create function \n```\ndut.ProvisionInfo \u003d localinfo.ReadProvisionInfo(dut.Name)\nlog.Debug(ctx, \"get dut: loaded provision info %s\", dut.ProvisionInfo)\n```",
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b7e120_95e38ea7",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-21T03:09:57Z",
+      "side": 1,
+      "message": "please set only if value was found.",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 46
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768bef82_feb0d75d",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-21T03:09:57Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 44
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9890ade4_b1e7bdbc",
+        "filename": "go/src/infra/cros/recovery/internal/localtlw/tlwclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-21T03:09:57Z",
+      "side": 1,
+      "message": "can we create function localinfo.UpdateProvisionInfo(dut) so it will accept the DUT and read required info from the DUT.\n\noption 2:\nlocalinfo.UpdateProvisionInfo(dut.name, dut.ProvisionedInfo) so the data provided sepaarted.",
+      "range": {
+        "startLine": 428,
+        "startChar": 25,
+        "endLine": 428,
+        "endChar": 34
+      },
+      "revId": "6b66a0fb0ffd1f4c28791ba0e745e52609653812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
