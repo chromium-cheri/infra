@@ -16,6 +16,29 @@
       "message": "All, please help review so it can be submitted soon. Thanks",
       "revId": "bbafb506b261662b07da0b98efe7863e7eafb7c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e1b0a8_94713791",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-22T22:25:26Z",
+      "side": 1,
+      "message": "nit: can we add details what is EE here to avoid confusion?",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 20
+      },
+      "revId": "bbafb506b261662b07da0b98efe7863e7eafb7c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
