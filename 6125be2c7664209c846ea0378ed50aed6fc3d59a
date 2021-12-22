@@ -33,6 +33,24 @@
       "message": "we need check if mainDevice is not empty here of inside MainServoDevice",
       "revId": "6125be2c7664209c846ea0378ed50aed6fc3d59a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cfee9c_d2cdc8e7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-22T07:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d68d9b_ab8ab0b2",
+      "revId": "6125be2c7664209c846ea0378ed50aed6fc3d59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
