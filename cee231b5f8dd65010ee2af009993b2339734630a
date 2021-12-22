@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3f4baa_c4d6390d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T23:56:53Z",
+      "side": 1,
+      "message": "Originally I had a larger change that also removed MockPatchMixin, but encountered a bunch of Buildbucket test failures. To be left as an exercise for future us.",
+      "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
