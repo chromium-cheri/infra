@@ -16,6 +16,24 @@
       "message": "Originally I had a larger change that also removed MockPatchMixin, but encountered a bunch of Buildbucket test failures. To be left as an exercise for future us.",
       "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c6a8ef_c5900f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-12-22T23:58:01Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8827113238245540945/+/u/python_tests/stdout",
+      "parentUuid": "1c3f4baa_c4d6390d",
+      "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
