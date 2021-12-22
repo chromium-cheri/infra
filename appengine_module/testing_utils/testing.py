@@ -7,6 +7,7 @@ import collections
 import mock
 import six
 import time
+import unittest
 
 if six.PY2:
   # appengine sdk is supposed to be on the path.
@@ -21,45 +22,9 @@ from google.appengine.ext import ndb
 from google.appengine.ext import testbed
 
 import webtest
-from testing_support import auto_stub
 
 
-class MockPatchMixin(object):  # pragma: no cover
-  """Adds patch method that can uses mock.patch and stops it in tearDown."""
-
-  _saved_patchers = None
-
-  def add_patcher(self, patcher):
-    """Remembers |patcher| to stop it in tearDown."""
-    self._saved_patchers = self._saved_patchers or []
-    self._saved_patchers.append(patcher)
-
-  def patch(self, *mock_patch_args, **mock_patch_kwargs):
-    """Calls mock.patch, starts the returned patcher and stops it in tearDown.
-
-    Returns:
-      The mock returned by patch.start().
-
-    Example of usage:
-      class MyTest(unittest.TestCase, MockPatchMixin):
-        def setUp(self):
-          foo = self.patch('module.foo')
-          foo.return_value = 'bar'
-    """
-    patcher = mock.patch(*mock_patch_args, **mock_patch_kwargs)
-    mocked = patcher.start()
-    self.add_patcher(patcher)
-    return mocked
-
-  def tearDown(self):
-    """Stop patchers."""
-    if self._saved_patchers:
-      for p in self._saved_patchers:
-        p.stop()
-      self._saved_patchers = None
-
-
-class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
+class AppengineTestCase(unittest.TestCase):  # pragma: no cover
   """Base class for Appengine test cases.
 
   Must set app_module to use self.test_app.
@@ -102,11 +67,16 @@ class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
     self.taskqueue_stub = self.testbed.get_stub(testbed.TASKQUEUE_SERVICE_NAME)
 
   def tearDown(self):
-    try:
-      self.testbed.deactivate()
-    finally:
-      MockPatchMixin.tearDown(self)
-      auto_stub.TestCase.tearDown(self)
+    mock.patch.stopall()
+    self.testbed.deactivate()
+
+  def mock(self, *args, **kwargs):
+    # For backwards compatibility with auto_stub.AutoStubMixIn.
+    mock.patch.object(*args, **kwargs).start()
+
+  def patch(self, *args, **kwargs):
+    # For backwards compatibility with MockPatchMixin.
+    mock.patch(*args, **kwargs).start()
 
   @property
   def test_app(self):
@@ -126,8 +96,8 @@ class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
     Args:
       now: instance of datetime.datetime.
     """
-    self.mock(ndb.DateTimeProperty, '_now', lambda _: now)
-    self.mock(ndb.DateProperty, '_now', lambda _: now.date())
+    mock.patch.object(ndb.DateTimeProperty, '_now', lambda _: now)
+    mock.patch.object(ndb.DateProperty, '_now', lambda _: now.date())
 
   def mock_current_user(self, user_id='', user_email='', is_admin=False):
     # dev_appserver hack.
@@ -138,8 +108,8 @@ class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
       overwrite=True)
 
   def mock_endpoints_user(self, user_id='', is_admin=False):
-    self.mock(endpoints, 'get_current_user', lambda: user_id)
-    self.mock(oauth, 'is_current_user_admin', lambda _: is_admin)
+    mock.patch.object(endpoints, 'get_current_user', lambda: user_id)
+    mock.patch.object(oauth, 'is_current_user_admin', lambda _: is_admin)
 
 
   @contextmanager
@@ -163,10 +133,10 @@ class AppengineTestCase(auto_stub.TestCase, MockPatchMixin):  # pragma: no cover
 
     url_handlers = UrlHandlers()
     yield url_handlers
-    self.mock(urlfetch, 'fetch', url_handlers.handle_url)
+    mock.patch.object(urlfetch, 'fetch', url_handlers.handle_url)
 
   def mock_sleep(self):
-    self.mock(time, 'sleep', lambda _: None)
+    mock.patch.object(time, 'sleep', lambda _: None)
 
   def execute_queued_tasks(self):
     responses = []
