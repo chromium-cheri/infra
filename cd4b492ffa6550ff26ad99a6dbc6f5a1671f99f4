@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70db61dc_2f544c2d",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-22T03:37:36Z",
+      "side": 1,
+      "message": "looks good to me",
+      "parentUuid": "9d400080_b209ce8a",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 225
+      },
+      "revId": "cd4b492ffa6550ff26ad99a6dbc6f5a1671f99f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ac09492_b1ce40c7",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18835478_a8a8f069",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-22T03:37:36Z",
+      "side": 1,
+      "message": "optional: you can just return this directly, no need to assign to a variable here\n\nreturn strings.TrimPrefix(...",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "fbfd12dcee1b5bb0fe7d942441111e9908dc4c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
