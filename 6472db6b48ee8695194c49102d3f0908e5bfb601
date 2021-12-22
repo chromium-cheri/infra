@@ -16,6 +16,46 @@
       "message": "Otabek, I have addressed the review comment. \n\nI have re-organized the code in the new patch. Can you kindly have a look before I submit this CL? ",
       "revId": "6472db6b48ee8695194c49102d3f0908e5bfb601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c776b424_c579bb64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-22T17:35:59Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "6472db6b48ee8695194c49102d3f0908e5bfb601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5917034_abadba62",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servod_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-22T17:35:59Z",
+      "side": 1,
+      "message": "the set in python doing 2 steps set and then check if set succeed. please verify that value from set succeed. another option to create ServodCallSetVerify which will do them both with retry.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 11
+      },
+      "revId": "6472db6b48ee8695194c49102d3f0908e5bfb601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
