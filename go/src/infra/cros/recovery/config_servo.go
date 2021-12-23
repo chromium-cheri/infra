@@ -14,21 +14,7 @@ const servoRepairPlanBody = `
 	"lock_labstation",
 	"has_enough_disk_space",
 	"servo_components_check",
-	"servo_fw_need_update",
-	"servo_host_servod_init",
-	"servod_echo",
-	"servod_get_serialname",
-	"servod_servo_pd",
-	"servod_read_servo_type",
-	"servo_cr50_checks",
-	"servo_connection_pins",
-	"servo_ppdut5",
-	"servod_set_main_device",
-	"servo_ec_check",
-	"servo_testlab_enabled",
-	"servo_detect_usbkey",
-	"servo_servod_echo_host",
-	"update_servo_type_label"
+	"servo_fw_need_update"
 ],
 "actions": {
 	"servo_host_servod_restart": {
@@ -205,6 +191,9 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_not_servo_v3"
 		],
+		"exec_timeout": {
+			"seconds": 600
+		},
 		"recovery_actions": [
 			"servo_fw_update"
 		]
@@ -431,10 +420,16 @@ const servoRepairPlanBody = `
 			"if fail allow run force update"
 		],
 		"exec_extra_args": [
-			"try:3",
-			"use_force"
+			"try_attempt_count:3", 
+			"try_force_update_after_fail:true", 
+			"force_update:false", 
+			"ignore_version:false"
+
 		],
-		"exec_name":"sample_pass"
+		"exec_timeout": {
+			"seconds": 600
+		},
+		"exec_name":"servo_update_servo_firmware"
 	},
 	"servo_warm_reset_supported": {
 		"exec_extra_args": [

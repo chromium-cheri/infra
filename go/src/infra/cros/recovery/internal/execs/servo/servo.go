@@ -69,3 +69,13 @@ func GetServoType(ctx context.Context, args *execs.RunArgs) (string, error) {
 	}
 	return servoType, nil
 }
+
+// UseServodContainer checks if the servohost is using servod container.
+func UseServodContainer(ctx context.Context, args *execs.RunArgs) bool {
+	servodContainerName := args.DUT.ServoHost.ContainerName
+	if servodContainerName == "" {
+		return false
+	}
+	log.Info(ctx, "Servo uses servod container with the name: %s", servodContainerName)
+	return true
+}

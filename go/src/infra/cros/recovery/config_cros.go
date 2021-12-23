@@ -17,26 +17,6 @@ func CrosRepairConfig() io.Reader {
 			body:      servoRepairPlanBody,
 			allowFail: true,
 		},
-		{
-			name:      "cros",
-			body:      crosRepairPlanBody,
-			allowFail: false,
-		},
-		{
-			name:      "chameleon",
-			body:      chameleonPlanBody,
-			allowFail: true,
-		},
-		{
-			name:      "bluetooth_peer",
-			body:      btpeerRepairPlanBody,
-			allowFail: true,
-		},
-		{
-			name:      "close",
-			body:      crosClosePlanBody,
-			allowFail: true,
-		},
 	}))
 }
 
