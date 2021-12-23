@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85650b94_61590d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-12-23T20:04:11Z",
+      "side": 1,
+      "message": "PTAL, this is step 1 of removing Docker from Monorail, after this CL we can run cloud-tasks-emulator without Docker. ",
+      "revId": "b005868a0f7cb3aa4cf3b0e5a58cfb9c4c7e2c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
