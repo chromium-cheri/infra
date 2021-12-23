@@ -8,51 +8,48 @@ const servoRepairPlanBody = `
 "critical_actions": [
 	"servo_host_info",
 	"servod_info",
-	"create_host",
+	"init_docker_host",
 	"cros_ssh",
 	"servo_v3_uptime",
 	"lock_labstation",
 	"has_enough_disk_space",
-	"servo_components_check",
+	"servo_root_check",
+	"servo_topology",
+	"servo_host_servod_stop",
 	"servo_fw_need_update",
-	"servo_host_servod_init",
-	"servod_echo",
+	"servo_host_servod_start",
+	"servo_servod_echo_host",
 	"servod_get_serialname",
-	"servod_servo_pd",
-	"servod_read_servo_type",
-	"servo_cr50_checks",
 	"servo_connection_pins",
-	"servo_ppdut5",
-	"servod_set_main_device",
+	"servo_dut_detected",
+	"servod_servo_pd",
+	"servo_cr50_checks",
+	"dut_controller_missing_fault",
+	"servo_cr50_console",
 	"servo_ec_check",
+	"servod_set_main_device",
+	"init_dut_for_servo",
 	"servo_testlab_enabled",
 	"servo_detect_usbkey",
-	"servo_servod_echo_host",
 	"update_servo_type_label"
 ],
 "actions": {
-	"servo_host_servod_restart": {
+	"servo_host_servod_start": {
 		"exec_timeout": {
 			"seconds": 120
-		}
-	},
-	"servo_host_servod_init": {
-		"exec_timeout": {
-			"seconds": 120
-		}
+		},
+		"exec_name": "servo_host_servod_init"
 	},
 	"servo_host_info": {
-		"dependencies" : [
-			"dut_has_name"
-		],
-		"exec_name":"sample_pass"
+		"exec_name":"dut_has_name"
 	},
 	"servod_info": {
+		"docs" : ["Verify thagt we have servo port and have servo serial readable (only for non-servo-v3)."]
 		"exec_name":"sample_pass"
 	},
-	"create_host": {
+	"init_docker_host": {
 		"docs": [
-			"Only to create docker"
+			"Only to create docker", "need close docker host, nad add to cros plan, assign to otabek"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -93,7 +90,7 @@ const servoRepairPlanBody = `
 		"conditions": [
 			"is_labstation"
 		],
-		"exec_name":"sample_pass"
+		"exec_name":"cros_create_servo_in_use"
 	},
 	"has_enough_disk_space": {
 		"docs":[
@@ -131,17 +128,15 @@ const servoRepairPlanBody = `
 	},
 	"is_not_container": {
 		"conditions": [
-			"is_servo_v3",
-			"is_labstation"
+			"is_container"
 		],
 		"exec_name":"sample_fail"
 	},
-	"servo_components_check": {
+	"servo_root_check": {
 		"dependencies": [
 			"cros_ssh",
-			"root_present_servo_v3",
-			"servo_v4_root_present",
-			"servo_topology"
+			"servo_v3_root_present",
+			"servo_v4_root_present"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -184,7 +179,8 @@ const servoRepairPlanBody = `
 		],
 		"allow_fail_after_recovery": true
 	},
-	"root_present_servo_v3": {
+	"servo_v3_root_present": {
+<<vkjoshi todo>>
 		"dependencies": [
 			"cros_ssh"
 		],
@@ -213,7 +209,7 @@ const servoRepairPlanBody = `
 		"docs":[
 			"run command from xmlrpc"
 		],
-		"exec_name":"sample_pass"
+		"exec_name":"servod_echo"
 	},
 	"servo_get_ppdut5_mv": {
 		"exec_extra_args": [
@@ -251,8 +247,7 @@ const servoRepairPlanBody = `
 		],
 		"dependencies": [
 			"servo_cr50_low_sbu",
-			"servo_cr50_enumerated",
-			"servo_cr50_console"
+			"servo_cr50_enumerated"
 		],
 		"exec_name":"sample_pass"
 	},
@@ -276,14 +271,15 @@ const servoRepairPlanBody = `
 		],
 		"conditions": [
 			"is_not_servo_v3",
-			"servo_type_c",
+			"servo_v4_type_c",
 			"servo_is_sbu_voltage_issue"
 		],
 		"exec_name":"sample_fail"
 	},
 	"servo_cr50_console": {
 		"conditions": [
-			"is_not_servo_v3"
+			"is_not_servo_v3",
+			"<<servo type has ccd_cr50>> --> create a new action about this."
 		],
 		"dependencies": [
 			"servod_dut_controller"
@@ -309,7 +305,8 @@ const servoRepairPlanBody = `
 	},
 	"servo_connection_pins": {
 		"conditions": [
-			"is_not_servo_v3"
+			"is_servo_v3",
+			"is_servo_v4_type_a"
 		],
 		"dependencies": [
 			"servo_cold_reset_pin",
@@ -341,7 +338,7 @@ const servoRepairPlanBody = `
 		"exec_name":"servo_check_servod_control",
 		"allow_fail_after_recovery": true
 	},
-	"servo_ppdut5": {
+	"servo_dut_detected": {
 		"conditions": [
 			"is_not_servo_v3",
 			"servo_v4_type_a"
@@ -362,6 +359,7 @@ const servoRepairPlanBody = `
 		"exec_name":"sample_pass"
 	},
 	"servo_ec_console": {
+<like cr50 consol>>
 		"conditions": [
 			"is_not_servo_v3",
 			"dut_has_cros_ec"
@@ -398,7 +396,7 @@ const servoRepairPlanBody = `
 			"seconds":7300
 		}
 	},
-	"servo_type_c": {
+	"servo_v4_type_c": {
 		"exec_name":"sample_pass"
 	},
 	"servo_lid_open": {
@@ -444,6 +442,7 @@ const servoRepairPlanBody = `
 	},
 	"servo_warm_reset_pin": {
 		"conditions": [
+<<drop thsi condition, . If type c has warm reset, we can drop this condition.>>
 			"servo_warm_reset_supported"
 		],
 		"exec_extra_args": [
@@ -455,9 +454,6 @@ const servoRepairPlanBody = `
 	"dut_has_cros_ec": {
 		"exec_name":"sample_pass"
 	},
-	"reboot":{
-		"exec_name":"sample_pass"
-	},
 	"servo_cold_reset_pin": {
 		"exec_extra_args": [
 			"command:cold_reset",
@@ -465,24 +461,24 @@ const servoRepairPlanBody = `
 		],
 		"exec_name":"servo_check_servod_control"
 	},
-	"servod_read_servo_type": {
-		"exec_name":"sample_pass"
-	},
-	"servod_restart_dut": {
-		"exec_name":"sample_pass"
-	},
 	"servo_servod_echo_host": {
+		"docs": ["Explain where it is being used etc"],
 		"exec_timeout": {
 			"seconds": 30
 		}
-	},
-	"servod_echo": {
-		"dependencies" : ["servo_servod_echo_host"]
 	},
 	"update_servo_type_label":{
 		"docs":[
 			"Update the servo type label for the DUT info."
 		],
 		"exec_name":"servo_update_servo_type_label"
+	},
+	"dut_controller_missing_fault":{
+		"docs": ["Added in the meeting with Otabek, expect t obe off, it is bad t obe ond"]
+		"exec_name":"sample_pass"
+	},
+	"init_dut_for_servo":{
+		"docs" : ["https://source.corp.google.com/chromeos_public/src/third_party/labpack/files/server/hosts/servo_host.py;l=263"]
+		"exec_name":"sample_pass"
 	}
 }`
