@@ -34,6 +34,23 @@
       "parentUuid": "1c3f4baa_c4d6390d",
       "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9430a32a_d4d4956d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2021-12-23T22:18:10Z",
+      "side": 1,
+      "message": "1. It appears to come from https://chromium.googlesource.com/infra/testing/testing_support and it is unrelated to depot_tools change, i.e. nothing will break. But I acknowledge the desire not do depend on it in vpython spec.\n\n2. There\u0027s a lot more usage: https://source.chromium.org/search?q\u003d%22from%20testing_support%20import%20auto_stub%22\u0026sq\u003d\u0026ss\u003dchromium. It would be nice to get rid of it everywhere...",
+      "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
