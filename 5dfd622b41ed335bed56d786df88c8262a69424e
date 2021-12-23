@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba78b2e_25461b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2021-12-23T20:53:24Z",
+      "side": 1,
+      "message": "Otabek, this the commit for the changes to config_servo.go that we made together in the previous meeting.\n\nI thought it will be good to have this as the reference for reviewing further CLs about servo. ",
+      "revId": "5dfd622b41ed335bed56d786df88c8262a69424e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
