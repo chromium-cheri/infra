@@ -6,6 +6,7 @@ package recovery
 
 const servoRepairPlanBody = `
 "critical_actions": [
+	"servo_fw_update",
 	"servo_host_info",
 	"servod_info",
 	"create_host",
@@ -207,7 +208,8 @@ const servoRepairPlanBody = `
 		],
 		"recovery_actions": [
 			"servo_fw_update"
-		]
+		],
+		"exec_name":"sample_fail"
 	},
 	"servod_get_serialname": {
 		"docs":[
@@ -431,10 +433,16 @@ const servoRepairPlanBody = `
 			"if fail allow run force update"
 		],
 		"exec_extra_args": [
-			"try:3",
-			"use_force"
+			"try_attempt_count:3", 
+			"try_force_update_after_fail:true", 
+			"force_update:false", 
+			"ignore_version:false"
+
 		],
-		"exec_name":"sample_pass"
+		"exec_timeout": {
+			"seconds": 100000120
+		},
+		"exec_name":"servo_update_servo_firmware"
 	},
 	"servo_warm_reset_supported": {
 		"exec_extra_args": [

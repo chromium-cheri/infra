@@ -540,6 +540,31 @@ func servoServodOldLogsCleanupExec(ctx context.Context, args *execs.RunArgs, act
 	return nil
 }
 
+// servoUpdateServoFirmwareExec will update all the servo devices' firmware based on the condition specified by the actionArgs
+//
+// @params try_attempt_count:  Count of attempts to update servo. For force option the count attempts is always 1 (one).
+// @params try_force_update_after_fail:   Try force force option if fail to update in normal mode.
+// @params force_update:       Run updater with force option. Override try_force_update option.
+// @params ignore_version:     Do not check the version on the device.
+//
+// @params: actionArgs should be in the format of:
+// ["try_attempt_count:3", "try_force_update_after_fail:true", "force_update:false", "ignore_version:false"]
+func servoUpdateServoFirmwareExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	fwUpdateMap := execs.ParseActionArgs(ctx, actionArgs, execs.DefaultSplitter)
+	tryAttemptCount := fwUpdateMap.AsInt(ctx, "try_attempt_count")
+	tryForceUpdateAfterFail := fwUpdateMap.AsBool(ctx, "try_force_update_after_fail")
+	forceUpdate := fwUpdateMap.AsBool(ctx, "force_update")
+	ignoreVersion := fwUpdateMap.AsBool(ctx, "ignore_version")
+	// if err := args.Access.StopServod(ctx, args.DUT.Name); err != nil {
+	// 	return errors.Annotate(err, "servo update servo firmware").Err()
+	// }
+	failBoards := failedFwUpdateBoards(ctx, args, tryAttemptCount, tryForceUpdateAfterFail, forceUpdate, ignoreVersion)
+	if len(failBoards) != 0 {
+		return errors.Reason("servo update servo firmware: %d servo devices fails the update process", len(failBoards)).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -557,4 +582,5 @@ func init() {
 	execs.Register("servo_uses_servod_container", servoUsesServodContainerExec)
 	execs.Register("servo_labstation_disk_cleanup", servoLabstationDiskCleanUpExec)
 	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
+	execs.Register("servo_update_servo_firmware", servoUpdateServoFirmwareExec)
 }
