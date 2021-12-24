@@ -33,6 +33,24 @@
       "message": "Please include a README.monorail following this approximate format:\nhttps://chromium.googlesource.com/chromium/src/+/HEAD/third_party/README.chromium.template",
       "revId": "b005868a0f7cb3aa4cf3b0e5a58cfb9c4c7e2c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e0ce33_239b7c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2021-12-24T00:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54c38ec8_44a3d800",
+      "revId": "b005868a0f7cb3aa4cf3b0e5a58cfb9c4c7e2c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
