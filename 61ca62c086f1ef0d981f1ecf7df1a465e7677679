@@ -277,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee09c7f4_d1c7dc02",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T03:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08455ab_586879d8",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "258bb958_4191bc1e",

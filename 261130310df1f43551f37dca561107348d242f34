@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa1b1c9_b62aae79",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T03:52:58Z",
+      "side": 1,
+      "message": "I have include a table to describe how files and directories are setup for the container. Please take a look if it is ok. Thanks.",
+      "parentUuid": "89ac4279_5dbd8b66",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a43bd1_69a9793f",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f61aab8_31247475",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T03:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a43bd1_69a9793f",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd7da391_8be60a6f",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-12-24T02:16:49Z",
       "side": 1,
       "message": "nit: not sure if I understand it right. i think you running cros-test-finder here as all preparation to run conatiner and test-finder is internal/tasks/testfinder.go? if not please ignore my comment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49589e66_76358c3d",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T03:52:58Z",
+      "side": 1,
+      "message": "I think I understand what you meant. I split \"run test-finder\" to \"prepare to run test finder\", \"run test finder\" and \"process test finder result\". Hope it is ok now.",
+      "parentUuid": "dd7da391_8be60a6f",
       "range": {
         "startLine": 34,
         "startChar": 40,
