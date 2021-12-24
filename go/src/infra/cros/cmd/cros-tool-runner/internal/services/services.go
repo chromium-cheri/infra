@@ -95,9 +95,6 @@ func RunProvisionCLI(ctx context.Context, image *build_api.ContainerImageInfo, n
 
 // RunTestCLI pulls and runs cros-test as CLI.
 func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, inputFileName, crosTestDir, resultDir string) error {
-	// Create directory to provide input files and collect output files.
-	// The directory will also has logs of the provisioning.
-	// Path on the drone where service put the logs by default.
 	p, err := createImagePath(image)
 	if err != nil {
 		return errors.Annotate(err, "failed to create image for cros-test").Err()
@@ -115,6 +112,30 @@ func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networ
 		Volumes: []string{
 			fmt.Sprintf("%s:%s", crosTestDir, "/tmp/test/cros-test"),
 			fmt.Sprintf("%s:%s", resultDir, "/tmp/test/results"),
+		},
+		Detach:  false,
+		Network: networkName,
+	}
+	_, err = startService(ctx, d)
+	return err
+}
+
+// RunTestFinderCLI pulls and runs cros-test-finder as CLI.
+func RunTestFinderCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, crosTestFinderDir string) error {
+	p, err := createImagePath(image)
+	if err != nil {
+		return errors.Annotate(err, "failed to create image for cros-test-finder").Err()
+	}
+	d := &docker.Docker{
+		Name:               fmt.Sprintf(crosTestContainerNameTemplate, os.Getpid(), time.Now().Unix()),
+		RequestedImageName: p,
+		// Fallback version used in case when main image fail to pull.
+		FallbackImageName: "gcr.io/chromeos-bot/cros-test-finder:fallback",
+		ExecCommand: []string{
+			"cros-test-finder",
+		},
+		Volumes: []string{
+			fmt.Sprintf("%s:%s", crosTestFinderDir, "/tmp/test/cros-test-finder"),
 		},
 		Detach:  false,
 		Network: networkName,
