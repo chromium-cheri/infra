@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d7731d_c12acb9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "sentance need to start from upper case",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfa5ca0_4ccb7525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "`recovery: Add common func to check if container used as servo-host`",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9f34ab_6992ac63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "se use ",
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d6fa07_78d67463",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "IsContainerizedServoHost? as result is bool and that is not only servod",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6a4b63_a847f807",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "please use debug level",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d6f8a4_55f7be9c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T00:17:56Z",
+      "side": 1,
+      "message": "can i ask to create separate CL to extract all execs like is_servo_v4, is_labstaion,is_conatiner to separate file.",
+      "range": {
+        "startLine": 556,
+        "startChar": 17,
+        "endLine": 556,
+        "endChar": 41
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
