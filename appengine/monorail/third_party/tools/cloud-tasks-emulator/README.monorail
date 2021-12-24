@@ -1,0 +1,13 @@
+Name: Cloud Tasks Emulator
+Short Name: cloud-tasks-emulator
+URL: https://github.com/aertje/cloud-tasks-emulator
+Version: v1.1.1
+Date: December 23, 2021
+Revision: 893b743cb58294ec05c528ae7479483d9184a97b
+License: MIT
+License File: LICENSE
+Security Critical: No, not shipped to prod
+Description:
+Used to emulate Cloud Tasks for local development.
+Local Modifications:
+None
