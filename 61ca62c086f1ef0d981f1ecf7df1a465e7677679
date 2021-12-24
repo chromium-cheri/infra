@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc33b64f_eaecca87",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Oh, sorry about it. :-)",
+      "parentUuid": "8a6fefb5_08503f7e",
+      "range": {
+        "startLine": 129,
+        "startChar": 44,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5cbbc4_2b4b51e9",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-24T00:09:30Z",
       "side": 1,
       "message": "please correct messages",
+      "range": {
+        "startLine": 133,
+        "startChar": 63,
+        "endLine": 133,
+        "endChar": 67
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896ebf6a_2dd87bc1",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5cbbc4_2b4b51e9",
       "range": {
         "startLine": 133,
         "startChar": 63,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9bcca7_fc066c69",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f698065a_998899d9",
+      "range": {
+        "startLine": 139,
+        "startChar": 47,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de770966_9c407d00",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-12-24T00:09:30Z",
       "side": 1,
       "message": "the command is test-finder why method name is reverse? maybe call it TestFinder?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2667e111_ea8f1528",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de770966_9c407d00",
       "range": {
         "startLine": 42,
         "startChar": 5,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a977c5_7783dac7",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Please see if the latest description is sufficient. Thanks.",
+      "parentUuid": "fffeec9a_177f865b",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "258bb958_4191bc1e",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-12-24T00:09:30Z",
       "side": 1,
       "message": "test-finder?",
+      "range": {
+        "startLine": 66,
+        "startChar": 32,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df59442f_4d6f70eb",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "258bb958_4191bc1e",
       "range": {
         "startLine": 66,
         "startChar": 32,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bec2dc_dff62dd8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e143bf6d_97c96a8a",
+      "range": {
+        "startLine": 91,
+        "startChar": 58,
+        "endLine": 91,
+        "endChar": 74
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d338041_a578e6c6",
@@ -202,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62442467_b7f03e13",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d338041_a578e6c6",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166460a4_1aeaa65a",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-12-24T00:09:30Z",
       "side": 1,
       "message": "please use const",
+      "range": {
+        "startLine": 34,
+        "startChar": 45,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61c92d2_881ec725",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2021-12-24T00:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166460a4_1aeaa65a",
       "range": {
         "startLine": 34,
         "startChar": 45,
