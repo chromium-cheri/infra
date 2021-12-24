@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f08455ab_586879d8",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T02:16:49Z",
+      "side": 1,
+      "message": "Nit: that is good. maybe move it close to the testFinderDesc or bring testFinderDesc here? so both descriptions will stay close?",
+      "parentUuid": "25a977c5_7783dac7",
+      "range": {
+        "startLine": 46,
+        "startChar": 14,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "61ca62c086f1ef0d981f1ecf7df1a465e7677679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "258bb958_4191bc1e",
         "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/tasks/testfinder.go",
         "patchSetId": 1

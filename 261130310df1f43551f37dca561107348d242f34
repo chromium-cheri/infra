@@ -16,6 +16,92 @@
       "message": "Feedback has been addressed. Please review. Thanks.",
       "revId": "261130310df1f43551f37dca561107348d242f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd09bac_88a50817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T02:16:49Z",
+      "side": 1,
+      "message": "LGTM % commnents",
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ac4279_5dbd8b66",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/services/services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T02:16:49Z",
+      "side": 1,
+      "message": "nit: can we add comment to tell that params is not provided as we use default values and mount the volume to address all default paths. Asking as could not get it till i read all the code of how we build the container and what we expecting",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a43bd1_69a9793f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T02:16:49Z",
+      "side": 1,
+      "message": "nit: I honestly though to have thei cons public here and then use it in internal/tasks/testfinder.go file so there are will be no diffs usage. if not please ignore the comment.",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7da391_8be60a6f",
+        "filename": "go/src/infra/cros/cmd/cros-tool-runner/internal/testfinder/testfinder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2021-12-24T02:16:49Z",
+      "side": 1,
+      "message": "nit: not sure if I understand it right. i think you running cros-test-finder here as all preparation to run conatiner and test-finder is internal/tasks/testfinder.go? if not please ignore my comment.",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "261130310df1f43551f37dca561107348d242f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
