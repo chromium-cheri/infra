@@ -16,6 +16,144 @@
       "message": "I have fixed to return function results directly - I will do that in the future.",
       "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b199b9_48ab2034",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "nit: this is a bit hard to follow. What about simplifying it to:\ndescribes the location of a test result\u0027s logs. (?)\nor\nsummarises a test result obtained from Stainless.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3854106a_84ca4087",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n// LogsURL is the path to the test\u0027s logs in the Google Cloud Storage test logs bucket. For example, ...\n\n(In general, all exported members should have a comment.)",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1d0657_1e8ef487",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n// Test is the name of the test that was run. For example, ...\n\n(In general, all exported members should have a comment.)",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461a2615_252e4570",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "nit: logsURL?",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042b4df2_f1862a52",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "tiny nit: trailing whitespace (delete)",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd767f36_454a8e67",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-28T22:23:19Z",
+      "side": 1,
+      "message": "nit: \u0027ID\u0027 should be capitalised.\ngo/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
