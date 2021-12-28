@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f14553_d09d5753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "I fixed (almost all) the comments and left some tiny questions.",
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b199b9_48ab2034",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-12-28T22:23:19Z",
       "side": 1,
       "message": "nit: this is a bit hard to follow. What about simplifying it to:\ndescribes the location of a test result\u0027s logs. (?)\nor\nsummarises a test result obtained from Stainless.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e497cb1e_7fc145dd",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "I have changed it to \"summarises all necessary information of a test result\u0027s logs\".",
+      "parentUuid": "a2b199b9_48ab2034",
       "range": {
         "startLine": 22,
         "startChar": 12,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc15024_d9f7ee53",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3854106a_84ca4087",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1d0657_1e8ef487",
@@ -94,6 +159,30 @@
       "writtenOn": "2021-12-28T22:23:19Z",
       "side": 1,
       "message": "Maybe add a comment:\n// Test is the name of the test that was run. For example, ...\n\n(In general, all exported members should have a comment.)",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d3a6bf_51fbe1ef",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1d0657_1e8ef487",
       "range": {
         "startLine": 26,
         "startChar": 1,
@@ -129,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aa417fb_854a655b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "When I auto-formatted the query in pantheon, it changed all these names to lower cases, including \"logsURL\". \nBut I also think writing as logsURL will be neater...\nJust mention that, I will fix that if you recommend to write it as logsURL in this case.",
+      "parentUuid": "461a2615_252e4570",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "042b4df2_f1862a52",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 5
@@ -152,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "682dd31f_5e46d143",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "I have fixed that. \nA small question here: Should we always remove the trailing whitespace in Go? \n(Because I previously thought there should be a whitespace if this query is written in a line, while I didn\u0027t realize whether the last whitespace in a line should always be removed...)",
+      "parentUuid": "042b4df2_f1862a52",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd767f36_454a8e67",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 5
@@ -163,6 +300,30 @@
       "writtenOn": "2021-12-28T22:23:19Z",
       "side": 1,
       "message": "nit: \u0027ID\u0027 should be capitalised.\ngo/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38098a48_b430f26b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-28T23:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd767f36_454a8e67",
       "range": {
         "startLine": 87,
         "startChar": 17,
