@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68db4245_094080a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2021-12-28T22:15:23Z",
+      "side": 1,
+      "message": "What\u0027s the impact of the original change, did it break anything? It sounds the code doing right thing says docker-servod is neither v3 nor labstation.",
+      "revId": "0240fdb45cc3007d07a9d9ece8970bb7114cc8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
