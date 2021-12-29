@@ -10,7 +10,16 @@ const config: Configuration = {
     module: {
         rules: [
             { test: /\.css$/, use: ['style-loader', 'css-loader'] },
-            { test: /\.ts$/, use: 'ts-loader' },
+            {
+                test: /\.ts$/,
+                use: {
+                    loader: 'ts-loader',
+                    options: {
+                        configFile: 'tsconfig.build.json',
+                    },
+                },
+                exclude: /node_modules/,
+            },
         ],
     },
 };
