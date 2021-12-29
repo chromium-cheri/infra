@@ -242,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "701c9a5d_f63ffe04",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-29T22:36:07Z",
+      "side": 1,
+      "message": "I consulted the style guide on this:\ngo/sqlstyle#column-names\n\nLooking at the rest of the codebase, we are an environment that uses UpperCamelCase (see https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/weetbix/internal/analysis/cluster_summaries.go;l\u003d361?q\u003dReadClusterFailures), so I guess the columns should actually be named \u0027LogsURL\u0027 and \u0027Test\u0027.",
+      "parentUuid": "4aa417fb_854a655b",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "042b4df2_f1862a52",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 5
@@ -277,6 +301,30 @@
       "side": 1,
       "message": "I have fixed that. \nA small question here: Should we always remove the trailing whitespace in Go? \n(Because I previously thought there should be a whitespace if this query is written in a line, while I didn\u0027t realize whether the last whitespace in a line should always be removed...)",
       "parentUuid": "042b4df2_f1862a52",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 60
+      },
+      "revId": "e93fc63ee2d8a077422d1c76dbdf9107b341c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5780067d_7f0c4e3a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-29T22:36:07Z",
+      "side": 1,
+      "message": "In almost all cases, trailing whitespace serves no functional purpose (the program would behave the same with and without), so we prefer to delete it.\n\nWhen we write the query in a line, spaces are needed for the SQL to tokenise the input correctly (e.g. \"FROM a WHERE b\", not \"FROMaWHEREb\"). When we line-wrap the query, the line breaks are sufficient to delimit the tokens, so the spaces are no longer necessary.",
+      "parentUuid": "682dd31f_5e46d143",
       "range": {
         "startLine": 58,
         "startChar": 59,
