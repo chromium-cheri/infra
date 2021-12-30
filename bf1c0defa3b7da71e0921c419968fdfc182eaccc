@@ -22,6 +22,30 @@
       },
       "revId": "bf1c0defa3b7da71e0921c419968fdfc182eaccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad526af_4f489aa4",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T21:20:37Z",
+      "side": 1,
+      "message": "Interesting questions. I don\u0027t know what is \"correct\" for generated proto files, thus far I have been following the practice used elsewhere in ResultDB and Weetbix, which is to name the package \u003csomething\u003epb regardless of the folder:\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/resultdb.pb.go",
+      "parentUuid": "8ed6764a_28308557",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "bf1c0defa3b7da71e0921c419968fdfc182eaccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
