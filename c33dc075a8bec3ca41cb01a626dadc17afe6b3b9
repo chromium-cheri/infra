@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a354a258_b8a55fd1",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/rule.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a9dc78_5ec390cc",
+      "range": {
+        "startLine": 170,
+        "startChar": 107,
+        "endLine": 170,
+        "endChar": 108
+      },
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d78f425_ef6df5c6",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "342f7cc5_a5d09b7d",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/rule_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "Done (removed)",
+      "parentUuid": "ae83cdd5_010f6f17",
+      "range": {
+        "startLine": 20,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05d3e4e_ff3488d0",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/rule_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "Done (removed)",
+      "parentUuid": "9d78f425_ef6df5c6",
+      "range": {
+        "startLine": 20,
+        "startChar": 59,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e23a07a_78174f4b",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-12-30T02:20:05Z",
       "side": 1,
       "message": "I\u0027m somewhat confused by the difference between this and the previous one (but it doesn\u0027t matter for the CL)",
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e457e8b6_e9f4d005",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/testname.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "Google tests can be parameterised by types or values. The Google Test documentation discusses it:\nhttps://github.com/google/googletest/blob/main/docs/advanced.md#value-parameterized-tests\nhttps://github.com/google/googletest/blob/main/docs/advanced.md#type-parameterized-tests\n\nWe replicate the same patterns as currently used in FindIt:\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/findit/libs/test_name_util.py;l\u003d29?q\u003dRemoveParametersFromGTestName\u0026ss\u003dchromium%2Finfra%2Finfra",
+      "parentUuid": "9e23a07a_78174f4b",
       "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7d309a_9d6c0197",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/testname.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "In the follow up CLs I will fix it up, for now the rules should be relatively safe for other projects.",
+      "parentUuid": "ed184880_837a964b",
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "707de918_33d232a6",
@@ -117,6 +225,24 @@
       "writtenOn": "2021-12-30T02:20:05Z",
       "side": 1,
       "message": "Should we use LIKE even for exact matches?",
+      "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd3fdaf_8b5020ad",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/testname.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-30T06:07:51Z",
+      "side": 1,
+      "message": "Done (changed to exact match if no rules match)",
+      "parentUuid": "707de918_33d232a6",
       "revId": "c33dc075a8bec3ca41cb01a626dadc17afe6b3b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
