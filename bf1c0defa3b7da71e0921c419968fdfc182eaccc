@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed6764a_28308557",
+        "filename": "go/src/infra/appengine/weetbix/internal/config/proto/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2021-12-30T20:12:21Z",
+      "side": 1,
+      "message": "optional: should the containing directory be called configpb rather than proto?  or should the package be named proto?\n\nI seem to remember the package name should match the directory name, although I guess it isn\u0027t a requirement?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 16
+      },
+      "revId": "bf1c0defa3b7da71e0921c419968fdfc182eaccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
