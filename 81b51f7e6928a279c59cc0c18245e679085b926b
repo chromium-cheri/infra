@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbe7bb2_bb3409bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-31T02:20:46Z",
+      "side": 1,
+      "message": "a few additional nits to add to Matthew\u0027s comments",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bf5de5_e5a26cca",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-31T02:20:46Z",
+      "side": 1,
+      "message": "nit: testsTablePrefix?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6cc6c18_f68a3646",
@@ -53,6 +93,29 @@
         "startChar": 32,
         "endLine": 44,
         "endChar": 40
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a529e36_27ec5e09",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-31T02:20:46Z",
+      "side": 1,
+      "message": "re-use same error variable:\n\nerr \u003d SaveContentsToFile(...)",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 6
       },
       "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
