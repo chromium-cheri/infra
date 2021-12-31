@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "392dca6d_ef248fe2",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff565ac_adb484c3",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bf5de5_e5a26cca",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-12-31T02:20:46Z",
       "side": 1,
       "message": "nit: testsTablePrefix?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d38f65_0753a179",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bf5de5_e5a26cca",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca98c6e6_65708686",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6cc6c18_f68a3646",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b51db4_29caf5fc",
@@ -105,6 +165,30 @@
       "writtenOn": "2021-12-31T02:17:02Z",
       "side": 1,
       "message": "default should probably be \"\", and when it is not provided, your main function should set it to the current date.",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ede468_4fa2c561",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "I found the date cannot be directly set to the \u0027yyyymmdd\u0027 format using time.Now().Format(...), thus I choose to get the corresponding sub strings of the currentTime and combine them into the \u0027yyyymmdd\u0027 format currently (see the updated codes).",
+      "parentUuid": "b7b51db4_29caf5fc",
       "range": {
         "startLine": 44,
         "startChar": 32,
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10583dc_42b59711",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a529e36_27ec5e09",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 6
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf8f5a1_d22cb955",
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb80ec3b_6cb7a708",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf8f5a1_d22cb955",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97181143_79f4939e",
@@ -168,6 +294,30 @@
       "writtenOn": "2021-12-31T02:17:02Z",
       "side": 1,
       "message": "by convention you just re-use the var \u0027err\u0027, seeing err2 and err3 is quite unusual",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acba2ea_5a59ae9e",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97181143_79f4939e",
       "range": {
         "startLine": 77,
         "startChar": 4,
@@ -203,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc233c74_1339cee7",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "Fixed.\n\nFor the directory creation and the file writing, I currently use \"os.ModePerm\" as the permission (i.e. 0777 with full permissions for users to read, write and execute). \n\nPlease tell me if it is not a suitable permission here.",
+      "parentUuid": "52100747_ab4dbd43",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aab81c5_8f2a3bd0",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -226,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4eb17b98_b198c3b4",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "I currently put \"testsTablePrefix\" (i.e. \"google.com:stainless-prod.stainless.tests\") directly in the SQL statement and used the \"_TABLE_SUFFIX\" to fix the problem.",
+      "parentUuid": "6aab81c5_8f2a3bd0",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f0dc82a_3ee2c75c",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -237,6 +435,24 @@
       "writtenOn": "2021-12-31T02:17:02Z",
       "side": 1,
       "message": "You are not selecting the board here, so it won\u0027t be in your info.\n\nAlso, probably better to limit to one board as we discussed, so put it in the where clause instead.",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3234be88_f5755a65",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "I have put board in the where clause.\n\nI currently randomly choose \"nami-kernelnext\" as our default board - it is just a board that showed in my previous experiments and looked interesting... Please tell me if you have any board recommended to be the default one (e.g. a board that usually has daily test results), though it may not be very important.",
+      "parentUuid": "6f0dc82a_3ee2c75c",
       "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

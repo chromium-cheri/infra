@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a0811a_b6ee5f41",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2021-12-31T06:18:50Z",
+      "side": 1,
+      "message": "I have joined the whole file path in the main function and only pass the path into the SaveContentsToFile function.\n\nPlease tell me if the two comments are no longer necessary or need to be moved to the main function.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "afa95dd330f3bffd41e52de186ebe47ffc42d5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
