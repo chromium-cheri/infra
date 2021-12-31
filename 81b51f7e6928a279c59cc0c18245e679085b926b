@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff565ac_adb484c3",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2021-12-31T02:28:27Z",
+      "side": 1,
+      "message": "Your files should begin with the following header:\n\n// Copyright 2021 The Chromium Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style license that can be\n// found in the LICENSE file.\n\n(please also apply to gcs.go, I forgot to comment on the last code review.)",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bf5de5_e5a26cca",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
