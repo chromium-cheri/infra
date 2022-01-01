@@ -1,0 +1,69 @@
+# Copyright 2018 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file or at
+# https://developers.google.com/open-source/licenses/bsd
+
+service: latency-insensitive
+runtime: python27
+api_version: 1
+threadsafe: no
+
+default_expiration: "3600d"
+
+instance_class: F4
+automatic_scaling:
+  min_idle_instances: '${MIN_IDLE_INSTANCES_LATENCY_INSENSITIVE}'
+  max_pending_latency: '${MAX_PENDING_LATENCY}'
+
+handlers:
+- url: /_ah/warmup
+  script: monorailapp.app
+  login: admin
+
+- url: /_ah/api/.*
+  script: monorailapp.endpoints
+
+- url: /_task/.*
+  script: monorailapp.app
+  login: admin
+
+- url: /_cron/.*
+  script: monorailapp.app
+  login: admin
+
+- url: /_ah/mail/.*
+  script: monorailapp.app
+  login: admin
+
+inbound_services:
+- mail
+- mail_bounce
+- warmup
+
+libraries:
+- name: endpoints
+  version: 1.0
+- name: grpcio
+  version: 1.0.0
+- name: MySQLdb
+  version: "latest"
+- name: ssl
+  version: latest
+
+includes:
+- gae_ts_mon
+
+env_variables:
+  GAE_USE_SOCKETS_HTTPLIB: ''
+
+vpc_access_connector:
+  name: "'${VPC_ACCESS_CONNECTOR}'"
+
+skip_files:
+- ^(.*/)?#.*#$
+- ^(.*/)?.*~$
+- ^(.*/)?.*\.py[co]$
+- ^(.*/)?.*/RCS/.*$
+- ^(.*/)?\..*$
+- node_modules/
+- venv/
