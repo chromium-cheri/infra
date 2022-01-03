@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad6853d_646929ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-03T08:27:46Z",
+      "side": 1,
+      "message": "Otabek, this CL includes then changes for battery validation using servod controls. It has been tested on a DUT. Can you please review this? ",
+      "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
