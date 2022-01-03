@@ -11,7 +11,6 @@ import (
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/cros/battery"
-	"infra/cros/recovery/internal/log"
 	"infra/cros/recovery/tlw"
 )
 
@@ -24,14 +23,8 @@ func auditBatteryExec(ctx context.Context, args *execs.RunArgs, actionArgs []str
 		args.DUT.Battery.State = tlw.HardwareStateUnspecified
 		return errors.Annotate(err, "audit battery: dut battery state cannot extracted").Err()
 	}
-	hardwareState := battery.DetermineHardwareStatus(ctx, b.FullChargeCapacity, b.FullChargeCapacityDesigned)
-	log.Info(ctx, "Battery hardware state: %s", hardwareState)
-	if hardwareState == tlw.HardwareStateUnspecified {
-		return errors.Reason("audit battery: dut battery did not detected or state cannot extracted").Err()
-	}
-	if hardwareState == tlw.HardwareStateNeedReplacement {
-		log.Info(ctx, "Detected issue with storage on the DUT.")
-		args.DUT.Battery.State = tlw.HardwareStateNeedReplacement
+	if err = battery.UpdateBatteryState(ctx, args, b.FullChargeCapacity, b.FullChargeCapacityDesigned); err != nil {
+		return errors.Annotate(err, "audit battery exec").Err()
 	}
 	return nil
 }

@@ -118,3 +118,18 @@ func DetermineHardwareStatus(ctx context.Context, fullChargeCapacity float64, fu
 		return tlw.HardwareStateNeedReplacement
 	}
 }
+
+// UpdateBatteryState finds whether the battery can be charged, and
+// marks the DUT for replacement if it cannot be charged.
+func UpdateBatteryState(ctx context.Context, args *execs.RunArgs, fullChargeCapacity, fullChargeCapacityDesigned float64) error {
+	hardwareState := DetermineHardwareStatus(ctx, fullChargeCapacity, fullChargeCapacityDesigned)
+	log.Info(ctx, "Update Battery State: %q", hardwareState)
+	if hardwareState == tlw.HardwareStateUnspecified {
+		return errors.Reason("update battery state: dut battery did not detected or state cannot extracted").Err()
+	}
+	if hardwareState == tlw.HardwareStateNeedReplacement {
+		log.Info(ctx, "Update Battery State: Detected issue with storage on the DUT.")
+		args.DUT.Battery.State = tlw.HardwareStateNeedReplacement
+	}
+	return nil
+}

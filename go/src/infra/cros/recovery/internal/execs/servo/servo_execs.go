@@ -14,6 +14,7 @@ import (
 
 	"infra/cros/recovery/internal/execs"
 	"infra/cros/recovery/internal/execs/cros"
+	"infra/cros/recovery/internal/execs/cros/battery"
 	"infra/cros/recovery/internal/execs/servo/topology"
 	"infra/cros/recovery/internal/localtlw/servod"
 	"infra/cros/recovery/internal/log"
@@ -541,6 +542,52 @@ func servoServodOldLogsCleanupExec(ctx context.Context, args *execs.RunArgs, act
 	return nil
 }
 
+// servoValidateBatteryChargingExec uses servod controls to check
+// whether or not the battery on a DUT is capable of getting
+// charged. It marks the DUT for replacement if its battery cannot be
+// charged.
+func servoValidateBatteryChargingExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
+	// This is the number of times we will try to read the value of
+	// battery controls from servod.
+	const servodBatteryReadRetryLimit uint = 3
+	// This is the servod control to determine battery's last full
+	// charge.
+	const batteryFullChargeServodControl = "battery_full_charge_mah"
+	// This is the servod control to determine the bettery's full
+	// capacity by design.
+	const batteryDesignFullCapacityServodControl = "battery_full_design_mah"
+	var err error
+	var lastFullCharge, batteryCapacity int32
+	for i := uint(0); i < servodBatteryReadRetryLimit; i++ {
+		lastFullCharge, err = servodGetInt(ctx, args, batteryFullChargeServodControl)
+		if err != nil {
+			continue
+		} else {
+			log.Debug(ctx, "Servo Validate Battery Charging Exec: last full charge is %d.", lastFullCharge)
+		}
+		batteryCapacity, err = servodGetInt(ctx, args, batteryDesignFullCapacityServodControl)
+		if err != nil {
+			continue
+		} else {
+			log.Debug(ctx, "Servo Validate Battery Charging Exec: battery capacity is %d.", batteryCapacity)
+		}
+		break
+	}
+	if err != nil {
+		return errors.Reason("servo validate battery charging exec: could not read the servod controls despite attempting %d times.", servodBatteryReadRetryLimit).Err()
+	}
+	if servodBatteryReadRetryLimit > 0 {
+		if err = battery.UpdateBatteryState(ctx, args, float64(lastFullCharge), float64(batteryCapacity)); err != nil {
+			return errors.Annotate(err, "servo validate battery charging exec").Err()
+		}
+	} else {
+		// This addresses the case of the retry limit erroneously set
+		// to zero.
+		return errors.Reason("servo validate battery charging exec: servod control retry limit is %d: no attempt was made to read the servod controls.", servodBatteryReadRetryLimit).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("servo_host_servod_init", servodInitActionExec)
 	execs.Register("servo_host_servod_stop", servodStopActionExec)
@@ -558,4 +605,5 @@ func init() {
 	execs.Register("servo_uses_servod_container", servoUsesServodContainerExec)
 	execs.Register("servo_labstation_disk_cleanup", servoLabstationDiskCleanUpExec)
 	execs.Register("servo_servod_old_logs_cleanup", servoServodOldLogsCleanupExec)
+	execs.Register("servo_battery_charging", servoValidateBatteryChargingExec)
 }
