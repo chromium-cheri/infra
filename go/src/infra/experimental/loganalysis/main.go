@@ -1,9 +1,18 @@
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package main
 
 import (
 	"context"
+	"flag"
 	"log"
+	"os"
+	"path"
+	"path/filepath"
 	"strings"
+	"time"
 
 	"cloud.google.com/go/bigquery"
 
@@ -15,8 +24,9 @@ import (
 )
 
 const (
-	projectID = "google.com:stainless-prod"
-	bucketID  = "chromeos-test-logs"
+	projectID         = "google.com:stainless-prod"
+	bucketID          = "chromeos-test-logs"
+	storagePathPrefix = "storage"
 )
 
 // LogsInfo summarises all necessary information of a test result's logs.
@@ -27,9 +37,20 @@ type LogsInfo struct {
 	Test string
 }
 
+var (
+	date   = flag.String("date", "", "test taken date (in the 'yyyymmdd' format)")
+	status = flag.String("status", "FAIL", "status of tests for the downloaded logs (usually FAIL/GOOD)")
+	board  = flag.String("board", "eve", "reference board design that the test device is based on")
+	limit  = flag.Int("limit", 10, "limit number of the downloaded tests")
+)
+
 func main() {
+	flag.Parse()
 	ctx := context.Background()
-	logs, err := FindLogsToDownload(ctx, projectID)
+	if *date == "" {
+		*date = time.Now().Format("20060102")
+	}
+	logs, err := FindLogsToDownload(ctx, projectID, *date, *status, *board, *limit)
 	if err != nil {
 		log.Fatalf("Error finding logs to download: %v", err)
 	}
@@ -38,32 +59,56 @@ func main() {
 		if err != nil {
 			log.Fatalf("Error downloading log contents: %v", err)
 		}
-		// TODO(sykq): save log contents to file (rather than printing them out)
-		log.Println(string(contents))
+		path := filepath.Join(storagePathPrefix, *board, *status, *date+"_"+info.Test+".txt")
+		err = SaveContentsToFile(path, contents)
+		if err != nil {
+			log.Fatalf("Error saving log contents to a file: %v", err)
+		}
 	}
 }
 
+// SaveContentsToFile saves log contents to a local file with the storage path as the combination of attributes for a test.
+func SaveContentsToFile(storagePath string, contents []byte) error {
+	dir, _ := path.Split(storagePath)
+	err := os.MkdirAll(dir, 0770)
+	if err != nil {
+		return errors.Annotate(err, "create storage directory").Err()
+	}
+	err = os.WriteFile(storagePath, contents, 0770)
+	if err != nil {
+		return errors.Annotate(err, "save contents to file").Err()
+	}
+	return nil
+}
+
 // FindLogsToDownload finds logs satisfying specific requirements in the specified project using BigQuery.
-func FindLogsToDownload(ctx context.Context, projectID string) ([]LogsInfo, error) {
+func FindLogsToDownload(ctx context.Context, projectID string, date string, status string, board string, limit int) ([]LogsInfo, error) {
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
 		return nil, errors.Annotate(err, "create client").Err()
 	}
-	// Gets logs url and test name (with limited number for "FAIL" cases for test)
+	// Gets logs url and test name (with the required attributes)
 	// considering only task tests in the "tast.suite.TestCase" format in the "chromeos-test-logs" project to have the same path to the "log.txt" file.
 	q := client.Query(`
 			SELECT
 				logs_url AS LogsURL,
 				test AS Test
-			FROM ` +
-		"`google.com:stainless-prod.stainless.tests20211213`" + `
+			FROM ` + "`google.com:stainless-prod.stainless.tests*`" + `
 			WHERE
-				status = "FAIL"
+				_TABLE_SUFFIX = @date
+				AND status = @status
+				AND board = @board
 				AND logs_url LIKE '/browse/chromeos-test-logs/%'
 				AND test LIKE 'tast.%.%'
 			LIMIT
-				50
+				@limit
 	`)
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "date", Value: date},
+		{Name: "status", Value: status},
+		{Name: "board", Value: board},
+		{Name: "limit", Value: limit},
+	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "read logs information with bigquery").Err()
