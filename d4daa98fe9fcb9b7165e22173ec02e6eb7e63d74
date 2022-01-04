@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa378cc_f75c1653",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-01-04T20:47:50Z",
+      "side": 1,
+      "message": "This would result in very confusing workflow for *actually* making changes to app.yaml etc. I\u0027m surprised you are able to commit these files at all, considering they are already in .gitignore.\n\nI see two alternatives:\n\n1. Commit these files using different names e.g. \"app.yaml.tmpl\" or something.\n\n2. Get rid of m4 completely and use variables substitution when deploying locally as well. Makefile already uses gae.py for deploys, it knows how to substitute variables based on target app ID. For Monorail it would look something like:\n\n  runtime: python27\n  api_version: 1\n  ...\n  \n  luci_gae_vars:\n    monorail-dev:\n      MIN_IDLE_INSTANCES_APP: 0\n      MAX_PENDING_LATENCY: 1s\n      VPC_ACCESS_CONNECTOR: projects/monorail-dev/locations/us-central1/connectors/redis-connector\n    monorail-staging:\n      MIN_IDLE_INSTANCES_APP: 1\n      MAX_PENDING_LATENCY: 0.2s\n      VPC_ACCESS_CONNECTOR: projects/monorail-staging/locations/us-central1/connectors/redis-connector\n    monorail-prod:\n      MIN_IDLE_INSTANCES_APP: 25\n      MAX_PENDING_LATENCY: 0.2s\n      VPC_ACCESS_CONNECTOR: projects/monorail-prod/locations/us-central1/connectors/redis-connector\n\n  instance_class: F4\n  automatic_scaling:\n    min_idle_instances: \"${MIN_IDLE_INSTANCES_APP}\"\n    max_pending_latency: \"${MAX_PENDING_LATENCY}\"\n\n  ...\n\n\nThen when the makefile calls e.g. `$(GAE_PY) upload -A monorail-dev ...`, the gae.py tools would fill in variables based on `luci_gae_vars[\"monorail-dev\"]` section.\n\nThis is how local deploys work in all others GAE apps onboarded to LUCI CD.\n\nFor LUCI apps we usually only fill in `...-dev` portion of luci_gae_vars and leave production configuration out of it (since we never deploy to production from workstations and we don\u0027t really like exposing production configuration in open source code). In our case production configuration lives in infradata/gae repo with deployment configs. But if the production configuration is hardcoded in YAMLs in luci_gae_vars, then there\u0027s actually no need to duplicate it in infradata/gae repo (the deployer there also understands luci_gae_vars section [1]). Thus I think the best approach for Monorail would be:\n1. Throw away m4 and makefile rules to proprocess YAMLs. Keep using `gae.py upload`.\n2. Replace app.yaml.m4 with app.yaml that has \"luci_gae_vars\" section for all 3 environments.\n3. Don\u0027t pass any extra vars in deployment configs in infradata/gae repo, let it use what\u0027s hardcoded in YAMLs.\n\nFrom quick glance, the only real change would be introduction of \"warmup\" inbound service to DEV (since there\u0027s no conditional way to add/remove items in a list based on vars). But is should not be a big deal.\n\nTesting new makefile rules and templated YAMLs by deploying monorail-dev should be good enough, there\u0027ll be very little difference between DEV/STAGING/PROD code paths. \n\n[1]: https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/cmd/gaedeploy/module/module.go#70",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "d4daa98fe9fcb9b7165e22173ec02e6eb7e63d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
