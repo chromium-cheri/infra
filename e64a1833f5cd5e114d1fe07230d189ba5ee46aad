@@ -91,6 +91,30 @@
       },
       "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4640e9b4_07e1dde3",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-04T03:16:41Z",
+      "side": 1,
+      "message": "*This will help disambiguate the case of input error",
+      "parentUuid": "3abc9844_58f86439",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 79
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
