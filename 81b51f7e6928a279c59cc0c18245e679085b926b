@@ -201,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dca27bf_036845c4",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-04T01:37:21Z",
+      "side": 1,
+      "message": "\"20060102\" should do it?",
+      "parentUuid": "12ede468_4fa2c561",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a529e36_27ec5e09",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 1
@@ -365,6 +389,30 @@
       "side": 1,
       "message": "Fixed.\n\nFor the directory creation and the file writing, I currently use \"os.ModePerm\" as the permission (i.e. 0777 with full permissions for users to read, write and execute). \n\nPlease tell me if it is not a suitable permission here.",
       "parentUuid": "52100747_ab4dbd43",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cdc862_06b58a21",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-04T01:37:21Z",
+      "side": 1,
+      "message": "probably better to do 0770 in case you are running it on a shared machine at some point in time.",
+      "parentUuid": "cc233c74_1339cee7",
       "range": {
         "startLine": 77,
         "startChar": 1,
