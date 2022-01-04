@@ -347,9 +347,19 @@ SPECS.update({
         SourceOrPrebuilt(
             'freetype-py',
             '2.2.0',
-            packaged=(),
+            # For now we use packaged wheels for Windows, because we don't have
+            # a convenient way to set PYTHON_ARCH per-platform when building
+            # from source.
+            packaged=('windows-x86-py3', 'windows-x64-py3'),
             pyversions=['py3'],
-            skip_auditwheel=True,
+            patch_version='chromium.1',
+            env={
+                'CMAKE_BUILD_TYPE': 'Release',
+                'FREETYPEPY_BUNDLE_FT': '1'
+            },
+            # The freetype build script does not correctly support
+            # cross-compiling.
+            skip_plat=['linux-arm64-py3'],
         ),
         SourceOrPrebuilt(
             'gevent',
