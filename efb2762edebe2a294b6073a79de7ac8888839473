@@ -22,6 +22,30 @@
       },
       "revId": "efb2762edebe2a294b6073a79de7ac8888839473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e219d1b1_d327c40d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/site/site.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-01-04T20:06:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbb4217_e975e40c",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "efb2762edebe2a294b6073a79de7ac8888839473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
