@@ -16,6 +16,46 @@
       "message": "Otabek, this CL includes then changes for battery validation using servod controls. It has been tested on a DUT. Can you please review this? ",
       "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83718c71_4d08ca2e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-04T21:15:36Z",
+      "side": 1,
+      "message": "note: it is better never pass this to any helper.",
+      "range": {
+        "startLine": 124,
+        "startChar": 50,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6da1be_1468f03d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-04T21:15:36Z",
+      "side": 1,
+      "message": "can we use retry here?\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/retry/retry.go?l\u003d50",
+      "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
