@@ -16,6 +16,24 @@
       "message": "Checking in binaries is not really an approved workflow. Ideally cloud-task-emulator is added as a package to \"third-party software builder\" system (aka 3pp, see Infra\u003eThirdPartySoftware monorail component), and then pulled in as a CIPD package via https://chromium.googlesource.com/infra/infra/+/refs/heads/main/bootstrap/cipd/cipd_linux_amd64.txt.\n\nConsidering it is a Go-based software, it should be relatively easy to setup.",
       "revId": "f8290ee2bf187bf587686b0eeb427e3b8cd6b11d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfc4c5d_9aed379f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-01-04T23:04:31Z",
+      "side": 1,
+      "message": "Thanks, Vadim! \n\nAre there docs or READMEs anywhere on how to add and use a new Go dependency? It\u0027s not obvious from this comment if I\u0027m meant to file a bug asking for a new dependency to be added with 3pp team or to create a CL adding a new Go dep somewhere.",
+      "parentUuid": "94f79882_e4ada77f",
+      "revId": "f8290ee2bf187bf587686b0eeb427e3b8cd6b11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
