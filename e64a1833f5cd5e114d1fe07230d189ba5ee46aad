@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2379eb6c_61b7d14f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-04T03:15:52Z",
+      "side": 1,
+      "message": "nit: status of test results to download (e.g. FAIL, GOOD) ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 100
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba1e5cd_4c8b46e9",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-04T03:15:52Z",
+      "side": 1,
+      "message": "nit: reference board name to download test results for?",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 94
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be103a0d_c921a06f",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-04T03:15:52Z",
+      "side": 1,
+      "message": "nit: maximum number of test results to download?",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abc9844_58f86439",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-04T03:15:52Z",
+      "side": 1,
+      "message": "Although there is no longer risk of SQL Injection, it would be good to validate the user input before passing it through. This will avoid disambiguate input error (e.g. date in invalid format) from no test results matching the search criteria.\n\nFor the date, you could pass it to time.Parse(\"20060102\", *date) to parse and validate it. (Personally, instead of passing the string to FindLogsToLoad, I would then pass the time.Time to FindLogsToDownload and .Format(\"20060102\") it there. This makes clear from the type that FindLogsToDownload is taking validated input.)\n\nSee:\nhttps://stackoverflow.com/questions/33792545/convert-yyyymmdd-string-to-a-valid-date-in-go\n\nAs another example, for board, you might use a regexp to validate it:\n\n// At top of file.\nvar boardRE \u003d regexp.MustCompile(`[a-z0-9\\-]+`)\n\n// In main()\nif !boardRE.MatchString(*board) {\n   // Invalid input.\n}",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 79
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
