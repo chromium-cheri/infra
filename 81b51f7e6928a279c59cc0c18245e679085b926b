@@ -223,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1fba09_4950bc06",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-04T02:29:03Z",
+      "side": 1,
+      "message": "Yes! It works now! (Sorry, I didn\u0027t realize the importance of the chosen year here. I previously used 2021, 2020, ... 2017... to test, and they all failed.)",
+      "parentUuid": "3dca27bf_036845c4",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a529e36_27ec5e09",
@@ -423,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f103365b_86bd9847",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-04T02:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11cdc862_06b58a21",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aab81c5_8f2a3bd0",
@@ -470,6 +518,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c98480_53576947",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-04T02:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb17b98_b198c3b4",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 42
+      },
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0dc82a_3ee2c75c",
@@ -501,6 +573,24 @@
       "side": 1,
       "message": "I have put board in the where clause.\n\nI currently randomly choose \"nami-kernelnext\" as our default board - it is just a board that showed in my previous experiments and looked interesting... Please tell me if you have any board recommended to be the default one (e.g. a board that usually has daily test results), though it may not be very important.",
       "parentUuid": "6f0dc82a_3ee2c75c",
+      "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c05ff0_fa8a6e99",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-04T02:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3234be88_f5755a65",
       "revId": "81b51f7e6928a279c59cc0c18245e679085b926b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
