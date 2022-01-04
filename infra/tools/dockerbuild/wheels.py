@@ -349,7 +349,8 @@ SPECS.update({
             '2.2.0',
             packaged=(),
             pyversions=['py3'],
-            skip_auditwheel=True,
+            patch_version='chromium.1',
+            env={'FREETYPEPY_BUNDLE_FT': '1'},
         ),
         SourceOrPrebuilt(
             'gevent',
