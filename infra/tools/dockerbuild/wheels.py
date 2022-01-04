@@ -349,7 +349,16 @@ SPECS.update({
             '2.2.0',
             packaged=(),
             pyversions=['py3'],
-            skip_auditwheel=True,
+            patch_version='chromium.1',
+            env={
+                'CMAKE_BUILD_TYPE': 'Release',
+                'FREETYPEPY_BUNDLE_FT': '1',
+                'PYTHON_ARCH': '64',
+            },
+            # The freetype build script does not correctly support
+            # cross-compiling. We also don't have a convenient way to set
+            # PYTHON_ARCH per-platform on 32-bit Windows, so skip it.
+            skip_plat=['linux-arm64-py3', 'windows-x86-py3'],
         ),
         SourceOrPrebuilt(
             'gevent',
