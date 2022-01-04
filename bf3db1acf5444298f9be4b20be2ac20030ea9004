@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94287eb1_c497071a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-04T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d7731d_c12acb9a",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acfa5ca0_4ccb7525",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-24T00:17:56Z",
       "side": 1,
       "message": "`recovery: Add common func to check if container used as servo-host`",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6358fafa_badca7c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-04T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acfa5ca0_4ccb7525",
       "range": {
         "startLine": 7,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e46e9d_f29c1362",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-04T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d6fa07_78d67463",
+      "range": {
+        "startLine": 74,
+        "startChar": 5,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6a4b63_a847f807",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e5032fd_402855a4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-04T23:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e6a4b63_a847f807",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50d6f8a4_55f7be9c",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-12-24T00:17:56Z",
       "side": 1,
       "message": "can i ask to create separate CL to extract all execs like is_servo_v4, is_labstaion,is_conatiner to separate file.",
+      "range": {
+        "startLine": 556,
+        "startChar": 17,
+        "endLine": 556,
+        "endChar": 41
+      },
+      "revId": "bf3db1acf5444298f9be4b20be2ac20030ea9004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab86811_43d4df8d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1519712
+      },
+      "writtenOn": "2022-01-04T23:38:02Z",
+      "side": 1,
+      "message": "Yes, I will create one cl to do so after these three cls for servo firmware update are merged.",
+      "parentUuid": "50d6f8a4_55f7be9c",
       "range": {
         "startLine": 556,
         "startChar": 17,
