@@ -51,6 +51,24 @@
       "message": "1. It appears to come from https://chromium.googlesource.com/infra/testing/testing_support and it is unrelated to depot_tools change, i.e. nothing will break. But I acknowledge the desire not do depend on it in vpython spec.\n\n2. There\u0027s a lot more usage: https://source.chromium.org/search?q\u003d%22from%20testing_support%20import%20auto_stub%22\u0026sq\u003d\u0026ss\u003dchromium. It would be nice to get rid of it everywhere...",
       "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5d7a53_b30711b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2022-01-04T22:57:50Z",
+      "side": 1,
+      "message": "1. Oh I see, that makes more sense, I was not super sure how the dep is pulled in.\n\n2. Oh jeez lol\nGlad to at least make a small step forward here 😊",
+      "parentUuid": "9430a32a_d4d4956d",
+      "revId": "cee231b5f8dd65010ee2af009993b2339734630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
