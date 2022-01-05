@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5a229e1_6420f7ea",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:26:20Z",
+      "side": 1,
+      "message": "The last bullet point should say:\n\"We can remove this additional check from the way we calculate impact *for the cluster summary table* ...\"",
+      "parentUuid": "18aa5be0_5b51f02d",
+      "range": {
+        "startLine": 380,
+        "startChar": 16,
+        "endLine": 380,
+        "endChar": 17
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ccb0d72_e366dfc7",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
         "patchSetId": 5
