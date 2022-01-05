@@ -11,17 +11,19 @@ import (
 
 	bbv1 "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/server/router"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"infra/appengine/weetbix/internal/config"
 	ctlpb "infra/appengine/weetbix/internal/ingestion/control/proto"
 )
 
 const (
-	// chromiumCIBucket is the bucket for chromium ci builds in bb v1 format.
-	chromiumCIBucket = "luci.chromium.ci"
+	// chromiumTryBucket is the bucket for chromium try builds in bb v1 format.
+	chromiumTryBucket = "luci.chromium.try"
 )
 
 var (
@@ -85,12 +87,11 @@ type build struct {
 	result *ctlpb.BuildResult
 }
 
-func extractBuild(r *http.Request) (*build, error) {
+func extractBuild(ctx context.Context, r *http.Request) (*build, error) {
 	var msg pubsubMessage
 	if err := json.NewDecoder(r.Body).Decode(&msg); err != nil {
 		return nil, errors.Annotate(err, "could not decode buildbucket pubsub message").Err()
 	}
-
 	var message struct {
 		Build    bbv1.LegacyApiCommonBuildMessage
 		Hostname string
@@ -98,9 +99,9 @@ func extractBuild(r *http.Request) (*build, error) {
 	switch err := json.Unmarshal(msg.Message.Data, &message); {
 	case err != nil:
 		return nil, errors.Annotate(err, "could not parse buildbucket pubsub message data").Err()
-	case message.Build.Project != chromiumProject:
-		// Received a non-chromium build, ignore it.
-		return nil, nil
+	// case message.Build.Project != chromiumProject:
+	// 	// Received a non-chromium build, ignore it.
+	// 	return nil, nil
 	case message.Build.Status != bbv1.StatusCompleted:
 		// Received build that hasn't completed yet, ignore it.
 		return nil, nil
@@ -108,10 +109,29 @@ func extractBuild(r *http.Request) (*build, error) {
 		return nil, errors.New("build did not have created timestamp specified")
 	}
 
+	cfgs, err := config.Projects(ctx)
+	if err != nil {
+		return nil, transient.Tag.Apply(errors.Annotate(err, "read projects config").Err())
+	}
+	projectCfg, ok := cfgs[message.Build.Project]
+	if !ok {
+		// Project not defined in Weetbix, ignore it.
+		return nil, nil
+	}
+	isPresubmit := false
+	for _, bucket := range projectCfg.Ingestion.PresubmitBuildsBuckets {
+		if message.Build.Bucket == bucket {
+			isPresubmit = true
+		}
+	}
+	if message.Build.Bucket == chromiumTryBucket {
+		isPresubmit = true
+	}
+
 	return &build{
 		project:     message.Build.Project,
 		id:          buildID(message.Hostname, message.Build.Id),
-		isPresubmit: message.Build.Bucket != chromiumCIBucket,
+		isPresubmit: isPresubmit,
 		result: &ctlpb.BuildResult{
 			CreationTime: timestamppb.New(bbv1.ParseTimestamp(message.Build.CreatedTs)),
 			Id:           message.Build.Id,

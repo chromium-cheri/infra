@@ -21,6 +21,15 @@ message ProjectConfig {
 
   // Per realm configurations.
   repeated RealmConfig realms = 3;
+
+  // Configuration for how to ingest test results.
+  Ingestion ingestion = 4;
+}
+
+// Comment...
+message Ingestion {
+  // Comment... (and clean-up name)
+  repeated string presubmit_builds_buckets = 1;
 }
 
 // MonorailProject describes the configuration to use when filing bugs
