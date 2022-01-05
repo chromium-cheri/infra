@@ -353,6 +353,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e151c7a_6b152226",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-05T22:44:00Z",
+      "side": 1,
+      "message": "i think the check need to be after we run update http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/servo_updater.py?l\u003d278\n\nbut before run the update we do re-check also http://cs/chromeos_public/src/third_party/labpack/files/site_utils/admin_audit/servo_updater.py?l\u003d99",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d05c4dcb_863ec6f9",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
         "patchSetId": 5
@@ -370,6 +393,23 @@
         "endLine": 132,
         "endChar": 18
       },
+      "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e99226_703cf273",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-05T22:44:00Z",
+      "side": 1,
+      "message": "i think defer need to be register before call retry",
       "revId": "c5a452388e5a9ad955260f21858b1cc80d4cec6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
