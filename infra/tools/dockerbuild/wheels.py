@@ -361,9 +361,9 @@ SPECS.update({
             '2.2.0',
             # The bundled freetype build script seems to not work for building
             # a 64-bit Windows library, so use prebuilt for now.
-            packaged=('windows-x64-py3'),
+            packaged=('windows-x64-py3',),
             pyversions=['py3'],
-            patch_version='chromium.1',
+            patch_version='chromium.2',
             env=_FreetypePyEnv(),
             # The freetype build script does not correctly support
             # cross-compiling, and there is also no 32-bit Windows wheel.
