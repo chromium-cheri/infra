@@ -16,6 +16,23 @@
       "message": "Haiyang, can you help review this CL?",
       "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d75def_01165e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-05T17:12:31Z",
+      "side": 1,
+      "message": "Folks, this CL is ready for review. After the CL lands, I will still need to update deps and other relevant changes to make sure it works from end to end. Now rwt is broken on mac12, and a lot of devs are impacted. Thanks!",
+      "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
