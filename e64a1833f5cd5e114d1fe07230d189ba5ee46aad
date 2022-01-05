@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "485dc8b8_1e0a8d93",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-05T03:09:48Z",
+      "side": 1,
+      "message": "I changed it to \"(i.e. FAIL/GOOD)\" because only the two statuses are considered in the prototype.",
+      "parentUuid": "2379eb6c_61b7d14f",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 100
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba1e5cd_4c8b46e9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19285ce2_27d49e8c",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-05T03:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba1e5cd_4c8b46e9",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 94
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be103a0d_c921a06f",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-04T03:15:52Z",
       "side": 1,
       "message": "nit: maximum number of test results to download?",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 69
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f13343d_2b90386a",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-05T03:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be103a0d_c921a06f",
       "range": {
         "startLine": 44,
         "startChar": 33,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "*This will help disambiguate the case of input error",
       "parentUuid": "3abc9844_58f86439",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 53,
+        "endChar": 79
+      },
+      "revId": "e64a1833f5cd5e114d1fe07230d189ba5ee46aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9220d3_e3886091",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-05T03:09:48Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s valuable to add the validations for all input values.\nBesides the date and board with instructions above, I also checked whether the input limit number is positive and whether the status belongs to the specific ones we cared about (i.e. GOOD and FAIL here).",
+      "parentUuid": "4640e9b4_07e1dde3",
       "range": {
         "startLine": 53,
         "startChar": 48,
