@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6135c6a_d318ee8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-01-05T20:40:25Z",
+      "side": 1,
+      "message": "diff between PS 1 and latest to see changes from https://user.git.corp.google.com/asumaneev/cros_package_index/+/31c5e6e5c0cb27d81f4bcc8e6b73f23059f5521e",
+      "revId": "11d4fb7da74dc77748dbf491ab5cbb963887151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dee784_b496011e",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2022-01-05T20:40:25Z",
+      "side": 1,
+      "message": "added here since there are tons of python3-specific syntax-errors that would need to be resolved before pylint-1.5 is able to parse the \"# pylint: skip-file\" directive",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "11d4fb7da74dc77748dbf491ab5cbb963887151f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
