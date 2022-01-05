@@ -16,6 +16,103 @@
       "message": "Demo: https://46105-c2b6187-tainted-mwarton-ui2-dot-chops-weetbix-dev.appspot.com/projects/chromium/clusters/rules-v1/df3ef6ecab91de9dc7570dc7c0bbb568",
       "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f940799_c910938e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:24:43Z",
+      "side": 1,
+      "message": "A few high-level comments before I review in detail.",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68da361_5b2d949f",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:24:43Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/3H5sCoBhQe7cKBb.png\n\n- One of the options in the drop-down is currently cut-off\n- The positioning of the drop-down seems a bit odd, can it be made inline?",
+      "range": {
+        "startLine": 186,
+        "startChar": 16,
+        "endLine": 188,
+        "endChar": 29
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18aa5be0_5b51f02d",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:24:43Z",
+      "side": 1,
+      "message": "FYI: Elsewhere in Weetbix, we only attribute a test run failure to a failure if it is the last failure in that test run.\n\nThis corresponds to the additional check:\nif (test_run_result_index + 1 \u003d\u003d test_run_result_count) {\n   return undefined;\n}\n\nFor discussion:\n- The check above (which attributes impact to the last failure) probably does not make a lot of sense when we switch to a calculation basis of \"Without Any Retries\". For this, it make more sense if we were to always attribute the impact to the first failure. To be honest, I think this is probably the easiest to understand approach for users. I am happy to update the cluster analysis to be consistent.\n\nAlternatives:\n- We can not add this additional check, though acknowledge this will create inconsistency between the break-down table and the overall impact table?\n- We can remove this additional check from the way we calculate impact on the break-down table, though acknowledge this will lead to double-counting of impact? (Although this already happens, when a test run fails because of multiple different tests, and those failures are in different clusters.)\n\nI am tempted between the first and last options.",
+      "range": {
+        "startLine": 380,
+        "startChar": 16,
+        "endLine": 380,
+        "endChar": 17
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccb0d72_e366dfc7",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:24:43Z",
+      "side": 1,
+      "message": "As above, in our cluster total impact calculation, we have the additional check:\n\nif (ingested_invocation_result_index + 1 \u003d ingested_invocation_result_count) {\n   return undefined;\n}\n\nI.E. Attribute impact only to the last failure in ingestion.\n\nSame discussion of alternatives applies.",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4040e68_42b0c5dc",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-05T23:24:43Z",
+      "side": 1,
+      "message": "As above, in our cluster total impact calculation, we have the additional check:\n\nif (ingested_invocation_result_index + 1 \u003d ingested_invocation_result_count) {\n   return undefined;\n}\nI.E. Attribute impact only to the last failure in ingestion.\n\n\nSame discussion of alternatives applies.",
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
