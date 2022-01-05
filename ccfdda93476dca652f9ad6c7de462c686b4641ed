@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4826b300_bfcce956",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2022-01-05T17:36:24Z",
+      "side": 1,
+      "message": "nit: can be inline\n```\nif !IsContainerizedServoHost(ctx, args){\n   ...\n}\n...\n```",
+      "range": {
+        "startLine": 479,
+        "startChar": 1,
+        "endLine": 480,
+        "endChar": 19
+      },
+      "revId": "ccfdda93476dca652f9ad6c7de462c686b4641ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
