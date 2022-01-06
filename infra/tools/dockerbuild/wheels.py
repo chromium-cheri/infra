@@ -636,7 +636,7 @@ SPECS.update({
             '4.5.3.56',
             build_deps=BuildDependencies(
                 remote=[
-                    'setuptools',
+                    'setuptools<45',
                     'wheel',
                     'scikit-build',
                     'cmake',
