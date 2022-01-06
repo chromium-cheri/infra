@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63355d4b_35913d90",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c503d4be_583387a7",
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc45a50_f780ad7d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-05T06:46:11Z",
       "side": 1,
       "message": "nit: call this date and what is currently called date dateFlag\n\nie: date, err :\u003d time.Parse(\"20060102\", *dateFlag)",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702f384b_7861d4d1",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc45a50_f780ad7d",
       "range": {
         "startLine": 54,
         "startChar": 1,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb314801_90e48f4d",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "Fixed.\nA bit general for the error message of the board input because the range of regular expression is broad.",
+      "parentUuid": "7683e7a4_1d750cf5",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac7e4622_359fb56d",
         "filename": "go/src/infra/experimental/loganalysis/main.go",
         "patchSetId": 4
@@ -77,6 +143,30 @@
       "writtenOn": "2022-01-05T06:46:11Z",
       "side": 1,
       "message": "I think that if you download more than one log per day they will get the same filename and overwrite each other?  You need to use the date + time from the stainless table for each result.",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0e6fba_7b02ec7c",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "I have recorded the \"finished time\" of the test from the stainless table to make the file\u0027s name unique if different logs are required to download for the same test in a day.",
+      "parentUuid": "ac7e4622_359fb56d",
       "range": {
         "startLine": 77,
         "startChar": 61,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88076183_f35cb0b0",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af6157c5_59eaaad8",
+      "range": {
+        "startLine": 92,
+        "startChar": 47,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b81a5a1_21e37e4a",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-01-05T06:46:11Z",
       "side": 1,
       "message": "can be in another cl: You will probably need the user to specify test by flag as well, logs from different tests won\u0027t be very informative for the analysis.",
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38faf333_2b48afdf",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1530008
+      },
+      "writtenOn": "2022-01-06T01:40:19Z",
+      "side": 1,
+      "message": "I will do it in the next CL.\n\nIn this case, I will put test name as another argument input, rather than extracting it using BigQuery.\n\nI\u0027m also thinking: For a specific test, we care about both GOOD and FAIL statuses, thus instead of specifying one status in the argument input, is that better if we always download both of them? But it may lead to the problem that for a specific date, there exists GOOD log but no FAIL one...",
+      "parentUuid": "9b81a5a1_21e37e4a",
       "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
