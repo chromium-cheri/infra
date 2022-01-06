@@ -1,0 +1,7 @@
+---
+steps:
+  - name: 'gcr.io/chops-public-images-prod/fleet-k8s-management/tag-manager:latest'
+    entrypoint: /tag-manager
+serviceAccount: projects/cros-lab-servers/serviceAccounts/k8s-images-tag-manager@cros-lab-servers.iam.gserviceaccount.com
+options:
+  logging: CLOUD_LOGGING_ONLY
