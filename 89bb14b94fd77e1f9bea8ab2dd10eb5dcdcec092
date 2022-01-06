@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d57e51_efdad38d",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-06T06:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505a6171_ee1473ff",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "89bb14b94fd77e1f9bea8ab2dd10eb5dcdcec092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c51261c_5bc4aede",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-06T00:53:57Z",
       "side": 1,
       "message": "please replace with better description",
+      "range": {
+        "startLine": 370,
+        "startChar": 3,
+        "endLine": 370,
+        "endChar": 36
+      },
+      "revId": "89bb14b94fd77e1f9bea8ab2dd10eb5dcdcec092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c0afbe_a87fe15c",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-06T06:04:14Z",
+      "side": 1,
+      "message": "Let me remove this for now. I will insert any appropriate doc when I complete this action. \n\nSome context: This doc captures the comment from our in-person conversation, and might not be meaningful.",
+      "parentUuid": "3c51261c_5bc4aede",
       "range": {
         "startLine": 370,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5053ab2_f678c2ae",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-06T06:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f08e7e_25d9510f",
+      "range": {
+        "startLine": 453,
+        "startChar": 4,
+        "endLine": 453,
+        "endChar": 47
+      },
+      "revId": "89bb14b94fd77e1f9bea8ab2dd10eb5dcdcec092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f156ab36_7159c684",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece3b9f_486d8ab4",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-06T06:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f156ab36_7159c684",
+      "range": {
+        "startLine": 475,
+        "startChar": 12,
+        "endLine": 475,
+        "endChar": 46
+      },
+      "revId": "89bb14b94fd77e1f9bea8ab2dd10eb5dcdcec092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28419805_4b7c72ff",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-01-06T00:53:57Z",
       "side": 1,
       "message": "please do not share the sc path in public cls",
+      "range": {
+        "startLine": 491,
+        "startChar": 21,
+        "endLine": 491,
+        "endChar": 43
+      },
+      "revId": "89bb14b94fd77e1f9bea8ab2dd10eb5dcdcec092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d97b62_ac0d8d4c",
+        "filename": "go/src/infra/cros/recovery/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-06T06:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28419805_4b7c72ff",
       "range": {
         "startLine": 491,
         "startChar": 21,
