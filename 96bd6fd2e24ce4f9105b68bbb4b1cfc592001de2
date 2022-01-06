@@ -106,6 +106,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf4d857a_ef0af7c0",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-06T23:20:48Z",
+      "side": 1,
+      "message": "clar: what does this mean?",
+      "range": {
+        "startLine": 96,
+        "startChar": 50,
+        "endLine": 96,
+        "endChar": 106
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ba90c0_ac27e57c",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-06T23:20:48Z",
+      "side": 1,
+      "message": "nit: debug code, remove?",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c5a33f_58af88c5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-06T23:20:48Z",
+      "side": 1,
+      "message": "Is it possible to order the variants by tag, so that they appear in a consistent order? I think this will make them easier to interpret.\nE.g. https://screenshot.googleplex.com/8jN9tan5kGiGcGQ.png\n\n(Also, maybe for a follow-up CL: display the variant key?)",
+      "range": {
+        "startLine": 157,
+        "startChar": 24,
+        "endLine": 157,
+        "endChar": 121
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "854cbff7_8f2e6840",
         "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
         "patchSetId": 5
@@ -168,6 +237,52 @@
         "startChar": 6,
         "endLine": 292,
         "endChar": 19
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c984058f_2c546aa5",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-06T23:20:48Z",
+      "side": 1,
+      "message": "nit: delete space",
+      "range": {
+        "startLine": 339,
+        "startChar": 114,
+        "endLine": 339,
+        "endChar": 115
+      },
+      "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35a6d71_f3924f54",
+        "filename": "go/src/infra/appengine/weetbix/frontend/ui/src/element/failure_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-01-06T23:20:48Z",
+      "side": 1,
+      "message": "nit: The method description currently does not address the fact this method returns a set. It may be simpler to explain if this method returns the set of distinct values returned by featureExtractor for each failure below each group in the tree, and also passes the distinct set seen for each group to the group callback function.",
+      "range": {
+        "startLine": 339,
+        "startChar": 3,
+        "endLine": 339,
+        "endChar": 113
       },
       "revId": "96bd6fd2e24ce4f9105b68bbb4b1cfc592001de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
