@@ -1262,6 +1262,70 @@ func (x *AttachedDeviceLSE) GetAssociatedHostPort() string {
 	return ""
 }
 
+// Next Tag: 4
+type AttachedDeviceData struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	LabConfig *MachineLSE   `protobuf:"bytes,1,opt,name=lab_config,json=labConfig,proto3" json:"lab_config,omitempty"`
+	Machine   *Machine      `protobuf:"bytes,2,opt,name=machine,proto3" json:"machine,omitempty"`
+	DutState  *lab.DutState `protobuf:"bytes,3,opt,name=dut_state,json=dutState,proto3" json:"dut_state,omitempty"`
+}
+
+func (x *AttachedDeviceData) Reset() {
+	*x = AttachedDeviceData{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *AttachedDeviceData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachedDeviceData) ProtoMessage() {}
+
+func (x *AttachedDeviceData) ProtoReflect() protoreflect.Message {
+	mi := &file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachedDeviceData.ProtoReflect.Descriptor instead.
+func (*AttachedDeviceData) Descriptor() ([]byte, []int) {
+	return file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AttachedDeviceData) GetLabConfig() *MachineLSE {
+	if x != nil {
+		return x.LabConfig
+	}
+	return nil
+}
+
+func (x *AttachedDeviceData) GetMachine() *Machine {
+	if x != nil {
+		return x.Machine
+	}
+	return nil
+}
+
+func (x *AttachedDeviceData) GetDutState() *lab.DutState {
+	if x != nil {
+		return x.DutState
+	}
+	return nil
+}
+
 var File_infra_unifiedfleet_api_v1_models_machine_lse_proto protoreflect.FileDescriptor
 
 var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDesc = []byte{
@@ -1588,10 +1652,25 @@ var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDesc = []byte{
 	0x74, 0x65, 0x64, 0x48, 0x6f, 0x73, 0x74, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x30, 0x0a, 0x14, 0x61,
 	0x73, 0x73, 0x6f, 0x63, 0x69, 0x61, 0x74, 0x65, 0x64, 0x5f, 0x68, 0x6f, 0x73, 0x74, 0x5f, 0x70,
 	0x6f, 0x72, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x12, 0x61, 0x73, 0x73, 0x6f, 0x63,
-	0x69, 0x61, 0x74, 0x65, 0x64, 0x48, 0x6f, 0x73, 0x74, 0x50, 0x6f, 0x72, 0x74, 0x42, 0x28, 0x5a,
-	0x26, 0x69, 0x6e, 0x66, 0x72, 0x61, 0x2f, 0x75, 0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c,
-	0x65, 0x65, 0x74, 0x2f, 0x61, 0x70, 0x69, 0x2f, 0x76, 0x31, 0x2f, 0x6d, 0x6f, 0x64, 0x65, 0x6c,
-	0x73, 0x3b, 0x75, 0x66, 0x73, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x69, 0x61, 0x74, 0x65, 0x64, 0x48, 0x6f, 0x73, 0x74, 0x50, 0x6f, 0x72, 0x74, 0x22, 0xea, 0x01,
+	0x0a, 0x12, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68, 0x65, 0x64, 0x44, 0x65, 0x76, 0x69, 0x63, 0x65,
+	0x44, 0x61, 0x74, 0x61, 0x12, 0x45, 0x0a, 0x0a, 0x6c, 0x61, 0x62, 0x5f, 0x63, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x26, 0x2e, 0x75, 0x6e, 0x69, 0x66, 0x69,
+	0x65, 0x64, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x6d,
+	0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x4d, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x65, 0x4c, 0x53, 0x45,
+	0x52, 0x09, 0x6c, 0x61, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x3d, 0x0a, 0x07, 0x6d,
+	0x61, 0x63, 0x68, 0x69, 0x6e, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x23, 0x2e, 0x75,
+	0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x2e, 0x61, 0x70, 0x69, 0x2e,
+	0x76, 0x31, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x4d, 0x61, 0x63, 0x68, 0x69, 0x6e,
+	0x65, 0x52, 0x07, 0x6d, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x65, 0x12, 0x4e, 0x0a, 0x09, 0x64, 0x75,
+	0x74, 0x5f, 0x73, 0x74, 0x61, 0x74, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x31, 0x2e,
+	0x75, 0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c, 0x65, 0x65, 0x74, 0x2e, 0x61, 0x70, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d,
+	0x65, 0x6f, 0x73, 0x2e, 0x6c, 0x61, 0x62, 0x2e, 0x44, 0x75, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65,
+	0x52, 0x08, 0x64, 0x75, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x42, 0x28, 0x5a, 0x26, 0x69, 0x6e,
+	0x66, 0x72, 0x61, 0x2f, 0x75, 0x6e, 0x69, 0x66, 0x69, 0x65, 0x64, 0x66, 0x6c, 0x65, 0x65, 0x74,
+	0x2f, 0x61, 0x70, 0x69, 0x2f, 0x76, 0x31, 0x2f, 0x6d, 0x6f, 0x64, 0x65, 0x6c, 0x73, 0x3b, 0x75,
+	0x66, 0x73, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -1606,7 +1685,7 @@ func file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDescGZIP() []byt
 	return file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDescData
 }
 
-var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_goTypes = []interface{}{
 	(*MachineLSE)(nil),                        // 0: unifiedfleet.api.v1.models.MachineLSE
 	(*ChromeBrowserMachineLSE)(nil),           // 1: unifiedfleet.api.v1.models.ChromeBrowserMachineLSE
@@ -1620,53 +1699,57 @@ var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_goTypes = []interfac
 	(*HwidData)(nil),                          // 9: unifiedfleet.api.v1.models.HwidData
 	(*ChromeOSServerLSE)(nil),                 // 10: unifiedfleet.api.v1.models.ChromeOSServerLSE
 	(*AttachedDeviceLSE)(nil),                 // 11: unifiedfleet.api.v1.models.AttachedDeviceLSE
-	(*timestamppb.Timestamp)(nil),             // 12: google.protobuf.Timestamp
-	(State)(0),                                // 13: unifiedfleet.api.v1.models.State
-	(*lab.DeviceUnderTest)(nil),               // 14: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
-	(*RPMInterface)(nil),                      // 15: unifiedfleet.api.v1.models.RPMInterface
-	(*SwitchInterface)(nil),                   // 16: unifiedfleet.api.v1.models.SwitchInterface
-	(*lab.Labstation)(nil),                    // 17: unifiedfleet.api.v1.models.chromeos.lab.Labstation
-	(*lab.ServoTopology)(nil),                 // 18: unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
-	(*Machine)(nil),                           // 19: unifiedfleet.api.v1.models.Machine
-	(*device.Config)(nil),                     // 20: unifiedfleet.api.v1.models.chromeos.device.Config
-	(*manufacturing.ManufacturingConfig)(nil), // 21: unifiedfleet.api.v1.models.chromeos.manufacturing.ManufacturingConfig
-	(*lab.DutState)(nil),                      // 22: unifiedfleet.api.v1.models.chromeos.lab.DutState
-	(*inventory.DeviceUnderTest)(nil),         // 23: chrome.chromeos_infra.skylab.proto.inventory.DeviceUnderTest
+	(*AttachedDeviceData)(nil),                // 12: unifiedfleet.api.v1.models.AttachedDeviceData
+	(*timestamppb.Timestamp)(nil),             // 13: google.protobuf.Timestamp
+	(State)(0),                                // 14: unifiedfleet.api.v1.models.State
+	(*lab.DeviceUnderTest)(nil),               // 15: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
+	(*RPMInterface)(nil),                      // 16: unifiedfleet.api.v1.models.RPMInterface
+	(*SwitchInterface)(nil),                   // 17: unifiedfleet.api.v1.models.SwitchInterface
+	(*lab.Labstation)(nil),                    // 18: unifiedfleet.api.v1.models.chromeos.lab.Labstation
+	(*lab.ServoTopology)(nil),                 // 19: unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
+	(*Machine)(nil),                           // 20: unifiedfleet.api.v1.models.Machine
+	(*device.Config)(nil),                     // 21: unifiedfleet.api.v1.models.chromeos.device.Config
+	(*manufacturing.ManufacturingConfig)(nil), // 22: unifiedfleet.api.v1.models.chromeos.manufacturing.ManufacturingConfig
+	(*lab.DutState)(nil),                      // 23: unifiedfleet.api.v1.models.chromeos.lab.DutState
+	(*inventory.DeviceUnderTest)(nil),         // 24: chrome.chromeos_infra.skylab.proto.inventory.DeviceUnderTest
 }
 var file_infra_unifiedfleet_api_v1_models_machine_lse_proto_depIdxs = []int32{
 	1,  // 0: unifiedfleet.api.v1.models.MachineLSE.chrome_browser_machine_lse:type_name -> unifiedfleet.api.v1.models.ChromeBrowserMachineLSE
 	4,  // 1: unifiedfleet.api.v1.models.MachineLSE.chromeos_machine_lse:type_name -> unifiedfleet.api.v1.models.ChromeOSMachineLSE
 	11, // 2: unifiedfleet.api.v1.models.MachineLSE.attached_device_lse:type_name -> unifiedfleet.api.v1.models.AttachedDeviceLSE
-	12, // 3: unifiedfleet.api.v1.models.MachineLSE.update_time:type_name -> google.protobuf.Timestamp
-	13, // 4: unifiedfleet.api.v1.models.MachineLSE.resource_state:type_name -> unifiedfleet.api.v1.models.State
+	13, // 3: unifiedfleet.api.v1.models.MachineLSE.update_time:type_name -> google.protobuf.Timestamp
+	14, // 4: unifiedfleet.api.v1.models.MachineLSE.resource_state:type_name -> unifiedfleet.api.v1.models.State
 	2,  // 5: unifiedfleet.api.v1.models.ChromeBrowserMachineLSE.vms:type_name -> unifiedfleet.api.v1.models.VM
 	3,  // 6: unifiedfleet.api.v1.models.ChromeBrowserMachineLSE.os_version:type_name -> unifiedfleet.api.v1.models.OSVersion
 	3,  // 7: unifiedfleet.api.v1.models.VM.os_version:type_name -> unifiedfleet.api.v1.models.OSVersion
-	12, // 8: unifiedfleet.api.v1.models.VM.update_time:type_name -> google.protobuf.Timestamp
-	13, // 9: unifiedfleet.api.v1.models.VM.resource_state:type_name -> unifiedfleet.api.v1.models.State
+	13, // 8: unifiedfleet.api.v1.models.VM.update_time:type_name -> google.protobuf.Timestamp
+	14, // 9: unifiedfleet.api.v1.models.VM.resource_state:type_name -> unifiedfleet.api.v1.models.State
 	5,  // 10: unifiedfleet.api.v1.models.ChromeOSMachineLSE.dut:type_name -> unifiedfleet.api.v1.models.ChromeOSDeviceLSE
 	10, // 11: unifiedfleet.api.v1.models.ChromeOSMachineLSE.server:type_name -> unifiedfleet.api.v1.models.ChromeOSServerLSE
 	5,  // 12: unifiedfleet.api.v1.models.ChromeOSMachineLSE.device_lse:type_name -> unifiedfleet.api.v1.models.ChromeOSDeviceLSE
 	10, // 13: unifiedfleet.api.v1.models.ChromeOSMachineLSE.server_lse:type_name -> unifiedfleet.api.v1.models.ChromeOSServerLSE
-	14, // 14: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.config:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
-	15, // 15: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.rpm_interface:type_name -> unifiedfleet.api.v1.models.RPMInterface
-	16, // 16: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.network_device_interface:type_name -> unifiedfleet.api.v1.models.SwitchInterface
-	14, // 17: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.dut:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
-	17, // 18: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.labstation:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Labstation
-	18, // 19: unifiedfleet.api.v1.models.LabMeta.servo_topology:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
+	15, // 14: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.config:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
+	16, // 15: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.rpm_interface:type_name -> unifiedfleet.api.v1.models.RPMInterface
+	17, // 16: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.network_device_interface:type_name -> unifiedfleet.api.v1.models.SwitchInterface
+	15, // 17: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.dut:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
+	18, // 18: unifiedfleet.api.v1.models.ChromeOSDeviceLSE.labstation:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Labstation
+	19, // 19: unifiedfleet.api.v1.models.LabMeta.servo_topology:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
 	0,  // 20: unifiedfleet.api.v1.models.ChromeOSDeviceData.lab_config:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	19, // 21: unifiedfleet.api.v1.models.ChromeOSDeviceData.machine:type_name -> unifiedfleet.api.v1.models.Machine
-	20, // 22: unifiedfleet.api.v1.models.ChromeOSDeviceData.device_config:type_name -> unifiedfleet.api.v1.models.chromeos.device.Config
-	21, // 23: unifiedfleet.api.v1.models.ChromeOSDeviceData.manufacturing_config:type_name -> unifiedfleet.api.v1.models.chromeos.manufacturing.ManufacturingConfig
+	20, // 21: unifiedfleet.api.v1.models.ChromeOSDeviceData.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	21, // 22: unifiedfleet.api.v1.models.ChromeOSDeviceData.device_config:type_name -> unifiedfleet.api.v1.models.chromeos.device.Config
+	22, // 23: unifiedfleet.api.v1.models.ChromeOSDeviceData.manufacturing_config:type_name -> unifiedfleet.api.v1.models.chromeos.manufacturing.ManufacturingConfig
 	9,  // 24: unifiedfleet.api.v1.models.ChromeOSDeviceData.hwid_data:type_name -> unifiedfleet.api.v1.models.HwidData
-	22, // 25: unifiedfleet.api.v1.models.ChromeOSDeviceData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	23, // 26: unifiedfleet.api.v1.models.ChromeOSDeviceData.dutV1:type_name -> chrome.chromeos_infra.skylab.proto.inventory.DeviceUnderTest
+	23, // 25: unifiedfleet.api.v1.models.ChromeOSDeviceData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	24, // 26: unifiedfleet.api.v1.models.ChromeOSDeviceData.dutV1:type_name -> chrome.chromeos_infra.skylab.proto.inventory.DeviceUnderTest
 	3,  // 27: unifiedfleet.api.v1.models.AttachedDeviceLSE.os_version:type_name -> unifiedfleet.api.v1.models.OSVersion
-	28, // [28:28] is the sub-list for method output_type
-	28, // [28:28] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	0,  // 28: unifiedfleet.api.v1.models.AttachedDeviceData.lab_config:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	20, // 29: unifiedfleet.api.v1.models.AttachedDeviceData.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	23, // 30: unifiedfleet.api.v1.models.AttachedDeviceData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	31, // [31:31] is the sub-list for method output_type
+	31, // [31:31] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_infra_unifiedfleet_api_v1_models_machine_lse_proto_init() }
@@ -1822,6 +1905,18 @@ func file_infra_unifiedfleet_api_v1_models_machine_lse_proto_init() {
 				return nil
 			}
 		}
+		file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*AttachedDeviceData); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	file_infra_unifiedfleet_api_v1_models_machine_lse_proto_msgTypes[0].OneofWrappers = []interface{}{
 		(*MachineLSE_ChromeBrowserMachineLse)(nil),
@@ -1844,7 +1939,7 @@ func file_infra_unifiedfleet_api_v1_models_machine_lse_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_infra_unifiedfleet_api_v1_models_machine_lse_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
