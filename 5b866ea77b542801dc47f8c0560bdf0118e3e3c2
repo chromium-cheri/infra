@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26be7770_45390c05",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-06T09:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb314801_90e48f4d",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac7e4622_359fb56d",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "I have recorded the \"finished time\" of the test from the stainless table to make the file\u0027s name unique if different logs are required to download for the same test in a day.",
       "parentUuid": "ac7e4622_359fb56d",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 65
+      },
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaf661a_a73240fb",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-06T09:34:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f0e6fba_7b02ec7c",
       "range": {
         "startLine": 77,
         "startChar": 61,
@@ -255,6 +303,24 @@
       "side": 1,
       "message": "I will do it in the next CL.\n\nIn this case, I will put test name as another argument input, rather than extracting it using BigQuery.\n\nI\u0027m also thinking: For a specific test, we care about both GOOD and FAIL statuses, thus instead of specifying one status in the argument input, is that better if we always download both of them? But it may lead to the problem that for a specific date, there exists GOOD log but no FAIL one...",
       "parentUuid": "9b81a5a1_21e37e4a",
+      "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05158123_bde2ac1b",
+        "filename": "go/src/infra/experimental/loganalysis/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-06T09:34:48Z",
+      "side": 1,
+      "message": "seems like a good idea to me\n\nwe may need to just take all test result data back until we can satisfy some minimum number of passes and fails\n\nOccasionally we may not be able to meet the minimums, in which case we should do the best we can (with a warning), or give an error if there is really nothing that can be done (eg. only failures or only passes)\n\nIn any case, this can be a follow up CL.",
+      "parentUuid": "38faf333_2b48afdf",
       "revId": "5b866ea77b542801dc47f8c0560bdf0118e3e3c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
