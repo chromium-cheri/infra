@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0890d23_d679c9cb",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-06T20:20:59Z",
+      "side": 1,
+      "message": "Since name can be asset tag or serial number, I think we agreed to expose asset_tag by itself as well. A little redundancy for clarity. Similar to the serial_number field in line 36.",
+      "parentUuid": "5d8587e6_271d6cce",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "ae03a75cbbdca24d41e293322cd1abb35fb0e9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c233096_3e1afae7",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-06T17:51:27Z",
       "side": 1,
       "message": "enum or string?",
+      "range": {
+        "startLine": 145,
+        "startChar": 9,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "ae03a75cbbdca24d41e293322cd1abb35fb0e9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1466774_1947e311",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-06T20:20:59Z",
+      "side": 1,
+      "message": "enum",
+      "parentUuid": "6c233096_3e1afae7",
       "range": {
         "startLine": 145,
         "startChar": 9,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-06T17:51:27Z",
       "side": 1,
       "message": "build_target or board?",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "ae03a75cbbdca24d41e293322cd1abb35fb0e9da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd88c4d7_21ec5762",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1429712
+      },
+      "writtenOn": "2022-01-06T20:20:59Z",
+      "side": 1,
+      "message": "build_target",
+      "parentUuid": "804015ab_e7baaded",
       "range": {
         "startLine": 147,
         "startChar": 9,
