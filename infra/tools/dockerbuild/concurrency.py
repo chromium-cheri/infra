@@ -64,6 +64,8 @@ class Pool():
     self.queued_threads = deque()
     self.active_threads = []
     self.target_active_thread_count = cpus or multiprocessing.cpu_count()
+    LOGGER.info('Building wheels on %d threads' %
+                self.target_active_thread_count)
     self.errors = []
     self.event = threading.Event()
 
