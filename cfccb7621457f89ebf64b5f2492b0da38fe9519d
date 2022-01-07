@@ -138,6 +138,24 @@
       "message": "Does this mean that these features are built as separate shared libraries?\n\nIf so, are we sure that they can be loaded at runtime if the package is installed to somewhere other than $PREFIX? (which it will be)",
       "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b81e674e_2facd0cf",
+        "filename": "3pp/httpd/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1476473
+      },
+      "writtenOn": "2022-01-07T18:01:07Z",
+      "side": 1,
+      "message": "Yes they are built as separate shard libraries. Then what is your suggestion?\n\nI actually had a question about the php module. It will also be built as a shard library, and put into the same folder as libraries built here. I am wondering how is that done.",
+      "parentUuid": "1e661531_d7c86a90",
+      "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
