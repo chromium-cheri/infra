@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bffad8_05cf7a3d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/battery/battery_info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-07T00:27:44Z",
+      "side": 1,
+      "message": "Done.\n\nThis method is not needed because we don\u0027t want to pass RunArgs to helpers. The state update should be done directly in the exec to avoid passing RunArgs.",
+      "parentUuid": "83718c71_4d08ca2e",
+      "range": {
+        "startLine": 124,
+        "startChar": 50,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac6da1be_1468f03d",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-01-04T21:15:36Z",
       "side": 1,
       "message": "can we use retry here?\nhttp://cs/chromium_infra/go/src/infra/cros/recovery/internal/retry/retry.go?l\u003d50",
+      "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e9d607_2f2e9082",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-07T00:27:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6da1be_1468f03d",
       "revId": "b8d5fa6f76a9d9799a5dbb954ee941dfaed6cf93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
