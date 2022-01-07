@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fc2102_901f40cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-07T17:16:33Z",
+      "side": 1,
+      "message": "LGTM modulo OWNERS changes. Thanks!",
+      "revId": "a255efe0c0be15f0c5efd4ee8c495b1b6d7e99c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63665ff_dfa6274a",
+        "filename": "go/src/infra/libs/skylab/gs/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-07T17:16:33Z",
+      "side": 1,
+      "message": "Let\u0027s use the smaller ChromeOS Test Scheduling Team:\n\n```\n# ChromeOS Test Scheduling Team\nazrahman@google.com\njaquesc@google.com\njaredloucks@google.com\njuahurta@google.com\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "a255efe0c0be15f0c5efd4ee8c495b1b6d7e99c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
