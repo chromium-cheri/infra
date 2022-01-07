@@ -16,6 +16,24 @@
       "message": "Making these public is fine but I believe the standard behavior would be to simply elevate the `gs` directory to the level of `internal`, rather than making an `external` directory?",
       "revId": "68aa81312fd19ee3d513a8c4efc668a71069c3b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d52fa8_b59faec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438503
+      },
+      "writtenOn": "2022-01-07T17:19:01Z",
+      "side": 1,
+      "message": "oh, I guess this doesn\u0027t matter given the following patchset.",
+      "parentUuid": "f4bb1130_84aa6f9f",
+      "revId": "68aa81312fd19ee3d513a8c4efc668a71069c3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
