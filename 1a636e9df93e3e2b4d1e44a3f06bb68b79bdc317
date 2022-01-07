@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957ac992_e4763212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505705
+      },
+      "writtenOn": "2022-01-07T19:06:34Z",
+      "side": 1,
+      "message": "Otabek, this a WIP for the addition of servod command \"hwinit\". I thought I should send this partial change to you to check this is the correct.\n\nOnce I have the rest of the changes ready, I will update this CL. ",
+      "revId": "1a636e9df93e3e2b4d1e44a3f06bb68b79bdc317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
