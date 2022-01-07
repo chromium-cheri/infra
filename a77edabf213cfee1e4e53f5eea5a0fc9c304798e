@@ -34,6 +34,24 @@
       "parentUuid": "3ba5ca70_a438ee81",
       "revId": "a77edabf213cfee1e4e53f5eea5a0fc9c304798e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015f32e9_38f6616b",
+        "filename": "go/src/infra/appengine/weetbix/internal/clustering/algorithms/testname/rule.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-01-07T04:07:07Z",
+      "side": 0,
+      "message": "thanks, lgtm.",
+      "parentUuid": "1bfc7434_91069a94",
+      "revId": "a77edabf213cfee1e4e53f5eea5a0fc9c304798e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
