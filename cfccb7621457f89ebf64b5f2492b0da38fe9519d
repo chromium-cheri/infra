@@ -121,6 +121,23 @@
       "parentUuid": "b3b1d1c2_40efbd0f",
       "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e661531_d7c86a90",
+        "filename": "3pp/httpd/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-01-07T03:22:37Z",
+      "side": 1,
+      "message": "Does this mean that these features are built as separate shared libraries?\n\nIf so, are we sure that they can be loaded at runtime if the package is installed to somewhere other than $PREFIX? (which it will be)",
+      "revId": "cfccb7621457f89ebf64b5f2492b0da38fe9519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
