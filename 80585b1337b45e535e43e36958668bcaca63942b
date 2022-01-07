@@ -22,6 +22,30 @@
       },
       "revId": "80585b1337b45e535e43e36958668bcaca63942b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f9ccef_49ad36b2",
+        "filename": "appengine/monorail/module-latency-insensitive.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-01-07T23:09:57Z",
+      "side": 1,
+      "message": "It should be just ${MIN_IDLE_INSTANCES}",
+      "parentUuid": "a424ae22_969801a3",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "80585b1337b45e535e43e36958668bcaca63942b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
