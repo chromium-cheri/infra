@@ -84,7 +84,7 @@ const (
 
 func servodInitActionExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
 	req := &tlw.InitServodRequest{
-		Resource: args.DUT.Name,
+		Resource: args.DUT.ServoHost.Name,
 		Options:  defaultServodOptions,
 	}
 	if err := args.Access.InitServod(ctx, req); err != nil {
@@ -94,7 +94,7 @@ func servodInitActionExec(ctx context.Context, args *execs.RunArgs, actionArgs [
 }
 
 func servodStopActionExec(ctx context.Context, args *execs.RunArgs, actionArgs []string) error {
-	if err := args.Access.StopServod(ctx, args.DUT.Name); err != nil {
+	if err := args.Access.StopServod(ctx, args.DUT.ServoHost.Name); err != nil {
 		return errors.Annotate(err, "stop servod").Err()
 	}
 	return nil
