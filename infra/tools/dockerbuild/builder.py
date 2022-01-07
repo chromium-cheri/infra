@@ -500,6 +500,8 @@ def BuildPackageFromSource(system,
           '--only-binary=:all:',
           '--wheel-dir',
           tdir,
+          '--build-option',
+          '-j4',
           '.',
       ]
 
