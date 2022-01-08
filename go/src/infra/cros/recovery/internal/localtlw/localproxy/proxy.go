@@ -1,7 +1,6 @@
 // Copyright 2021 The Chromium OS Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-
 // Package proxy provide temp solution to run  existion from local environment
 // to execute recovery flows.
 package localproxy
@@ -67,7 +66,6 @@ func ClosePool() {
 		closeProxy(p)
 	}
 }
-
 func (p *proxy) address() string {
 	return fmt.Sprintf("root@127.0.0.1:%d", p.port)
 }
